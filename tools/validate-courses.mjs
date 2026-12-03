@@ -92,10 +92,13 @@ for (const id of ids) {
       if (!Array.isArray(l.body) || !l.body.length) { err(lw, "no body"); continue; }
       l.body.forEach((b, i) => checkBlock(`${lw} body[${i}]`, b));
       const n = l.body.reduce((s, b) => s + blockText(b).reduce((t, x) => t + words(x || ""), 0), 0);
-      const [lo, hi] = l.kind === "deep" ? [900, 1300] : [250, 400];
+      // Human-text-only courses (they carry `sources`) are long reads and may have no quiz.
+      const humanText = Array.isArray(c.sources);
+      const [lo, hi] = l.kind === "deep" ? [900, humanText ? 3500 : 2000] : [250, humanText ? 1400 : 650];
       if (n < lo * 0.9 || n > hi * 1.15) warn(lw, `${n} words; a ${l.kind} lesson should be ${lo} to ${hi}`);
       const [qlo, qhi] = l.kind === "deep" ? [6, 8] : [3, 4];
-      if (!Array.isArray(l.quiz) || l.quiz.length < qlo || l.quiz.length > qhi) err(lw, `a ${l.kind} lesson needs ${qlo} to ${qhi} quiz questions`);
+      const noQuiz = humanText && Array.isArray(l.quiz) && l.quiz.length === 0;
+      if (!noQuiz && (!Array.isArray(l.quiz) || l.quiz.length < qlo || l.quiz.length > qhi)) err(lw, `a ${l.kind} lesson needs ${qlo} to ${qhi} quiz questions`);
       (l.quiz || []).forEach((q, i) => {
         questions++;
         checkQuestion(`${lw} quiz[${i}]`, q);

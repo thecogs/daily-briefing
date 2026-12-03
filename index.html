@@ -6,12 +6,12 @@
 <title>Daily Briefing</title>
 <meta name="description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, a daily crossword, and short courses, all in one page.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef0f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0c12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171311" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Daily Briefing">
 <meta property="og:description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, a daily crossword, and short courses, all in one page.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232f6cf0%22/><path d=%22M28 52 L44 68 L74 34%22 stroke=%22%23ffffff%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%237d1d2c%22/><path d=%22M28 52 L44 68 L74 34%22 stroke=%22%23ffffff%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
 <script>
   // Apply a saved Light/Dark choice before first paint so there is no flash. "Auto" follows the system.
   (function () {
@@ -20,7 +20,7 @@
     if (t !== "light" && t !== "dark") return;
     document.documentElement.setAttribute("data-theme", t);
     var metas = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", t === "dark" ? "#0b0c12" : "#eef0f6");
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", t === "dark" ? "#171311" : "#f5f1ea");
   })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -38,24 +38,27 @@
     --chrome-top: 1rem;
     --chrome-bottom: calc(6.75rem + env(safe-area-inset-bottom));
 
-    --bg: #eef0f6;
-    --ink: #1c1c1f; --ink-soft: #55555f; --ink-faint: #8b8b96;
-    --accent: #0a62cf; --accent-fill: #0a62cf; --accent-hover: #0956b8; --on-accent: #ffffff; --accent-shadow: rgba(10,98,207,0.32);
-    --accent-wash: #e4eefb;
-    --warm: #b2540b; --warm-wash: #fcefe0;
-    --success: #1a7d44; --success-fill: #22a05a; --success-wash: #e2f3e8;
-    --bad: #c42b1f; --bad-wash: #fde7e4;
-    --glass: rgba(255,255,255,0.6); --glass-thick: rgba(255,255,255,0.76); --glass-chip: rgba(255,255,255,0.66);
-    --glass-border: rgba(255,255,255,0.75); --glass-edge: rgba(255,255,255,0.95); --glass-line: rgba(30,32,60,0.07);
-    --solid: #fbfbfd; --contrast-border: #5f5f6b;
-    --lens: #ffffff; --lens-shadow: 0 1px 3px rgba(20,22,40,0.14), 0 0 0 0.5px rgba(20,22,40,0.06);
-    --inner: #ffffff; --inner-2: #f1f1f6; --hairline: rgba(25,27,50,0.09); --hairline-strong: rgba(25,27,50,0.18); --track: rgba(25,27,50,0.08);
-    --shadow-sm: 0 1px 2px rgba(25,28,48,0.06), 0 4px 14px -6px rgba(25,28,48,0.14);
-    --shadow-md: 0 1px 2px rgba(25,28,48,0.05), 0 12px 32px -12px rgba(25,28,48,0.2);
-    --shadow-lg: 0 2px 6px rgba(25,28,48,0.06), 0 28px 60px -20px rgba(25,28,48,0.32);
-    --edge-tint: rgba(238,240,246,0.55);
-    --tint-0: #ffe0c9; --tint-1: #ddd7ff; --tint-2: #cfeedd; --tint-3: #d4e6ff; --tint-4: #ffd8e3; --tint-5: #fff0c0;
-    --hero-a: #2f6cf0; --hero-b: #7b3fe4; --hero-ink: #3a33c2; --done-a: #17a05a; --done-b: #0f8f8a;
+    /* Warm paper, ink-brown text, one oxblood accent. Status colours are earthy (olive, ochre, rust) so none reads as the accent. */
+    --bg: #f5f1ea;
+    --ink: #211b17; --ink-soft: #645a52; --ink-faint: #8c8178;
+    --accent: #7d1d2c; --accent-fill: #7d1d2c; --accent-hover: #661724; --on-accent: #fffaf5; --accent-shadow: rgba(92,21,32,0.24);
+    --accent-wash: #efe6e0;
+    --warm: #87561a; --warm-wash: #f3e9d8;
+    --success: #476436; --success-fill: #5b7a45; --success-wash: #e7ebdc;
+    --bad: #a3401f; --bad-wash: #f5e6dc;
+    --on-status: #fffaf5;
+    --glass: rgba(255,252,247,0.62); --glass-thick: rgba(255,252,248,0.82); --glass-chip: rgba(255,252,247,0.72);
+    --glass-border: rgba(255,250,243,0.7); --glass-edge: rgba(255,255,255,0.85); --glass-line: rgba(60,38,24,0.08);
+    --solid: #fcf9f4; --contrast-border: #6a5f57;
+    --lens: #fffdf9; --lens-shadow: 0 1px 3px rgba(60,38,24,0.12), 0 0 0 0.5px rgba(60,38,24,0.08);
+    --inner: #fffdf9; --inner-2: #f4efe8; --hairline: rgba(60,38,24,0.1); --hairline-strong: rgba(60,38,24,0.2); --track: rgba(70,45,30,0.09);
+    --shadow-sm: 0 1px 2px rgba(60,38,24,0.05), 0 4px 14px -6px rgba(60,38,24,0.1);
+    --shadow-md: 0 1px 2px rgba(60,38,24,0.04), 0 12px 32px -14px rgba(60,38,24,0.14);
+    --shadow-lg: 0 2px 6px rgba(60,38,24,0.05), 0 28px 60px -22px rgba(60,38,24,0.22);
+    --edge-tint: rgba(245,241,234,0.6);
+    --tint-0: #efe5d8; --tint-1: #ece4dd; --tint-2: #e8e5d9; --tint-3: #ebe4de; --tint-4: #efe2dc; --tint-5: #efe8d6;
+    --hero-a: #852333; --hero-b: #5a1520; --hero-ink: #7d1d2c; --done-a: #4d6338; --done-b: #3a4d2b;
+    --hero-glow: rgba(255,226,200,0.16); --cta-bg: #fbf6ef;
     --bd-light: 1; --bd-dark: 0;
   }
   /* A critically damped spring (damping 1, response ~0.4 s) sampled for CSS. Use with ~560 ms durations. */
@@ -65,47 +68,51 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --bg: #0b0c12;
-      --ink: #f2f2f6; --ink-soft: #ababb8; --ink-faint: #70707e;
-      --accent: #5aa8ff; --accent-fill: #0b6fe0; --accent-hover: #1a7cf0; --on-accent: #ffffff; --accent-shadow: rgba(0,0,0,0.45);
-      --accent-wash: #15253b;
-      --warm: #ffb45e; --warm-wash: #33230f;
-      --success: #43d68a; --success-fill: #23a35c; --success-wash: #113021;
-      --bad: #ff7b70; --bad-wash: #3b1714;
-      --glass: rgba(36,37,50,0.56); --glass-thick: rgba(30,31,43,0.76); --glass-chip: rgba(46,47,62,0.62);
-      --glass-border: rgba(255,255,255,0.09); --glass-edge: rgba(255,255,255,0.16); --glass-line: rgba(0,0,0,0.3);
-      --solid: #1c1d27; --contrast-border: #a0a0ae;
-      --lens: #43455a; --lens-shadow: 0 1px 3px rgba(0,0,0,0.4);
-      --inner: #262734; --inner-2: #30313f; --hairline: rgba(255,255,255,0.08); --hairline-strong: rgba(255,255,255,0.17); --track: rgba(255,255,255,0.11);
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.35), 0 6px 16px -6px rgba(0,0,0,0.5);
-      --shadow-md: 0 1px 2px rgba(0,0,0,0.3), 0 14px 36px -12px rgba(0,0,0,0.6);
-      --shadow-lg: 0 2px 6px rgba(0,0,0,0.3), 0 30px 64px -20px rgba(0,0,0,0.7);
-      --edge-tint: rgba(11,12,18,0.5);
-      --tint-0: #5b3520; --tint-1: #3b3373; --tint-2: #1d4b37; --tint-3: #1d3a66; --tint-4: #5b2339; --tint-5: #5a4818;
-      --hero-a: #2459d6; --hero-b: #6a2fcf; --hero-ink: #3a33c2; --done-a: #138a4c; --done-b: #0c7672;
+      --bg: #171311;
+      --ink: #f0e9e2; --ink-soft: #b3a79d; --ink-faint: #81766d;
+      --accent: #e4877c; --accent-fill: #922c37; --accent-hover: #a3333f; --on-accent: #fff7f2; --accent-shadow: rgba(0,0,0,0.45);
+      --accent-wash: #36201f;
+      --warm: #d3ad66; --warm-wash: #2e2517;
+      --success: #a6bf88; --success-fill: #67864b; --success-wash: #212a1b;
+      --bad: #eb9a5f; --bad-wash: #392216;
+      --on-status: #171311;
+      --glass: rgba(42,35,31,0.58); --glass-thick: rgba(36,30,27,0.82); --glass-chip: rgba(48,40,35,0.66);
+      --glass-border: rgba(255,238,220,0.07); --glass-edge: rgba(255,238,220,0.11); --glass-line: rgba(0,0,0,0.3);
+      --solid: #211b18; --contrast-border: #a89c92;
+      --lens: #3d332e; --lens-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --inner: #241e1b; --inner-2: #2e2723; --hairline: rgba(255,235,215,0.08); --hairline-strong: rgba(255,235,215,0.16); --track: rgba(255,235,215,0.1);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -6px rgba(0,0,0,0.45);
+      --shadow-md: 0 1px 2px rgba(0,0,0,0.28), 0 14px 36px -14px rgba(0,0,0,0.55);
+      --shadow-lg: 0 2px 6px rgba(0,0,0,0.28), 0 30px 64px -22px rgba(0,0,0,0.65);
+      --edge-tint: rgba(23,19,17,0.55);
+      --tint-0: #3a2d24; --tint-1: #362a28; --tint-2: #33302a; --tint-3: #352c29; --tint-4: #3a2a28; --tint-5: #393025;
+      --hero-a: #7a2330; --hero-b: #4e141d; --hero-ink: #7d1d2c; --done-a: #4a5f35; --done-b: #374729;
+      --hero-glow: rgba(255,214,186,0.1); --cta-bg: #f5ede4;
       --bd-light: 0; --bd-dark: 1;
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0b0c12;
-    --ink: #f2f2f6; --ink-soft: #ababb8; --ink-faint: #70707e;
-    --accent: #5aa8ff; --accent-fill: #0b6fe0; --accent-hover: #1a7cf0; --on-accent: #ffffff; --accent-shadow: rgba(0,0,0,0.45);
-    --accent-wash: #15253b;
-    --warm: #ffb45e; --warm-wash: #33230f;
-    --success: #43d68a; --success-fill: #23a35c; --success-wash: #113021;
-    --bad: #ff7b70; --bad-wash: #3b1714;
-    --glass: rgba(36,37,50,0.56); --glass-thick: rgba(30,31,43,0.76); --glass-chip: rgba(46,47,62,0.62);
-    --glass-border: rgba(255,255,255,0.09); --glass-edge: rgba(255,255,255,0.16); --glass-line: rgba(0,0,0,0.3);
-    --solid: #1c1d27; --contrast-border: #a0a0ae;
-    --lens: #43455a; --lens-shadow: 0 1px 3px rgba(0,0,0,0.4);
-    --inner: #262734; --inner-2: #30313f; --hairline: rgba(255,255,255,0.08); --hairline-strong: rgba(255,255,255,0.17); --track: rgba(255,255,255,0.11);
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.35), 0 6px 16px -6px rgba(0,0,0,0.5);
-    --shadow-md: 0 1px 2px rgba(0,0,0,0.3), 0 14px 36px -12px rgba(0,0,0,0.6);
-    --shadow-lg: 0 2px 6px rgba(0,0,0,0.3), 0 30px 64px -20px rgba(0,0,0,0.7);
-    --edge-tint: rgba(11,12,18,0.5);
-    --tint-0: #5b3520; --tint-1: #3b3373; --tint-2: #1d4b37; --tint-3: #1d3a66; --tint-4: #5b2339; --tint-5: #5a4818;
-    --hero-a: #2459d6; --hero-b: #6a2fcf; --hero-ink: #3a33c2; --done-a: #138a4c; --done-b: #0c7672;
+    --bg: #171311;
+    --ink: #f0e9e2; --ink-soft: #b3a79d; --ink-faint: #81766d;
+    --accent: #e4877c; --accent-fill: #922c37; --accent-hover: #a3333f; --on-accent: #fff7f2; --accent-shadow: rgba(0,0,0,0.45);
+    --accent-wash: #36201f;
+    --warm: #d3ad66; --warm-wash: #2e2517;
+    --success: #a6bf88; --success-fill: #67864b; --success-wash: #212a1b;
+    --bad: #eb9a5f; --bad-wash: #392216;
+    --on-status: #171311;
+    --glass: rgba(42,35,31,0.58); --glass-thick: rgba(36,30,27,0.82); --glass-chip: rgba(48,40,35,0.66);
+    --glass-border: rgba(255,238,220,0.07); --glass-edge: rgba(255,238,220,0.11); --glass-line: rgba(0,0,0,0.3);
+    --solid: #211b18; --contrast-border: #a89c92;
+    --lens: #3d332e; --lens-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    --inner: #241e1b; --inner-2: #2e2723; --hairline: rgba(255,235,215,0.08); --hairline-strong: rgba(255,235,215,0.16); --track: rgba(255,235,215,0.1);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -6px rgba(0,0,0,0.45);
+    --shadow-md: 0 1px 2px rgba(0,0,0,0.28), 0 14px 36px -14px rgba(0,0,0,0.55);
+    --shadow-lg: 0 2px 6px rgba(0,0,0,0.28), 0 30px 64px -22px rgba(0,0,0,0.65);
+    --edge-tint: rgba(23,19,17,0.55);
+    --tint-0: #3a2d24; --tint-1: #362a28; --tint-2: #33302a; --tint-3: #352c29; --tint-4: #3a2a28; --tint-5: #393025;
+    --hero-a: #7a2330; --hero-b: #4e141d; --hero-ink: #7d1d2c; --done-a: #4a5f35; --done-b: #374729;
+    --hero-glow: rgba(255,214,186,0.1); --cta-bg: #f5ede4;
     --bd-light: 0; --bd-dark: 1;
   }
   @media (min-width: 48rem) { :root { --chrome-top: 5.25rem; --chrome-bottom: 3.5rem; } }
@@ -122,32 +129,28 @@
   :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
   ::selection { background: var(--accent-wash); }
 
-  /* ---------- ambient backdrop: static colour fields the glass picks up ---------- */
+  /* ---------- ambient backdrop: a quiet warm wash the glass picks up ---------- */
   .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
   .bd { position: absolute; inset: -8%; transition: opacity 600ms ease; }
   .bd-light {
     opacity: var(--bd-light);
     background:
-      radial-gradient(42rem 34rem at 6% -4%, rgba(255,186,140,0.55), transparent 70%),
-      radial-gradient(38rem 30rem at 98% 6%, rgba(168,156,255,0.5), transparent 70%),
-      radial-gradient(44rem 34rem at 88% 88%, rgba(110,214,184,0.42), transparent 70%),
-      radial-gradient(40rem 32rem at 4% 96%, rgba(132,186,255,0.5), transparent 70%),
-      radial-gradient(30rem 24rem at 50% 48%, rgba(255,214,236,0.4), transparent 70%),
-      #eef0f6;
+      radial-gradient(46rem 30rem at 12% -6%, rgba(236,206,170,0.42), transparent 70%),
+      radial-gradient(36rem 28rem at 96% 4%, rgba(196,140,124,0.14), transparent 70%),
+      radial-gradient(48rem 34rem at 70% 104%, rgba(222,204,176,0.34), transparent 70%),
+      #f5f1ea;
   }
   .bd-dark {
     opacity: var(--bd-dark);
     background:
-      radial-gradient(42rem 34rem at 6% -4%, rgba(70,58,170,0.55), transparent 70%),
-      radial-gradient(38rem 30rem at 98% 8%, rgba(150,52,120,0.4), transparent 70%),
-      radial-gradient(44rem 34rem at 90% 90%, rgba(18,110,112,0.45), transparent 70%),
-      radial-gradient(40rem 32rem at 2% 96%, rgba(28,72,160,0.5), transparent 70%),
-      #0b0c12;
+      radial-gradient(46rem 30rem at 12% -6%, rgba(120,52,44,0.22), transparent 70%),
+      radial-gradient(48rem 34rem at 80% 104%, rgba(96,70,44,0.18), transparent 70%),
+      #171311;
   }
 
   /* ---------- materials ---------- */
   .tile, .glass, .glass-thick, .glass-chip, .hist-day {
-    -webkit-backdrop-filter: blur(var(--blur)) saturate(180%); backdrop-filter: blur(var(--blur)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(130%); backdrop-filter: blur(var(--blur)) saturate(130%);
     border: 1px solid var(--glass-border);
   }
   .tile, .glass, .hist-day {
@@ -188,7 +191,7 @@
   body:not([data-tab="today"]) .masthead h1, body:not([data-tab="today"]) .navsub { display: none; }
   .eyebrow { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   .eyebrow .brand { color: var(--ink-soft); }
-  .masthead h1 { margin: 0.375rem 0 0; font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3rem); font-weight: 750; letter-spacing: -0.032em; line-height: 1.04; }
+  .masthead h1 { margin: 0.5rem 0 0; font-family: var(--font-read); font-size: clamp(2.375rem, 1.75rem + 2.6vw, 3.375rem); font-weight: 500; letter-spacing: -0.022em; line-height: 1.04; }
   .navsub { margin-top: 0.4375rem; color: var(--ink-soft); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
   .mast-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.625rem; }
   .account-row { display: flex; align-items: center; gap: 0.625rem; }
@@ -239,9 +242,13 @@
   /* ---------- tiles ---------- */
   .tile { padding: 1.125rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; transition: opacity 200ms ease; }
   @media (max-width: 26rem) { .tile { padding: 1rem; } }
-  .tile-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-soft); }
-  .section-eyebrow { font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; padding: 0.875rem 0.25rem 0; }
-  .page-title { margin: 0; font-size: 2rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.08; }
+  .tile-label { font-size: 0.71875rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-soft); }
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 1rem; padding: 1.125rem 0.25rem 0.125rem;
+    font-family: var(--font-read); font-size: 1.4375rem; font-weight: 500; letter-spacing: -0.012em; line-height: 1.2;
+  }
+  .section-eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--hairline-strong); }
+  .page-title { margin: 0; font-family: var(--font-read); font-size: 2.375rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.08; }
   .page-sub { margin: 0.375rem 0 0; color: var(--ink-soft); font-size: 1rem; }
   .note { font-size: 0.78125rem; color: var(--ink-soft); line-height: 1.45; }
 
@@ -330,7 +337,7 @@
   .qi-head { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
   .qi-num {
     flex: none; display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%;
-    background: var(--accent-wash); color: var(--accent); font-size: 0.75rem; font-weight: 700; transform: translateY(-0.0625rem);
+    background: var(--inner-2); color: var(--ink-soft); font-size: 0.75rem; font-weight: 700; transform: translateY(-0.0625rem);
   }
   .qi-head .dur { margin-left: auto; color: var(--ink-soft); font-size: 0.78125rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .qi-cue { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.5; margin-top: 0.25rem; padding-left: 1.875rem; }
@@ -422,10 +429,10 @@
   .auth-card { width: 100%; max-width: 22.5rem; padding: 2.25rem 1.75rem 1.75rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
   .app-mark {
     display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.125rem; margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), var(--shadow-md);
+    background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), var(--shadow-md);
   }
   .app-mark svg { width: 2.25rem; height: 2.25rem; }
-  .auth-card h1 { margin: 0.25rem 0 0; font-size: 1.75rem; font-weight: 750; letter-spacing: -0.028em; line-height: 1.1; }
+  .auth-card h1 { margin: 0.25rem 0 0; font-family: var(--font-read); font-size: 1.875rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
   .auth-card p { margin: 0.25rem 0 1rem; font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.5; }
   .auth-card button.btn.primary { width: 100%; min-height: 3rem; font-size: 1rem; }
 
@@ -462,6 +469,7 @@
   }
 </style>
 <link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="today-extras.css">
 </head>
 <body data-tab="today">
 
@@ -795,7 +803,7 @@
 
   // ==================== Appearance: Auto / Light / Dark ====================
   var THEME_KEY = "morning-ledger-theme-v1";
-  var THEME_COLORS = { light: "#eef0f6", dark: "#0b0c12" };
+  var THEME_COLORS = { light: "#f5f1ea", dark: "#171311" };
   var reduceMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   var themeFadeTimer = null;
   function applyTheme(mode, animate) {
@@ -1155,12 +1163,124 @@
     wireContentHead(tile, "stretch");
   })();
 
+  // ---- French story of the day: data/french-stories.json, one story a day with a short quiz ----
+  // The file is optional. If it is missing or malformed, the French tile shows what it had before.
+  // Finishing the quiz records today's tasks._story = { id, s: score, t: total, at: ms } ("_" keys are
+  // never counted as habits) and ticks French, the same as finishing a French lesson.
+  function strOK(v) { return typeof v === "string" && v.trim().length > 0; }
+  function escAttr(s) { return esc(s).replace(/"/g, "&quot;"); }
+  function cleanStories(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (s) {
+      return s && strOK(s.id) && strOK(s.title) && Array.isArray(s.paragraphs) && s.paragraphs.some(strOK);
+    }).map(function (s) {
+      var src = s.source && typeof s.source === "object" && strOK(s.source.url) && /^https?:\/\//i.test(s.source.url) ? s.source : null;
+      return {
+        id: s.id, title: s.title, when: strOK(s.when) ? s.when : "",
+        paragraphs: s.paragraphs.filter(strOK),
+        glossary: Array.isArray(s.glossary) ? s.glossary.filter(function (g) { return Array.isArray(g) && strOK(g[0]) && strOK(g[1]); }) : [],
+        quiz: Array.isArray(s.quiz) ? s.quiz : [],
+        source: src ? { name: strOK(src.name) ? src.name : "", url: src.url } : null
+      };
+    });
+  }
+  // Stable all day. Stories go round in a fixed shuffled order (by id), so each one comes up once
+  // before any repeats, whatever order the file is in.
+  function pickStory(stories) {
+    var pinKey = "fr-story:" + key;
+    for (var i = 0; i < stories.length; i++) if (stories[i].id === idxStore[pinKey]) return stories[i];
+    var order = stories.slice().sort(function (a, b) { return dayHash("story:" + a.id) - dayHash("story:" + b.id) || (a.id < b.id ? -1 : 1); });
+    var dayNum = Math.round(Date.UTC(+key.slice(0, 4), +key.slice(5, 7) - 1, +key.slice(8, 10)) / 864e5);
+    var s = order[dayNum % order.length];
+    idxStore[pinKey] = s.id;
+    saveJSON(IDX_KEY, idxStore);
+    return s;
+  }
+  function mountFrenchStory(slot, onShown) {
+    fetch("data/french-stories.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("stories " + r.status); return r.json(); })
+      .then(function (list) {
+        var stories = cleanStories(list);
+        if (!stories.length) return;
+        renderStory(slot, pickStory(stories));
+        slot.hidden = false;
+        onShown();
+      })
+      .catch(function () {});
+  }
+  function renderStory(slot, s) {
+    var L = window.Learn && Learn.quiz ? Learn : null;
+    var fmt = L ? L.fmt : function (t) { return esc(String(t).replace(/\*/g, "")); };
+    var html = '<div class="fs-eyebrow"><span>Story of the day</span>' + (s.when ? '<span>' + esc(s.when) + '</span>' : '') + '</div>' +
+      '<h3 class="fs-title" lang="fr">' + fmt(s.title) + '</h3>';
+    var listenAll = L ? L.listenHTML("Listen") : "";
+    if (listenAll) html += '<div class="fs-tools">' + listenAll + '</div>';
+    html += '<div class="fs-body" lang="fr">' + s.paragraphs.map(function (p, i) {
+      return '<div class="fs-para" data-p="' + i + '"><p>' + fmt(p) + '</p>' + (L ? L.listenHTML("") : "") + '</div>';
+    }).join("") + '</div>';
+    if (s.glossary.length) {
+      html += '<details class="fs-fold"><summary>Glossary · ' + s.glossary.length + (s.glossary.length === 1 ? ' expression' : ' expressions') + '</summary>' +
+        '<dl class="fs-gloss">' + s.glossary.map(function (g) {
+          return '<div class="fs-term"><dt lang="fr">' + fmt(g[0]) + '</dt><dd>' + fmt(g[1]) + '</dd></div>';
+        }).join("") + '</dl></details>';
+    }
+    if (L && s.quiz.length) html += '<div class="fs-quiz"></div>';
+    if (s.source) {
+      html += '<div class="fs-source"><a class="btn-link" href="' + escAttr(s.source.url) + '" target="_blank" rel="noopener">Read the original ↗</a>' +
+        (s.source.name ? '<span class="note">' + esc(s.source.name) + '</span>' : '') + '</div>';
+    }
+    slot.innerHTML = html;
+
+    // Listening: the whole story reads paragraph by paragraph and marks the one being read.
+    function mark(k) {
+      slot.querySelectorAll(".fs-para").forEach(function (p, i) { p.classList.toggle("is-reading", i === k); });
+    }
+    slot.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".ln-listen") : null;
+      if (!btn || !L) return;
+      var para = btn.closest(".fs-para");
+      if (para) {
+        var n = +para.getAttribute("data-p");
+        L.say(s.paragraphs[n], "fr-FR", btn, function (k) { mark(k === -1 ? -1 : n); });
+      } else L.say(s.paragraphs, "fr-FR", btn, mark);
+    });
+
+    var quizEl = slot.querySelector(".fs-quiz");
+    if (!quizEl) return;
+    function done() { var r = todayState._story; return r && typeof r === "object" && r.id === s.id ? r : null; }
+    function paintCTA(justFinished) {
+      var r = done();
+      var n = s.quiz.length;
+      quizEl.innerHTML = '<div class="fs-cta' + (justFinished ? ' is-result' : '') + '"><div class="fs-cta-text">' + (r
+        ? '<strong>' + (justFinished ? (r.s === r.t ? "Parfait." : r.s / r.t >= 0.5 ? "Bien joué." : "Worth another read.") + ' ' : 'Quiz done · ') + r.s + ' of ' + r.t + '</strong>' +
+          '<span>' + (justFinished ? "French is ticked for today." : "Fancy another go?") + '</span>'
+        : '<strong>Quick quiz</strong><span>' + n + (n === 1 ? ' question' : ' questions') + ' on the story. Finishing it ticks French.</span>') +
+        '</div><button type="button" class="btn' + (r ? '' : ' primary') + '" data-fs="quiz">' + (r ? "Retake" : "Start quiz") + '</button></div>';
+      quizEl.querySelector('[data-fs="quiz"]').addEventListener("click", start);
+    }
+    function start() {
+      quizEl.innerHTML = '<div class="fs-quiz-host"></div>';
+      var ok = L.quiz(quizEl.firstChild, s.quiz, {
+        onDone: function (score, total) {
+          todayState._story = { id: s.id, s: score, t: total, at: Date.now() };
+          persistDay(key);
+          paintCTA(true);
+          try { quizEl.scrollIntoView({ block: "nearest", behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); } catch (e) {}
+          // A beat to see the score before the tile folds away into Completed.
+          if (!todayState.french) setTimeout(function () { setTaskDone("french", true); }, 1600);
+        }
+      });
+      if (!ok) quizEl.innerHTML = '<p class="note">This story’s quiz couldn’t be read.</p>';
+    }
+    paintCTA(false);
+  }
+
   // ---- French tile ----
   (function () {
     var f = FRENCH[frIdx];
     var tile = document.getElementById("tile-french");
     var hasVoice = typeof window.speechSynthesis !== "undefined";
-    var html = contentHead("french") + '<div class="content-body"><div class="fr-course" hidden></div><div class="fr-daily">';
+    var html = contentHead("french") + '<div class="content-body"><section class="fs" hidden aria-label="French story of the day"></section><div class="fr-course" hidden></div><div class="fr-daily">';
     html += '<div class="fr-title">' + esc(f.title) + '<span class="fr-level">' + esc(f.level) + '</span></div>';
     html += '<div class="fr-text">' + esc(f.fr) + '</div>';
     html += '<div class="fr-grammar">' + f.grammar + '</div>';
@@ -1176,12 +1296,10 @@
     tile.innerHTML = html;
     wireContentHead(tile, "french");
 
-    // When the French course loads, its next lesson leads the tile and today's short read folds
-    // underneath it. If the course doesn't load, the tile stays exactly as above.
-    mountFrenchCourse = function () {
-      var slot = tile.querySelector(".fr-course");
-      if (!window.Learn || !Learn.mountNextLesson(slot, "french-b1-b2")) return;
-      slot.hidden = false;
+    // Today's story (data/french-stories.json) leads the tile, then the French course's next lesson;
+    // once either has loaded, today's short read folds underneath. If neither loads, the tile stays
+    // exactly as above.
+    function foldDaily() {
       var daily = tile.querySelector(".fr-daily");
       if (daily.parentNode.tagName === "DETAILS") return;
       var more = document.createElement("details");
@@ -1189,7 +1307,14 @@
       more.innerHTML = '<summary>Today’s short read · ' + esc(f.title) + '</summary>';
       daily.parentNode.insertBefore(more, daily);
       more.appendChild(daily);
+    }
+    mountFrenchCourse = function () {
+      var slot = tile.querySelector(".fr-course");
+      if (!window.Learn || !Learn.mountNextLesson(slot, "french-b1-b2")) return;
+      slot.hidden = false;
+      foldDaily();
     };
+    mountFrenchStory(tile.querySelector(".fs"), foldDaily);
 
     var speakBtn = tile.querySelector('[data-act="speak"]');
     if (speakBtn) {
@@ -1209,6 +1334,96 @@
     });
   })();
 
+  // ---- Daily crossword, played in the page ----
+  // Stan Newman's Daily Crossword is the puzzle Dictionary.com runs. Dictionary.com's page frames it from
+  // its puzzle partner Arkadium, and that player is served with "Content-Security-Policy: frame-ancestors *"
+  // and "X-Frame-Options: ALLOWALL", so it can be framed here too (Dictionary.com's own page, the NYT and
+  // Apple News all refuse framing). It loads only when asked for, because it opens with a video ad. Wide
+  // tiles play it inline with a full-screen button; narrow screens open it in a full-screen sheet. Closing
+  // keeps the game alive, so "Resume puzzle" picks up where you left off.
+  var XW_PAGE = "https://www.dictionary.com/games/crossword";
+  var XW_EMBED = "https://dictionary.arkadiumarena.com/arenaapi/game/stans-daily-crossword/html5";
+  var XW_ICON = {
+    open: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5h4v4M15.5 4.5 9 11M8.5 5.5h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    full: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 8V4.5H8M12 4.5h3.5V8M15.5 12v3.5H12M8 15.5H4.5V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    close: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  function wireDailyCrossword(tile) {
+    var playBtn = tile.querySelector('[data-xw="play"]');
+    var inlineHost = tile.querySelector(".xw-inline");
+    var pageRoot = document.getElementById("pageRoot");
+    var frameEl = null, sheet = null, where = null;
+    var canFull = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    function isFull() { return !!frameEl && (document.fullscreenElement || document.webkitFullscreenElement) === frameEl; }
+    function exitFull() { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+
+    function build(mode) {
+      where = mode;
+      frameEl = document.createElement("div");
+      frameEl.className = "xw-frame";
+      frameEl.innerHTML = '<div class="xw-bar"><span class="xw-bar-title">Stan’s Daily Crossword</span>' +
+        '<button type="button" class="xw-bar-btn xw-done" data-xw="done">Mark done</button>' +
+        '<a class="xw-bar-btn" href="' + XW_PAGE + '" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">' + XW_ICON.open + '</a>' +
+        (mode === "inline" && canFull ? '<button type="button" class="xw-bar-btn" data-xw="full" aria-label="Full screen" title="Full screen">' + XW_ICON.full + '</button>' : '') +
+        '<button type="button" class="xw-bar-btn" data-xw="close" aria-label="Close the puzzle" title="Close">' + XW_ICON.close + '</button></div>' +
+        '<iframe class="xw-iframe" src="' + XW_EMBED + '" title="Stan Newman’s Daily Crossword" allow="fullscreen" ' +
+        'sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>';
+      if (mode === "sheet") {
+        sheet = document.createElement("div");
+        sheet.className = "xw-sheet";
+        sheet.setAttribute("role", "dialog");
+        sheet.setAttribute("aria-modal", "true");
+        sheet.setAttribute("aria-label", "Daily crossword");
+        sheet.hidden = true;
+        sheet.appendChild(frameEl);
+        document.body.appendChild(sheet);
+        sheet.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      } else inlineHost.appendChild(frameEl);
+      frameEl.querySelector('[data-xw="close"]').addEventListener("click", close);
+      frameEl.querySelector('[data-xw="done"]').addEventListener("click", function () { close(); setTaskDone("crossword", true); });
+      var full = frameEl.querySelector('[data-xw="full"]');
+      if (full) full.addEventListener("click", function () {
+        if (isFull()) { exitFull(); return; }
+        try { (frameEl.requestFullscreen || frameEl.webkitRequestFullscreen).call(frameEl); } catch (e) {}
+      });
+    }
+    // Phones get the sheet. Wider screens play in the tile, which takes the full row while the puzzle is open.
+    function open() {
+      if (!frameEl) build(window.innerWidth >= 600 ? "inline" : "sheet");
+      if (where === "sheet") {
+        sheet.hidden = false;
+        document.documentElement.classList.add("xw-lock");
+        pageRoot.inert = true;
+        try { frameEl.querySelector('[data-xw="close"]').focus({ preventScroll: true }); } catch (e) {}
+      } else {
+        flipLayout(function () {
+          tile.classList.add("xw-playing");
+          inlineHost.hidden = false;
+          playBtn.hidden = true;
+        });
+        setTimeout(function () {
+          try { frameEl.scrollIntoView({ block: "nearest", behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); } catch (e) {}
+        }, reduceMotionMQ.matches ? 0 : 420);
+      }
+    }
+    function close() {
+      if (!frameEl) return;
+      exitFull();
+      if (where === "sheet") {
+        sheet.hidden = true;
+        document.documentElement.classList.remove("xw-lock");
+        pageRoot.inert = false;
+      } else flipLayout(function () {
+        inlineHost.hidden = true;
+        tile.classList.remove("xw-playing");
+      });
+      playBtn.hidden = false;
+      playBtn.textContent = "Resume puzzle";
+      try { playBtn.focus({ preventScroll: true }); } catch (e) {}
+    }
+    playBtn.addEventListener("click", open);
+  }
+
   // ---- Crossword tile ----
   (function () {
     var puz = pickCrosswordSeeded(key);
@@ -1224,9 +1439,12 @@
     var numberAt = { "0,1": 1, "0,2": 2, "2,1": 3, "4,1": 4 };
 
     var html = contentHead("crossword") + '<div class="content-body">';
-    html += '<div class="xw-link-card"><div><div class="xw-lc-title">Today’s full crossword</div><div class="xw-lc-sub">Dictionary.com — Mini, Easy &amp; Sunday puzzles</div></div>' +
-      '<a class="btn-link" href="https://www.dictionary.com/games/crossword" target="_blank" rel="noopener">Play ↗</a></div>';
-    html += '<div class="tile-label" style="margin-top:2px;">Or a quick warm-up here</div>';
+    html += '<div class="xw-daily"><div class="xw-daily-title">Today’s Daily Crossword</div>' +
+      '<div class="xw-daily-sub">Stan Newman’s puzzle, the one Dictionary.com runs. New every day; a short ad plays before it starts.</div>' +
+      '<div class="xw-daily-actions"><button class="btn primary" type="button" data-xw="play">Play here</button>' +
+      '<a class="btn-link" href="' + XW_PAGE + '" target="_blank" rel="noopener">Open in new tab ↗</a></div>' +
+      '<div class="xw-inline" hidden></div></div>';
+    html += '<details class="xw-mini"><summary>Quick 5×5 warm-up</summary><div class="xw-mini-body">';
     html += '<div class="xw-row"><div class="xw-grid">';
     for (var r = 0; r < 5; r++) {
       for (var c = 0; c < 5; c++) {
@@ -1246,9 +1464,10 @@
       html += '<div>' + n + '. ' + esc(a.clue) + '</div>';
     });
     html += '<b>Down</b><div>2. ' + esc(puz.down.clue) + '</div></div></div>';
-    html += '<div class="xw-actions"><button class="btn" data-act="check">Check</button><button class="btn" data-act="reveal">Reveal</button><span class="xw-status" data-status></span></div></div>';
+    html += '<div class="xw-actions"><button class="btn" data-act="check">Check</button><button class="btn" data-act="reveal">Reveal</button><span class="xw-status" data-status></span></div></div></details></div>';
     tile.innerHTML = html;
     wireContentHead(tile, "crossword");
+    wireDailyCrossword(tile);
 
     var inputs = tile.querySelectorAll(".xw-cell input");
     inputs.forEach(function (inp) {

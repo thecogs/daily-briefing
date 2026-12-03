@@ -28,8 +28,8 @@ Three tabs: **Today**, **Learn** and **History**.
 - **Strength training** and **Cardio** (hike, run or 10k steps): plain check-offs.
 - **Read a poem**: a real, different poem fetched live every day from [PoetryDB](https://poetrydb.org) (public domain).
 - **Pray**: a daily passage from the Douay-Rheims Bible, with a link to the [day's Mass readings](https://bible.usccb.org/daily-bible-reading).
-- **20 min of French**: the next lesson of the French course, with the older rotating short reads folded underneath.
-- **Crossword**: a new mini crossword generated every day, plus a link to a full-size daily crossword.
+- **20 min of French**: a French story of the day from `data/french-stories.json` (listen to it, open the glossary, take the short quiz, read the original), then the next lesson of the French course, with the older rotating short reads folded underneath. Finishing the story quiz or a French lesson ticks the habit.
+- **Crossword**: Stan Newman's Daily Crossword (the one Dictionary.com runs), playable inside the tile on wider screens and in a full-screen sheet on phones, with an "Open in new tab" fallback; plus a quick 5×5 warm-up generated every day.
 - **Morning stretch**: Baduanjin, the "Eight Pieces of Brocade" qigong set.
 - **Learn something new**: a shuffleable fact tile; finishing any lesson ticks this habit.
 
@@ -66,11 +66,13 @@ The first time a device with existing local history signs in, that history is im
 
 ## Why some things link out instead of embedding
 
-This was originally built as a Claude Artifact, which sandboxes the page and blocks nearly all outbound network requests and embeds. Moving it to a plain static page (this repo) lifted that restriction — which is what makes the live poem fetch and Supabase sync possible at all. Two things are still out of reach for a different reason: Poetry Foundation blocks cross-site fetching from any origin (no CORS headers, and it sits behind a bot challenge), and Dictionary.com's crossword blocks being framed by any other site. None of that is fixable from the client side without those sites' cooperation, so those two link out instead of mirroring the content — everything else that reads "fetched live" (the poem, via PoetryDB) actually is.
+This was originally built as a Claude Artifact, which sandboxes the page and blocks nearly all outbound network requests and embeds. Moving it to a plain static page (this repo) lifted that restriction — which is what makes the live poem fetch and Supabase sync possible at all. Poetry Foundation is still out of reach for a different reason: it blocks cross-site fetching from any origin (no CORS headers, and it sits behind a bot challenge), so it links out instead of mirroring the content — everything else that reads "fetched live" (the poem, via PoetryDB) actually is.
+
+The crossword is the one embed that works. Dictionary.com's own page refuses framing (`X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`), but the puzzle on it is an iframe from its puzzle partner Arkadium (`dictionary.arkadiumarena.com/arenaapi/game/stans-daily-crossword/html5`), which is served with `Content-Security-Policy: frame-ancestors *` and `X-Frame-Options: ALLOWALL`. The tile frames that player directly, only when you press Play (it opens with a video ad). The New York Times (`X-Frame-Options: DENY`, and the full daily puzzle needs a subscription) and Apple News (`X-Frame-Options: DENY`, and its puzzles exist only inside the Apple News app, with no web player) can't be embedded.
 
 ## Data and storage
 
-Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). Learning progress rides in the same `tasks` column under keys that start with `_` (`_learn` for finished lessons and scores, `_review` for cleared review questions), so it needed no schema change. `localStorage` plays a supporting role: it's an offline cache written alongside every sync, and it's the source for the one-time import into Supabase on a device's first sign-in.
+Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). Learning progress rides in the same `tasks` column under keys that start with `_` (`_learn` for finished lessons and scores, `_review` for cleared review questions, `_story` for the day's French story quiz), so it needed no schema change. `localStorage` plays a supporting role: it's an offline cache written alongside every sync, and it's the source for the one-time import into Supabase on a device's first sign-in.
 
 | Key | What it holds |
 |---|---|
@@ -107,6 +109,8 @@ git push
 - Scripture: the Douay-Rheims Bible, Challoner revision, public domain, copied from Project Gutenberg ebook 8300.
 - Poetry and Scripture courses: public-domain texts, each listed with its source in the course's `sources` and shown at the foot of the course page.
 - Other courses, the fun facts, the short French reads, the qigong descriptions and the crossword word bank: written for this project.
+- French stories of the day: short French texts written for this project about real news stories, each linking to the original report.
+- The daily crossword: Stan Newman's Daily Crossword, played in Arkadium's own player (their content, ads and terms), not copied here.
 
 ## License
 

@@ -6,6 +6,7 @@
  *   Learn.show(parts | null)         on every route change: the path after "#learn/" as an array, or null when leaving
  *   Learn.mountNextLesson(el, id)    paint a course's next lesson into el (kept fresh); false if that course isn't loaded
  *   Learn.historyHTML(dayTasks)      the lessons finished on one day, as HTML for the History tab ("" if none)
+ *   Learn.fmt / listenHTML / say / stopSpeech / quiz   shared pieces for Today's French story (see the bottom)
  *
  * Progress lives inside each day's tasks object so it syncs through the app's existing persistDay path:
  *   store[day]._learn["<course>/<lesson>"] = { s: score, t: total, m: [missed question indexes], at: ms, b?: best earlier that day }
@@ -377,24 +378,45 @@
     if (label) label.textContent = on ? "Stop" : "Listen";
   }
   function speak(i, btn) {
-    var ss = window.speechSynthesis, item = sayList[i];
-    if (!ss || !item) return;
-    if (speaking && speaking.btn === btn) { ss.cancel(); setSpeaking(btn, false); speaking = null; return; }
+    var item = sayList[i];
+    if (item) sayText(item.text, item.lang, btn);
+  }
+  // Reads text aloud; pressing the same button again stops it. An array is read as one utterance per
+  // part (long passages in one utterance can be cut off), and onPart(k) reports which part is playing
+  // (-1 when it stops).
+  function sayText(text, lang, btn, onPart) {
+    var ss = window.speechSynthesis;
+    if (!ss) return;
+    if (speaking && speaking.btn === btn) { stopSpeech(); return; }
     stopSpeech();
+    var parts = (Array.isArray(text) ? text : [text]).filter(str).map(plain);
+    if (!parts.length) return;
+    var token = speaking = { btn: btn, onPart: onPart };
+    function finish() {
+      if (speaking !== token) return;
+      speaking = null;
+      setSpeaking(btn, false);
+      if (onPart) onPart(-1);
+    }
     try {
-      var u = new SpeechSynthesisUtterance(plain(item.text));
-      u.lang = item.lang;
-      u.rate = 0.92;
-      var v = voiceFor(item.lang);
-      if (v) u.voice = v;
-      var token = speaking = { btn: btn };
+      var v = voiceFor(lang);
       setSpeaking(btn, true);
-      u.onend = u.onerror = function () { setSpeaking(btn, false); if (speaking === token) speaking = null; };
-      ss.speak(u);
-    } catch (e) { setSpeaking(btn, false); speaking = null; }
+      parts.forEach(function (t, k) {
+        var u = new SpeechSynthesisUtterance(t);
+        u.lang = lang;
+        u.rate = 0.92;
+        if (v) u.voice = v;
+        u.onstart = function () { if (speaking === token && onPart) onPart(k); };
+        u.onerror = finish;
+        if (k === parts.length - 1) u.onend = finish;
+        ss.speak(u);
+      });
+    } catch (e) { finish(); }
   }
   function stopSpeech() {
-    if (speaking) { setSpeaking(speaking.btn, false); speaking = null; }
+    var was = speaking;
+    speaking = null;
+    if (was) { setSpeaking(was.btn, false); if (was.onPart) was.onPart(-1); }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   }
   function listenBtn(text, lang, compact) {
@@ -1082,6 +1104,33 @@
       paintMount(m);
       return true;
     },
-    historyHTML: function (day) { return opts ? historyHTML(day) : ""; }
+    historyHTML: function (day) { return opts ? historyHTML(day) : ""; },
+
+    // Shared pieces for content outside the Learn tab (the French story on Today). None needs init.
+    // Learn.fmt(s)                         escape text and render its **bold** / *italic*
+    fmt: fmt,
+    // Learn.listenHTML(label | "")         a listen button (icon only when label is empty) to pass to say()
+    listenHTML: function (label) {
+      if (!window.speechSynthesis) return "";
+      return '<button type="button" class="ln-listen' + (label ? "" : " compact") + '" aria-pressed="false"' + (label ? "" : ' aria-label="Listen"') +
+        '><span class="ln-say-icon">' + ICON.speaker + '</span>' + (label ? '<span class="ln-say-label">' + esc(label) + '</span>' : "") + '</button>';
+    },
+    // Learn.say(text | [parts], lang, btn, onPart?)   toggle reading aloud from that button
+    say: sayText,
+    stopSpeech: stopSpeech,
+    // Learn.quiz(host, questions, { onDone(score, total, missed) })   run a quiz in the course
+    // question format inside host with the lesson quiz runner; false if no question is usable
+    quiz: function (host, questions, cfg) {
+      var qs = (Array.isArray(questions) ? questions : []).map(cleanQuestion).filter(Boolean);
+      if (!host || !qs.length) return false;
+      runQuiz(host, qs.map(function (q) { return { q: q }; }), {
+        onDone: function (results) {
+          var score = results.filter(function (r) { return r.ok; }).length;
+          var missed = results.filter(function (r) { return !r.ok; }).map(function (r) { return r.item.q.i; });
+          if (cfg && cfg.onDone) cfg.onDone(score, results.length, missed);
+        }
+      });
+      return true;
+    }
   };
 })();

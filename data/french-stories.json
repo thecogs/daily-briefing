@@ -1,0 +1,810 @@
+[
+  {
+    "id": "le-coq-maurice",
+    "title": "Maurice, le coq qui a gagné le droit de chanter",
+    "when": "septembre 2019",
+    "paragraphs": [
+      "Sur l'île d'Oléron, un coq nommé Maurice est devenu une véritable star nationale. Son crime ? Chanter le matin, comme tous les coqs du monde. Ses voisins, un couple originaire de la Haute-Vienne, affirmaient pourtant que son cocorico les réveillait dès 4 heures. En 2017, ils ont donc porté plainte pour nuisances sonores et ont demandé qu'on éloigne l'animal ou qu'on le fasse taire.",
+      "Sa propriétaire, Corinne Fesseau, avait bien essayé de le calmer : elle entourait même son poulailler de draps noirs pour lui faire croire que le jour ne s'était pas encore levé. Peine perdue. L'affaire a vite pris une ampleur inattendue : quelque 140 000 personnes l'ont soutenu par une pétition ou des t-shirts à son effigie, et lors de l'audience, en juillet, un comité de soutien composé de coqs et de poules a fait le déplacement.",
+      "Le 5 septembre 2019, le tribunal de Rochefort a tranché : Maurice pourra continuer à chanter. Les plaignants ont été condamnés à verser 1 000 euros de dommages et intérêts à sa propriétaire. À la sortie, celle-ci a poussé un « cocorico » triomphal. Bref, à la campagne, il faudra s'y faire : les coqs chantent."
+    ],
+    "glossary": [
+      ["porter plainte", "to file a complaint"],
+      ["les nuisances sonores", "noise pollution, noise nuisance"],
+      ["faire taire", "to silence, to shut (someone) up"],
+      ["Peine perdue.", "It was no use. / Wasted effort."],
+      ["faire le déplacement", "to make the trip, to turn up"],
+      ["trancher", "to settle, to rule (on a dispute)"],
+      ["les dommages et intérêts", "damages (compensation ordered by a court)"],
+      ["il faudra s'y faire", "people will have to get used to it"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Que reprochaient les voisins à Maurice ?", "options": ["De picorer les fleurs de leur jardin", "De chanter trop tôt le matin", "De s'échapper sans cesse de son poulailler", "De faire peur à leur chat"], "answer": 1, "explain": "Ils affirmaient que son cocorico les réveillait dès 4 heures du matin (they claimed his crowing woke them at 4 a.m.)." },
+      { "type": "mcq", "q": "Comment la propriétaire a-t-elle essayé de faire taire Maurice ?", "options": ["En entourant son poulailler de draps noirs", "En l'emmenant chez le vétérinaire", "En le faisant dormir dans la maison"], "answer": 0, "explain": "Elle voulait lui faire croire que le jour ne s'était pas encore levé, mais ce fut « peine perdue » (it didn't work)." },
+      { "type": "mcq", "q": "Qu'a décidé le tribunal de Rochefort ?", "options": ["Maurice doit déménager loin des voisins", "Maurice doit se taire avant 7 heures", "Maurice peut continuer à chanter, et les voisins doivent payer 1 000 euros"], "answer": 2, "explain": "Le tribunal a donné raison à la propriétaire : Maurice reste et chante, et les plaignants versent des dommages et intérêts." },
+      { "type": "fill", "q": "En 2017, les voisins ont ___ plainte contre la propriétaire du coq.", "answers": ["porté"], "explain": "On dit « porter plainte » (to file a complaint). Au passé composé : ils ont porté plainte." }
+    ],
+    "source": { "name": "ABC News (Australia), with AFP and AP", "url": "https://www.abc.net.au/news/2019-09-06/maurice-the-rooster-court-battle-oleron-france/11484230" }
+  },
+  {
+    "id": "jonathan-la-tortue",
+    "title": "Jonathan souffle ses 190 bougies",
+    "when": "décembre 2022",
+    "paragraphs": [
+      "Il n'a pas d'acte de naissance, mais il a sans doute vu passer près de deux siècles d'histoire. Jonathan, une tortue géante des Seychelles, vit à Sainte-Hélène, un territoire britannique perdu au milieu de l'Atlantique Sud. En décembre 2022, l'île a célébré ses 190 ans, ce qui fait de lui le plus vieil animal terrestre vivant au monde.",
+      "On estime qu'il est né vers 1832. Il est arrivé des Seychelles en 1882, offert à un homme qui allait plus tard devenir gouverneur de l'île. D'ailleurs, selon le responsable du tourisme local, Jonathan pourrait même avoir 200 ans ! Le *Guinness des records* le considère aussi comme la plus vieille tortue de tous les temps.",
+      "Pour l'occasion, la résidence du gouverneur, où il a passé l'essentiel de sa vie, a ouvert ses portes aux visiteurs pendant trois jours, et des timbres commémoratifs ont été émis. Certes, l'âge l'a rendu aveugle et il a perdu l'odorat, mais son ouïe reste excellente. Quand il fait doux, il se prélasse au soleil ; quand il fait froid, il préfère s'enfouir dans l'herbe coupée. Une sagesse qu'on aurait tort de critiquer."
+    ],
+    "glossary": [
+      ["souffler ses bougies", "to blow out one's candles (to celebrate a birthday)"],
+      ["un acte de naissance", "a birth certificate"],
+      ["perdu au milieu de", "isolated in the middle of"],
+      ["ouvrir ses portes", "to open its doors (to the public)"],
+      ["l'odorat", "the sense of smell"],
+      ["l'ouïe", "hearing"],
+      ["se prélasser", "to lounge, to bask"],
+      ["s'enfouir", "to bury oneself, to burrow"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Où vit Jonathan aujourd'hui ?", "options": ["Aux Seychelles", "Dans un zoo de Londres", "Sur l'île de Sainte-Hélène"], "answer": 2, "explain": "Il vient des Seychelles, mais il vit à Sainte-Hélène depuis 1882, dans la résidence du gouverneur." },
+      { "type": "mcq", "q": "Pourquoi ne connaît-on pas son âge exact ?", "options": ["Parce qu'aucun document n'indique sa date de naissance", "Parce que les tortues changent de carapace", "Parce que le gouverneur a perdu son dossier", "Parce qu'il est arrivé sur l'île sans nom"], "answer": 0, "explain": "Il n'a pas d'« acte de naissance » (birth certificate) : on estime seulement qu'il est né vers 1832." },
+      { "type": "mcq", "q": "Lequel de ses sens fonctionne encore très bien ?", "options": ["La vue", "L'ouïe", "L'odorat"], "answer": 1, "explain": "Il est aveugle et a perdu l'odorat, mais son ouïe (hearing) reste excellente." },
+      { "type": "fill", "q": "Quand il fait doux, Jonathan se ___ au soleil.", "answers": ["prélasse"], "explain": "Se prélasser = to bask, to lounge. C'est un verbe pronominal du premier groupe : il se prélasse." }
+    ],
+    "source": { "name": "CNN", "url": "https://www.cnn.com/2022/12/03/world/seychelles-tortoise-st-helena-jonathan-190-birthday-intl-hnk/index.html" }
+  },
+  {
+    "id": "fromage-hip-hop",
+    "title": "Le fromage suisse préfère le hip-hop",
+    "when": "mars 2019",
+    "paragraphs": [
+      "Peut-on améliorer un fromage en lui faisant écouter de la musique ? C'est la question, à moitié sérieuse, qu'a voulu creuser Beat Wampfler, un vétérinaire suisse. Avec des étudiants de la Haute école des arts de Berne, il a lancé une expérience au nom savoureux : « Cheese in Surround Sound ».",
+      "Le principe était simple. Huit meules d'emmental ont mûri pendant huit mois, chacune exposée jour et nuit à un son différent : Mozart, Led Zeppelin, de la techno, le hip-hop du groupe A Tribe Called Quest ou de simples fréquences. Un échantillon de référence, en revanche, n'entendait rien du tout. Il fallait bien qu'on puisse comparer !",
+      "Le verdict est tombé en mars 2019, après une dégustation à l'aveugle et une analyse sensorielle : le fromage « hip-hop » était remarquablement fruité, en bouche comme au nez, et nettement différent des autres. « Les bactéries ont fait du bon travail », s'est réjoui le vétérinaire. Le professeur qui encadrait le projet a avoué avoir été dépassé par l'engouement : même des journalistes sud-africains l'ont contacté. Qui l'eût cru ?"
+    ],
+    "glossary": [
+      ["creuser (une question)", "to dig into, to explore (a question)"],
+      ["une meule", "a wheel (of cheese)"],
+      ["mûrir", "to ripen, to mature"],
+      ["un échantillon", "a sample"],
+      ["une dégustation à l'aveugle", "a blind tasting"],
+      ["en bouche comme au nez", "on the palate as well as on the nose"],
+      ["l'engouement", "craze, wild enthusiasm"],
+      ["Qui l'eût cru ?", "Who would have thought it? (literary subjunctive)"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qui a eu l'idée de cette expérience ?", "options": ["Un chef cuisinier de Berne", "Un vétérinaire", "Un groupe de rap suisse"], "answer": 1, "explain": "C'est Beat Wampfler, un vétérinaire, qui a lancé le projet avec des étudiants en art de Berne." },
+      { "type": "mcq", "q": "À quoi servait l'échantillon qui n'entendait rien ?", "options": ["À servir de point de comparaison", "À être mangé par les étudiants", "À tester l'humidité de la cave"], "answer": 0, "explain": "Un échantillon de référence permet de comparer : sans lui, impossible de savoir si la musique change quelque chose." },
+      { "type": "mcq", "q": "Qu'est-ce qui distinguait le fromage « hip-hop » ?", "options": ["Il était plus salé", "Il était plus dur", "Il était remarquablement fruité", "Il avait fondu plus vite"], "answer": 2, "explain": "L'analyse l'a trouvé « remarquablement fruité, en bouche comme au nez » (strikingly fruity in taste and smell)." },
+      { "type": "fill", "q": "Les jurés ont goûté les fromages sans savoir lequel était lequel : c'était une dégustation à ___.", "answers": ["l'aveugle", "l’aveugle", "aveugle"], "explain": "Une dégustation à l'aveugle = a blind tasting : on goûte sans connaître l'identité des produits." }
+    ],
+    "source": { "name": "SWI swissinfo.ch", "url": "https://www.swissinfo.ch/eng/society/sonochemistry_cheese-exposed-to-hip-hop-tastes-better-finds-swiss-experiment/44824418" }
+  },
+  {
+    "id": "rats-au-volant",
+    "title": "Des rats au volant pour quelques céréales",
+    "when": "octobre 2019",
+    "paragraphs": [
+      "Apprendre à conduire, c'est stressant ? Pas forcément pour un rat. En octobre 2019, une équipe de l'université de Richmond, aux États-Unis, a révélé qu'elle avait appris à des rongeurs à piloter de minuscules voitures. Le véhicule, une boîte en plastique couchée sur le côté et montée sur roues, avançait quand le rat, debout sur une plaque d'aluminium, appuyait sur une barre de cuivre. À l'arrivée, une récompense l'attendait : des Froot Loops, ces céréales colorées.",
+      "La chercheuse Kelly Lambert avait comparé deux groupes : des rats élevés dans un environnement « enrichi », avec jouets, échelles et balles, et d'autres logés dans une cage de laboratoire classique. Résultat : les premiers pilotaient bien mieux, tandis que les seconds ont, en quelque sorte, raté leur permis.",
+      "Mais la vraie découverte se cachait… dans leurs crottes. Les hormones qu'on y a mesurées suggèrent que maîtriser une tâche complexe renforce la résistance au stress. Selon la chercheuse, conduire donnerait aux rats un sentiment de contrôle sur leur environnement. De quoi ouvrir, peut-être, de nouvelles pistes contre la dépression chez l'humain."
+    ],
+    "glossary": [
+      ["au volant", "behind the wheel"],
+      ["un rongeur", "a rodent"],
+      ["piloter", "to drive, to steer"],
+      ["une récompense", "a reward"],
+      ["rater son permis", "to fail one's driving test"],
+      ["en quelque sorte", "so to speak, in a way"],
+      ["une crotte", "a dropping (animal poo)"],
+      ["une piste", "a lead, an avenue (of research)"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Comment le rat faisait-il avancer sa voiture ?", "options": ["En pédalant", "En appuyant sur une barre de cuivre", "En tirant sur une ficelle"], "answer": 1, "explain": "Debout sur une plaque d'aluminium, le rat appuyait sur une barre de cuivre, ce qui faisait tourner les roues." },
+      { "type": "mcq", "q": "Quels rats conduisaient le mieux ?", "options": ["Les plus âgés", "Ceux qui vivaient dans une cage classique", "Ceux qui avaient grandi avec des jouets et des échelles"], "answer": 2, "explain": "L'environnement « enrichi » (stimulating surroundings) a rendu ces rats bien plus doués au volant." },
+      { "type": "mcq", "q": "Où se cachait la « vraie découverte » de l'étude ?", "options": ["Dans les crottes des rats", "Dans des scanners de leur cerveau", "Dans la forme de leurs voitures"], "answer": 0, "explain": "Les hormones mesurées dans leurs crottes indiquaient une meilleure résistance au stress." },
+      { "type": "fill", "q": "Les rats de la cage classique ont, en quelque sorte, ___ leur permis.", "answers": ["raté"], "explain": "Rater son permis = to fail one's driving test (familier). Le contraire : réussir son permis." }
+    ],
+    "source": { "name": "CNN", "url": "https://www.cnn.com/2019/10/23/us/rats-drive-tiny-cars-trnd/index.html" }
+  },
+  {
+    "id": "bourdons-joueurs",
+    "title": "Les bourdons aiment jouer au ballon",
+    "when": "octobre 2022",
+    "paragraphs": [
+      "On les croyait uniquement occupés à butiner. Pourtant, les bourdons savent aussi s'amuser. C'est la conclusion d'une étude menée à l'université Queen Mary de Londres et publiée en octobre 2022 dans la revue *Animal Behaviour*.",
+      "Tout est parti d'un hasard. Lors d'une autre expérience, les chercheurs avaient appris à des bourdons à pousser des balles en échange d'une récompense sucrée. Or, certains insectes continuaient à les faire rouler même sans récompense ! Intriguée, l'équipe a conçu une nouvelle série de tests : 45 bourdons ont reçu de petites boules en bois, sans aucune récompense, alors qu'ils disposaient de nourriture à volonté.",
+      "Verdict : les bourdons jouent, et les plus jeunes jouent davantage. La technique est d'ailleurs assez comique. L'insecte saisit la boule avec ses six pattes, presque comme s'il lui faisait un câlin, puis recule en la faisant tourner. Bien qu'elle doive rester objective, la principale autrice de l'étude avoue ne pas pouvoir s'empêcher de trouver ça amusant. Qui le lui reprocherait ?"
+    ],
+    "glossary": [
+      ["butiner", "to gather nectar (of bees)"],
+      ["un bourdon", "a bumblebee"],
+      ["Tout est parti d'un hasard.", "It all started by chance."],
+      ["à volonté", "as much as one wants, unlimited"],
+      ["faire un câlin", "to give a hug, to cuddle"],
+      ["reculer", "to move backwards"],
+      ["s'empêcher de", "to stop oneself from"],
+      ["une autrice", "a (female) author"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Comment les chercheurs ont-ils découvert ce comportement ?", "options": ["Par hasard, pendant une autre expérience", "En observant des bourdons dans un parc", "Grâce à la vidéo d'un amateur"], "answer": 0, "explain": "Ils entraînaient des bourdons à pousser des balles contre une récompense sucrée, et certains continuaient sans rien recevoir." },
+      { "type": "mcq", "q": "Pourquoi peut-on parler de jeu ?", "options": ["Parce que les bourdons recevaient de l'eau sucrée à chaque fois", "Parce qu'ils faisaient rouler les boules sans aucune récompense", "Parce qu'ils se battaient pour les boules"], "answer": 1, "explain": "Ils avaient déjà de la nourriture à volonté : faire rouler les boules ne leur rapportait rien, sinon du plaisir." },
+      { "type": "mcq", "q": "Quels bourdons jouaient le plus ?", "options": ["Les plus âgés", "Les plus gros", "Les plus jeunes"], "answer": 2, "explain": "L'étude conclut que les plus jeunes jouent davantage (play more)." },
+      { "type": "mcq", "q": "Dans « Bien qu'elle doive rester objective », pourquoi le verbe est-il « doive » ?", "options": ["Parce que la phrase est au futur", "Parce que « bien que » est toujours suivi du subjonctif", "Parce que c'est un ordre"], "answer": 1, "explain": "« Bien que » (although) exige le subjonctif : elle doit → bien qu'elle doive." }
+    ],
+    "source": { "name": "CBC Radio (As It Happens)", "url": "https://www.cbc.ca/news/science/bumblebees-play-1.6639406" }
+  },
+  {
+    "id": "chevres-en-ville",
+    "title": "Des chèvres à la conquête d'une ville galloise",
+    "when": "mars 2020",
+    "paragraphs": [
+      "Fin mars 2020, quelques jours après le durcissement des restrictions au Royaume-Uni, les habitants de Llandudno, une station balnéaire du nord du pays de Galles, ont eu une drôle de surprise : plus d'une douzaine de chèvres sauvages déambulaient dans leurs rues désertes.",
+      "Ces chèvres du Cachemire vivent d'ordinaire sur le Great Orme, le promontoire qui domine la ville, et leurs ancêtres venaient du nord de l'Inde. Profitant du calme, elles sont descendues brouter l'herbe autour de l'église, les massifs de fleurs et les jardins des particuliers. Du côté d'un hôtel de la ville, on s'en est même félicité : il n'y avait plus ni voitures ni passants, et les bêtes leur ont épargné la corvée de tailler la haie !",
+      "Tout le monde n'était pas aussi surpris. Pour la police locale, alertée par un appel, ce n'était « pas si inhabituel » à Llandudno, d'autant que les chèvres rentrent généralement toutes seules. En revanche, une élue qui vit dans la région depuis 33 ans a assuré ne les avoir jamais vues descendre jusqu'en ville. Les photos et les vidéos, elles, ont vite circulé en ligne."
+    ],
+    "glossary": [
+      ["une station balnéaire", "a seaside resort"],
+      ["déambuler", "to wander, to stroll"],
+      ["brouter", "to graze"],
+      ["un massif de fleurs", "a flower bed"],
+      ["un particulier", "a private individual"],
+      ["épargner une corvée à quelqu'un", "to spare someone a chore"],
+      ["tailler une haie", "to trim a hedge"],
+      ["d'autant que", "especially since"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi les chèvres se sont-elles aventurées en ville ?", "options": ["Elles cherchaient de l'eau", "Les rues étaient calmes et vides", "Un fermier les avait relâchées"], "answer": 1, "explain": "Sans voitures ni passants, les chèvres ont profité du calme pour descendre brouter en ville." },
+      { "type": "mcq", "q": "Quel avantage les chèvres ont-elles apporté à un hôtel de la ville ?", "options": ["Les chèvres avaient taillé sa haie à sa place", "Les chèvres attiraient des clients", "Les chèvres gardaient son jardin la nuit"], "answer": 0, "explain": "En broutant, elles ont « épargné la corvée » (spared the chore) de tailler la haie." },
+      { "type": "mcq", "q": "Comment la police a-t-elle réagi ?", "options": ["Elle a capturé les chèvres", "Elle a fermé le centre-ville", "Elle a jugé la situation pas si inhabituelle"], "answer": 2, "explain": "Pour la police, ce n'était « pas si inhabituel », et les chèvres rentrent en général toutes seules." },
+      { "type": "fill", "q": "Les chèvres sont descendues ___ l'herbe des jardins.", "answers": ["brouter"], "explain": "Brouter = to graze. Après un verbe de mouvement comme « descendre », on met directement l'infinitif : descendre brouter." }
+    ],
+    "source": { "name": "CNN", "url": "https://www.cnn.com/2020/03/31/europe/wild-goats-wales-streets-lockdown-scli-gbr/index.html" }
+  },
+  {
+    "id": "evasion-inky-le-poulpe",
+    "title": "La grande évasion d'Inky le poulpe",
+    "when": "avril 2016",
+    "paragraphs": [
+      "Inky était l'un des pensionnaires de l'Aquarium national de Nouvelle-Zélande. Un pêcheur l'avait attrapé dans un casier à langoustes avant d'en faire don à l'aquarium en 2014. Mais un beau jour, son bassin était vide : le poulpe avait pris la poudre d'escampette.",
+      "Inky s'est faufilé par un petit espace en haut de son aquarium, puis il a glissé le long d'un tuyau d'évacuation qui débouchait sur la baie. Rien d'étonnant, selon le responsable de l'établissement : les poulpes sont de célèbres artistes de l'évasion, capables de comprimer leur corps mou pour passer par des ouvertures étonnamment petites.",
+      "Le responsable ne pense pas qu'Inky ait été malheureux ou qu'il se soit senti seul, puisque les poulpes sont des animaux solitaires. C'était simplement un garçon très curieux, qui voulait savoir ce qui se passait dehors. L'évasion datait en fait de quelques mois, mais l'histoire n'a fait le tour du monde qu'en avril 2016. Depuis, Inky nage probablement quelque part au large de l'île du Nord. Bon vent !"
+    ],
+    "glossary": [
+      ["un pensionnaire", "a resident (of an institution, zoo, aquarium)"],
+      ["un casier à langoustes", "a lobster pot (crayfish pot)"],
+      ["faire don de", "to donate"],
+      ["prendre la poudre d'escampette", "to run off, to scarper"],
+      ["se faufiler", "to squeeze through, to slip through"],
+      ["un tuyau d'évacuation", "a drainpipe"],
+      ["au large de", "off (the coast of)"],
+      ["Bon vent !", "Fair winds! / Good luck on your way!"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Comment Inky est-il arrivé à l'aquarium ?", "options": ["Il est né à l'aquarium", "Il a été acheté à un autre zoo", "Un pêcheur l'a attrapé puis l'a donné à l'aquarium"], "answer": 2, "explain": "Un pêcheur l'avait trouvé dans un casier à langoustes et en a fait don à l'aquarium en 2014." },
+      { "type": "mcq", "q": "Par où Inky s'est-il échappé ?", "options": ["Par une porte restée ouverte", "Par un tuyau qui débouchait sur la baie", "Dans le seau d'un soigneur"], "answer": 1, "explain": "Il est sorti par le haut de son aquarium, puis a glissé dans un tuyau d'évacuation jusqu'à la mer." },
+      { "type": "mcq", "q": "Selon le responsable, pourquoi Inky est-il parti ?", "options": ["Par curiosité", "Parce qu'il se sentait seul", "Parce qu'il avait faim", "Parce que l'eau était trop chaude"], "answer": 0, "explain": "C'était « un garçon très curieux » qui voulait voir ce qui se passait dehors ; les poulpes sont solitaires." },
+      { "type": "fill", "q": "Un beau jour, le poulpe a pris la poudre d'___.", "answers": ["escampette"], "explain": "Prendre la poudre d'escampette = to run off, to scarper (expression familière)." }
+    ],
+    "source": { "name": "CBS News", "url": "https://www.cbsnews.com/news/inky-the-octopus-escapes-from-new-zealand-aquarium-tank/" }
+  },
+  {
+    "id": "boaty-mcboatface",
+    "title": "Boaty McBoatface, le nom qui a fait chavirer le vote",
+    "when": "mai 2016",
+    "paragraphs": [
+      "Demander au public de baptiser un navire scientifique : l'idée semblait charmante. Le Conseil britannique de recherche sur l'environnement naturel a donc organisé un vote en ligne pour nommer son nouveau navire polaire, un bijou de 200 millions de livres. Les internautes, eux, ont choisi… « Boaty McBoatface », quelque chose comme « Bateau McTêtedebateau ».",
+      "Ce nom farfelu a écrasé la concurrence avec plus de 124 000 voix, soit plus du triple de son premier rival. Pourtant, en mai 2016, le gouvernement britannique a tranché autrement : le navire porterait le nom du célèbre naturaliste et présentateur de documentaires David Attenborough, qui allait fêter ses 90 ans. Cette proposition n'avait recueilli qu'un peu plus de 10 000 voix.",
+      "Les fans de Boaty n'ont toutefois pas tout perdu. Un sous-marin jaune télécommandé, embarqué à bord du navire, s'appellera Boaty McBoatface. Il ira recueillir des données et des échantillons dans les eaux les plus profondes de l'Arctique et de l'Antarctique. Comme quoi, la volonté populaire finit toujours par refaire surface… même sous l'eau."
+    ],
+    "glossary": [
+      ["chavirer", "to capsize (here: to upset, to throw off course)"],
+      ["baptiser", "to name, to christen (a ship)"],
+      ["un internaute", "an internet user"],
+      ["farfelu", "zany, crackpot"],
+      ["écraser la concurrence", "to crush the competition"],
+      ["recueillir des voix", "to win votes"],
+      ["télécommandé", "remote-controlled"],
+      ["comme quoi", "which goes to show"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Quel nom a recueilli le plus de voix ?", "options": ["Sir David Attenborough", "Polar Explorer", "Boaty McBoatface"], "answer": 2, "explain": "Boaty McBoatface a obtenu plus de 124 000 voix, plus du triple de son premier rival." },
+      { "type": "mcq", "q": "Quel nom le navire a-t-il finalement reçu ?", "options": ["Celui de David Attenborough", "Boaty McBoatface", "Celui du ministre des Sciences"], "answer": 0, "explain": "Le gouvernement a choisi d'honorer David Attenborough, qui allait fêter ses 90 ans." },
+      { "type": "mcq", "q": "Qu'est-ce qui s'appellera Boaty McBoatface ?", "options": ["La cantine du navire", "Un petit sous-marin jaune télécommandé", "Le chien de l'équipage"], "answer": 1, "explain": "Le nom a été donné à un sous-marin téléguidé qui explorera les eaux polaires les plus profondes." },
+      { "type": "fill", "q": "Avec plus de 124 000 voix, le nom a écrasé la ___.", "answers": ["concurrence"], "explain": "Écraser la concurrence = to crush the competition. « La concurrence » désigne l'ensemble des rivaux." }
+    ],
+    "source": { "name": "RTÉ News", "url": "https://www.rte.ie/news/2016/0506/786565-boaty-mcboatface/" }
+  },
+  {
+    "id": "elan-emeche",
+    "title": "Un élan éméché coincé dans un pommier",
+    "when": "septembre 2011",
+    "paragraphs": [
+      "En Suède, l'automne a parfois des effets inattendus sur la faune. En septembre 2011, à Särö, dans la banlieue de Göteborg, un habitant a entendu des sortes de rugissements provenant du jardin de son voisin, parti en vacances. Intrigué, il est allé voir… et il a découvert une femelle élan empêtrée dans un pommier.",
+      "La bête rôdait dans le quartier depuis plusieurs jours. Visiblement, elle s'était gavée de pommes en train de fermenter, au point d'être complètement ivre. La police et les secours sont venus à sa rescousse : ils ont scié quelques branches pour l'aider à redescendre de l'arbre.",
+      "Toujours un peu désorientée, la femelle élan est ensuite allée cuver dans le jardin du témoin, où elle a passé la nuit. Le lendemain, elle est repartie vers la forêt, sans doute avec une solide gueule de bois. L'homme, lui, a résumé la scène à la presse : l'animal semblait malade, soûl, ou « à moitié idiot ». On a connu des descriptions plus flatteuses."
+    ],
+    "glossary": [
+      ["éméché", "tipsy"],
+      ["un élan", "a moose (an elk in British English)"],
+      ["empêtré", "tangled up, stuck"],
+      ["rôder", "to prowl, to hang around"],
+      ["se gaver de", "to stuff oneself with"],
+      ["venir à la rescousse", "to come to the rescue"],
+      ["cuver", "to sleep it off (after drinking)"],
+      ["une gueule de bois", "a hangover"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi la femelle élan était-elle ivre ?", "options": ["Elle avait bu de la bière abandonnée", "Elle avait mangé des pommes en train de fermenter", "Elle avait léché du sirop"], "answer": 1, "explain": "En fermentant, le sucre des pommes produit de l'alcool : l'animal s'en est gavé." },
+      { "type": "mcq", "q": "Comment les secours l'ont-ils libérée ?", "options": ["En sciant quelques branches", "Avec un hélicoptère", "En abattant tout l'arbre"], "answer": 0, "explain": "La police et les secours ont scié des branches pour l'aider à redescendre." },
+      { "type": "mcq", "q": "Qu'a fait l'animal après avoir été libéré ?", "options": ["Il est reparti aussitôt en courant", "Il a été emmené dans un zoo", "Il a dormi dans un jardin avant de regagner la forêt"], "answer": 2, "explain": "Elle a « cuvé » (slept it off) dans le jardin du témoin, puis elle est repartie le lendemain." },
+      { "type": "fill", "q": "Après une soirée trop arrosée, on se réveille souvent avec une gueule de ___.", "answers": ["bois"], "explain": "Une gueule de bois = a hangover. « Une soirée arrosée » est une soirée où l'on a beaucoup bu." }
+    ],
+    "source": { "name": "The World (PRX), citing the Associated Press", "url": "https://theworld.org/stories/2011/09/08/drunk-moose-gets-stuck-apple-tree-sweden-video" }
+  },
+  {
+    "id": "invasion-du-liechtenstein",
+    "title": "Quand l'armée suisse a envahi le Liechtenstein par erreur",
+    "when": "mars 2007",
+    "paragraphs": [
+      "Envahir un pays voisin sans tirer un seul coup de feu, et presque sans que personne ne s'en aperçoive : c'est l'exploit involontaire réalisé par l'armée suisse en mars 2007. Au petit matin, quelque 170 soldats en mission d'entraînement se sont perdus sous la pluie et ont franchi une frontière qui n'était pas balisée.",
+      "Ils avaient déjà parcouru environ un kilomètre et demi en territoire liechtensteinois lorsqu'ils se sont aperçus de leur méprise. Les autorités suisses ont prévenu leur voisin que sa frontière avait été franchie, et le commandant a présenté des excuses officielles.",
+      "De l'autre côté, on a pris l'affaire avec un flegme remarquable. « Ce n'est pas la première fois », a confié une porte-parole du gouvernement de la principauté, qui ne possède d'ailleurs pas d'armée permanente. Et d'ajouter qu'à part les Suisses, on voyait mal qui pourrait bien franchir leur frontière : entouré de pays neutres, le Liechtenstein se sent plutôt tranquille. Si seulement tous les conflits pouvaient se régler aussi poliment !"
+    ],
+    "glossary": [
+      ["tirer un coup de feu", "to fire a shot"],
+      ["s'apercevoir de", "to notice, to realize"],
+      ["baliser", "to mark out (a path, a border)"],
+      ["une méprise", "a mistake, a mix-up"],
+      ["présenter des excuses", "to apologize (formally)"],
+      ["le flegme", "composure, unflappability"],
+      ["Et d'ajouter que…", "And (she) added that… (journalistic infinitive)"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi les soldats suisses ont-ils franchi la frontière ?", "options": ["Pour une mission secrète", "Ils voulaient visiter le pays", "Ils s'étaient perdus sous la pluie"], "answer": 2, "explain": "Pendant un entraînement, ils se sont perdus sous la pluie, et la frontière n'était pas balisée (not marked)." },
+      { "type": "mcq", "q": "Qu'a fait le commandant suisse ?", "options": ["Il a présenté des excuses officielles", "Il a démissionné", "Il a nié les faits"], "answer": 0, "explain": "La Suisse a prévenu son voisin et le commandant s'est officiellement excusé." },
+      { "type": "mcq", "q": "Comment le Liechtenstein a-t-il réagi ?", "options": ["Avec colère", "Très calmement", "En demandant l'aide de l'Autriche"], "answer": 1, "explain": "La porte-parole a répondu avec flegme : « Ce n'est pas la première fois. »" },
+      { "type": "fill", "q": "Les soldats sont entrés dans le pays presque sans que personne ne s'en ___.", "answers": ["aperçoive"], "explain": "Après « sans que », on emploie le subjonctif : s'apercevoir → qu'il s'aperçoive. Le « ne » est explétif (optional, no negative meaning)." }
+    ],
+    "source": { "name": "ABC News (US)", "url": "https://abcnews.go.com/International/story?id=2921407&page=1" }
+  },
+  {
+    "id": "guerre-du-whisky",
+    "title": "Fin de la « guerre du whisky » dans l'Arctique",
+    "when": "juin 2022",
+    "paragraphs": [
+      "C'était sans doute le conflit le plus courtois de la planète. Pendant près de cinquante ans, le Canada et le Danemark se sont disputé l'île Hans, un rocher inhabité de 1,3 kilomètre carré situé dans le détroit de Nares, entre le Canada et le Groenland. Pas de pétrole, pas de minerais : rien à exploiter, sinon une question de principe.",
+      "Dans les années 1980, les navires militaires qui passaient par là y plantaient leur drapeau… et y laissaient une bouteille. Côté canadien, du whisky ; côté danois, du schnaps. D'où le surnom de cette querelle très civilisée : la « guerre du whisky ».",
+      "En juin 2022, les deux pays ont enfin signé un accord à Ottawa, en présence du Premier ministre du Groenland. L'île est partagée presque en son milieu, le long d'une faille qui la traverse du nord au sud. Désormais, le Canada et le Danemark ont donc une frontière terrestre commune. La ministre canadienne des Affaires étrangères a salué la fin de « la plus amicale de toutes les guerres ». À votre santé !"
+    ],
+    "glossary": [
+      ["courtois", "courteous"],
+      ["inhabité", "uninhabited"],
+      ["un détroit", "a strait"],
+      ["sinon", "except, other than (here)"],
+      ["une querelle", "a quarrel, a dispute"],
+      ["d'où", "hence"],
+      ["une faille", "a rift, a fault line"],
+      ["À votre santé !", "Cheers!"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi l'île Hans était-elle disputée ?", "options": ["Pour son pétrole", "Pour une question de principe et de frontière", "Pour ses mines d'or"], "answer": 1, "explain": "L'île n'a ni pétrole ni minerais : c'était seulement une question de souveraineté (sovereignty)." },
+      { "type": "mcq", "q": "Que laissaient les militaires sur l'île ?", "options": ["Des drapeaux et des bouteilles d'alcool", "Des lettres d'excuses", "Des moutons"], "answer": 0, "explain": "Les Canadiens laissaient du whisky, les Danois du schnaps, d'où le surnom de « guerre du whisky »." },
+      { "type": "mcq", "q": "Comment le conflit s'est-il terminé ?", "options": ["Le Danemark a racheté l'île", "L'île a été transformée en parc national", "L'île a été partagée presque en deux"], "answer": 2, "explain": "La nouvelle frontière suit une faille qui traverse l'île du nord au sud." },
+      { "type": "fill", "q": "Les marins laissaient du whisky sur l'île, ___ le surnom de « guerre du whisky ».", "answers": ["d'où", "d’où"], "explain": "« D'où » (hence) introduit une conséquence : c'est de là que vient le surnom." }
+    ],
+    "source": { "name": "CBC News", "url": "https://www.cbc.ca/news/politics/canada-denmark-reach-hans-island-deal-after-50-year-dispute-1.6487325" }
+  },
+  {
+    "id": "ecce-homo-restauration",
+    "title": "Une restauration très… personnelle",
+    "when": "août 2012",
+    "paragraphs": [
+      "Depuis plus d'un siècle, une fresque intitulée *Ecce Homo* occupait une place d'honneur dans l'église du sanctuaire de la Miséricorde, près de Saragosse, en Espagne. Œuvre du peintre Elías García Martínez, elle représentait le Christ et avait beaucoup souffert de l'humidité. En août 2012, l'Espagne a découvert qu'une paroissienne octogénaire, Cecilia Giménez, avait décidé de prendre les choses en main… et le pinceau.",
+      "Le résultat a stupéfié les responsables culturels. Sous une couche de peinture appliquée au petit bonheur, les traits délicats du Christ avaient pratiquement disparu. Selon le correspondant de la BBC, le portrait évoquait désormais le croquis au crayon d'un singe très poilu, vêtu d'une tunique mal ajustée. L'intéressée, elle, a assuré que le curé était au courant.",
+      "Les autorités n'ont pourtant pas douté de sa bonne foi. Le conseiller municipal chargé de la culture a reconnu qu'elle avait agi avec de bonnes intentions, tout en précisant que, si l'on ne parvenait pas à réparer les dégâts, on couvrirait sans doute le mur d'une photo de l'œuvre. Ironie du sort : la petite-fille du peintre venait justement de faire un don pour financer une vraie restauration."
+    ],
+    "glossary": [
+      ["une place d'honneur", "pride of place"],
+      ["une paroissienne", "a (female) parishioner"],
+      ["prendre les choses en main", "to take matters into one's own hands"],
+      ["au petit bonheur", "haphazardly, any old how"],
+      ["poilu", "hairy"],
+      ["être au courant", "to be aware, to know about it"],
+      ["la bonne foi", "good faith, honest intentions"],
+      ["ironie du sort", "as fate would have it, the irony of it"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi la fresque avait-elle besoin d'être restaurée ?", "options": ["Elle avait été abîmée par l'humidité", "Elle était restée inachevée", "Des enfants l'avaient coloriée"], "answer": 0, "explain": "La fresque s'était dégradée pendant des années à cause de l'humidité (damp)." },
+      { "type": "mcq", "q": "Qu'a affirmé Cecilia Giménez ?", "options": ["Qu'elle était restauratrice professionnelle", "Que le curé était au courant", "Qu'elle n'avait rien touché"], "answer": 1, "explain": "Elle a assuré que le curé (the parish priest) savait ce qu'elle faisait." },
+      { "type": "mcq", "q": "Que pourrait-on faire si la fresque ne pouvait pas être réparée ?", "options": ["La vendre aux enchères", "Laisser la nouvelle version telle quelle", "Couvrir le mur d'une photo de l'œuvre"], "answer": 2, "explain": "Le conseiller municipal a évoqué cette solution si les dégâts restaient irréparables." },
+      { "type": "fill", "q": "Elle a décidé de prendre les choses en ___.", "answers": ["main"], "explain": "Prendre les choses en main = to take matters into one's own hands. Attention : « main » reste au singulier." }
+    ],
+    "source": { "name": "BBC News", "url": "https://www.bbc.com/news/world-europe-19349921" }
+  },
+  {
+    "id": "fontaine-a-vin",
+    "title": "Une fontaine de vin pour les pèlerins",
+    "when": "octobre 2016",
+    "paragraphs": [
+      "Dans les Abruzzes, au centre de l'Italie, les marcheurs assoiffés peuvent désormais se désaltérer d'une façon peu banale. En octobre 2016, la cave Dora Sarchese a annoncé avoir installé à Caldari di Ortona une fontaine qui ne distribue pas de l'eau, mais du vin rouge, gratuitement et 24 heures sur 24.",
+      "Le fonctionnement est le même que celui d'une fontaine publique ordinaire : il suffit d'appuyer sur un bouton. Tout le monde peut en profiter, mais la fontaine est d'abord destinée aux pèlerins du chemin de saint Thomas, qui relie Rome à Ortona. Des milliers de personnes l'empruntent chaque année.",
+      "Attention cependant : la cave a précisé que la fontaine n'était pas là pour qu'on s'enivre, mais qu'il s'agissait d'un geste envers la ville. L'idée, d'ailleurs, n'est pas nouvelle. En 1520, lors de leur rencontre, Henri VIII d'Angleterre et François Ier avaient déjà offert une fontaine à vin à leurs courtisans. Sur un tableau représentant la scène, on aperçoit même quelques invités affalés à son pied. À consommer avec modération, donc !"
+    ],
+    "glossary": [
+      ["assoiffé", "thirsty"],
+      ["se désaltérer", "to quench one's thirst"],
+      ["peu banal", "unusual, out of the ordinary"],
+      ["une cave", "a winery (also: a wine cellar)"],
+      ["un pèlerin", "a pilgrim"],
+      ["s'enivrer", "to get drunk"],
+      ["affalé", "slumped, sprawled"],
+      ["avec modération", "in moderation"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "À qui la fontaine est-elle surtout destinée ?", "options": ["Aux touristes de Rome", "Aux pèlerins du chemin de saint Thomas", "Aux vignerons de la région"], "answer": 1, "explain": "Tout le monde peut boire, mais elle vise d'abord les marcheurs qui vont de Rome à Ortona." },
+      { "type": "mcq", "q": "Selon la cave, quel est le but de la fontaine ?", "options": ["Faire un geste envers la ville", "Vendre plus de bouteilles", "Battre un record du monde"], "answer": 0, "explain": "La cave parle d'un « geste envers la ville » et précise que la fontaine n'est pas faite pour s'enivrer." },
+      { "type": "mcq", "q": "Qu'apprend-on sur l'histoire des fontaines à vin ?", "options": ["Elles ont été inventées en 2016", "Elles sont interdites en France", "Henri VIII et François Ier en avaient déjà offert une en 1520"], "answer": 2, "explain": "L'idée remonte au moins à 1520 : les deux rois en avaient installé une pour leurs courtisans." },
+      { "type": "fill", "q": "La cave ne veut pas qu'on s'___ : la fontaine est un simple geste envers la ville.", "answers": ["enivre"], "explain": "Après « vouloir que », on utilise le subjonctif : qu'on s'enivre (s'enivrer = to get drunk)." }
+    ],
+    "source": { "name": "Decanter", "url": "https://www.decanter.com/wine-news/24-hour-red-wine-fountain-opens-italy-335190/" }
+  },
+  {
+    "id": "borne-frontiere-deplacee",
+    "title": "L'agriculteur qui a déplacé la frontière",
+    "when": "mai 2021",
+    "paragraphs": [
+      "Agrandir son pays d'un coup de tracteur : un agriculteur belge l'a fait, apparemment sans s'en rendre compte. Au printemps 2021, un promeneur passionné d'histoire a remarqué, dans un bois, qu'une grosse pierre avait bougé. Or, il ne s'agissait pas de n'importe quelle pierre : c'était une borne qui marquait la frontière entre la Belgique et la France depuis 1819.",
+      "Agacé par ce bloc qui gênait le passage de son tracteur, l'agriculteur l'avait déplacé d'environ 2,30 mètres. Résultat : la Belgique avait grandi, et la France rétréci. Le bourgmestre de la commune belge d'Erquelinnes, David Lavaux, en a beaucoup ri. Il a reconnu qu'il était content de voir sa commune s'agrandir, mais que le maire de Bousignies-sur-Roc, côté français, n'était pas du même avis.",
+      "L'affaire devrait pourtant se régler à l'amiable : on demandera simplement à l'agriculteur de remettre la pierre à sa place. S'il refusait, il risquerait des poursuites, et il faudrait peut-être réunir une commission franco-belge des frontières, ce qui n'est pas arrivé depuis 1930. Côté français, on a résumé l'esprit général : on devrait pouvoir éviter une nouvelle guerre des frontières."
+    ],
+    "glossary": [
+      ["se rendre compte", "to realize"],
+      ["une borne", "a boundary stone, a marker"],
+      ["agacé", "annoyed"],
+      ["gêner le passage", "to be in the way"],
+      ["rétrécir", "to shrink"],
+      ["le bourgmestre", "the mayor (in Belgium)"],
+      ["à l'amiable", "amicably, out of court"],
+      ["des poursuites", "legal proceedings, prosecution"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qui a remarqué que la borne avait bougé ?", "options": ["Un douanier", "Un promeneur passionné d'histoire", "Le maire français"], "answer": 1, "explain": "C'est un promeneur, amateur d'histoire, qui a compris que cette pierre marquait la frontière." },
+      { "type": "mcq", "q": "Pourquoi l'agriculteur a-t-il déplacé la pierre ?", "options": ["Elle gênait le passage de son tracteur", "Il voulait la vendre", "Il la trouvait laide"], "answer": 0, "explain": "Le bloc l'agaçait parce qu'il était sur le chemin de son tracteur." },
+      { "type": "mcq", "q": "Que se passerait-il si l'agriculteur refusait de remettre la pierre ?", "options": ["Rien du tout", "La pierre resterait belge pour toujours", "Il risquerait des poursuites, et une commission pourrait être réunie"], "answer": 2, "explain": "Il risquerait des poursuites (prosecution), et une commission franco-belge, inactive depuis 1930, pourrait se réunir." },
+      { "type": "fill", "q": "S'il refusait, l'agriculteur ___ des poursuites. (risquer)", "answers": ["risquerait"], "explain": "Hypothèse : si + imparfait (refusait) → conditionnel présent (risquerait)." }
+    ],
+    "source": { "name": "CBS News", "url": "https://www.cbsnews.com/news/belgian-farmer-moves-belgium-france-border/" }
+  },
+  {
+    "id": "record-de-schtroumpfs",
+    "title": "Landerneau, capitale mondiale des Schtroumpfs",
+    "when": "mai 2025",
+    "paragraphs": [
+      "Un samedi de mai 2025, Landerneau, petite ville de 16 000 habitants à l'extrême ouest de la Bretagne, a viré au bleu. Ce jour-là, 3 076 personnes en costume bleu, le visage peint et coiffées d'un bonnet blanc, se sont réunies en chantant pour établir un nouveau record du monde : celui du plus grand rassemblement de Schtroumpfs.",
+      "Pour la ville, c'était une revanche. Landerneau avait déjà tenté deux fois de détrôner Lauchringen, une commune allemande qui avait réuni 2 762 Schtroumpfs en 2019. Lors de la tentative précédente, une pluie battante avait découragé de nombreux participants. Cette fois, heureusement, le beau temps était au rendez-vous.",
+      "Parmi les participants figuraient une Schtroumpfette de 82 ans, venue parce qu'une amie l'y avait encouragée, et une étudiante qui avait fait plus de 200 kilomètres depuis Rennes. Le maire lui-même avait enfilé le costume. Selon lui, ce genre d'événement rapproche les gens et leur permet de penser à autre chose. Rappelons que ces petits personnages bleus sont nés en 1958 sous le crayon du dessinateur belge Peyo."
+    ],
+    "glossary": [
+      ["virer au bleu", "to turn blue"],
+      ["coiffé de", "wearing (on one's head)"],
+      ["une revanche", "a chance to get even, a comeback"],
+      ["détrôner", "to dethrone, to knock off the top spot"],
+      ["une pluie battante", "pouring rain"],
+      ["être au rendez-vous", "to be there, to show up (as hoped)"],
+      ["enfiler", "to slip on (clothes)"],
+      ["sous le crayon de", "drawn by (lit. under the pencil of)"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Quel record a été battu à Landerneau ?", "options": ["Le plus grand repas de crêpes", "Le plus grand rassemblement de Schtroumpfs", "La plus longue chaîne humaine"], "answer": 1, "explain": "3 076 personnes déguisées en Schtroumpfs ont battu le record de Lauchringen (2 762)." },
+      { "type": "mcq", "q": "Qu'est-ce qui avait gêné la tentative précédente ?", "options": ["Une pluie battante", "Un manque de costumes", "Une grève des trains"], "answer": 0, "explain": "La forte pluie (pouring rain) avait découragé beaucoup de participants." },
+      { "type": "mcq", "q": "Qui a créé les Schtroumpfs ?", "options": ["Un dessinateur français", "Le maire de Landerneau", "Le dessinateur belge Peyo"], "answer": 2, "explain": "Les Schtroumpfs sont nés en 1958 sous le crayon de Peyo, un dessinateur belge." },
+      { "type": "fill", "q": "Le maire lui-même avait ___ le costume de Schtroumpf.", "answers": ["enfilé"], "explain": "Enfiler un vêtement = to slip on a piece of clothing. Au plus-que-parfait : il avait enfilé." }
+    ],
+    "source": { "name": "Al Jazeera, with AFP", "url": "https://www.aljazeera.com/gallery/2025/5/20/french-town-breaks-world-record-for-largest-gathering-of-smurfs" }
+  },
+  {
+    "id": "le-blob-du-zoo-de-paris",
+    "title": "Le blob, la star sans cerveau du zoo de Paris",
+    "when": "octobre 2019",
+    "paragraphs": [
+      "Il est jaune vif, il n'a pas de cerveau, et pourtant il sait résoudre des problèmes. En octobre 2019, le Parc zoologique de Paris a présenté au public une créature franchement déroutante : le « blob », de son nom scientifique *Physarum polycephalum*.",
+      "Cet étrange organisme, formé d'une seule cellule, n'est ni une plante, ni un animal, ni un champignon. Il se déplace à une vitesse pouvant atteindre 4 centimètres par heure, se répare tout seul si on le coupe en deux, et possède non pas deux sexes, mais 720. Une biologiste du CNRS a même montré qu'il pouvait apprendre à ignorer des substances nocives et s'en souvenir jusqu'à un an plus tard.",
+      "Au zoo, on l'a d'abord nourri de flocons d'avoine, son plat préféré, avant de l'installer sur de l'écorce dans un terrarium. Presque immortel, il ne craint que la lumière et la sécheresse. Quant à son surnom, il vient d'un film d'horreur de 1958 avec Steve McQueen, dans lequel une forme de vie extraterrestre envahit une petite ville. Rassurez-vous : celui de Paris est bien plus sage."
+    ],
+    "glossary": [
+      ["déroutant", "baffling, disconcerting"],
+      ["un champignon", "a fungus, a mushroom"],
+      ["se réparer", "to heal itself, to repair itself"],
+      ["nocif", "harmful"],
+      ["des flocons d'avoine", "oat flakes, rolled oats"],
+      ["l'écorce", "bark (of a tree)"],
+      ["la sécheresse", "drought, dryness"],
+      ["sage", "well-behaved"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'est-ce que le blob ?", "options": ["Une plante carnivore", "Un petit animal marin", "Un organisme d'une seule cellule, ni plante, ni animal, ni champignon"], "answer": 2, "explain": "Le blob est un être unicellulaire (single-celled) qui n'entre dans aucune de ces trois catégories." },
+      { "type": "mcq", "q": "Que se passe-t-il si on coupe le blob en deux ?", "options": ["Il se répare tout seul", "Il meurt", "Il change de couleur"], "answer": 0, "explain": "Le blob est capable de se réparer (to heal itself) après avoir été coupé." },
+      { "type": "mcq", "q": "D'où vient le nom « blob » ?", "options": ["Du bruit qu'il fait en avançant", "D'un film d'horreur de 1958", "Du nom de la biologiste qui l'a étudié"], "answer": 1, "explain": "Il doit son surnom à un film d'horreur de 1958 avec Steve McQueen." },
+      { "type": "fill", "q": "Ce n'est ni une plante, ___ un animal, ni un champignon.", "answers": ["ni"], "explain": "La négation « ni… ni… » signifie neither… nor… ; on la répète devant chaque élément." }
+    ],
+    "source": { "name": "CNN", "url": "https://www.cnn.com/2019/10/17/europe/france-new-organism-zoo-intl-scli-scn-hnk/index.html" }
+  },
+  {
+    "id": "atlantique-en-tonneau",
+    "title": "La traversée de l'Atlantique en tonneau",
+    "when": "mai 2019",
+    "paragraphs": [
+      "Traverser l'Atlantique sans moteur ni voile, en se laissant simplement porter par les courants : c'est le pari un peu fou qu'a relevé Jean-Jacques Savin, un ancien parachutiste militaire français. En décembre 2018, il a quitté les îles Canaries à bord d'une capsule en forme de tonneau.",
+      "Son embarcation, en contreplaqué recouvert de résine, mesurait trois mètres de long et pesait 450 kilos. Elle comprenait une couchette, une cuisine et même un hublot au sol, par lequel il pouvait observer les poissons. Il se nourrissait d'aliments lyophilisés et de poisson frais. En fin gourmet, il avait aussi emporté du foie gras, une bouteille de blanc pour le réveillon et une bouteille de rouge pour ses 72 ans, fêtés en mer le 14 janvier.",
+      "Le 27 avril, après 122 jours de dérive, il a atteint les eaux des Caraïbes et a déclaré son voyage réussi. Un pétrolier l'a ensuite déposé sur la petite île néerlandaise de Saint-Eustache, avant qu'un remorqueur français ne le conduise en Martinique, en mai. Avant le départ, il avait plaisanté : il rêvait d'arriver sur une île française, plus simple pour les papiers. Vœu exaucé !"
+    ],
+    "glossary": [
+      ["relever un pari", "to take up a challenge"],
+      ["une embarcation", "a vessel, a small boat"],
+      ["le contreplaqué", "plywood"],
+      ["une couchette", "a bunk"],
+      ["un hublot", "a porthole"],
+      ["lyophilisé", "freeze-dried"],
+      ["la dérive", "drift"],
+      ["Vœu exaucé !", "Wish granted!"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'est-ce qui faisait avancer le tonneau ?", "options": ["Un petit moteur électrique", "Une voile", "Les courants océaniques"], "answer": 2, "explain": "Il n'avait ni moteur ni voile : il se laissait porter par les courants (currents)." },
+      { "type": "mcq", "q": "Que pouvait-il voir par le hublot au sol ?", "options": ["Les poissons", "Les étoiles", "Les autres bateaux"], "answer": 0, "explain": "Le hublot (porthole) placé dans le plancher lui permettait d'observer les poissons." },
+      { "type": "mcq", "q": "Pourquoi espérait-il arriver sur une île française ?", "options": ["Pour retrouver sa famille", "Pour simplifier les formalités", "Pour y vendre son tonneau"], "answer": 1, "explain": "Il avait plaisanté que ce serait plus simple « pour les papiers » (for the paperwork)." },
+      { "type": "fill", "q": "Un pétrolier l'a déposé à Saint-Eustache, avant qu'un remorqueur ne le ___ en Martinique. (conduire)", "answers": ["conduise"], "explain": "Après « avant que », on emploie le subjonctif : conduire → qu'il conduise. Le « ne » est explétif (optional)." }
+    ],
+    "source": { "name": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2019-05-11/frenchman-completes-trans-atlantic-crossing-in-a-barrel/11103014" }
+  },
+  {
+    "id": "cimabue-dans-la-cuisine",
+    "title": "Un chef-d'œuvre au-dessus de la plaque de cuisson",
+    "when": "octobre 2019",
+    "paragraphs": [
+      "À Compiègne, dans le nord de la France, une habitante avait accroché chez elle, entre sa cuisine et son salon, un petit tableau religieux. Elle croyait qu'il s'agissait d'une simple icône ancienne. Quand elle l'a fait estimer, les experts sont tombés des nues : c'était une œuvre de Cimabue, un maître italien considéré comme l'un des pionniers de la Renaissance.",
+      "Le tableau, minuscule (26 centimètres sur 20) et non signé, était couvert de crasse, car il était accroché juste au-dessus d'une plaque de cuisson. Il était pourtant en excellent état. Grâce à l'imagerie infrarouge, des spécialistes parisiens ont établi qu'il faisait partie d'un diptyque peint vers 1280, dont on ne connaît que deux autres éléments, exposés à New York et à Londres.",
+      "Le 27 octobre 2019, à Senlis, près de Paris, l'œuvre intitulée *Le Christ moqué* a été adjugée 24 millions d'euros, frais compris, soit environ cinq fois l'estimation initiale. Un record pour une peinture médiévale ! Comme quoi, avant de se débarrasser d'une vieillerie, mieux vaut toujours demander l'avis d'un expert."
+    ],
+    "glossary": [
+      ["une plaque de cuisson", "a hotplate, a cooktop"],
+      ["faire estimer", "to have (something) valued"],
+      ["tomber des nues", "to be flabbergasted (lit. to fall from the clouds)"],
+      ["la crasse", "grime"],
+      ["adjuger", "to sell (at auction), to knock down"],
+      ["frais compris", "fees included"],
+      ["se débarrasser de", "to get rid of"],
+      ["une vieillerie", "an old thing, a piece of junk"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Que pensait la propriétaire de son tableau ?", "options": ["Que c'était un faux sans valeur", "Que c'était une simple icône ancienne", "Que c'était un Picasso"], "answer": 1, "explain": "Elle croyait posséder une vieille icône religieuse, rien de plus." },
+      { "type": "mcq", "q": "Pourquoi le tableau était-il sale ?", "options": ["Il était accroché au-dessus d'une plaque de cuisson", "Il était rangé au grenier", "Il était resté dehors"], "answer": 0, "explain": "La crasse venait de la cuisine : le tableau était juste au-dessus de la plaque." },
+      { "type": "mcq", "q": "Qu'a-t-on découvert grâce à l'imagerie infrarouge ?", "options": ["Une signature cachée", "Qu'il avait été repeint au XIXe siècle", "Qu'il faisait partie d'un diptyque peint vers 1280"], "answer": 2, "explain": "L'analyse a relié le tableau à un diptyque dont deux autres éléments sont à New York et à Londres." },
+      { "type": "fill", "q": "En découvrant la vérité, les experts sont tombés des ___.", "answers": ["nues"], "explain": "Tomber des nues = to be flabbergasted. « Les nues » est un vieux mot pour « les nuages »." }
+    ],
+    "source": { "name": "ABC News (Australia), with AFP", "url": "https://www.abc.net.au/news/2019-10-28/painting-found-in-french-kitchen-fetches-24-million-euros/11645816" }
+  },
+  {
+    "id": "baguette-patrimoine-unesco",
+    "title": "La baguette entre au patrimoine de l'humanité",
+    "when": "novembre 2022",
+    "paragraphs": [
+      "Le 30 novembre 2022, la délégation française à l'UNESCO a fêté une nouvelle très croustillante en brandissant des baguettes en l'air. Et pour cause ! L'organisation venait d'inscrire le savoir-faire artisanal et la culture de la baguette de pain sur sa liste du patrimoine culturel immatériel de l'humanité.",
+      "La baguette rejoint ainsi quelque 600 éléments venus de plus de 130 pays, comme l'art de la pizza napolitaine ou le café arabe. Pour la directrice générale de l'UNESCO, Audrey Azoulay, elle représente un rituel quotidien, synonyme de partage et de convivialité. Le président de la confédération des boulangers, lui, rappelle la recette : de l'eau, de la farine, du sel, de la levure, un pétrissage lent, une longue fermentation et un façonnage à la main.",
+      "Le président Emmanuel Macron a résumé l'affaire avec lyrisme, en parlant de « 250 grammes de magie et de perfection » dans notre quotidien. Une formule qu'on aurait presque envie d'imprimer sur chaque sac à pain. Rappelons qu'en français, une baguette, c'est aussi l'instrument des magiciens. Ça ne s'invente pas !"
+    ],
+    "glossary": [
+      ["croustillant", "crusty, crunchy (also: juicy, of news)"],
+      ["brandir", "to wave, to brandish"],
+      ["Et pour cause !", "And for good reason!"],
+      ["le patrimoine immatériel", "intangible heritage"],
+      ["la levure", "yeast"],
+      ["le pétrissage", "kneading"],
+      ["le façonnage", "shaping"],
+      ["Ça ne s'invente pas !", "You couldn't make it up!"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Comment la délégation française a-t-elle fêté la nouvelle ?", "options": ["En brandissant des baguettes", "En chantant La Marseillaise", "En distribuant des croissants"], "answer": 0, "explain": "Les délégués ont levé des baguettes en l'air pour célébrer l'inscription." },
+      { "type": "mcq", "q": "Qu'est-ce que l'UNESCO a inscrit exactement ?", "options": ["La baguette comme monument historique", "La recette secrète d'une boulangerie parisienne", "Le savoir-faire artisanal et la culture de la baguette"], "answer": 2, "explain": "C'est un patrimoine « immatériel » (intangible) : on protège un savoir-faire et une culture, pas un objet." },
+      { "type": "mcq", "q": "Selon le président des boulangers, lequel de ces éléments fait une bonne baguette ?", "options": ["Une fermentation rapide", "Une longue fermentation", "Beaucoup de beurre"], "answer": 1, "explain": "La recette : eau, farine, sel, levure, un pétrissage lent et une longue fermentation." },
+      { "type": "fill", "q": "Les délégués ont ___ des baguettes en l'air pour fêter la décision.", "answers": ["brandi"], "explain": "Brandir = to wave, to brandish. C'est un verbe du deuxième groupe : participe passé « brandi »." }
+    ],
+    "source": { "name": "CBS News", "url": "https://www.cbsnews.com/news/french-baguette-added-to-un-world-heritage-list/" }
+  },
+  {
+    "id": "bugarach-fin-du-monde",
+    "title": "Bugarach, le village qui devait survivre à la fin du monde",
+    "when": "décembre 2012",
+    "paragraphs": [
+      "Le 21 décembre 2012 marquait la fin d'un cycle de 5 125 ans du calendrier maya, et certains y voyaient la fin du monde. Or, d'après une rumeur née sur Internet environ deux ans plus tôt, un seul endroit allait en réchapper : Bugarach, un village de 200 habitants niché dans une vallée verdoyante du sud de la France, au pied d'une étrange montagne.",
+      "Pourtant, moins de deux semaines avant la date fatidique, le reportage de la radio américaine NPR montrait des rues désertes et des volets clos à cause du froid. Une habitante installée là depuis neuf ans avait même écrit avec sa fille un petit poème moqueur : on y racontait que le maire, devenu un peu fou, menaçait de faire appel à l'armée pour déloger les hippies.",
+      "Le maire, Jean-Pierre Delord, expliquait que, depuis quarante ans, des visiteurs venaient chercher là des ovnis, des extraterrestres ou les pouvoirs guérisseurs de la montagne. Avec cette nouvelle rumeur, impossible de savoir à quoi s'attendre : un dispositif de sécurité complet avait donc été prévu autour du 21 décembre. Spoiler : le monde ne s'est pas arrêté."
+    ],
+    "glossary": [
+      ["en réchapper", "to survive, to come through it"],
+      ["niché", "nestled"],
+      ["verdoyant", "green, lush"],
+      ["la date fatidique", "the fateful date"],
+      ["un volet", "a (window) shutter"],
+      ["déloger", "to drive out, to evict"],
+      ["un ovni", "a UFO"],
+      ["s'attendre à", "to expect"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Que racontait la rumeur sur Bugarach ?", "options": ["Qu'un trésor y était caché", "Qu'un roi maya y avait vécu", "Que ce serait le seul endroit à survivre à la fin du monde"], "answer": 2, "explain": "Selon la rumeur, Bugarach serait le seul lieu épargné (spared) le 21 décembre 2012." },
+      { "type": "mcq", "q": "Qu'a montré le reportage de NPR peu avant la date ?", "options": ["Des rues désertes", "Des milliers de touristes", "Une grande fête"], "answer": 0, "explain": "Malgré l'agitation médiatique, il n'y avait personne dans les rues et les volets étaient fermés." },
+      { "type": "mcq", "q": "Selon le maire, que viennent chercher les visiteurs depuis quarante ans ?", "options": ["Du bon vin", "Des ovnis, des extraterrestres ou des pouvoirs guérisseurs", "Des fossiles de dinosaures"], "answer": 1, "explain": "La montagne attire depuis longtemps les amateurs de mystères et de soucoupes volantes." },
+      { "type": "fill", "q": "Avec cette rumeur, personne ne savait à quoi s'___.", "answers": ["attendre"], "explain": "S'attendre à quelque chose = to expect something. Ici : « à quoi s'attendre » (what to expect)." }
+    ],
+    "source": { "name": "NPR (via KUNC)", "url": "https://www.kunc.org/npr-news/2012-12-20/in-a-french-village-protection-from-the-apocalypse" }
+  },
+  {
+    "id": "baignade-dans-la-seine",
+    "title": "Paris se jette à l'eau",
+    "when": "juillet 2025",
+    "paragraphs": [
+      "Se baigner dans la Seine, en plein Paris : pendant plus d'un siècle, c'était interdit, à quelques exceptions près. Le 5 juillet 2025, pourtant, les Parisiens ont enfin pu plonger légalement dans leur fleuve, pour la première fois depuis 1923. L'interdiction s'expliquait par la pollution et par les dangers liés à la navigation.",
+      "Trois sites de baignade ont ouvert : l'un près de Notre-Dame, un autre non loin de la tour Eiffel et un troisième dans l'est de la capitale. Ensemble, ils peuvent accueillir plus de 1 000 nageurs par jour jusqu'au 31 août. Cette ouverture est le fruit d'un grand nettoyage du fleuve, lié aux Jeux olympiques de 2024, qui a coûté 1,4 milliard d'euros.",
+      "Rien n'est laissé au hasard : la qualité de l'eau est contrôlée chaque jour, des drapeaux verts ou rouges indiquent si l'on peut se baigner, et chaque nageur porte une bouée jaune attachée à la taille. Les premiers baigneurs ont été accueillis par des cris de joie. « C'est tellement chic de nager dans la Seine », s'est réjouie une habitante. Qui aurait cru qu'on entendrait un jour une telle phrase ?"
+    ],
+    "glossary": [
+      ["se jeter à l'eau", "to take the plunge (literally and figuratively)"],
+      ["se baigner", "to swim, to bathe"],
+      ["en plein Paris", "right in the middle of Paris"],
+      ["à quelques exceptions près", "with a few exceptions"],
+      ["être le fruit de", "to be the result of"],
+      ["Rien n'est laissé au hasard.", "Nothing is left to chance."],
+      ["une bouée", "a float, a buoy"],
+      ["se réjouir", "to be delighted"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi la baignade était-elle interdite depuis 1923 ?", "options": ["À cause du froid", "À cause de la pollution et de la navigation", "Pour protéger les poissons"], "answer": 1, "explain": "L'eau était trop polluée et la circulation des bateaux rendait la baignade dangereuse." },
+      { "type": "mcq", "q": "Qu'est-ce qui a rendu cette ouverture possible ?", "options": ["Un nettoyage du fleuve lié aux Jeux olympiques", "Une pétition des nageurs", "La construction de piscines flottantes"], "answer": 0, "explain": "Le grand nettoyage, lancé pour les Jeux de 2024, a coûté 1,4 milliard d'euros." },
+      { "type": "mcq", "q": "Comment sait-on si l'on peut se baigner un jour donné ?", "options": ["Grâce à une sirène", "En demandant à un policier", "Grâce à des drapeaux verts ou rouges"], "answer": 2, "explain": "Comme à la plage, un drapeau vert signifie que la baignade est autorisée, un rouge qu'elle est fermée." },
+      { "type": "fill", "q": "Pour la première fois depuis 1923, les Parisiens peuvent se ___ dans la Seine.", "answers": ["baigner"], "explain": "Se baigner = to swim, to bathe. Après « pouvoir », le verbe reste à l'infinitif." }
+    ],
+    "source": { "name": "ABC News (Australia), with Reuters and AP", "url": "https://www.abc.net.au/news/2025-07-05/paris-opens-river-seine-for-public-swimming/105498770" }
+  },
+  {
+    "id": "pigeonne-new-kim",
+    "title": "New Kim, la pigeonne à 1,6 million d'euros",
+    "when": "novembre 2020",
+    "paragraphs": [
+      "Qui a dit que les pigeons ne valaient pas grand-chose ? En novembre 2020, une pigeonne voyageuse belge baptisée New Kim a été vendue 1,6 million d'euros, un prix record. La vente aux enchères, organisée par le centre Pipa, a duré deux semaines, et la dernière demi-heure a été particulièrement frénétique.",
+      "Deux enchérisseurs chinois, cachés derrière les pseudonymes Super Duper et Hitman, ont fait grimper le prix de 280 000 euros en trente minutes. C'est finalement Super Duper qui l'a emporté. Derrière ce surnom se cacherait un riche industriel chinois qui possède déjà Armando, l'ancien détenteur du record, vendu l'année précédente. De quoi envisager une descendance de luxe.",
+      "Le vendeur, l'éleveur Gaston Van de Wouwer, prenait sa retraite à 76 ans, et son fils était trop occupé pour reprendre le pigeonnier. Ses 445 oiseaux ont donc été mis aux enchères. « Nous sommes sous le choc », a-t-il confié. Le patron de Pipa, lui, s'étonnait qu'il s'agisse d'une femelle : d'habitude, un mâle vaut plus cher, car il peut avoir davantage de descendants."
+    ],
+    "glossary": [
+      ["un pigeon voyageur", "a racing pigeon, a homing pigeon"],
+      ["une vente aux enchères", "an auction"],
+      ["un enchérisseur", "a bidder"],
+      ["faire grimper le prix", "to drive up the price"],
+      ["l'emporter", "to win, to come out on top"],
+      ["une descendance", "offspring, descendants"],
+      ["prendre sa retraite", "to retire"],
+      ["être sous le choc", "to be in shock"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi l'éleveur a-t-il vendu tous ses pigeons ?", "options": ["Il prenait sa retraite", "Il déménageait en Chine", "Ses pigeons étaient trop vieux"], "answer": 0, "explain": "À 76 ans, il prenait sa retraite et son fils ne pouvait pas reprendre le pigeonnier." },
+      { "type": "mcq", "q": "Qu'est-ce qui a surpris le patron de Pipa ?", "options": ["Que l'acheteur soit chinois", "Qu'une femelle atteigne un tel prix", "Que la vente dure deux semaines"], "answer": 1, "explain": "D'habitude, un mâle vaut plus cher, car il peut avoir plus de descendants." },
+      { "type": "mcq", "q": "Pourquoi l'acheteur s'intéresse-t-il peut-être à New Kim ?", "options": ["Pour la faire courir en Europe", "Pour l'exposer dans un musée", "Pour la faire se reproduire avec Armando"], "answer": 2, "explain": "Il posséderait déjà Armando : il pourrait donc obtenir une « descendance de luxe »." },
+      { "type": "fill", "q": "Le patron de Pipa s'étonnait qu'il s'___ d'une femelle.", "answers": ["agisse"], "explain": "Après « s'étonner que », on emploie le subjonctif : il s'agit → qu'il s'agisse." }
+    ],
+    "source": { "name": "CBS News, with AP and Reuters", "url": "https://www.cbsnews.com/news/new-kim-racing-pigeon-sells-record-1-9-million-belgium/" }
+  },
+  {
+    "id": "neige-de-chocolat",
+    "title": "Il neige du chocolat en Suisse",
+    "when": "août 2020",
+    "paragraphs": [
+      "En plein mois d'août, les habitants d'Olten, en Suisse, ont vu tomber une drôle de neige. Ce vendredi-là, une fine poussière brune s'est déposée sur la ville et sur les voitures. Il ne s'agissait ni de sable ni de pollen, mais bel et bien de cacao !",
+      "L'explication était moins magique qu'un miracle météorologique. L'usine du chocolatier Lindt & Sprüngli, installée à Olten, avait connu un petit problème avec son système de ventilation de refroidissement. De la poudre de cacao s'était alors échappée dans l'air, et le vent, qui soufflait fort ce matin-là, l'avait dispersée un peu partout en ville.",
+      "La photo d'une voiture saupoudrée de cacao a vite fait le tour des réseaux sociaux, où beaucoup se sont émerveillés devant cette « neige au chocolat ». L'entreprise a cependant tenu à rassurer tout le monde : les particules étaient totalement inoffensives, pour les humains comme pour l'environnement. Le défaut a été réparé rapidement, et la production a pu continuer normalement. Dommage, diront les plus gourmands, qui espéraient sans doute une nouvelle averse."
+    ],
+    "glossary": [
+      ["en plein mois d'août", "in the middle of August"],
+      ["bel et bien", "well and truly, really"],
+      ["s'échapper", "to escape, to leak out"],
+      ["saupoudrer", "to dust, to sprinkle"],
+      ["s'émerveiller devant", "to marvel at"],
+      ["inoffensif", "harmless"],
+      ["gourmand", "fond of good food, with a sweet tooth"],
+      ["une averse", "a shower (of rain)"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'est-ce qui est tombé sur Olten ?", "options": ["De la vraie neige", "Du sucre glace", "De la poudre de cacao"], "answer": 2, "explain": "La « neige » brune était de la poudre de cacao échappée de l'usine Lindt." },
+      { "type": "mcq", "q": "Quelle était la cause du phénomène ?", "options": ["Un problème de ventilation à l'usine", "Une opération publicitaire", "Une tempête venue d'Afrique"], "answer": 0, "explain": "Un défaut dans le système de ventilation de refroidissement a laissé s'échapper du cacao." },
+      { "type": "mcq", "q": "Qu'a dit l'entreprise à propos des particules ?", "options": ["Qu'elles étaient toxiques", "Qu'elles étaient inoffensives", "Qu'il fallait les ramasser"], "answer": 1, "explain": "Lindt a assuré qu'elles étaient sans danger (harmless) pour les humains et l'environnement." },
+      { "type": "fill", "q": "La photo d'une voiture ___ de cacao a fait le tour des réseaux sociaux. (saupoudrer)", "answers": ["saupoudrée"], "explain": "Saupoudrer = to dust, to sprinkle. Le participe s'accorde avec « voiture », féminin : saupoudrée." }
+    ],
+    "source": { "name": "CBS News", "url": "https://www.cbsnews.com/news/chocolate-snow-switzerland-lindt-factory-malfunction/" }
+  },
+  {
+    "id": "reserve-de-sirop-d-erable",
+    "title": "Le Québec puise dans sa réserve de sirop d'érable",
+    "when": "novembre 2021",
+    "paragraphs": [
+      "Certains pays gardent des réserves stratégiques de pétrole. Le Québec, lui, possède une réserve stratégique… de sirop d'érable. En novembre 2021, l'organisation des producteurs acéricoles de la province a annoncé qu'elle allait y puiser environ 50 millions de livres de sirop, soit près de la moitié du stock.",
+      "Pourquoi une telle mesure ? Le printemps 2021 avait été chaud et court, ce qui avait réduit la récolte, alors que les ventes avaient bondi de 21 % en un an. Selon une porte-parole, la pandémie y était pour quelque chose : les gens cuisinaient davantage à la maison et achetaient plus de produits locaux. Et la demande n'augmentait pas seulement au Québec.",
+      "Cette organisation, parfois surnommée « l'OPEP du sirop d'érable », utilise sa réserve pour contrôler les prix et l'approvisionnement, et pour éviter les pénuries. Il faut dire que l'enjeu est de taille : en 2020, le Québec produisait 73 % du sirop d'érable mondial. Pour suivre la cadence, la province comptait d'ailleurs ajouter sept millions d'entailles aux 50 millions existantes dans les années suivantes. Bref, l'or blond n'a pas fini de couler."
+    ],
+    "glossary": [
+      ["puiser dans", "to draw on, to dip into"],
+      ["acéricole", "relating to maple syrup production"],
+      ["une récolte", "a harvest"],
+      ["une livre", "a pound (weight, about 454 g)"],
+      ["y être pour quelque chose", "to have something to do with it"],
+      ["une pénurie", "a shortage"],
+      ["suivre la cadence", "to keep up the pace"],
+      ["une entaille", "a tap (a notch cut in a maple tree)"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi le Québec a-t-il puisé dans sa réserve ?", "options": ["La récolte avait été faible et les ventes avaient bondi", "Le sirop de la réserve était trop vieux", "Les érables étaient malades"], "answer": 0, "explain": "Un printemps chaud et court a réduit la récolte, alors que les ventes augmentaient de 21 %." },
+      { "type": "mcq", "q": "Selon la porte-parole, quel rôle a joué la pandémie ?", "options": ["Elle a fait baisser la demande", "Les gens cuisinaient davantage à la maison", "Elle a fermé les cabanes à sucre"], "answer": 1, "explain": "On cuisinait plus chez soi et on achetait plus de produits locaux, d'où une demande en hausse." },
+      { "type": "mcq", "q": "Pourquoi surnomme-t-on l'organisation « l'OPEP du sirop d'érable » ?", "options": ["Parce qu'elle vend aussi du pétrole", "Parce que son siège est au Moyen-Orient", "Parce qu'elle contrôle les prix et l'approvisionnement grâce à ses réserves"], "answer": 2, "explain": "Comme l'OPEP pour le pétrole, elle gère l'offre (supply) pour stabiliser le marché." },
+      { "type": "fill", "q": "Pour éviter les ___, l'organisation garde une réserve stratégique.", "answers": ["pénuries"], "explain": "Une pénurie = a shortage. Au pluriel : des pénuries." }
+    ],
+    "source": { "name": "CNN Business", "url": "https://www.cnn.com/2021/11/28/business/canada-maple-syrup-reserves-shortage/index.html" }
+  },
+  {
+    "id": "castor-coupe-internet",
+    "title": "Un castor coupe Internet",
+    "when": "avril 2021",
+    "paragraphs": [
+      "À Tumbler Ridge, une petite ville d'environ 2 000 habitants en Colombie-Britannique, quelque 900 clients de l'opérateur Telus se sont retrouvés sans Internet un samedi d'avril 2021. La panne avait commencé vers 4 heures du matin. Le coupable ? Ni une tempête ni une erreur humaine, mais un castor… ou plutôt des castors.",
+      "Selon l'entreprise, les castors ont creusé sous terre, le long d'un ruisseau, pour atteindre le câble de fibre optique, pourtant enterré à près d'un mètre de profondeur et protégé par une gaine épaisse. Ils ont d'abord rongé la gaine, puis le câble lui-même, à plusieurs endroits. Une porte-parole a parlé d'un rebondissement « très bizarre » et « typiquement canadien ».",
+      "Mieux encore : une photo prise sur place semble montrer que les rongeurs se sont servis du matériel de Telus pour construire leur barrage, puisqu'on y voit du ruban de signalisation normalement enfoui sous terre. Les techniciens ont dû travailler dans un sol en partie gelé, mais le service a été entièrement rétabli le dimanche après-midi. On ignore si le castor recevra la facture."
+    ],
+    "glossary": [
+      ["un castor", "a beaver"],
+      ["une panne", "an outage, a breakdown"],
+      ["le coupable", "the culprit"],
+      ["un ruisseau", "a stream"],
+      ["ronger", "to gnaw"],
+      ["une gaine", "a sheath, a conduit"],
+      ["un rebondissement", "a twist, a turn of events"],
+      ["un barrage", "a dam"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'est-ce qui a causé la panne ?", "options": ["Une tempête de neige", "Une erreur de technicien", "Un castor qui a rongé un câble"], "answer": 2, "explain": "Un castor a rongé la gaine puis le câble de fibre optique à plusieurs endroits." },
+      { "type": "mcq", "q": "Comment les castors ont-ils atteint le câble ?", "options": ["En creusant sous terre le long d'un ruisseau", "En grimpant sur un poteau", "En entrant dans un bâtiment"], "answer": 0, "explain": "Le câble était enterré, mais les castors ont creusé le long du ruisseau pour l'atteindre." },
+      { "type": "mcq", "q": "Qu'a-t-on retrouvé sur le barrage des castors ?", "options": ["Un téléphone portable", "Du ruban de signalisation de Telus", "Des morceaux d'ordinateur"], "answer": 1, "explain": "Le ruban, normalement enfoui avec le câble, semblait avoir servi à construire le barrage." },
+      { "type": "fill", "q": "Les castors ont ___ la gaine, puis le câble lui-même. (ronger)", "answers": ["rongé"], "explain": "Ronger = to gnaw. Le castor est d'ailleurs un rongeur (a rodent)." }
+    ],
+    "source": { "name": "CBC News", "url": "https://www.cbc.ca/news/canada/british-columbia/tumbler-ridge-internet-beaver-1.6001594" }
+  },
+  {
+    "id": "pipeline-de-biere-a-bruges",
+    "title": "Un pipeline de bière sous Bruges",
+    "when": "janvier 2016",
+    "paragraphs": [
+      "À Bruges, la bière coulera bientôt sous les pavés. La brasserie De Halve Maan, installée au cœur de la ville historique, prépare un pipeline de 3 kilomètres pour acheminer sa bière jusqu'à son usine d'embouteillage, située près du ring qui entoure la ville. La conduite passera par la place 't Zand et devrait être terminée d'ici l'été 2016.",
+      "Pour financer ce projet, la brasserie a fait appel au financement participatif. Trois formules étaient proposées : bronze pour 220 euros, argent pour 800 euros et or pour 7 500 euros. Les membres « bronze » recevront un cadeau pour leur anniversaire, tandis que les 104 membres « argent » auront droit à une caisse de Brugse Zot chaque année.",
+      "Mais ce sont les 21 membres « or » qui ont décroché le gros lot : ils recevront une bouteille de Brugse Zot, la bière phare de la maison, chaque jour, et ce à vie. Il faut dire que l'entreprise a de quoi voir grand : ses ventes de Brugse Zot ont augmenté de 30 %, et sa bière est désormais disponible dans 30 pays. On ne saurait imaginer meilleur placement."
+    ],
+    "glossary": [
+      ["les pavés", "cobblestones"],
+      ["une brasserie", "a brewery"],
+      ["acheminer", "to transport, to convey"],
+      ["l'embouteillage", "bottling (also: a traffic jam)"],
+      ["le financement participatif", "crowdfunding"],
+      ["décrocher le gros lot", "to hit the jackpot"],
+      ["phare", "flagship (as an adjective)"],
+      ["voir grand", "to think big"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "À quoi servira le pipeline ?", "options": ["À livrer la bière dans les bars de la ville", "À transporter la bière de la brasserie à l'usine d'embouteillage", "À exporter la bière vers d'autres pays"], "answer": 1, "explain": "La conduite reliera la brasserie du centre historique à l'usine d'embouteillage, près du ring." },
+      { "type": "mcq", "q": "Comment la brasserie a-t-elle financé le projet ?", "options": ["Par un financement participatif", "Par la ville de Bruges", "Par une banque étrangère"], "answer": 0, "explain": "La brasserie a proposé trois formules (bronze, argent, or) au public : c'est du crowdfunding." },
+      { "type": "mcq", "q": "Que recevront les membres « or » ?", "options": ["Une caisse de bière par an", "Un cadeau d'anniversaire", "Une bouteille de Brugse Zot par jour, à vie"], "answer": 2, "explain": "Pour 7 500 euros, les 21 membres « or » ont « décroché le gros lot » (hit the jackpot)." },
+      { "type": "fill", "q": "Les 21 membres « or » ont décroché le gros ___.", "answers": ["lot"], "explain": "Décrocher le gros lot = to hit the jackpot (lit. to win the top prize in a lottery)." }
+    ],
+    "source": { "name": "VRT NWS", "url": "https://www.vrt.be/vrtnws/en/2016/01/15/crowdfunding_paysforbeerpipeline-1-2547040/" }
+  },
+  {
+    "id": "crottes-cubiques-du-wombat",
+    "title": "Le mystère des crottes cubiques du wombat",
+    "when": "janvier 2021",
+    "paragraphs": [
+      "Le wombat commun, un marsupial à fourrure qui vit dans le sud et le sud-est de l'Australie ainsi qu'en Tasmanie, a une particularité étonnante : il produit des crottes en forme de cubes. Selon les chercheurs, c'est un cas unique dans le règne animal. Ce mystère intriguait les scientifiques depuis des années. En janvier 2021, une équipe de l'université de Tasmanie a annoncé en avoir enfin percé le secret.",
+      "Grâce à des tests en laboratoire et à des modèles mathématiques, les chercheurs ont découvert que la paroi de l'intestin du wombat comportait deux zones rigides et deux zones souples. Les cubes se formeraient dans les derniers 17 % de l'intestin, sous l'effet du dessèchement et des contractions musculaires. Précisons que cet intestin mesure environ dix mètres, soit dix fois la longueur de l'animal.",
+      "Et à quoi bon des crottes carrées ? Les wombats les déposent bien en vue, sur un rocher ou une bûche, pour communiquer entre eux. Selon l'un des chercheurs, il s'agit d'une manière entièrement nouvelle de fabriquer des cubes, qui pourrait inspirer l'industrie. L'étude a d'ailleurs paru dans une revue au nom prédestiné : *Soft Matter*, autrement dit « matière molle »."
+    ],
+    "glossary": [
+      ["une crotte", "a dropping, a poo"],
+      ["le règne animal", "the animal kingdom"],
+      ["percer le secret", "to crack the secret"],
+      ["la paroi", "the wall (of an organ)"],
+      ["souple", "flexible, supple"],
+      ["le dessèchement", "drying out"],
+      ["bien en vue", "in plain sight"],
+      ["une bûche", "a log"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'ont découvert les chercheurs dans l'intestin du wombat ?", "options": ["Des dents minuscules", "Deux zones rigides et deux zones souples", "Un os en forme de cube"], "answer": 1, "explain": "La paroi de l'intestin alterne zones rigides et zones souples, ce qui façonne les angles." },
+      { "type": "mcq", "q": "Pourquoi les wombats déposent-ils leurs crottes sur des rochers ou des bûches ?", "options": ["Pour communiquer entre eux", "Pour les faire sécher", "Pour attirer des insectes"], "answer": 0, "explain": "Placées bien en vue, les crottes servent de messages entre wombats." },
+      { "type": "mcq", "q": "Selon un chercheur, pourquoi cette découverte pourrait-elle intéresser l'industrie ?", "options": ["Parce que les crottes font un bon engrais", "Parce qu'on pourrait élever des wombats en usine", "Parce qu'elle montre une façon entièrement nouvelle de fabriquer des cubes"], "answer": 2, "explain": "Former des cubes dans un tube mou est une technique inédite (unprecedented) qui pourrait inspirer la fabrication." },
+      { "type": "fill", "q": "Selon l'étude, les cubes se ___ dans la dernière partie de l'intestin. (former, conditionnel)", "answers": ["formeraient"], "explain": "Le conditionnel journalistique présente une information avec prudence : ils se formeraient = they are thought to form." }
+    ],
+    "source": { "name": "CNN", "url": "https://edition.cnn.com/2021/01/29/australia/wombat-poop-cubes-intl-scli-scn/index.html" }
+  },
+  {
+    "id": "picasso-pour-100-euros",
+    "title": "Un Picasso pour 100 euros",
+    "when": "mai 2020",
+    "paragraphs": [
+      "Acheter un ticket à 100 euros et repartir avec un Picasso : le rêve est devenu réalité pour une Italienne, Claudia Borgogno. En mai 2020, à Paris, elle a remporté le tableau *Nature morte*, une huile de 1921 signée en haut à gauche et estimée à un million d'euros, lors d'une tombola caritative supervisée par la maison de ventes Christie's.",
+      "L'opération, baptisée « 1 Picasso pour 100 euros », est organisée par l'association Aider les autres, avec l'accord de l'administration Picasso. Plus de 51 100 personnes ont tenté leur chance. L'argent récolté servira à l'ONG CARE International pour construire ou rénover des puits, des installations sanitaires et des toilettes dans des villages et des écoles du Cameroun, de Madagascar et du Maroc.",
+      "L'idée vient de Péri Cochin, une animatrice de télévision française, qui voulait permettre au plus grand nombre de participer à une action caritative. Ce n'était d'ailleurs pas un coup d'essai : en 2013, un dessin de Picasso avait déjà été mis en jeu pour sauver une ancienne cité phénicienne au Liban. Le gagnant était alors un Américain de 25 ans. La fortune sourit aux audacieux, dit-on."
+    ],
+    "glossary": [
+      ["une tombola", "a raffle"],
+      ["caritatif", "charitable, for charity"],
+      ["une maison de ventes", "an auction house"],
+      ["tenter sa chance", "to try one's luck"],
+      ["un puits", "a well"],
+      ["une animatrice", "a (female) TV presenter"],
+      ["un coup d'essai", "a first attempt, a trial run"],
+      ["mettre en jeu", "to put up as a prize"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'a gagné Claudia Borgogno ?", "options": ["Un voyage à Paris", "Un million d'euros en espèces", "Un tableau de Picasso"], "answer": 2, "explain": "Elle a remporté *Nature morte*, une huile de Picasso estimée à un million d'euros." },
+      { "type": "mcq", "q": "À quoi servira l'argent récolté ?", "options": ["À construire ou rénover des puits et des sanitaires", "À restaurer un musée Picasso", "À financer une émission de télévision"], "answer": 0, "explain": "L'ONG CARE l'utilisera pour l'eau et l'hygiène au Cameroun, à Madagascar et au Maroc." },
+      { "type": "mcq", "q": "Qu'est-ce qui avait été mis en jeu en 2013 ?", "options": ["Une sculpture de Rodin", "Un dessin de Picasso, pour sauver une cité phénicienne", "Le même tableau"], "answer": 1, "explain": "La première édition, en 2013, devait aider à sauver une ancienne cité phénicienne au Liban." },
+      { "type": "fill", "q": "Plus de 51 100 personnes ont tenté leur ___.", "answers": ["chance"], "explain": "Tenter sa chance = to try one's luck. Au pluriel : ils ont tenté leur chance." }
+    ],
+    "source": { "name": "CNN", "url": "https://www.cnn.com/style/article/picasso-raffle-win-million-painting-intl/index.html" }
+  },
+  {
+    "id": "tour-eiffel-six-metres",
+    "title": "La tour Eiffel prend six mètres",
+    "when": "mars 2022",
+    "paragraphs": [
+      "À plus de 130 ans, la Dame de fer a encore grandi. Le 15 mars 2022, un hélicoptère a déposé une nouvelle antenne au sommet de la tour Eiffel, qui mesure désormais 330 mètres, soit six mètres de plus qu'avant. Le plus haut monument de Paris n'en finit pas de se réinventer.",
+      "Quelques touristes ont assisté à l'opération, tandis que deux techniciens, à peine visibles depuis le sol, fixaient l'antenne à la structure. Celle-ci servira à diffuser la radio numérique dans la région parisienne. Le patron de la société qui exploite le monument a salué un moment historique, de grande fierté, et rare dans la vie de la tour.",
+      "Cette antenne rappelle d'ailleurs que la radio a sauvé la tour. Construite en 1889, elle devait être démontée vingt ans plus tard. Pour lui éviter ce triste sort, Gustave Eiffel s'est efforcé de lui trouver une vocation scientifique : il y a installé des instruments de météorologie et encouragé les observations astronomiques. Mais c'est surtout son rôle d'émetteur radio, d'abord militaire, qui l'a sauvée. Dans les années 1910, elle envoyait même des télégrammes jusqu'aux États-Unis."
+    ],
+    "glossary": [
+      ["la Dame de fer", "the Iron Lady (nickname of the Eiffel Tower)"],
+      ["déposer", "to set down, to drop off"],
+      ["assister à", "to witness, to attend"],
+      ["à peine", "barely"],
+      ["diffuser", "to broadcast"],
+      ["démonter", "to dismantle, to take down"],
+      ["un sort", "a fate"],
+      ["un émetteur", "a transmitter"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi la tour Eiffel a-t-elle grandi ?", "options": ["On a ajouté un étage", "Une nouvelle antenne a été installée à son sommet", "On a refait sa base"], "answer": 1, "explain": "Un hélicoptère a déposé une antenne de six mètres au sommet." },
+      { "type": "mcq", "q": "À quoi servira la nouvelle antenne ?", "options": ["À diffuser la radio numérique", "À surveiller la météo", "À éclairer Paris la nuit"], "answer": 0, "explain": "Elle diffusera la radio numérique dans la région parisienne." },
+      { "type": "mcq", "q": "Qu'est-ce qui a surtout sauvé la tour de la démolition ?", "options": ["Son succès auprès des touristes", "Une décision du roi", "Son rôle d'émetteur radio"], "answer": 2, "explain": "Eiffel lui a trouvé une vocation scientifique, mais c'est surtout la radio qui l'a sauvée." },
+      { "type": "fill", "q": "Deux techniciens, ___ visibles depuis le sol, fixaient l'antenne.", "answers": ["à peine"], "explain": "À peine = barely, hardly. Ici : on les voyait très difficilement depuis le sol." }
+    ],
+    "source": { "name": "RTÉ News, with AFP", "url": "https://www.rte.ie/news/world/2022/0315/1286609-eiffel-tower-paris/" }
+  },
+  {
+    "id": "flamant-rose-492",
+    "title": "Le flamant rose qui a pris la clé des champs",
+    "when": "mars 2022",
+    "paragraphs": [
+      "L'histoire commence en juillet 2005, au zoo de Wichita, dans le Kansas. Alors que les soigneurs taillaient les plumes des flamants roses pour les empêcher de voler, une forte bourrasque s'est levée. Plusieurs oiseaux dont les plumes n'avaient pas encore été taillées en ont profité pour s'envoler. La plupart sont revenus… mais pas le numéro 492 et son compagnon, le numéro 347.",
+      "Les deux fugitifs ont passé quelques jours dans une zone marécageuse près du zoo, en échappant sans cesse aux soigneurs, avant qu'un gros orage ne les emporte pour de bon. Le numéro 347 est parti vers le nord et n'a été aperçu qu'une seule fois, dans le Minnesota. Le numéro 492, lui, a préféré le Sud.",
+      "Près de dix-sept ans plus tard, en mars 2022, un guide de pêche l'a filmé sur la côte texane du golfe du Mexique, à près de 1 000 kilomètres de son ancien zoo. Les services de la faune du Texas, qui le repèrent chaque année depuis cinq ans, l'ont surnommé « Pink Floyd ». Eau salée, climat doux, nourriture abondante : on comprend qu'il n'ait aucune envie de rentrer."
+    ],
+    "glossary": [
+      ["prendre la clé des champs", "to run off, to make a break for it"],
+      ["un soigneur", "a (zoo)keeper"],
+      ["une bourrasque", "a gust of wind"],
+      ["marécageux", "marshy"],
+      ["pour de bon", "for good"],
+      ["apercevoir", "to spot, to catch sight of"],
+      ["repérer", "to spot, to locate"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Comment les flamants ont-ils pu s'envoler ?", "options": ["Quelqu'un avait ouvert leur enclos", "Leurs plumes n'avaient pas encore été taillées", "Ils avaient été relâchés exprès"], "answer": 1, "explain": "Une bourrasque est arrivée pendant la taille des plumes, et ceux qui n'étaient pas encore taillés ont pu voler." },
+      { "type": "mcq", "q": "Qu'est devenu le numéro 347 ?", "options": ["Il est revenu au zoo", "Il vit au Texas avec le 492", "Il a été aperçu une seule fois, dans le Minnesota"], "answer": 2, "explain": "Parti vers le nord, il n'a été vu qu'une fois, puis plus jamais." },
+      { "type": "mcq", "q": "Pourquoi Pink Floyd se plaît-il au Texas ?", "options": ["Pour l'eau salée, le climat doux et la nourriture", "Parce que d'autres flamants de son zoo y vivent", "Parce que les pêcheurs le nourrissent"], "answer": 0, "explain": "La côte texane lui offre de l'eau salée, un climat doux et beaucoup à manger." },
+      { "type": "fill", "q": "Depuis 2005, ce flamant a pris la clé des ___.", "answers": ["champs"], "explain": "Prendre la clé des champs = to run off, to escape (lit. to take the key to the fields)." }
+    ],
+    "source": { "name": "CNN", "url": "https://www.cnn.com/2022/04/01/world/escaped-flamingo-492-texas-scn/index.html" }
+  }
+]
