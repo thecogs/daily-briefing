@@ -3,13 +3,14 @@
 [![Live](https://img.shields.io/badge/live-thecogs.github.io%2Fdaily--briefing-2ea44f)](https://thecogs.github.io/daily-briefing/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A personal daily-routine dashboard — a single static HTML page, no build step. Sign in with Google to sync your habits, streak, and history across every device.
+A personal daily-routine dashboard and learning center: a static site, no build step. Sign in with Google to sync your habits, streak, and history across every device.
 
 **Live:** https://thecogs.github.io/daily-briefing/
 
 ## Contents
 
 - [What it does](#what-it-does)
+- [Courses](#courses)
 - [Authentication and sync](#authentication-and-sync)
 - [Why some things link out instead of embedding](#why-some-things-link-out-instead-of-embedding)
 - [Data and storage](#data-and-storage)
@@ -19,18 +20,35 @@ A personal daily-routine dashboard — a single static HTML page, no build step.
 
 ## What it does
 
-Tracks 14 daily habits as one-tap checkboxes that disappear into a "Completed today" list when done (undo by tapping the chip back). Progress, a 14-day history strip, and a day streak are computed from what you've checked off. A **History** tab lists every past day with what got done that day.
+Three tabs: **Today**, **Learn** and **History**.
 
-Beyond plain checkboxes, a few tasks open into their own tile:
+**Today** tracks 14 daily habits as one-tap checkboxes that move into a "Completed today" list when done (tap the chip to undo). Progress, a 14-day strip and a day streak are computed from what you've checked off. Some habits open into their own tile:
 
-- **Strength training** — a plain yes/no for whatever's on the day's lifting plan.
-- **Cardio** — check off however you did it: hike, run, or 10k steps.
-- **Read a poem** — a real, different poem fetched live every day from [PoetryDB](https://poetrydb.org) (public domain, ~800 poems across 6 poets), plus a link to [today's pick on Poetry Foundation](https://www.poetryfoundation.org/poems/poem-of-the-day).
-- **Pray** — a rotating KJV verse, with a link to [today's actual pick on Bible.com](https://www.bible.com/verse-of-the-day).
-- **20 min of French** — six rotating B1/B2-level reading lessons, each with a grammar note, vocab list, and text-to-speech playback (`SpeechSynthesis`).
-- **Crossword** — a genuinely new mini crossword generated every day (a 5-letter "spine" word paired with three procedurally matched 3-letter across words — thousands of possible combinations, not a fixed set), plus a link to [Dictionary.com's daily crossword](https://www.dictionary.com/games/crossword) for the full-size version.
-- **Morning stretch** — Baduanjin, the classical "Eight Pieces of Brocade" qigong set, with a cue for each move.
-- **Learn something new** — a shuffleable fun-fact tile.
+- **Continue learning**: the next lesson in up to three courses, and how many missed quiz questions are waiting for review.
+- **Strength training** and **Cardio** (hike, run or 10k steps): plain check-offs.
+- **Read a poem**: a real, different poem fetched live every day from [PoetryDB](https://poetrydb.org) (public domain).
+- **Pray**: a daily passage from the Douay-Rheims Bible, with a link to the [day's Mass readings](https://bible.usccb.org/daily-bible-reading).
+- **20 min of French**: the next lesson of the French course, with the older rotating short reads folded underneath.
+- **Crossword**: a new mini crossword generated every day, plus a link to a full-size daily crossword.
+- **Morning stretch**: Baduanjin, the "Eight Pieces of Brocade" qigong set.
+- **Learn something new**: a shuffleable fact tile; finishing any lesson ticks this habit.
+
+**Learn** is a set of short courses. Each course is units of four 5-minute lessons and one longer capstone, every lesson ending in a quiz. Missed questions come back in Review until answered correctly. Finishing a lesson is recorded against the day, so it shows in History and syncs across devices.
+
+**History** lists every past day with the habits and lessons completed.
+
+The interface follows the system light or dark theme, with an Auto / Light / Dark switch, and respects the reduced-motion, reduced-transparency and increased-contrast settings.
+
+## Courses
+
+Each course is one JSON file in [`courses/`](courses), listed in `courses/index.json`. [`AGENTS.md`](AGENTS.md) defines the format, the writing standard and how to add a course; `node tools/validate-courses.mjs` checks them.
+
+Two kinds of course:
+
+- **Written courses** (French, history, biology, medicine): original lessons written for this project.
+- **Human-text-only courses** (poetry and literature, Scripture): every reading is quoted word for word from a named author in a public-domain edition, checked by script against the fetched source. Only the titles and quiz questions are written for the project. Scripture is always the Douay-Rheims Bible (Challoner revision).
+
+The daily verses are built the same way: `data/verse-refs.txt` is a curated list of references, and `tools/build-verses.mjs` copies the text for each out of the Douay-Rheims (Project Gutenberg ebook 8300) into `data/verses.json`.
 
 ## Authentication and sync
 
@@ -48,11 +66,11 @@ The first time a device with existing local history signs in, that history is im
 
 ## Why some things link out instead of embedding
 
-This was originally built as a Claude Artifact, which sandboxes the page and blocks nearly all outbound network requests and embeds. Moving it to a plain static page (this repo) lifted that restriction — which is what makes the live poem fetch and Supabase sync possible at all. Three things are still out of reach for a different reason: Poetry Foundation and Bible.com both block cross-site fetching from any origin (no CORS headers, and Poetry Foundation additionally sits behind a bot challenge), and Dictionary.com's crossword blocks being framed by any other site. None of that is fixable from the client side without those sites' cooperation, so those three link out instead of mirroring the content — everything else that reads "fetched live" (the poem, via PoetryDB) actually is.
+This was originally built as a Claude Artifact, which sandboxes the page and blocks nearly all outbound network requests and embeds. Moving it to a plain static page (this repo) lifted that restriction — which is what makes the live poem fetch and Supabase sync possible at all. Two things are still out of reach for a different reason: Poetry Foundation blocks cross-site fetching from any origin (no CORS headers, and it sits behind a bot challenge), and Dictionary.com's crossword blocks being framed by any other site. None of that is fixable from the client side without those sites' cooperation, so those two link out instead of mirroring the content — everything else that reads "fetched live" (the poem, via PoetryDB) actually is.
 
 ## Data and storage
 
-Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). `localStorage` plays a supporting role: it's an offline cache written alongside every sync, and it's the source for the one-time import into Supabase on a device's first sign-in.
+Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). Learning progress rides in the same `tasks` column under keys that start with `_` (`_learn` for finished lessons and scores, `_review` for cleared review questions), so it needed no schema change. `localStorage` plays a supporting role: it's an offline cache written alongside every sync, and it's the source for the one-time import into Supabase on a device's first sign-in.
 
 | Key | What it holds |
 |---|---|
@@ -64,31 +82,32 @@ The Supabase project URL and anon key are embedded in `index.html` — that's ex
 
 ## Running locally
 
-It's a single self-contained HTML file, so you can open or serve it like any static page:
+It's a static site, so you can serve it like any other (the courses are fetched, so open it through a server, not as a file):
 
 ```bash
 python3 -m http.server 8080
 # then open http://localhost:8080
 ```
 
-Sign-in won't complete from a local server, though — Google and Supabase are both configured to only redirect back to the deployed URL (see [Authentication and sync](#authentication-and-sync)). Local serving is mainly useful for checking markup/content changes before pushing; verify the actual sign-in flow on the deployed site.
+On `localhost` the app skips sign-in and runs on local storage only ("local preview"), because Google and Supabase only redirect back to the deployed URL (see [Authentication and sync](#authentication-and-sync)). Verify the actual sign-in flow on the deployed site.
 
 ## Deploying changes
 
 Pushing to `main` is enough — GitHub Pages serves directly from the branch root (Settings → Pages → Deploy from a branch → `main` / `/`).
 
 ```bash
-git add index.html
+git add -A
 git commit -m "Describe the change"
 git push
 ```
 
 ## Content sources and licensing
 
-- Poems: fetched live from PoetryDB — Dickinson, Blake, Keats, Shelley, Whitman, and Rossetti, all public domain in the US. A small bundled set from the same poets is shown only if the fetch fails.
-- Bible verses: King James Version, public domain.
-- Fun facts, French lessons, the qigong set descriptions, and the crossword word/clue bank: written for this project.
+- Poems on the Today tab: fetched live from PoetryDB (Dickinson, Blake, Keats, Shelley, Whitman and Rossetti, all public domain in the US). A small bundled set is shown only if the fetch fails.
+- Scripture: the Douay-Rheims Bible, Challoner revision, public domain, copied from Project Gutenberg ebook 8300.
+- Poetry and Scripture courses: public-domain texts, each listed with its source in the course's `sources` and shown at the foot of the course page.
+- Other courses, the fun facts, the short French reads, the qigong descriptions and the crossword word bank: written for this project.
 
 ## License
 
-Code in this repo is MIT-licensed (see [LICENSE](LICENSE)). The public-domain poems and KJV verse text embedded in `index.html` are not under copyright.
+Code in this repo is MIT-licensed (see [LICENSE](LICENSE)). The public-domain poems, Scripture and quoted texts in `index.html`, `data/` and `courses/` are not under copyright.

@@ -1,0 +1,2399 @@
+{
+  "id": "scripture-study",
+  "title": "Scripture in Context",
+  "emoji": "📖",
+  "tagline": "Your morning verses in their own chapters, with the Fathers and the Church as guides.",
+  "description": "Four units on reading the Catholic Bible: its seventy-three books and how they reached us, well-loved verses read in their chapters, reading with the Fathers, and a walk through Philippians with St John Chrysostom. Every reading is quoted word for word from the Douay-Rheims Bible or from a named Catholic author in a public-domain edition; only the titles, headings, one-line summaries and quiz questions were written by the course builder.",
+  "level": "Beginner",
+  "sources": [
+    {
+      "author": "English College at Douai and Rheims; revised by Bishop Richard Challoner (d. 1781)",
+      "work": "The Holy Bible, Douay-Rheims Version, Challoner Revision, with annotations and the 1582 Preface to the Reader (Project Gutenberg eBook #1581)",
+      "year": "1582, 1609-1610; revised 1749-1752",
+      "url": "https://gutenberg.pglaf.org/1/5/8/1581/1581-0.txt"
+    },
+    {
+      "author": "St Jerome; tr. W. H. Fremantle",
+      "work": "Letters XXII, LIII and CVII; Preface to the Four Gospels (Nicene and Post-Nicene Fathers, Series 2, vol. 6)",
+      "year": "1892 (CCEL print basis)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf206/cache/npnf206.txt"
+    },
+    {
+      "author": "St Augustine; tr. J. G. Pilkington",
+      "work": "Confessions, Book IX (Nicene and Post-Nicene Fathers, Series 1, vol. 1)",
+      "year": "1886 (CCEL print basis)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf101/cache/npnf101.txt"
+    },
+    {
+      "author": "St Augustine; tr. John Gibb",
+      "work": "Tractates on the Gospel of John, Tractate XII (Nicene and Post-Nicene Fathers, Series 1, vol. 7)",
+      "year": "1886 (CCEL print basis)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf107/cache/npnf107.txt"
+    },
+    {
+      "author": "St Augustine; Oxford translation, ed. A. Cleveland Coxe",
+      "work": "Exposition on the Book of Psalms, Psalm XXIII (Latin XXII) (Nicene and Post-Nicene Fathers, Series 1, vol. 8)",
+      "year": "1886 (CCEL print basis)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf108/cache/npnf108.txt"
+    },
+    {
+      "author": "St John Chrysostom; tr. J. B. Morris and W. H. Simcox, rev. George B. Stevens",
+      "work": "Homilies on Romans XV, XX and XXXI (Nicene and Post-Nicene Fathers, Series 1, vol. 11)",
+      "year": "undated (CCEL print basis: Edinburgh, T&T Clark)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf111/cache/npnf111.txt"
+    },
+    {
+      "author": "St John Chrysostom; tr. W. C. Cotton",
+      "work": "Homilies on Philippians: Introductory Discourse and Homilies II, VI, XII, XIII, XIV (Nicene and Post-Nicene Fathers, Series 1, vol. 13)",
+      "year": "undated (CCEL print basis: Edinburgh, T&T Clark)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf113/cache/npnf113.txt"
+    },
+    {
+      "author": "Thomas à Kempis; tr. William Benham (d. 1910)",
+      "work": "The Imitation of Christ, Book I, chapter 5 (Project Gutenberg eBook #1653)",
+      "year": "Benham translation, 19th century",
+      "url": "https://gutenberg.pglaf.org/1/6/5/1653/1653-0.txt"
+    },
+    {
+      "author": "George J. Reid (d. 1937)",
+      "work": "Canon of the Holy Scriptures, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Canon_of_the_Holy_Scriptures&action=render"
+    },
+    {
+      "author": "Louis Saltet (d. 1952)",
+      "work": "St. Jerome, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/St._Jerome&action=render"
+    },
+    {
+      "author": "Bernard Ward (d. 1920)",
+      "work": "Douay Bible, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Douay_Bible&action=render"
+    },
+    {
+      "author": "Edwin H. Burton (d. 1925)",
+      "work": "Richard Challoner, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Richard_Challoner&action=render"
+    },
+    {
+      "author": "Michael Faulhaber (d. 1952)",
+      "work": "Jeremias, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Jeremias_%28the_Prophet%29&action=render"
+    },
+    {
+      "author": "Charles L. Souvay (d. 1939)",
+      "work": "Isaias, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Isaias&action=render"
+    },
+    {
+      "author": "Walter Drum (d. 1921)",
+      "work": "Psalms, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Psalms&action=render"
+    },
+    {
+      "author": "Walter Drum (d. 1921)",
+      "work": "Parallelism, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Parallelism&action=render"
+    },
+    {
+      "author": "Francis Gigot (d. 1920)",
+      "work": "Book of Proverbs, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Book_of_Proverbs&action=render"
+    },
+    {
+      "author": "William Barry (d. 1930)",
+      "work": "Parables, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Parables&action=render"
+    },
+    {
+      "author": "August Merk (d. 1945)",
+      "work": "Epistle to the Romans, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Epistle_to_the_Romans&action=render"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "The shape of the Catholic Bible",
+      "summary": "Which books the Catholic Bible holds, how its story runs, and how it came to us in Latin and then English.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "The books of the Bible",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The Catholic Encyclopedia explains the word canon and gives the Council of Trent's list of books.",
+          "body": [
+            {
+              "type": "h",
+              "text": "What canon means"
+            },
+            {
+              "type": "quote",
+              "text": "The word canon as applied to the Scriptures has long had a special and consecrated meaning.\n[...]\nThe Greek kanon means primarily a reed, or measuring-rod; by a natural figure it was employed by ancient writers both profane and religious to denote a rule or standard.",
+              "cite": "George J. Reid, “Canon of the Holy Scriptures”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "First and second canon"
+            },
+            {
+              "type": "quote",
+              "text": "Protocanonical (protos, \"first\") is a conventional word denoting those sacred writings which have been always received by Christendom without dispute. The protocanonical books of the Old Testament correspond with those of the Bible of the Hebrews and the O. T. as received by Protestants. The deuterocanonical (deuteros, \"second\") are those whose Scriptural character was contested in some quarters, but which long ago gained a secure footing in the Bible of the Catholic Church, though those of the O. T. are classed by Protestants as the \"Apocrypha\". These consist of seven books: Tobias, Judith, Baruch, Ecclesiasticus, Wisdom, First and Second Machabees; also certain additions to Esther and Daniel.",
+              "cite": "George J. Reid, “Canon of the Holy Scriptures”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "The Council of Trent's list"
+            },
+            {
+              "type": "quote",
+              "text": "The most explicit definition of the Catholic Canon is that given by the Council of Trent, Session IV, 1546. For the O. T. its catalogue reads as follows: \"The five books of Moses (Genesis, Exodus, Leviticus, Numbers, Deuteronomy), Josue, Judges, Ruth, the four books of Kings, two of Paralipomenon, the first and second of Esdras (which latter is called Nehemias), Tobias, Judith, Esther, Job, the Davidic Psalter (in number one hundred and fifty Psalms), Proverbs, Ecclesiastes, the Canticle of Canticles, Wisdom, Ecclesiasticus, Isaias, Jeremias, with Baruch, Ezechiel, Daniel, the twelve minor Prophets (Osee, Joel, Amos, Abdias, Jonas, Micheas, Nahum, Habacuc, Sophonias, Aggeus, Zacharias, Malachias), two books of Machabees, the first and second\". The order of books copies that of the Council of Florence, 1442, and in its general plan is that of the Septuagint. The divergence of titles from those found in the Protestant versions is due to the fact that the official Latin Vulgate retained the forms of the Septuagint.",
+              "cite": "George J. Reid, “Canon of the Holy Scriptures”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "quote",
+              "text": "The Catholic N. T., as defined by the Council of Trent, does not differ, as regards the books contained, from that of all Christian bodies at present.",
+              "cite": "George J. Reid, “Canon of the Holy Scriptures”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "The Greek kanon means primarily a reed, or measuring-rod; by a natural figure it was employed by ancient writers both profane and religious to denote a rule or standard.",
+            "Protocanonical (protos, \"first\") is a conventional word denoting those sacred writings which have been always received by Christendom without dispute.",
+            "The Catholic N. T., as defined by the Council of Trent, does not differ, as regards the books contained, from that of all Christian bodies at present."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "According to the Catholic Encyclopedia, what does the Greek word kanon mean primarily?",
+              "options": [
+                "A list of approved books",
+                "A reed, or measuring-rod",
+                "A sacred scroll",
+                "A decree of a council"
+              ],
+              "answer": 1,
+              "explain": "The article says: “The Greek kanon means primarily a reed, or measuring-rod”, and that it came to mean “a rule or standard”."
+            },
+            {
+              "type": "mcq",
+              "q": "Which of these books does the article name among the seven deuterocanonical books of the Old Testament?",
+              "options": [
+                "Ruth",
+                "Job",
+                "Tobias",
+                "Proverbs"
+              ],
+              "answer": 2,
+              "explain": "The article lists them as “Tobias, Judith, Baruch, Ecclesiasticus, Wisdom, First and Second Machabees”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the word protocanonical denote, according to the article?",
+              "options": [
+                "Those sacred writings which have been always received by Christendom without dispute",
+                "Books written before the time of Moses",
+                "Books kept only in Greek copies",
+                "Books first added at the Council of Trent"
+              ],
+              "answer": 0,
+              "explain": "The article defines protocanonical as “a conventional word denoting those sacred writings which have been always received by Christendom without dispute”."
+            },
+            {
+              "type": "mcq",
+              "q": "Why do some Old Testament titles in the Catholic list differ from those in Protestant versions, according to the article?",
+              "options": [
+                "The Council of Trent gave the books new names",
+                "Bishop Challoner modernised them",
+                "They were taken from the Hebrew titles",
+                "The official Latin Vulgate retained the forms of the Septuagint"
+              ],
+              "answer": 3,
+              "explain": "The article says the divergence of titles “is due to the fact that the official Latin Vulgate retained the forms of the Septuagint”."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "From Genesis to the Apocalypse",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The first and last pages of the Bible, with the introductions the Douay-Rheims gives to its first and last books.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The first book"
+            },
+            {
+              "type": "quote",
+              "text": "This book is so called from its treating of the GENERATION, that is, of the creation and the beginning of the world. The Hebrews call it BERESITH, from the Word with which it begins.",
+              "cite": "Introduction to Genesis in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "quote",
+              "text": "In the beginning God created heaven, and earth.\n[...]\nAnd God said: Be light made. And light was made.",
+              "cite": "Genesis 1:1, 3, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "The opening of Hebrews"
+            },
+            {
+              "type": "quote",
+              "text": "God, who, at sundry times and in divers manners, spoke in times past to the fathers by the prophets, last of all,\nIn these days, hath spoken to us by his Son, whom he hath appointed heir of all things, by whom also he made the world.",
+              "cite": "Hebrews 1:1-2, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "Luke 24"
+            },
+            {
+              "type": "quote",
+              "text": "Then he said to them: O foolish and slow of heart to believe in all things, Which the prophets have spoken.\nOught not Christ to have suffered these things and so, to enter into his glory?\nAnd beginning at Moses and all the prophets, he expounded to them in all the scriptures the things that were concerning him.",
+              "cite": "Luke 24:25-27, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "The last book"
+            },
+            {
+              "type": "quote",
+              "text": "It was written in Greek, in the island of Patmos, where St. John was in banishment by order of the cruel emperor Domitian, about sixty-four years after our Lord’s Ascension.",
+              "cite": "Introduction to the Apocalypse in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "quote",
+              "text": "And I saw a new heaven and a new earth. For the first heaven and the first earth was gone: and the sea is now no more.\nAnd I, John, saw the holy city, the new Jerusalem, coming down out of heaven from God, prepared as a bride adorned for her husband.\nAnd I heard a great voice from the throne, saying: Behold the tabernacle of God with men: and he will dwell with them. And they shall be his people: and God himself with them shall be their God.\n[...]\nAnd he that sat on the throne, said: Behold, I make all things new. And he said to me: Write. For these words are most faithful and true.",
+              "cite": "Apocalypse 21:1-3, 5 (Revelation 21:1-3, 5 in most modern Bibles), Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "He that giveth testimony of these things, saith: Surely, I come quickly: Amen. Come, Lord Jesus.\nThe grace of our Lord Jesus Christ be with you all. Amen.",
+              "cite": "Apocalypse 22:20-21 (Revelation 22:20-21 in most modern Bibles), Douay-Rheims"
+            }
+          ],
+          "takeaways": [
+            "In the beginning God created heaven, and earth.",
+            "And he that sat on the throne, said: Behold, I make all things new.",
+            "The grace of our Lord Jesus Christ be with you all."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "According to the Douay-Rheims introduction, why is Genesis so called?",
+              "options": [
+                "From its author's name",
+                "From its treating of the GENERATION, that is, of the creation and the beginning of the world",
+                "From the Greek word for law",
+                "From the first king of Israel"
+              ],
+              "answer": 1,
+              "explain": "The introduction says: “This book is so called from its treating of the GENERATION, that is, of the creation and the beginning of the world.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In Hebrews 1:1-2, by whom has God spoken “In these days”?",
+              "options": [
+                "By kings",
+                "By the prophets",
+                "By his Son",
+                "By Moses"
+              ],
+              "answer": 2,
+              "explain": "Hebrews 1:1-2 says God spoke in times past “to the fathers by the prophets”, and “In these days, hath spoken to us by his Son”."
+            },
+            {
+              "type": "mcq",
+              "q": "In Luke 24:27, where did Jesus begin when he expounded the scriptures?",
+              "options": [
+                "At Moses and all the prophets",
+                "At the Book of Psalms",
+                "At the Gospels",
+                "At the Book of Kings"
+              ],
+              "answer": 0,
+              "explain": "Luke 24:27 reads: “And beginning at Moses and all the prophets, he expounded to them in all the scriptures the things that were concerning him.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Where was the Apocalypse written, according to the Douay-Rheims introduction?",
+              "options": [
+                "In Rome",
+                "In Jerusalem",
+                "In Ephesus",
+                "In the island of Patmos"
+              ],
+              "answer": 3,
+              "explain": "The introduction says: “It was written in Greek, in the island of Patmos, where St. John was in banishment by order of the cruel emperor Domitian”."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "St Jerome and the Latin Bible",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Who St Jerome was, and his own preface to Pope Damasus on revising the Latin Gospels.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The Catholic Encyclopedia on St Jerome"
+            },
+            {
+              "type": "quote",
+              "text": "Born at Stridon, a town on the confines of Dalmatia and Pannonia, about the year 340-2; died at Bethlehem, 30 September, 420.\n[...]\nDuring this period the exegetical vocation of St. Jerome asserted itself under the influence of Pope Damasus, and took definite shape when the opposition of the ecclesiastics of Rome compelled the caustic Dalmatian to renounce ecclesiastical advancement and retire to Bethlehem.\n[...]\nIn 384 we have the correction of the Latin version of the Four Gospels; in 385, the Epistles of St. Paul; in 384, a first revision of the Latin Psalms according to the accepted text of the Septuagint (Roman Psalter); in 384, the revision of the Latin version of the Book of Job, after the accepted version of the Septuagint; between 386 and 391 a second revision of the Latin Psalter, this time according to the text of the \"Hexapla\" of Origen (Gallican Psalter, embodied in the Vulgate).\n[...]\nBetween 390 and 405, St. Jerome gave all his attention to the translation of the Old Testament according to the Hebrew, but this work alternated with many others.",
+              "cite": "Louis Saltet, “St. Jerome”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "St Jerome to Pope Damasus"
+            },
+            {
+              "type": "quote",
+              "text": "You urge me to revise the old Latin version, and, as it were, to sit in judgment on the copies of the Scriptures which are now scattered throughout the whole world; and, inasmuch as they differ from one another, you would have me decide which of them agree with the Greek original.\n[...]\nI therefore promise in this short Preface the four Gospels only, which are to be taken in the following order, Matthew, Mark, Luke, John, as they have been revised by a comparison of the Greek manuscripts. Only early ones have been used. But to avoid any great divergences from the Latin which we are accustomed to read, I have used my pen with some restraint, and while I have corrected only such passages as seemed to convey a different meaning, I have allowed the rest to remain as they are.",
+              "cite": "St Jerome, Preface to the Four Gospels, addressed to Pope Damasus, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            }
+          ],
+          "takeaways": [
+            "Born at Stridon, a town on the confines of Dalmatia and Pannonia, about the year 340-2; died at Bethlehem, 30 September, 420.",
+            "Between 390 and 405, St. Jerome gave all his attention to the translation of the Old Testament according to the Hebrew, but this work alternated with many others.",
+            "Only early ones have been used."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Under whose influence, according to the Catholic Encyclopedia, did St Jerome's exegetical vocation assert itself?",
+              "options": [
+                "St Augustine",
+                "Pope Damasus",
+                "St Gregory of Nazianzus",
+                "Rufinus"
+              ],
+              "answer": 1,
+              "explain": "The article says that during this period “the exegetical vocation of St. Jerome asserted itself under the influence of Pope Damasus”."
+            },
+            {
+              "type": "mcq",
+              "q": "In his preface, what does Jerome say the four Gospels have been revised by?",
+              "options": [
+                "A comparison of the Hebrew manuscripts",
+                "A council of bishops",
+                "A comparison of the Greek manuscripts",
+                "The Latin texts alone"
+              ],
+              "answer": 2,
+              "explain": "Jerome says the Gospels are given “as they have been revised by a comparison of the Greek manuscripts. Only early ones have been used.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Why did Jerome use his pen “with some restraint”?",
+              "options": [
+                "To avoid any great divergences from the Latin which we are accustomed to read",
+                "Because Damasus forbade any changes",
+                "Because he had no Greek copies",
+                "To finish the work before he left Rome"
+              ],
+              "answer": 0,
+              "explain": "He writes: “to avoid any great divergences from the Latin which we are accustomed to read, I have used my pen with some restraint”."
+            },
+            {
+              "type": "mcq",
+              "q": "In what order does Jerome say the four Gospels are to be taken?",
+              "options": [
+                "John, Luke, Mark, Matthew",
+                "Mark, Matthew, Luke, John",
+                "Luke, Matthew, Mark, John",
+                "Matthew, Mark, Luke, John"
+              ],
+              "answer": 3,
+              "explain": "The preface says the four Gospels “are to be taken in the following order, Matthew, Mark, Luke, John”."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "St Jerome's tour of the library",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In a letter to Paulinus, St Jerome walks through the books of the Bible one by one.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The Old Testament"
+            },
+            {
+              "type": "quote",
+              "text": "Genesis, we shall be told, needs no explanation; its topics are too simple--the birth of the world, the origin of the human race, the division of the earth, the confusion of tongues, and the descent of the Hebrews into Egypt!\n[...]\nAs for Isaiah, Jeremiah, Ezekiel, and Daniel, who can fully understand or adequately explain them? The first of them seems to compose not a prophecy but a gospel.\n[...]\nDavid, who is our Simonides, Pindar, and Alcæus, our Horace, our Catullus, and our Serenus all in one, sings of Christ to his lyre; and on a psaltery with ten strings calls him from the lower world to rise again.",
+              "cite": "St Jerome, Letter LIII, to Paulinus, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            },
+            {
+              "type": "h",
+              "text": "The New Testament"
+            },
+            {
+              "type": "quote",
+              "text": "The New Testament I will briefly deal with. Matthew, Mark, Luke and John are the Lord's team of four, the true cherubim or store of knowledge.\n[...]\nThe apostle Paul writes to seven churches (for the eighth epistle--that to the Hebrews--is not generally counted in with the others). He instructs Timothy and Titus; he intercedes with Philemon for his runaway slave. Of him I think it better to say nothing than to write inadequately. The Acts of the Apostles seem to relate a mere unvarnished narrative descriptive of the infancy of the newly born church; but when once we realize that their author is Luke the physician whose praise is in the gospel, we shall see that all his words are medicine for the sick soul.\n[...]\nThe apocalypse of John has as many mysteries as words.",
+              "cite": "St Jerome, Letter LIII, to Paulinus, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            },
+            {
+              "type": "h",
+              "text": "Jerome's request"
+            },
+            {
+              "type": "quote",
+              "text": "I beg of you, my dear brother, to live among these books, to meditate upon them, to know nothing else, to seek nothing else. Does not such a life seem to you a foretaste of heaven here on earth?",
+              "cite": "St Jerome, Letter LIII, to Paulinus, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            }
+          ],
+          "takeaways": [
+            "The first of them seems to compose not a prophecy but a gospel.",
+            "The apocalypse of John has as many mysteries as words.",
+            "I beg of you, my dear brother, to live among these books, to meditate upon them, to know nothing else, to seek nothing else."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Of Isaiah, Jeremiah, Ezekiel and Daniel, what does Jerome say the first “seems to compose”?",
+              "options": [
+                "Not a prophecy but a gospel",
+                "A book of laws",
+                "A history of the kings",
+                "A song for the temple"
+              ],
+              "answer": 0,
+              "explain": "Jerome writes: “The first of them seems to compose not a prophecy but a gospel.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Whom does Jerome call “the Lord's team of four”?",
+              "options": [
+                "Peter, James, John and Andrew",
+                "Isaiah, Jeremiah, Ezekiel and Daniel",
+                "The four books of Kings",
+                "Matthew, Mark, Luke and John"
+              ],
+              "answer": 3,
+              "explain": "He writes: “Matthew, Mark, Luke and John are the Lord's team of four, the true cherubim or store of knowledge.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Jerome say about the words of the Acts of the Apostles, once we realize their author is Luke the physician?",
+              "options": [
+                "They are hard to understand",
+                "All his words are medicine for the sick soul",
+                "They should be read before the Gospels",
+                "They are only a record of journeys"
+              ],
+              "answer": 1,
+              "explain": "Jerome says that once we realize the author is Luke the physician, “we shall see that all his words are medicine for the sick soul”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Jerome beg Paulinus to do?",
+              "options": [
+                "To copy the books for his church",
+                "To learn Hebrew first",
+                "To live among these books, to meditate upon them",
+                "To read only the New Testament"
+              ],
+              "answer": 2,
+              "explain": "Jerome writes: “I beg of you, my dear brother, to live among these books, to meditate upon them, to know nothing else, to seek nothing else.”"
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "How the Douay-Rheims came to be",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "The Catholic Encyclopedia tells the story of the English College at Douai, the Rheims New Testament of 1582 and Bishop Challoner's revision.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The title page of this Bible"
+            },
+            {
+              "type": "quote",
+              "text": "The Holy Bible\nTranslated from the Latin Vulgate\nDiligently Compared with the Hebrew, Greek, and Other Editions in Divers Languages\nTHE OLD TESTAMENT\nFirst Published by the English College at Douay\nA.D. 1609 & 1610\nand\nTHE NEW TESTAMENT\nFirst Published by the English College at Rheims\nA.D. 1582\nWith Annotations\nThe Whole Revised and Diligently Compared with the Latin Vulgate by Bishop Richard Challoner A.D. 1749-1752",
+              "cite": "Title page of the Douay-Rheims Bible, Challoner revision (Project Gutenberg edition)"
+            },
+            {
+              "type": "h",
+              "text": "Why the translation was made"
+            },
+            {
+              "type": "quote",
+              "text": "The original Douay Version, which is the foundation on which nearly all English Catholic versions are still based, owed its existence to the religious controversies of the sixteenth century. Many Protestant versions of the Scriptures had been issued and were used largely by the Reformers for polemical purposes. The renderings of some of the texts showed evident signs of controversial bias, and it became of the first importance for the English Catholics of the day to be furnished with a translation of their own, on the accuracy of which they could depend and to which they could appeal in the course of argument. The work of preparing such a version was undertaken by the members of the English College at Douai, in Flanders, founded by William Allen (afterwards cardinal) in 1568. The chief share of the translating was borne by Dr. Gregory Martin, formerly of St. John's College, Oxford. His text was revised by Thomas Worthington, Richard Bristowe, John Reynolds, and Allen himself -- all of them Oxford men. A series of notes was added, designed to answer the theological arguments of the Reformers; these were prepared by Allen, assisted by Bristowe and Worthington.",
+              "cite": "Bernard Ward, “Douay Bible”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "How it was translated"
+            },
+            {
+              "type": "quote",
+              "text": "The object of the work was, of course not limited to controversial purposes; in the case of the New Testament, especially, it was meant for pious use among Catholics.\n[...]\nIn the first place they translated directly, not from the original Hebrew or Greek, but from the Latin Vulgate of St. Jerome. This had been declared authoritative for Catholics by the Council of Trent; but it was also commonly admitted that the text was purer than in any manuscripts at that time extant in the original languages. Then, also, in the translation, many technical words were retained bodily, such as pasch, parasceve, azymes, etc. In some instances, also where it was found difficult or impossible to find a suitable English equivalent for a Latin word, the latter was retained in an anglicized form. Thus in Phil., ii, 8, we get \"He exinanited himself\", and in Heb., ix, 28, \"Christ was offered once to exhaust the sins of many\". It was considered that an ordinary reader, finding the word unintelligible, would pause and inquire its meaning and that this was preferable to satisfying him with an inadequate rendering.\n[...]\nThe general result was a version in cumbersome English, so full of latinisms as to be in places hardly readable, but withal scholarly and accurate.",
+              "cite": "Bernard Ward, “Douay Bible”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "Rheims, 1582, and Douai, 1609-10"
+            },
+            {
+              "type": "quote",
+              "text": "In the year 1578, owing to political troubles, the college was temporarily transferred from Douai (which was then in the dominions of the King of Spain) to Reims, and during its sojourn there, in 1582, the New Testament was published, and became consequently known as the \"Rheims Testament\".\n[...]\nThe Old Testament was delayed by want of means, until the whole Bible was eventually published in two quarto volumes, in 1609 and 1610, by which time the college had returned to Douai, and the recommendation was signed by three doctors of that university.",
+              "cite": "Bernard Ward, “Douay Bible”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "From the 1582 preface to the reader"
+            },
+            {
+              "type": "quote",
+              "text": "NOVV TO GIVE thee also intelligence in particular, most gentle Reader, of such thinges as it behoueth thee specially to knovv concerning our Translation: Vve translate the old vulgar Latin text, not the common Greeke text, for these causes.\n[...]\n1. It is so auncient, that it vvas vsed in the Church of God aboue 1300 yeres agoe, as appeareth by the fathers of those times.",
+              "cite": "The Preface to the Reader, Rheims New Testament (1582), as printed in the appendices of the Project Gutenberg Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "Bishop Challoner"
+            },
+            {
+              "type": "quote",
+              "text": "Bishop of Debra, Vicar Apostolic of the London District, author of spiritual and controversial works, b. 29 Sept., 1691; d. 12 Jan., 1781.\n[...]\nDisguised as a layman, Dr. Challoner ministered to the small number of Catholics, celebrating Mass secretly in obscure ale-houses, cockpits, and wherever small gatherings could assemble without exciting remark.\n[...]\nAnother work to which he devoted much energy and time was the preparation of a revised edition of the Douay Bible and Reims New Testament. The chief points to note in his edition are the elimination of the obscure and literal translations from the Latin in which the original version abounds, the alteration of obsolete words, a closer approximation in some respects to the Anglican version, as, for instance, in the substitution of \"The Lord\" for \"Our Lord\", and finally the printing of the verses separately.\n[...]\nDr. Challoner's Bible has been the groundwork of nearly all subsequent English versions.",
+              "cite": "Edwin H. Burton, “Richard Challoner”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "What Challoner changed"
+            },
+            {
+              "type": "quote",
+              "text": "Although the Bibles in use in the twentieth century by the Catholics of England and Ireland are popularly styled the Douay Version, they are most improperly so called; they are founded, with more or less alteration, on a series of revisions undertaken by Bishop Challoner in 1749-52. His object was to meet the practical want felt by the Catholics of his day of a Bible moderate in size and price, in readable English, and with notes more suitable to the time.\n[...]\nThe changes introduced by him were so considerable that, according to Cardinal Newman, they \"almost amounted to a new translation\".",
+              "cite": "Bernard Ward, “Douay Bible”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "The chief share of the translating was borne by Dr. Gregory Martin, formerly of St. John's College, Oxford.",
+            "The general result was a version in cumbersome English, so full of latinisms as to be in places hardly readable, but withal scholarly and accurate.",
+            "Dr. Challoner's Bible has been the groundwork of nearly all subsequent English versions."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "According to Ward, who bore the chief share of the translating of the original Douay Version?",
+              "options": [
+                "William Allen",
+                "Richard Challoner",
+                "Thomas Worthington",
+                "Dr. Gregory Martin"
+              ],
+              "answer": 3,
+              "explain": "Ward writes: “The chief share of the translating was borne by Dr. Gregory Martin, formerly of St. John's College, Oxford.”"
+            },
+            {
+              "type": "mcq",
+              "q": "From what text did the Douay translators translate directly?",
+              "options": [
+                "The Latin Vulgate of St. Jerome",
+                "The original Hebrew and Greek",
+                "The Bishops' Bible",
+                "The Septuagint Greek"
+              ],
+              "answer": 0,
+              "explain": "Ward writes that “they translated directly, not from the original Hebrew or Greek, but from the Latin Vulgate of St. Jerome”."
+            },
+            {
+              "type": "mcq",
+              "q": "Why were some Latin words kept in an anglicized form, such as “He exinanited himself”?",
+              "options": [
+                "The printers had no English type",
+                "Bishop Challoner preferred Latin words",
+                "It was thought an ordinary reader, finding the word unintelligible, would pause and inquire its meaning",
+                "The Council of Trent required it"
+              ],
+              "answer": 2,
+              "explain": "Ward says it “was considered that an ordinary reader, finding the word unintelligible, would pause and inquire its meaning and that this was preferable to satisfying him with an inadequate rendering”."
+            },
+            {
+              "type": "mcq",
+              "q": "Where was the college when the New Testament was published in 1582?",
+              "options": [
+                "Douai",
+                "Reims",
+                "Rouen",
+                "Antwerp"
+              ],
+              "answer": 1,
+              "explain": "Ward says the college was transferred to Reims in 1578, “and during its sojourn there, in 1582, the New Testament was published”."
+            },
+            {
+              "type": "mcq",
+              "q": "What delayed the Old Testament until 1609 and 1610?",
+              "options": [
+                "Want of means",
+                "A ban by the king",
+                "The death of the translator",
+                "A dispute among the bishops"
+              ],
+              "answer": 0,
+              "explain": "Ward writes: “The Old Testament was delayed by want of means, until the whole Bible was eventually published in two quarto volumes, in 1609 and 1610”."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Challoner set out to provide, according to Ward?",
+              "options": [
+                "A Bible in Latin and English side by side",
+                "A Bible with no notes at all",
+                "A new translation from the Hebrew",
+                "A Bible moderate in size and price, in readable English, and with notes more suitable to the time"
+              ],
+              "answer": 3,
+              "explain": "Ward says Challoner's object “was to meet the practical want felt by the Catholics of his day of a Bible moderate in size and price, in readable English, and with notes more suitable to the time”."
+            },
+            {
+              "type": "mcq",
+              "q": "According to Cardinal Newman, as quoted by Ward, what did Challoner's changes almost amount to?",
+              "options": [
+                "A new translation",
+                "A return to the 1582 text",
+                "A copy of the Vulgate",
+                "A shorter Bible"
+              ],
+              "answer": 0,
+              "explain": "Ward writes that, according to Cardinal Newman, the changes “almost amounted to a new translation”."
+            },
+            {
+              "type": "fill",
+              "q": "Burton writes: “Disguised as a ___, Dr. Challoner ministered to the small number of Catholics”.",
+              "answers": [
+                "layman"
+              ],
+              "explain": "The article says: “Disguised as a layman, Dr. Challoner ministered to the small number of Catholics, celebrating Mass secretly in obscure ale-houses, cockpits”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Morning verses at home",
+      "summary": "Six of the morning verses read in their chapters, each with a Father or a commentator beside it; Philippians 4:6-7 comes in Unit 4.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "Jeremias 29:11 and the letter to Babylon",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The verse inside the letter it belongs to, with Cardinal Faulhaber's article on the prophet who sent it.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The letter"
+            },
+            {
+              "type": "quote",
+              "text": "Now these are the words of the letter which Jeremias the prophet sent from Jerusalem to the residue of the ancients that were carried into captivity, and to the priests, and to the prophets, and to all the people, whom Nabuchodonosor had carried away from Jerusalem to Babylon:\n[...]\nThus saith the Lord of hosts the God of Israel, to all that are carried away captives, whom I have caused to be carried away from Jerusalem to Babylon:\nBuild ye houses, and dwell in them: and plant orchards, and eat the fruit of them.\n[...]\nAnd seek the peace of the city, to which I have caused you to be carried away captives; and pray to the Lord for it: for in the peace thereof shall be your peace.\n[...]\nFor thus saith the Lord: When the seventy years shall begin to be accomplished in Babylon, I will visit you: and I will perform my good word in your favour, to bring you again to this place.\nFor I know the thoughts that I think towards you, saith the Lord, thoughts of peace, and not of affliction, to give you an end and patience.\nAnd you shall call upon me, and you shall go: and you shall pray to me, and I will hear you.\nYou shall seek me, and shall find me: when you shall seek me with all your heart.",
+              "cite": "Jeremias 29:1, 4-5, 7, 10-13 (Jeremiah 29 in most modern Bibles), Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "The Catholic Encyclopedia on this letter"
+            },
+            {
+              "type": "quote",
+              "text": "Both in a letter to the exiles in Babylon, and by word of mouth, Jeremias exhorts the captives to conform to the decrees of Jahweh (xxvi-xxix).\n[...]\nNevertheless, at the grave of the religious hopes of Israel, he still has the expectation that the Lord, notwithstanding all that has happened, will bring His promises to pass for the sake of His name. The Lord thinks \"thoughts of peace, and not of affliction\", and will let Himself be found of those who seek (xxix, 10-14). As He watched to destroy, so will He likewise watch to build up (xxxi, 28).",
+              "cite": "Michael Faulhaber, “Jeremias”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "And seek the peace of the city, to which I have caused you to be carried away captives; and pray to the Lord for it: for in the peace thereof shall be your peace.",
+            "For I know the thoughts that I think towards you, saith the Lord, thoughts of peace, and not of affliction, to give you an end and patience.",
+            "You shall seek me, and shall find me: when you shall seek me with all your heart."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "To whom does Jeremias 29:4 address the Lord's message?",
+              "options": [
+                "To Babylon's king",
+                "To all that are carried away captives",
+                "To the temple priests alone",
+                "To the people of Egypt"
+              ],
+              "answer": 1,
+              "explain": "Jeremias 29:4 reads: “Thus saith the Lord of hosts the God of Israel, to all that are carried away captives, whom I have caused to be carried away from Jerusalem to Babylon”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the Lord tell the captives to seek in Jeremias 29:7?",
+              "options": [
+                "A way back to Jerusalem",
+                "The favour of the king",
+                "New prophets",
+                "The peace of the city"
+              ],
+              "answer": 3,
+              "explain": "Jeremias 29:7 says: “And seek the peace of the city, to which I have caused you to be carried away captives; and pray to the Lord for it”."
+            },
+            {
+              "type": "mcq",
+              "q": "What time does Jeremias 29:10 name?",
+              "options": [
+                "When the seventy years shall begin to be accomplished in Babylon",
+                "After seven years",
+                "At the end of one year",
+                "When a new king is crowned"
+              ],
+              "answer": 0,
+              "explain": "Jeremias 29:10 reads: “When the seventy years shall begin to be accomplished in Babylon, I will visit you”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Cardinal Faulhaber say Jeremias exhorts the captives to do, in this letter and by word of mouth?",
+              "options": [
+                "To flee to Egypt",
+                "To rebuild the temple at once",
+                "To conform to the decrees of Jahweh",
+                "To choose a new king"
+              ],
+              "answer": 2,
+              "explain": "The article says that in a letter to the exiles “Jeremias exhorts the captives to conform to the decrees of Jahweh (xxvi-xxix)”."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "Isaias 41:10 in its chapter",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The verse with the lines before and after it, the opening of Isaias 40, and Bishop Challoner's introduction to the prophet.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Where these chapters begin"
+            },
+            {
+              "type": "quote",
+              "text": "Be comforted, be comforted, my people, saith your God.\nSpeak ye to the heart of Jerusalem, and call to her: for her evil is come to an end, her iniquity is forgiven: she hath received of the hand of the Lord double for all her sins.",
+              "cite": "Isaias 40:1-2 (Isaiah 40:1-2 in most modern Bibles), Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "The second collection (xl-lvi) deals throughout with Israel's restoration from the Babylonian exile.",
+              "cite": "Charles L. Souvay, “Isaias”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "The passage"
+            },
+            {
+              "type": "quote",
+              "text": "But thou Israel, art my servant, Jacob whom I have chosen, the seed of Abraham my friend:\nIn whom I have taken thee from the ends of the earth, and from the remote parts thereof have called thee, and said to thee: Thou art my servant, I have chosen thee, and have not cast thee away.\nFear not, for I am with thee: turn not aside, for I am thy God: I have strengthened thee, and have helped thee, and the right hand of my just one hath upheld thee.\n[...]\nFor I am the Lord thy God, who take thee by the hand, and say to thee: Fear not, I have helped thee.",
+              "cite": "Isaias 41:8-10, 13 (Isaiah 41:8-10, 13 in most modern Bibles), Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "Bishop Challoner's introduction to Isaias"
+            },
+            {
+              "type": "quote",
+              "text": "This inspired writer is called by the Holy Ghost, the great prophet, (Ecclesiasticus 48.25,) from the greatness of his prophetic spirit, by which he hath foretold so long before, and in so clear a manner, the coming of Christ, the mysteries of our redemption, the calling of the Gentiles, and the glorious establishment, and perpetual flourishing of the church of Christ: insomuch that he may seem to have been rather an evangelist than a prophet. His very name is not without mystery; for Isaias in Hebrew signifies the salvation of the Lord, or Jesus is the Lord.",
+              "cite": "Introduction to the Prophecy of Isaias in the Douay-Rheims Bible (Challoner revision)"
+            }
+          ],
+          "takeaways": [
+            "Be comforted, be comforted, my people, saith your God.",
+            "Fear not, for I am with thee: turn not aside, for I am thy God: I have strengthened thee, and have helped thee, and the right hand of my just one hath upheld thee.",
+            "For I am the Lord thy God, who take thee by the hand, and say to thee: Fear not, I have helped thee."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Whom does the Lord address as “my servant” in Isaias 41:8?",
+              "options": [
+                "Cyrus",
+                "Isaias",
+                "Israel, Jacob whom I have chosen",
+                "Jerusalem"
+              ],
+              "answer": 2,
+              "explain": "Isaias 41:8 reads: “But thou Israel, art my servant, Jacob whom I have chosen, the seed of Abraham my friend”."
+            },
+            {
+              "type": "mcq",
+              "q": "In Isaias 41:13, what does the Lord say he does?",
+              "options": [
+                "Take thee by the hand",
+                "Lead thee home at once",
+                "Give thee riches",
+                "Send thee a letter"
+              ],
+              "answer": 0,
+              "explain": "Isaias 41:13 reads: “For I am the Lord thy God, who take thee by the hand, and say to thee: Fear not, I have helped thee.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to the Catholic Encyclopedia, what does the second collection (xl-lvi) deal with throughout?",
+              "options": [
+                "The reign of King David",
+                "Israel's restoration from the Babylonian exile",
+                "The building of the first temple",
+                "The law given at Sinai"
+              ],
+              "answer": 1,
+              "explain": "Souvay writes: “The second collection (xl-lvi) deals throughout with Israel's restoration from the Babylonian exile.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Bishop Challoner's introduction, what does the name Isaias signify in Hebrew?",
+              "options": [
+                "Servant of God",
+                "The voice in the desert",
+                "The gift of God",
+                "The salvation of the Lord"
+              ],
+              "answer": 3,
+              "explain": "The introduction says: “Isaias in Hebrew signifies the salvation of the Lord, or Jesus is the Lord.”"
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "The Shepherd psalm: Psalm 22",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The psalm most Bibles number 23, with the Douay note on its first line and St Augustine's short exposition.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Why the number differs"
+            },
+            {
+              "type": "quote",
+              "text": "The printed Hebrew Bible lists 150 psalms.\n[...]\nThe Vulgate follows the numeration of the Septuagint but omits Ps. cli.\n[...]\nEach numeration has its defects; neither is preferable to the other.",
+              "cite": "Walter Drum, “Psalms”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "The psalm"
+            },
+            {
+              "type": "quote",
+              "text": "A psalm for David. The Lord ruleth me: and I shall want nothing.\nHe hath set me in a place of pasture. He hath brought me up, on the water of refreshment:\nHe hath converted my soul. He hath led me on the paths of justice, for his own name’s sake.\nFor though I should walk in the midst of the shadow of death, I will fear no evils, for thou art with me. Thy rod and thy staff, they have comforted me.\nThou hast prepared a table before me against them that afflict me. Thou hast anointed my head with oil; and my chalice which inebriateth me, how goodly is it!\nAnd thy mercy will follow me all the days of my life. And that I may dwell in the house of the Lord unto length of days.",
+              "cite": "Psalm 22:1-6 (Psalm 23 in most modern Bibles), Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "Ruleth me.... In Hebrew, Is my shepherd, viz., to feed, guide, and govern me.",
+              "cite": "Note on Psalm 22:1 in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "St Augustine on this psalm"
+            },
+            {
+              "type": "quote",
+              "text": "1. The Church speaks to Christ: \"The Lord feedeth me, and I shall lack nothing\" (ver. 1). The Lord Jesus Christ is my Shepherd, \"and I shall lack nothing.\"\n[...]\n4. \"Yea, though I walk in the midst of the shadow of death\" (ver. 4). Yea, though I walk in the midst of this life, which is the shadow of death. \"I will fear no evil, for Thou art with me.\" I will fear no evil, for Thou dwellest in my heart by faith: and Thou art now with me, that after the shadow of death I too may be with Thee.",
+              "cite": "St Augustine, Exposition on the Book of Psalms, Psalm XXIII (Latin XXII), tr. the Oxford translators, ed. A. Cleveland Coxe (Nicene and Post-Nicene Fathers, Series 1, vol. 8)"
+            }
+          ],
+          "takeaways": [
+            "A psalm for David. The Lord ruleth me: and I shall want nothing.",
+            "For though I should walk in the midst of the shadow of death, I will fear no evils, for thou art with me.",
+            "Each numeration has its defects; neither is preferable to the other."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "According to the Douay note on verse 1, what does the Hebrew have where the Douay-Rheims says “Ruleth me”?",
+              "options": [
+                "Is my king",
+                "Is my shepherd",
+                "Is my light",
+                "Is my rock"
+              ],
+              "answer": 1,
+              "explain": "The note reads: “Ruleth me.... In Hebrew, Is my shepherd, viz., to feed, guide, and govern me.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Whose numbering of the Psalms does the Vulgate follow, according to the Catholic Encyclopedia?",
+              "options": [
+                "The printed Hebrew Bible",
+                "St Augustine's",
+                "The Septuagint",
+                "Bishop Challoner's"
+              ],
+              "answer": 2,
+              "explain": "Drum writes: “The Vulgate follows the numeration of the Septuagint but omits Ps. cli.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In St Augustine's reading, who is speaking in this psalm?",
+              "options": [
+                "The Church speaks to Christ",
+                "Moses speaks to Israel",
+                "A shepherd speaks to his flock",
+                "An angel speaks to David"
+              ],
+              "answer": 0,
+              "explain": "Augustine's exposition begins: “The Church speaks to Christ”."
+            },
+            {
+              "type": "mcq",
+              "q": "How does Augustine explain “the midst of the shadow of death”?",
+              "options": [
+                "The grave",
+                "A dark valley near Jerusalem",
+                "The time before baptism",
+                "This life, which is the shadow of death"
+              ],
+              "answer": 3,
+              "explain": "Augustine writes: “Yea, though I walk in the midst of this life, which is the shadow of death.”"
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "Proverbs 3:5-6 in its chapter",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The verses with the chapter around them, and Father Gigot of the Catholic Encyclopedia on how the Book of Proverbs begins.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The book"
+            },
+            {
+              "type": "quote",
+              "text": "This Book is so called, because it consists of wise and weighty sentences: regulating the morals of men: and directing them to wisdom and virtue. And these sentences are also called PARABLES, because great truths are often couched in them under certain figures and similitudes.",
+              "cite": "Introduction to the Book of Proverbs in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "The chapter"
+            },
+            {
+              "type": "quote",
+              "text": "My son, forget not my law, and let thy heart keep my commandments.\nFor they shall add to thee length of days, and years of life, and peace.\nLet not mercy and truth leave thee, put them about thy neck, and write them in the tables of thy heart.\nAnd thou shalt find grace, and good understanding before God and men.\nHave confidence in the Lord with all thy heart, and lean not upon thy own prudence.\nIn all thy ways think on him, and he will direct thy steps.\nBe not wise in thy own conceit: fear God, and depart from evil:\n[...]\nMy son, reject not the correction of the Lord: and do not faint when thou art chastised by him:\nFor whom the Lord loveth, he chastiseth: and as a father in the son he pleaseth himself.",
+              "cite": "Proverbs 3:1-7, 11-12, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "The Catholic Encyclopedia on Proverbs"
+            },
+            {
+              "type": "quote",
+              "text": "In general, the Hebrew word Mashal (constr. plur. Míshlê) denotes a representative saying, that is, a statement which, however deduced from a single instance, is capable of application to other instances of a similar kind. Taken in this sense, it corresponds pretty well to the words proverb, parable, maxim etc., in our Western literatures.\n[...]\nThe first part of the book (i, 7-ix), itself a hortatory introduction to the collection of proverbs which follows, is a commendation of wisdom. After a deeply religious epigraph (i, 7), the writer, speaking like a father, gives a series of exhortations and warnings to an imagined pupil or disciple. He warns him against evil company (i, 8-19); describes to him the advantages attending the pursuit of wisdom, and the evils to be avoided by such course (ii); exhorts him to obedience, to trust in God, to the payment of legal offerings, to patience under the Divine chastisements, and sets forth the priceless value of wisdom (iii, 1-26).",
+              "cite": "Francis Gigot, “Book of Proverbs”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "Have confidence in the Lord with all thy heart, and lean not upon thy own prudence.",
+            "In all thy ways think on him, and he will direct thy steps.",
+            "For whom the Lord loveth, he chastiseth: and as a father in the son he pleaseth himself."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In Proverbs 3:5, what are we told not to lean upon?",
+              "options": [
+                "Thy own prudence",
+                "The counsel of kings",
+                "Thy riches",
+                "Thy neighbour's advice"
+              ],
+              "answer": 0,
+              "explain": "Proverbs 3:5 reads: “Have confidence in the Lord with all thy heart, and lean not upon thy own prudence.”"
+            },
+            {
+              "type": "mcq",
+              "q": "How does Father Gigot describe whoever speaks in the opening part of Proverbs?",
+              "options": [
+                "As a king writing laws",
+                "As a prophet speaking to exiles",
+                "As a priest teaching in the temple",
+                "As speaking like a father to an imagined pupil or disciple"
+              ],
+              "answer": 3,
+              "explain": "Gigot writes: “the writer, speaking like a father, gives a series of exhortations and warnings to an imagined pupil or disciple.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Why, according to the Douay introduction, are these sentences also called PARABLES?",
+              "options": [
+                "Because they were spoken by Our Lord",
+                "Because great truths are often couched in them under certain figures and similitudes",
+                "Because they are arranged by the alphabet",
+                "Because they were sung in the temple"
+              ],
+              "answer": 1,
+              "explain": "The introduction says: “these sentences are also called PARABLES, because great truths are often couched in them under certain figures and similitudes.”"
+            },
+            {
+              "type": "fill",
+              "q": "Proverbs 3:6 (Douay-Rheims): “In all thy ways think on him, and he will direct thy ___.”",
+              "answers": [
+                "steps"
+              ],
+              "explain": "The Douay-Rheims reads: “In all thy ways think on him, and he will direct thy steps.”"
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "John 3:16 and Romans 8:28 in their chapters",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Two famous verses in their chapters, with St Augustine on John 3 and St John Chrysostom on Romans 8.",
+          "body": [
+            {
+              "type": "h",
+              "text": "John 3:1-3"
+            },
+            {
+              "type": "quote",
+              "text": "And there was a man of the Pharisees, named Nicodemus, a ruler of the Jews.\nThis man came to Jesus by night and said to him: Rabbi, we know that thou art come a teacher from God; for no man can do these signs which thou dost, unless God be with him.\nJesus answered and said to him: Amen, amen, I say to thee, unless a man be born again, he cannot see the kingdom of God.",
+              "cite": "John 3:1-3, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "John 3:14-17"
+            },
+            {
+              "type": "quote",
+              "text": "And as Moses lifted up the serpent in the desert, so must the Son of man be lifted up:\nThat whosoever believeth in him may not perish, but may have life everlasting.\nFor God so loved the world, as to give his only begotten Son: that whosoever believeth in him may not perish, but may have life everlasting.\nFor God sent not his Son into the world, to judge the world: but that the world may be saved by him.",
+              "cite": "John 3:14-17, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "St Augustine on the serpent lifted up"
+            },
+            {
+              "type": "quote",
+              "text": "Now Moses was ordered by the Lord to make a brazen serpent, and to raise it on a pole in the wilderness, and to admonish the people Israel, that, when any had been bitten by a serpent, he should look to that serpent raised up on the pole. This was done: men were bitten; they looked and were healed. What are the biting serpents? Sins, from the mortality of the flesh. What is the serpent lifted up? The Lord's death on the cross.\n[...]\nJust as they who looked on that serpent perished not by the serpent's bites, so they who look in faith on Christ's death are healed from the bites of sins.\n[...]\nSo far, then, as it lies in the physician, He is come to heal the sick. He that will not observe the orders of the physician destroys himself. He is come a Saviour to the world: why is he called the Saviour of the world, but that He is come to save the world, not to judge the world?",
+              "cite": "St Augustine, Tractates on the Gospel of John, Tractate XII, tr. John Gibb (Nicene and Post-Nicene Fathers, Series 1, vol. 7)"
+            },
+            {
+              "type": "quote",
+              "text": "Is not judged.... He that believeth, viz., by a faith working through charity, is not judged, that is, is not condemned; but the obstinate unbeliever is judged, that is, condemned already, by retrenching himself from the society of Christ and his church.",
+              "cite": "Note on John 3:18 in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "Before Romans 8:28"
+            },
+            {
+              "type": "quote",
+              "text": "For I reckon that the sufferings of this time are not worthy to be compared with the glory to come that shall be revealed in us.\n[...]\nFor we know that every creature groaneth and travaileth in pain, even till now.\nAnd not only it, but ourselves also, who have the firstfruits of the Spirit: even we ourselves groan within ourselves, waiting for the adoption of the sons of God, the redemption of our body.\n[...]\nLikewise, the Spirit also helpeth our infirmity. For, we know not what we should pray for as we ought: but the Spirit himself asketh for us with unspeakable groanings,",
+              "cite": "Romans 8:18, 22-23, 26, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "Asketh for us.... The Spirit is said to ask, and desire for the saints, and to pray in us; inasmuch as he inspireth prayer, and teacheth us to pray.",
+              "cite": "Note on Romans 8:26 in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "The verse and the next"
+            },
+            {
+              "type": "quote",
+              "text": "And we know that to them that love God all things work together unto good: to such as, according to his purpose, are called to be saints.\nFor whom he foreknew, he also predestinated to be made conformable to the image of his Son: that he might be the Firstborn amongst many brethren.",
+              "cite": "Romans 8:28-29, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "He also predestinated, etc.... That is, God hath preordained that all his elect should be conformable to the image of his Son. We must not here offer to pry into the secrets of God’s eternal election; only firmly believe that all our good, in time and eternity, flows originally from God’s free goodness; and all our evil from man’s free will.",
+              "cite": "Note on Romans 8:29 in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on all things"
+            },
+            {
+              "type": "quote",
+              "text": "Now when he speaks of \"all things,\" he mentions even the things that seem painful. For should even tribulation, or poverty, or imprisonment, or famines, or deaths, or anything else whatsoever come upon us, God is able to change all these things into the opposite. For this is quite an instance of His unspeakable power, His making things seemingly painful to be lightsome to us, and turning them into that which is helpful to us. And so he does not say, that \"them that love God,\" no grievance approacheth, but, that it \"works together for good,\" that is to say, that He useth the grievous things themselves to make the persons so plotted against approved.\n[...]\nBut the thief when crucified, when nailed to the Cross, and reviled, and suffering ills unnumbered, not only was not hurt, but even gained the greatest good therefrom. See how for those who love God all things work together for good.",
+              "cite": "St John Chrysostom, Homilies on Romans, Homily XV, tr. J. B. Morris and W. H. Simcox, rev. G. B. Stevens (Nicene and Post-Nicene Fathers, Series 1, vol. 11)"
+            },
+            {
+              "type": "h",
+              "text": "How the chapter ends"
+            },
+            {
+              "type": "quote",
+              "text": "Who then shall separate us from the love of Christ? Shall tribulation? Or distress? Or famine? Or nakedness? Or danger? Or persecution? Or the sword?\n[...]\nBut in all these things we overcome, because of him that hath loved us.\nFor I am sure that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor might,\nNor height, nor depth, nor any other creature, shall be able to separate us from the love of God which is in Christ Jesus our Lord.",
+              "cite": "Romans 8:35, 37-39, Douay-Rheims"
+            }
+          ],
+          "takeaways": [
+            "For God so loved the world, as to give his only begotten Son: that whosoever believeth in him may not perish, but may have life everlasting.",
+            "What is the serpent lifted up? The Lord's death on the cross.",
+            "And we know that to them that love God all things work together unto good: to such as, according to his purpose, are called to be saints.",
+            "Now when he speaks of \"all things,\" he mentions even the things that seem painful."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Who came to Jesus by night in John 3?",
+              "options": [
+                "Nicodemus, a ruler of the Jews",
+                "Joseph of Arimathea",
+                "Simon Peter",
+                "A centurion"
+              ],
+              "answer": 0,
+              "explain": "John 3:1-2 reads: “And there was a man of the Pharisees, named Nicodemus, a ruler of the Jews. This man came to Jesus by night”."
+            },
+            {
+              "type": "mcq",
+              "q": "Which comparison does Jesus make in John 3:14?",
+              "options": [
+                "With a king raised to his throne",
+                "With a banner raised over an army",
+                "As Moses lifted up the serpent in the desert",
+                "With a lamp lifted in the night"
+              ],
+              "answer": 2,
+              "explain": "John 3:14 reads: “And as Moses lifted up the serpent in the desert, so must the Son of man be lifted up”."
+            },
+            {
+              "type": "mcq",
+              "q": "According to St Augustine, what are “the biting serpents”?",
+              "options": [
+                "The enemies of Israel",
+                "Sins, from the mortality of the flesh",
+                "False prophets",
+                "The pagan gods"
+              ],
+              "answer": 1,
+              "explain": "Augustine asks “What are the biting serpents?” and answers: “Sins, from the mortality of the flesh.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In John 3:17, why did God send his Son into the world?",
+              "options": [
+                "To judge the world",
+                "To teach the Pharisees",
+                "To call Nicodemus",
+                "That the world may be saved by him"
+              ],
+              "answer": 3,
+              "explain": "John 3:17 reads: “For God sent not his Son into the world, to judge the world: but that the world may be saved by him.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to the Douay note on Romans 8:26, how is the Spirit said to ask for the saints?",
+              "options": [
+                "Inasmuch as he inspireth prayer, and teacheth us to pray",
+                "By speaking aloud in the church",
+                "By miracles alone",
+                "By the voice of the bishops"
+              ],
+              "answer": 0,
+              "explain": "The note says the Spirit is said to pray in us “inasmuch as he inspireth prayer, and teacheth us to pray.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Chrysostom say Paul includes when he speaks of “all things”?",
+              "options": [
+                "Only the good things of this life",
+                "Even the things that seem painful",
+                "Only the things of heaven",
+                "The miracles of the apostles"
+              ],
+              "answer": 1,
+              "explain": "Chrysostom writes: “Now when he speaks of \"all things,\" he mentions even the things that seem painful.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Chrysostom, what does God do with grievous things for those who love him?",
+              "options": [
+                "He always prevents them from coming",
+                "He stops them as soon as they arrive",
+                "He useth the grievous things themselves to make the persons so plotted against approved",
+                "He leaves them to their own strength"
+              ],
+              "answer": 2,
+              "explain": "Chrysostom says Paul does not promise that no grievance approaches, but “that He useth the grievous things themselves to make the persons so plotted against approved.”"
+            },
+            {
+              "type": "fill",
+              "q": "Romans 8:39 (Douay-Rheims): “Nor height, nor depth, nor any other creature, shall be able to separate us from the love of ___ which is in Christ Jesus our Lord.”",
+              "answers": [
+                "God"
+              ],
+              "explain": "Romans 8:39 reads: “Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God which is in Christ Jesus our Lord.”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Reading with the Church",
+      "summary": "The Fathers and the Church as guides: reading with help, Hebrew poetry, the psalms as prayer, parables and St Paul's letters.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "Reading with a guide",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Acts 8:27-35 with St Jerome's comment on it in his letter to Paulinus.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The passage"
+            },
+            {
+              "type": "quote",
+              "text": "And rising up, he went. And behold, a man of Ethiopia, an eunuch, of great authority under Candace the queen of the Ethiopians, who had charge over all her treasures, had come to Jerusalem to adore.\nAnd he was returning, sitting in his chariot and reading Isaias the prophet.\nAnd the Spirit said to Philip: Go near and join thyself to this chariot.\nAnd Philip running thither, heard him reading the prophet Isaias. And he said: Thinkest thou that thou understandest what thou readest?\nWho said: And how can I, unless some man shew me? And he desired Philip that he would come up and sit with him.\n[...]\nAnd the eunuch answering Philip, said: I beseech thee, of whom doth the prophet speak this? Of himself, or of some other man?\nThen Philip, opening his mouth and beginning at this scripture, preached unto him Jesus.",
+              "cite": "Acts 8:27-31, 34-35, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "St Jerome on this story"
+            },
+            {
+              "type": "quote",
+              "text": "To digress for a moment to myself, I am neither holier nor more diligent than this eunuch, who came from Ethiopia, that is from the ends of the world, to the Temple leaving behind him a queen's palace, and was so great a lover of the Law and of divine knowledge that he read the holy scriptures even in his chariot. Yet although he had the book in his hand and took into his mind the words of the Lord, nay even had them on his tongue and uttered them with his lips, he still knew not Him, whom--not knowing--he worshipped in the book. Then Philip came and shewed him Jesus, who was concealed beneath the letter. Wondrous excellence of the teacher! In the same hour the eunuch believed and was baptized; he became one of the faithful and a saint. He was no longer a pupil but a master; and he found more in the church's font there in the wilderness than he had ever done in the gilded temple of the synagogue.\n[...]\nThese instances have been just touched upon by me (the limits of a letter forbid a more discursive treatment of them) to convince you that in the holy scriptures you can make no progress unless you have a guide to shew you the way.",
+              "cite": "St Jerome, Letter LIII, to Paulinus, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            }
+          ],
+          "takeaways": [
+            "Who said: And how can I, unless some man shew me?",
+            "Then Philip came and shewed him Jesus, who was concealed beneath the letter.",
+            "Then Philip, opening his mouth and beginning at this scripture, preached unto him Jesus."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What was the eunuch reading in his chariot?",
+              "options": [
+                "The Psalms of David",
+                "Isaias the prophet",
+                "The law of Moses",
+                "A letter from Jerusalem"
+              ],
+              "answer": 1,
+              "explain": "Acts 8:28 says he was “returning, sitting in his chariot and reading Isaias the prophet.”"
+            },
+            {
+              "type": "mcq",
+              "q": "How did the eunuch answer Philip's question?",
+              "options": [
+                "And how can I, unless some man shew me?",
+                "I understand it well.",
+                "Of whom doth the prophet speak this?",
+                "I will ask the priests in Jerusalem."
+              ],
+              "answer": 0,
+              "explain": "Acts 8:31 reads: “Who said: And how can I, unless some man shew me?”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Jerome, what did Philip show the eunuch?",
+              "options": [
+                "The way back to Ethiopia",
+                "The meaning of the Law",
+                "Jesus, who was concealed beneath the letter",
+                "A better copy of the book"
+              ],
+              "answer": 2,
+              "explain": "Jerome writes: “Then Philip came and shewed him Jesus, who was concealed beneath the letter.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Jerome say these instances should convince Paulinus of?",
+              "options": [
+                "That learning is of no use",
+                "That only bishops may read Scripture",
+                "That the eunuch was holier than Jerome",
+                "That in the holy scriptures you can make no progress unless you have a guide to shew you the way"
+              ],
+              "answer": 3,
+              "explain": "Jerome writes that the instances are meant “to convince you that in the holy scriptures you can make no progress unless you have a guide to shew you the way.”"
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "Hebrew poetry: lines in balance",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Father Walter Drum of the Catholic Encyclopedia on parallelism, with examples from the Douay psalms and proverbs.",
+          "body": [
+            {
+              "type": "h",
+              "text": "What parallelism is"
+            },
+            {
+              "type": "quote",
+              "text": "The balance of verse with verse, an essential and characteristic feature in Hebrew poetry. Either by repetition or by antithesis or by some other device, thought is set over against thought, form balances form, in such wise as to bring the meaning home to one strikingly and agreeably.",
+              "cite": "Walter Drum, “Parallelism”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "The same thought repeated"
+            },
+            {
+              "type": "quote",
+              "text": "The very same thought is repeated, at times in the very same words.",
+              "cite": "Walter Drum, “Parallelism”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "quote",
+              "text": "The heavens shew forth the glory of God, and the firmament declareth the work of his hands.",
+              "cite": "Psalm 18:2 (Psalm 19:1 in most modern Bibles), Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "Thy word is a lamp to my feet, and a light to my paths.",
+              "cite": "Psalm 118:105 (Psalm 119:105 in most modern Bibles), Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "A thought and its contrast"
+            },
+            {
+              "type": "quote",
+              "text": "The thought of the first line is expressed by an antithesis in the second; or is counterbalanced by a contrast in the second. This parallelism is very common in the Book of Proverbs:",
+              "cite": "Walter Drum, “Parallelism”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "quote",
+              "text": "A mild answer breaketh wrath: but a harsh word stirreth up fury.\nThe tongue of the wise adorneth knowledge: but the mouth of fools bubbleth out folly.",
+              "cite": "Proverbs 15:1-2, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "A thought built up"
+            },
+            {
+              "type": "quote",
+              "text": "The theme is worked up by the building of thought upon similar thought:",
+              "cite": "Walter Drum, “Parallelism”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "quote",
+              "text": "Blessed is the man who hath not walked in the counsel of the ungodly, nor stood in the way of sinners, nor sat in the chair of pestilence:\nBut his will is in the law of the Lord, and on his law he shall meditate day and night.",
+              "cite": "Psalm 1:1-2, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "Father Gigot on Proverbs"
+            },
+            {
+              "type": "quote",
+              "text": "But besides, it has the meaning of sentences constructed in parallelism; and in point of fact, the contents of the Book of Proverbs exhibit, from beginning to end, this leading feature of Hebrew poetry.",
+              "cite": "Francis Gigot, “Book of Proverbs”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "The heavens shew forth the glory of God, and the firmament declareth the work of his hands.",
+            "A mild answer breaketh wrath: but a harsh word stirreth up fury.",
+            "Thy word is a lamp to my feet, and a light to my paths."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "How does the Catholic Encyclopedia define parallelism?",
+              "options": [
+                "Rhyme at the end of each line",
+                "The balance of verse with verse",
+                "A fixed number of syllables",
+                "Verses arranged by the alphabet"
+              ],
+              "answer": 1,
+              "explain": "Drum's article begins: “The balance of verse with verse, an essential and characteristic feature in Hebrew poetry.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In the first kind of parallelism, the article says the very same thought is repeated. How?",
+              "options": [
+                "At times in the very same words",
+                "Always with a rhyme",
+                "Only in prose",
+                "In alphabetical order"
+              ],
+              "answer": 0,
+              "explain": "The article says: “The very same thought is repeated, at times in the very same words.” Psalm 18:2 is printed under that heading here."
+            },
+            {
+              "type": "mcq",
+              "q": "In which book does the article say the contrasting kind of parallelism is very common?",
+              "options": [
+                "The Psalms",
+                "Isaias",
+                "Ecclesiasticus",
+                "The Book of Proverbs"
+              ],
+              "answer": 3,
+              "explain": "The article says this parallelism “is very common in the Book of Proverbs”. Proverbs 15:1 is printed under that heading: “A mild answer breaketh wrath: but a harsh word stirreth up fury.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Father Gigot, what do the contents of the Book of Proverbs exhibit from beginning to end?",
+              "options": [
+                "An alphabetical order",
+                "Rhyming couplets",
+                "Sentences constructed in parallelism",
+                "A single long story"
+              ],
+              "answer": 2,
+              "explain": "Gigot writes that the word “has the meaning of sentences constructed in parallelism” and that the book exhibits, “from beginning to end, this leading feature of Hebrew poetry.”"
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "The psalms as prayer: St Augustine and Psalm 4",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "St Augustine remembers reading Psalm 4 at a villa while he was still a catechumen.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The psalm"
+            },
+            {
+              "type": "quote",
+              "text": "When I called upon him, the God of my justice heard me: when I was in distress, thou hast enlarged me. Have mercy on me: and hear my prayer.\nO ye sons of men, how long will you be dull of heart? why do you love vanity, and seek after lying?\n[...]\nThe light of thy countenance, O Lord, is signed upon us: thou hast given gladness in my heart.\n[...]\nIn peace in the self same I will sleep, and I will rest:\nFor thou, O Lord, singularly hast settled me in hope.",
+              "cite": "Psalm 4:2-3, 7, 9-10 (Psalm 4:1-2, 6, 8 in most modern Bibles), Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "St Augustine remembers"
+            },
+            {
+              "type": "quote",
+              "text": "What utterances sent I up unto Thee, my God, when I read the Psalms of David, those faithful songs and sounds of devotion which exclude all swelling of spirit, when new to Thy true love, at rest in the villa with Alypius, a catechumen like myself, my mother cleaving unto us,--in woman's garb truly, but with a man's faith, with the peacefulness of age, full of motherly love and Christian piety! What utterances used I to send up unto Thee in those Psalms, and how was I inflamed towards Thee by them, and burned to rehearse them, if it were possible, throughout the whole world, against the pride of the human race! And yet they are sung throughout the whole world, and none can hide himself from Thy heat.\n[...]\nI alternately quaked with fear, and warmed with hope, and with rejoicing in Thy mercy, O Father.\n[...]\nAnd with a loud cry from my heart, I called out in the following verse, \"Oh, in peace!\" and \"the self-same!\" Oh, what said he, \"I will lay me down and sleep!\"",
+              "cite": "St Augustine, Confessions, Book IX, chapter 4, tr. J. G. Pilkington (Nicene and Post-Nicene Fathers, Series 1, vol. 1)"
+            }
+          ],
+          "takeaways": [
+            "When I called upon him, the God of my justice heard me: when I was in distress, thou hast enlarged me.",
+            "In peace in the self same I will sleep, and I will rest:",
+            "I alternately quaked with fear, and warmed with hope, and with rejoicing in Thy mercy, O Father."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Where was Augustine when he read the Psalms of David, as he describes it?",
+              "options": [
+                "In a church in Milan",
+                "At rest in the villa with Alypius",
+                "In a monastery in Africa",
+                "On a ship to Rome"
+              ],
+              "answer": 1,
+              "explain": "Augustine writes of reading the Psalms “when new to Thy true love, at rest in the villa with Alypius, a catechumen like myself”."
+            },
+            {
+              "type": "mcq",
+              "q": "Who else does Augustine say was with them?",
+              "options": [
+                "His son",
+                "St Ambrose",
+                "His mother",
+                "Nebridius"
+              ],
+              "answer": 2,
+              "explain": "He writes: “my mother cleaving unto us,--in woman's garb truly, but with a man's faith”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Augustine say the Psalms did to him?",
+              "options": [
+                "Made him sleepy",
+                "Made him want to stop reading",
+                "Confused him",
+                "Inflamed him towards God"
+              ],
+              "answer": 3,
+              "explain": "He writes: “how was I inflamed towards Thee by them, and burned to rehearse them, if it were possible, throughout the whole world”."
+            },
+            {
+              "type": "mcq",
+              "q": "Which words of Psalm 4 made Augustine call out “with a loud cry from my heart”?",
+              "options": [
+                "\"Oh, in peace!\" and \"the self-same!\"",
+                "\"When I called upon him\"",
+                "\"The light of thy countenance\"",
+                "\"O ye sons of men\""
+              ],
+              "answer": 0,
+              "explain": "Augustine writes that he “called out in the following verse, \"Oh, in peace!\" and \"the self-same!\"” The Douay-Rheims verse reads: “In peace in the self same I will sleep, and I will rest”."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "The parable of the sower",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The parable of the sower and its explanation in Matthew 13, with Mgr William Barry of the Catholic Encyclopedia on parables.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The parable"
+            },
+            {
+              "type": "quote",
+              "text": "And he spoke to them many things in parables, saying: Behold the sower went forth to sow.\nAnd whilst he soweth some fell by the way side, and the birds of the air came and ate them up.\nAnd other some fell upon stony ground, where they had not much earth: and they sprung up immediately, because they had no deepness of earth.\nAnd when the sun was up they were scorched: and because they had not root, they withered away.\nAnd others fell among thorns: and the thorns grew up and choked them.\nAnd others fell upon good ground: and they brought forth fruit, some an hundred fold, some sixty fold, and some thirty fold.\nHe that hath ears to hear, let him hear.",
+              "cite": "Matthew 13:3-9, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "The disciples' question"
+            },
+            {
+              "type": "quote",
+              "text": "And his disciples came and said to him: Why speakest thou to them in parables?\nWho answered and said to them: Because to you it is given to know the mysteries of the kingdom of heaven: but to them it is not given.",
+              "cite": "Matthew 13:10-11, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "The explanation"
+            },
+            {
+              "type": "quote",
+              "text": "Hear you therefore the parable of the sower.\nWhen any one heareth the word of the kingdom, and understandeth it not, there cometh the wicked one, and catcheth away that which was sown in his heart: this is he that received the seed by the way side.\n[...]\nBut he that received the seed upon good ground, is he that heareth the word, and understandeth, and beareth fruit, and yieldeth the one an hundredfold, and another sixty, and another thirty.",
+              "cite": "Matthew 13:18-19, 23, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "The Catholic Encyclopedia on parables"
+            },
+            {
+              "type": "quote",
+              "text": "The word parable (Hebrew mashal; Syrian mathla, Greek parabole) signifies in general a comparison, or a parallel, by which one thing is used to illustrate another. It is a likeness taken from the sphere of real, or sensible, or earthly incidents, in order to convey an ideal, or spiritual, or heavenly meaning.\n[...]\nThe image or comparison remains. It is primitive, interesting, and easily remembered; and its various applications give it a continual freshness. The story came into use long before the system, and will survive when systems are forgotten.",
+              "cite": "William Barry, “Parables”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "He that hath ears to hear, let him hear.",
+            "It is primitive, interesting, and easily remembered; and its various applications give it a continual freshness.",
+            "The story came into use long before the system, and will survive when systems are forgotten."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does the Catholic Encyclopedia say the word parable signifies in general?",
+              "options": [
+                "A story about animals",
+                "A comparison, or a parallel, by which one thing is used to illustrate another",
+                "A law given by a prophet",
+                "A riddle with no answer"
+              ],
+              "answer": 1,
+              "explain": "Barry writes that the word parable “signifies in general a comparison, or a parallel, by which one thing is used to illustrate another.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In Matthew 13:10, what do the disciples ask?",
+              "options": [
+                "Why speakest thou to them in parables?",
+                "Who is the sower?",
+                "Where shall we preach?",
+                "Where shall we sow?"
+              ],
+              "answer": 0,
+              "explain": "Matthew 13:10 reads: “And his disciples came and said to him: Why speakest thou to them in parables?”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Matthew 13:19, what happens when any one heareth the word of the kingdom, and understandeth it not?",
+              "options": [
+                "It stays hidden in the ground for years",
+                "He is sent back to the sower",
+                "There cometh the wicked one, and catcheth away that which was sown in his heart",
+                "It is written down for later"
+              ],
+              "answer": 2,
+              "explain": "Matthew 13:19 reads: “When any one heareth the word of the kingdom, and understandeth it not, there cometh the wicked one, and catcheth away that which was sown in his heart: this is he that received the seed by the way side.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Barry, what will the story outlast?",
+              "options": [
+                "The Law",
+                "The prophets",
+                "The temple",
+                "Systems"
+              ],
+              "answer": 3,
+              "explain": "Barry writes: “The story came into use long before the system, and will survive when systems are forgotten.”"
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "Following St Paul's argument",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "2 Peter 3 on St Paul's letters, then the Epistle to the Romans read with the Catholic Encyclopedia and St John Chrysostom.",
+          "body": [
+            {
+              "type": "h",
+              "text": "St Peter on St Paul's letters"
+            },
+            {
+              "type": "quote",
+              "text": "And account the longsuffering of our Lord, salvation: as also our most dear brother Paul, according to the wisdom given him, hath written to you:\nAs also in all his epistles, speaking in them of these things; in which are certain things hard to be understood, which the unlearned and unstable wrest, as they do also the other scriptures, to their own destruction.",
+              "cite": "2 Peter 3:15-16, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "Bishop Challoner's introduction to Romans"
+            },
+            {
+              "type": "quote",
+              "text": "St. Paul wrote this epistle at Corinth, when he was preparing to go to Jerusalem with the charitable contributions collected in Achaia and Macedonia for the relief of the Christians in Judea; which was about twenty-four years after Our Lord’s Ascension. It was written in Greek; but at the same time translated into Latin, for the benefit of those who did not understand that language. And though it is not the first of his Epistles in the order of time, yet it is first placed on account of sublimity of the matter contained in it, of the preeminence of the place to which it was sent, and in veneration of the Church.",
+              "cite": "Introduction to the Epistle to the Romans in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "The Catholic Encyclopedia on the letter"
+            },
+            {
+              "type": "quote",
+              "text": "The chief portion of this Epistle to the Romans (i-xi) is evidently a theological discussion. It would however be inaccurate to regard it not as a real letter, but as a literary epistle. It must be considered as a personal communication to a special community, and, like that sent to the Corinthians or the cognate Epistle to the Galatians, must be judged according to the concrete position and the concrete conditions of that community. What the Apostle says, he says with a view to his readers in the Roman community and his own relations to them.\n[...]\nNot that Romans is a purely abstract theological treatise; even here Paul, with his whole fiery and vigorous personality, throws himself into his subject, sets before himself his opponent, and argues with him. This characteristic of the Apostle is clearly seen.\n[...]\nThis does not prevent the Epistle as a whole from revealing an elaborately thought out plan, which often extends to the smallest details in magnificent arrangement and expression. We might recall the exordium, to which, in thought and to some extent in language, the great concluding doxology corresponds, while the two sections of the first part deal quite appropriately with the impressive words on the certainty of salvation and on God's exercise of providence and wisdom (viii, 31-39; xi, 33-36).\n[...]\nThe immediate external occasion for the composition of the Epistle is given by the author himself; he wishes to announce his arrival to the community and to prepare them for the event.\n[...]\nMuch becomes clear when we remember the personality of St. Paul and his custom of dictating his Epistles.",
+              "cite": "August Merk, “Epistle to the Romans”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "The close of the first part"
+            },
+            {
+              "type": "quote",
+              "text": "O the depth of the riches of the wisdom and of the knowledge of God! How incomprehensible are his judgments, and how unsearchable his ways!\nFor who hath known the mind of the Lord? Or who hath been his counsellor?\nOr who hath first given to him, and recompense shall be made him?\nFor of him, and by him, and in him, are all things: to him be glory for ever. Amen.",
+              "cite": "Romans 11:33-36, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "The next words"
+            },
+            {
+              "type": "quote",
+              "text": "I beseech you therefore, brethren, by the mercy of God, that you present your bodies a living sacrifice, holy, pleasing unto God, your reasonable service.\nAnd be not conformed to this world: but be reformed in the newness of your mind, that you may prove what is the good and the acceptable and the perfect will of God.",
+              "cite": "Romans 12:1-2, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on Romans 12:1"
+            },
+            {
+              "type": "quote",
+              "text": "After discoursing at large upon the love of God toward man, and pointing out His unspeakable concern for us, and unutterable goodness, which cannot even be searched into, he next puts it forward with a view of persuading those who have received the benefit to exhibit a conversation worthy of the gift.\n[...]\nFor since, he means, it is from this you have those numberless blessings, from the mercies of God, reverence them, be moved to compassion by them.\n[...]\nAnd how is the body, it may be said, to become a sacrifice? Let the eye look upon no evil thing, and it hath become a sacrifice; let thy tongue speak nothing filthy, and it hath become an offering; let thine hand do no lawless deed, and it hath become a whole burnt offering. Or rather this is not enough, but we must have good works also: let the hand do alms, the mouth bless them that cross one, and the hearing find leisure evermore for lections of Scripture.",
+              "cite": "St John Chrysostom, Homilies on Romans, Homily XX, tr. J. B. Morris and W. H. Simcox, rev. G. B. Stevens (Nicene and Post-Nicene Fathers, Series 1, vol. 11)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 6:1-2"
+            },
+            {
+              "type": "quote",
+              "text": "What shall we say, then? Shall we continue in sin, that grace may abound?\nGod forbid! For we that are dead to sin, how shall we live any longer therein?",
+              "cite": "Romans 6:1-2, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "Romans 16:22"
+            },
+            {
+              "type": "quote",
+              "text": "I, Tertius, who wrote this epistle, salute you in the Lord.",
+              "cite": "Romans 16:22, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "This too is no small encomium, to be Paul's amanuensis. Still it is not to pass encomiums on himself that he says this, but that he might attach a warm love to him on their part, for this ministration.",
+              "cite": "St John Chrysostom, Homilies on Romans, Homily XXXI, tr. J. B. Morris and W. H. Simcox, rev. G. B. Stevens (Nicene and Post-Nicene Fathers, Series 1, vol. 11)"
+            }
+          ],
+          "takeaways": [
+            "O the depth of the riches of the wisdom and of the knowledge of God!",
+            "I beseech you therefore, brethren, by the mercy of God, that you present your bodies a living sacrifice, holy, pleasing unto God, your reasonable service.",
+            "Let the eye look upon no evil thing, and it hath become a sacrifice; let thy tongue speak nothing filthy, and it hath become an offering; let thine hand do no lawless deed, and it hath become a whole burnt offering.",
+            "Much becomes clear when we remember the personality of St. Paul and his custom of dictating his Epistles."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does St Peter say is found in Paul's epistles?",
+              "options": [
+                "Certain things hard to be understood",
+                "Nothing but plain instructions",
+                "Prophecies of the fall of Rome",
+                "The names of all the apostles"
+              ],
+              "answer": 0,
+              "explain": "2 Peter 3:16 says that in all his epistles there are “certain things hard to be understood, which the unlearned and unstable wrest”."
+            },
+            {
+              "type": "mcq",
+              "q": "Where did St Paul write the Epistle to the Romans, according to Bishop Challoner's introduction?",
+              "options": [
+                "At Rome",
+                "At Jerusalem",
+                "At Corinth",
+                "At Philippi"
+              ],
+              "answer": 2,
+              "explain": "The introduction says: “St. Paul wrote this epistle at Corinth, when he was preparing to go to Jerusalem”."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does the introduction say Romans is placed first among the epistles?",
+              "options": [
+                "Because it was written first",
+                "On account of sublimity of the matter contained in it, of the preeminence of the place to which it was sent, and in veneration of the Church",
+                "Because it is the longest",
+                "Because St Peter asked for it"
+              ],
+              "answer": 1,
+              "explain": "The introduction says it “is not the first of his Epistles in the order of time, yet it is first placed on account of sublimity of the matter contained in it, of the preeminence of the place to which it was sent, and in veneration of the Church.”"
+            },
+            {
+              "type": "mcq",
+              "q": "How does Merk describe chapters i-xi of Romans?",
+              "options": [
+                "As a collection of greetings",
+                "As a hymn",
+                "As a list of rules",
+                "As evidently a theological discussion"
+              ],
+              "answer": 3,
+              "explain": "Merk writes: “The chief portion of this Epistle to the Romans (i-xi) is evidently a theological discussion.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Chrysostom, what does Paul do in Romans 12:1 after discoursing at large upon the love of God toward man?",
+              "options": [
+                "He tries to persuade those who have received the benefit to exhibit a conversation worthy of the gift",
+                "He ends the letter",
+                "He tells a parable",
+                "He names the elders of Rome"
+              ],
+              "answer": 0,
+              "explain": "Chrysostom writes that Paul “next puts it forward with a view of persuading those who have received the benefit to exhibit a conversation worthy of the gift.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Chrysostom, how does the eye become a sacrifice?",
+              "options": [
+                "By weeping for sin",
+                "By reading the Scriptures",
+                "By looking upon no evil thing",
+                "By closing in prayer"
+              ],
+              "answer": 2,
+              "explain": "Chrysostom writes: “Let the eye look upon no evil thing, and it hath become a sacrifice”."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does Chrysostom say Tertius mentions himself?",
+              "options": [
+                "To pass encomiums on himself",
+                "That he might attach a warm love to him on their part, for this ministration",
+                "Because Paul could not write",
+                "To correct the letter"
+              ],
+              "answer": 1,
+              "explain": "Chrysostom writes: “Still it is not to pass encomiums on himself that he says this, but that he might attach a warm love to him on their part, for this ministration.”"
+            },
+            {
+              "type": "fill",
+              "q": "Romans 16:22: “I, ___, who wrote this epistle, salute you in the Lord.”",
+              "answers": [
+                "Tertius"
+              ],
+              "explain": "Romans 16:22 reads: “I, Tertius, who wrote this epistle, salute you in the Lord.” Merk notes Paul's “custom of dictating his Epistles”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Philippians with St John Chrysostom",
+      "summary": "One whole letter read closely with Chrysostom's homilies, ending with the saints on reading Scripture every day.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "The church at Philippi",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Acts 16 on the first Christians at Philippi, with the Douay introduction to the letter and Chrysostom's opening words.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The letter"
+            },
+            {
+              "type": "quote",
+              "text": "The Philippians were the first among the Macedonians converted to the faith. They had a great veneration for St. Paul and supplied his wants when he was a prisoner in Rome, sending to him by Epaphroditus, by whom he sent this Epistle; in which he recommends charity, unity and humility and warns them against false teachers, whom he calls dogs and enemies of the cross of Christ. He also returns thanks for their benefactions.",
+              "cite": "Introduction to the Epistle to the Philippians in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "How the church began"
+            },
+            {
+              "type": "quote",
+              "text": "And a vision was shewed to Paul in the night, which was a man of Macedonia standing and beseeching him and saying: Pass over into Macedonia and help us.\n[...]\nAnd from thence to Philippi, which is the chief city of part of Macedonia, a colony. And we were in this city some days conferring together.\n[...]\nAnd a certain woman named Lydia, a seller of purple, of the city of Thyatira, one that worshipped God, did hear: whose heart the Lord opened to attend to those things which were said by Paul.",
+              "cite": "Acts 16:9, 12, 14, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "And at midnight, Paul and Silas, praying, praised God. And they that were in prison heard them.\nAnd suddenly there was a great earthquake, so that the foundations of the prison were shaken. And immediately all the doors were opened and the bands of all were loosed.\nAnd the keeper of the prison, awakening out of his sleep and seeing the doors of the prison open, drawing his sword, would have killed himself, supposing that the prisoners had been fled.\nBut Paul cried with a loud voice, saying: Do thyself no harm, for we all are here.\n[...]\nAnd bringing them out, he said: Masters, what must I do, that I may be saved?\nBut they said: believe in the Lord Jesus: and thou shalt be saved, and thy house.",
+              "cite": "Acts 16:25-28, 30-31, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom introduces the letter"
+            },
+            {
+              "type": "quote",
+              "text": "The Philippians are of a city in Macedonia, a city that is a colony, as Luke saith. Here that seller of purple was converted, a woman of uncommon piety and heedfulness. Here the ruler of the synagogue believed. Here was Paul scourged with Silas.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Introductory Discourse, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            }
+          ],
+          "takeaways": [
+            "The Philippians were the first among the Macedonians converted to the faith.",
+            "And at midnight, Paul and Silas, praying, praised God.",
+            "But Paul cried with a loud voice, saying: Do thyself no harm, for we all are here."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What did the man of Macedonia say in Paul's vision?",
+              "options": [
+                "Pass over into Macedonia and help us.",
+                "Go up to Jerusalem.",
+                "Write to the Philippians.",
+                "Return to Troas."
+              ],
+              "answer": 0,
+              "explain": "Acts 16:9 says the man was “beseeching him and saying: Pass over into Macedonia and help us.”"
+            },
+            {
+              "type": "mcq",
+              "q": "How does Acts 16:12 describe Philippi?",
+              "options": [
+                "A port on the sea",
+                "The chief city of part of Macedonia, a colony",
+                "A village of shepherds",
+                "The capital of Achaia"
+              ],
+              "answer": 1,
+              "explain": "Acts 16:12 reads: “Philippi, which is the chief city of part of Macedonia, a colony.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to the Douay introduction, by whom did the Philippians send help to Paul in prison at Rome?",
+              "options": [
+                "Timothy",
+                "Silas",
+                "Lydia",
+                "Epaphroditus"
+              ],
+              "answer": 3,
+              "explain": "The introduction says they “supplied his wants when he was a prisoner in Rome, sending to him by Epaphroditus, by whom he sent this Epistle”."
+            },
+            {
+              "type": "mcq",
+              "q": "Whom does Chrysostom call “a woman of uncommon piety and heedfulness”?",
+              "options": [
+                "The wife of the jailer",
+                "The seller of purple",
+                "A woman of Rome",
+                "The mother of Timothy"
+              ],
+              "answer": 1,
+              "explain": "Chrysostom writes: “Here that seller of purple was converted, a woman of uncommon piety and heedfulness.” Acts 16:14 names her: “a certain woman named Lydia, a seller of purple”."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "Philippians 1: news from prison",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Parts of Philippians 1 with Chrysostom's Homily II and a Douay note on verse 22.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The opening"
+            },
+            {
+              "type": "quote",
+              "text": "I give thanks to my God in every remembrance of you:\nAlways in all my prayers making supplication for you all with joy:\nFor your communication in the gospel of Christ, from the first day until now.",
+              "cite": "Philippians 1:3-5, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "Philippians 1:12-14"
+            },
+            {
+              "type": "quote",
+              "text": "Now, brethren, I desire you should know that the things which have happened to me have fallen out rather to the furtherance of the gospel:\nSo that my bands are made manifest in Christ, in all the court and in all other places.\nAnd many of the brethren in the Lord, growing confident by my bands, are much more bold to speak the word of God without fear.",
+              "cite": "Philippians 1:12-14, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on these verses"
+            },
+            {
+              "type": "quote",
+              "text": "It was likely they would grieve when they heard he was in bonds, and imagine that the preaching was at a stand. What then? He straightway destroys this suspicion. And this also shows his affection, that he declares the things which had happened to him, because they were anxious. What say you? you are in bonds! you are hindered! how then does the Gospel advance? He answers, \"so that my bonds in Christ became manifest in all the prætorium.\" This thing not only did not silence the rest, nor affright them, but contrariwise rather encouraged them.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Homily II, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            },
+            {
+              "type": "h",
+              "text": "Philippians 1:21-24"
+            },
+            {
+              "type": "quote",
+              "text": "For to me, to live is Christ: and to die is gain.\nAnd if to live in the flesh: this is to me the fruit of labour. And what I shall choose I know not.\nBut I am straitened between two: having a desire to be dissolved and to be with Christ, a thing by far the better.\nBut to abide still in the flesh is needful for you.",
+              "cite": "Philippians 1:21-24, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "This is to me, etc.... His meaning is, that although his dying immediately for Christ would be his gain, by putting him presently in possession of heaven; yet he is doubtful what he should choose, because by staying longer in the flesh, he should be more beneficial to the souls of his neighbours.",
+              "cite": "Note on Philippians 1:22 in the Douay-Rheims Bible (Challoner revision)"
+            }
+          ],
+          "takeaways": [
+            "I give thanks to my God in every remembrance of you:",
+            "Now, brethren, I desire you should know that the things which have happened to me have fallen out rather to the furtherance of the gospel:",
+            "For to me, to live is Christ: and to die is gain."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In Philippians 1:4, how does Paul make supplication for them?",
+              "options": [
+                "With tears",
+                "In secret",
+                "With joy",
+                "Once a year"
+              ],
+              "answer": 2,
+              "explain": "Philippians 1:4 reads: “Always in all my prayers making supplication for you all with joy”."
+            },
+            {
+              "type": "mcq",
+              "q": "In Philippians 1:12, what does Paul say about the things which have happened to him?",
+              "options": [
+                "They have fallen out rather to the furtherance of the gospel",
+                "They have stopped the preaching in Rome",
+                "They have made the brethren afraid",
+                "They have turned the court against the church"
+              ],
+              "answer": 0,
+              "explain": "Philippians 1:12 reads: “the things which have happened to me have fallen out rather to the furtherance of the gospel”."
+            },
+            {
+              "type": "mcq",
+              "q": "Why, according to Chrysostom, does Paul tell them about his bonds?",
+              "options": [
+                "To ask them to free him",
+                "To complain about the court",
+                "To warn them to stay away",
+                "It was likely they would grieve and imagine that the preaching was at a stand"
+              ],
+              "answer": 3,
+              "explain": "Chrysostom writes: “It was likely they would grieve when they heard he was in bonds, and imagine that the preaching was at a stand.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to the Douay note on 1:22, why is Paul doubtful what he should choose?",
+              "options": [
+                "He fears death",
+                "By staying longer in the flesh, he should be more beneficial to the souls of his neighbours",
+                "He wants to travel to Spain",
+                "He does not know the court's verdict"
+              ],
+              "answer": 1,
+              "explain": "The note says he is doubtful “because by staying longer in the flesh, he should be more beneficial to the souls of his neighbours.”"
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "Philippians 2: an exhortation to humility",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Philippians 2:2-11 with the Douay note on one Latin word, and Chrysostom's Homily 6.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The passage"
+            },
+            {
+              "type": "quote",
+              "text": "Fulfil ye my joy, that you be of one mind, having the same charity, being of one accord, agreeing in sentiment.\nLet nothing be done through contention: neither by vain glory. But in humility, let each esteem others better than themselves:\nEach one not considering the things that are his own, but those that are other men’s.\nFor let this mind be in you, which was also in Christ Jesus:\nWho being in the form of God, thought it not robbery to be equal with God:\nBut emptied himself, taking the form of a servant, being made in the likeness of men, and in habit found as a man.\nHe humbled himself, becoming obedient unto death, even to the death of the cross.\nFor which cause, God also hath exalted him and hath given him a name which is above all names:\nThat in the name of Jesus every knee should bow, of those that are in heaven, on earth, and under the earth:\nAnd that every tongue should confess that the Lord Jesus Christ is in the glory of God the Father.",
+              "cite": "Philippians 2:2-11, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "Emptied himself, exinanivit.... made himself as of no account.",
+              "cite": "Note on Philippians 2:7 in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on this passage"
+            },
+            {
+              "type": "quote",
+              "text": "This too the blessed Paul did; in exhorting them to humility, he brought forward Christ.\n[...]\nNothing rouses a great and philosophic soul to the performance of good works, so much as learning that in this it is likened to God. What encouragement is equal to this? None.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Homily VI, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            }
+          ],
+          "takeaways": [
+            "But in humility, let each esteem others better than themselves:",
+            "For let this mind be in you, which was also in Christ Jesus:",
+            "This too the blessed Paul did; in exhorting them to humility, he brought forward Christ."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In Philippians 2:3, how should each esteem others?",
+              "options": [
+                "As equals",
+                "Better than themselves",
+                "As strangers",
+                "As servants"
+              ],
+              "answer": 1,
+              "explain": "Philippians 2:3 reads: “But in humility, let each esteem others better than themselves”."
+            },
+            {
+              "type": "mcq",
+              "q": "What Latin word does the Douay note give for “Emptied himself” in 2:7?",
+              "options": [
+                "Humiliavit",
+                "Exaltavit",
+                "Obedivit",
+                "Exinanivit"
+              ],
+              "answer": 3,
+              "explain": "The note reads: “Emptied himself, exinanivit.... made himself as of no account.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Chrysostom, what did Paul bring forward when exhorting them to humility?",
+              "options": [
+                "The example of the prophets",
+                "His own sufferings",
+                "Christ",
+                "The law of Moses"
+              ],
+              "answer": 2,
+              "explain": "Chrysostom writes: “in exhorting them to humility, he brought forward Christ.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What, according to Chrysostom, rouses a great and philosophic soul to good works more than anything?",
+              "options": [
+                "Learning that in this it is likened to God",
+                "Fear of punishment",
+                "The praise of other people",
+                "The hope of riches"
+              ],
+              "answer": 0,
+              "explain": "Chrysostom writes: “Nothing rouses a great and philosophic soul to the performance of good works, so much as learning that in this it is likened to God.”"
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Philippians 3 and the runner",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Parts of Philippians 3 with Chrysostom's Homilies 12 and 13.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The passage"
+            },
+            {
+              "type": "quote",
+              "text": "But the things that were gain to me, the same I have counted loss for Christ.\nFurthermore, I count all things to be but loss for the excellent knowledge of Jesus Christ, my Lord: for whom I have suffered the loss of all things and count them but as dung, that I may gain Christ.\n[...]\nNot as though I had already attained, or were already perfect: but I follow after, if I may by any means apprehend, wherein I am also apprehended by Christ Jesus.\nBrethren, I do not count myself to have apprehended. But one thing I do: Forgetting the things that are behind and stretching forth myself to those that are before,\nI press towards the mark, to the prize of the supernal vocation of God in Christ Jesus.",
+              "cite": "Philippians 3:7-8, 12-14, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on the runner"
+            },
+            {
+              "type": "quote",
+              "text": "Nothing so renders our real excellences vain and puffs them away, as to be remembering the good deeds we have done; for this produces two evils, it both renders us remiss, and raises us to haughtiness.\n[...]\nFor the runner reckons not up how many circuits he hath finished, but how many are left. We too should reckon up, not how far we are advanced in virtue, but how much remains for us.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Homily XII, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            },
+            {
+              "type": "h",
+              "text": "Philippians 3:20-21"
+            },
+            {
+              "type": "quote",
+              "text": "But our conversation is in heaven: from whence also we look for the Saviour, our Lord Jesus Christ,\nWho will reform the body of our lowness, made like to the body of his glory, according to the operation whereby also he is able to subdue all things unto himself.",
+              "cite": "Philippians 3:20-21, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "\"But our citizenship,\" says he, \"is in Heaven.\" Let us not then seek for ease here; there do we shine, where also our citizenship is.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Homily XIII, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            }
+          ],
+          "takeaways": [
+            "But the things that were gain to me, the same I have counted loss for Christ.",
+            "I press towards the mark, to the prize of the supernal vocation of God in Christ Jesus.",
+            "We too should reckon up, not how far we are advanced in virtue, but how much remains for us."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In Philippians 3:7, how has Paul counted the things that were gain to him?",
+              "options": [
+                "As a reward",
+                "Loss for Christ",
+                "As a gift to the church",
+                "As nothing to speak of"
+              ],
+              "answer": 1,
+              "explain": "Philippians 3:7 reads: “But the things that were gain to me, the same I have counted loss for Christ.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Chrysostom, what does the runner reckon up?",
+              "options": [
+                "How many circuits he hath finished",
+                "Who is watching him",
+                "How many are left",
+                "How fast the others run"
+              ],
+              "answer": 2,
+              "explain": "Chrysostom writes: “the runner reckons not up how many circuits he hath finished, but how many are left.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What, according to Chrysostom, renders our real excellences vain and puffs them away?",
+              "options": [
+                "To be remembering the good deeds we have done",
+                "To forget our sins",
+                "To run too fast",
+                "To pray too little"
+              ],
+              "answer": 0,
+              "explain": "Chrysostom writes: “Nothing so renders our real excellences vain and puffs them away, as to be remembering the good deeds we have done”."
+            },
+            {
+              "type": "fill",
+              "q": "Philippians 3:20 (Douay-Rheims): “But our ___ is in heaven”.",
+              "answers": [
+                "conversation"
+              ],
+              "explain": "The Douay-Rheims reads: “But our conversation is in heaven”. The translation of Chrysostom quoted in this lesson renders the same words: “\"But our citizenship,\" says he, \"is in Heaven.\"”"
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "Philippians 4 and a habit of daily reading",
+          "kind": "deep",
+          "minutes": 20,
+          "hook": "The chapter that holds Philippians 4:6-7, with Chrysostom's Homily 14, then St Jerome and the Imitation of Christ on reading every day.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The chapter"
+            },
+            {
+              "type": "quote",
+              "text": "Therefore my dearly beloved brethren and most desired, my joy and my crown: so stand fast in the Lord, my dearly beloved.\nI beg of Evodia and I beseech Syntyche to be of one mind in the Lord.\nAnd I entreat thee also, my sincere companion, help those women who have laboured with me in the gospel, with Clement and the rest of my fellow labourers, whose names are in the book of life.\nRejoice in the Lord always: again, I say, rejoice.\nLet your modesty be known to all men. The Lord is nigh.\nBe nothing solicitous: but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God.\nAnd the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus.",
+              "cite": "Philippians 4:1-7, Douay-Rheims"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on these verses"
+            },
+            {
+              "type": "quote",
+              "text": "These are the words of one who brings comfort; as, for example, he who is in God rejoiceth alway. Yea though he be afflicted, yea whatever he may suffer, such a man alway rejoiceth.\n[...]\nThere is this for one consolation, \"the Lord is at hand.\"\n[...]\nBehold another consolation, a medicine which healeth grief, and distress, and all that is painful. And what is this? Prayer, thanksgiving in all things. And so He wills that our prayers should not simply be requests, but thanksgivings too for what we have. For how should he ask for future things, who is not thankful for the past?\n[...]\n\"The peace of God\" which He hath wrought toward men, surpasseth all understanding. For who could have expected, who could have hoped, that such good things would have come?",
+              "cite": "St John Chrysostom, Homilies on Philippians, Homily XIV, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            },
+            {
+              "type": "h",
+              "text": "What follows"
+            },
+            {
+              "type": "quote",
+              "text": "For the rest, brethren, whatsoever things are true, whatsoever modest, whatsoever just, whatsoever holy, whatsoever lovely, whatsoever of good fame, if there be any virtue, if any praise of discipline: think on these things.\nThe things which you have both learned and received and heard and seen in me, these do ye: and the God of peace shall be with you.\n[...]\nI speak not as it were for want. For I have learned, in whatsoever state I am, to be content therewith.\nI know both how to be brought low, and I know how to abound (every where and in all things I am instructed): both to be full and to be hungry: both to abound and to suffer need.\nI can do all things in him who strengtheneth me.",
+              "cite": "Philippians 4:8-9, 11-13, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "For the rest, brethren, whatsoever things are true, etc.... Here the apostle enumerates general precepts of morality, which they ought to practise.",
+              "cite": "Note on Philippians 4:8 in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "The Bereans"
+            },
+            {
+              "type": "quote",
+              "text": "Now these were more noble than those in Thessalonica, who received the word with all eagerness, daily searching the scriptures, whether these things were so.",
+              "cite": "Acts 17:11, Douay-Rheims"
+            },
+            {
+              "type": "quote",
+              "text": "More noble.... The Jews of Berea are justly commended, for their eagerly embracing the truth, and searching the scriptures, to find out the texts alleged by the apostle: which was a far more generous proceeding than that of their countrymen at Thessalonica, who persecuted the preachers of the gospel, without examining the grounds they alleged for what they taught.",
+              "cite": "Note on Acts 17:11 in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "St Jerome on daily reading"
+            },
+            {
+              "type": "quote",
+              "text": "Read often, learn all that you can. Let sleep overcome you, the roll still in your hands; when your head falls, let it be on the sacred page.",
+              "cite": "St Jerome, Letter XXII, to Eustochium, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            },
+            {
+              "type": "quote",
+              "text": "Let her treasures be not silks or gems but manuscripts of the holy scriptures; and in these let her think less of gilding, and Babylonian parchment, and arabesque patterns, than of correctness and accurate punctuation. Let her begin by learning the psalter, and then let her gather rules of life out of the proverbs of Solomon. From the Preacher let her gain the habit of despising the world and its vanities. Let her follow the example set in Job of virtue and of patience. Then let her pass on to the gospels never to be laid aside when once they have been taken in hand. Let her also drink in with a willing heart the Acts of the Apostles and the Epistles.",
+              "cite": "St Jerome, Letter CVII, to Laeta, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            },
+            {
+              "type": "h",
+              "text": "The Imitation of Christ"
+            },
+            {
+              "type": "quote",
+              "text": "It is Truth which we must look for in Holy Writ, not cunning of words. All Scripture ought to be read in the spirit in which it was written. We must rather seek for what is profitable in Scripture, than for what ministereth to subtlety in discourse. Therefore we ought to read books which are devotional and simple, as well as those which are deep and difficult. And let not the weight of the writer be a stumbling-block to thee, whether he be of little or much learning, but let the love of the pure Truth draw thee to read. Ask not, who hath said this or that, but look to what he says.\n[...]\nMen pass away, but the truth of the Lord endureth for ever. Without respect of persons God speaketh to us in divers manners. Our own curiosity often hindereth us in the reading of holy writings, when we seek to understand and discuss, where we should pass simply on. If thou wouldst profit by thy reading, read humbly, simply, honestly, and not desiring to win a character for learning. Ask freely, and hear in silence the words of holy men; nor be displeased at the hard sayings of older men than thou, for they are not uttered without cause.",
+              "cite": "Thomas à Kempis, The Imitation of Christ, Book I, chapter 5, tr. William Benham"
+            },
+            {
+              "type": "quote",
+              "text": "Thy word is a lamp to my feet, and a light to my paths.",
+              "cite": "Psalm 118:105 (Psalm 119:105 in most modern Bibles), Douay-Rheims"
+            }
+          ],
+          "takeaways": [
+            "Be nothing solicitous: but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God.",
+            "And the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus.",
+            "For how should he ask for future things, who is not thankful for the past?",
+            "If thou wouldst profit by thy reading, read humbly, simply, honestly, and not desiring to win a character for learning."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In Philippians 4:2, whom does Paul beg to be of one mind in the Lord?",
+              "options": [
+                "Lydia and the jailer",
+                "Timothy and Epaphroditus",
+                "Evodia and Syntyche",
+                "Clement and Silas"
+              ],
+              "answer": 2,
+              "explain": "Philippians 4:2 reads: “I beg of Evodia and I beseech Syntyche to be of one mind in the Lord.”"
+            },
+            {
+              "type": "fill",
+              "q": "Philippians 4:6 (Douay-Rheims) begins: “Be nothing ___”.",
+              "answers": [
+                "solicitous"
+              ],
+              "explain": "The Douay-Rheims reads: “Be nothing solicitous: but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to Chrysostom, what is the “medicine which healeth grief, and distress, and all that is painful”?",
+              "options": [
+                "Prayer, thanksgiving in all things",
+                "Patience alone",
+                "The company of friends",
+                "Forgetting the past"
+              ],
+              "answer": 0,
+              "explain": "Chrysostom asks “And what is this?” and answers: “Prayer, thanksgiving in all things.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Why, says Chrysostom, should our prayers include thanksgiving?",
+              "options": [
+                "Because the Philippians had forgotten to give thanks",
+                "For how should he ask for future things, who is not thankful for the past?",
+                "Because thanksgiving is shorter than a request",
+                "Because Paul was in prison"
+              ],
+              "answer": 1,
+              "explain": "Chrysostom writes: “And so He wills that our prayers should not simply be requests, but thanksgivings too for what we have. For how should he ask for future things, who is not thankful for the past?”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to the Douay note on Acts 17:11, why are the Jews of Berea commended?",
+              "options": [
+                "For building a synagogue",
+                "For sending money to Paul",
+                "For keeping the Sabbath",
+                "For their eagerly embracing the truth, and searching the scriptures"
+              ],
+              "answer": 3,
+              "explain": "The note says: “The Jews of Berea are justly commended, for their eagerly embracing the truth, and searching the scriptures”."
+            },
+            {
+              "type": "mcq",
+              "q": "In his letter to Laeta, what does Jerome say she should begin by learning?",
+              "options": [
+                "The psalter",
+                "The Song of Songs",
+                "The prophets",
+                "The books of Kings"
+              ],
+              "answer": 0,
+              "explain": "Jerome writes: “Let her begin by learning the psalter, and then let her gather rules of life out of the proverbs of Solomon.”"
+            },
+            {
+              "type": "mcq",
+              "q": "According to the Imitation of Christ, how should you read if you would profit?",
+              "options": [
+                "Quickly, to cover more ground",
+                "Humbly, simply, honestly",
+                "Only with a learned teacher present",
+                "Only the books of learned men"
+              ],
+              "answer": 1,
+              "explain": "The Imitation says: “If thou wouldst profit by thy reading, read humbly, simply, honestly, and not desiring to win a character for learning.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Jerome tell Eustochium about falling asleep over her reading?",
+              "options": [
+                "Put the book away before sleeping",
+                "Read only in the morning",
+                "When your head falls, let it be on the sacred page",
+                "Never read at night"
+              ],
+              "answer": 2,
+              "explain": "Jerome writes: “Let sleep overcome you, the roll still in your hands; when your head falls, let it be on the sacred page.”"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

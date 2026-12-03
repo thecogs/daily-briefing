@@ -1,0 +1,2243 @@
+{
+  "id": "history-and-big-ideas",
+  "title": "History and Big Ideas",
+  "emoji": "🏛️",
+  "tagline": "The turning points and ideas that explain why the world looks the way it does.",
+  "description": "Twenty stories about the turns that built the modern world, from farming, writing and money to science, the printing press, coal and germ theory. The last unit hands you the thinking tools historians and scientists use, so you can weigh any big claim yourself, including the ones in this course.",
+  "level": "Beginner",
+  "units": [
+    {
+      "id": "u1",
+      "title": "The big turns",
+      "summary": "How farming, writing, cities and money rewired human life, and why each came with a price tag.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "Farming: the deal nobody chose",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The first farmers were often shorter and sicker than the foragers before them. So why did farming win?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Compare skeletons from just before and just after farming arrived in a region, and something odd shows up. In many places, the people who lived after the switch were shorter on average. Their teeth have more cavities. Their bones carry more signs of childhood hunger and infectious disease. By the body's own record, the first farmers were often worse off than the foragers who came before them."
+            },
+            {
+              "type": "p",
+              "text": "Yet farming took over the world. People in the Fertile Crescent, the arc of land running from today's Israel and Jordan through Syria and southeastern Turkey into Iraq and western Iran, began cultivating wild cereals roughly 11,500 years ago. Over the following millennia, wheat, barley, lentils, sheep, goats, cattle and pigs all became domesticated."
+            },
+            {
+              "type": "p",
+              "text": "It also happened independently, at different times, in at least half a dozen other places: rice and millet in China, maize, beans and squash in Mexico, potatoes in the Andes, taro and bananas in New Guinea, sorghum in Africa. That tells you farming was not one genius's invention. It kept appearing once conditions allowed, and the warmer, steadier climate after the last Ice Age ended, about 11,700 years ago, is part of most explanations."
+            },
+            {
+              "type": "h",
+              "text": "So why farm?"
+            },
+            {
+              "type": "p",
+              "text": "Because farming wins on one number: people per square mile. Land planted with grain feeds many times more people than the same land roamed for game and wild plants. Settled families could also have children closer together, since they no longer carried toddlers on long moves. Population grew, and once it had grown, there was no road back: the land could no longer feed everyone by foraging. No one ever voted for farming. Each generation took a small, sensible step, and the steps added up to a new world."
+            },
+            {
+              "type": "callout",
+              "label": "Scholars disagree",
+              "text": "Some researchers stress population pressure, others climate, others feasting and religion, others the slow accident of living near useful plants. Most now think several causes worked together, and that the mix differed from place to place."
+            },
+            {
+              "type": "p",
+              "text": "Farming created the surplus that everything else in this unit depends on: stored grain that could be counted, taxed, traded and fought over. Three of those early crops, wheat, rice and maize, still supply a large share of the calories people eat. The bargain still holds: more people, more stuff, and costs nobody signed up for."
+            }
+          ],
+          "takeaways": [
+            "Farming spread not because it made individuals healthier, since at first it often did the opposite, but because it fed far more people per acre.",
+            "It was invented independently in several parts of the world, which suggests it emerged whenever conditions allowed rather than from one bright idea.",
+            "Once populations had grown on farmed food, going back to foraging was no longer possible."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What do skeletons from many regions suggest about the first farmers compared with the foragers before them?",
+              "options": [
+                "They were taller and better fed, thanks to a steady and reliable supply of grain",
+                "They lived roughly twice as long, because settled life was safer",
+                "They were often shorter, with more tooth decay and signs of disease",
+                "They showed no measurable differences in height, teeth or health"
+              ],
+              "answer": 2,
+              "explain": "In many regions average height fell and cavities and signs of childhood stress rose after the switch. Whatever farming's advantage was, it was not better health for the individual, at least at first."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did farming win out despite its costs?",
+              "options": [
+                "It required much less daily work than foraging, leaving more time for leisure and crafts",
+                "It fed far more people per square mile, and larger populations could not return to foraging",
+                "A powerful ruler in the Fertile Crescent ordered it, and neighboring peoples were forced to copy",
+                "Wild plants and animals had disappeared everywhere by the end of the last Ice Age"
+              ],
+              "answer": 1,
+              "explain": "Farming's advantage was numbers. Farmed land supports many more people, and once a population has grown on farmed food, the wild landscape can no longer feed it."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the independent invention of farming in several regions suggest?",
+              "options": [
+                "That farming emerged when conditions allowed rather than as one person's idea",
+                "That one traveling group of early farmers carried the idea to every continent",
+                "That the climate and wild plants were identical in all of those regions",
+                "That foraging had become impossible everywhere at exactly the same moment"
+              ],
+              "answer": 0,
+              "explain": "China, Mexico, the Andes, New Guinea and others had no contact with the Fertile Crescent, yet all developed farming. That points to common conditions, not a single inventor."
+            },
+            {
+              "type": "mcq",
+              "q": "Which change helped farming populations grow faster than foraging ones?",
+              "options": [
+                "Farmers were protected from infectious diseases by living apart",
+                "Farmers married later in life, which gave families more stable homes",
+                "Farmers always lived longer than foragers, so families had more years to grow",
+                "Settled families could have children closer together, without long moves"
+              ],
+              "answer": 3,
+              "explain": "Foragers on the move could not easily carry several small children, so births were spaced out. Settled farmers could have children more often, which drove population growth."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "Writing began as bookkeeping",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The world's first writing was not poetry or prayer. It was mostly receipts.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Around 3300 BCE, in the city of Uruk in what is now southern Iraq, scribes began pressing reed styluses into wet clay. Of the thousands of early tablets recovered, the ones experts can read are mostly unromantic: rations of barley, counts of sheep, workers' allotments, beer. Most of the rest are word lists for training scribes. The world's oldest substantial body of writing is largely accounting."
+            },
+            {
+              "type": "p",
+              "text": "One influential theory, from the archaeologist Denise Schmandt-Besserat, goes further back. For thousands of years, people across the Near East used small clay tokens to stand for goods. To guarantee a deal, tokens could be sealed inside a hollow clay ball marked on the outside to show its contents. Eventually someone realized the marks alone were enough. Not every scholar accepts every step, but the link between counting and the first signs is widely accepted."
+            },
+            {
+              "type": "p",
+              "text": "In time the signs grew into a full system that could record speech, and eventually literature such as the poems about Gilgamesh. Writing was also invented at least twice more with no outside help, in China and Mesoamerica, and possibly in Egypt, where hieroglyphs appear at about the same time."
+            },
+            {
+              "type": "h",
+              "text": "The alphabet's lucky break"
+            },
+            {
+              "type": "p",
+              "text": "Early scripts used hundreds of signs, so writing belonged to trained specialists. Then, in the first half of the second millennium BCE, Semitic-speaking people in or near Egypt borrowed a few dozen hieroglyphs and used each for a single sound. The Phoenicians later spread a descendant of this alphabet around the Mediterranean, and around 800 BCE the Greeks adapted it, adding vowels. Our letter A began as a picture of an ox's head; the sign's Semitic name, aleph, meant ox. Turn an A upside down and you can still see the horns."
+            },
+            {
+              "type": "p",
+              "text": "Plato, writing in Athens in the 300s BCE, has Socrates tell a story in which an Egyptian king warns that writing will weaken memory, because people will trust marks outside themselves instead of knowledge within. He was right, in a way: writing is memory stored outside the head. It let states tally taxes, fixed laws for all to see, and let knowledge pile up across generations instead of dying with each teacher."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "Every external memory since, from printed books to search engines, has raised Plato's worry and delivered the same gain. When someone says a new technology is ruining our memories, the argument is about 2,400 years old."
+            }
+          ],
+          "takeaways": [
+            "The earliest writing, in Mesopotamia around 3300 BCE, was used mainly for accounts rather than stories.",
+            "Writing was invented independently more than once, and the alphabet made it far easier to learn by using a few dozen signs for sounds.",
+            "Writing works as external memory, which let states, laws and knowledge outlast any one person."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What were most of the earliest Uruk tablets about?",
+              "options": [
+                "Myths about the gods and the creation of the world",
+                "Royal inscriptions boasting about victories in war and conquered cities",
+                "Love poetry and songs performed at temple festivals",
+                "Economic records such as rations, livestock and workers"
+              ],
+              "answer": 3,
+              "explain": "The bulk of the early tablets are administrative: who got how much barley, how many sheep, which workers. Literature came centuries later."
+            },
+            {
+              "type": "mcq",
+              "q": "What made alphabets easier to learn than early scripts like cuneiform?",
+              "options": [
+                "They were written on paper and papyrus instead of heavy clay tablets",
+                "They used a few dozen signs for sounds instead of hundreds of signs",
+                "They had no fixed spelling rules, so anyone could write however they liked",
+                "Only priests were permitted to use them, so teaching was centralized"
+              ],
+              "answer": 1,
+              "explain": "Learning a few dozen sound signs is far easier than mastering hundreds of word and syllable signs, which opened writing to many more people."
+            },
+            {
+              "type": "mcq",
+              "q": "According to the token theory, how did written signs begin?",
+              "options": [
+                "As decorations painted on pottery to show who had made each pot",
+                "As royal portraits carved on palace walls to record each king's reign",
+                "As marks on clay envelopes showing which counting tokens were sealed inside",
+                "As star maps that priests drew on clay to track the seasons and plan the harvest"
+              ],
+              "answer": 2,
+              "explain": "Marks pressed on the outside of sealed clay balls recorded the tokens inside. Once people saw the marks carried the information on their own, the tokens became unnecessary."
+            },
+            {
+              "type": "fill",
+              "q": "Plato's worry was that writing would weaken human ___.",
+              "answers": [
+                "memory",
+                "memories"
+              ],
+              "explain": "In Plato's story, the king warns that people who rely on written marks will stop exercising their own memories. Writing really is external memory, which is both the danger and the gift."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "Cities, states and the tax collector",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Thousands of people lived together at Çatalhöyük with no palace and no obvious ruler. Then something changed.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Around 7000 BCE, several thousand people lived packed together at Çatalhöyük, in what is now central Turkey. The houses were built wall to wall with almost no streets; people walked across the rooftops and climbed down ladders through holes in the roof. Archaeologists have found wall paintings, bulls' horns set into walls, and burials beneath the floors. What they have not found is a palace, a grand temple or a ruler's house. Most homes look much the same."
+            },
+            {
+              "type": "p",
+              "text": "Some four thousand years later, Uruk in Mesopotamia was a different kind of place. By around 2900 BCE its walls enclosed roughly two square miles, with perhaps 40,000 people or more, though estimates vary. It had monumental temples, scribes and officials, and huge numbers of identical, roughly made clay bowls, which one popular theory says held standard rations for workers. Uruk had what Çatalhöyük lacked: a hierarchy that could count people, take a share of their harvest and put them to work."
+            },
+            {
+              "type": "h",
+              "text": "What a state is"
+            },
+            {
+              "type": "p",
+              "text": "That is the core of a state: a government that rules a territory, backs its rule with force, and pays for itself by taxing the people in it. The German sociologist Max Weber famously defined the state as the body that successfully claims a monopoly on the legitimate use of force within its territory."
+            },
+            {
+              "type": "p",
+              "text": "Why did the first states grow out of grain farming in particular? The political scientist James C. Scott offered a memorable answer. Cereals like wheat and barley ripen at the same time, above ground, and can be measured, stored and carried. A tax collector can look at a field of wheat and estimate the harvest. Root crops dug up a few at a time, or herds that wander off, are much harder to count and tax. In Scott's view, early states were built on the crops that were easiest to see."
+            },
+            {
+              "type": "callout",
+              "label": "Scholars disagree",
+              "text": "Scott also argued that early states were fragile and often coercive, and that many people avoided or fled them. Other historians stress what states offered: defense, irrigation, a way to settle disputes, and big shared projects. Both can be true at once."
+            },
+            {
+              "type": "p",
+              "text": "For most of human history, most people lived outside any state. Censuses, taxes, borders and armies all grew from the problem these early rulers faced: how to see, count and draw from a population. Filling in a tax form is a ritual about 5,000 years old."
+            }
+          ],
+          "takeaways": [
+            "Large settlements such as Çatalhöyük existed long before states, so crowding alone does not produce kings.",
+            "A state rules a territory, claims the right to use force, and funds itself by taxing its people.",
+            "Grain suited early states because it is visible, storable and easy to measure and tax."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does Çatalhöyük show about the origins of states?",
+              "options": [
+                "Thousands of people could live together without obvious rulers or palaces",
+                "Every large settlement in the ancient world was ruled by a king from a palace",
+                "The first states began in central Turkey and spread out from there",
+                "Writing had to be invented before people could live in villages"
+              ],
+              "answer": 0,
+              "explain": "Çatalhöyük was large and long-lived, yet shows no clear sign of palaces or rulers. Living together in large numbers did not automatically create a state."
+            },
+            {
+              "type": "mcq",
+              "q": "Which harvest would have been hardest for an early tax collector to assess?",
+              "options": [
+                "A field of barley ripening all at once in the summer sun",
+                "A granary full of threshed wheat waiting to be shipped",
+                "A field of wheat at harvest time, in plain view of the road",
+                "Root crops dug up a few at a time over many months"
+              ],
+              "answer": 3,
+              "explain": "Root crops stay hidden underground and can be harvested bit by bit, so an official cannot easily see or measure them. Grain ripens at once, in plain sight, which is why Scott links it to the first states."
+            },
+            {
+              "type": "mcq",
+              "q": "Which best describes a state in Max Weber's sense?",
+              "options": [
+                "Any large group of people who share a language, a religion and a long history of customs",
+                "A body that claims the sole right to use force legitimately in its territory",
+                "A city with monumental temples, priests and a permanent marketplace for traders",
+                "A community whose members elect their leaders and vote on its laws"
+              ],
+              "answer": 1,
+              "explain": "Weber's definition centers on force and legitimacy: the state claims the sole right to use force in its territory, and gets people to accept that claim."
+            },
+            {
+              "type": "mcq",
+              "q": "What is a fair summary of the debate about early states?",
+              "options": [
+                "They were good for everyone, which is why people rushed to join them from the hills",
+                "They brought both coercion and real benefits, and historians weigh these differently",
+                "They were so popular and stable that hardly anyone ever left or rebelled against them",
+                "They collected no taxes at first, relying entirely on voluntary gifts from farmers"
+              ],
+              "answer": 1,
+              "explain": "Scott stresses coercion and fragility; others stress defense, irrigation and order. The evidence supports both sides, which is why the argument continues."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "Money: the stone at the bottom of the sea",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "On one Pacific island, a family counted as rich thanks to a stone nobody alive had ever seen.",
+          "body": [
+            {
+              "type": "p",
+              "text": "On Yap, a group of islands in the western Pacific, people prized huge disks of limestone called rai, some taller than a person, with a hole in the middle. They were quarried on Palau, roughly 250 miles away, and brought back by canoe at great risk. Rai changed hands in big social exchanges, such as marriages and settlements, not for buying fish. Large ones were rarely moved; when one changed owners, everyone simply knew it."
+            },
+            {
+              "type": "p",
+              "text": "An American visitor, William Henry Furness, reported a story about this in 1910. A family was counted wealthy because of a giant stone that had sunk to the bottom of the sea while being ferried home, generations earlier. Nobody living had seen it. It did not matter: the community agreed the stone existed and whose it was. Economists, Milton Friedman among them, have retold the story ever since."
+            },
+            {
+              "type": "h",
+              "text": "The barter myth"
+            },
+            {
+              "type": "p",
+              "text": "The textbook story, which goes back to Adam Smith in 1776, says money was invented to fix barter. Swapping is clumsy: the baker wants shoes, but the shoemaker wants beer. Money solves that. It is a tidy story, but anthropologists have looked hard for a society whose everyday economy ran on barter between neighbors, and have not found one. Barter shows up mainly between strangers, or where money has collapsed."
+            },
+            {
+              "type": "p",
+              "text": "What the ancient records do show is credit. Mesopotamian temples and palaces kept accounts in silver and barley long before coins existed; you could owe a measure of silver at harvest without ever touching any. Coins came much later, first in Lydia, in what is now western Turkey, in the late 600s BCE, made of electrum, a natural mix of gold and silver. China developed its own bronze coins, and in the early 1000s CE, the first government-issued paper money."
+            },
+            {
+              "type": "callout",
+              "label": "Scholars disagree",
+              "text": "Whether money began mainly as credit, as a handy commodity, or as a tool rulers used to collect taxes is still argued over. The anthropologist David Graeber popularized the credit-first view; some economists think he overstated it."
+            },
+            {
+              "type": "p",
+              "text": "Money is less a thing than a shared, trusted record of who owes what. Most of the money in a modern economy is not cash at all but entries in bank ledgers. The people of Yap would have understood: a stone at the bottom of the sea and a number on a screen both work for exactly as long as everyone agrees they do."
+            }
+          ],
+          "takeaways": [
+            "Money works because a community agrees on who owns what, which is why a sunken stone on Yap could still count as wealth.",
+            "There is no good evidence that whole economies ever ran on barter; credit and accounts came long before coins.",
+            "Coins appeared in Lydia in the late 600s BCE, but most money today exists only as entries in ledgers."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why could a stone at the bottom of the sea still count as wealth on Yap?",
+              "options": [
+                "It could be raised from the seabed whenever needed",
+                "The island chief had insured it against loss at sea for its full value",
+                "Everyone on the island agreed that it existed and who owned it",
+                "It was later recovered and cut into smaller coins for everyday use"
+              ],
+              "answer": 2,
+              "explain": "The stone's value lay in shared agreement about ownership, not in its physical location. That is the core of how money works."
+            },
+            {
+              "type": "mcq",
+              "q": "What is the main problem with the textbook story that money was invented to replace barter?",
+              "options": [
+                "No society has been found whose everyday economy ran on barter between neighbors",
+                "Barter was banned by law across the ancient world, so it could never have come first",
+                "Adam Smith never wrote about barter; the story was invented by later textbooks",
+                "Coins have been found that are older than the first evidence of farming"
+              ],
+              "answer": 0,
+              "explain": "Anthropologists find barter mostly between strangers or after money collapses, not as the everyday system that money replaced."
+            },
+            {
+              "type": "mcq",
+              "q": "Which came first in Mesopotamia?",
+              "options": [
+                "Paper money issued by the royal government",
+                "Electrum coins stamped with the royal lion's head",
+                "Bronze coins shaped like spades and knives",
+                "Accounts kept in units of silver and barley"
+              ],
+              "answer": 3,
+              "explain": "Temples and palaces recorded debts and payments in silver and barley thousands of years before the first coins were struck in Lydia."
+            },
+            {
+              "type": "mcq",
+              "q": "In what sense is modern money like a Yap stone?",
+              "options": [
+                "Both are backed by rare minerals that hold their value over time",
+                "Both work because people trust a shared record of who owns what",
+                "Both lose their value as soon as they are physically moved",
+                "Both were designed by governments to make taxes easier to collect"
+              ],
+              "answer": 1,
+              "explain": "Most modern money is a ledger entry. Like the sunken stone, it has value because everyone accepts the record."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "When everything fell at once",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Around 1200 BCE, a whole connected world of kings, scribes and traders came apart within a few generations. Here is what it reveals about the big turns.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Around 1185 BCE, the king of Ugarit, a rich trading city on the coast of what is now Syria, wrote an urgent letter to the king of Alashiya, on Cyprus. Enemy ships had come, he wrote. His towns had been burned and his land ravaged, and his own troops and ships were far away, serving his overlord, the Hittite king. Soon afterward Ugarit was destroyed and never rebuilt. The tablet carrying his letter was found in Ugarit's own ruins, so it may be a copy, or it may never have been sent."
+            },
+            {
+              "type": "p",
+              "text": "For decades, books added a dramatic detail: that tablets from Ugarit's last days were found in a kiln, still being baked when the city fell. Scholars who went back to the excavation records concluded that this was probably a misunderstanding, and that the tablets more likely fell from an upper floor when the building collapsed. The real story needs no help."
+            },
+            {
+              "type": "h",
+              "text": "The world that fell"
+            },
+            {
+              "type": "p",
+              "text": "Ugarit was one node in a remarkable network. In the 1200s BCE, the eastern Mediterranean was dominated by a club of powerful kingdoms: Egypt, the Hittites in Anatolia, Babylon, Assyria, the Mycenaean Greek palaces such as Pylos and Mycenae, and trading cities on Cyprus and along the Levantine coast. Their kings wrote to one another as brothers, exchanged lavish gifts and royal brides, and depended on long-distance trade."
+            },
+            {
+              "type": "p",
+              "text": "The age's key metal shows how deep that dependence went. Bronze is mostly copper with about a tenth tin, and the two rarely occur near each other. Much of the copper came from Cyprus; tin traveled from far away, some of it probably from Central Asia. A shipwreck found off Uluburun, on Turkey's south coast, shows the system at work. The ship sank around 1300 BCE carrying about ten tons of copper and one ton of tin, the right ratio for bronze, along with glass, ivory, ebony, gold and goods from many cultures."
+            },
+            {
+              "type": "p",
+              "text": "Between roughly 1200 and 1150 BCE, much of this fell apart. The Hittite capital, Hattusa, was abandoned and parts of it burned, and the empire vanished. The Mycenaean palaces in Greece were destroyed one after another. Ugarit and other coastal cities were wiped out. Egypt survived, weakened. Pharaoh Ramesses III had his temple walls carved with an account of defeating invaders from the sea, the groups modern historians lump together under a label invented by 19th-century scholars: the Sea Peoples."
+            },
+            {
+              "type": "h",
+              "text": "Losing writing"
+            },
+            {
+              "type": "p",
+              "text": "The most startling casualty was writing itself. Mycenaean palaces kept records in a script called Linear B, and the clay tablets survive mainly because the fires that destroyed the palaces baked them hard. When an English architect, Michael Ventris, deciphered the script in 1952, the tablets turned out to be in an early form of Greek, and almost entirely bureaucratic: lists of sheep, bronze, rations, workers and offerings. When the palaces went, so did the only people who needed the script. Mainland Greece appears to have had no writing for roughly four hundred years, until Greeks adopted the Phoenician alphabet around 800 BCE."
+            },
+            {
+              "type": "h",
+              "text": "Why everything fell at once"
+            },
+            {
+              "type": "p",
+              "text": "There is no agreed answer, and the argument is a good lesson in itself. The candidates include a long drought, supported by evidence from ancient pollen and lake sediments; a run of earthquakes; famine, with Hittite kings pressing for emergency grain shipments; raids and migrations by the Sea Peoples; revolts; and the breakdown of the trade routes that fed bronze-making. Many historians, including Eric Cline, whose book 1177 B.C. brought the subject to a wide audience, now argue that no single blow did it. The system was so interconnected that a shock in one place spread to the rest, the way one failing bank can drag down others."
+            },
+            {
+              "type": "h",
+              "text": "The unit, stress-tested"
+            },
+            {
+              "type": "p",
+              "text": "Look at the collapse through this unit's four turns. Farming produced the surplus, and palaces fed thousands of dependents from stored grain; when drought cut the harvest, they had nothing to hand out. Writing, in Greece, was a tool of palace accounting, so it died with its only users. States depended on taxing farmers and on armies that kept order; once those failed, cities emptied. And the long-distance trade that ran on credit, gifts and agreed values of silver and copper needed every link in the chain to hold. Each turn made the others possible. Together they made the whole system more fragile."
+            },
+            {
+              "type": "p",
+              "text": "The archaeologist Joseph Tainter offered a general version of this idea. Complex societies solve problems by adding complexity: more officials, more records, more specialists. Each layer costs something, and eventually the returns on it shrink. A society heavy with administrators can end up less able to absorb a shock than a simpler one."
+            },
+            {
+              "type": "h",
+              "text": "What survived"
+            },
+            {
+              "type": "p",
+              "text": "Collapse is not the same as everyone dying. Villages carried on; people still farmed, married and made pottery. Some scholars suspect that ordinary farmers were not always worse off once palace tax collectors vanished, though the evidence is thin. The aftermath was also inventive. Iron, whose ore is common, came into wide use, perhaps helped by the loss of reliable tin. Phoenician trading cities such as Tyre and Sidon flourished and spread the simple alphabet that would reach Greece, Rome and eventually this page. It is tempting to say the collapse caused these changes. It is safer to say it cleared room for them."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "The big turns are not a staircase where each step is permanent. They are a web, and webs can tear. Modern supply chains, power grids and financial systems are vastly sturdier than anything in 1200 BCE, but they share the same basic shape: efficient, specialized and interdependent. The Late Bronze Age is one of the earliest well-documented cases of a connected world coming apart, which is why people who study modern risk keep returning to it."
+            }
+          ],
+          "takeaways": [
+            "Between about 1200 and 1150 BCE, a tightly linked network of eastern Mediterranean kingdoms collapsed within a few generations.",
+            "Historians now favor several interacting causes, including drought, famine, earthquakes, migration and broken trade, over any single culprit.",
+            "Because farming surplus, writing, states and trade depended on one another, a shock to one could bring down the rest.",
+            "Collapse also cleared room for new things, including the wider use of iron and the spread of the Phoenician alphabet."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why was bronze production especially vulnerable to disruption?",
+              "options": [
+                "Bronze tools rusted within a few years, so they constantly had to be replaced",
+                "Only Egyptian workshops knew the secret of making bronze, so others depended on them",
+                "It needed copper and tin, which came from far apart along long trade routes",
+                "Kings tightly controlled the bronze trade and often banned it during wars"
+              ],
+              "answer": 2,
+              "explain": "Copper and tin rarely occur together, and tin often came from very far away. Any break in the trade routes threatened the supply of the age's key metal."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did Linear B disappear from Greece?",
+              "options": [
+                "It was used mainly for palace records, so it vanished when the palaces did",
+                "The Phoenicians conquered Greece and banned it in favor of their own alphabet",
+                "Latin replaced it almost at once as the language of trade and government",
+                "Its unbaked clay tablets dissolved in the rain, so nobody could learn it"
+              ],
+              "answer": 0,
+              "explain": "Linear B was a bureaucratic tool. Once the palaces that needed inventories were gone, nobody had a reason to keep the script alive."
+            },
+            {
+              "type": "mcq",
+              "q": "Which view do many historians now hold about the cause of the collapse?",
+              "options": [
+                "The Sea Peoples alone destroyed every kingdom in a single coordinated campaign",
+                "A single massive earthquake struck the whole eastern Mediterranean in one year",
+                "Nothing really collapsed; the kingdoms simply changed their names and carried on",
+                "Several shocks hit a tightly linked system, and failures spread from place to place"
+              ],
+              "answer": 3,
+              "explain": "Drought, famine, earthquakes, migration and broken trade probably combined. In a tightly linked system, damage in one place spreads."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the story of Ugarit's tablets supposedly found in a kiln illustrate?",
+              "options": [
+                "That Ugarit's scribes were the first people to bake clay tablets in kilns",
+                "That a dramatic detail can enter the record and later turn out to be doubtful",
+                "That tablets were always baked hard before anyone wrote on them",
+                "That the king's urgent letter was a modern forgery made to sell to collectors"
+              ],
+              "answer": 1,
+              "explain": "The kiln detail was repeated for decades until scholars rechecked the excavation records. Vivid details deserve the most checking."
+            },
+            {
+              "type": "mcq",
+              "q": "How did drought threaten a palace-based kingdom in particular?",
+              "options": [
+                "Drought dried out the clay, so scribes could no longer keep the palace records",
+                "Palaces fed many dependents from stored surplus, and drought cut that surplus",
+                "Palace kitchens relied almost entirely on fish from rivers that dried up",
+                "Drought put out the furnaces needed for iron working, leaving armies unarmed"
+              ],
+              "answer": 1,
+              "explain": "Palace economies collected and redistributed grain. When harvests failed, the palace could no longer feed its workers, soldiers and officials."
+            },
+            {
+              "type": "fill",
+              "q": "The archaeologist Joseph Tainter argued that societies solve problems by adding ___, until the returns on it shrink.",
+              "answers": [
+                "complexity"
+              ],
+              "explain": "More officials, records and specialists each solve a problem but add cost. Eventually the extra layers give less back, leaving a society less able to absorb shocks."
+            },
+            {
+              "type": "mcq",
+              "q": "Which is the most careful statement about the aftermath of the collapse?",
+              "options": [
+                "Iron and the alphabet spread; the collapse may have cleared room for them rather than caused them",
+                "The collapse directly caused iron working and the alphabet, proving disasters drive progress",
+                "Nothing new emerged for centuries, because every craft and skill was lost with the palaces",
+                "Ordinary villagers all died out, so the region was resettled from scratch by newcomers from abroad"
+              ],
+              "answer": 0,
+              "explain": "New things did follow the collapse, but timing alone does not prove cause. Saying it cleared room for them claims only what the evidence supports."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Ideas that changed minds",
+      "summary": "How questioning, testing, printing and the idea of rights changed not just what people believed but how they decided what to believe.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "Socrates and the examined life",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 399 BCE, Athens put a seventy-year-old man to death, in effect, for asking too many questions.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In 399 BCE, a man named Socrates stood before a jury of about 500 Athenian citizens. The charges: failing to honor the city's gods, bringing in new divine powers, and corrupting the young. He was about seventy, famously odd-looking, often barefoot, and had spent decades stopping people in public places to question them. He was found guilty by a fairly narrow margin and sentenced to death. About a month later, among his friends in prison, he drank a cup of poison, traditionally said to be hemlock."
+            },
+            {
+              "type": "p",
+              "text": "Socrates wrote nothing. We know him mainly through two of his followers, Plato and Xenophon. Plato wrote dialogues starring Socrates, and how much of that Socrates is the real man and how much is Plato is a puzzle scholars still argue about."
+            },
+            {
+              "type": "h",
+              "text": "The method"
+            },
+            {
+              "type": "p",
+              "text": "In Plato's account of the trial, Socrates explains himself with a story. A friend asked the oracle at Delphi whether anyone was wiser than Socrates, and the answer came back: no one. Baffled, Socrates went looking for someone wiser: politicians, poets, craftsmen. Each believed he knew important things; under questioning, each turned out not to. Socrates concluded that his one advantage was that he did not think he knew what he did not know. The famous slogan “I know that I know nothing” is a later boiled-down version; those words are not in Plato."
+            },
+            {
+              "type": "p",
+              "text": "His technique, now called the Socratic method, is simple and merciless. Ask someone to define something they care about: courage, justice, piety. Accept their answer. Then keep asking questions until the answer collides with something else they believe. In the dialogue Euthyphro, Socrates asks a man who is sure he understands religion whether the gods love what is holy because it is holy, or whether it is holy because the gods love it. Philosophers are still arguing about that one."
+            },
+            {
+              "type": "p",
+              "text": "At his trial, Plato has Socrates say that the unexamined life is not worth living for a human being. He would rather die than stop asking, and he did."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "The idea that beliefs should be able to survive questioning, and that admitting ignorance is where knowledge starts, runs through everything else in this unit: science, open debate, the free circulation of ideas. It is also a useful daily habit. The moment you feel most certain is the moment to ask the next question."
+            }
+          ],
+          "takeaways": [
+            "Socrates was executed by Athens in 399 BCE on charges of impiety and corrupting the young.",
+            "His method was to test beliefs with questions until hidden contradictions came to light.",
+            "His claim to wisdom was knowing the limits of his own knowledge; the slogan “I know that I know nothing” is a later paraphrase."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What did Socrates conclude after questioning people who seemed wise?",
+              "options": [
+                "That politicians were the wisest Athenians, as the oracle had hinted",
+                "That the oracle had made a mistake and should not be trusted again",
+                "That his one advantage was not thinking he knew what he did not know",
+                "That true wisdom comes from wealth and the leisure it brings to think"
+              ],
+              "answer": 2,
+              "explain": "The people he questioned believed they knew things they did not. Socrates' edge was awareness of his own ignorance, which is why the oracle's answer made sense to him."
+            },
+            {
+              "type": "mcq",
+              "q": "Which best describes the Socratic method?",
+              "options": [
+                "Asking a series of questions that test a belief until contradictions appear",
+                "Lecturing students on the correct answers and testing their memory of them",
+                "Memorizing ancient texts and reciting them until their meaning becomes clear",
+                "Settling hard questions by a majority vote of the citizens present"
+              ],
+              "answer": 0,
+              "explain": "Socrates accepted a person's definition and then questioned it until it clashed with their other beliefs, exposing what they had not thought through."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is it hard to know exactly what the real Socrates thought?",
+              "options": [
+                "His books were burned after the trial, and only a few fragments survived",
+                "He spoke only in riddles that even his closest friends could not interpret",
+                "He wrote in an early dialect of Greek that scholars have never fully deciphered",
+                "He wrote nothing, so we rely on followers like Plato, who had views of their own"
+              ],
+              "answer": 3,
+              "explain": "Everything we know comes through others, mainly Plato and Xenophon. Plato in particular used Socrates as a character to explore his own ideas."
+            },
+            {
+              "type": "fill",
+              "q": "At his trial, Plato's Socrates says the ___ life is not worth living.",
+              "answers": [
+                "unexamined"
+              ],
+              "explain": "For Socrates, testing your beliefs about how to live was the point of living. He preferred death to giving up his questioning."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "Twelve sailors and a fair test",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1747 a ship's surgeon gave six pairs of sick sailors six different cures. The pair given citrus was nearly well within a week.",
+          "body": [
+            {
+              "type": "p",
+              "text": "On 20 May 1747, aboard the British warship HMS Salisbury, the surgeon James Lind picked out twelve sailors with scurvy. The disease was the terror of long voyages: bleeding gums, loosening teeth, old wounds reopening, exhaustion and, eventually, death. Lind chose men whose cases were as similar as he could find, kept them together in one part of the ship, and gave them the same basic diet. Then he split them into six pairs and gave each pair a different recommended remedy."
+            },
+            {
+              "type": "p",
+              "text": "One pair drank a quart of cider a day. Others got drops of dilute sulfuric acid, spoonfuls of vinegar, half a pint of seawater, or a medicinal paste. The last pair got two oranges and a lemon every day. Within about a week, one of the citrus pair was fit for duty and the other was close to recovered. The cider drinkers improved a little. The rest showed little or no improvement."
+            },
+            {
+              "type": "p",
+              "text": "This is one of the earliest recorded controlled experiments in medicine, and it shows the heart of a fair test. Make the groups as alike as possible. Change one thing. Compare the results. Let nature, not your hopes, decide."
+            },
+            {
+              "type": "h",
+              "text": "Why one experiment wasn't enough"
+            },
+            {
+              "type": "p",
+              "text": "Here is the twist. Lind published his findings in 1753, but buried them in a long book that weighed many other theories, and he never quite grasped what he had shown. He later recommended a lemon concentrate made by heating the juice, a process we now know destroys much of its vitamin C. The Royal Navy did not issue lemon juice routinely until 1795, nearly fifty years after the trial. The real cause, a lack of vitamin C, was not understood until the twentieth century."
+            },
+            {
+              "type": "p",
+              "text": "That is why the scientific method is less a recipe than a social system. Its pieces had been building for centuries. Around 1000 CE, the scholar Ibn al-Haytham, working in Cairo, insisted on testing claims about light by experiment. In 1660 the Royal Society was founded in London; its motto, Nullius in verba, means roughly “take nobody's word for it”. Its journal, launched in 1665, published results so others could check and attack them. Science works not because scientists are unusually honest or clever, but because the system catches errors over time."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "When you hear that something works, ask Lind's questions. Compared with what? Were the groups alike? Has anyone else repeated it?"
+            }
+          ],
+          "takeaways": [
+            "James Lind's 1747 scurvy trial showed the heart of a fair test: similar groups, one change, compared results.",
+            "A single experiment rarely settles a question; Lind's result took nearly fifty years to become navy policy.",
+            "Science's strength lies in a public system of testing, sharing and checking that catches mistakes over time."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did Lind choose patients with similar cases and give them all the same basic diet?",
+              "options": [
+                "To save the navy money by feeding every patient the cheapest possible food",
+                "So that differences in recovery could be traced to the remedies",
+                "Because naval regulations required every sick sailor to get identical food",
+                "To make the citrus taste better to the sailors"
+              ],
+              "answer": 1,
+              "explain": "If the groups differ only in the remedy, any difference in outcome points to the remedy. That is the logic of a controlled comparison."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did the navy take so long to adopt citrus against scurvy?",
+              "options": [
+                "Citrus fruit was banned on warships because it spoiled quickly and attracted rats below deck",
+                "Sailors refused to eat fruit, and officers could not force them to do so",
+                "Lind buried the result among other theories, and his heated concentrate worked poorly",
+                "The trial was later exposed as a fraud, so the navy ignored Lind's book"
+              ],
+              "answer": 2,
+              "explain": "Lind did not fully see the importance of his own result, and the concentrate he recommended had lost much of its vitamin C. A clear finding still needed confirmation and the right form."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the Royal Society's motto, Nullius in verba, express?",
+              "options": [
+                "True knowledge comes from the writings of the ancients",
+                "Only Latin is a fit language for serious science",
+                "Careful words matter more than messy experiments",
+                "Take nobody's word for it; check the evidence"
+              ],
+              "answer": 3,
+              "explain": "The motto rejects authority as a reason for belief. Claims should be tested and open to checking by others."
+            },
+            {
+              "type": "fill",
+              "q": "A fair test keeps the groups alike and changes only ___ thing at a time.",
+              "answers": [
+                "one",
+                "1"
+              ],
+              "explain": "Changing one thing at a time means any difference in results can be linked to that change rather than to something else."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "The printing press and the flood of words",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Gutenberg did not invent printing, and he lost his business. He still changed everything.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In Mainz, Germany, in the early 1450s, a metalworker named Johannes Gutenberg was printing a Bible. Each page was set from thousands of small metal letters, inked and pressed onto paper or calfskin; then the letters were taken apart and reused. Around 180 copies were made, and about 49 survive, some only in part. Gutenberg did not get rich. In 1455 his investor, Johann Fust, sued him and took over much of his equipment and business."
+            },
+            {
+              "type": "p",
+              "text": "Gutenberg did not invent printing, or even movable type. In China in the 1040s, a craftsman named Bi Sheng made movable clay type. In Korea, a Buddhist text known as the Jikji was printed with metal type in 1377, the oldest surviving such book. What Gutenberg built was a system: a hand mold for casting identical letters quickly, a metal alloy that melted and hardened easily, an oil-based ink that stuck to metal, and a press adapted from those already used for wine and paper. Europe's small alphabet suited it perfectly. By 1500, presses were running in more than two hundred European towns and had turned out millions of books."
+            },
+            {
+              "type": "h",
+              "text": "What it changed"
+            },
+            {
+              "type": "p",
+              "text": "In 1517 a friar named Martin Luther wrote 95 theses attacking the sale of indulgences. Whether he nailed them to a church door in Wittenberg is debated, because the story first appears after his death. What is certain is that printers spread his writings across Germany within weeks, and Luther became the bestselling author of his age. A century earlier, the reformer Jan Hus had been burned at the stake. Luther had a powerful protector in his prince, Frederick the Wise, but print also put his ideas in too many hands to destroy."
+            },
+            {
+              "type": "p",
+              "text": "The historian Elizabeth Eisenstein argued that print did something subtler too. Identical copies let scholars in different cities compare the same page, spot errors and fix them in the next edition, so knowledge could accumulate instead of decaying with each hand-copying. Other historians reply that early print was riddled with errors, pirated editions and fakes, and that trust in printed books had to be built slowly."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "Print spread scripture, science and great literature. It also spread hate-filled pamphlets and a notorious witch-hunting manual, the Malleus Maleficarum, printed again and again. Every leap in how fast words travel amplifies both. The internet's mix of brilliance and garbage is not new; it is 1520 with faster machines."
+            }
+          ],
+          "takeaways": [
+            "Gutenberg's achievement in the 1450s was a practical system for printing with movable metal type, not the idea of printing itself.",
+            "Print made identical copies cheap, which helped ideas like Luther's spread too widely to be suppressed.",
+            "Faster ways of spreading words amplify truth and falsehood alike."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What was new about Gutenberg's work?",
+              "options": [
+                "He invented movable type, an idea nobody anywhere in the world had tried before him",
+                "He combined casting molds, metal type, oil-based ink and a press into one system",
+                "He invented paper, which made books far cheaper than parchment",
+                "He printed the first book in the world, a Bible, in a single year"
+              ],
+              "answer": 1,
+              "explain": "Movable type already existed in China and Korea. Gutenberg's contribution was a set of tools that made casting type and printing fast, cheap and reliable."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did Luther's challenge survive when Jan Hus's did not?",
+              "options": [
+                "Print spread his writings too widely to suppress, and a prince protected him",
+                "Luther commanded a private army that kept the church's agents away from him",
+                "The pope privately agreed with Luther and quietly protected him from his enemies in Rome",
+                "Hus never wrote anything down, so his ideas were forgotten after his death"
+              ],
+              "answer": 0,
+              "explain": "Political protection mattered, but so did print. Thousands of copies across Germany meant his ideas could not be stamped out by silencing one man."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Elizabeth Eisenstein argue print made possible?",
+              "options": [
+                "It ended forgery, since printed documents were impossible to fake",
+                "It made handwriting faster, because scribes could copy from printed pages",
+                "It abolished Latin, since printers only published in everyday languages",
+                "Comparing identical copies and fixing errors in later editions"
+              ],
+              "answer": 3,
+              "explain": "When everyone reads the same text, mistakes can be spotted and fixed, and later editions improve. Her critics agree print mattered but stress how unreliable early print could be."
+            },
+            {
+              "type": "mcq",
+              "q": "Which statement about Luther and the church door is most accurate?",
+              "options": [
+                "Eyewitness letters written that day confirm he nailed the theses to the door",
+                "He never wrote 95 theses; they were invented by his later followers",
+                "Historians debate it, because the story first appears after his death",
+                "The door was in Rome, where he nailed the theses to St Peter's"
+              ],
+              "answer": 2,
+              "explain": "The account comes from a colleague writing after Luther died, so some historians doubt the nailing happened as told. The theses themselves, and their rapid printing, are not in doubt."
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "The Calas affair and the idea of rights",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1762 a French father was tortured and executed for a murder that probably never happened. Voltaire made Europe care.",
+          "body": [
+            {
+              "type": "p",
+              "text": "One October evening in 1761, in Toulouse, the Calas family found their eldest son, Marc-Antoine, dead in the family shop. It was most likely suicide. But the family were Protestants in a fiercely Catholic city, and a rumor spread that the father, Jean, had killed his son to stop him converting to Catholicism. In March 1762, Jean Calas, aged 63, was tortured, then executed on the wheel. He insisted on his innocence to the end."
+            },
+            {
+              "type": "p",
+              "text": "Voltaire, Europe's most famous writer, became convinced it was a judicial murder driven by religious hatred. He wrote letters, raised money, enlisted lawyers and in 1763 published his Treatise on Tolerance. In 1765 Jean Calas was declared innocent. It was one of the first great campaigns of public opinion, and it asked an Enlightenment question: what does a person deserve simply for being a person?"
+            },
+            {
+              "type": "h",
+              "text": "Rights you are born with"
+            },
+            {
+              "type": "p",
+              "text": "Enlightenment writers of the late 1600s and 1700s disagreed about much, but many shared a conviction that laws, kings and churches should be judged by reason and by whether they served human beings. The English philosopher John Locke argued in 1689 that people have natural rights to life, liberty and property that exist before any government, and that government rests on the consent of the governed. In 1764 the Italian jurist Cesare Beccaria attacked torture; over the following decades, many European states abolished it."
+            },
+            {
+              "type": "p",
+              "text": "Then the ideas jumped off the page:"
+            },
+            {
+              "type": "quote",
+              "text": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.",
+              "cite": "Declaration of Independence, 1776"
+            },
+            {
+              "type": "h",
+              "text": "The words outran their authors"
+            },
+            {
+              "type": "p",
+              "text": "Their authors left most people out. Thomas Jefferson, who drafted the Declaration, enslaved hundreds of people. Women could not vote. France's 1789 Declaration of the Rights of Man drew a reply from Olympe de Gouges, a Declaration of the Rights of Woman; she was guillotined in 1793. But universal words invite being taken literally. Enslaved people in Haiti rose up in 1791 and founded an independent nation in 1804. In 1848, a convention at Seneca Falls, New York, rewrote the Declaration to say that all men and women are created equal."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "The Enlightenment did not deliver equal rights. It supplied a standard that could be turned against its own authors: you said all, so mean it."
+            }
+          ],
+          "takeaways": [
+            "The Calas affair showed how one injustice, publicized by Voltaire, could turn public opinion against torture and intolerance.",
+            "Enlightenment thinkers such as Locke argued that people have natural rights and that government rests on consent.",
+            "The rights declarations of 1776 and 1789 excluded many people, but their universal language was soon used to demand inclusion."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did the Calas case become famous across Europe?",
+              "options": [
+                "Calas was a celebrated general whose arrest shocked the whole French army",
+                "Voltaire campaigned to expose it as an injustice driven by religious hatred",
+                "The king himself was accused of ordering the killing of Marc-Antoine",
+                "It started a war between France and Protestant England over religious freedom"
+              ],
+              "answer": 1,
+              "explain": "Voltaire turned a local trial into a European scandal through letters, money and publishing, an early example of a public-opinion campaign."
+            },
+            {
+              "type": "mcq",
+              "q": "According to Locke, where does a government's rightful authority come from?",
+              "options": [
+                "The divine right of kings",
+                "Conquest and victory in war",
+                "Descent from an ancient noble family",
+                "The consent of the governed"
+              ],
+              "answer": 3,
+              "explain": "Locke argued that people have rights before any government exists, and that government is legitimate only when it rests on their consent."
+            },
+            {
+              "type": "mcq",
+              "q": "How did many people excluded from the early rights declarations respond?",
+              "options": [
+                "They used the declarations' universal language to demand that it apply to them",
+                "They rejected the very idea of rights as a trick invented by their oppressors",
+                "They stayed out of politics, believing change could only come from religion",
+                "They waited patiently for kings and parliaments to grant them rights one by one"
+              ],
+              "answer": 0,
+              "explain": "From Haiti to Seneca Falls, people took the words literally. The universal phrasing became a lever for inclusion."
+            },
+            {
+              "type": "fill",
+              "q": "In 1848 the Seneca Falls convention declared that all men and ___ are created equal.",
+              "answers": [
+                "women"
+              ],
+              "explain": "The convention deliberately echoed the Declaration of Independence, adding women to show what a truly universal claim would mean."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "The Sun in the middle: how a big idea won",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Copernicus was right, his evidence was weak, and it took about 150 years, a printing industry and a new physics for the world to come round.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In May 1543, in the town of Frombork on Poland's Baltic coast, an elderly cathedral official named Nicolaus Copernicus lay dying after a stroke. According to a letter written by a friend, a freshly printed copy of his life's work reached him on the day he died. The book, On the Revolutions of the Heavenly Spheres, argued that the Earth is not the center of the universe. It spins once a day and circles the Sun once a year."
+            },
+            {
+              "type": "p",
+              "text": "It is the archetypal big idea. It is also a perfect case study in how ideas actually win, which is slower, messier and more interesting than the legend of a lone genius against ignorant priests. Every lesson in this unit plays a part."
+            },
+            {
+              "type": "h",
+              "text": "What everyone knew"
+            },
+            {
+              "type": "p",
+              "text": "Educated Europeans in 1543 did not think the Earth was flat. That they did is a myth, spread in the 1800s, partly by Washington Irving's romantic biography of Columbus. Greek thinkers had argued that the Earth was a sphere by around 350 BCE, and Eratosthenes estimated its size about a century later. What people did believe was that the round Earth sat still at the center, with the Moon, Sun, planets and stars circling it. Aristotle supplied the physics. The astronomer Ptolemy, around 150 CE, supplied the mathematics: a clever system of circles riding on circles that predicted planetary positions well enough for calendars and astrology."
+            },
+            {
+              "type": "p",
+              "text": "The Earth-centered view had good arguments. If the Earth moves, why don't we feel it? Why aren't falling objects left behind? And if the Earth circles the Sun, nearby stars should seem to shift slightly against distant ones over a year, an effect called parallax. Nobody could see any. Either the Earth stood still, or the stars were unimaginably far away. The second answer was right, but in 1543 it was a big ask. The Greek astronomer Aristarchus of Samos had proposed a Sun-centered system around 270 BCE, and it had been set aside for reasons like these."
+            },
+            {
+              "type": "h",
+              "text": "Why Copernicus didn't win at once"
+            },
+            {
+              "type": "p",
+              "text": "Copernicus's system was more elegant in some ways. It neatly explained why planets such as Mars sometimes appear to loop backward across the sky: the faster-moving Earth overtakes them. But he kept perfect circles, so he still needed extra circles to make the numbers work, and his predictions were not clearly better than Ptolemy's. Some of his mathematical devices resemble ones developed centuries earlier by astronomers in the Islamic world, such as Nasir al-Din al-Tusi and Ibn al-Shatir; whether he knew of their work is debated. An unsigned preface, slipped in by the theologian Andreas Osiander, presented the whole book as a mere calculating device. For decades, many astronomers used Copernicus's tables while ignoring his claim that the Earth really moves."
+            },
+            {
+              "type": "p",
+              "text": "Then came better data and better tools. The Danish nobleman Tycho Brahe spent some twenty years measuring planetary positions with unmatched accuracy, all without a telescope. His assistant Johannes Kepler wrestled with Tycho's observations of Mars and in 1609 concluded that planets move in ellipses, not circles. Suddenly the Sun-centered system predicted far better than anything before it. At about the same time, Galileo Galilei in Italy turned a telescope on the sky. He saw mountains on the Moon, four moons circling Jupiter, and Venus going through a full set of phases, which was impossible in Ptolemy's arrangement."
+            },
+            {
+              "type": "p",
+              "text": "Even so, the evidence was not decisive. Tycho had proposed a hybrid in which the planets circle the Sun while the Sun circles a motionless Earth, and it fit every telescope observation of the day. Stellar parallax was not measured until 1838."
+            },
+            {
+              "type": "h",
+              "text": "The Galileo affair"
+            },
+            {
+              "type": "p",
+              "text": "Galileo was brilliant, combative and sure he was right. In 1616 the Catholic Church's authorities declared the idea of a motionless Sun and a moving Earth false and contrary to scripture, and Galileo was warned not to hold or defend it. In 1632 he published a Dialogue that defended it anyway, written in lively Italian for general readers rather than Latin for scholars. He also put an argument favored by Pope Urban VIII, once his admirer, into the mouth of a character named Simplicio. In 1633 the Inquisition found Galileo vehemently suspected of heresy, made him recant, and confined him to house arrest near Florence for the rest of his life."
+            },
+            {
+              "type": "p",
+              "text": "Legend has him muttering “and yet it moves” as he rose from his knees. There is no reliable evidence he said it; the line first appears in print more than a century later. The affair was real and shameful, but it was tangled up with wounded pride, church politics after the Reformation and genuinely unsettled evidence. It was not a simple battle of science against religion. Many of the astronomers involved, on both sides, were devout, and several were Jesuit priests."
+            },
+            {
+              "type": "h",
+              "text": "How the idea finally won"
+            },
+            {
+              "type": "p",
+              "text": "In 1687 Isaac Newton published his Principia. He showed that one law of gravity, the same pull that brings an apple down, explained Kepler's ellipses, the Moon's orbit and the tides. The Sun-centered system was no longer just a better way of calculating. It followed from a physics that worked everywhere. In the following century, Voltaire and the mathematician Émilie du Châtelet, who translated the Principia into French, helped make Newton the hero of the Enlightenment. Alexander Pope wrote him an epitaph:"
+            },
+            {
+              "type": "quote",
+              "text": "Nature and Nature's Laws lay hid in Night:\nGod said, Let Newton be! and All was Light.",
+              "cite": "Alexander Pope, epitaph intended for Sir Isaac Newton"
+            },
+            {
+              "type": "h",
+              "text": "What the story teaches"
+            },
+            {
+              "type": "p",
+              "text": "Line up the pieces of this unit and you can see why the idea won. It began as one Greek idea among many, kept alive by scholars writing in Greek, Arabic and Latin. It needed the Socratic habit of questioning authority, even Aristotle's. It needed the method: precise measurement, predictions that could fail, and new instruments. It needed print, which carried Tycho's data, Kepler's tables and Galileo's arguments across Europe in identical copies, beyond the reach of any single censor. And it needed the Enlightenment's reading public, who made Newton a celebrity and treated the new cosmos as settled."
+            },
+            {
+              "type": "p",
+              "text": "It also shows that being right is not enough. Copernicus was right about the big picture and wrong about the circles, and for decades a reasonable person could look at the evidence and stay unconvinced. Ideas win when evidence piles up, when they explain more than their rivals, and when a new generation grows up taking them for granted. The physicist Max Planck later observed, in effect, that new scientific truths often triumph less by converting their opponents than because those opponents eventually die and a new generation grows up familiar with the idea."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Pick a belief you hold firmly about how the world works. Ask what evidence would change your mind, and whether such evidence could even exist. If the honest answer is nothing at all, you are holding it as a matter of faith, however true it may be."
+            }
+          ],
+          "takeaways": [
+            "Copernicus's Sun-centered system of 1543 was not clearly better than Ptolemy's at first, and reasonable people stayed unconvinced for decades.",
+            "Better data, Kepler's ellipses, the telescope and finally Newton's gravity turned an elegant guess into accepted physics.",
+            "The Galileo affair was real, but it mixed science with pride, politics and unsettled evidence, and popular versions add myths.",
+            "Big ideas win through piled-up evidence, greater explanatory power, wide circulation and generational change, not by being right alone."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What did most educated Europeans believe about the Earth in 1543?",
+              "options": [
+                "It was flat, as the Church had taught throughout the Middle Ages",
+                "It was round and orbited the Sun, as Aristotle had argued",
+                "It was round but motionless at the center of the universe",
+                "Its shape was unknown until Magellan's crew sailed around it"
+              ],
+              "answer": 2,
+              "explain": "A spherical Earth had been accepted since ancient Greece. The real question was whether it moved. The flat-earth belief is a 19th-century myth about the Middle Ages."
+            },
+            {
+              "type": "mcq",
+              "q": "Why was the lack of visible stellar parallax a reasonable objection to a moving Earth?",
+              "options": [
+                "A moving Earth predicts a yearly shift in nearby stars, and none could be seen",
+                "Parallax would prove the Earth is flat, an idea that educated people had rejected",
+                "Parallax would only appear if the Sun moved, so it could not test the Earth's motion",
+                "The stars were thought to be fixed to the Moon's sphere, so they could never shift"
+              ],
+              "answer": 0,
+              "explain": "A moving Earth predicts a yearly shift in star positions. Seeing none meant either a still Earth or unimaginably distant stars. The stars really are that far, which is why parallax was not measured until 1838."
+            },
+            {
+              "type": "mcq",
+              "q": "What made Kepler's version of the Sun-centered system so much more accurate?",
+              "options": [
+                "He kept perfect circles but added many more of them than Copernicus had",
+                "He used a far bigger telescope than Galileo's to measure the planets directly",
+                "He placed the Moon at the center of the system, with the Earth orbiting it",
+                "He found, using Tycho Brahe's precise data, that planets move in ellipses"
+              ],
+              "answer": 3,
+              "explain": "Swapping circles for ellipses removed the need for extra circles and made predictions far better. It depended on Tycho's unusually accurate observations."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did Galileo's discovery of Venus's full set of phases not settle the debate?",
+              "options": [
+                "Other astronomers looked through telescopes and could see no phases at all",
+                "Tycho Brahe's hybrid system, with a motionless Earth, also explained the phases",
+                "Venus does not really have phases; Galileo misread the glare of his lens",
+                "The Church banned telescopes in 1610, so no one could confirm what he saw"
+              ],
+              "answer": 1,
+              "explain": "The phases ruled out Ptolemy's arrangement but not Tycho's, where Venus circles the Sun and the Sun circles the Earth. The evidence narrowed the options without deciding between them."
+            },
+            {
+              "type": "mcq",
+              "q": "Which statement about Galileo saying “and yet it moves” is accurate?",
+              "options": [
+                "It is recorded word for word in the Inquisition's official trial transcript",
+                "No reliable evidence; the line first appears in print over a century later",
+                "He wrote it as the closing line of his Dialogue, which is why the book was banned",
+                "Pope Urban VIII reported hearing it and ordered Galileo's sentence to be doubled"
+              ],
+              "answer": 1,
+              "explain": "The line is a later legend. It makes a good story, which is exactly why it needs checking."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Newton's Principia add that earlier Sun-centered models lacked?",
+              "options": [
+                "More precise star charts, measured with a reflecting telescope of his own design",
+                "A reformed calendar that finally fixed the long drift in the dates of Easter and the equinox",
+                "One law of gravity that explained the planets, the Moon and the tides",
+                "Proof that the nearest stars are close enough to measure their parallax"
+              ],
+              "answer": 2,
+              "explain": "Before Newton, the Sun-centered system was a better description. Newton showed why it worked, using a single law that applied on Earth and in the heavens."
+            },
+            {
+              "type": "mcq",
+              "q": "Which role did printing play in the idea's success?",
+              "options": [
+                "It spread identical copies of data and arguments beyond any single censor's reach",
+                "It made telescopes much cheaper, so ordinary people could check the sky themselves",
+                "It replaced the need for observation, since printed tables were assumed correct",
+                "It was banned for astronomy books, so the debate happened only in private letters"
+              ],
+              "answer": 0,
+              "explain": "Print spread Tycho's data, Kepler's tables and Galileo's arguments across Europe, so no one authority could suppress them everywhere."
+            },
+            {
+              "type": "fill",
+              "q": "Max Planck suggested that new scientific ideas often win as a new ___ grows up familiar with them.",
+              "answers": [
+                "generation"
+              ],
+              "explain": "Planck's point was that persuasion has limits. Many ideas become accepted as older opponents fade away and younger people take them for granted."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "The engine room",
+      "summary": "Why, after thousands of years of slow change, a few places suddenly got richer, healthier and more crowded, and why historians still argue about it.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "The mill at Cromford",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1771 a former wigmaker built a water-powered mill in a Derbyshire valley. Work, and wealth, would never be the same.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In 1771, Richard Arkwright, a former barber and wigmaker from Lancashire, built a cotton-spinning mill at Cromford, a village in Derbyshire. He chose it for the water: a steady flow to turn a great wheel, which drove rows of his spinning machines. The machines did the skilled part of the work, so the mill needed tenders rather than craftspeople, and many of its workers were children. Arkwright kept the machines running long hours in shifts and built cottages to house his workforce. Cromford is often called the first modern factory."
+            },
+            {
+              "type": "p",
+              "text": "Before this, cotton thread was spun by hand, mostly by women working at home. Machines like Arkwright's multiplied what one worker could produce many times over. The same logic then spread to iron, pottery, engineering and transport. Historians call the whole shift the Industrial Revolution, a term popularized by the historian Arnold Toynbee in lectures published in the 1880s. It began in Britain around 1760 and took most of a century to unfold."
+            },
+            {
+              "type": "h",
+              "text": "Why it was a revolution"
+            },
+            {
+              "type": "p",
+              "text": "For most of history, economies followed a grim pattern that Thomas Malthus described in 1798. When harvests improved, people ate better and more children survived, so population grew until incomes sank back toward bare subsistence. Gains happened, but more mouths ate them. By most estimates, the typical person in 1700 lived not dramatically better than the typical person under the Roman Empire."
+            },
+            {
+              "type": "p",
+              "text": "The Industrial Revolution broke that pattern. Income per person in Britain began to grow and kept growing, even while the population rose fast. The pace was slow at first, well under one percent a year by modern estimates, but it did not stall, and it sped up. Growth of even one or two percent a year, kept up over generations, changes everything. That, more than any single machine, is what made it a revolution."
+            },
+            {
+              "type": "callout",
+              "label": "Scholars disagree",
+              "text": "Were workers better off? Historians have argued about this for more than a century. Real wages for many British workers seem to have stagnated until around the 1830s or 1840s, even as output soared, and average heights in industrial cities fell for a time. The gains reached ordinary people, but late."
+            },
+            {
+              "type": "p",
+              "text": "Almost everything around you, from cheap clothes to the fact that few people now farm, flows from what began in mills like Cromford. So does the modern habit of working by the clock, in someone else's building, on someone else's schedule."
+            }
+          ],
+          "takeaways": [
+            "The Industrial Revolution began in Britain around 1760, as machines and new power sources multiplied what each worker could produce.",
+            "Its real novelty was sustained growth in income per person, breaking the old pattern in which population growth swallowed every gain.",
+            "Ordinary workers' wages lagged behind output for decades, so the gains reached many people late."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did Arkwright build his mill at Cromford?",
+              "options": [
+                "It was next to a big city market where he could sell his thread",
+                "It sat on top of a coal mine that could fuel steam engines cheaply",
+                "It had water to turn the wheel that powered his machines",
+                "Cotton grew well in the sheltered valley, so raw material was close"
+              ],
+              "answer": 2,
+              "explain": "Early mills ran on water power, so they were built where a reliable flow could turn a wheel. Steam power later freed factories from rivers."
+            },
+            {
+              "type": "mcq",
+              "q": "What made the Industrial Revolution different from earlier periods of improvement?",
+              "options": [
+                "Income per person kept growing instead of being eaten up by population growth",
+                "Machines appeared for the very first time in human history, replacing muscle power",
+                "Population fell sharply, so there was more food and land for everyone",
+                "Farming disappeared as almost the whole population moved into factories"
+              ],
+              "answer": 0,
+              "explain": "Earlier gains were absorbed by more people. From the late 1700s, Britain's output grew faster than its population, decade after decade."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Malthus argue happens when the food supply improves?",
+              "options": [
+                "Living standards rise permanently and never fall back again",
+                "Population shrinks, because families choose to have fewer children",
+                "Wars become less likely, because there is enough food for everyone",
+                "Population grows until incomes fall back toward subsistence"
+              ],
+              "answer": 3,
+              "explain": "In Malthus's view, better harvests meant more surviving children, and the larger population soon ate up the surplus. That described the pre-industrial world well."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the long debate over British living standards suggest?",
+              "options": [
+                "Factory workers became rich almost at once",
+                "Output soared, but many workers' real wages stagnated for decades",
+                "Wages did not change at all for two hundred years, before or after the factories",
+                "Factories paid better than any job before or since, so workers flocked to them"
+              ],
+              "answer": 1,
+              "explain": "The evidence points to rising output alongside flat real wages and falling heights in cities until roughly the 1830s or 1840s. The benefits came, but slowly."
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "Coal, steam and stored sunlight",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The first practical steam engine wasted about 99 percent of its fuel. It still made sense, because at a coal mine fuel was nearly free.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In 1712, near Dudley in the English Midlands, an ironmonger from Devon named Thomas Newcomen set up an engine to pump water out of a coal mine. Steam filled a large cylinder, a spray of cold water condensed it, and the resulting vacuum let air pressure push a piston down, rocking a great beam that worked the pump. It was slow and noisy, and it turned only about one percent of its fuel's energy into useful work. Anywhere else that would have been absurd. At a coal mine, the engine burned cheap small coal that was hard to sell anyway."
+            },
+            {
+              "type": "p",
+              "text": "Decades later, James Watt, an instrument maker in Glasgow, realized the engine wasted heat by cooling the whole cylinder on every stroke. His separate condenser, patented in 1769, cut coal use by more than half. Watt and his partner Matthew Boulton charged customers a third of the fuel savings. Steam could now pay its way far from the mines, in mills and ironworks, and eventually on railways and ships."
+            },
+            {
+              "type": "h",
+              "text": "The organic economy"
+            },
+            {
+              "type": "p",
+              "text": "Why does this matter so much? Before coal, nearly all the energy people used, apart from wind and water, came from plants grown on land that year: food for human and animal muscle, wood for heat, hay for horses. The historian E. A. Wrigley called this the organic economy. Its hard limit was land. More energy meant more fields and forests, and every acre of firewood was an acre not growing food."
+            },
+            {
+              "type": "p",
+              "text": "Coal broke the limit. It is sunlight captured by plants hundreds of millions of years ago and buried, so a mine delivers the harvest of ancient forests without using today's land. By one well-known estimate, by the mid-1800s matching Britain's coal with firewood would have needed more woodland than the country's entire land area. Historians borrow a vivid phrase for this hidden land: ghost acres."
+            },
+            {
+              "type": "p",
+              "text": "The muscle that built the pyramids ran on bread and beer. The power behind the modern world comes mostly from burning fossil fuels, and a single engine could do the work of many horses, without food or rest."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "Fossil fuels still supply roughly four-fifths of the world's primary energy. That is why energy sits underneath modern questions about both prosperity and climate: the carbon dioxide released by burning ancient sunlight traps heat, an effect the Swedish chemist Svante Arrhenius first tried to calculate in 1896."
+            }
+          ],
+          "takeaways": [
+            "Before coal, economies ran on what land could grow each year, which capped how much energy, and so wealth, they could produce.",
+            "Coal unlocked energy stored over millions of years, letting Britain use far more power than its land could supply.",
+            "Watt's separate condenser made steam engines efficient enough to work far from coal mines."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did Newcomen's inefficient engine make sense at a coal mine?",
+              "options": [
+                "Mines had very little water, so the engine rarely needed to run",
+                "Mine owners were required by law to use steam power",
+                "Fuel was cheap and plentiful right there at the mine",
+                "Miners refused to work alongside horses in the deep shafts"
+              ],
+              "answer": 2,
+              "explain": "Efficiency matters less when fuel costs almost nothing. At a mine the engine could burn coal that would otherwise go unsold."
+            },
+            {
+              "type": "mcq",
+              "q": "What was the main limit of the organic economy?",
+              "options": [
+                "Land, because nearly all energy came from plants grown each year",
+                "Labor, because there were too few workers to cut the available wood",
+                "Money, because coins were too scarce to pay for fuel and food",
+                "Knowledge, because people did not yet understand how fire worked"
+              ],
+              "answer": 0,
+              "explain": "Food, fodder and firewood all came from land, so more energy meant more land. That put a ceiling on growth."
+            },
+            {
+              "type": "mcq",
+              "q": "Why do historians speak of coal giving Britain ghost acres?",
+              "options": [
+                "Coal mines were widely rumored to be haunted by the ghosts of miners killed underground",
+                "Coal was mostly found under farmland, which had to be abandoned for mining",
+                "Britain imported whole forests from its colonies to burn in its factories",
+                "Coal supplied energy that would otherwise have needed vast areas of woodland"
+              ],
+              "answer": 3,
+              "explain": "Coal's energy came from ancient forests, so Britain effectively gained the output of a huge invisible landscape without giving up any farmland."
+            },
+            {
+              "type": "fill",
+              "q": "James Watt's key improvement was the separate ___, which stopped the cylinder being cooled on every stroke.",
+              "answers": [
+                "condenser"
+              ],
+              "explain": "Condensing steam in a separate chamber let the main cylinder stay hot, so far less fuel was wasted reheating it."
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "The pump on Broad Street",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1854 a doctor ended a cholera outbreak by removing a pump handle. That is the legend. The real story is better.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In late August 1854, cholera exploded in Soho, London. Within about ten days, roughly 500 people living near Broad Street were dead. Cholera killed fast: violent diarrhea, severe dehydration, sometimes death within a day. Most doctors blamed miasma, foul air rising from filth and rot. A physician named John Snow thought otherwise. He believed cholera spread through contaminated water."
+            },
+            {
+              "type": "p",
+              "text": "Snow went door to door recording where the dead had lived. Most had drawn water from one public pump on Broad Street. The exceptions proved revealing. Workers at a nearby brewery, who drank beer and had their own well, were largely spared, while a widow living miles away died after having water from the Broad Street pump brought to her because she liked its taste. On 7 September Snow presented his evidence to local officials, and the next day the pump's handle was removed."
+            },
+            {
+              "type": "h",
+              "text": "The legend and the record"
+            },
+            {
+              "type": "p",
+              "text": "The tidy version, in which Snow removes the handle and saves the day, is not quite right. The outbreak was already fading, partly because so many people had died or fled. His famous map of deaths was drawn afterwards, to make the case. And officials were not convinced: an inquiry by the government's Board of Health rejected his water theory, and the handle was later put back. Snow's stronger evidence came from south London, where two water companies supplied the same streets. Households served by the company drawing from a sewage-filled stretch of the Thames died of cholera at many times the rate of those whose company drew cleaner water upstream."
+            },
+            {
+              "type": "h",
+              "text": "Germs"
+            },
+            {
+              "type": "p",
+              "text": "Snow died in 1858 without knowing what was in the water. In the 1860s Louis Pasteur showed that microbes cause fermentation and decay, and that they come from other microbes rather than arising spontaneously. Joseph Lister used the idea to cut infections after surgery. In 1883 Robert Koch identified the cholera bacterium, which an Italian anatomist, Filippo Pacini, had described in 1854 and been ignored. Germ theory, the idea that specific microbes cause specific diseases, had arrived."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "Much of the payoff came from plumbing: clean water, sewers, filtration and chlorination saved vast numbers of lives before antibiotics existed. Historians still debate how much of the fall in death rates came from public health, better food and medicine, but clean water is near the top of every list. Global life expectancy has more than doubled since 1900."
+            }
+          ],
+          "takeaways": [
+            "John Snow linked the 1854 Broad Street cholera outbreak to one water pump, but his real achievement was building a case from careful evidence.",
+            "Germ theory, developed by Pasteur, Koch and others, showed that specific microbes cause specific diseases.",
+            "Clean water and sewers saved enormous numbers of lives, helping global life expectancy more than double since 1900."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What was the dominant theory of cholera in 1854?",
+              "options": [
+                "Germs passed from person to person by touch",
+                "Miasma, or foul air from filth and rot",
+                "Spoiled meat sold in the city's markets",
+                "A punishment from God for the city's sins"
+              ],
+              "answer": 1,
+              "explain": "Most doctors blamed bad air. Snow's water theory went against the consensus, which is why he needed so much evidence."
+            },
+            {
+              "type": "mcq",
+              "q": "Why were the brewery workers near Broad Street important evidence?",
+              "options": [
+                "They were the first to fall ill, which showed where the outbreak began",
+                "They owned the Broad Street pump and refused to let anyone close it",
+                "They had survived cholera before, so they were immune to it",
+                "They drank beer and used their own well, and were largely spared"
+              ],
+              "answer": 3,
+              "explain": "They lived in the outbreak zone but did not drink the pump water. Their escape pointed to the water, not the air, as the cause."
+            },
+            {
+              "type": "mcq",
+              "q": "Which statement about the removal of the pump handle is most accurate?",
+              "options": [
+                "It instantly stopped an outbreak that was still growing, as officials had hoped",
+                "Snow removed it himself one night after officials refused to listen to him",
+                "The outbreak was already fading, and officials still doubted Snow's theory",
+                "It was never removed, because the parish board voted against Snow's request"
+              ],
+              "answer": 2,
+              "explain": "Deaths had already peaked, and an official inquiry rejected Snow's view. His lasting contribution was the evidence, not a single dramatic act."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Snow's south London comparison show?",
+              "options": [
+                "Homes drinking sewage-polluted Thames water had far more cholera deaths",
+                "Wealthy households in south London never caught cholera, wherever their water came from",
+                "Cholera spread through the air, since deaths clustered near the river's smell",
+                "Cholera deaths were spread evenly across both water companies"
+              ],
+              "answer": 0,
+              "explain": "Two companies served the same streets, so the main difference between households was their water. That made it a powerful natural experiment."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "Why Britain and not China?",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1405 China sent out fleets far larger than anything Europe had. Four centuries later, Britain industrialized first. Why?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Between 1405 and 1433, the Chinese admiral Zheng He led seven great voyages across the Indian Ocean, reaching Arabia and the east coast of Africa. Chinese sources describe a first fleet of some 27,000 men and, by some counts, more than 300 ships; claims that the largest were well over 100 meters long are disputed. Then the voyages stopped. The Ming court turned to threats on its northern border, and the great fleets never sailed again."
+            },
+            {
+              "type": "p",
+              "text": "It is tempting to say this is why China fell behind: China turned inward while Europe looked outward. That story is too neat. China remained a giant trading economy, its farmers and craftsmen were highly productive, and silver from the Americas poured into it for centuries. In 2000 the historian Kenneth Pomeranz argued that the richest parts of China, such as the Yangtze delta, and the richest parts of Europe, such as England, were broadly comparable until around 1750. He called the gap that opened afterwards the Great Divergence."
+            },
+            {
+              "type": "h",
+              "text": "The suspects"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Coal and luck.** Britain had coal near the surface, close to water transport and to the towns that needed it. China's big coalfields lay in the north and northwest, far from its richest region.",
+                "**High wages, cheap energy.** The economic historian Robert Allen argues that British wages were high and coal cheap, so it paid to invent machines that swapped labor for fuel.",
+                "**Institutions.** Daron Acemoglu, Simon Johnson and James Robinson stress rules that limit rulers, protect property and reward innovation; their work on institutions won the 2024 Nobel prize in economics.",
+                "**Culture and ideas.** Joel Mokyr points to a European culture that linked science with craft and shared useful knowledge; Deirdre McCloskey stresses a new respect for merchants and inventors.",
+                "**Empire and slavery.** Colonies supplied land-hungry goods such as cotton and sugar, much of it produced by enslaved people. How much this drove industrialization is fiercely debated.",
+                "**Competition.** Europe was split into rival states, so an idea or inventor blocked in one country could move to another."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Each of these has real evidence and serious critics. Some historians also argue the divergence began earlier than Pomeranz thought, with northwestern Europe pulling ahead before 1700."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "Be suspicious of anyone who explains the modern world with one cause. Big outcomes usually have several causes working together, and the honest answer to “why Britain?” is still an argument, not a settled fact."
+            }
+          ],
+          "takeaways": [
+            "The Great Divergence is the gap that opened between northwestern Europe and the rest of the world, which Pomeranz dated to after about 1750.",
+            "Leading explanations include coal, wages, institutions, culture, empire and competition between states, and each has serious critics.",
+            "Single-cause explanations of history's biggest outcomes deserve suspicion."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What was Kenneth Pomeranz's key claim?",
+              "options": [
+                "Europe had always been far richer than China, ever since the days of the Roman Empire",
+                "China industrialized first, but lost its lead after the Opium Wars",
+                "The richest parts of China and Europe were broadly comparable until about 1750",
+                "Zheng He's voyages, not Europe's, laid the groundwork for global trade"
+              ],
+              "answer": 2,
+              "explain": "Pomeranz argued that the Yangtze delta and England looked alike economically until the mid-1700s, so the gap needs a late explanation such as coal and colonies."
+            },
+            {
+              "type": "mcq",
+              "q": "In Robert Allen's argument, why did British inventors build labor-saving machines?",
+              "options": [
+                "Wages were low and coal expensive, so machines that saved fuel paid off quickly",
+                "Wages were high and coal cheap, so swapping workers for fuel paid off",
+                "The government ordered factories to mechanize to compete with France",
+                "Workers demanded machines to make their jobs easier and safer"
+              ],
+              "answer": 1,
+              "explain": "Inventions get adopted where they save money. With high wages and cheap coal, replacing labor with coal-powered machines made unusual sense in Britain."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is “China turned inward and Europe looked outward” too simple?",
+              "options": [
+                "China stayed a giant trading economy, drawing in American silver for centuries",
+                "China never had a navy, so it could not have looked outward in the first place",
+                "Europeans rarely explored, preferring to trade with neighbors close to home",
+                "Zheng He's voyages are a legend; no Chinese fleet ever crossed the Indian Ocean"
+              ],
+              "answer": 0,
+              "explain": "Ending the treasure fleets did not end Chinese trade. China stayed deeply connected to world commerce, so the explanation for the divergence must lie elsewhere."
+            },
+            {
+              "type": "mcq",
+              "q": "What is the main lesson of the Great Divergence debate?",
+              "options": [
+                "Geography explains everything, so the other theories can safely be ignored",
+                "Historians have now settled the question, and only small details remain to be filled in",
+                "Only culture really matters, because institutions and coal follow from ideas",
+                "Big outcomes usually have several causes, so single explanations deserve suspicion"
+              ],
+              "answer": 3,
+              "explain": "Each proposed cause has evidence and critics. The most defensible view is that several worked together."
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "The great escape, and its bill",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "In 1835 a French visitor saw pure gold flowing from a Manchester sewer. He was describing the modern world, and both halves were true.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In the summer of 1835, the French writer Alexis de Tocqueville visited Manchester, the boom town of the cotton industry. He was appalled and amazed in the same breath. He described black smoke, unpaved streets, workers crowded into damp cellars, and the endless noise of machinery. Yet he saw that from this foul drain flowed the greatest stream of human industry, fertilizing the whole world: from the filthy sewer, as he put it, pure gold flowed. Here, he wrote in effect, civilization worked its miracles, while civilized people were turned back almost into savages."
+            },
+            {
+              "type": "p",
+              "text": "That double vision is the right way to look at what this unit describes. Machines, cheap energy and germ theory together produced the biggest change in human living conditions since farming. They also ran up a bill, and some of it is still being paid."
+            },
+            {
+              "type": "h",
+              "text": "Two curves that bent"
+            },
+            {
+              "type": "p",
+              "text": "Picture two graphs covering the last two thousand years. One shows average income per person around the world, the other average life expectancy at birth. For most of their length, both are nearly flat. Income wobbles; life expectancy hovers around thirty, held down above all by the deaths of children. Then, starting in northwestern Europe in the 1800s and spreading around the world in the 1900s, both lines turn sharply upward. Economists call the shape a hockey stick."
+            },
+            {
+              "type": "p",
+              "text": "Around 1800 there were roughly one billion people on Earth, and the large majority lived in what we would now call extreme poverty. By 2022 there were eight billion, and by the World Bank's measures roughly one in ten lived in extreme poverty. Global life expectancy has more than doubled since 1900. Never before had the number of people and their average standard of living risen together, and kept rising. The economist Angus Deaton called this the great escape, from poverty and early death, in a 2013 book of that name."
+            },
+            {
+              "type": "h",
+              "text": "Why the curves bent"
+            },
+            {
+              "type": "p",
+              "text": "This unit's lessons point to the main forces. Machines multiplied what each worker could make. Fossil fuels removed the ceiling set by land. Clean water and germ theory let crowded populations survive. But the deepest explanation, argued by the economic historian Joel Mokyr in work that earned him a share of the 2025 Nobel prize in economics, is that the flow of useful knowledge never dried up. Earlier societies had bursts of invention that fizzled out. This time each improvement fed the next: better steam engines needed better iron, better iron needed better chemistry, and science and the workshop began to feed each other. Growth became a habit rather than an event."
+            },
+            {
+              "type": "p",
+              "text": "Farming itself was transformed, closing a loop with this course's first lesson. Railways and steamships carried grain across continents and oceans, machines replaced farmhands, and in the early 1900s the German chemists Fritz Haber and Carl Bosch found a way to make nitrogen fertilizer from the air, using large amounts of fossil energy. By widely cited estimates, food grown with synthetic fertilizer now feeds something like 40 to 50 percent of humanity. The Malthusian ceiling did not vanish. It was pushed up, again and again, with fossil fuel."
+            },
+            {
+              "type": "p",
+              "text": "Population followed a pattern demographers call the demographic transition. First, death rates fell, especially among children, while birth rates stayed high, so population boomed. A generation or two later, as families saw their children survive and as cities, schooling and wages changed what children cost, birth rates fell too. Britain went through this in the 1800s and early 1900s. Much of the world has followed, usually faster."
+            },
+            {
+              "type": "h",
+              "text": "The bill"
+            },
+            {
+              "type": "p",
+              "text": "The escape was not free, and the people who paid were often not the people who gained."
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Early industrial cities were deadly.** In the 1840s, life expectancy in cities such as Manchester and Liverpool was far below that of the English countryside, thanks to crowding, filth and contaminated water. Historians call this the urban penalty.",
+                "**Child labor was routine.** Children worked long hours in mills and mines. Britain's Factory Act of 1833 banned children under nine from textile mills and limited hours for older children, and further laws followed slowly.",
+                "**Cotton ran on slavery.** By the mid-1800s, most of the raw cotton for Lancashire's mills came from the American South, grown and picked by enslaved people.",
+                "**The air was poisoned.** Coal smoke blackened industrial cities for more than a century; as late as December 1952, London's Great Smog killed thousands of people in a matter of days.",
+                "**The carbon came due later.** The coal, and later oil, that broke the land limit put carbon dioxide into the air, and the effects of two centuries of burning are being felt now."
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Why some escaped first, and others faster"
+            },
+            {
+              "type": "p",
+              "text": "The escape spread unevenly, which is the Great Divergence from the last lesson. But it also revealed something hopeful. Countries that industrialized later did not have to invent everything; they could borrow machines, methods and medicines. Japan after the Second World War, South Korea and Taiwan from the 1960s, and China after 1978 all grew far faster than Britain ever had. Economists call this catch-up growth. Diseases that took Europe a century to push back fell elsewhere in decades, thanks to vaccines and antibiotics invented in the meantime."
+            },
+            {
+              "type": "h",
+              "text": "Holding both truths"
+            },
+            {
+              "type": "p",
+              "text": "Two easy stories are on offer, and both are wrong. One says the industrial age was a simple triumph and its victims a regrettable footnote. The other says it was a catastrophe dressed up as progress. Tocqueville held both truths at once, and so should we. A child born today in the poorest country on Earth has better odds of reaching age five than a child born in the richest country of 1800. The same process left scars that still shape the world, from the legacy of slavery to a warming climate."
+            },
+            {
+              "type": "p",
+              "text": "The thread running from this unit into the next is compounding. Growth of one or two percent a year sounds trivial, but kept up for two centuries it transformed the planet. Small rates sustained over long periods may be the most powerful and least intuitive force in history."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Ask an older relative what their grandparents did for a living, how many brothers and sisters they had, and how many of those survived childhood. In many families, those three answers tell the whole story of this unit."
+            }
+          ],
+          "takeaways": [
+            "For most of history, income and life expectancy barely moved; from the 1800s both rose together and kept rising.",
+            "A self-sustaining flow of useful knowledge, combined with fossil energy and public health, explains why this time growth did not fizzle out.",
+            "The gains came with heavy costs, including deadly early cities, child labor, cotton grown by enslaved people and long-term climate effects.",
+            "Later industrializers grew far faster than Britain did, because they could borrow knowledge that already existed."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What did Tocqueville's description of Manchester capture?",
+              "options": [
+                "That industry was purely a disaster, with nothing to show for its costs",
+                "That industry was purely progress, and its problems would vanish quickly",
+                "That enormous wealth and terrible squalor were coming from the same place",
+                "That Manchester was still a sleepy market town, barely touched by the new mills"
+              ],
+              "answer": 2,
+              "explain": "His image of gold flowing from a sewer holds both sides at once: astonishing productivity and appalling living conditions, side by side."
+            },
+            {
+              "type": "mcq",
+              "q": "What makes the growth of the last two centuries unusual?",
+              "options": [
+                "Population rose while average living standards also rose, and both kept rising",
+                "Population fell for the first time, leaving more land and food for each person",
+                "Living standards rose sharply, but only for kings, nobles and factory owners",
+                "Growth happened only in Britain, while the rest of the world stood still"
+              ],
+              "answer": 0,
+              "explain": "Before 1800, more people usually meant lower living standards. Since then, both have grown together, which had never happened before."
+            },
+            {
+              "type": "mcq",
+              "q": "Why, in Joel Mokyr's view, did growth not fizzle out this time?",
+              "options": [
+                "A single invention, the steam engine, carried the whole economy on its back",
+                "Population stopped growing altogether, so every gain went straight into higher incomes",
+                "Useful knowledge kept flowing, with science and practical craft feeding each other",
+                "Colonies supplied all the wealth, so Europe never needed to invent anything"
+              ],
+              "answer": 2,
+              "explain": "Earlier bursts of invention faded. This time each improvement created demand for the next, and science and workshop practice reinforced each other."
+            },
+            {
+              "type": "mcq",
+              "q": "In the demographic transition, what usually happens first?",
+              "options": [
+                "Birth rates fall while death rates stay high",
+                "Death rates fall while birth rates stay high",
+                "Birth and death rates fall together, at the same pace",
+                "Birth and death rates both rise as cities grow"
+              ],
+              "answer": 1,
+              "explain": "Death rates fall first, especially for children, so population grows quickly. Birth rates fall later, as families adjust."
+            },
+            {
+              "type": "mcq",
+              "q": "What was the urban penalty in early industrial Britain?",
+              "options": [
+                "A special tax charged on families who moved from the countryside into the growing cities",
+                "A fine paid by factory owners whose mills polluted the city's rivers",
+                "The higher rents that workers had to pay to live close to the mills",
+                "Much lower life expectancy in crowded industrial cities than in the countryside"
+              ],
+              "answer": 3,
+              "explain": "Crowding, filth and dirty water made early industrial cities far deadlier than rural areas until sanitation caught up."
+            },
+            {
+              "type": "mcq",
+              "q": "Why could later industrializers grow faster than Britain had?",
+              "options": [
+                "They could borrow machines, methods and medicines that already existed",
+                "They had far larger and richer coalfields than Britain had ever been able to mine",
+                "Their populations stopped growing, so all gains went into income",
+                "They avoided all of the costs that early industrial Britain paid"
+              ],
+              "answer": 0,
+              "explain": "Copying is faster than inventing. Catch-up growth let countries like South Korea do in decades what took Britain more than a century."
+            },
+            {
+              "type": "fill",
+              "q": "The pattern in which death rates fall and birth rates later follow is called the demographic ___.",
+              "answers": [
+                "transition"
+              ],
+              "explain": "The demographic transition explains why populations boom when death rates fall and then level off as birth rates come down."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Thinking tools",
+      "summary": "The habits of mind that historians, scientists and good gamblers use, so you can test any big claim yourself, including the ones in this course.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "How historians catch a forgery",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1983 a magazine paid millions for Hitler's secret diaries. It took chemists about two weeks to expose them.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In April 1983 the German magazine Stern announced a sensational find: about sixty volumes of Adolf Hitler's private diaries, said to have been rescued from a plane crash at the end of the war. The magazine had paid millions of marks for them. A distinguished British historian, Hugh Trevor-Roper, examined them and at first declared them genuine. Within about two weeks they were exposed as fakes."
+            },
+            {
+              "type": "p",
+              "text": "Germany's federal archives had the physical materials tested. The paper, bindings and glue contained substances that were not made until after the war. Historians who read the text found much of it copied, errors and all, from a published collection of Hitler's speeches and proclamations. The forger, a dealer in fake memorabilia named Konrad Kujau, went to prison."
+            },
+            {
+              "type": "h",
+              "text": "Two kinds of question"
+            },
+            {
+              "type": "p",
+              "text": "Historians ask two kinds of question about any source. The first is about authenticity: is this what it claims to be? In 1440 the Italian scholar Lorenzo Valla showed that the Donation of Constantine, a document in which the Roman emperor supposedly handed power over Rome and the western empire to the pope, was a forgery. His evidence was language. It used Latin words and expressions that did not exist in Constantine's time. The document had been written centuries after his death."
+            },
+            {
+              "type": "p",
+              "text": "The second question is about reliability: even if a source is genuine, should we believe it? Who wrote it, when, for whom, and why? Did they see the events or hear about them later? What did they gain by telling it this way? A general's memoir, a tax record and a private letter can all be authentic and still mislead, each in its own way."
+            },
+            {
+              "type": "p",
+              "text": "Then historians corroborate, checking sources against one another and against independent kinds of evidence: archaeology, tree rings that can date timber to the year it was felled, radiocarbon dating, ice cores, even ancient DNA. In the 1800s the German historian Leopold von Ranke set out to show the past wie es eigentlich gewesen, as it actually was. Modern historians are humbler about reaching that goal, but the method is the same."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Next time a viral post tells you something astonishing, ask a historian's questions. Who made this, and how would they know? What do they gain? Does anything independent confirm it? Is any detail out of its time, like a modern chemical in a wartime diary?"
+            }
+          ],
+          "takeaways": [
+            "Historians test sources for authenticity, whether they are what they claim to be, and for reliability, whether they should be believed.",
+            "Anachronisms, such as Latin too late for Constantine or postwar chemicals in a wartime diary, are a classic sign of forgery.",
+            "Strong historical conclusions rest on several independent kinds of evidence that agree."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What exposed the Hitler diaries most decisively?",
+              "options": [
+                "A confession by the forger, printed in Stern a week after publication",
+                "A handwriting expert hired by the magazine who spotted a wrong signature",
+                "Lab tests finding postwar materials in the paper, bindings and glue",
+                "A missing page that turned up in a different archive with different text"
+              ],
+              "answer": 2,
+              "explain": "Physical anachronism is hard to argue with. Materials that did not exist before the war cannot appear in a diary written during it."
+            },
+            {
+              "type": "mcq",
+              "q": "How did Lorenzo Valla show that the Donation of Constantine was a forgery?",
+              "options": [
+                "He had the parchment radiocarbon dated by scholars at the papal library",
+                "Its Latin used words and phrases that did not exist in Constantine's time",
+                "He found the forger's signed confession hidden among papal records",
+                "The pope admitted the forgery after Valla threatened to publish his proof"
+              ],
+              "answer": 1,
+              "explain": "Language changes over time, so words that appear too late betray a document's real date. Valla used this in 1440, centuries before laboratory tests."
+            },
+            {
+              "type": "mcq",
+              "q": "A genuine letter from a general describes his own victory. Which concern is about reliability rather than authenticity?",
+              "options": [
+                "Was the paper made in the right century?",
+                "Does the handwriting match his other letters?",
+                "Is the wax seal original or a later copy?",
+                "Might he have exaggerated his own role?"
+              ],
+              "answer": 3,
+              "explain": "The other three ask whether the letter is genuine. Reliability asks whether a genuine source should be believed, given what its author stood to gain."
+            },
+            {
+              "type": "fill",
+              "q": "Checking a source against independent evidence is called ___.",
+              "answers": [
+                "corroboration",
+                "corroborating"
+              ],
+              "explain": "Corroboration means finding separate evidence that agrees. Independent lines of evidence pointing the same way are much stronger than any single source."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "The chessboard and the lily pond",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "One grain of wheat, doubled on each square of a chessboard, ends up as roughly a thousand years of the world's entire wheat harvest.",
+          "body": [
+            {
+              "type": "p",
+              "text": "An old legend, told in Persian and Arabic sources, says the inventor of chess was offered any reward he liked by a delighted king. His request sounded modest: one grain of wheat on the first square of the chessboard, two on the second, four on the third, doubling on every square until all 64 were covered. The king laughed and agreed. He should not have."
+            },
+            {
+              "type": "p",
+              "text": "The tenth square needs 512 grains, a small handful. The twentieth needs over half a million, about a sack. By the last square, the total is about 18 quintillion grains, roughly a thousand years of today's entire world wheat harvest. The legend is fiction; the arithmetic is real."
+            },
+            {
+              "type": "h",
+              "text": "What exponential means"
+            },
+            {
+              "type": "p",
+              "text": "Anything that grows by a fixed percentage each period, rather than a fixed amount, behaves like this: money earning compound interest, populations, infections in an epidemic's early days. For a quick feel, use the rule of 72: divide 72 by the percentage growth rate to get, roughly, the number of periods it takes to double. At 7 percent a year, something doubles in about ten years; at 2 percent, in about 36; at 1 percent, in about 70."
+            },
+            {
+              "type": "p",
+              "text": "A classic puzzle shows why exponential growth fools us. Lily pads on a pond double in area every day and cover the whole pond on day 30. When is the pond half covered? Day 29. For most of the month the pond looks nearly empty, and then it fills almost overnight."
+            },
+            {
+              "type": "h",
+              "text": "Malthus, right and wrong"
+            },
+            {
+              "type": "p",
+              "text": "In 1798 the English clergyman Thomas Malthus put this idea at the center of economics:"
+            },
+            {
+              "type": "quote",
+              "text": "Population, when unchecked, increases in a geometrical ratio. Subsistence increases only in an arithmetical ratio.",
+              "cite": "Thomas Malthus, An Essay on the Principle of Population, 1798"
+            },
+            {
+              "type": "p",
+              "text": "Population, he concluded, would always press against food, keeping most people near hunger. He described the world before 1800 rather well. What he missed was that knowledge and productivity can compound too. Income growing at 2 percent a year doubles about every 36 years and multiplies roughly sevenfold in a century, which is the escape described in the last unit."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "Real growth rarely stays exponential forever. Bacteria in a dish, a new technology or an epidemic usually traces an S-shaped curve: slow, then explosive, then leveling off as something runs out. The hard part, as the lily pond shows, is knowing early where on the curve you are."
+            }
+          ],
+          "takeaways": [
+            "Exponential growth means growing by a fixed percentage, so the amount added each period keeps getting bigger.",
+            "The rule of 72 gives a quick doubling time: divide 72 by the percentage growth rate.",
+            "Malthus was right about population pressure before 1800 but missed that productivity can compound too."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Lily pads double every day and cover the pond on day 30. When was the pond half covered?",
+              "options": [
+                "Day 15",
+                "Day 20",
+                "Day 25",
+                "Day 29"
+              ],
+              "answer": 3,
+              "explain": "Since the area doubles each day, half coverage comes just one day before full coverage. Most of the visible growth happens at the very end."
+            },
+            {
+              "type": "fill",
+              "q": "Using the rule of 72, something growing at 6 percent a year doubles in about ___ years.",
+              "answers": [
+                "12",
+                "twelve"
+              ],
+              "explain": "72 divided by 6 is 12. The rule works best for growth rates between about 1 and 10 percent."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Malthus fail to foresee?",
+              "options": [
+                "That productivity could compound too, letting output outpace population",
+                "That populations can grow very quickly when food is plentiful and wars are rare",
+                "That famines would still happen in some places even in the modern world",
+                "That farming would remain the main way most people earned a living"
+              ],
+              "answer": 0,
+              "explain": "Malthus assumed food output could only grow slowly and steadily. Industrial and scientific progress made productivity grow exponentially too."
+            },
+            {
+              "type": "mcq",
+              "q": "Why do exponential processes so often take people by surprise?",
+              "options": [
+                "They are fast from the very first day, so nobody has time to notice or react",
+                "They only happen with money, which people find hard to think about",
+                "Most visible growth comes at the end, after a long, slow-looking start",
+                "They follow straight lines, which people expect to curve upward"
+              ],
+              "answer": 2,
+              "explain": "Early on, doubling small numbers barely shows. By the time growth is obvious, it is already close to its biggest steps."
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "The Hanoi rat bounty",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1902 officials in Hanoi paid people for rat tails. Before long the city had tailless rats, and rat farms.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In 1902, Hanoi, the new capital of French Indochina, had a rat problem. The colonial government had built modern sewers for the French quarter, and rats used them as highways into the finest homes. With plague spreading in Asia, officials hired rat catchers, and when that was not enough, they offered the public a bounty for every rat killed. To spare officials from handling corpses, the proof required was just the tail."
+            },
+            {
+              "type": "p",
+              "text": "Tails poured in. Then people began to notice rats running around the city alive, without tails. Hunters were catching rats, cutting off the tails and releasing the animals to breed more rats, and more tails. Inspectors reportedly found people raising rats for the bounty. The scheme was dropped. The historian Michael Vann pieced the episode together from colonial records."
+            },
+            {
+              "type": "p",
+              "text": "You may have heard a similar story about a cobra bounty in British India. That one is widely repeated, but historians have found little evidence that it happened. The Hanoi case is the documented version."
+            },
+            {
+              "type": "h",
+              "text": "The idea"
+            },
+            {
+              "type": "p",
+              "text": "People respond to incentives, but to the ones actually written down, not the ones the designer had in mind. A reward for rat tails is a reward for tails, not for fewer rats. Economists call one version of this Goodhart's law, after the British economist Charles Goodhart. It is usually summed up as: when a measure becomes a target, it stops being a good measure. Judge a call center on short calls, and staff learn to hang up on hard problems. Pay programmers by lines of code, and you get long, bloated code. Britain's window tax, charged from 1696 to 1851, led householders to brick up windows; some of those blank windows can still be seen."
+            },
+            {
+              "type": "p",
+              "text": "The sociologist Robert Merton wrote a classic 1936 essay on the unanticipated consequences of purposive social action. Not all such consequences are bad. Adam Smith's most famous image describes a good one: a person who intends only his own gain is"
+            },
+            {
+              "type": "quote",
+              "text": "led by an invisible hand to promote an end which was no part of his intention.",
+              "cite": "Adam Smith, The Wealth of Nations, 1776"
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Before judging any rule, reward or target, ask: and then what? Picture the cleverest, laziest person affected by it. What will they do?"
+            }
+          ],
+          "takeaways": [
+            "People respond to what is actually rewarded, which is not always what the designer intended.",
+            "Goodhart's law warns that a measure turned into a target tends to stop measuring what it used to.",
+            "Unintended consequences can be good as well as bad, as Adam Smith's invisible hand describes."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did Hanoi's rat bounty backfire?",
+              "options": [
+                "The rats became immune to the poison the hunters used, so numbers rose again",
+                "It paid for tails, not fewer rats, so keeping rats alive paid off",
+                "Nobody wanted the money, because the bounty paid was far too small",
+                "Officials paid for the wrong species, so the plague-carrying rats survived"
+              ],
+              "answer": 1,
+              "explain": "The bounty measured tails, and tails can be harvested without reducing the rat population. People did exactly what was rewarded."
+            },
+            {
+              "type": "mcq",
+              "q": "Which is the clearest example of Goodhart's law?",
+              "options": [
+                "A baker sells more bread on public holidays, when families gather for big meals",
+                "Prices rise when supply falls and buyers compete for what is left",
+                "A runner trains harder after setting a goal of a faster marathon time",
+                "A school judged on test scores starts teaching only what is on the test"
+              ],
+              "answer": 3,
+              "explain": "Test scores were meant to measure learning. Once they became the target, effort shifted to the scores themselves, and they stopped measuring learning well."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does this lesson use Hanoi rather than the cobras of British India?",
+              "options": [
+                "The cobra story is poorly documented; the Hanoi case is in the records",
+                "Cobras were never dangerous enough for anyone to pay a bounty on them",
+                "The British never paid bounties of any kind in their colonies",
+                "Hanoi's case is more famous, so readers are much more likely to remember it"
+              ],
+              "answer": 0,
+              "explain": "A good story is not the same as good evidence. When a well-documented example exists, it is the better one to rely on."
+            },
+            {
+              "type": "fill",
+              "q": "Adam Smith wrote that a person pursuing only his own gain is led by an invisible ___ to promote ends he never intended.",
+              "answers": [
+                "hand"
+              ],
+              "explain": "Smith's point was that self-interested trade can produce public benefits nobody planned, an unintended consequence that is a good one."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Is Steve a librarian?",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A shy, tidy man who loves detail: librarian or farmer? Your instinct is probably wrong, and the same mistake has sent people to prison.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Here is a puzzle made famous by the psychologists Daniel Kahneman and Amos Tversky. Steve is shy and withdrawn, helpful but not much interested in people, with a love of order and detail. Is Steve more likely to be a librarian or a farmer?"
+            },
+            {
+              "type": "p",
+              "text": "Most people say librarian, because Steve sounds like one. But as Kahneman pointed out, in the United States there are more than twenty male farmers for every male librarian. Even if Steve's description fits librarians far better, farmers are so much more numerous that a shy, tidy farmer is still the better bet. The number we ignore, how common each group is to begin with, is called the base rate."
+            },
+            {
+              "type": "h",
+              "text": "The test that cries wolf"
+            },
+            {
+              "type": "p",
+              "text": "Base rates matter most when stakes are high. Imagine a disease that affects 1 in 1,000 people, and a test that always catches it but also gives a false alarm to 5 percent of healthy people. You test positive. What is the chance you have the disease?"
+            },
+            {
+              "type": "p",
+              "text": "Picture 1,000 people. One has the disease and tests positive. Of the 999 healthy people, about 50 also test positive. So among roughly 51 positive results, only one is real: the chance is about 2 percent, not 95. When researchers put this question to doctors and medical students at Harvard teaching hospitals in 1978, the most common answer was 95 percent."
+            },
+            {
+              "type": "h",
+              "text": "When it matters most"
+            },
+            {
+              "type": "p",
+              "text": "In 1999 an English solicitor, Sally Clark, was convicted of murdering her two baby sons. A pediatrician told the jury that the chance of two sudden infant deaths in a family like hers was 1 in 73 million. That figure simply squared the odds of one death, as if the deaths were independent, though shared genetic and household factors can make a second death far likelier. It also invited the jury to treat a tiny chance of two natural deaths as the chance she was innocent, ignoring that a mother murdering two babies is also extremely rare. The Royal Statistical Society publicly criticized the figure, and her convictions were overturned in 2003."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "When you hear that a test, a witness or a warning sign is accurate, ask how common the thing was to begin with. Without the base rate, an accuracy figure can mean almost nothing."
+            }
+          ],
+          "takeaways": [
+            "The base rate, how common something is to begin with, must be weighed alongside how well the evidence fits.",
+            "When a condition is rare, even an accurate test produces mostly false alarms.",
+            "Misused probabilities, like the 1 in 73 million figure in the Sally Clark case, can lead to grave injustice."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why is a shy, tidy American man more likely to be a farmer than a librarian?",
+              "options": [
+                "Farmers are shyer on average, because they spend long days working alone",
+                "Librarians are rarely tidy, since their work involves constant clutter",
+                "Male farmers vastly outnumber male librarians, by over twenty to one",
+                "The description was chosen at random, so any job is equally likely"
+              ],
+              "answer": 2,
+              "explain": "The description fits librarians better, but there are over twenty male farmers per male librarian. The base rate outweighs the stereotype."
+            },
+            {
+              "type": "fill",
+              "q": "A disease affects 1 in 1,000 people. A test catches every case but falsely flags 5 percent of healthy people. A positive result means roughly a ___ percent chance of having the disease.",
+              "answers": [
+                "2",
+                "two"
+              ],
+              "explain": "Out of 1,000 people, about 50 healthy people and 1 sick person test positive. One real case among about 51 positives is roughly 2 percent."
+            },
+            {
+              "type": "mcq",
+              "q": "What was one error behind the 1 in 73 million figure?",
+              "options": [
+                "It treated two deaths in one family as independent, like two coin tosses",
+                "It used data from another country with very different rates of infant death",
+                "It overstated the risk of a single sudden infant death by a factor of ten",
+                "It came from a computer error that nobody in court thought to check"
+              ],
+              "answer": 0,
+              "explain": "Squaring the odds is only valid for independent events. Two deaths in the same family share causes, so the second is far likelier than the figure assumed."
+            },
+            {
+              "type": "mcq",
+              "q": "What is a base rate?",
+              "options": [
+                "The interest rate a central bank sets for lending money to other banks",
+                "The share of true cases that a test correctly detects",
+                "How common something is before you consider any specific evidence",
+                "The speed at which a disease spreads from person to person"
+              ],
+              "answer": 2,
+              "explain": "The base rate is the starting frequency in the population. Good reasoning combines it with the specific evidence rather than ignoring it."
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "A field guide to bad arguments",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Britain's most famous fossil fooled experts for forty years. The tricks that fooled them still work on all of us.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In 1912 a solicitor and amateur collector named Charles Dawson announced that he had found pieces of an ancient human skull in a gravel pit at Piltdown, in Sussex. Working with Arthur Smith Woodward of the British Museum, he presented a creature with a large, humanlike braincase and an apelike jaw. Here, it seemed, was the missing link between apes and humans, and it was English."
+            },
+            {
+              "type": "p",
+              "text": "For four decades, Piltdown Man sat in textbooks. A few scientists doubted it from the start, but they were outnumbered. Then in 1953 Kenneth Oakley, Joseph Weiner and Wilfrid Le Gros Clark showed it was a fraud. Chemical tests showed the bones were far younger than claimed. The jaw came from an orangutan, its teeth filed down to look human, and the pieces had been stained to look ancient. Who did it is still argued over, though recent studies point to Dawson. What matters here is why it worked."
+            },
+            {
+              "type": "p",
+              "text": "Piltdown fitted what many British experts expected, and hoped, to find. They believed a big brain had come first in human evolution, and here was the proof. There was national pride too: Germany had the Neanderthals and France had Cro-Magnon, and now England had something older. When fossils from Africa and Asia later showed the opposite pattern, upright walking first and big brains later, Piltdown became the odd one out, and that oddness helped sink it. A fake survives for as long as it tells people what they want to hear."
+            },
+            {
+              "type": "p",
+              "text": "This unit has given you four tools. Here they are as a field guide of five checks, ending with the hardest."
+            },
+            {
+              "type": "h",
+              "text": "1. Check the source"
+            },
+            {
+              "type": "p",
+              "text": "Ask who is making the claim and how they would know. Piltdown's origins rested largely on one man's word, and most specialists were allowed to study only casts, not the original bones. When access to evidence is tightly controlled, be more careful, not less. Look for corroboration from independent kinds of evidence, as historians do, and watch for anachronisms: details that do not belong to their supposed time."
+            },
+            {
+              "type": "h",
+              "text": "2. Check the numbers"
+            },
+            {
+              "type": "p",
+              "text": "Ask for the base rate. “Doubles your risk” sounds alarming, but doubling a 1-in-a-million risk gives you a 2-in-a-million risk. That is the difference between relative and absolute risk, and it is one of the most common ways numbers mislead. Ask about the denominator: 500 accidents means little until you know out of how many. And when someone projects a trend forward, ask whether it is really exponential, and how long it can last before something runs out."
+            },
+            {
+              "type": "h",
+              "text": "3. Check the incentives"
+            },
+            {
+              "type": "p",
+              "text": "Ask who benefits if you believe this. After studies by Richard Doll, Austin Bradford Hill and others linked smoking to lung cancer in the early 1950s, tobacco companies spent decades funding research and publicity designed to make the question look open. A 1969 internal memo from one tobacco company said, in effect, that doubt was the product it was selling. But incentives cut both ways as a test. An argument is not wrong just because the person making it gains from it; attacking the speaker instead of the claim is a fallacy of its own, called ad hominem. Use incentives to decide how hard to check, not as a reason to skip checking."
+            },
+            {
+              "type": "h",
+              "text": "4. Check the logic"
+            },
+            {
+              "type": "p",
+              "text": "Some patterns of bad reasoning are so common they have names:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Correlation is not causation.** Two things that rise together may share a hidden cause. Ice cream sales and drownings both rise in summer; ice cream does not cause drowning.",
+                "**After this, therefore because of this.** The Broad Street outbreak faded after the pump handle came off, but it was already fading.",
+                "**Survivorship bias.** Judging from only what survived. Old buildings seem better built than new ones partly because the badly built old ones have already fallen down.",
+                "**Cherry-picking.** Quoting the evidence that fits and quietly dropping the rest.",
+                "**False choice.** Offering two options when there are more. Science versus religion was never the whole story of Galileo's trial.",
+                "**The single cause.** Explaining a huge outcome, such as Britain's industrialization, with one neat factor."
+              ]
+            },
+            {
+              "type": "h",
+              "text": "How a correlation earns the word cause"
+            },
+            {
+              "type": "p",
+              "text": "Spotting bad arguments is half the skill. The other half is recognizing when a correlation really has earned the right to be called a cause. In 1965 Bradford Hill set out a list of questions that epidemiologists still use. Is the link strong? Does it show up consistently, in different studies and populations? Does the supposed cause come before the effect? Does more exposure bring more risk? Does it make biological sense? Smoking passed: heavy smokers had a far higher risk of lung cancer than light smokers, the pattern held across countries and study designs, and people who stopped smoking saw their risk fall over time. No single study proved it. The convergence did."
+            },
+            {
+              "type": "h",
+              "text": "5. Turn it on yourself"
+            },
+            {
+              "type": "p",
+              "text": "The experts who fell for Piltdown were not stupid. They were human, and the fake confirmed what they already believed. That tendency, confirmation bias, is the hardest to catch because from the inside it feels like good judgment. Charles Darwin described a defense in his autobiography. He made a habit of writing down at once any published fact, new observation or thought that went against his conclusions, because he had found that such things slipped from memory far faster than welcome ones."
+            },
+            {
+              "type": "p",
+              "text": "That is Socrates' habit from the second unit, made practical. The best test of a belief is the strongest argument against it, put as fairly as its own supporters would put it. If your belief survives that, hold it with more confidence. If it does not, you have just learned something, which was the point all along."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Take one claim you saw this week that made you feel vindicated. Run it through the five checks: source, numbers, incentives, logic, yourself. Note which check it fails first, if any."
+            }
+          ],
+          "takeaways": [
+            "Piltdown Man fooled experts for forty years because it confirmed what they expected and hoped to find.",
+            "Check a claim's source, numbers, incentives and logic, and prefer absolute risks and base rates to headline percentages.",
+            "An argument is not wrong just because its maker benefits; use incentives to decide how hard to check.",
+            "The hardest bad argument to catch is the one you want to believe, so seek out the best case against your own views."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did Piltdown Man fool so many experts for so long?",
+              "options": [
+                "The forgery was technically flawless, so no test of the time could detect it",
+                "No scientist examined it closely until the 1950s, when it was rediscovered",
+                "It confirmed what experts hoped to find, and few could study the originals",
+                "It was locked away in a vault, so its claims could not be challenged until 1953"
+              ],
+              "answer": 2,
+              "explain": "The fake fitted the experts' theory and their national pride, and few could examine the originals. Expectation did the forger's work for him."
+            },
+            {
+              "type": "mcq",
+              "q": "A headline says a food doubles your risk of a disease that strikes 1 in 100,000 people. What is your new risk?",
+              "options": [
+                "About 50 percent",
+                "About 2 in 100,000",
+                "About 2 in 100",
+                "About 1 in 1,000"
+              ],
+              "answer": 1,
+              "explain": "Doubling a tiny risk leaves a tiny risk. Relative risk (doubled) sounds dramatic; absolute risk (2 in 100,000) tells you what it means for you."
+            },
+            {
+              "type": "mcq",
+              "q": "A study funded by a company finds the company's product is safe. What is the sensible response?",
+              "options": [
+                "Reject it automatically, because the company that paid for it wanted that result",
+                "Accept it fully, because it passed review and was published",
+                "Ignore every study on the topic, since all of them could be biased",
+                "Check it harder and look for independent studies, but judge its evidence"
+              ],
+              "answer": 3,
+              "explain": "The funding is a reason for extra scrutiny, not proof of error. Dismissing it only because of who paid would be an ad hominem argument."
+            },
+            {
+              "type": "mcq",
+              "q": "“The outbreak ended after the pump handle was removed, so removing it ended the outbreak.” Which reasoning error is this at risk of?",
+              "options": [
+                "After this, therefore because of this",
+                "Survivorship bias, judging only from what survived",
+                "Cherry-picking the evidence that fits",
+                "False choice between two options"
+              ],
+              "answer": 0,
+              "explain": "Something happening after an event does not prove the event caused it. The Broad Street outbreak was already fading when the handle came off."
+            },
+            {
+              "type": "mcq",
+              "q": "“Old buildings were built better than new ones.” Which bias might explain this impression?",
+              "options": [
+                "Base rate neglect",
+                "Survivorship bias",
+                "Ad hominem",
+                "Exponential growth"
+              ],
+              "answer": 1,
+              "explain": "We only see the old buildings that survived. The badly built ones fell down or were demolished long ago, so the sample is skewed."
+            },
+            {
+              "type": "mcq",
+              "q": "Which evidence best fits Bradford Hill's approach to showing that smoking causes lung cancer?",
+              "options": [
+                "One large and striking study showing that most lung cancer patients had been smokers",
+                "Doctors noticing that smokers looked less healthy",
+                "A tobacco company's public admission in 1954 that smoking caused cancer",
+                "Risk rose with dose, held across studies, and fell after quitting"
+              ],
+              "answer": 3,
+              "explain": "Hill looked for strength, consistency, timing and a dose-response pattern. Several independent lines of evidence converging is what turns a correlation into a cause."
+            },
+            {
+              "type": "fill",
+              "q": "The tendency to favor evidence that supports what we already believe is called ___ bias.",
+              "answers": [
+                "confirmation"
+              ],
+              "explain": "Confirmation bias makes welcome evidence feel stronger and unwelcome evidence easier to forget, which is exactly how Piltdown survived."
+            },
+            {
+              "type": "mcq",
+              "q": "What habit did Darwin use to guard against his own bias?",
+              "options": [
+                "Writing down at once any fact or thought that went against his conclusions",
+                "Reading only authors who agreed with him, to avoid being confused",
+                "Never publishing anything at all until he was completely certain that it was true",
+                "Asking friends and colleagues to vote on which of his theories to keep"
+              ],
+              "answer": 0,
+              "explain": "Darwin noticed that inconvenient facts slipped from memory faster than welcome ones, so he recorded them immediately. It is a practical cure for confirmation bias."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

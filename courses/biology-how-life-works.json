@@ -1,0 +1,741 @@
+{
+  "id": "biology-how-life-works",
+  "title": "Biology: How Life Works",
+  "emoji": "🧬",
+  "tagline": "Tiny machines, a four-letter code and billions of years of tinkering.",
+  "description": "The biology underneath everything alive, in four units: how a cell runs, how DNA stores and copies its instructions, how evolution shapes living things, and the microbes that quietly run the planet. By the end you can explain how a gene becomes a protein, why antibiotics stop working, and what PCR and CRISPR actually do.",
+  "level": "Beginner",
+  "units": [
+    {
+      "id": "u1",
+      "title": "The Cell",
+      "summary": "What makes something alive, and the membranes, protein machines and energy tricks every cell runs on.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "What counts as alive?",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A 2,000-year-old seed sprouted in 2005. Was it alive the whole time?",
+          "body": [
+            { "type": "p", "text": "In 2005 a researcher in Israel planted a date palm seed found in the ruins of Masada, the ancient fortress above the Dead Sea. Radiocarbon dating put the seed at about 2,000 years old. It sprouted, and grew into a healthy young palm nicknamed Methuselah." },
+            { "type": "p", "text": "For two thousand years that seed did almost nothing: no growth, no movement, barely any chemistry. Yet it was not dead the way a stone is. Now think of a candle flame. It consumes fuel, gives off energy, grows when fed and can spread to start new flames. Nobody calls it alive. So where is the line?" },
+            { "type": "p", "text": "Biologists answer with a cluster of features rather than a single test. Living things are made of **cells**. They run **metabolism**, a web of chemical reactions that captures energy and builds new material. They keep their insides stable while the outside changes. They grow, respond to their surroundings and reproduce. And they pass on inherited instructions that can change over generations. That last feature is what separates life from fire: a flame copies itself, but it carries no inherited information, so flames cannot evolve. NASA's working definition, drafted in the 1990s to guide the search for life on other worlds, rests on the same idea: life is chemistry that keeps itself going and can evolve by natural selection." },
+            { "type": "p", "text": "The idea that cells are the units of life is called **cell theory**. In 1665 Robert Hooke looked at a thin slice of cork through an early microscope, saw rows of tiny boxes and called them cells. By the 1850s biologists had the full claim: every living thing is made of cells, and every cell comes from an earlier cell. Life is not assembled from scratch; it is handed down in an unbroken line." },
+            { "type": "terms", "items": [
+              ["Metabolism", "All the chemical reactions in an organism that release energy or build new molecules."],
+              ["Homeostasis", "Keeping internal conditions, such as water and salt levels, steady despite outside change."],
+              ["Cell theory", "All living things are made of cells, and every cell comes from an earlier cell."]
+            ] },
+            { "type": "callout", "label": "Open question", "text": "Are viruses alive? They carry genes and evolve, but they have no metabolism and cannot copy themselves without hijacking a cell. Biologists genuinely disagree, and the honest answer is that viruses sit on the blurry edge of every definition. Unit 4 comes back to them." }
+          ],
+          "takeaways": [
+            "Life is defined by a cluster of features: cells, metabolism, a stable interior, growth, response, reproduction and inheritance.",
+            "Inherited information that can change over generations is what separates living things from look-alikes such as fire.",
+            "Cell theory says all living things are made of cells and every cell comes from an earlier cell."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "A candle flame takes in fuel, releases energy and can spread to make new flames. Which feature of life does it clearly lack?", "options": ["It cannot react to anything around it", "It carries no inherited information that can evolve", "It produces no energy", "It never grows"], "answer": 1, "explain": "A flame copies itself, but no set of inherited instructions passes from one flame to the next, so flames cannot evolve. Inheritance with change is the feature that most clearly separates life from look-alikes." },
+            { "type": "mcq", "q": "The Masada date seed did almost nothing for 2,000 years, then sprouted. What does this suggest about being alive?", "options": ["Living things can lie dormant, so life is about having the machinery, not about constant visible activity", "The seed must have died and then come back to life", "Seeds are not made of cells", "Only things that move count as alive"], "answer": 0, "explain": "A dormant seed keeps its living cells and its inherited instructions intact while its chemistry slows almost to a stop. Being alive is about having the full working machinery, not about being busy at every moment." },
+            { "type": "fill", "q": "Keeping internal conditions steady while the outside world changes is called ___.", "answers": ["homeostasis"], "explain": "Homeostasis means holding conditions such as water, salt and temperature in a workable range. Every cell does it, not only whole bodies." },
+            { "type": "mcq", "q": "According to cell theory, where do new cells come from?", "options": ["They form from non-living matter such as mud", "They are assembled directly from food", "They always come from an earlier cell dividing", "They form only inside eggs"], "answer": 2, "explain": "Every cell comes from a previous cell. That unbroken chain is why life is inherited rather than assembled from scratch." }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "The membrane: a wall that builds itself",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Limp lettuce crisps up in a bowl of water. The reason is wrapped around every cell you own.",
+          "body": [
+            { "type": "p", "text": "Drop a limp lettuce leaf into cold water and after a while it turns crisp again. Nothing has been added but water. The water has moved into the leaf's cells, which swell and press against their stiff walls like tires being pumped up." },
+            { "type": "p", "text": "What controls that movement is the thin skin around every cell, the **cell membrane**. It is built from **phospholipids**, molecules with a head that is attracted to water and two oily tails that avoid it. In water they arrange themselves with no help: two layers line up tail to tail, heads facing the water on both sides, tails hidden in the middle. This **lipid bilayer** is roughly ten thousand times thinner than a sheet of paper, and small tears tend to close up on their own." },
+            { "type": "p", "text": "The oily middle blocks anything that dissolves well in water. Small, uncharged molecules such as oxygen and carbon dioxide slip straight through. Charged particles such as sodium, and larger molecules such as sugar, cannot. They cross only through proteins set into the membrane: channels that open like gates, carriers that grab and release, and pumps that spend energy to push things against the flow." },
+            { "type": "p", "text": "Water follows its own rule. It tends to move across a membrane toward the side where dissolved particles are more concentrated, a process called **osmosis**. A wilted leaf cell is full of dissolved sugars and salts and plain water is not, so water flows in. In very salty water the flow reverses and the leaf goes limp. An animal cell, with no wall to push back, is more vulnerable: in pure water it can swell until it bursts." },
+            { "type": "p", "text": "Biologists call the membrane a **fluid mosaic**: a mosaic because it is studded with many kinds of protein, fluid because its parts drift sideways like icebergs in a sea." },
+            { "type": "terms", "items": [
+              ["Lipid bilayer", "The double layer of fat-like molecules that forms the basic wall of every cell membrane."],
+              ["Selectively permeable", "Letting some substances through freely while blocking or controlling others."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "The cell wall and the cell membrane are different things. Every cell has a membrane. Plants, fungi and most bacteria also build a tougher wall outside it, which is why a plant cell can fill with water without bursting. Animal cells have no wall at all." }
+          ],
+          "takeaways": [
+            "Cell membranes are lipid bilayers that assemble themselves because their oily tails avoid water.",
+            "Small uncharged molecules cross freely; charged particles and sugars need protein channels, carriers or pumps.",
+            "Osmosis moves water toward the side with more dissolved particles, which is why limp lettuce crisps up in water."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Why do phospholipids form a double layer in water without any help?", "options": ["An enzyme stitches them together", "The cell's DNA places each one", "They are pulled together by magnetism", "Their oily tails avoid water, and two layers tail to tail is the arrangement that hides them"], "answer": 3, "explain": "Each phospholipid has a water-loving head and water-avoiding tails. Lining up in two layers, tails inward, keeps the tails away from water, so the bilayer forms by itself." },
+            { "type": "mcq", "q": "Which of these crosses a cell membrane most easily on its own?", "options": ["Sodium", "Sugar", "Oxygen", "A protein"], "answer": 2, "explain": "Oxygen is small and carries no charge, so it slips through the oily middle of the bilayer. Charged particles and larger molecules need channels, carriers or pumps." },
+            { "type": "mcq", "q": "A plant cell and an animal cell are both placed in pure water. Why is the animal cell more likely to burst?", "options": ["It has no cell wall to resist the swelling", "Plant cells have no membrane", "Water cannot get into plant cells", "Animal cells contain no dissolved salts"], "answer": 0, "explain": "Water flows into both cells by osmosis. The plant cell's stiff wall pushes back, while the animal cell has only its membrane, which can stretch until it tears." },
+            { "type": "fill", "q": "The movement of water across a membrane toward the side with more dissolved particles is called ___.", "answers": ["osmosis"], "explain": "Osmosis is water following the concentration of dissolved particles. It explains crisping lettuce, wilting plants and swelling cells." }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "Proteins: the cell's machines",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Why does clear, runny egg white turn solid and white the moment it hits a hot pan?",
+          "body": [
+            { "type": "p", "text": "Crack an egg into a hot pan and the clear, runny white turns opaque and firm in seconds. Apart from water, egg white is mostly protein, and the heat has wrecked the proteins' shapes. Each was a long chain folded into a precise, compact form. Heat shakes the chains loose; they unfold, tangle with their neighbors and set into a solid mesh. That is why a cooked egg never turns runny again: the tangle does not sort itself out." },
+            { "type": "p", "text": "For a protein, shape is everything. A **protein** is a chain of building blocks called **amino acids**, of which living things use about 20 main kinds. The order of the amino acids makes the chain fold into a particular three-dimensional shape, and that shape decides what the protein does. In the 1950s and 1960s Christian Anfinsen showed this directly: he unfolded an enzyme in a test tube, then let it recover, and it folded back into a working shape by itself. The information for the shape is written in the sequence." },
+            { "type": "p", "text": "Proteins do nearly all of a cell's practical work. **Enzymes** are proteins that speed up chemical reactions, often by millions of times or more, by holding the right molecules together in the right position. A single molecule of carbonic anhydrase, an enzyme packed into your red blood cells, can process up to about a million molecules of carbon dioxide every second. Other proteins are motors. Kinesin walks along the cell's internal tracks on two feet, hauling cargo in steps about eight millionths of a millimeter long. Others form channels, carry signals or build scaffolding." },
+            { "type": "p", "text": "Predicting a protein's shape from its sequence defeated scientists for about half a century. Then in 2020 an AI system called AlphaFold began predicting many shapes almost as accurately as lab measurements, and two of its developers shared the 2024 Nobel Prize in Chemistry." },
+            { "type": "terms", "items": [
+              ["Amino acid", "One of about 20 small building blocks that link into chains to make proteins."],
+              ["Enzyme", "A protein that speeds up a specific chemical reaction without being used up."],
+              ["Denaturing", "Unfolding a protein's shape, for example with heat or acid, so it stops working."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Protein on a food label and proteins in a cell are related, but eating one does not hand you the other. Your gut breaks the proteins you eat into amino acids, and your cells link those into their own proteins, following instructions in your DNA." }
+          ],
+          "takeaways": [
+            "A protein is a chain of amino acids that folds into a specific shape, and the shape determines its job.",
+            "The amino acid sequence carries the information for the fold, as Anfinsen's refolding experiment showed.",
+            "Enzymes, motors, channels and signal receivers are all proteins: they do almost all of a cell's practical work."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Why does cooking turn egg white solid?", "options": ["Heat adds extra protein to the egg", "The water in the egg turns into fat", "Heat unfolds the proteins, which then tangle into a solid mesh", "Heat makes each protein fold more tightly"], "answer": 2, "explain": "Heat breaks the weak bonds holding each protein in its folded shape. The unfolded chains stick to one another and set, and the tangle does not undo itself." },
+            { "type": "mcq", "q": "Anfinsen unfolded an enzyme in a test tube and it refolded into a working shape on its own. What did this show?", "options": ["Proteins need DNA nearby to fold", "Enzymes cannot be damaged", "Heat is needed for proteins to fold", "The amino acid sequence holds the information for the final shape"], "answer": 3, "explain": "Nothing but the chain itself was present, yet it found its working shape again. So the sequence of amino acids is enough to specify the fold." },
+            { "type": "fill", "q": "Proteins that speed up chemical reactions are called ___.", "answers": ["enzymes", "enzyme"], "explain": "Enzymes hold molecules in just the right position to react, often speeding reactions by millions of times. They are not used up, so one enzyme can work again and again." },
+            { "type": "mcq", "q": "Kinesin carries cargo along tracks inside the cell. What kind of molecule is it?", "options": ["A sugar", "A protein", "A fat", "A strand of DNA"], "answer": 1, "explain": "Kinesin is a motor protein. Like other proteins, its folded shape lets it do a mechanical job, in this case stepping along the cell's internal tracks." }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "Energy: ATP and the cell's power plants",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "You make and spend roughly your own body weight of one molecule every day.",
+          "body": [
+            { "type": "p", "text": "Here is a strange piece of bookkeeping. On an ordinary day your cells make and use an amount of one molecule, **ATP**, often estimated at around your own body weight. Yet at any moment you hold only a small fraction of that. The trick is recycling: each ATP molecule is spent and recharged over and over." },
+            { "type": "p", "text": "ATP is the cell's rechargeable battery. Its tail carries three phosphate groups, and snapping off the last one releases energy the cell can use to power a motor protein, run a membrane pump or join molecules together. What is left, ADP, is recharged by attaching a phosphate again. Food is the fuel for that recharging." },
+            { "type": "p", "text": "In cells like ours most recharging happens in **mitochondria**, small compartments numbering anywhere from a handful to thousands per cell, depending on how hard the cell works. They break down sugars and fats and pass the electrons stripped from them along a chain of proteins to oxygen, which is why you need to breathe. The chain uses that energy to pump protons (hydrogen ions) across an inner membrane, building pressure like water behind a dam. The protons flow back through a protein called **ATP synthase**, which physically spins as they pass, like a turbine, making ATP as it turns. When Peter Mitchell proposed this dam-and-turbine idea in 1961, many colleagues were skeptical; experiments proved him right, and he won the 1978 Nobel Prize in Chemistry." },
+            { "type": "p", "text": "Plants also run the reverse trick. In **chloroplasts**, light energy splits water, releasing oxygen, and the captured energy builds sugar from carbon dioxide taken from the air. That is **photosynthesis**. In the 1600s Jan Baptist van Helmont grew a willow in a pot of weighed soil for five years; the tree gained over 70 kilograms while the soil lost only about 60 grams. He concluded the tree was made of water. In fact most of its dry mass came from the air." },
+            { "type": "terms", "items": [
+              ["ATP", "The cell's rechargeable energy carrier; removing one of its three phosphates releases usable energy."],
+              ["ATP synthase", "A rotating protein machine that makes ATP as protons flow through it."],
+              ["Photosynthesis", "Using light energy to build sugar from carbon dioxide and water, releasing oxygen."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Plants do not breathe carbon dioxide instead of oxygen. They photosynthesize in light, but their mitochondria use oxygen day and night, just as ours do. A growing plant simply makes more oxygen than it uses." }
+          ],
+          "takeaways": [
+            "ATP is a rechargeable energy carrier: cells spend it to do work and recharge it using energy from food.",
+            "Mitochondria pump protons across a membrane, and the flow back spins ATP synthase to make ATP.",
+            "Photosynthesis uses light to build sugar from carbon dioxide and water, so most of a plant's dry mass comes from the air."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "How can your body use roughly its own weight in ATP each day while holding only a little at any moment?", "options": ["ATP is stored in fat until needed", "Most ATP comes ready-made in food", "ATP is only used during exercise", "Each ATP molecule is spent and recharged over and over"], "answer": 3, "explain": "ATP works like a rechargeable battery. The same molecules cycle between charged ATP and spent ADP many times, so a small stock can carry an enormous daily flow of energy." },
+            { "type": "mcq", "q": "What makes ATP synthase spin?", "options": ["Protons flowing back across the membrane", "Oxygen binding to it", "Sugar molecules passing through it", "Sunlight striking it"], "answer": 0, "explain": "The electron chain pumps protons to one side of the membrane. As they flow back through ATP synthase, they turn it like water turning a turbine, and each turn makes ATP." },
+            { "type": "mcq", "q": "Van Helmont's willow gained over 70 kilograms while the soil barely changed. Where did most of the tree's dry mass come from?", "options": ["Minerals in the soil", "Sunlight turned into matter", "Carbon dioxide from the air", "Worms in the pot"], "answer": 2, "explain": "Photosynthesis builds sugar, and from it wood, out of carbon dioxide taken from the air. Water supplies hydrogen and the tree's wet weight, and light supplies the energy, not the matter." },
+            { "type": "fill", "q": "The compartments that use oxygen to recharge ATP in both plant and animal cells are called ___.", "answers": ["mitochondria", "mitochondrion"], "explain": "Mitochondria are found in nearly all cells with a nucleus, plants included. Chloroplasts make ATP too, mostly for their own sugar building, but plant cells still depend on mitochondria, especially at night and in roots." }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "Inside the cell, and the merger that made us",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Almost every cell you own contains descendants of a bacterium that moved in over a billion years ago.",
+          "body": [
+            { "type": "p", "text": "In 1963 Margit and Sylvan Nass were examining chick embryo cells under an electron microscope when they spotted something that did not belong: fine fibers of DNA inside the mitochondria. DNA was supposed to live in the nucleus. Why would a power plant carry its own instruction manual? The answer turned out to be one of the great events in the history of life. To appreciate it, start with a tour of what a cell contains." },
+            { "type": "h", "text": "Two kinds of cell" },
+            { "type": "p", "text": "Every cell on Earth follows one of two broad designs. **Prokaryotes**, the bacteria and archaea, have no nucleus: their DNA sits in the main body of the cell, usually as a single loop. They are small, typically one or two micrometers across (a micrometer is a thousandth of a millimeter). **Eukaryotes**, which include animals, plants, fungi and many single-celled creatures such as amoebas, keep their DNA inside a nucleus and divide their interiors into membrane-wrapped compartments called **organelles**. A typical eukaryotic cell is ten or more times wider than a bacterium, which makes its volume a thousand or more times larger." },
+            { "type": "h", "text": "A quick tour" },
+            { "type": "p", "text": "Inside one of your cells you would find:" },
+            { "type": "list", "items": [
+              "**Nucleus**: the DNA library, wrapped in a double membrane with pores that let working copies of genes out.",
+              "**Ribosomes**: protein-building machines, up to millions in a busy cell, linking amino acids in the order a gene specifies.",
+              "**Endoplasmic reticulum and Golgi apparatus**: a network of folded membranes where many proteins are made, finished, labeled and dispatched, like a factory floor beside a post office.",
+              "**Lysosomes**: sacs of digestive enzymes that break down worn-out parts and swallowed material.",
+              "**Cytoskeleton**: cables and hollow tubes of protein that give the cell its shape and serve as the tracks that motor proteins walk along.",
+              "**Mitochondria**: the power plants from the last lesson. Plant cells add **chloroplasts** for photosynthesis, a stiff wall and usually a large water-filled sac called a vacuole."
+            ] },
+            { "type": "h", "text": "Crowded, small and busy" },
+            { "type": "p", "text": "Textbook drawings show a roomy bag with a few shapes floating in it. The real interior is packed: large molecules such as proteins fill something like a fifth to a third of the space, and everything jostles constantly. Molecules find their partners largely by bumping into them at random, which at this tiny scale happens astonishingly fast." },
+            { "type": "p", "text": "Size is limited by geometry. A cell takes in food and oxygen and gets rid of waste through its surface, but its needs grow with its volume. Double a cell's width and its surface area grows four times while its volume grows eight times, so each patch of membrane must serve twice as much cell. That is why large organisms are built from trillions of small cells rather than a few giant ones. The longest cells keep the rule by being thin: some nerve cells run about a meter, from the lower spinal cord to the foot, but they are slender threads, not big blobs." },
+            { "type": "h", "text": "The merger" },
+            { "type": "p", "text": "Now back to that DNA in the mitochondria. In 1967 the American biologist Lynn Margulis argued that mitochondria and chloroplasts were once free-living bacteria that had been engulfed by another cell and, instead of being digested, stayed. Versions of the idea had been floated decades earlier, but Margulis assembled the case and pressed it against heavy skepticism. Today it is textbook biology, called **endosymbiosis**, because the evidence is overwhelming:" },
+            { "type": "list", "items": [
+              "Mitochondria carry their own DNA, a small circular loop much like a bacterium's. In humans it is about 16,500 letters long and holds 37 genes.",
+              "They multiply by splitting in two, as bacteria do. A cell cannot build a mitochondrion from scratch; it can only grow and divide the ones it has.",
+              "They are wrapped in two membranes, the inner one closely resembling a bacterial membrane.",
+              "Their ribosomes resemble bacterial ribosomes more than the ribosomes in the rest of the cell.",
+              "When their genes are placed on the tree of life, they sit among a group of bacteria called alphaproteobacteria. Chloroplast genes sit among the cyanobacteria."
+            ] },
+            { "type": "p", "text": "Over time most of the captured bacterium's genes were lost or moved into the host's nucleus, which is why a mitochondrion today cannot survive on its own. And because a baby gets its mitochondria from the egg rather than the sperm, mitochondrial DNA passes down the female line, a fact geneticists use to trace ancestry." },
+            { "type": "p", "text": "What did the swallowing is less settled. The strongest current evidence points to an archaeon, a member of the second great group of prokaryotes, from a lineage first identified in the 2010s from DNA in deep-sea sediments. When it happened is uncertain too, but it was well over a billion years ago." },
+            { "type": "callout", "label": "Still debated", "text": "Some biologists argue that the merger is what made complex life possible at all, because hundreds of internal power plants gave the new cells far more energy to spend per gene than any bacterium has. Others think that case is overstated. Everyone agrees the merger happened; how decisive it was is still argued over." },
+            { "type": "terms", "items": [
+              ["Prokaryote", "A cell with no nucleus: bacteria and archaea."],
+              ["Eukaryote", "An organism whose cells keep their DNA in a nucleus: animals, plants, fungi and many single-celled forms."],
+              ["Organelle", "A specialized compartment inside a eukaryotic cell, such as a mitochondrion."],
+              ["Endosymbiosis", "One organism living inside another; here, the origin of mitochondria and chloroplasts from engulfed bacteria."]
+            ] },
+            { "type": "h", "text": "Putting it together" },
+            { "type": "p", "text": "Step back and the cell looks like this: a self-assembling membrane that controls what enters and leaves; thousands of kinds of protein machine, each folded into a shape that fits its job; and a constant flow of energy, captured as ATP in power plants that were once independent bacteria. Every one of those proteins is built from instructions stored in DNA. How those instructions are written, read and copied is the subject of the next unit." }
+          ],
+          "takeaways": [
+            "Prokaryotes have no nucleus and are small; eukaryotes keep DNA in a nucleus and divide their interiors into organelles.",
+            "Surface area grows more slowly than volume, which keeps cells small and makes big organisms out of many cells.",
+            "Mitochondria and chloroplasts descend from engulfed bacteria, shown by their own DNA, their splitting, their membranes and their ribosomes.",
+            "The host was probably an archaeon; how decisive the merger was for complex life is still debated."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "What did the Nass discovery of DNA inside mitochondria hint at?", "options": ["Mitochondria make all of the cell's DNA", "Mitochondria are a kind of virus", "Mitochondria might once have been independent organisms", "The nucleus is not needed"], "answer": 2, "explain": "Organelles built from the cell's own instructions would not need their own genes. A separate genome suggested mitochondria had once been free-living cells, which is what the evidence confirmed." },
+            { "type": "mcq", "q": "What is the key difference between a prokaryotic and a eukaryotic cell?", "options": ["Prokaryotes have no DNA", "Eukaryotes keep their DNA in a nucleus and have membrane-wrapped compartments", "Prokaryotes have no membrane", "Eukaryotes cannot make proteins"], "answer": 1, "explain": "Both kinds of cell have DNA, membranes and ribosomes. Eukaryotes add a nucleus and other internal compartments, and they are usually much larger." },
+            { "type": "mcq", "q": "A cell doubles its width. Roughly what happens to its surface area and its volume?", "options": ["Both double", "Neither changes much", "Surface area rises eightfold and volume fourfold", "Surface area rises fourfold and volume eightfold"], "answer": 3, "explain": "Area scales with the square of width and volume with the cube. So each patch of membrane has to supply twice as much cell, which is why cells stay small." },
+            { "type": "mcq", "q": "Some nerve cells are about a meter long. Why does that not break the size rule?", "options": ["They have no membrane", "They are thin threads, so their surface stays large compared with their volume", "They need no food or oxygen", "Each one is many cells fused together"], "answer": 1, "explain": "The problem with big cells is too little surface for too much volume. A long, thin cell keeps plenty of surface for its volume." },
+            { "type": "fill", "q": "The origin of mitochondria and chloroplasts from bacteria that were engulfed by another cell is called ___.", "answers": ["endosymbiosis", "endosymbiotic theory", "the endosymbiotic theory", "endosymbiotic"], "explain": "Endosymbiosis means one organism living inside another. Margulis championed the idea in 1967, and genetic evidence has since made it textbook biology." },
+            { "type": "mcq", "q": "A cell needs more mitochondria. How does it get them?", "options": ["Existing mitochondria grow and split in two", "The nucleus assembles them from scratch", "It absorbs them from food", "Ribosomes build them whole"], "answer": 0, "explain": "Like the bacteria they came from, mitochondria multiply by dividing. A cell that lost all of its mitochondria could not make new ones." },
+            { "type": "mcq", "q": "Which part of the mitochondria story is still genuinely debated?", "options": ["Whether mitochondria have their own DNA", "Whether chloroplasts are related to cyanobacteria", "How decisive the merger was in making complex life possible", "Whether mitochondria divide by splitting"], "answer": 2, "explain": "The merger itself is settled by the evidence. Whether it was the key that unlocked complex life, through a big jump in available energy, is still argued over." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The Code",
+      "summary": "How DNA stores instructions, how cells read and copy them, and how one fertilized egg follows them into a whole body.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "DNA: a four-letter library",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Mash a strawberry with soap and salt, and you can see its DNA with your own eyes.",
+          "body": [
+            { "type": "p", "text": "Mash a strawberry in a bag with a little water, dish soap and salt. Strain the mush and gently pour cold rubbing alcohol on top. Within a minute or so, cloudy white strands gather where the liquids meet, and you can wind them onto a toothpick. That goo is DNA. Soap breaks open the fatty membranes from the last unit, salt helps the strands clump, and DNA does not dissolve in alcohol, so it comes out of solution. Strawberries work especially well: their cells hold eight copies of each chromosome rather than the usual two." },
+            { "type": "p", "text": "**DNA** is two long strands twisted around each other into a **double helix**. Each strand is a chain of units, and each unit carries one of four chemical **bases**: adenine, thymine, cytosine and guanine, written A, T, C and G. Bases on opposite strands pair by a strict rule: A with T, C with G. James Watson and Francis Crick worked out this structure in 1953, relying heavily on X-ray images and measurements made by Rosalind Franklin and Raymond Gosling." },
+            { "type": "p", "text": "The pairing rule is the secret of inheritance. Unzip the two strands and each one specifies its missing partner exactly: wherever there is an A, the new strand must take a T. One double helix becomes two, each with one old strand and one new. Proofreading enzymes check the work, so mistakes are rare: on the order of one per billion letters copied." },
+            { "type": "p", "text": "One full set of human DNA, a **genome**, is about 3 billion letters long, and most of your cells carry two sets, one from each parent. Stretched out end to end, the DNA in a single cell would reach about 2 meters, yet it fits into a nucleus less than a hundredth of a millimeter across, wound around spools of protein and folded into 46 bundles called **chromosomes**." },
+            { "type": "terms", "items": [
+              ["Base pair", "Two bases, one on each strand, held together across the helix: A with T, or C with G."],
+              ["Genome", "One complete set of an organism's DNA."],
+              ["Chromosome", "One very long DNA molecule packed with proteins; human cells usually have 46."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Most of your DNA is not protein recipes: coding stretches make up only about 1 to 2 percent of the human genome. The rest includes gene switches, genes for working RNA molecules, long repeats and the remains of ancient viruses. How much of it does anything useful is genuinely debated." }
+          ],
+          "takeaways": [
+            "DNA is a double helix whose bases pair strictly: A with T and C with G.",
+            "Because each strand specifies its partner, a cell copies DNA by unzipping it and building two new halves.",
+            "The human genome is about 3 billion letters, and only a small fraction of it codes for proteins."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "One strand of DNA reads ATTGC. Position by position, what does its partner strand read?", "options": ["ATTGC", "CGGTA", "TAACG", "GCCAT"], "answer": 2, "explain": "A pairs with T and G pairs with C, so A-T-T-G-C is matched by T-A-A-C-G. This strict pairing is what lets either strand rebuild the other." },
+            { "type": "mcq", "q": "Why does the pairing rule make DNA easy to copy?", "options": ["Each strand specifies its partner exactly, so either strand can serve as a template", "All four bases are identical, so order does not matter", "DNA copies itself with no enzymes at all", "Pairing makes DNA too stiff to break"], "answer": 0, "explain": "Since A only fits T and C only fits G, an unzipped strand dictates the exact sequence of its new partner. One double helix becomes two identical ones." },
+            { "type": "fill", "q": "In DNA, the base C always pairs with ___.", "answers": ["G", "guanine"], "explain": "Cytosine pairs with guanine and adenine pairs with thymine. The two kinds of pair are the same width, which keeps the helix even." },
+            { "type": "mcq", "q": "In the strawberry experiment, why does dish soap help release the DNA?", "options": ["It dissolves the DNA", "It kills bacteria on the fruit", "It breaks up the fatty membranes around the cells and their nuclei", "It makes the DNA glow"], "answer": 2, "explain": "Membranes are lipid bilayers, and soap pulls fatty molecules apart. Once the membranes are broken, the DNA spills out where the salt and alcohol can gather it." }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "From gene to protein",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The genetic code began to crack in 1961, with a test tube and a string of one repeated letter.",
+          "body": [
+            { "type": "p", "text": "In 1961 Marshall Nirenberg and Heinrich Matthaei at the US National Institutes of Health made a strand of RNA, DNA's close chemical cousin, that contained only one letter, U, repeated over and over. They added it to juice from broken-open bacteria, which still held the cell's protein-making machinery. The machinery built a protein chain made of just one amino acid, phenylalanine. The first word of the genetic code had been read: UUU means phenylalanine. Within about five years, every word was known." },
+            { "type": "p", "text": "Here is the system they were decoding. A **gene** is a stretch of DNA holding the instructions for one product, usually a protein. The DNA stays safe in the nucleus. When a protein is needed, the gene is copied into a working message called **messenger RNA**, a step named **transcription**. RNA uses the same alphabet as DNA, except that U takes the place of T." },
+            { "type": "p", "text": "The message travels out to a ribosome, which reads it three letters at a time. Each three-letter word, a **codon**, stands for one amino acid. Small adapter molecules called transfer RNAs each carry one amino acid and recognize the matching codon, and the ribosome links their cargo into a chain. Special stop codons end the chain, which then folds into its working shape. This reading step is **translation**. Francis Crick named the overall flow, from DNA to RNA to protein, the central dogma of molecular biology." },
+            { "type": "p", "text": "Four letters in groups of three give 64 codons for about 20 amino acids, so most amino acids have several codons. And the code is almost universal: bacteria, oak trees and people read the same codons the same way, with only minor variations in a few organisms and in mitochondria. That shared code is why bacteria can be given a human gene and used to make human insulin, which became the first such genetically engineered medicine approved, in 1982." },
+            { "type": "terms", "items": [
+              ["Transcription", "Copying a gene from DNA into messenger RNA."],
+              ["Translation", "A ribosome reading messenger RNA and building the matching protein."],
+              ["Codon", "A three-letter word in messenger RNA that stands for one amino acid or for stop."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "A gene is not a trait. A gene is a recipe for a molecule. Some traits do hinge on one gene, but most, such as height, are shaped by hundreds or thousands of genes plus the environment. Headlines about a gene for something usually mean one small influence among many." }
+          ],
+          "takeaways": [
+            "A gene is copied into messenger RNA (transcription), and a ribosome reads that RNA to build a protein (translation).",
+            "Ribosomes read RNA three letters at a time, and each codon specifies one amino acid or stop.",
+            "The genetic code is nearly universal, which is why bacteria can make a human protein from a human gene."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Nirenberg and Matthaei added RNA made only of U to protein-making machinery and got a chain of only phenylalanine. What did that show?", "options": ["RNA is made of amino acids", "U is itself an amino acid", "Phenylalanine is the only amino acid cells use", "The codon UUU stands for phenylalanine"], "answer": 3, "explain": "The only codon available was UUU, and the only amino acid used was phenylalanine. That pinned down the meaning of the first word of the code." },
+            { "type": "mcq", "q": "Which sequence describes how a cell makes a protein from a gene?", "options": ["Protein is copied into RNA, which becomes DNA", "DNA is copied into RNA, which is read to build protein", "DNA is read directly by the ribosome", "RNA is copied into DNA, which builds protein"], "answer": 1, "explain": "The gene is transcribed into messenger RNA, and ribosomes translate that message into a protein. The DNA itself stays in the nucleus." },
+            { "type": "fill", "q": "A ribosome reads messenger RNA three letters at a time. Each three-letter word is called a ___.", "answers": ["codon"], "explain": "A codon is three letters long and stands for one amino acid or a stop signal. With four letters there are 64 possible codons." },
+            { "type": "mcq", "q": "Why can genetically engineered bacteria make human insulin?", "options": ["Bacteria read the genetic code the same way human cells do", "Bacteria already carry an insulin gene", "Insulin is a sugar, not a protein", "Bacteria have a nucleus like ours"], "answer": 0, "explain": "The code is shared across nearly all life, so a human gene placed in a bacterium is read into the same chain of amino acids. That near-universal code is also strong evidence that all life shares an ancestor." }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "Mutation: typos in the code",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A Siamese cat's dark ears and paws are a temperature map written in fur.",
+          "body": [
+            { "type": "p", "text": "Siamese kittens are born almost white. As they grow, color creeps into the ears, face, paws and tail, the coolest parts of the body. The cause is a single **mutation** in the gene for tyrosinase, the enzyme that makes the dark pigment melanin. The altered enzyme works in cool tissue but loses its working shape at normal body-core temperature, like a protein that cooks too easily. So the fur records where the cat is cold. The same thing has been shown in Himalayan rabbits, which carry a similar mutation: a shaved patch kept cold grows back dark." },
+            { "type": "p", "text": "A mutation is any change to a DNA sequence. The simplest is a **substitution**, one letter swapped for another. Because several codons can mean the same amino acid, some swaps change nothing. Others change one amino acid, which may do nothing, may subtly alter the protein, as in the Siamese cat, or may break it. A swap that creates an early stop codon cuts the protein short." },
+            { "type": "p", "text": "Adding or deleting letters can be worse. Read THE CAT ATE THE RAT in three-letter words, delete one letter early on, and every word after it turns to nonsense: THE ATA TET HER AT. That is a **frameshift**, and it usually wrecks the protein from that point on." },
+            { "type": "p", "text": "Mutations come from rare copying errors that slip past proofreading, from damage by ultraviolet light, radiation and some chemicals, and from the slow chemical decay of DNA itself. Each person carries several dozen new mutations that neither parent had, mostly in DNA where they have no effect, and children of older fathers tend to carry more. Only mutations in the cells that make eggs or sperm can pass to children." },
+            { "type": "terms", "items": [
+              ["Mutation", "Any change to the sequence of DNA."],
+              ["Frameshift", "An insertion or deletion that shifts how every later codon is read."],
+              ["Germline", "The line of cells that becomes eggs or sperm, whose mutations can be inherited."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Mutations are not usually monstrous, and they are not aimed. Most do nothing noticeable, some are harmful, a few are useful, and none appear because an organism needs them. Unit 3 shows the experiment that proved that last point." }
+          ],
+          "takeaways": [
+            "A mutation is any change in DNA; a single swapped letter can change, break or leave a protein untouched.",
+            "Insertions and deletions can shift the reading frame and scramble everything after them.",
+            "Most new mutations have no effect, and only those in egg or sperm lines can be inherited."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Why are a Siamese cat's ears and paws darker than its body?", "options": ["Those parts get more sunlight", "Its pigment enzyme only keeps its working shape in cooler parts of the body", "Those parts carry different genes from the rest of the cat", "The body fur has no pigment cells"], "answer": 1, "explain": "The mutated tyrosinase loses its shape at core body temperature but works in the cooler extremities. Every cell has the same gene; temperature decides where the enzyme functions." },
+            { "type": "mcq", "q": "Which change is most likely to wreck a protein?", "options": ["A letter swap that still codes for the same amino acid", "A swap that changes one amino acid to a very similar one", "A change in DNA far from any gene or switch", "Deleting one letter near the start of a gene"], "answer": 3, "explain": "Deleting a letter shifts the reading frame, so every codon after it is misread. A silent swap or a change far from any gene usually does nothing." },
+            { "type": "fill", "q": "A deletion that throws off how every later codon is read is called a ___.", "answers": ["frameshift", "frameshift mutation", "frame shift", "frame-shift"], "explain": "Because ribosomes read in groups of three, losing or gaining one letter shifts every later group. The protein is usually ruined from that point on." },
+            { "type": "mcq", "q": "Each child carries dozens of brand-new mutations. What usually happens as a result?", "options": ["Nothing noticeable, because most fall where they have little or no effect", "The child develops an unusual ability", "The child is likely to be ill", "Most are repaired before birth"], "answer": 0, "explain": "Most of the genome is not protein code, and many changes inside genes are silent or mild. Harmful new mutations do happen, but they are the exception." }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "Dividing: copies and shuffles",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A monk crossed purple and white pea flowers and got no pale purple at all. Why?",
+          "body": [
+            { "type": "p", "text": "In the 1850s and 1860s Gregor Mendel, a monk in what is now Brno in the Czech Republic, bred thousands of pea plants. When he crossed purple-flowered plants with white-flowered ones, every offspring was purple. There was no blending into pale purple. When he bred those purple offspring together, white came back in about a quarter of the next generation: in one count, 705 purple to 224 white. He published in 1866, and the work was largely ignored until it was rediscovered in 1900." },
+            { "type": "p", "text": "Mendel's explanation still holds. Each plant carries two copies of each gene, one from each parent. The copies can be different versions, called **alleles**. Here the purple allele is **dominant**: one copy is enough for purple. The first-generation plants each carried one purple and one white allele. Each parent passes on one copy at random, so about one offspring in four receives two whites and shows white flowers." },
+            { "type": "p", "text": "The cell mechanics behind this were worked out over the following decades. Cells divide in two ways. **Mitosis** copies every chromosome and splits the cell into two identical daughters; it is how you grow and how skin and gut linings renew. Your cells have 46 chromosomes in 23 pairs, and every daughter cell gets the full set." },
+            { "type": "p", "text": "**Meiosis** makes eggs and sperm. It divides twice, so each egg or sperm gets just one chromosome from each pair: 23 in all. Which member of each pair goes in is random, which alone allows about 8 million combinations from each parent. On top of that, paired chromosomes swap matching segments before they separate, called **crossing over**. In practice every egg and sperm is unique, which is why brothers and sisters differ. Identical twins are the exception: one fertilized egg that split in two." },
+            { "type": "terms", "items": [
+              ["Allele", "One version of a gene; you usually carry two, one from each parent."],
+              ["Dominant", "An allele whose effect shows even when only one copy is present."],
+              ["Mitosis", "Division that makes two genetically identical cells."],
+              ["Meiosis", "Division that makes eggs or sperm, each with one chromosome from every pair."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Dominant does not mean common, healthy or likely to spread. It only means one copy is enough for the trait to show. Many dominant alleles are rare, and many recessive ones are common." }
+          ],
+          "takeaways": [
+            "Most organisms carry two copies of each gene, and dominant alleles show their effect with a single copy.",
+            "Mitosis makes identical copies of a cell for growth and repair.",
+            "Meiosis halves the chromosome number and shuffles the parents' chromosomes, so every egg and sperm is unique."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Two purple pea plants, each carrying one purple and one white allele, are crossed. Roughly what share of their offspring will be white?", "options": ["None", "One in four", "Half", "Three in four"], "answer": 1, "explain": "Each parent passes on purple or white with equal chance. Only offspring receiving white from both parents, about one in four, show white flowers." },
+            { "type": "mcq", "q": "What is the main job of meiosis?", "options": ["Repairing a cut in the skin", "Copying DNA before any division", "Making eggs and sperm with one chromosome from each pair", "Making identical copies of gut cells"], "answer": 2, "explain": "Meiosis halves the chromosome number from 46 to 23, so that egg and sperm together restore 46. Growth and repair use mitosis." },
+            { "type": "fill", "q": "Different versions of the same gene, such as Mendel's purple and white versions, are called ___.", "answers": ["alleles", "allele"], "explain": "Alleles are alternative versions of one gene. You carry two for most genes, one from each parent." },
+            { "type": "mcq", "q": "Why are a brother and sister who are not identical twins genetically different?", "options": ["One inherits the mother's genes and the other the father's", "Mitosis makes copying mistakes in one of them", "Their genes come from different grandparents only", "Each egg and sperm carries a different random mix of each parent's chromosomes"], "answer": 3, "explain": "Random sorting of chromosome pairs plus crossing over makes every egg and sperm unique. Each child gets half from each parent, but a different half." }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "One cell becomes a body",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Every cell in you carries the instructions for all of you. So how does a liver cell know to be a liver cell?",
+          "body": [
+            { "type": "p", "text": "In 1962 a young British biologist, John Gurdon, published an experiment that overturned a widely held assumption: that specialized cells lose the genes they no longer use. He took frog eggs and destroyed their nuclei, then replaced each with the nucleus from a cell in a tadpole's gut. Most eggs failed, but some grew into swimming tadpoles, and some of those into adult frogs. A gut cell's nucleus still held every instruction needed to build a whole frog. Specializing had switched genes off, not thrown them away." },
+            { "type": "p", "text": "In 1996 a team in Scotland did the same with a mammal. They moved the nucleus from an udder cell of a six-year-old sheep into an emptied egg. It took 277 attempts, and the one lamb born was Dolly. Different animal, same lesson: almost every cell carries the full genome." },
+            { "type": "p", "text": "That poses one of biology's great puzzles. You began as one fertilized cell and are now something like 30 trillion cells of a couple of hundred main types, from nerve cells a meter long to red blood cells that throw out their own nucleus. If they all carry the same instructions, how do they end up so different?" },
+            { "type": "h", "text": "Same book, different pages" },
+            { "type": "p", "text": "The answer is that cells read different parts of the same book. Near every gene sit stretches of DNA that act as switches. Proteins called **transcription factors** bind to those switches and turn genes on or off. A liver cell and a nerve cell have the same genes; they have different switches flipped." },
+            { "type": "p", "text": "The first gene switch was worked out in bacteria. In 1961 François Jacob and Jacques Monod in Paris showed how *E. coli* keeps its genes for digesting milk sugar, lactose, switched off until lactose shows up. A repressor protein sits on the DNA and blocks the genes; when lactose arrives, a slightly altered form of it binds the repressor and pulls it off. The bacterium wastes no energy making enzymes it does not need. Multicellular development uses the same logic at enormous scale, with switches controlling switches in long cascades." },
+            { "type": "h", "text": "How a cell knows where it is" },
+            { "type": "p", "text": "Switches need signals, and many of the early signals are about position. Around 1980 Christiane Nüsslein-Volhard and Eric Wieschaus searched through thousands of fruit fly mutants for ones that scrambled the body plan. One key gene is called bicoid. The mother places its RNA at one end of the egg, and the protein made from it spreads out, forming a gradient: plenty at one end, fading toward the other. Cells read their local level, and high levels mean head. Embryos from mothers without working bicoid develop with no head, and with tail-end structures at both ends." },
+            { "type": "p", "text": "Next come genes that give each region its identity. In fruit flies, mutations in these genes produce startling results. Antennapedia mutants grow legs where their antennae should be. Edward Lewis studied mutations that turn a fly's balancing organs into a second pair of full wings, making a four-winged fly. These are the **Hox genes**, and two things about them amazed biologists. They sit along the chromosome in the same order as the body regions they control, front to back. And versions of them are found across the animal kingdom: humans have 39, arranged in four clusters, doing broadly the same job of telling cells where along the head-to-tail axis they are. Lewis, Nüsslein-Volhard and Wieschaus shared the 1995 Nobel Prize in Physiology or Medicine." },
+            { "type": "p", "text": "The deepest surprise came in 1995. Walter Gehring's lab in Switzerland took a mouse gene, Pax6, which is needed for eyes to form, and switched it on in places on a fruit fly where eyes never grow. Extra eyes formed on the fly's legs, wings and antennae. They were fly eyes, not mouse eyes. The mouse switch flipped the fly's own eye-building program, even though the ancestor the two share lived more than half a billion years ago." },
+            { "type": "h", "text": "Sculpting by subtraction" },
+            { "type": "p", "text": "Building a body also means removing cells. Early in development, a human hand is a paddle with webbing between the future fingers. Cells in the webbing receive signals to die in a tidy, controlled way called **apoptosis**, and the fingers separate. In duck embryos much less of the webbing dies, which is part of why ducks keep webbed feet." },
+            { "type": "h", "text": "Running the film backward" },
+            { "type": "p", "text": "Once a cell has specialized, it usually stays that way. The developmental biologist Conrad Waddington pictured cells as balls rolling down a hillside that splits into deeper and deeper valleys; once a ball is in a valley, it tends to stay there. Stem cells are balls still near the top." },
+            { "type": "p", "text": "In 2006 Shinya Yamanaka in Japan showed the balls can be pushed back up. Switching on just four genes in adult mouse skin cells turned them into cells that behave like embryonic stem cells, able to become almost any cell type. His team did the same with human cells the next year. Yamanaka and Gurdon shared the 2012 Nobel Prize in Physiology or Medicine, half a century after the frog experiment that started it." },
+            { "type": "h", "text": "A word on epigenetics" },
+            { "type": "p", "text": "Cells also mark their genes with small chemical tags on the DNA and on the proteins it winds around. These **epigenetic** marks help lock genes on or off, and they are copied when a cell divides, so a skin cell's descendants stay skin cells. That is solid science. The popular claim that your diet or stress rewrites your children's genes is another matter. Inheritance of such marks across generations is well documented in plants and in some animals such as roundworms, but in humans the evidence is limited and contested." },
+            { "type": "terms", "items": [
+              ["Transcription factor", "A protein that binds to a gene switch and turns that gene on or off."],
+              ["Hox genes", "A family of master genes that give body regions their identity along the head-to-tail axis."],
+              ["Apoptosis", "Controlled, deliberate cell death used to shape and maintain the body."],
+              ["Stem cell", "A cell that can keep dividing and can give rise to more specialized cell types."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "DNA is often called a blueprint, but a blueprint maps point for point onto a building, and no stretch of DNA corresponds to your nose. A better comparison is a recipe, or a set of rules that cells follow. The body's shape emerges from millions of cells following those rules and signaling to each other." }
+          ],
+          "takeaways": [
+            "Nearly every cell carries the whole genome; cell types differ in which genes are switched on.",
+            "Transcription factors and chemical gradients tell cells where they are and what to become.",
+            "Hox genes and eye genes such as Pax6 are shared across animals, showing a deep common toolkit.",
+            "Specialized cells can be reprogrammed into stem-like cells, but claims about inherited epigenetic marks in humans are unsettled."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "What did Gurdon's frog experiment show?", "options": ["A specialized cell's nucleus still holds all the instructions for a whole animal", "Gut cells can divide faster than egg cells", "Frogs have fewer genes than mammals", "Eggs do not need a nucleus to develop"], "answer": 0, "explain": "A nucleus from a tadpole gut cell directed the building of a complete frog. Specializing switches genes off rather than deleting them." },
+            { "type": "mcq", "q": "A liver cell and a nerve cell in the same person have the same genes. Why are they so different?", "options": ["Each has lost the genes it does not need", "They come from different fertilized eggs", "Different gene switches are on in each", "Nerve cells have more chromosomes"], "answer": 2, "explain": "Transcription factors and chemical marks switch different sets of genes on in each cell type. The genome is the same; the reading is different." },
+            { "type": "mcq", "q": "In Jacob and Monod's bacteria, what turns on the genes for digesting lactose?", "options": ["A form of lactose pulls a repressor protein off the DNA", "The genes are always on", "Glucose binds to the DNA", "The bacterium mutates when lactose appears"], "answer": 0, "explain": "A repressor normally sits on the switch and blocks the genes. A form of lactose binds the repressor and pulls it off, so the enzymes are made only when they are useful." },
+            { "type": "mcq", "q": "How does the bicoid protein tell fruit fly cells where the head should be?", "options": ["It is found only in head cells' DNA", "It forms a gradient from one end of the egg, and cells read their local level", "It kills every cell except head cells", "It makes the head grow first and the rest later"], "answer": 1, "explain": "Bicoid RNA sits at one end, so the protein is plentiful there and scarce at the other end. Cells use the local level as a map reference." },
+            { "type": "fill", "q": "Controlled cell death, which removes the webbing between developing fingers, is called ___.", "answers": ["apoptosis", "programmed cell death"], "explain": "Apoptosis is a tidy, deliberate cell death. Development uses it to sculpt shapes, such as separating fingers and toes." },
+            { "type": "mcq", "q": "A mouse Pax6 gene switched on in a fruit fly's leg produced an extra eye. What kind of eye?", "options": ["A mouse eye", "A blend of mouse and fly eye", "No real eye, just pigment", "A fly eye"], "answer": 3, "explain": "Pax6 acts as a master switch. It triggered the fly's own eye-building genes, so the result was a fly eye, a sign that the switch is shared from a very ancient common ancestor." },
+            { "type": "mcq", "q": "Which claim about epigenetics is well established?", "options": ["Epigenetic marks help lock genes on or off and are copied when cells divide", "A parent's diet reliably rewrites their children's genes", "Stress changes the DNA sequence of your eggs or sperm", "Epigenetic marks are passed down unchanged for many human generations"], "answer": 0, "explain": "Within a body, epigenetic marks help keep a cell's identity through divisions. Inheritance of marks across generations is documented in plants and some animals, but in humans the evidence is limited and contested." },
+            { "type": "mcq", "q": "Why is a recipe a better comparison for DNA than a blueprint?", "options": ["Recipes are longer than blueprints", "DNA describes processes for cells to follow, not a point-by-point map of the body", "DNA changes every time a cell divides", "A blueprint has more pages than a genome"], "answer": 1, "explain": "No stretch of DNA corresponds to a nose or a finger. Shape emerges from cells following instructions and responding to signals, as with a recipe." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Evolution",
+      "summary": "How natural selection works, the evidence that it happened, what it is not, how new species form and where humans fit.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "Natural selection: a simple machine",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1977 a drought on one tiny Galápagos island reshaped finch beaks within a single generation.",
+          "body": [
+            { "type": "p", "text": "Daphne Major is a small volcanic island in the Galápagos. From 1973 Peter and Rosemary Grant and their team caught, measured and banded almost every finch on it, year after year. In 1977 a severe drought struck. Small, soft seeds ran out, and what remained were large, hard ones, such as the spiny seed cases of a plant called caltrop, which only birds with big, deep beaks could crack. Most of the island's medium ground finches died. The survivors had deeper beaks on average, and because beak size is largely inherited, so did their chicks. The Grants had watched evolution happen in real time." },
+            { "type": "p", "text": "Charles Darwin and Alfred Russel Wallace reached the underlying idea independently, and it was presented for both of them in 1858; Darwin's *On the Origin of Species* followed in 1859. The logic has just four steps:" },
+            { "type": "list", "items": [
+              "Individuals in a population vary.",
+              "Some of that variation is inherited.",
+              "More offspring are born than can survive and breed.",
+              "So individuals with helpful inherited traits tend to leave more offspring, and those traits become more common over generations."
+            ] },
+            { "type": "p", "text": "That process is **natural selection**, and the change it produces in a population's inherited traits is **evolution**. Notice what did not happen on Daphne Major. No finch grew a bigger beak by trying. The population's average shifted because of who survived and bred." },
+            { "type": "p", "text": "Selection is also not chance. The variation it works on arises at random, but the sorting is consistent: in a given environment, it favors whatever works there. And it has no foresight. After heavy rains in the early 1980s brought back plenty of small seeds, the Grants saw selection later swing the other way, favoring smaller beaks." },
+            { "type": "terms", "items": [
+              ["Fitness", "How many offspring an individual leaves compared with others in the same population."],
+              ["Adaptation", "An inherited trait that natural selection has shaped because it helps survival or reproduction."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Survival of the fittest was the philosopher Herbert Spencer's phrase, which Darwin later adopted. Fitness does not mean strength or health. It means reproductive success in a particular environment: a long-lived animal that never breeds has a fitness of zero." }
+          ],
+          "takeaways": [
+            "Natural selection needs only variation, inheritance and more offspring than can survive.",
+            "Populations evolve; individuals do not, and no organism changes its genes by trying.",
+            "Selection is not random and has no foresight: it favors what works now, and can reverse when conditions change."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Why did the average beak depth of Daphne Major's finches rise after the 1977 drought?", "options": ["Birds strengthened their beaks by cracking hard seeds", "The drought caused mutations for bigger beaks", "Deep-beaked birds survived and bred more, and passed on their beak size", "Small-beaked birds flew to other islands"], "answer": 2, "explain": "The birds that could crack the remaining hard seeds were the ones that survived. Because beak size is largely inherited, their chicks had deeper beaks too, and the population average shifted." },
+            { "type": "mcq", "q": "Which of these is NOT needed for natural selection to work?", "options": ["Variation among individuals", "Inheritance of some of that variation", "More offspring than can survive", "A goal the population is heading toward"], "answer": 3, "explain": "Selection needs only variation, inheritance and competition to survive and breed. It has no goal; it simply favors whatever works in the current environment." },
+            { "type": "fill", "q": "In evolutionary biology, an individual's reproductive success compared with others is called its ___.", "answers": ["fitness", "evolutionary fitness", "biological fitness"], "explain": "Fitness is measured in offspring, not strength or lifespan. A trait spreads if it helps its carriers leave more descendants." },
+            { "type": "mcq", "q": "After rains returned and small seeds became plentiful, what did the Grants observe?", "options": ["Selection later favored smaller beaks", "Beaks kept getting deeper, since evolution moves one way", "The finches stopped evolving", "All the finches developed identical beaks"], "answer": 0, "explain": "Selection tracks current conditions. When small seeds dominated, birds with smaller, nimbler beaks did better, so the direction of selection reversed." }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "The evidence: a prediction in the Arctic",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Biologists predicted where a fish with a neck and a wrist should be buried, went to the Arctic and found one.",
+          "body": [
+            { "type": "p", "text": "By the 1990s, fossils showed fish-like animals in rocks around 380 million years old and four-limbed animals in rocks around 365 million years old. Neil Shubin and his colleagues reasoned that if land animals evolved from fish, intermediate forms should turn up in rocks of the age in between, laid down by shallow streams. Geological maps pointed to exposed rocks of the right age and type on Ellesmere Island in the Canadian Arctic. After several summers of searching, in 2004 they found it: **Tiktaalik**, about 375 million years old. It had scales and fins like a fish, but also a flat, crocodile-like head, a neck and fin bones that include a shoulder, an elbow and a wrist." },
+            { "type": "p", "text": "Fossil footprints found later in Poland suggest four-limbed animals may have existed even earlier, so Tiktaalik is probably a close cousin of our ancestors rather than a direct ancestor. That is normal: most fossils are side branches. What makes the find powerful is that a prediction made from evolutionary theory came true." },
+            { "type": "p", "text": "Fossils are one line of evidence among many, and they agree with each other:" },
+            { "type": "list", "items": [
+              "**Order in the rocks**: fossils appear in a consistent sequence. Fish come before amphibians, and mammals long after the first reptiles, never the reverse.",
+              "**Shared anatomy**: a human arm, a bat wing and a whale flipper contain the same set of bones, rearranged for different jobs.",
+              "**Shared DNA**: species that anatomy says are related turn out to share more DNA. Humans and other apes even share the same broken copy of a gene for making vitamin C, damaged in matching ways.",
+              "**Geography**: island species most resemble species on the nearest mainland.",
+              "**Watching it happen**: in finches, in bacteria in the lab and in drug-resistant microbes."
+            ] },
+            { "type": "terms", "items": [
+              ["Transitional fossil", "A fossil showing a mix of features from an older group and a later one."],
+              ["Homologous structures", "Body parts built on the same plan because they were inherited from a common ancestor."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "The phrase missing link suggests one missing fossil. In fact there are many transitional fossils, documenting the origins of whales, birds, mammals and humans. No single fossil is expected to be a direct ancestor; most are cousins of the actual line." }
+          ],
+          "takeaways": [
+            "Tiktaalik was found by predicting the age and type of rock where a fish-to-land transition should appear.",
+            "Fossils, anatomy, DNA, geography and direct observation all point to the same tree of descent.",
+            "Most fossils are close cousins of ancestral lines rather than direct ancestors, and that is expected."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "What made the discovery of Tiktaalik especially strong evidence for evolution?", "options": ["It was found by accident in an unexpected place", "Its age and rock type were predicted in advance from evolutionary theory", "It is still alive today", "It proved fish can walk on land"], "answer": 1, "explain": "The team used the theory to predict roughly how old the rocks should be and what kind of environment they formed in, then found the fossil there. A successful prediction is stronger evidence than a lucky find." },
+            { "type": "mcq", "q": "A human arm, a bat wing and a whale flipper share the same set of bones. What best explains this?", "options": ["Doing the same job requires the same bones", "It is a coincidence", "Bats and whales descended from humans", "They inherited the layout from a common ancestor"], "answer": 3, "explain": "The three limbs do very different jobs, so their shared layout is not about function. It is inherited from an ancestor, then reshaped in each line." },
+            { "type": "fill", "q": "Fossils that combine features of an older group and a later one, as Tiktaalik does, are called ___ fossils.", "answers": ["transitional", "intermediate"], "explain": "Transitional fossils show mixtures of traits, such as fins with wrist bones. There are many, for whales, birds, mammals and humans." },
+            { "type": "mcq", "q": "Why is Tiktaalik probably not the direct ancestor of four-limbed animals?", "options": ["Older footprints suggest four-limbed animals already existed, so it is more likely a close cousin", "It had no fins", "It lived in the deep ocean", "It turned out to be a mammal"], "answer": 0, "explain": "Footprints from Poland hint that limbed animals were around before Tiktaalik. Like most fossils, it is best seen as a close relative of the ancestral line." }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "What evolution is not",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1952 a velvet pad settled whether mutations show up when they are needed.",
+          "body": [
+            { "type": "p", "text": "Joshua and Esther Lederberg grew bacteria on a dish until it was dotted with separate colonies. They pressed a square of velvet onto it, then stamped the velvet onto fresh dishes laced with something lethal to most of the bacteria. A few resistant colonies grew, and they sat in the same positions on every copy. The Lederbergs went back to the original dish, which had never touched the lethal substance, took bacteria from those spots, and found they already held resistant bacteria. The mutations had been there all along. The danger did not create them; it only revealed them." },
+            { "type": "p", "text": "That experiment knocks down the most common misunderstanding of evolution. Here are several more:" },
+            { "type": "list", "items": [
+              "**Organisms evolve because they need to.** No. Variation comes first and selection sorts it. Giraffes did not stretch their necks and pass on the stretch.",
+              "**Individuals evolve.** Individuals live and die; populations change over generations.",
+              "**Humans evolved from chimpanzees.** Humans and chimps share a common ancestor that lived roughly six to seven million years ago, by most estimates. Chimps have been evolving for exactly as long as we have.",
+              "**Evolution climbs toward complexity.** There is no ladder. Mexican cavefish evolved from sighted river fish and have lost their eyes, and bacteria are as thoroughly evolved as we are.",
+              "**It is just a theory.** In science, a theory is a well-tested explanation backed by many lines of evidence, as in germ theory or the theory of gravity, not a guess."
+            ] },
+            { "type": "terms", "items": [
+              ["Common ancestor", "An ancestral population from which two or more later species descend."],
+              ["Scientific theory", "A well-tested explanation of many observations, supported by multiple lines of evidence."]
+            ] },
+            { "type": "callout", "label": "Open question", "text": "Even the giraffe's neck is not fully solved. The stretching story is wrong, but so may be the simple story that long necks evolved only to reach high leaves. Some biologists argue that males swinging their necks in fights also played a part. The mechanism, selection on inherited variation, is settled; the details of particular cases are often still argued." }
+          ],
+          "takeaways": [
+            "Mutations arise before they are useful; the environment selects among them rather than creating them.",
+            "Humans and chimpanzees are cousins sharing a common ancestor, not ancestor and descendant.",
+            "Evolution has no goal or ladder, and a scientific theory is a well-tested explanation, not a hunch."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "What did the Lederbergs' velvet-stamp experiment show?", "options": ["Bacteria mutate when they sense danger", "Resistant mutants existed before the bacteria were exposed to the lethal substance", "Velvet causes mutations", "Resistance cannot be inherited"], "answer": 1, "explain": "Colonies from the original, never-exposed dish were already resistant. The mutations came first, and the lethal substance only selected among them." },
+            { "type": "mcq", "q": "Which statement about humans and chimpanzees is accurate?", "options": ["Humans descended from chimpanzees", "Chimpanzees are less evolved than humans", "Chimpanzees will eventually become human", "Humans and chimpanzees share a common ancestor"], "answer": 3, "explain": "Both lines descend from an ancestral population that lived millions of years ago, and both have been evolving ever since. Chimps are our cousins, not our ancestors." },
+            { "type": "mcq", "q": "Mexican cavefish descend from sighted river fish but have lost their eyes. What does this show?", "options": ["Evolution has no built-in direction toward complexity", "Evolution always adds new features", "Cavefish are not related to river fish", "The fish chose to stop using their eyes"], "answer": 0, "explain": "In darkness, eyes brought little benefit, and the population lost them over many generations. Evolution follows what works, and that can mean losing features." },
+            { "type": "fill", "q": "In science, a well-tested explanation supported by many lines of evidence is called a ___.", "answers": ["theory", "scientific theory"], "explain": "Germ theory and the theory of evolution are theories in this strong sense. In everyday speech theory means a guess, which is why the phrase just a theory misleads." }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "How one species becomes two",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "When apples reached North America, a small fly began splitting in two, and it is still mid-split.",
+          "body": [
+            { "type": "p", "text": "The apple maggot fly is native to North America, where it originally laid its eggs in the fruit of hawthorn trees. European settlers brought apple trees, and by the mid-1800s some of the flies were laying eggs in apples instead. That small switch had large effects. These flies mate on the fruit where they will lay eggs, and apples ripen a few weeks earlier than hawthorns, so apple flies mostly meet and mate with other apple flies. Today the two groups differ genetically and emerge at different times of year. They can still interbreed, but rarely do. Biologists study them as a likely case of one species in the middle of becoming two." },
+            { "type": "p", "text": "A **species**, in the most widely used definition, is a group whose members can interbreed in nature and produce fertile offspring. New species form when the flow of genes between two groups stops, a process called **speciation**. The commonest route is separation by geography: a river, mountain range or stretch of sea splits a population, and the two halves adapt and change separately until, even if reunited, they can no longer interbreed successfully." },
+            { "type": "p", "text": "Barriers come in many forms: different breeding seasons, different courtship songs, bodies that no longer fit, or hybrid offspring that cannot breed. Horses and donkeys can produce mules, but mules are almost always sterile. A horse has 64 chromosomes and a donkey 62, so a mule has 63, which cannot pair up properly during meiosis." },
+            { "type": "p", "text": "Plants have a shortcut. If a hybrid doubles its chromosome number, every chromosome has a partner again, and a new, fertile species can appear in a single step. Two new goatsbeard species formed this way in the northwestern United States during the 20th century." },
+            { "type": "terms", "items": [
+              ["Species", "A group whose members can interbreed in nature and produce fertile offspring."],
+              ["Speciation", "The splitting of one species into two or more."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Species are not always neat boxes. Many wild species hybridize where they meet, lions and tigers can produce ligers in captivity, and bacteria swap genes so freely that the definition barely applies. Fuzzy edges are just what you would expect if species form gradually." }
+          ],
+          "takeaways": [
+            "A species is usually defined as a group that can interbreed in nature and produce fertile offspring.",
+            "Speciation happens when gene flow stops, most often through geographic separation.",
+            "Speciation can be watched in progress, as in apple maggot flies, and in plants it can happen in one generation."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Why do apple-race and hawthorn-race flies rarely mate with each other?", "options": ["They live on different continents", "Each mates on its own fruit, and the fruits ripen at different times", "Their offspring are always sterile", "Apple flies have a different number of legs"], "answer": 1, "explain": "Mating happens on the host fruit, and apples ripen earlier than hawthorns. So the two groups are mostly in different places at different times, which cuts gene flow." },
+            { "type": "mcq", "q": "Mules are almost always sterile. What does that tell biologists about horses and donkeys?", "options": ["They are separate species, because their hybrids cannot breed", "They are the same species", "Donkeys descended from mules", "Mules are a third species"], "answer": 0, "explain": "By the usual definition, species are groups that produce fertile offspring together. Horses and donkeys can mate, but the mismatched chromosomes make the hybrid sterile." },
+            { "type": "fill", "q": "The process by which one species splits into two is called ___.", "answers": ["speciation"], "explain": "Speciation happens when gene flow between groups stops and they change separately until they can no longer interbreed." },
+            { "type": "mcq", "q": "How can a new plant species appear in a single generation?", "options": ["By growing in a new kind of soil", "By flowering earlier than usual", "A hybrid doubles its chromosome number, so every chromosome has a partner again", "By being pollinated by a new insect"], "answer": 2, "explain": "Doubling restores pairs for meiosis, so the hybrid becomes fertile but cannot breed back easily with either parent. The goatsbeard species in the northwestern United States formed this way." }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "The human story",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Most people alive today carry a little DNA from humans who were not Homo sapiens.",
+          "body": [
+            { "type": "p", "text": "In 2010 a team led by the Swedish geneticist Svante Pääbo, working in Leipzig, Germany, published a draft genome of a Neanderthal, pieced together from scraps of DNA recovered from bones tens of thousands of years old. Comparing it with living people produced a surprise. People whose ancestry lies outside Africa carry roughly 1 to 2 percent Neanderthal DNA. Our ancestors had met Neanderthals, and had children with them." },
+            { "type": "p", "text": "The same year brought a bigger shock. DNA from a tiny finger bone found in Denisova Cave in Siberia belonged to neither modern humans nor Neanderthals but to a previously unknown group, now called the **Denisovans**. Few of their bones have been found, yet their DNA lives on: people in Papua New Guinea and Aboriginal Australians carry a few percent Denisovan DNA. Pääbo received the 2022 Nobel Prize in Physiology or Medicine for this work." },
+            { "type": "h", "text": "A bush, not a ladder" },
+            { "type": "p", "text": "The familiar picture of a stooped ape gradually straightening into a modern man is wrong in a way that matters. Human evolution was a branching bush with many side shoots, most of which died out." },
+            { "type": "p", "text": "Our lineage and the chimpanzees' split from a common ancestor, roughly six to seven million years ago by most estimates. What came first was walking upright, not big brains. Footprints preserved in volcanic ash at Laetoli in Tanzania, about 3.6 million years old, show creatures walking on two legs with a human-like stride. Lucy, a partial skeleton found in Ethiopia in 1974 and about 3.2 million years old, walked upright on the ground but had a brain about the size of a chimpanzee's. The oldest known stone tools, from Kenya, are about 3.3 million years old, older than the earliest known fossils of our own genus, *Homo*." },
+            { "type": "p", "text": "Members of *Homo* had spread out of Africa into Asia by roughly 2 million years ago. The oldest fossils assigned to our own species, *Homo sapiens*, come from Jebel Irhoud in Morocco and are roughly 300,000 years old. For most of our history we have shared the planet with other kinds of human: Neanderthals in Europe and western Asia, Denisovans in Asia, and smaller-bodied species such as *Homo floresiensis* on the Indonesian island of Flores and *Homo naledi* in South Africa. As recently as about 50,000 years ago there were several. Now there is one." },
+            { "type": "callout", "label": "Common mistake", "text": "Neanderthals were not dim, shambling brutes. Their brains were as large as ours or slightly larger, they made sophisticated stone tools, controlled fire and hunted large animals. How they compared with our ancestors in language and symbolic thought is still debated." },
+            { "type": "h", "text": "Out of Africa" },
+            { "type": "p", "text": "Genetics tells a story the bones alone could not. Human genetic diversity is highest in Africa, and people elsewhere carry subsets of it. That pattern fits a history in which modern humans arose in Africa and a major dispersal left it roughly 50,000 to 70,000 years ago, after some earlier, smaller ventures, meeting and mixing with Neanderthals and Denisovans along the way." },
+            { "type": "p", "text": "We are a remarkably uniform species. Two unrelated people typically differ at about one DNA letter in a thousand, and most of that variation, roughly 85 percent by the classic estimates, is found within any single population rather than between populations. Humans and chimpanzees match at roughly 99 percent of the DNA letters that can be lined up side by side, a little less when insertions and deletions are counted. Small differences in sequence, especially in gene switches, add up to large differences in bodies and brains." },
+            { "type": "h", "text": "Reading old bones" },
+            { "type": "p", "text": "Getting DNA out of a 40,000-year-old bone is brutally hard. After death, DNA breaks into short fragments and its letters slowly decay. Most of the DNA in a fossil comes from bacteria that colonized it later, and a single sneeze from a researcher can swamp the real signal with modern human DNA. Pääbo's group spent decades on the problem, working in clean rooms and learning to recognize the characteristic damage that marks a fragment as genuinely ancient. Cold helps preserve DNA: genetic material more than a million years old has been recovered from mammoth teeth frozen in Siberian permafrost. The oldest DNA yet recovered from a human relative, from a cave pit in northern Spain called Sima de los Huesos, is roughly 430,000 years old and shows those people were early relatives of the Neanderthals." },
+            { "type": "h", "text": "Borrowed genes" },
+            { "type": "p", "text": "Some of what our ancestors picked up through interbreeding has been useful. Tibetans living more than 4,000 meters above sea level carry a version of a gene called EPAS1 that helps them cope with thin air, and its sequence points to an origin in Denisovans. Neanderthal variants affect some features of our immune systems and skin. Other Neanderthal DNA seems to have been weeded out by selection, especially from genes active in the testes, a hint that hybrids may have had some reduced fertility." },
+            { "type": "h", "text": "Still evolving" },
+            { "type": "p", "text": "Most mammals lose the ability to digest milk sugar after weaning: the gene for the enzyme lactase switches off. In several human populations that herded dairy animals, in Europe, parts of Africa and the Middle East, mutations that keep the lactase gene switched on into adulthood spread over the last several thousand years. Different populations carry different mutations that do the same job, so selection found the same solution more than once. And the mutations sit not in the lactase gene itself but in a nearby stretch of DNA that controls it, a switch, just like the ones in Unit 2." },
+            { "type": "callout", "label": "Common mistake", "text": "Mitochondrial Eve, the woman from whom everyone alive inherits their mitochondrial DNA, lived in Africa, very roughly 150,000 to 200,000 years ago. She was not the only woman alive, nor the first human. Many women of her time are your ancestors through other lines; she is simply the one whose unbroken mother-to-daughter line happened to survive." },
+            { "type": "terms", "items": [
+              ["Hominin", "Humans and all extinct species more closely related to us than to chimpanzees."],
+              ["Neanderthals", "A human group that lived in Europe and western Asia until roughly 40,000 years ago."],
+              ["Denisovans", "A human group known mostly from DNA, closely related to Neanderthals, that lived in Asia."]
+            ] }
+          ],
+          "takeaways": [
+            "Human evolution is a branching bush: several kinds of human coexisted until about 50,000 years ago.",
+            "Walking upright came millions of years before large brains, and stone tools predate the earliest known Homo.",
+            "Modern humans arose in Africa and mixed with Neanderthals and Denisovans, and some of those genes are still useful.",
+            "Humans are still evolving, as the repeated spread of lactase persistence in dairying peoples shows."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "What did the 2010 Neanderthal genome reveal about living people?", "options": ["No living person carries Neanderthal DNA", "People with ancestry outside Africa carry roughly 1 to 2 percent Neanderthal DNA", "Neanderthals were the direct ancestors of all Europeans", "Neanderthals and modern humans were the same species with no differences"], "answer": 1, "explain": "The comparison showed that modern humans and Neanderthals interbred. People descended from groups that left Africa carry a small share of Neanderthal DNA." },
+            { "type": "mcq", "q": "How were the Denisovans first recognized as a distinct group?", "options": ["From a complete skeleton", "From cave paintings", "From DNA in a tiny finger bone", "From ancient written records"], "answer": 2, "explain": "The DNA from a finger bone in Denisova Cave matched neither modern humans nor Neanderthals. Genetics identified a human group before many bones were found." },
+            { "type": "mcq", "q": "Which came first in human evolution?", "options": ["Brains three times the size of a chimpanzee's", "Farming", "Writing", "Walking upright on two legs"], "answer": 3, "explain": "Footprints at Laetoli and skeletons like Lucy show upright walking more than 3 million years ago, when brains were still about chimp-sized. Large brains came much later." },
+            { "type": "mcq", "q": "Why is human evolution described as a bush rather than a ladder?", "options": ["Several human species branched off and coexisted, and most died out", "Humans evolved from trees", "Each species turned smoothly into the next in a single line", "Only one kind of human ever existed at a time"], "answer": 0, "explain": "Neanderthals, Denisovans, Homo floresiensis, Homo naledi and our own species overlapped in time. Many branches, one survivor." },
+            { "type": "mcq", "q": "Different dairying populations carry different mutations that keep lactase switched on. What does that show?", "options": ["Milk causes mutations", "Natural selection favored the same trait several times independently", "All dairying peoples share one recent ancestor", "The lactase gene was missing in non-dairying peoples"], "answer": 1, "explain": "Separate mutations with the same effect spread in separate places where milk was an important food. Selection arrived at the same solution more than once." },
+            { "type": "mcq", "q": "Which statement about Mitochondrial Eve is correct?", "options": ["She was the first human woman", "She was the only woman alive in her time", "She lived about 6,000 years ago", "She is the most recent woman from whom everyone inherits mitochondrial DNA, but many women of her time are also our ancestors"], "answer": 3, "explain": "Mitochondrial DNA passes only from mother to child, so all of it traces back to one woman. Other women of her era contributed to our other DNA; their mother-to-daughter lines simply ended." },
+            { "type": "mcq", "q": "How did Tibetans come to carry a version of EPAS1 that helps at high altitude?", "options": ["Their ancestors inherited it through interbreeding with Denisovans", "Living at altitude changed their DNA directly", "It arose in every human population at once", "It was introduced by modern medicine"], "answer": 0, "explain": "The variant's sequence points to a Denisovan origin. Once it entered the population through interbreeding, natural selection spread it among people living in thin air." },
+            { "type": "fill", "q": "The oldest fossils of our own species, Homo ___, are about 300,000 years old and come from Morocco.", "answers": ["sapiens"], "explain": "Fossils from Jebel Irhoud are the oldest assigned to Homo sapiens. They show that our species was already present in north Africa about 300,000 years ago." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "The Unseen Majority",
+      "summary": "Bacteria, viruses and the microbes inside us, how they outwit our drugs, and the microbial tools that transformed biology.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "Bacteria: the planet's quiet rulers",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "In 1676 a Dutch cloth merchant looked into a drop of pepper water and found it crowded with life.",
+          "body": [
+            { "type": "p", "text": "In the 1670s Antonie van Leeuwenhoek, a cloth merchant in Delft in the Netherlands, was grinding tiny glass lenses as a hobby. His handheld microscopes magnified around 200 times or more, better than any others of his day. In 1676 he wrote to the Royal Society in London describing swarms of minute living creatures in water in which peppercorns had soaked. Later he found similar ones in the white matter scraped from between his teeth. He was the first person known to have seen bacteria." },
+            { "type": "p", "text": "Bacteria are single cells with no nucleus, typically a micrometer or two long. They reproduce by splitting in two, and in ideal lab conditions the gut bacterium *E. coli* can divide about every 20 minutes. Unchecked, that would be absurd: one cell dividing every 20 minutes for two days would leave descendants outweighing the Earth thousands of times over. In reality food runs out, waste builds up and predators feed, so populations boom and crash." },
+            { "type": "p", "text": "In 1977 the American microbiologist Carl Woese compared the RNA in ribosomes from many microbes and found that some, including methane-producing microbes, differed from bacteria as deeply as bacteria differ from us. They were a separate branch of life, now called **archaea**. Life has three great domains: bacteria, archaea and eukaryotes. Archaea were long thought to be specialists of hot springs, salt flats and other extreme places, but they live almost everywhere, including the open ocean and your gut." },
+            { "type": "p", "text": "Microbes built the world we live in. Cyanobacteria evolved the kind of photosynthesis that releases oxygen, and around 2.4 billion years ago oxygen began building up in the atmosphere. Bacteria in soil and in the root nodules of peas and beans turn nitrogen gas from the air into forms plants can use, the main natural route by which nitrogen, needed for every protein, enters living things. By one 2018 estimate, with wide uncertainty, bacteria hold around 35 times as much carbon as all animals combined; only plants outweigh them." },
+            { "type": "terms", "items": [
+              ["Archaea", "Single-celled organisms without a nucleus that form a domain of life separate from bacteria."],
+              ["Nitrogen fixation", "Turning nitrogen gas from the air into compounds living things can use."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Bacteria are not mostly germs. Only a small fraction of known bacterial species cause disease in people. Most are harmless to us, and many are essential to soil, oceans and digestion." }
+          ],
+          "takeaways": [
+            "Bacteria are small cells without a nucleus that multiply by splitting, sometimes as often as every 20 minutes.",
+            "Woese's comparison of ribosomal RNA revealed archaea, giving life three domains: bacteria, archaea and eukaryotes.",
+            "Microbes oxygenated the atmosphere, supply usable nitrogen and make up a huge share of Earth's living matter."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "How did Carl Woese show that archaea are a separate domain of life?", "options": ["By their shape under a microscope", "By comparing the RNA in their ribosomes with that of other organisms", "By where they live", "By the diseases they cause"], "answer": 1, "explain": "Ribosomes are found in every cell and change slowly, so their RNA works as a record of deep ancestry. The archaea's ribosomal RNA was as different from bacteria's as bacteria's is from ours." },
+            { "type": "mcq", "q": "E. coli can divide every 20 minutes. Why don't bacteria bury the planet?", "options": ["Food runs out, waste builds up and predators eat them", "Bacteria can only divide ten times", "They stop dividing at night", "Each division halves their size forever"], "answer": 0, "explain": "Doubling growth is only possible while conditions are ideal. In the real world resources and predators keep populations in check." },
+            { "type": "fill", "q": "Bacteria that turn nitrogen gas from the air into a form plants can use are carrying out nitrogen ___.", "answers": ["fixation"], "explain": "Plants cannot use nitrogen gas directly. Nitrogen-fixing bacteria, including those in the root nodules of peas and beans, convert it into usable compounds." },
+            { "type": "mcq", "q": "What did cyanobacteria do to early Earth?", "options": ["Removed the oxygen from the air", "Formed the first animals", "Began filling the atmosphere with oxygen", "Created the oceans"], "answer": 2, "explain": "Cyanobacteria release oxygen when they photosynthesize, and around 2.4 billion years ago it began accumulating in the air. Plant chloroplasts are their descendants, as Unit 1 showed." }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "Viruses: genes in a coat",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A disease of tobacco slipped through a filter fine enough to stop every known germ.",
+          "body": [
+            { "type": "p", "text": "In the 1890s two scientists, Dmitri Ivanovsky in Russia and then Martinus Beijerinck in the Netherlands, studied a disease that mottles tobacco leaves. They pushed sap from sick plants through porcelain filters with pores fine enough to hold back every known bacterium. The filtered sap still infected healthy plants. Beijerinck went further: the agent could be diluted and then regain its full strength in living leaves, so it was multiplying, not a mere poison, yet it would not grow on its own outside them. When electron microscopes finally made it visible in 1939, tobacco mosaic virus turned out to be a tiny rod." },
+            { "type": "p", "text": "A **virus** is a set of genes, made of DNA or RNA, packed in a protein shell, sometimes wrapped in a membrane taken from the last cell it left. It has no metabolism and no ribosomes, which is why, as Unit 1 noted, biologists still argue over whether viruses count as alive. To multiply, it must get its genes into a suitable cell and hijack that cell's machinery to make virus parts, which assemble into new viruses. Most viruses are tens to a few hundred nanometers across, far smaller than bacteria, although giant viruses discovered from 2003 onward are bigger than some bacteria." },
+            { "type": "p", "text": "The most numerous are **bacteriophages**, viruses that infect bacteria. A milliliter of seawater typically holds millions of virus particles, and by bursting vast numbers of ocean microbes every day, viruses help recycle nutrients through the sea." },
+            { "type": "p", "text": "Viruses have left their mark inside us too. **Retroviruses** insert a DNA copy of their genes into the host cell's own DNA. When that happened in an egg or sperm cell long ago, the insertion could be inherited. About 8 percent of the human genome is recognizable remains of these ancient infections. A few have even been put to work: genes called syncytins, borrowed from retroviruses, help build the placenta." },
+            { "type": "terms", "items": [
+              ["Bacteriophage", "A virus that infects bacteria; often shortened to phage."],
+              ["Retrovirus", "A virus that writes a DNA copy of its genes into its host's chromosomes."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "Antibiotics do nothing against viruses. They attack structures bacteria have, such as cell walls and bacterial ribosomes, and viruses have neither. Viral infections are fought by the immune system, by vaccines that train it in advance and by a separate class of antiviral drugs." }
+          ],
+          "takeaways": [
+            "A virus is genes in a protein coat, with no metabolism of its own; it multiplies only by hijacking a cell.",
+            "Bacteriophages, viruses of bacteria, are the most abundant viruses and shape life in the oceans.",
+            "About 8 percent of the human genome comes from ancient retroviruses, and some of those genes now do useful jobs."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Why did filtered tobacco sap still cause disease?", "options": ["The filters were cracked", "Bacteria grew back in the sap", "A plant poison passed through", "The infectious agent was smaller than any bacterium"], "answer": 3, "explain": "The filters held back bacteria, yet the sap stayed infectious and the agent multiplied in living leaves. It was something far smaller: a virus." },
+            { "type": "mcq", "q": "Which of these does a virus lack?", "options": ["Its own ribosomes and metabolism", "Genes", "A protein coat", "The ability to evolve"], "answer": 0, "explain": "Viruses carry genes in a coat and evolve quickly, but they have no machinery of their own for making proteins or energy. That is why they need a host cell." },
+            { "type": "fill", "q": "A virus that infects bacteria is called a ___.", "answers": ["bacteriophage", "phage"], "explain": "Bacteriophage means bacteria eater. Phages are the most abundant viruses on Earth." },
+            { "type": "mcq", "q": "How did pieces of ancient retroviruses end up in the human genome?", "options": ["We absorb viral DNA from food", "Retroviruses inserted their genes into the DNA of egg or sperm cells, and those copies were inherited", "Human cells build viral genes from scratch", "Modern vaccines added them"], "answer": 1, "explain": "Retroviruses write a DNA copy of themselves into the host's chromosomes. When that happened in the germline, every descendant inherited the insertion." }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "The microbiome: real science and hype",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "You may have heard you are 90 percent bacteria. That number was a rough guess, and it was wrong.",
+          "body": [
+            { "type": "p", "text": "For decades, textbooks, articles and talks repeated that bacteria in your body outnumber your own cells ten to one. The figure traced back to a rough estimate from the early 1970s that was quoted for decades without being rechecked. In 2016 Ron Sender, Shai Fuchs and Ron Milo redid the arithmetic with better data. Their answer: about 38 trillion bacteria and about 30 trillion human cells, roughly one to one. Together the bacteria weigh about 0.2 kilograms, and almost all of them live in the colon." },
+            { "type": "p", "text": "That does not make them unimportant. The **microbiome**, the community of microbes living in and on the body, does real work. Some findings are solid:" },
+            { "type": "list", "items": [
+              "Gut bacteria break down dietary fiber that human enzymes cannot, producing short-chain fatty acids that help feed the cells lining the colon.",
+              "Mice raised completely germ-free, in sterile isolators, develop abnormal guts and immune systems, so microbes help the body develop normally.",
+              "A settled community crowds out invaders. When antibiotics wipe out much of it, a harmful bacterium called *Clostridioides difficile* can take over, and transplanting gut microbes from a healthy donor is an effective treatment for repeated infections, one of the field's clearest successes."
+            ] },
+            { "type": "p", "text": "Much else is unsettled. Studies have linked differences in gut microbes to obesity, depression, autism and more, but most of these are correlations. Mouse experiments can be striking: germ-free mice given gut microbes from an obese person gained more fat than mice given microbes from that person's lean twin. But mice raised in sterile bubbles are not people, and results often fail to carry over. Researchers cannot yet define a healthy microbiome, because it varies enormously between healthy people. For most products claiming to improve yours, the evidence lags well behind the marketing." },
+            { "type": "terms", "items": [
+              ["Microbiome", "The community of microbes, and their genes, living in and on a body."],
+              ["Germ-free", "Raised with no microbes at all, a condition possible only in sterile lab isolators."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "A difference is not a cause. Finding unusual gut bacteria in people with a condition does not show the bacteria caused it. The condition, its treatment or a change in diet may have altered the bacteria instead." }
+          ],
+          "takeaways": [
+            "Bacteria and human cells in the body are roughly equal in number, not ten to one.",
+            "Gut microbes digest fiber, shape immune development and crowd out harmful invaders.",
+            "Many headline links between microbes and disease are correlations or mouse results, and a healthy microbiome cannot yet be defined."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "What did the 2016 recount find about bacteria and human cells in the body?", "options": ["Bacteria outnumber human cells ten to one", "They are roughly equal in number", "Human cells outnumber bacteria a hundred to one", "A healthy body contains no bacteria"], "answer": 1, "explain": "Using better data on cell counts and colon volume, the team estimated about 38 trillion bacteria and 30 trillion human cells. The old ten-to-one figure came from a rough guess that went unchecked for decades." },
+            { "type": "mcq", "q": "Why can a transplant of gut microbes from a healthy donor clear repeated C. difficile infections?", "options": ["It contains a powerful antibiotic", "It changes the patient's DNA", "It restores a community that crowds out the harmful bacterium", "It removes all bacteria from the gut"], "answer": 2, "explain": "C. difficile thrives when the normal community has been wiped out. Restoring a full community takes away the space and food it was exploiting." },
+            { "type": "mcq", "q": "A study finds that people with a condition have unusual gut bacteria. What can you safely conclude?", "options": ["The bacteria caused the condition", "Changing the bacteria will cure the condition", "The condition has nothing to do with the gut", "There is an association, but the cause could run either way or come from something else"], "answer": 3, "explain": "A correlation alone cannot show direction. The condition, its treatment or diet may have changed the bacteria, so experiments are needed to test cause." },
+            { "type": "fill", "q": "The community of microbes living in and on the body is called the ___.", "answers": ["microbiome", "microbiota", "human microbiome"], "explain": "The microbiome lives mostly in the colon. It does real, well-documented work, even though many popular claims about it run ahead of the evidence." }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Antibiotics and the arms race",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A mold on a forgotten dish changed medicine. Then bacteria started changing back.",
+          "body": [
+            { "type": "p", "text": "In September 1928 Alexander Fleming came back from a summer break to his laboratory at St Mary's Hospital in London and sorted through dishes of *Staphylococcus* bacteria he had left stacked on a bench. On one, a mold had grown, and the bacterial colonies near it had broken down and faded. The mold was a *Penicillium*, and Fleming named the substance it released penicillin. He could not purify it in useful amounts. A decade later Howard Florey, Ernst Chain and their Oxford team did, and wartime mass production made it a medicine. The three men shared the 1945 Nobel Prize in Physiology or Medicine." },
+            { "type": "p", "text": "Antibiotics work by hitting things bacteria have and our cells do not. Penicillin stops bacteria building their cell walls, which human cells lack. Others jam bacterial ribosomes, which differ enough from ours to be targeted. Many important antibiotics were first found in nature, made by soil bacteria and fungi as weapons against their microbial competitors." },
+            { "type": "p", "text": "Resistance is natural selection from Unit 3, running at high speed. In a huge bacterial population, a few may carry a mutation that lets them survive a drug. The drug kills the rest, and the survivors inherit the field. Bacteria also share: resistance genes often sit on **plasmids**, small loops of DNA that pass from one bacterium to another, even between species. This **horizontal gene transfer** spreads resistance far faster than parent-to-offspring inheritance could." },
+            { "type": "p", "text": "In 2016 researchers at Harvard filmed it happening. They built a dish about 60 by 120 centimeters with bands of increasing antibiotic, up to a thousand times the strength that stopped the original *E. coli* from growing. In under two weeks, waves of bacteria evolved their way across every band." },
+            { "type": "p", "text": "Resistance is also ancient. In 2011 researchers recovered genes for resistance to several modern antibiotics from 30,000-year-old permafrost in the Yukon. Microbes have been waging chemical war on each other far longer than humans have existed. Fleming himself warned in his Nobel lecture that careless use of penicillin could breed resistant bacteria." },
+            { "type": "terms", "items": [
+              ["Plasmid", "A small loop of DNA, separate from the main chromosome, that can pass between bacteria."],
+              ["Horizontal gene transfer", "Genes moving directly between living cells rather than from parent to offspring."]
+            ] },
+            { "type": "callout", "label": "Common mistake", "text": "People do not become resistant to antibiotics; bacteria do. A resistant strain can arise in one person, a hospital or a farm and spread to people who have never taken the drug." }
+          ],
+          "takeaways": [
+            "Antibiotics target bacterial features human cells lack, such as cell walls and bacterial ribosomes.",
+            "Resistance is natural selection: drugs kill susceptible bacteria and leave resistant ones to multiply.",
+            "Bacteria swap resistance genes on plasmids, and such genes existed long before medicine used antibiotics."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Why can penicillin kill bacteria without harming human cells?", "options": ["It only works at body temperature", "It targets the nucleus, which bacteria lack", "It blocks building of the cell wall, which human cells do not have", "Human cells are too large for it to enter"], "answer": 2, "explain": "Bacteria need their walls to avoid bursting, and human cells have no wall to attack. Good antibiotics exploit differences like this." },
+            { "type": "mcq", "q": "How does a population of bacteria become resistant to a drug?", "options": ["Each bacterium learns to resist after exposure", "The drug turns into a weaker form", "The patient's body gets used to the drug", "Rare resistant bacteria survive the drug and multiply, replacing the others"], "answer": 3, "explain": "Resistance mutations arise at random, as the Lederbergs showed. The drug removes the competition, so resistant survivors take over." },
+            { "type": "fill", "q": "Bacteria passing genes directly to other bacteria, even of different species, is called ___ gene transfer.", "answers": ["horizontal", "lateral"], "explain": "Horizontal gene transfer moves genes sideways between living cells, often on plasmids, rather than down from parent to offspring. It lets one resistance gene spread across many species." },
+            { "type": "mcq", "q": "What does finding resistance genes in 30,000-year-old permafrost show?", "options": ["Resistance existed long before antibiotics were used as medicines", "Ancient people used antibiotics", "Cold creates resistance", "Resistance only arises in hospitals"], "answer": 0, "explain": "Microbes have made antibiotics to fight each other for ages, and resistance evolved alongside them. Medicine borrowed the weapons, and the defenses were already out there." }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "The tools that rewrote biology",
+          "kind": "deep",
+          "minutes": 20,
+          "hook": "A hot spring, a night drive and a yogurt company all helped give biologists the power to copy, read and edit DNA.",
+          "body": [
+            { "type": "p", "text": "In 1966 the microbiologist Thomas Brock and his student Hudson Freeze were sampling the hot springs of Yellowstone National Park, curious about what could live in water hot enough to scald. From one spring they isolated a bacterium that grows best at around 70 degrees Celsius and named it *Thermus aquaticus*. It was pure curiosity, with no obvious use. Two decades later an enzyme from that bacterium became the engine of one of the most important techniques in biology." },
+            { "type": "p", "text": "Three tools transformed biology over the last half-century: PCR, which copies DNA; sequencing, which reads it; and CRISPR, which edits it. Each runs on enzymes that microbes evolved for their own purposes, and each uses ideas from earlier in this course." },
+            { "type": "h", "text": "PCR: copying" },
+            { "type": "p", "text": "In 1983 Kary Mullis, a chemist at the Cetus Corporation in California, worked out a way to copy a chosen piece of DNA over and over; he later said the idea came to him on a night drive. The **polymerase chain reaction**, or PCR, is a loop of three temperatures:" },
+            { "type": "list", "items": [
+              "Heat the DNA to about 95 degrees Celsius so its two strands separate.",
+              "Cool it so **primers**, short custom-made pieces of DNA, pair with the sequences on either side of the target, following the base-pairing rules from Unit 2.",
+              "Warm it a little so a DNA-copying enzyme, a polymerase, builds new strands starting from the primers."
+            ] },
+            { "type": "p", "text": "Each round doubles the target, so 30 rounds turn one molecule into roughly a billion copies in a couple of hours. Early versions used a polymerase from *E. coli* that the heat destroyed, so fresh enzyme had to be added every round. The polymerase from *Thermus aquaticus*, called Taq, shrugs off the heat, and with it the whole process could run unattended in a machine. Mullis shared the 1993 Nobel Prize in Chemistry. PCR now underpins forensic DNA testing, many diagnostic tests, including those widely used for COVID-19, and the recovery of the ancient DNA you met in Unit 3." },
+            { "type": "h", "text": "Sequencing: reading" },
+            { "type": "p", "text": "In 1977 Frederick Sanger in Cambridge published a practical method for reading DNA letter by letter. It won him a second Nobel Prize in Chemistry in 1980; his first, in 1958, was for working out the sequence of the protein insulin. The Human Genome Project relied mainly on Sanger's approach, cost roughly 3 billion dollars and was declared essentially complete in 2003, though the last stubborn, repetitive stretches were not filled in until the early 2020s. Newer machines read billions of short fragments at once, and a human genome can now be sequenced for a few hundred dollars." },
+            { "type": "p", "text": "Sequencing changed biology as deeply as the microscope did. Reading ribosomal RNA is how Woese found the archaea, and reading ancient fragments is how the Neanderthal genome was assembled. It also revealed how little of the microbial world we had seen: most microbial species have never been grown in a lab and are known only from DNA sampled straight from soil, seawater or sediment. The archaea from Unit 1 that are related to the cell that swallowed the first mitochondrion were discovered exactly this way, from DNA in seafloor mud." },
+            { "type": "h", "text": "CRISPR: editing" },
+            { "type": "p", "text": "In 1987 Japanese researchers noticed an odd pattern in *E. coli* DNA: a short sequence repeated again and again, with unique stretches in between. Nobody knew what it was for. In 2005 several groups noticed that the in-between stretches matched the DNA of bacteriophages. Then in 2007, scientists at the food company Danisco, working with *Streptococcus thermophilus*, a bacterium used to make yogurt and cheese, showed what was going on. Bacteria that survived a phage attack added a snippet of that phage's DNA to the array and became immune to it. **CRISPR** is a bacterial immune memory, built by the same arms race you met in the last two lessons." },
+            { "type": "p", "text": "Proteins that work alongside these arrays, called Cas proteins, use RNA copies of the stored snippets as guides. When a matching virus invades, the guide pairs with the viral DNA and the Cas protein cuts it. In 2012 Jennifer Doudna and Emmanuelle Charpentier showed that one of these proteins, **Cas9**, could be handed a guide RNA designed in the lab and would cut whatever DNA sequence the guide matched. Within months other teams were using it in human cells. Doudna and Charpentier shared the 2020 Nobel Prize in Chemistry." },
+            { "type": "p", "text": "A cut is useful because cells repair broken DNA. The quick repair is sloppy and often disables the gene, which is handy for learning what a gene does. If scientists also supply a template, the cell can copy in a precise change. Newer versions can swap single letters without cutting through both strands. In 2023 regulators in the UK and the US approved the first medicine made with CRISPR editing, a treatment for sickle cell disease." },
+            { "type": "p", "text": "There are real limits. Cas9 sometimes cuts in the wrong place, repairs can make larger unintended changes, and getting an editor into the right cells in a living body is hard. And there are ethical lines. In 2018 the Chinese scientist He Jiankui announced the birth of twin girls whose embryos he had edited. Scientists around the world condemned the experiment, and a Chinese court sentenced him to prison. Editing embryos for pregnancy is prohibited or tightly restricted in many countries." },
+            { "type": "callout", "label": "Common mistake", "text": "CRISPR cannot install any trait at will. Most traits depend on many genes plus the environment, as Unit 2 showed, and editing works best on single, well-understood genes in cells that can be reached. Babies designed for intelligence or looks are far beyond current science." },
+            { "type": "terms", "items": [
+              ["PCR", "Polymerase chain reaction: copying a chosen stretch of DNA by repeated cycles of heating and cooling."],
+              ["Primer", "A short piece of DNA that pairs next to the target and marks where copying starts."],
+              ["Guide RNA", "A short RNA that leads a Cas protein to the matching DNA sequence."],
+              ["Cas9", "A bacterial protein that cuts DNA wherever its guide RNA finds a match."]
+            ] },
+            { "type": "h", "text": "Borrowed from microbes" },
+            { "type": "p", "text": "Notice where these tools came from. Taq came from a hot-spring bacterium no one expected to matter. Cas9 came from the endless war between bacteria and the viruses that hunt them. The polymerases at the heart of copying and sequencing are versions of enzymes every cell uses to copy its own DNA. Biology's most powerful technologies were not designed from scratch; they were borrowed from microbes that had been refining them for billions of years." }
+          ],
+          "takeaways": [
+            "PCR copies a chosen stretch of DNA by doubling it each heat cycle, made practical by a heat-proof enzyme from a hot-spring bacterium.",
+            "Cheap, fast sequencing revealed a microbial world that is mostly invisible to lab culture.",
+            "CRISPR is a bacterial immune memory; Cas9 with a designed guide RNA cuts a chosen DNA sequence.",
+            "Gene editing has real technical limits and ethical lines, and its core parts were borrowed from microbes."
+          ],
+          "quiz": [
+            { "type": "mcq", "q": "Why was the polymerase from Thermus aquaticus so important for PCR?", "options": ["It copies DNA faster than any other enzyme", "It survives repeated heating to about 95 degrees, so it need not be replaced each round", "It reads the sequence of DNA letters", "It cuts DNA at chosen places"], "answer": 1, "explain": "Every PCR round heats the DNA to separate its strands, which destroyed earlier enzymes. A polymerase from a hot-spring bacterium survives, so the cycles can run automatically." },
+            { "type": "mcq", "q": "Starting from one DNA molecule, roughly how many copies would 30 perfect rounds of PCR produce?", "options": ["About 60", "About 900", "About a million", "About a billion"], "answer": 3, "explain": "Each round doubles the number of copies, so 30 rounds give 2 multiplied by itself 30 times, which is just over a billion. Doubling is why PCR can start from a trace." },
+            { "type": "mcq", "q": "What do primers do in PCR?", "options": ["They pair with the sequences on either side of the target, so the polymerase knows where to start", "They heat the DNA", "They cut the DNA into pieces", "They glue the two strands back together"], "answer": 0, "explain": "Primers follow the base-pairing rules to stick next to the target sequence. The polymerase extends them, so only the chosen stretch is copied." },
+            { "type": "mcq", "q": "What is CRISPR in its natural setting?", "options": ["A human gene for fighting viruses", "A bacterial immune memory that stores snippets of viral DNA", "A virus used to make yogurt", "A lab invention with no natural role"], "answer": 1, "explain": "Bacteria that survive a phage attack file away a piece of its DNA. RNA copies of those pieces guide Cas proteins to cut the virus if it returns." },
+            { "type": "mcq", "q": "What tells Cas9 where to cut?", "options": ["Its own shape alone", "Heat", "A guide RNA that pairs with the target sequence", "The cell's nucleus"], "answer": 2, "explain": "Cas9 cuts where its guide RNA finds matching DNA. Change the guide and you change the target, which is what makes it so versatile." },
+            { "type": "mcq", "q": "How did DNA sequencing change our picture of the microbial world?", "options": ["It showed that microbes are rare", "It proved that most microbes cause disease", "It showed that bacteria have no DNA", "It revealed huge numbers of microbes that have never been grown in a lab"], "answer": 3, "explain": "Reading DNA directly from soil, water and sediment uncovered vast diversity that culture dishes had missed, including relatives of the host cell behind the first mitochondrion." },
+            { "type": "mcq", "q": "Which is a real limitation of CRISPR editing today?", "options": ["It can cut at unintended places in the genome", "It only works in bacteria", "It can only delete whole chromosomes", "It cannot be used in human cells"], "answer": 0, "explain": "Off-target cuts and unintended changes at the cut site are genuine concerns, along with delivering the editor to the right cells. It does work in human cells, as the first approved treatment shows." },
+            { "type": "fill", "q": "The technique that copies a chosen stretch of DNA by repeated heating and cooling is called ___.", "answers": ["PCR", "polymerase chain reaction", "the polymerase chain reaction"], "explain": "PCR stands for polymerase chain reaction. Each heat-and-cool cycle doubles the target DNA." }
+          ]
+        }
+      ]
+    }
+  ]
+}

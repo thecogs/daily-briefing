@@ -1,0 +1,2155 @@
+{
+  "id": "poetry-and-literature",
+  "title": "How to Read a Poem",
+  "emoji": "🪶",
+  "tagline": "Great poems, and the poets themselves explaining how poetry works.",
+  "description": "Twenty lessons in which the poets and critics do the teaching: Keats, Shelley, Coleridge, Wordsworth, Poe, Whitman, Dickinson and others on how to hear, read and judge a poem, set beside the poems themselves. Every text in this course is by a human author and is quoted from a public-domain edition; only the titles, short headings, lesson teasers and quiz questions were written by the course builder.",
+  "level": "Beginner",
+  "units": [
+    {
+      "id": "u1",
+      "title": "How to read a poem",
+      "summary": "Four habits, taught by the poets themselves: hear the music, weigh the words, see the picture, feel the turn.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "Read it out loud",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Blake's tiger, and Poe on why a poem is half music.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "Tyger Tyger, burning bright,\nIn the forests of the night:\nWhat immortal hand or eye,\nCould frame thy fearful symmetry?\n\nIn what distant deeps or skies\nBurnt the fire of thine eyes?\nOn what wings dare he aspire?\nWhat the hand dare sieze the fire?\n\nAnd what shoulder, & what art,\nCould twist the sinews of thy heart?\nAnd when thy heart began to beat,\nWhat dread hand? & what dread feet?\n\nWhat the hammer? what the chain,\nIn what furnace was thy brain?\nWhat the anvil? what dread grasp,\nDare its deadly terrors clasp?\n\nWhen the stars threw down their spears\nAnd water'd heaven with their tears:\nDid he smile his work to see?\nDid he who made the Lamb make thee?\n\nTyger, Tyger burning bright,\nIn the forests of the night:\nWhat immortal hand or eye,\nDare frame thy fearful symmetry?",
+              "cite": "William Blake, “The Tyger”, Songs of Experience (1794); text of the 1826 copy of Songs of Innocence and of Experience"
+            },
+            {
+              "type": "h",
+              "text": "Poe on music in poetry"
+            },
+            {
+              "type": "quote",
+              "text": "Contenting myself with the certainty that Music, in its various modes of metre, rhythm, and rhyme, is of so vast a moment in Poetry as never to be wisely rejected—is so vitally important an adjunct, that he is simply silly who declines its assistance, I will not now pause to maintain its absolute essentiality. It is in Music perhaps that the soul most nearly attains the great end for which, when inspired by the Poetic Sentiment, it struggles—the creation of supernal Beauty. It *may* be, indeed, that here this sublime end is, now and then, attained in *fact.* We are often made to feel, with a shivering delight, that from an earthly harp are stricken notes which *cannot* have been unfamiliar to the angels.",
+              "cite": "Edgar Allan Poe, “The Poetic Principle” (published 1850)"
+            }
+          ],
+          "takeaways": [
+            "It is in Music perhaps that the soul most nearly attains the great end for which, when inspired by the Poetic Sentiment, it struggles—the creation of supernal Beauty.",
+            "What immortal hand or eye, Could frame thy fearful symmetry?",
+            "We are often made to feel, with a shivering delight, that from an earthly harp are stricken notes which *cannot* have been unfamiliar to the angels."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In the first stanza of “The Tyger”, what does the speaker ask could “frame thy fearful symmetry”?",
+              "options": [
+                "The forests of the night",
+                "What immortal hand or eye",
+                "The hammer and the chain",
+                "The stars"
+              ],
+              "answer": 1,
+              "explain": "The opening stanza asks: “What immortal hand or eye, / Could frame thy fearful symmetry?”"
+            },
+            {
+              "type": "mcq",
+              "q": "How does the last line of “The Tyger” differ from the fourth line?",
+              "options": [
+                "“Could frame” becomes “Dare frame”",
+                "“symmetry” becomes “majesty”",
+                "The question mark is dropped",
+                "“Tyger” becomes “Lamb”"
+              ],
+              "answer": 0,
+              "explain": "Line four reads “Could frame thy fearful symmetry?” and the final line reads “Dare frame thy fearful symmetry?”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Poe say of Music, “in its various modes of metre, rhythm, and rhyme”?",
+              "options": [
+                "It is an ornament a poet may safely reject",
+                "It matters only when poems are sung",
+                "It is so vitally important an adjunct, that he is simply silly who declines its assistance",
+                "It is less important than truth"
+              ],
+              "answer": 2,
+              "explain": "Poe calls Music “so vitally important an adjunct, that he is simply silly who declines its assistance”."
+            },
+            {
+              "type": "fill",
+              "q": "Poe: the soul, inspired by the Poetic Sentiment, struggles toward “the creation of supernal ___”.",
+              "answers": [
+                "Beauty"
+              ],
+              "explain": "Poe writes that the soul struggles toward “the creation of supernal Beauty”."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "The best words in the best order",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Coleridge's famous definition, a poem shaped like wings, and Hopkins on lines that run on.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Coleridge's definition"
+            },
+            {
+              "type": "quote",
+              "text": "I wish our clever young poets would remember my homely definitions of prose and poetry; that is, prose = words in their best order;--poetry = the *best* words in the best order.",
+              "cite": "Samuel Taylor Coleridge, Table Talk, 12 July 1827 (Specimens of the Table Talk, 1835)"
+            },
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "Lord, who createdst man in wealth and store,\n   Though foolishly he lost the same,\n      Decaying more and more,\n          Till he became\n            Most poor:\n            With thee\n          O let me rise\n        As larks, harmoniously,\n    And sing this day thy victories:\n  Then shall the fall further the flight in me.\n\n    My tender age in sorrow did begin:\n   And still with sicknesses and shame\n      Thou didst so punish sin,\n           That I became\n            Most thin.\n            With thee\n           Let me combine\n     And feel this day thy victory:\n     For, if I imp my wing on thine,\n   Affliction shall advance the flight in me.",
+              "cite": "George Herbert, “Easter Wings”, The Temple (1633)"
+            },
+            {
+              "type": "h",
+              "text": "Hopkins on lines that run on"
+            },
+            {
+              "type": "quote",
+              "text": "Remark also that it is natural in Sprung Rhythm for the lines to be *rove over*, that is for the scanning of each line immediately to take up that of the one before, so that if the first has one or more syllables at its end the other must have so many the less at its beginning; and in fact the scanning runs on without break from the beginning, say, of a stanza to the end and all the stanza is one long strain, though written in lines asunder.",
+              "cite": "Gerard Manley Hopkins, Author's Preface, Poems (1918)"
+            }
+          ],
+          "takeaways": [
+            "I wish our clever young poets would remember my homely definitions of prose and poetry; that is, prose = words in their best order;--poetry = the *best* words in the best order.",
+            "Then shall the fall further the flight in me.",
+            "Affliction shall advance the flight in me."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Coleridge: “prose = words in their best order;--poetry = the ___ words in the best order.”",
+              "answers": [
+                "best"
+              ],
+              "explain": "Coleridge's definition is “poetry = the best words in the best order”, with *best* in italics."
+            },
+            {
+              "type": "mcq",
+              "q": "Which of these lines from the first stanza of “Easter Wings” is the shortest?",
+              "options": [
+                "Lord, who createdst man in wealth and store,",
+                "Most poor:",
+                "As larks, harmoniously,",
+                "Then shall the fall further the flight in me."
+              ],
+              "answer": 1,
+              "explain": "Of these four, “Most poor:” is the shortest. The stanza narrows from “Lord, who createdst man in wealth and store,” to “Most poor:” and “With thee”, then widens to “Then shall the fall further the flight in me.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Which bird does Herbert want to rise like?",
+              "options": [
+                "Doves",
+                "Eagles",
+                "Swallows",
+                "Larks"
+              ],
+              "answer": 3,
+              "explain": "Herbert writes: “O let me rise / As larks, harmoniously”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Hopkins say it is natural for lines in Sprung Rhythm to be?",
+              "options": [
+                "Rhymed",
+                "Rove over",
+                "End-stopped",
+                "Counted"
+              ],
+              "answer": 1,
+              "explain": "Hopkins: “it is natural in Sprung Rhythm for the lines to be *rove over*”, so that “all the stanza is one long strain, though written in lines asunder.”"
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "See the picture",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A shattered statue in the desert, and Shelley on how poetry lifts the veil.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "I met a traveller from an antique land\nWho said: Two vast and trunkless legs of stone\nStand in the desert . . . Near them, on the sand,\nHalf sunk, a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed:\nAnd on the pedestal these words appear:\n'My name is Ozymandias, king of kings:\nLook on my works, ye Mighty, and despair!'\nNothing beside remains. Round the decay\nOf that colossal wreck, boundless and bare\nThe lone and level sands stretch far away.",
+              "cite": "Percy Bysshe Shelley, “Ozymandias” (The Examiner, January 1818)"
+            },
+            {
+              "type": "h",
+              "text": "Shelley on what poetry does"
+            },
+            {
+              "type": "quote",
+              "text": "But poetry acts in another and diviner manner. It awakens and enlarges the mind itself by rendering it the receptacle of a thousand unapprehended combinations of thought. Poetry lifts the veil from the hidden beauty of the world, and makes familiar objects be as if they were not familiar; it reproduces all that it represents, and the impersonations clothed in its Elysian light stand thenceforward in the minds of those who have once contemplated them as memorials of that gentle and exalted content which extends itself over all thoughts and actions with which it coexists. The great secret of morals is love; or a going out of our own nature, and an identification of ourselves with the beautiful which exists in thought, action, or person, not our own. A man, to be greatly good, must imagine intensely and comprehensively; he must put himself in the place of another and of many others; the pains and pleasures of his species must become his own. The great instrument of moral good is the imagination; and poetry administers to the effect by acting upon the cause.",
+              "cite": "Percy Bysshe Shelley, A Defence of Poetry (written 1821, published 1840)"
+            }
+          ],
+          "takeaways": [
+            "Nothing beside remains.",
+            "The great instrument of moral good is the imagination; and poetry administers to the effect by acting upon the cause.",
+            "The great secret of morals is love; or a going out of our own nature, and an identification of ourselves with the beautiful which exists in thought, action, or person, not our own."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Who tells the speaker about the statue?",
+              "options": [
+                "The sculptor",
+                "Ozymandias himself",
+                "A traveller from an antique land",
+                "A king of kings"
+              ],
+              "answer": 2,
+              "explain": "The poem opens: “I met a traveller from an antique land / Who said: Two vast and trunkless legs of stone / Stand in the desert”."
+            },
+            {
+              "type": "fill",
+              "q": "The words on the pedestal: “Look on my works, ye Mighty, and ___!”",
+              "answers": [
+                "despair"
+              ],
+              "explain": "The pedestal reads: “'My name is Ozymandias, king of kings: / Look on my works, ye Mighty, and despair!'”"
+            },
+            {
+              "type": "mcq",
+              "q": "Shelley says poetry “lifts the veil from the hidden beauty of the world, and makes familiar objects be…”",
+              "options": [
+                "more useful than before",
+                "as if they were not familiar",
+                "easier to describe",
+                "memorials of the dead"
+              ],
+              "answer": 1,
+              "explain": "Shelley: poetry “makes familiar objects be as if they were not familiar”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Shelley call “the great instrument of moral good”?",
+              "options": [
+                "Reason",
+                "Love",
+                "The law",
+                "The imagination"
+              ],
+              "answer": 3,
+              "explain": "Shelley: “The great instrument of moral good is the imagination; and poetry administers to the effect by acting upon the cause.”"
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "Find the turn",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Three sonnets in two moods: Keats discovering Homer, Keats facing death, Rossetti on what a sonnet is.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Keats reads Homer"
+            },
+            {
+              "type": "quote",
+              "text": "Much have I travell'd in the realms of gold,\nAnd many goodly states and kingdoms seen;\nRound many western islands have I been\nWhich bards in fealty to Apollo hold.\nOft of one wide expanse had I been told\nThat deep-brow'd Homer ruled as his demesne;\nYet did I never breathe its pure serene\nTill I heard Chapman speak out loud and bold:\nThen felt I like some watcher of the skies\nWhen a new planet swims into his ken;\nOr like stout Cortez when with eagle eyes\nHe star'd at the Pacific--and all his men\nLook'd at each other with a wild surmise--\nSilent, upon a peak in Darien.",
+              "cite": "John Keats, “On First Looking into Chapman's Homer” (1816)"
+            },
+            {
+              "type": "h",
+              "text": "Keats sends his latest sonnet"
+            },
+            {
+              "type": "quote",
+              "text": "My dear Reynolds, you must forgive all this ranting--but the fact is, I cannot write sense this Morning--however you shall have some--I will copy out my last Sonnet.\n\nWhen I have fears that I may cease to be\nBefore my pen has glean'd my teeming brain,\nBefore high piled Books in charactery,\nHold like rich garners the full ripen'd grain--\nWhen I behold, upon the night's starr'd face,\nHuge cloudy symbols of a high romance,\nAnd think that I may never live to trace\nTheir shadows, with the magic hand of chance;\nAnd when I feel, fair creature of an hour,\nThat I shall never look upon thee more,\nNever have relish in the faery power\nOf unreflecting Love;--then on the shore\nOf the wide world I stand alone, and think\nTill Love and Fame to nothingness do sink.",
+              "cite": "John Keats, letter to John Hamilton Reynolds, 31 January 1818"
+            },
+            {
+              "type": "h",
+              "text": "Rossetti's sonnet on the sonnet"
+            },
+            {
+              "type": "quote",
+              "text": "A Sonnet is a moment's monument,--\nMemorial from the Soul's eternity\nTo one dead deathless hour. Look that it be,\nWhether for lustral rite or dire portent,\nOf its own arduous fulness reverent:\nCarve it in ivory or in ebony,\nAs Day or Night may rule; and let Time see\nIts flowering crest impearled and orient.\n\nA Sonnet is a coin: its face reveals\nThe soul,--its converse, to what Power 'tis due:--\nWhether for tribute to the august appeals\nOf Life, or dower in Love's high retinue,\nIt serve; or, 'mid the dark wharf's cavernous breath,\nIn Charon's palm it pay the toll to Death.",
+              "cite": "Dante Gabriel Rossetti, introductory sonnet to The House of Life, Ballads and Sonnets (1881)"
+            }
+          ],
+          "takeaways": [
+            "Then felt I like some watcher of the skies When a new planet swims into his ken;",
+            "A Sonnet is a moment's monument,--",
+            "A Sonnet is a coin: its face reveals The soul,--its converse, to what Power 'tis due:--"
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In “On First Looking into Chapman's Homer”, what does Keats feel like after hearing “Chapman speak out loud and bold”?",
+              "options": [
+                "Some watcher of the skies when a new planet swims into his ken",
+                "A bard in fealty to Apollo",
+                "A sailor lost at sea",
+                "Homer ruling his demesne"
+              ],
+              "answer": 0,
+              "explain": "Line 9 begins the comparison: “Then felt I like some watcher of the skies / When a new planet swims into his ken”."
+            },
+            {
+              "type": "mcq",
+              "q": "Who, in the same sonnet, “star'd at the Pacific”?",
+              "options": [
+                "Chapman",
+                "Homer",
+                "Apollo",
+                "Stout Cortez"
+              ],
+              "answer": 3,
+              "explain": "Keats writes: “Or like stout Cortez when with eagle eyes / He star'd at the Pacific”."
+            },
+            {
+              "type": "mcq",
+              "q": "In “When I have fears”, where does the speaker finally stand?",
+              "options": [
+                "Upon a peak in Darien",
+                "On the shore of the wide world",
+                "Beneath the night's starr'd face",
+                "Among high piled Books"
+              ],
+              "answer": 1,
+              "explain": "The sonnet ends: “then on the shore / Of the wide world I stand alone, and think / Till Love and Fame to nothingness do sink.”"
+            },
+            {
+              "type": "fill",
+              "q": "Rossetti: “A Sonnet is a moment's ___”",
+              "answers": [
+                "monument"
+              ],
+              "explain": "Rossetti's sonnet opens “A Sonnet is a moment's monument” and later calls it “a coin: its face reveals / The soul”."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "Keats teaches reading",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "A walk past stubble-fields becomes “To Autumn”, and Keats's letters tell you how to read it.",
+          "body": [
+            {
+              "type": "h",
+              "text": "A Sunday walk, September 1819"
+            },
+            {
+              "type": "quote",
+              "text": "How beautiful the season is now--How fine the air. A temperate sharpness about it. Really, without joking, chaste weather--Dian skies--I never liked stubble-fields so much as now--Aye better than the chilly green of the Spring. Somehow, a stubble-field looks warm--in the same way that some pictures look warm. This struck me so much in my Sunday's walk that I composed upon it.",
+              "cite": "John Keats, letter to John Hamilton Reynolds, 22 September 1819"
+            },
+            {
+              "type": "h",
+              "text": "The poem he composed"
+            },
+            {
+              "type": "quote",
+              "text": "Season of mists and mellow fruitfulness,\nClose bosom-friend of the maturing sun;\nConspiring with him how to load and bless\nWith fruit the vines that round the thatch-eves run;\nTo bend with apples the moss'd cottage-trees,\nAnd fill all fruit with ripeness to the core;\nTo swell the gourd, and plump the hazel shells\nWith a sweet kernel; to set budding more,\nAnd still more, later flowers for the bees,\nUntil they think warm days will never cease,\nFor Summer has o'er-brimm'd their clammy cells.\n\nWho hath not seen thee oft amid thy store?\nSometimes whoever seeks abroad may find\nThee sitting careless on a granary floor,\nThy hair soft-lifted by the winnowing wind;\nOr on a half-reap'd furrow sound asleep,\nDrows'd with the fume of poppies, while thy hook\nSpares the next swath and all its twined flowers:\nAnd sometimes like a gleaner thou dost keep\nSteady thy laden head across a brook;\nOr by a cyder-press, with patient look,\nThou watchest the last oozings hours by hours.\n\nWhere are the songs of Spring? Ay, where are they?\nThink not of them, thou hast thy music too,--\nWhile barred clouds bloom the soft-dying day,\nAnd touch the stubble-plains with rosy hue;\nThen in a wailful choir the small gnats mourn\nAmong the river sallows, borne aloft\nOr sinking as the light wind lives or dies;\nAnd full-grown lambs loud bleat from hilly bourn;\nHedge-crickets sing; and now with treble soft\nThe red-breast whistles from a garden-croft;\nAnd gathering swallows twitter in the skies.",
+              "cite": "John Keats, “To Autumn”, in Lamia, Isabella, The Eve of St. Agnes, and Other Poems (1820)"
+            },
+            {
+              "type": "h",
+              "text": "How to read a page"
+            },
+            {
+              "type": "quote",
+              "text": "I had an idea that a Man might pass a very pleasant life in this manner--Let him on a certain day read a certain page of full Poesy or distilled Prose, and let him wander with it, and muse upon it, and reflect from it, and bring home to it, and prophesy upon it, and dream upon it: until it becomes stale--But when will it do so? Never--When Man has arrived at a certain ripeness in intellect any one grand and spiritual passage serves him as a starting-post towards all \"the two-and-thirty Palaces.\" How happy is such a voyage of conception, what delicious diligent indolence! A doze upon a sofa does not hinder it, and a nap upon Clover engenders ethereal finger-pointings--the prattle of a child gives it wings, and the converse of middle-age a strength to beat them--a strain of music conducts to \"an odd angle of the Isle,\" and when the leaves whisper it puts a girdle round the earth.--Nor will this sparing touch of noble Books be any irreverence to their Writers--for perhaps the honors paid by Man to Man are trifles in comparison to the benefit done by great works to the \"spirit and pulse of good\" by their mere passive existence. Memory should not be called Knowledge--Many have original minds who do not think it--they are led away by Custom. Now it appears to me that almost any Man may like the spider spin from his own inwards his own airy Citadel--the points of leaves and twigs on which the spider begins her work are few, and she fills the air with a beautiful circuiting. Man should be content with as few points to tip with the fine Web of his Soul, and weave a tapestry empyrean--full of symbols for his spiritual eye, of softness for his spiritual touch, of space for his wandering, of distinctness for his luxury.",
+              "cite": "John Keats, letter to John Hamilton Reynolds, 19 February 1818"
+            },
+            {
+              "type": "h",
+              "text": "Keats's axioms"
+            },
+            {
+              "type": "quote",
+              "text": "In poetry I have a few axioms, and you will see how far I am from their centre.\n\n1st. I think poetry should surprise by a fine excess, and not by singularity; It should strike the reader as a wording of his own highest thoughts, and appear almost a remembrance.\n\n2d. Its touches of beauty should never be half-way, thereby making the reader breathless, instead of content. The rise, the progress, the setting of Imagery should, like the sun, come natural to him, shine over him, and set soberly, although in magnificence, leaving him in the luxury of twilight. But it is easier to think what poetry should be, than to write it--And this leads me to\n\nAnother axiom--That if poetry comes not as naturally as the leaves to a tree, it had better not come at all.",
+              "cite": "John Keats, letter to John Taylor, 27 February 1818"
+            },
+            {
+              "type": "h",
+              "text": "Poetry that has designs on us"
+            },
+            {
+              "type": "quote",
+              "text": "We hate poetry that has a palpable design upon us, and, if we do not agree, seems to put its hand into its breeches pocket. Poetry should be great and unobtrusive, a thing which enters into one's soul, and does not startle it or amaze it with itself--but with its subject. How beautiful are the retired flowers!--how would they lose their beauty were they to throng into the highway, crying out, \"Admire me, I am a violet! Dote upon me, I am a primrose!\"",
+              "cite": "John Keats, letter to John Hamilton Reynolds, 3 February 1818"
+            }
+          ],
+          "takeaways": [
+            "Somehow, a stubble-field looks warm--in the same way that some pictures look warm.",
+            "Season of mists and mellow fruitfulness,",
+            "We hate poetry that has a palpable design upon us, and, if we do not agree, seems to put its hand into its breeches pocket.",
+            "Another axiom--That if poetry comes not as naturally as the leaves to a tree, it had better not come at all."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What struck Keats on his Sunday's walk, so that he “composed upon it”?",
+              "options": [
+                "The chilly green of the Spring",
+                "How a stubble-field looks warm",
+                "The quiet of Winchester's door-steps",
+                "A nightingale's song"
+              ],
+              "answer": 1,
+              "explain": "Keats: “Somehow, a stubble-field looks warm--in the same way that some pictures look warm. This struck me so much in my Sunday's walk that I composed upon it.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In “To Autumn”, what do the barred clouds touch “with rosy hue”?",
+              "options": [
+                "The stubble-plains",
+                "The moss'd cottage-trees",
+                "The river sallows",
+                "The granary floor"
+              ],
+              "answer": 0,
+              "explain": "The third stanza: “While barred clouds bloom the soft-dying day, / And touch the stubble-plains with rosy hue”."
+            },
+            {
+              "type": "fill",
+              "q": "“Where are the songs of ___? Ay, where are they?”",
+              "answers": [
+                "Spring"
+              ],
+              "explain": "Stanza three opens: “Where are the songs of Spring? Ay, where are they? / Think not of them, thou hast thy music too”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Keats propose doing with “a certain page of full Poesy or distilled Prose”?",
+              "options": [
+                "Learning it by heart",
+                "Arguing against it",
+                "Wandering with it, and musing upon it, until it becomes stale",
+                "Copying it out for a friend"
+              ],
+              "answer": 2,
+              "explain": "Keats: “let him wander with it, and muse upon it, and reflect from it… and dream upon it: until it becomes stale--But when will it do so? Never”."
+            },
+            {
+              "type": "mcq",
+              "q": "In his first axiom, Keats says poetry should surprise by…",
+              "options": [
+                "a fine excess, and not by singularity",
+                "singularity, and not by excess",
+                "a palpable design",
+                "its subject alone"
+              ],
+              "answer": 0,
+              "explain": "Keats: “I think poetry should surprise by a fine excess, and not by singularity”."
+            },
+            {
+              "type": "fill",
+              "q": "Keats: “if poetry comes not as naturally as the ___ to a tree, it had better not come at all.”",
+              "answers": [
+                "leaves"
+              ],
+              "explain": "The axiom reads: “That if poetry comes not as naturally as the leaves to a tree, it had better not come at all.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In Keats's letter of 3 February 1818, which flower cries “Dote upon me”?",
+              "options": [
+                "A violet",
+                "A rose",
+                "A poppy",
+                "A primrose"
+              ],
+              "answer": 3,
+              "explain": "The retired flowers would lose their beauty “crying out, \"Admire me, I am a violet! Dote upon me, I am a primrose!\"”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The poet's toolkit",
+      "summary": "Metre, rhyme, metaphor and form, explained by the poets who used them.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "The heartbeat: metre",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Coleridge teaches his son the metrical feet in verse, and Hopkins names the parts of a beat.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Coleridge's lesson for a boy"
+            },
+            {
+              "type": "quote",
+              "text": "Trōchĕe trīps frŏm lōng tŏ shōrt;\nFrom long to long in solemn sort\nSlōw Spōndēe stālks; strōng fo͞ot! yet ill able\nĒvĕr tŏ cōme ŭp wĭth Dācty̆l trĭsȳllăblĕ.\nĬāmbĭcs mārch frŏm shōrt tŏ lōng;—\nWĭth ă le͞ap ănd ă bo͞und thĕ swĭft Ānăpæ̆sts thrōng;\nOne syllable long, with one short at each side,\nĂmphībrăchy̆s hāstes wĭth ă stātely̆ stride;--\nFīrst ănd lāst bēĭng lōng, mīddlĕ shōrt, Am̄phĭmācer\nStrīkes hĭs thūndērīng ho͞ofs līke ă pro͞ud hīgh-brĕd Rācer.\nIf Derwent be innocent, steady, and wise,\nAnd delight in the things of earth, water, and skies;\nTender warmth at his heart, with these metres to show it,\nWith sound sense in his brains, may make Derwent a poet,--\nMay crown him with fame, and must win him the love\nOf his father on earth and his Father above.\nMy dear, dear child!\nCould you stand upon Skiddaw, you would not from its whole ridge\nSee a man who so loves you as your fond S. T. COLERIDGE.",
+              "cite": "Samuel Taylor Coleridge, “Metrical Feet: Lesson for a Boy” (1806, first published 1834)"
+            },
+            {
+              "type": "h",
+              "text": "Hopkins on stress and slack"
+            },
+            {
+              "type": "quote",
+              "text": "Every foot has one principal stress or accent, and this or the syllable it falls on may be called the Stress of the foot and the other part, the one or two unaccented syllables, the Slack. Feet (and the rhythms made out of them) in which the stress comes first are called Falling Feet and Falling Rhythms, feet and rhythm in which the slack comes first are called Rising Feet and Rhythms, and if the stress is between two slacks there will be Rocking Feet and Rhythms.\n\n[...]\n\nBut because verse written strictly in these feet and by these principles will become same and tame the poets have brought in licences and departures from rule to give variety, and especially when the natural rhythm is rising, as in the common ten-syllable or five-foot verse, rhymed or blank.",
+              "cite": "Gerard Manley Hopkins, Author's Preface, Poems (1918)"
+            }
+          ],
+          "takeaways": [
+            "Trōchĕe trīps frŏm lōng tŏ shōrt;",
+            "Ĭāmbĭcs mārch frŏm shōrt tŏ lōng;—",
+            "Every foot has one principal stress or accent, and this or the syllable it falls on may be called the Stress of the foot and the other part, the one or two unaccented syllables, the Slack."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In Coleridge's lesson, which foot “trips from long to short”?",
+              "options": [
+                "Iambics",
+                "Spondee",
+                "Trochee",
+                "Dactyl"
+              ],
+              "answer": 2,
+              "explain": "The poem opens: “Trōchĕe trīps frŏm lōng tŏ shōrt”."
+            },
+            {
+              "type": "mcq",
+              "q": "Which feet “march from short to long”?",
+              "options": [
+                "Iambics",
+                "Anapæsts",
+                "Amphibrachys",
+                "Spondee"
+              ],
+              "answer": 0,
+              "explain": "Coleridge: “Ĭāmbĭcs mārch frŏm shōrt tŏ lōng”."
+            },
+            {
+              "type": "fill",
+              "q": "Hopkins: the one or two unaccented syllables of a foot may be called the ___.",
+              "answers": [
+                "Slack"
+              ],
+              "explain": "Hopkins: the stressed syllable “may be called the Stress of the foot and the other part, the one or two unaccented syllables, the Slack.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Why, according to Hopkins, have poets brought in “licences and departures from rule”?",
+              "options": [
+                "Because readers prefer prose",
+                "Because rhyme is hard to find in English",
+                "To imitate the Greeks",
+                "Because verse written strictly in these feet will become same and tame"
+              ],
+              "answer": 3,
+              "explain": "Hopkins: “because verse written strictly in these feet and by these principles will become same and tame the poets have brought in licences and departures from rule to give variety”."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "Rhyme, for and against",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Milton explains why Paradise Lost refuses to rhyme. Shelley shows what eight rhymed lines can hold.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Milton against rhyme"
+            },
+            {
+              "type": "quote",
+              "text": "THE measure is English Heroic Verse without Rime as that of Homer in Greek, and of Virgil in Latin; Rime being no necessary Adjunct or true Ornament of Poem or good Verse, in longer Works especially, but the Invention of a barbarous Age, to set off wretched matter and lame Meeter; grac't indeed since by the use of some famous modern Poets, carried away by Custom, but much to thir own vexation, hindrance, and constraint to express many things otherwise, and for the most part worse then else they would have exprest them. Not without cause therefore some both Italian and Spanish Poets of prime note have rejected Rime both in longer and shorter Works, as have also long since our best English Tragedies, as a thing of it self, to all judicious eares, triveal and of no true musical delight: which consists only in apt Numbers, fit quantity of Syllables, and the sense variously drawn out from one Verse into another, not in the jingling sound of like endings, a fault avoyded by the learned Ancients both in Poetry and all good Oratory. This neglect then of Rime so little is to be taken for a defect though it may seem so perhaps to vulgar Readers, that it rather is to be esteem'd an example set, the first in English, of ancient liberty recover'd to Heroic Poem from the troublesom and modern bondage of Rimeing.",
+              "cite": "John Milton, “The Verse”, note prefixed to Paradise Lost (added 1668; text of the 1674 edition)"
+            },
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "Music, when soft voices die,\nVibrates in the memory—\nOdours, when sweet violets sicken,\nLive within the sense they quicken.\n\nRose leaves, when the rose is dead,\nAre heaped for the beloved's bed;\nAnd so thy thoughts, when thou art gone,\nLove itself shall slumber on.",
+              "cite": "Percy Bysshe Shelley, “To ——” (“Music, when soft voices die”), Posthumous Poems (1824)"
+            }
+          ],
+          "takeaways": [
+            "Music, when soft voices die, Vibrates in the memory—",
+            "This neglect then of Rime so little is to be taken for a defect though it may seem so perhaps to vulgar Readers, that it rather is to be esteem'd an example set, the first in English, of ancient liberty recover'd to Heroic Poem from the troublesom and modern bondage of Rimeing."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does Milton call rhyme?",
+              "options": [
+                "The soul of English verse",
+                "A gift of the learned Ancients",
+                "The Invention of a barbarous Age",
+                "The music of Homer"
+              ],
+              "answer": 2,
+              "explain": "Milton: rhyme is “no necessary Adjunct or true Ornament of Poem or good Verse… but the Invention of a barbarous Age, to set off wretched matter and lame Meeter”."
+            },
+            {
+              "type": "mcq",
+              "q": "Where, says Milton, does true musical delight consist?",
+              "options": [
+                "In apt Numbers, fit quantity of Syllables, and the sense variously drawn out from one Verse into another",
+                "In the jingling sound of like endings",
+                "In shorter Works only",
+                "In the use of famous modern Poets"
+              ],
+              "answer": 0,
+              "explain": "Milton: musical delight “consists only in apt Numbers, fit quantity of Syllables, and the sense variously drawn out from one Verse into another, not in the jingling sound of like endings”."
+            },
+            {
+              "type": "fill",
+              "q": "Shelley: “Music, when soft voices die, / Vibrates in the ___”",
+              "answers": [
+                "memory"
+              ],
+              "explain": "The poem opens: “Music, when soft voices die, / Vibrates in the memory”."
+            },
+            {
+              "type": "mcq",
+              "q": "In Shelley's poem, what are “heaped for the beloved's bed”?",
+              "options": [
+                "Sweet violets",
+                "Rose leaves",
+                "Soft voices",
+                "Thy thoughts"
+              ],
+              "answer": 1,
+              "explain": "Shelley: “Rose leaves, when the rose is dead, / Are heaped for the beloved's bed”."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "Metaphor: every word was once a picture",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Shelley and Emerson on language as dead metaphor, and Dickinson's hope with feathers.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Shelley on metaphor"
+            },
+            {
+              "type": "quote",
+              "text": "Their language is vitally metaphorical; that is, it marks the before unapprehended relations of things and perpetuates their apprehension, until the words which represent them become, through time, signs for portions or classes of thoughts instead of pictures of integral thoughts; and then if no new poets should arise to create afresh the associations which have been thus disorganized, language will be dead to all the nobler purposes of human intercourse.",
+              "cite": "Percy Bysshe Shelley, A Defence of Poetry (written 1821, published 1840)"
+            },
+            {
+              "type": "h",
+              "text": "Emerson on fossil poetry"
+            },
+            {
+              "type": "quote",
+              "text": "The poets made all the words, and therefore language is the archives of history, and, if we must say it, a sort of tomb of the muses. For though the origin of most of our words is forgotten, each word was at first a stroke of genius, and obtained currency because for the moment it symbolized the world to the first speaker and to the hearer. The etymologist finds the deadest word to have been once a brilliant picture. Language is fossil poetry. As the limestone of the continent consists of infinite masses of the shells of animalcules, so language is made up of images or tropes, which now, in their secondary use, have long ceased to remind us of their poetic origin.",
+              "cite": "Ralph Waldo Emerson, “The Poet”, Essays: Second Series (1844)"
+            },
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "Hope is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words,\nAnd never stops at all,\n\nAnd sweetest in the gale is heard;\nAnd sore must be the storm\nThat could abash the little bird\nThat kept so many warm.\n\nI 've heard it in the chillest land,\nAnd on the strangest sea;\nYet, never, in extremity,\nIt asked a crumb of me.",
+              "cite": "Emily Dickinson, “Hope is the thing with feathers”, Poems: Second Series (1891)"
+            }
+          ],
+          "takeaways": [
+            "Language is fossil poetry.",
+            "The etymologist finds the deadest word to have been once a brilliant picture.",
+            "Hope is the thing with feathers That perches in the soul,"
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Shelley: poets' language “marks the before unapprehended ___ of things”.",
+              "answers": [
+                "relations"
+              ],
+              "explain": "Shelley: “Their language is vitally metaphorical; that is, it marks the before unapprehended relations of things”."
+            },
+            {
+              "type": "mcq",
+              "q": "According to Shelley, what happens if no new poets arise?",
+              "options": [
+                "Language will be dead to all the nobler purposes of human intercourse",
+                "Words will turn back into pictures",
+                "Old poems will be forgotten",
+                "Metaphors will multiply"
+              ],
+              "answer": 0,
+              "explain": "Shelley: “if no new poets should arise… language will be dead to all the nobler purposes of human intercourse.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Emerson compares language to limestone. What is the limestone made of?",
+              "options": [
+                "Fossil bones",
+                "Infinite masses of the shells of animalcules",
+                "Sand and clay",
+                "Dead leaves"
+              ],
+              "answer": 1,
+              "explain": "Emerson: “As the limestone of the continent consists of infinite masses of the shells of animalcules, so language is made up of images or tropes”."
+            },
+            {
+              "type": "mcq",
+              "q": "In Dickinson's poem, what has hope never done, “in extremity”?",
+              "options": [
+                "Sung without the words",
+                "Stopped at all",
+                "Kept anyone warm",
+                "Asked a crumb of me"
+              ],
+              "answer": 3,
+              "explain": "The poem ends: “Yet, never, in extremity, / It asked a crumb of me.”"
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "Forms: the narrow room and the open field",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Wordsworth finds freedom in fourteen lines, Hopkins invents his own pattern, Whitman wants poems to grow like lilacs.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Wordsworth's sonnet on the sonnet"
+            },
+            {
+              "type": "quote",
+              "text": "Nuns fret not at their Convent's narrow room;\nAnd Hermits are contented with their Cells;\nAnd Students with their pensive Citadels:\nMaids at the Wheel, the Weaver at his Loom,\nSit blithe and happy; Bees that soar for bloom,\nHigh as the highest Peak of Furness Fells,\nWill murmur by the hour in Foxglove bells:\nIn truth, the prison, unto which we doom\nOurselves, no prison is: and hence to me,\nIn sundry moods, 'twas pastime to be bound\nWithin the Sonnet's scanty plot of ground:\nPleas'd if some Souls (for such there needs must be)\nWho have felt the weight of too much liberty,\nShould find short solace there, as I have found.",
+              "cite": "William Wordsworth, Prefatory Sonnet (“Nuns fret not at their Convent's narrow room”), Poems, in Two Volumes (1807)"
+            },
+            {
+              "type": "h",
+              "text": "A poem in a pattern of its own"
+            },
+            {
+              "type": "quote",
+              "text": "GLORY be to God for dappled things--\nFor skies of couple-colour as a brinded cow;\nFor rose-moles all in stipple upon trout that swim:\nFresh-firecoal chestnut-falls; finches' wings;\nLandscape plotted and pieced--fold, fallow, and plough;\nAnd all trades, their gear and tackle and trim.\n\nAll things counter, original, spare, strange;\nWhatever is fickle, freckled (who knows how?)\nWith swift, slow; sweet, sour; adazzle, dim;\nHe fathers-forth whose beauty is past change:\nPraise him.",
+              "cite": "Gerard Manley Hopkins, “Pied Beauty” (written 1877), Poems (1918)"
+            },
+            {
+              "type": "h",
+              "text": "Whitman on the shape of poems"
+            },
+            {
+              "type": "quote",
+              "text": "The rhyme and uniformity of perfect poems show the free growth of metrical laws and bud from them as unerringly and loosely as lilacs or roses on a bush, and take shapes as compact as the shapes of chestnuts and oranges and melons and pears, and shed the perfume impalpable to form. The fluency and ornaments of the finest poems or music or orations or recitations are not independent but dependent. All beauty comes from beautiful blood and a beautiful brain. If the greatnesses are in conjunction in a man or woman it is enough .... the fact will prevail through the universe .... but the gaggery and gilt of a million years will not prevail. Who troubles himself about his ornaments or fluency is lost.",
+              "cite": "Walt Whitman, Preface to Leaves of Grass (1855)"
+            }
+          ],
+          "takeaways": [
+            "In truth, the prison, unto which we doom Ourselves, no prison is:",
+            "All beauty comes from beautiful blood and a beautiful brain.",
+            "Who troubles himself about his ornaments or fluency is lost."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does Wordsworth call the space of the sonnet?",
+              "options": [
+                "A Convent's narrow room",
+                "A pensive Citadel",
+                "The Sonnet's scanty plot of ground",
+                "Furness Fells"
+              ],
+              "answer": 2,
+              "explain": "Wordsworth: “'twas pastime to be bound / Within the Sonnet's scanty plot of ground”."
+            },
+            {
+              "type": "mcq",
+              "q": "Who, in Wordsworth's sonnet, might find “short solace there”?",
+              "options": [
+                "Souls who have felt the weight of too much liberty",
+                "Nuns and Hermits",
+                "Maids at the Wheel",
+                "Bees that soar for bloom"
+              ],
+              "answer": 0,
+              "explain": "Wordsworth hopes “some Souls… / Who have felt the weight of too much liberty, / Should find short solace there”."
+            },
+            {
+              "type": "mcq",
+              "q": "Whitman says perfect poems bud from metrical laws as unerringly and loosely as…",
+              "options": [
+                "leaves to a tree",
+                "chestnuts and oranges",
+                "lilacs or roses on a bush",
+                "the gaggery and gilt of a million years"
+              ],
+              "answer": 2,
+              "explain": "Whitman: “The rhyme and uniformity of perfect poems show the free growth of metrical laws and bud from them as unerringly and loosely as lilacs or roses on a bush”."
+            },
+            {
+              "type": "fill",
+              "q": "“Pied Beauty” begins: “Glory be to God for ___ things”.",
+              "answers": [
+                "dappled"
+              ],
+              "explain": "The first line is “GLORY be to God for dappled things--”."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "How Poe says he wrote The Raven",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Poe claims his most famous poem was built like a mathematical problem. Read his account, then the poem.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Poe's claim"
+            },
+            {
+              "type": "quote",
+              "text": "For my own part, I have neither sympathy with the repugnance alluded to, nor at any time the least difficulty in recalling to mind the progressive steps of any of my compositions; and, since the interest of an analysis, or reconstruction, such as I have considered a desideratum, is quite independent of any real or fancied interest in the thing analyzed, it will not be regarded as a breach of decorum on my part to show the modus operandi by which some one of my own works was put together. I select “The Raven,” as most generally known. It is my design to render it manifest that no one point in its composition is referable either to accident or intuition—that the work proceeded, step by step, to its completion with the precision and rigid consequence of a mathematical problem.",
+              "cite": "Edgar Allan Poe, “The Philosophy of Composition” (1846)"
+            },
+            {
+              "type": "h",
+              "text": "First, the length"
+            },
+            {
+              "type": "quote",
+              "text": "The initial consideration was that of extent. If any literary work is too long to be read at one sitting, we must be content to dispense with the immensely important effect derivable from unity of impression—for, if two sittings be required, the affairs of the world interfere, and everything like totality is at once destroyed. But since, ceteris paribus, no poet can afford to dispense with anything that may advance his design, it but remains to be seen whether there is, in extent, any advantage to counterbalance the loss of unity which attends it. Here I say No, at once. What we term a long poem is, in fact, merely a succession of brief ones—that is to say, of brief poetical effects. It is needless to demonstrate that a poem is such, only inasmuch as it intensely excites, by elevating, the soul; and all intense excitements are, through a psychal necessity, brief. For this reason, at least one-half of the “Paradise Lost” is essentially prose—a succession of poetical excitements interspersed, inevitably, with corresponding depressions—the whole being deprived, through the extremeness of its length, of the vastly important artistic element, totality, or unity, of effect.\n\n[...]\n\nHolding in view these considerations, as well as that degree of excitement which I deemed not above the popular, while not below the critical, taste, I reached at once what I conceived the proper length for my intended poem—a length of about one hundred lines. It is, in fact, a hundred and eight.",
+              "cite": "Edgar Allan Poe, “The Philosophy of Composition” (1846)"
+            },
+            {
+              "type": "h",
+              "text": "Then, the tone"
+            },
+            {
+              "type": "quote",
+              "text": "Regarding, then, Beauty as my province, my next question referred to the tone of its highest manifestation—and all experience has shown that this tone is one of sadness. Beauty of whatever kind, in its supreme development, invariably excites the sensitive soul to tears. Melancholy is thus the most legitimate of all the poetical tones.",
+              "cite": "Edgar Allan Poe, “The Philosophy of Composition” (1846)"
+            },
+            {
+              "type": "h",
+              "text": "The refrain and the bird"
+            },
+            {
+              "type": "quote",
+              "text": "Having made up my mind to a refrain, the division of the poem into stanzas was, of course, a corollary, the refrain forming the close of each stanza. That such a close, to have force, must be sonorous and susceptible of protracted emphasis, admitted no doubt; and these considerations inevitably led me to the long “o” as the most sonorous vowel, in connection with “r” as the most producible consonant.\n\nThe sound of the refrain being thus determined, it became necessary to select a word embodying this sound, and at the same time in the fullest possible keeping with that melancholy which I had predetermined as the tone of the poem. In such a search it would have been absolutely impossible to overlook the word “Nevermore.” In fact, it was the very first which presented itself.\n\n[...]\n\nHere, then, immediately arose the idea of a non-reasoning creature capable of speech; and, very naturally, a parrot, in the first instance, suggested itself, but was superseded forthwith by a Raven, as equally capable of speech, and infinitely more in keeping with the intended tone.",
+              "cite": "Edgar Allan Poe, “The Philosophy of Composition” (1846)"
+            },
+            {
+              "type": "h",
+              "text": "The subject"
+            },
+            {
+              "type": "quote",
+              "text": "I had now gone so far as the conception of a Raven—the bird of ill omen—monotonously repeating the one word, “Nevermore,” at the conclusion of each stanza, in a poem of melancholy tone, and in length about one hundred lines. Now, never losing sight of the object supremeness, or perfection, at all points, I asked myself—“Of all melancholy topics, what, according to the universal understanding of mankind, is the most melancholy?” Death—was the obvious reply. “And when,” I said, “is this most melancholy of topics most poetical?” From what I have already explained at some length, the answer, here also, is obvious—“When it most closely allies itself to Beauty: the death, then, of a beautiful woman is, unquestionably, the most poetical topic in the world—and equally is it beyond doubt that the lips best suited for such topic are those of a bereaved lover.”",
+              "cite": "Edgar Allan Poe, “The Philosophy of Composition” (1846)"
+            },
+            {
+              "type": "h",
+              "text": "The poem's first two stanzas"
+            },
+            {
+              "type": "quote",
+              "text": "Once upon a midnight dreary, while I pondered, weak and weary,\nOver many a quaint and curious volume of forgotten lore—\nWhile I nodded, nearly napping, suddenly there came a tapping,\nAs of some one gently rapping, rapping at my chamber door.\n“’Tis some visitor,” I muttered, “tapping at my chamber door—\nOnly this and nothing more.”\n\nAh, distinctly I remember it was in the bleak December,\nAnd each separate dying ember wrought its ghost upon the floor.\nEagerly I wished the morrow;—vainly I had sought to borrow\nFrom my books surcease of sorrow—sorrow for the lost Lenore—\nFor the rare and radiant maiden whom the angels name Lenore—\nNameless here for evermore.",
+              "cite": "Edgar Allan Poe, “The Raven” (1845)"
+            },
+            {
+              "type": "h",
+              "text": "The poem's last stanza"
+            },
+            {
+              "type": "quote",
+              "text": "And the Raven, never flitting, still is sitting, still is sitting\nOn the pallid bust of Pallas just above my chamber door;\nAnd his eyes have all the seeming of a demon’s that is dreaming,\nAnd the lamp-light o’er him streaming throws his shadow on the floor;\nAnd my soul from out that shadow that lies floating on the floor\nShall be lifted—nevermore!",
+              "cite": "Edgar Allan Poe, “The Raven” (1845)"
+            }
+          ],
+          "takeaways": [
+            "It is my design to render it manifest that no one point in its composition is referable either to accident or intuition—that the work proceeded, step by step, to its completion with the precision and rigid consequence of a mathematical problem.",
+            "What we term a long poem is, in fact, merely a succession of brief ones—that is to say, of brief poetical effects.",
+            "Melancholy is thus the most legitimate of all the poetical tones.",
+            "Once upon a midnight dreary, while I pondered, weak and weary,"
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What length did Poe say he settled on for his poem?",
+              "options": [
+                "About fifty lines",
+                "About one hundred lines",
+                "As long as a single canto",
+                "Whatever one sitting allowed, about three hundred lines"
+              ],
+              "answer": 1,
+              "explain": "Poe: “I reached at once what I conceived the proper length for my intended poem—a length of about one hundred lines.”"
+            },
+            {
+              "type": "fill",
+              "q": "Poe: “It is, in fact, a hundred and ___.”",
+              "answers": [
+                "eight"
+              ],
+              "explain": "Poe follows “about one hundred lines” with “It is, in fact, a hundred and eight.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Poe say about “Paradise Lost”?",
+              "options": [
+                "It is the model of unity of effect",
+                "At least one-half of it is essentially prose",
+                "It is too short to be great",
+                "It should have rhymed"
+              ],
+              "answer": 1,
+              "explain": "Poe: “at least one-half of the “Paradise Lost” is essentially prose—a succession of poetical excitements interspersed, inevitably, with corresponding depressions”."
+            },
+            {
+              "type": "mcq",
+              "q": "Which vowel and consonant did Poe want at the heart of his refrain?",
+              "options": [
+                "The long “e” and “n”",
+                "The short “a” and “m”",
+                "The long “i” and “s”",
+                "The long “o” and “r”"
+              ],
+              "answer": 3,
+              "explain": "Poe: these considerations “led me to the long “o” as the most sonorous vowel, in connection with “r” as the most producible consonant.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Which bird, says Poe, suggested itself first, before the Raven?",
+              "options": [
+                "An owl",
+                "A crow",
+                "A parrot",
+                "A dove"
+              ],
+              "answer": 2,
+              "explain": "Poe: “a parrot, in the first instance, suggested itself, but was superseded forthwith by a Raven”."
+            },
+            {
+              "type": "fill",
+              "q": "Poe: “Melancholy is thus the most legitimate of all the poetical ___.”",
+              "answers": [
+                "tones"
+              ],
+              "explain": "Poe concludes from beauty's link with sadness: “Melancholy is thus the most legitimate of all the poetical tones.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In the first stanza of the poem, what is the speaker doing when the tapping comes?",
+              "options": [
+                "Nodding, nearly napping, over a volume of forgotten lore",
+                "Opening the shutter",
+                "Talking to Lenore",
+                "Watching the dying embers"
+              ],
+              "answer": 0,
+              "explain": "The poem: “Over many a quaint and curious volume of forgotten lore— / While I nodded, nearly napping, suddenly there came a tapping”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Six poets, up close",
+      "summary": "Blake, Keats, Shelley, Whitman, Christina Rossetti and Dickinson, in their poems and in their own prose.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "William Blake: songs with teeth",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A walk through the streets of London, and a handful of Blake's Proverbs of Hell.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "I wander thro' each charter'd street,\nNear where the charter'd Thames does flow\nAnd mark in every face I meet\nMarks of weakness, marks of woe.\n\nIn every cry of every Man,\nIn every Infants cry of fear,\nIn every voice; in every ban,\nThe mind-forg'd manacles I hear\n\nHow the Chimney-sweepers cry\nEvery blackning Church appalls,\nAnd the hapless Soldiers sigh,\nRuns in blood down Palace walls\n\nBut most thro' midnight streets I hear\nHow the youthful Harlots curse\nBlasts the new-born Infants tear\nAnd blights with plagues the Marriage hearse",
+              "cite": "William Blake, “London”, Songs of Experience (1794); text of the 1826 copy of Songs of Innocence and of Experience"
+            },
+            {
+              "type": "h",
+              "text": "From the Proverbs of Hell"
+            },
+            {
+              "type": "quote",
+              "text": "In seed-time learn, in harvest teach, in winter enjoy.\n\nDrive your cart and your plough over the bones of the dead.\n\nThe road of excess leads to the palace of wisdom.\n\n[...]\n\nA fool sees not the same tree that a wise man sees.\n\nHe whose face gives no light shall never become a star.\n\nEternity is in love with the productions of time.\n\nThe busy bee has no time for sorrow.\n\nThe hours of folly are measured by the clock, but of wisdom no clock can measure.\n\n[...]\n\nNo bird soars too high if he soars with his own wings.\n\n[...]\n\nPrisons are built with stones of law, brothels with bricks of religion.\n\n[...]\n\nExcess of sorrow laughs, excess of joy weeps.\n\n[...]\n\nWhat is now proved was once only imagined.\n\n[...]\n\nThe cistern contains, the fountain overflows.\n\nOne thought fills immensity.",
+              "cite": "William Blake, “Proverbs of Hell”, The Marriage of Heaven and Hell (c. 1790–1793)"
+            }
+          ],
+          "takeaways": [
+            "The mind-forg'd manacles I hear",
+            "What is now proved was once only imagined.",
+            "The road of excess leads to the palace of wisdom."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Blake: “The mind-forg'd ___ I hear”",
+              "answers": [
+                "manacles"
+              ],
+              "explain": "The second stanza of “London” ends: “In every voice; in every ban, / The mind-forg'd manacles I hear”."
+            },
+            {
+              "type": "mcq",
+              "q": "In “London”, whose sigh “Runs in blood down Palace walls”?",
+              "options": [
+                "The Chimney-sweeper's",
+                "The Harlot's",
+                "The Infant's",
+                "The hapless Soldier's"
+              ],
+              "answer": 3,
+              "explain": "Blake: “And the hapless Soldiers sigh, / Runs in blood down Palace walls”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the speaker mark “in every face I meet”?",
+              "options": [
+                "Marks of wealth, marks of pride",
+                "Marks of weakness, marks of woe",
+                "The charter'd Thames",
+                "Plagues"
+              ],
+              "answer": 1,
+              "explain": "Blake: “And mark in every face I meet / Marks of weakness, marks of woe.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Which proverb says that what is proved began in the imagination?",
+              "options": [
+                "One thought fills immensity.",
+                "The cistern contains, the fountain overflows.",
+                "What is now proved was once only imagined.",
+                "A fool sees not the same tree that a wise man sees."
+              ],
+              "answer": 2,
+              "explain": "The proverb reads: “What is now proved was once only imagined.”"
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "Keats and Shelley: beauty and the wind",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Keats on beauty, truth and living with doubt; Shelley begs the West Wind to scatter his words.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Keats on the imagination"
+            },
+            {
+              "type": "quote",
+              "text": "I am certain of nothing but of the holiness of the Heart's affections, and the truth of Imagination. What the Imagination seizes as Beauty must be truth--whether it existed before or not,--for I have the same idea of all our passions as of Love: they are all, in their sublime, creative of essential Beauty.",
+              "cite": "John Keats, letter to Benjamin Bailey, 22 November 1817"
+            },
+            {
+              "type": "h",
+              "text": "Keats on negative capability"
+            },
+            {
+              "type": "quote",
+              "text": "I had not a dispute, but a disquisition, with Dilke upon various subjects; several things dove-tailed in my mind, and at once it struck me what quality went to form a Man of Achievement, especially in Literature, and which Shakspeare possessed so enormously--I mean *Negative Capability*, that is, when a man is capable of being in uncertainties, mysteries, doubts, without any irritable reaching after fact and reason.",
+              "cite": "John Keats, letter to George and Thomas Keats, December 1817"
+            },
+            {
+              "type": "h",
+              "text": "The urn speaks"
+            },
+            {
+              "type": "quote",
+              "text": "O Attic shape! Fair attitude! with brede\nOf marble men and maidens overwrought,\nWith forest branches and the trodden weed;\nThou, silent form, dost tease us out of thought\nAs doth eternity: Cold Pastoral!\nWhen old age shall this generation waste,\nThou shalt remain, in midst of other woe\nThan ours, a friend to man, to whom thou say'st,\n\"Beauty is truth, truth beauty,\"--that is all\nYe know on earth, and all ye need to know.",
+              "cite": "John Keats, “Ode on a Grecian Urn”, final stanza (1820)"
+            },
+            {
+              "type": "h",
+              "text": "Shelley to the West Wind"
+            },
+            {
+              "type": "quote",
+              "text": "Make me thy lyre, even as the forest is:\nWhat if my leaves are falling like its own!\nThe tumult of thy mighty harmonies\n\nWill take from both a deep, autumnal tone,\nSweet though in sadness. Be thou, Spirit fierce,\nMy spirit! Be thou me, impetuous one!\n\nDrive my dead thoughts over the universe\nLike withered leaves to quicken a new birth!\nAnd, by the incantation of this verse,\n\nScatter, as from an unextinguished hearth\nAshes and sparks, my words among mankind!\nBe through my lips to unawakened earth\n\nThe trumpet of a prophecy! O, Wind,\nIf Winter comes, can Spring be far behind?",
+              "cite": "Percy Bysshe Shelley, “Ode to the West Wind”, part V (1820)"
+            }
+          ],
+          "takeaways": [
+            "What the Imagination seizes as Beauty must be truth--whether it existed before or not,--for I have the same idea of all our passions as of Love: they are all, in their sublime, creative of essential Beauty.",
+            "\"Beauty is truth, truth beauty,\"--that is all Ye know on earth, and all ye need to know.",
+            "If Winter comes, can Spring be far behind?"
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What name does Keats give to the quality “which Shakspeare possessed so enormously”?",
+              "options": [
+                "Essential Beauty",
+                "Negative Capability",
+                "Consecutive reasoning",
+                "The truth of Imagination"
+              ],
+              "answer": 1,
+              "explain": "Keats: “which Shakspeare possessed so enormously--I mean *Negative Capability*”."
+            },
+            {
+              "type": "mcq",
+              "q": "Keats defines it as being capable of “uncertainties, mysteries, doubts, without…”",
+              "options": [
+                "any love of beauty",
+                "any help from friends",
+                "any irritable reaching after fact and reason",
+                "any fear of death"
+              ],
+              "answer": 2,
+              "explain": "Keats: “when a man is capable of being in uncertainties, mysteries, doubts, without any irritable reaching after fact and reason.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Shelley ask the West Wind to make him?",
+              "options": [
+                "Thy lyre",
+                "A withered leaf",
+                "An unextinguished hearth",
+                "The forest"
+              ],
+              "answer": 0,
+              "explain": "Shelley: “Make me thy lyre, even as the forest is”."
+            },
+            {
+              "type": "fill",
+              "q": "Shelley: “If Winter comes, can ___ be far behind?”",
+              "answers": [
+                "Spring"
+              ],
+              "explain": "The ode ends: “O, Wind, / If Winter comes, can Spring be far behind?”"
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "Walt Whitman: what is the grass?",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A child brings a handful of grass and asks a simple question. Whitman cannot stop answering.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "A child said, What is the grass? fetching it to me with full hands;\nHow could I answer the child? .... I do not know what it is any more than he.\n\nI guess it must be the flag of my disposition, out of hopeful green stuff woven.\n\nOr I guess it is the handkerchief of the Lord,\nA scented gift and remembrancer designedly dropped,\nBearing the owner’s name someway in the corners, that we may see and remark, and say Whose?\n\nOr I guess the grass is itself a child .... the produced babe of the vegetation.\n\nOr I guess it is a uniform hieroglyphic,\nAnd it means, Sprouting alike in broad zones and narrow zones,\nGrowing among black folks as among white,\nKanuck, Tuckahoe, Congressman, Cuff, I give them the same, I receive them the same.\n\nAnd now it seems to me the beautiful uncut hair of graves.\n\nTenderly will I use you curling grass,\nIt may be you transpire from the breasts of young men,\nIt may be if I had known them I would have loved them;\nIt may be you are from old people and from women, and from offspring taken soon out of their mothers’ laps,\nAnd here you are the mothers’ laps.\n[...]\nThey are alive and well somewhere;\nThe smallest sprout shows there is really no death,\nAnd if ever there was it led forward life, and does not wait at the end to arrest it,\nAnd ceased the moment life appeared.",
+              "cite": "Walt Whitman, from the first poem of Leaves of Grass (1855), later titled “Song of Myself”"
+            },
+            {
+              "type": "h",
+              "text": "Whitman on simplicity"
+            },
+            {
+              "type": "quote",
+              "text": "The art of art, the glory of expression and the sunshine of the light of letters is simplicity. Nothing is better than simplicity .... nothing can make up for excess or for the lack of definiteness. To carry on the heave of impulse and pierce intellectual depths and give all subjects their articulations are powers neither common nor very uncommon. But to speak in literature with the perfect rectitude and insousiance of the movements of animals and the unimpeachableness of the sentiment of trees in the woods and grass by the roadside is the flawless triumph of art.",
+              "cite": "Walt Whitman, Preface to Leaves of Grass (1855)"
+            }
+          ],
+          "takeaways": [
+            "A child said, What is the grass? fetching it to me with full hands;",
+            "The smallest sprout shows there is really no death,",
+            "The art of art, the glory of expression and the sunshine of the light of letters is simplicity."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "How does the speaker first answer the child?",
+              "options": [
+                "“I do not know what it is any more than he.”",
+                "“It is the handkerchief of the Lord.”",
+                "“It is a uniform hieroglyphic.”",
+                "“It is itself a child.”"
+              ],
+              "answer": 0,
+              "explain": "Whitman: “How could I answer the child? .... I do not know what it is any more than he.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What is the speaker's first guess about the grass?",
+              "options": [
+                "The beautiful uncut hair of graves",
+                "The flag of my disposition, out of hopeful green stuff woven",
+                "A scented gift and remembrancer",
+                "The produced babe of the vegetation"
+              ],
+              "answer": 1,
+              "explain": "His first guess is “I guess it must be the flag of my disposition, out of hopeful green stuff woven.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What, according to the poem, does the smallest sprout show?",
+              "options": [
+                "That all things grow",
+                "That the dead are forgotten",
+                "That the grass is a child",
+                "That there is really no death"
+              ],
+              "answer": 3,
+              "explain": "Whitman: “The smallest sprout shows there is really no death”."
+            },
+            {
+              "type": "fill",
+              "q": "Whitman: “The art of art, the glory of expression and the sunshine of the light of letters is ___.”",
+              "answers": [
+                "simplicity"
+              ],
+              "explain": "The Preface: “The art of art… is simplicity. Nothing is better than simplicity”."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "Christina Rossetti: the lady answers",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The women of the old love poems never got to reply. Rossetti imagines one who does.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Rossetti's preface"
+            },
+            {
+              "type": "quote",
+              "text": "Beatrice, immortalized by \"altissimo poeta ... cotanto amante;\" Laura, celebrated by a great though an inferior bard,--have alike paid the exceptional penalty of exceptional honor, and have come down to us resplendent with charms, but (at least, to my apprehension) scant of attractiveness.\n\nThese heroines of world-wide fame were preceded by a bevy of unnamed ladies \"donne innominate\" sung by a school of less conspicuous poets; and in that land and that period which gave simultaneous birth to Catholics, to Albigenses, and to Troubadours, one can imagine many a lady as sharing her lover's poetic aptitude, while the barrier between them might be one held sacred by both, yet not such as to render mutual love incompatible with mutual honor.\n\nHad such a lady spoken for herself, the portrait left us might have appeared more tender, if less dignified, than any drawn even by a devoted friend. Or had the Great Poetess of our own day and nation only been unhappy instead of happy, her circumstances would have invited her to bequeath to us, in lieu of the \"Portuguese Sonnets,\" an inimitable \"donna innominata\" drawn not from fancy but from feeling, and worthy to occupy a niche beside Beatrice and Laura.",
+              "cite": "Christina Rossetti, preface to “Monna Innominata: A Sonnet of Sonnets”, A Pageant and Other Poems (1881)"
+            },
+            {
+              "type": "h",
+              "text": "The first sonnet"
+            },
+            {
+              "type": "quote",
+              "text": "\"Lo di che han detto a' dolci amici addio.\"--Dante.\n\"Amor, con quanto sforzo oggi mi vinci!\"--Petrarca.\n\nCome back to me, who wait and watch for you:--\nOr come not yet, for it is over then,\nAnd long it is before you come again,\nSo far between my pleasures are and few.\nWhile, when you come not, what I do I do\nThinking \"Now when he comes,\" my sweetest \"when:\"\nFor one man is my world of all the men\nThis wide world holds; O love, my world is you.\nHowbeit, to meet you grows almost a pang\nBecause the pang of parting comes so soon;\nMy hope hangs waning, waxing, like a moon\nBetween the heavenly days on which we meet:\nAh me, but where are now the songs I sang\nWhen life was sweet because you called them sweet?",
+              "cite": "Christina Rossetti, “Monna Innominata”, sonnet 1 (1881)"
+            }
+          ],
+          "takeaways": [
+            "Had such a lady spoken for herself, the portrait left us might have appeared more tender, if less dignified, than any drawn even by a devoted friend.",
+            "This wide world holds; O love, my world is you.",
+            "Ah me, but where are now the songs I sang When life was sweet because you called them sweet?"
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which two celebrated heroines does Rossetti name at the start of her preface?",
+              "options": [
+                "Helen and Dido",
+                "Beatrice and Laura",
+                "Juliet and Ophelia",
+                "Laura and Lenore"
+              ],
+              "answer": 1,
+              "explain": "The preface opens with “Beatrice, immortalized by \"altissimo poeta ... cotanto amante;\" Laura, celebrated by a great though an inferior bard”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Rossetti say these heroines are, “to my apprehension”?",
+              "options": [
+                "Resplendent and attractive",
+                "Unnamed and forgotten",
+                "Scant of attractiveness",
+                "Tender and dignified"
+              ],
+              "answer": 2,
+              "explain": "She says they “have come down to us resplendent with charms, but (at least, to my apprehension) scant of attractiveness.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Rossetti call the bevy of ladies who came before them?",
+              "options": [
+                "“donne innominate”",
+                "Troubadours",
+                "Albigenses",
+                "Great Poetesses"
+              ],
+              "answer": 0,
+              "explain": "The preface: “These heroines of world-wide fame were preceded by a bevy of unnamed ladies \"donne innominate\"”."
+            },
+            {
+              "type": "fill",
+              "q": "Sonnet 1: “For one man is my world of all the men / This wide world holds; O love, my world is ___.”",
+              "answers": [
+                "you"
+              ],
+              "explain": "The sonnet reads: “For one man is my world of all the men / This wide world holds; O love, my world is you.”"
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "Emily Dickinson: is my verse alive?",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "In April 1862 a stranger mailed a well-known writer four poems and one question. Her letters, his memories, her poems.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The first letter"
+            },
+            {
+              "type": "quote",
+              "text": "Mr. Higginson,—Are you too deeply occupied to say if my verse is alive?\n\nThe mind is so near itself it cannot see distinctly, and I have none to ask.\n\nShould you think it breathed, and had you the leisure to tell me, I should feel quick gratitude.\n\nIf I make the mistake, that you dared to tell me would give me sincerer honor toward you.\n\nI inclose my name, asking you, if you please, sir, to tell me what is true?\n\nThat you will not betray me it is needless to ask, since honor is its own pawn.",
+              "cite": "Emily Dickinson, first letter to Thomas Wentworth Higginson (April 1862), as printed in Higginson, “Emily Dickinson's Letters”, The Atlantic Monthly (October 1891)"
+            },
+            {
+              "type": "h",
+              "text": "Higginson describes it"
+            },
+            {
+              "type": "quote",
+              "text": "The letter was postmarked \"Amherst,\" and it was in a handwriting so peculiar that it seemed as if the writer might have taken her first lessons by studying the famous fossil bird-tracks in the museum of that college town. Yet it was not in the slightest degree illiterate, but cultivated, quaint, and wholly unique. Of punctuation there was little; she used chiefly dashes, and it has been thought better, in printing these letters, as with her poems, to give them the benefit in this respect of the ordinary usages; and so with her habit as to capitalization, as the printers call it, in which she followed the Old English and present German method of thus distinguishing every noun substantive. But the most curious thing about the letter was the total absence of a signature. It proved, however, that she had written her name on a card, and put it under the shelter of a smaller envelope inclosed in the larger; and even this name was written—as if the shy writer wished to recede as far as possible from view—in pencil, not in ink. The name was Emily Dickinson.",
+              "cite": "Thomas Wentworth Higginson, “Emily Dickinson's Letters”, The Atlantic Monthly (October 1891)"
+            },
+            {
+              "type": "h",
+              "text": "The second letter"
+            },
+            {
+              "type": "quote",
+              "text": "Mr. Higginson,—Your kindness claimed earlier gratitude, but I was ill, and write to-day from my pillow.\n\nThank you for the surgery; it was not so painful as I supposed. I bring you others, as you ask, though they might not differ. While my thought is undressed, I can make the distinction; but when I put them in the gown, they look alike and numb.\n\nYou asked how old I was? I made no verse, but one or two, until this winter, sir.\n\nI had a terror since September, I could tell to none; and so I sing, as the boy does of the burying ground, because I am afraid.\n\nYou inquire my books. For poets, I have Keats, and Mr. and Mrs. Browning. For prose, Mr. Ruskin, Sir Thomas Browne, and the Revelations. I went to school, but in your manner of the phrase had no education. When a little girl, I had a friend who taught me Immortality; but venturing too near, himself, he never returned. Soon after my tutor died, and for several years my lexicon was my only companion. Then I found one more, but he was not contented I be his scholar, so he left the land.\n\nYou ask of my companions. Hills, sir, and the sundown, and a dog large as myself, that my father bought me. They are better than beings because they know, but do not tell; and the noise in the pool at noon excels my piano.\n\n[...]\n\nBut I fear my story fatigues you. I would like to learn. Could you tell me how to grow, or is it unconveyed, like melody or witchcraft?",
+              "cite": "Emily Dickinson, second letter to Thomas Wentworth Higginson (1862), as printed in The Atlantic Monthly (October 1891)"
+            },
+            {
+              "type": "h",
+              "text": "What poetry felt like to her"
+            },
+            {
+              "type": "quote",
+              "text": "Or this crowning extravaganza: \"If I read a book and it makes my whole body so cold no fire can ever warm me, I know that is poetry. If I feel physically as if the top of my head were taken off, I know that is poetry. These are the only ways I know it. Is there any other way?\"",
+              "cite": "Thomas Wentworth Higginson, recalling her conversation, “Emily Dickinson's Letters”, The Atlantic Monthly (October 1891)"
+            },
+            {
+              "type": "h",
+              "text": "Three poems"
+            },
+            {
+              "type": "quote",
+              "text": "This is my letter to the world,\nThat never wrote to me, --\nThe simple news that Nature told,\nWith tender majesty.\n\nHer message is committed\nTo hands I cannot see;\nFor love of her, sweet countrymen,\nJudge tenderly of me!",
+              "cite": "Emily Dickinson, “This is my letter to the world”, Poems (1890)"
+            },
+            {
+              "type": "quote",
+              "text": "I'm nobody!  Who are you?\nAre you nobody, too?\nThen there 's a pair of us -- don't tell!\nThey 'd banish us, you know.\n\nHow dreary to be somebody!\nHow public, like a frog\nTo tell your name the livelong day\nTo an admiring bog!",
+              "cite": "Emily Dickinson, “I'm nobody! Who are you?”, Poems: Second Series (1891)"
+            },
+            {
+              "type": "quote",
+              "text": "Because I could not stop for Death,\nHe kindly stopped for me;\nThe carriage held but just ourselves\nAnd Immortality.\n\nWe slowly drove, he knew no haste,\nAnd I had put away\nMy labor, and my leisure too,\nFor his civility.\n\nWe passed the school where children played,\nTheir lessons scarcely done;\nWe passed the fields of gazing grain,\nWe passed the setting sun.\n\nWe paused before a house that seemed\nA swelling of the ground;\nThe roof was scarcely visible,\nThe cornice but a mound.\n\nSince then 't is centuries; but each\nFeels shorter than the day\nI first surmised the horses' heads\nWere toward eternity.",
+              "cite": "Emily Dickinson, “Because I could not stop for Death” (printed as “The Chariot”), Poems (1890)"
+            },
+            {
+              "type": "h",
+              "text": "Higginson's preface to her poems"
+            },
+            {
+              "type": "quote",
+              "text": "In many cases these verses will seem to the reader like poetry torn up by the roots, with rain and dew and earth still clinging to them, giving a freshness and a fragrance not otherwise to be conveyed. In other cases, as in the few poems of shipwreck or of mental conflict, we can only wonder at the gift of vivid imagination by which this recluse woman can delineate, by a few touches, the very crises of physical or mental struggle. And sometimes again we catch glimpses of a lyric strain, sustained perhaps but for a line or two at a time, and making the reader regret its sudden cessation. But the main quality of these poems is that of extraordinary grasp and insight, uttered with an uneven vigor sometimes exasperating, seemingly wayward, but really unsought and inevitable. After all, when a thought takes one's breath away, a lesson on grammar seems an impertinence.",
+              "cite": "Thomas Wentworth Higginson, Preface to Poems by Emily Dickinson (1890)"
+            }
+          ],
+          "takeaways": [
+            "Mr. Higginson,—Are you too deeply occupied to say if my verse is alive?",
+            "If I feel physically as if the top of my head were taken off, I know that is poetry.",
+            "Because I could not stop for Death, He kindly stopped for me;",
+            "After all, when a thought takes one's breath away, a lesson on grammar seems an impertinence."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does Dickinson ask Higginson in her first letter?",
+              "options": [
+                "To publish her poems",
+                "If my verse is alive",
+                "To visit her in Amherst",
+                "Which poets to read"
+              ],
+              "answer": 1,
+              "explain": "The letter opens: “Mr. Higginson,—Are you too deeply occupied to say if my verse is alive?”"
+            },
+            {
+              "type": "mcq",
+              "q": "What, says Higginson, was “the most curious thing about the letter”?",
+              "options": [
+                "The handwriting",
+                "The postmark",
+                "The total absence of a signature",
+                "The four poems"
+              ],
+              "answer": 2,
+              "explain": "Higginson: “But the most curious thing about the letter was the total absence of a signature.” Her name was on a card, “in pencil, not in ink.”"
+            },
+            {
+              "type": "mcq",
+              "q": "When Higginson asks about her companions, what does she name?",
+              "options": [
+                "Keats, and Mr. and Mrs. Browning",
+                "Her brother and sister",
+                "Two editors of journals",
+                "Hills, sir, and the sundown, and a dog large as myself"
+              ],
+              "answer": 3,
+              "explain": "She writes: “You ask of my companions. Hills, sir, and the sundown, and a dog large as myself, that my father bought me.”"
+            },
+            {
+              "type": "mcq",
+              "q": "How did she know a book was poetry, by the account Higginson gives?",
+              "options": [
+                "If it makes my whole body so cold no fire can ever warm me",
+                "If it rhymes and scans",
+                "If Higginson approves it",
+                "If it is printed in the Atlantic"
+              ],
+              "answer": 0,
+              "explain": "Higginson reports: “If I read a book and it makes my whole body so cold no fire can ever warm me, I know that is poetry. If I feel physically as if the top of my head were taken off, I know that is poetry.”"
+            },
+            {
+              "type": "fill",
+              "q": "“I'm nobody! Who are ___?”",
+              "answers": [
+                "you"
+              ],
+              "explain": "The poem opens: “I'm nobody! Who are you? / Are you nobody, too?”"
+            },
+            {
+              "type": "mcq",
+              "q": "In “Because I could not stop for Death”, who else rides in the carriage?",
+              "options": [
+                "Immortality",
+                "The children at school",
+                "The setting sun",
+                "Her labor and her leisure"
+              ],
+              "answer": 0,
+              "explain": "The first stanza: “The carriage held but just ourselves / And Immortality.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Higginson says her verses will often seem like poetry…",
+              "options": [
+                "written for the public",
+                "torn up by the roots, with rain and dew and earth still clinging to them",
+                "corrected by a strict grammarian",
+                "set in a polished, regular frame"
+              ],
+              "answer": 1,
+              "explain": "Higginson: “these verses will seem to the reader like poetry torn up by the roots, with rain and dew and earth still clinging to them”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "The bigger story",
+      "summary": "From the Lyrical Ballads to the trenches of 1918, and the oldest arguments for why poetry matters.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "1798: the real language of men",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Wordsworth and Coleridge explain the experiment of Lyrical Ballads, and Wordsworth's daffodils show where poems come from.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Wordsworth's experiment"
+            },
+            {
+              "type": "quote",
+              "text": "It was published, as an experiment which, I hoped, might be of some use to ascertain, how far, by fitting to metrical arrangement a selection of the real language of men in a state of vivid sensation, that sort of pleasure and that quantity of pleasure may be imparted, which a Poet may rationally endeavour to impart.\n\n[...]\n\nFor all good poetry is the spontaneous overflow of powerful feelings; but though this be true, Poems to which any value can be attached, were never produced on any variety of subjects but by a man who being possessed of more than usual organic sensibility had also thought long and deeply.\n\n[...]\n\nI have said that Poetry is the spontaneous overflow of powerful feelings: it takes its origin from emotion recollected in tranquillity: the emotion is contemplated till by a species of reaction the tranquillity gradually disappears, and an emotion, similar to that which was before the subject of contemplation, is gradually produced, and does itself actually exist in the mind.",
+              "cite": "William Wordsworth, Preface to Lyrical Ballads (1800)"
+            },
+            {
+              "type": "h",
+              "text": "Coleridge's half of the plan"
+            },
+            {
+              "type": "quote",
+              "text": "In this idea originated the plan of the LYRICAL BALLADS; in which it was agreed, that my endeavours should be directed to persons and characters supernatural, or at least romantic; yet so as to transfer from our inward nature a human interest and a semblance of truth sufficient to procure for these shadows of imagination that willing suspension of disbelief for the moment, which constitutes poetic faith.",
+              "cite": "Samuel Taylor Coleridge, Biographia Literaria, chapter XIV (1817)"
+            },
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "I wandered lonely as a Cloud\nThat floats on high o'er Vales and Hills,\nWhen all at once I saw a crowd\nA host of dancing Daffodills;\nAlong the Lake, beneath the trees,\nTen thousand dancing in the breeze.\n\nThe waves beside them danced, but they\nOutdid the sparkling waves in glee:—\nA Poet could not but be gay\nIn such a laughing company:\nI gaz'd—and gaz'd—but little thought\nWhat wealth the shew to me had brought:\n\nFor oft when on my couch I lie\nIn vacant or in pensive mood,\nThey flash upon that inward eye\nWhich is the bliss of solitude,\nAnd then my heart with pleasure fills,\nAnd dances with the Daffodils.",
+              "cite": "William Wordsworth, “I wandered lonely as a Cloud”, Poems, in Two Volumes (1807)"
+            }
+          ],
+          "takeaways": [
+            "For all good poetry is the spontaneous overflow of powerful feelings; but though this be true, Poems to which any value can be attached, were never produced on any variety of subjects but by a man who being possessed of more than usual organic sensibility had also thought long and deeply.",
+            "They flash upon that inward eye Which is the bliss of solitude,"
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Wordsworth calls the poems an experiment in fitting to metrical arrangement…",
+              "options": [
+                "the language of the ancient poets",
+                "a selection of the real language of men in a state of vivid sensation",
+                "the speech of supernatural characters",
+                "the rules of rhyme"
+              ],
+              "answer": 1,
+              "explain": "Wordsworth: “by fitting to metrical arrangement a selection of the real language of men in a state of vivid sensation”."
+            },
+            {
+              "type": "fill",
+              "q": "Wordsworth: poetry “takes its origin from emotion recollected in ___”.",
+              "answers": [
+                "tranquillity",
+                "tranquility"
+              ],
+              "explain": "Wordsworth: “it takes its origin from emotion recollected in tranquillity”."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Coleridge's own share of the plan deal with?",
+              "options": [
+                "Incidents from common life",
+                "Persons and characters supernatural, or at least romantic",
+                "Political subjects",
+                "Translations of old ballads"
+              ],
+              "answer": 1,
+              "explain": "Coleridge: “my endeavours should be directed to persons and characters supernatural, or at least romantic”, to win “that willing suspension of disbelief for the moment, which constitutes poetic faith.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In the poem, where do the daffodils “flash” afterwards?",
+              "options": [
+                "Upon the sparkling waves",
+                "Along the Lake",
+                "Upon that inward eye",
+                "In the breeze"
+              ],
+              "answer": 2,
+              "explain": "Wordsworth: “They flash upon that inward eye / Which is the bliss of solitude”."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "The Victorians: the Sea of Faith",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Arnold hears the tide withdraw at Dover, then predicts what poetry will have to do for us.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The poem"
+            },
+            {
+              "type": "quote",
+              "text": "The sea is calm to-night.\nThe tide is full, the moon lies fair\nUpon the straits;--on the French coast the light\nGleams and is gone; the cliffs of England stand,\nGlimmering and vast, out in the tranquil bay.\nCome to the window, sweet is the night-air!\nOnly, from the long line of spray\nWhere the sea meets the moon-blanch'd land,\nListen! you hear the grating roar\nOf pebbles which the waves draw back, and fling,\nAt their return, up the high strand,\nBegin, and cease, and then again begin,\nWith tremulous cadence slow, and bring\nThe eternal note of sadness in.\n\nSophocles long ago\nHeard it on the AEgaean, and it brought\nInto his mind the turbid ebb and flow\nOf human misery; we\nFind also in the sound a thought,\nHearing it by this distant northern sea.\n\nThe Sea of Faith\nWas once, too, at the full, and round earth's shore\nLay like the folds of a bright girdle furl'd.\nBut now I only hear\nIts melancholy, long, withdrawing roar,\nRetreating, to the breath\nOf the night-wind, down the vast edges drear\nAnd naked shingles of the world.\n\nAh, love, let us be true\nTo one another! for the world, which seems\nTo lie before us like a land of dreams,\nSo various, so beautiful, so new,\nHath really neither joy, nor love, nor light,\nNor certitude, nor peace, nor help for pain;\nAnd we are here as on a darkling plain\nSwept with confused alarms of struggle and flight,\nWhere ignorant armies clash by night.",
+              "cite": "Matthew Arnold, “Dover Beach”, New Poems (1867)"
+            },
+            {
+              "type": "h",
+              "text": "Arnold on poetry's future"
+            },
+            {
+              "type": "quote",
+              "text": "We should conceive of poetry worthily, and more highly than it has been the custom to conceive of it. We should conceive of it as capable of higher uses, and called to higher destinies, than those which in general men have assigned to it hitherto. More and more mankind will discover that we have to turn to poetry to interpret life for us, to console us, to sustain us. Without poetry, our science will appear incomplete; and most of what now passes with us for religion and philosophy will be replaced by poetry.",
+              "cite": "Matthew Arnold, “The Study of Poetry” (1880)"
+            }
+          ],
+          "takeaways": [
+            "The Sea of Faith Was once, too, at the full, and round earth's shore Lay like the folds of a bright girdle furl'd.",
+            "Ah, love, let us be true To one another!",
+            "More and more mankind will discover that we have to turn to poetry to interpret life for us, to console us, to sustain us."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Who, in “Dover Beach”, heard the same sound “long ago … on the AEgaean”?",
+              "options": [
+                "Homer",
+                "Sophocles",
+                "The French coast guards",
+                "The poet's love"
+              ],
+              "answer": 1,
+              "explain": "Arnold: “Sophocles long ago / Heard it on the AEgaean, and it brought / Into his mind the turbid ebb and flow / Of human misery”."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Arnold say “Was once, too, at the full”?",
+              "options": [
+                "The tide",
+                "The moon",
+                "The Sea of Faith",
+                "The night-air"
+              ],
+              "answer": 2,
+              "explain": "Arnold: “The Sea of Faith / Was once, too, at the full”; now he hears “Its melancholy, long, withdrawing roar”."
+            },
+            {
+              "type": "fill",
+              "q": "Arnold: “we have to turn to ___ to interpret life for us, to console us, to sustain us.”",
+              "answers": [
+                "poetry"
+              ],
+              "explain": "“The Study of Poetry”: “More and more mankind will discover that we have to turn to poetry to interpret life for us, to console us, to sustain us.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Where, at the end of the poem, do “ignorant armies clash”?",
+              "options": [
+                "By night",
+                "At dawn",
+                "On the high strand",
+                "In the land of dreams"
+              ],
+              "answer": 0,
+              "explain": "The poem ends: “And we are here as on a darkling plain / … / Where ignorant armies clash by night.”"
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "1918: the pity of war",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Wilfred Owen's unfinished preface, and two of the poems it was written for.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Owen's preface"
+            },
+            {
+              "type": "quote",
+              "text": "This book is not about heroes. English Poetry is not yet fit to speak of them. Nor is it about deeds or lands, nor anything about glory, honour, dominion or power,\n\nexcept War.\nAbove all, this book is not concerned with Poetry.\nThe subject of it is War, and the pity of War.\nThe Poetry is in the pity.\nYet these elegies are not to this generation,\nThis is in no sense consolatory.\n\nThey may be to the next.\nAll the poet can do to-day is to warn.\nThat is why the true Poets must be truthful.\nIf I thought the letter of this book would last, I might have used proper names; but if the spirit of it survives Prussia,--my ambition and those names will be content; for they will have achieved themselves fresher fields than Flanders.",
+              "cite": "Wilfred Owen, Preface, found unfinished among his papers, Poems (1920)"
+            },
+            {
+              "type": "h",
+              "text": "Anthem for Doomed Youth"
+            },
+            {
+              "type": "quote",
+              "text": "What passing-bells for these who die as cattle?\nOnly the monstrous anger of the guns.\nOnly the stuttering rifles' rapid rattle\nCan patter out their hasty orisons.\nNo mockeries for them; no prayers nor bells,\nNor any voice of mourning save the choirs,--\nThe shrill, demented choirs of wailing shells;\nAnd bugles calling for them from sad shires.\n\nWhat candles may be held to speed them all?\nNot in the hands of boys, but in their eyes\nShall shine the holy glimmers of goodbyes.\nThe pallor of girls' brows shall be their pall;\nTheir flowers the tenderness of patient minds,\nAnd each slow dusk a drawing-down of blinds.",
+              "cite": "Wilfred Owen, “Anthem for Doomed Youth”, Poems (1920)"
+            },
+            {
+              "type": "h",
+              "text": "Futility"
+            },
+            {
+              "type": "quote",
+              "text": "Move him into the sun--\nGently its touch awoke him once,\nAt home, whispering of fields unsown.\nAlways it woke him, even in France,\nUntil this morning and this snow.\nIf anything might rouse him now\nThe kind old sun will know.\n\nThink how it wakes the seeds--\nWoke, once, the clays of a cold star.\nAre limbs so dear-achieved, are sides\nFull-nerved,--still warm,--too hard to stir?\nWas it for this the clay grew tall?\n--O what made fatuous sunbeams toil\nTo break earth's sleep at all?",
+              "cite": "Wilfred Owen, “Futility”, Poems (1920)"
+            }
+          ],
+          "takeaways": [
+            "The subject of it is War, and the pity of War.",
+            "The Poetry is in the pity.",
+            "All the poet can do to-day is to warn."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Owen: “The Poetry is in the ___.”",
+              "answers": [
+                "pity"
+              ],
+              "explain": "The Preface: “The subject of it is War, and the pity of War. / The Poetry is in the pity.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What, says Owen, is all the poet can do to-day?",
+              "options": [
+                "To console",
+                "To warn",
+                "To praise heroes",
+                "To use proper names"
+              ],
+              "answer": 1,
+              "explain": "Owen: “All the poet can do to-day is to warn. / That is why the true Poets must be truthful.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In “Anthem for Doomed Youth”, what are the only passing-bells for those “who die as cattle”?",
+              "options": [
+                "The bugles from sad shires",
+                "The choirs of wailing shells",
+                "The prayers of boys",
+                "The monstrous anger of the guns"
+              ],
+              "answer": 3,
+              "explain": "Owen: “What passing-bells for these who die as cattle? / Only the monstrous anger of the guns.”"
+            },
+            {
+              "type": "mcq",
+              "q": "In “Futility”, what does the speaker ask to have done first?",
+              "options": [
+                "Move him into the sun",
+                "Call his mother",
+                "Bury him in France",
+                "Wake him with a bugle"
+              ],
+              "answer": 0,
+              "explain": "The poem opens: “Move him into the sun-- / Gently its touch awoke him once”."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Your reading kit",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Emerson on creative reading, and Arnold's trick of carrying great lines as touchstones.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Emerson on reading well"
+            },
+            {
+              "type": "quote",
+              "text": "One must be an inventor to read well. As the proverb says, “He that would bring home the wealth of the Indies, must carry out the wealth of the Indies.” There is then creative reading as well as creative writing. When the mind is braced by labor and invention, the page of whatever book we read becomes luminous with manifold allusion. Every sentence is doubly significant, and the sense of our author is as broad as the world. We then see, what is always true, that, as the seer’s hour of vision is short and rare among heavy days and months, so is its record, perchance, the least part of his volume. The discerning will read, in his Plato or Shakspeare, only that least part,--only the authentic utterances of the oracle;--all the rest he rejects, were it never so many times Plato’s and Shakspeare’s.",
+              "cite": "Ralph Waldo Emerson, “The American Scholar” (1837)"
+            },
+            {
+              "type": "h",
+              "text": "Arnold's touchstones"
+            },
+            {
+              "type": "quote",
+              "text": "Indeed there can be no more useful help for discovering what poetry belongs to the class of the truly excellent, and can therefore do us most good, than to have always in one’s mind lines and expressions of the great masters, and to apply them as a touchstone to other poetry. Of course we are not to require this other poetry to resemble them; it may be very dissimilar. But if we have any tact we shall find them, when we have lodged them well in our minds, an infallible touchstone for detecting the presence or absence of high poetic quality, and also the degree of this quality, in all other poetry which we may place beside them. Short passages, even single lines, will serve our turn quite sufficiently.\n\n[...]\n\nTake of Shakespeare a line or two of Henry the Fourth’s expostulation with sleep—\n\n“Wilt thou upon the high and giddy mast\nSeal up the ship-boy’s eyes, and rock his brains\nIn cradle of the rude imperious surge....”\n\nand take, as well, Hamlet’s dying request to Horatio—\n\n“If thou didst ever hold me in thy heart,\nAbsent thee from felicity awhile,\nAnd in this harsh world draw thy breath in pain\nTo tell my story....”",
+              "cite": "Matthew Arnold, “The Study of Poetry” (1880)"
+            }
+          ],
+          "takeaways": [
+            "One must be an inventor to read well.",
+            "There is then creative reading as well as creative writing.",
+            "Short passages, even single lines, will serve our turn quite sufficiently."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What, says Emerson, must one be to read well?",
+              "options": [
+                "A scholar",
+                "A poet",
+                "An inventor",
+                "Patient"
+              ],
+              "answer": 2,
+              "explain": "Emerson: “One must be an inventor to read well.”"
+            },
+            {
+              "type": "fill",
+              "q": "Emerson: “There is then creative reading as well as creative ___.”",
+              "answers": [
+                "writing"
+              ],
+              "explain": "Emerson: “There is then creative reading as well as creative writing.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What does Arnold suggest we keep “always in one's mind” and apply as a touchstone?",
+              "options": [
+                "Lines and expressions of the great masters",
+                "A list of rules of metre",
+                "The opinions of critics",
+                "The lives of the poets"
+              ],
+              "answer": 0,
+              "explain": "Arnold: “to have always in one's mind lines and expressions of the great masters, and to apply them as a touchstone to other poetry.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Which Shakespeare passage does Arnold offer as a touchstone?",
+              "options": [
+                "“To be, or not to be”",
+                "Hamlet's dying request to Horatio",
+                "Lear on the heath",
+                "Romeo at the balcony"
+              ],
+              "answer": 1,
+              "explain": "Arnold: “take, as well, Hamlet's dying request to Horatio— “If thou didst ever hold me in thy heart, / Absent thee from felicity awhile…”"
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "Two defences of poetry",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "Around 1580 Sidney defended poetry with wit; in 1821 Shelley made the case again, with fire. Both in their own words.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Sidney: the poet's golden world"
+            },
+            {
+              "type": "quote",
+              "text": "Only the poet, disdaining to be tied to any such subjection, lifted up with the vigour of his own invention, doth grow, in effect, into another nature; in making things either better than nature bringeth forth, or quite anew; forms such as never were in nature, as the heroes, demi-gods, Cyclops, chimeras, furies, and such like; so as he goeth hand in hand with Nature, not enclosed within the narrow warrant of her gifts, but freely ranging within the zodiac of his own wit. Nature never set forth the earth in so rich tapestry as divers poets have done; neither with so pleasant rivers, fruitful trees, sweet-smelling flowers, nor whatsoever else may make the too-much-loved earth more lovely; her world is brazen, the poets only deliver a golden.",
+              "cite": "Sir Philip Sidney, A Defence of Poesie (written c. 1580, published 1595)"
+            },
+            {
+              "type": "h",
+              "text": "Sidney: a tale that holds children from play"
+            },
+            {
+              "type": "quote",
+              "text": "Now, therein, of all sciences (I speak still of human and according to the human conceit), is our poet the monarch. For he doth not only show the way, but giveth so sweet a prospect into the way, as will entice any man to enter into it; nay, he doth, as if your journey should lie through a fair vineyard, at the very first give you a cluster of grapes, that full of that taste you may long to pass farther. He beginneth not with obscure definitions, which must blur the margin with interpretations, and load the memory with doubtfulness, but he cometh to you with words set in delightful proportion, either accompanied with, or prepared for, the well-enchanting skill of music; and with a tale, forsooth, he cometh unto you with a tale which holdeth children from play, and old men from the chimney-corner; and, pretending no more, doth intend the winning of the mind from wickedness to virtue; even as the child is often brought to take most wholesome things, by hiding them in such other as have a pleasant taste; which, if one should begin to tell them the nature of the aloes or rhubarbarum they should receive, would sooner take their physic at their ears than at their mouth; so it is in men (most of them are childish in the best things, till they be cradled in their graves); glad they will be to hear the tales of Hercules, Achilles, Cyrus, Æneas; and hearing them, must needs hear the right description of wisdom, valour, and justice; which, if they had been barely (that is to say, philosophically) set out, they would swear they be brought to school again.",
+              "cite": "Sir Philip Sidney, A Defence of Poesie (written c. 1580, published 1595)"
+            },
+            {
+              "type": "h",
+              "text": "Sidney's blessing and curse"
+            },
+            {
+              "type": "quote",
+              "text": "Thus doing, your names shall flourish in the printers’ shops: thus doing, you shall be of kin to many a poetical preface: thus doing, you shall be most fair, most rich, most wise, most all: you shall dwell upon superlatives: thus doing, though you be “Libertino patre natus,” you shall suddenly grow “Herculea proles,”\n\n“Si quid mea Carmina possunt:”\n\nthus doing, your soul shall be placed with Dante’s Beatrix, or Virgil’s Anchisis.\n\nBut if (fie of such a but!) you be born so near the dull-making cataract of Nilus, that you cannot hear the planet-like music of poetry; if you have so earth-creeping a mind, that it cannot lift itself up to look to the sky of poetry, or rather, by a certain rustical disdain, will become such a Mome, as to be a Momus of poetry; then, though I will not wish unto you the ass’s ears of Midas, nor to be driven by a poet’s verses, as Bubonax was, to hang himself; nor to be rhymed to death, as is said to be done in Ireland; yet thus much curse I must send you in the behalf of all poets; that while you live, you live in love, and never get favour, for lacking skill of a sonnet; and when you die, your memory die from the earth for want of an epitaph.",
+              "cite": "Sir Philip Sidney, A Defence of Poesie (written c. 1580, published 1595)"
+            },
+            {
+              "type": "h",
+              "text": "Shelley: the best and happiest moments"
+            },
+            {
+              "type": "quote",
+              "text": "Poetry is the record of the best and happiest moments of the happiest and best minds. We are aware of evanescent visitations of thought and feeling sometimes associated with place or person, sometimes regarding our own mind alone, and always arising unforeseen and departing unbidden, but elevating and delightful beyond all expression; so that even in the desire and regret they leave, there cannot but be pleasure, participating as it does in the nature of its object. It is as it were the interpenetration of a diviner nature through our own; but its footsteps are like those of a wind over the sea, which the coming calm erases, and whose traces remain only, as on the wrinkled sand which paves it. These and corresponding conditions of being are experienced principally by those of the most delicate sensibility and the most enlarged imagination; and the state of mind produced by them is at war with every base desire. The enthusiasm of virtue, love, patriotism, and friendship, is essentially linked with such emotions; and whilst they last, self appears as what it is, an atom to a universe. Poets are not only subject to these experiences as spirits of the most refined organization, but they can colour all that they combine with the evanescent hues of this ethereal world; a word, a trait in the representation of a scene or a passion, will touch the enchanted chord, and reanimate, in those who have ever experienced these emotions, the sleeping, the cold, the buried image of the past.",
+              "cite": "Percy Bysshe Shelley, A Defence of Poetry (written 1821, published 1840)"
+            },
+            {
+              "type": "h",
+              "text": "Shelley: the unacknowledged legislators"
+            },
+            {
+              "type": "quote",
+              "text": "It is impossible to read the compositions of the most celebrated writers of the present day without being startled with the electric life which burns within their words. They measure the circumference and sound the depths of human nature with a comprehensive and all-penetrating spirit, and they are themselves perhaps the most sincerely astonished at its manifestations; for it is less their spirit than the spirit of the age. Poets are the hierophants of an unapprehended inspiration; the mirrors of the gigantic shadows which futurity casts upon the present; the words which express what they understand not; the trumpets which sing to battle, and feel not what they inspire; the influence which is moved not, but moves. Poets are the unacknowledged legislators of the world.",
+              "cite": "Percy Bysshe Shelley, A Defence of Poetry (written 1821, published 1840)"
+            }
+          ],
+          "takeaways": [
+            "Nature never set forth the earth in so rich tapestry as divers poets have done; neither with so pleasant rivers, fruitful trees, sweet-smelling flowers, nor whatsoever else may make the too-much-loved earth more lovely; her world is brazen, the poets only deliver a golden.",
+            "Poetry is the record of the best and happiest moments of the happiest and best minds.",
+            "Poets are the unacknowledged legislators of the world."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Sidney: Nature's world is brazen. What do the poets deliver?",
+              "options": [
+                "A silver one",
+                "An iron one",
+                "A golden one",
+                "A marble one"
+              ],
+              "answer": 2,
+              "explain": "Sidney: “her world is brazen, the poets only deliver a golden.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Sidney's poet comes with a tale which holdeth children from play, and old men from…",
+              "options": [
+                "the chimney-corner",
+                "the tavern",
+                "their prayers",
+                "the market"
+              ],
+              "answer": 0,
+              "explain": "Sidney: “he cometh unto you with a tale which holdeth children from play, and old men from the chimney-corner”."
+            },
+            {
+              "type": "mcq",
+              "q": "If your journey lay through a fair vineyard, what would Sidney's poet give you at the very first?",
+              "options": [
+                "A map of the way",
+                "A cluster of grapes",
+                "A cup of wine",
+                "A song"
+              ],
+              "answer": 1,
+              "explain": "Sidney: “as if your journey should lie through a fair vineyard, at the very first give you a cluster of grapes, that full of that taste you may long to pass farther.”"
+            },
+            {
+              "type": "mcq",
+              "q": "What curse does Sidney actually send to those who cannot hear “the planet-like music of poetry”?",
+              "options": [
+                "The ass's ears of Midas",
+                "To be rhymed to death",
+                "To be driven to hang himself",
+                "That when you die, your memory die from the earth for want of an epitaph"
+              ],
+              "answer": 3,
+              "explain": "Sidney says he will not wish them the ass's ears of Midas or to be rhymed to death; his curse is “that while you live, you live in love, and never get favour, for lacking skill of a sonnet; and when you die, your memory die from the earth for want of an epitaph.”"
+            },
+            {
+              "type": "mcq",
+              "q": "Shelley calls poetry the record of the best and happiest moments of…",
+              "options": [
+                "the happiest and best minds",
+                "the youngest nations",
+                "the ancient poets",
+                "the age of chivalry"
+              ],
+              "answer": 0,
+              "explain": "Shelley: “Poetry is the record of the best and happiest moments of the happiest and best minds.”"
+            },
+            {
+              "type": "fill",
+              "q": "Shelley: poets are “the mirrors of the gigantic ___ which futurity casts upon the present”.",
+              "answers": [
+                "shadows"
+              ],
+              "explain": "Shelley: “Poets are the hierophants of an unapprehended inspiration; the mirrors of the gigantic shadows which futurity casts upon the present”."
+            },
+            {
+              "type": "fill",
+              "q": "Shelley: “Poets are the unacknowledged ___ of the world.”",
+              "answers": [
+                "legislators"
+              ],
+              "explain": "The Defence ends: “Poets are the unacknowledged legislators of the world.”"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "author": "William Blake",
+      "work": "“The Tyger”, Songs of Innocence and of Experience (1826 copy)",
+      "year": "1794",
+      "url": "https://en.wikisource.org/w/index.php?title=Songs_of_Innocence_and_of_Experience_(1826)%2FSongs_of_Experience%2FThe_Tyger&action=render"
+    },
+    {
+      "author": "William Blake",
+      "work": "“London”, Songs of Innocence and of Experience (1826 copy)",
+      "year": "1794",
+      "url": "https://en.wikisource.org/w/index.php?title=Songs_of_Innocence_and_of_Experience_(1826)%2FSongs_of_Experience%2FLondon&action=render"
+    },
+    {
+      "author": "William Blake",
+      "work": "The Marriage of Heaven and Hell",
+      "year": "c. 1790–1793",
+      "url": "https://gutenberg.pglaf.org/cache/epub/45315/pg45315.txt"
+    },
+    {
+      "author": "Edgar Allan Poe",
+      "work": "“The Poetic Principle”, in The Works of Edgar Allan Poe, The Raven Edition",
+      "year": "1850",
+      "url": "https://gutenberg.pglaf.org/cache/epub/25525/pg25525.txt"
+    },
+    {
+      "author": "Edgar Allan Poe",
+      "work": "The Raven, and The Philosophy of Composition",
+      "year": "1845, 1846",
+      "url": "https://gutenberg.pglaf.org/cache/epub/55749/pg55749.txt"
+    },
+    {
+      "author": "Samuel Taylor Coleridge",
+      "work": "Specimens of the Table Talk of Samuel Taylor Coleridge",
+      "year": "1835",
+      "url": "https://gutenberg.pglaf.org/cache/epub/8489/pg8489.txt"
+    },
+    {
+      "author": "Samuel Taylor Coleridge",
+      "work": "“Metrical Feet: Lesson for a Boy”, The Complete Poetical Works",
+      "year": "1806",
+      "url": "https://gutenberg.pglaf.org/cache/epub/29090/pg29090.txt"
+    },
+    {
+      "author": "Samuel Taylor Coleridge",
+      "work": "Biographia Literaria",
+      "year": "1817",
+      "url": "https://gutenberg.pglaf.org/cache/epub/6081/pg6081.txt"
+    },
+    {
+      "author": "George Herbert",
+      "work": "“Easter Wings”, The Temple",
+      "year": "1633",
+      "url": "https://poetrydb.org/title/Easter%20Wings:abs"
+    },
+    {
+      "author": "Gerard Manley Hopkins",
+      "work": "Poems of Gerard Manley Hopkins (Author's Preface; “Pied Beauty”)",
+      "year": "1918",
+      "url": "https://gutenberg.pglaf.org/cache/epub/22403/pg22403.txt"
+    },
+    {
+      "author": "Percy Bysshe Shelley",
+      "work": "“Ozymandias”, The Complete Poetical Works (ed. Hutchinson)",
+      "year": "1818",
+      "url": "https://en.wikisource.org/w/index.php?title=The_Complete_Poetical_Works_of_Percy_Bysshe_Shelley_(ed._Hutchinson%2C_1914)%2FOzymandias&action=render"
+    },
+    {
+      "author": "Percy Bysshe Shelley",
+      "work": "A Defence of Poetry and Other Essays",
+      "year": "1840",
+      "url": "https://gutenberg.pglaf.org/cache/epub/5428/pg5428.txt"
+    },
+    {
+      "author": "Percy Bysshe Shelley",
+      "work": "“To ——” (“Music, when soft voices die”), The Complete Poetical Works (ed. Hutchinson)",
+      "year": "1824",
+      "url": "https://en.wikisource.org/w/index.php?title=The_Complete_Poetical_Works_of_Percy_Bysshe_Shelley_(ed._Hutchinson%2C_1914)%2FTo_%E2%80%94%E2%80%94._'Music%2C_when_soft_voices_die'&action=render"
+    },
+    {
+      "author": "Percy Bysshe Shelley",
+      "work": "“Ode to the West Wind”",
+      "year": "1820",
+      "url": "https://poetrydb.org/title/Ode%20to%20the%20West%20Wind:abs"
+    },
+    {
+      "author": "John Keats",
+      "work": "“On First Looking into Chapman's Homer”",
+      "year": "1816",
+      "url": "https://poetrydb.org/title/On%20First%20Looking%20into%20Chapman%27s%20Homer:abs"
+    },
+    {
+      "author": "John Keats",
+      "work": "“To Autumn”",
+      "year": "1820",
+      "url": "https://poetrydb.org/title/To%20Autumn:abs"
+    },
+    {
+      "author": "John Keats",
+      "work": "Keats: Poems Published in 1820 (“Ode on a Grecian Urn”)",
+      "year": "1820",
+      "url": "https://gutenberg.pglaf.org/cache/epub/23684/pg23684.txt"
+    },
+    {
+      "author": "John Keats",
+      "work": "Letters of John Keats to His Family and Friends (ed. Colvin)",
+      "year": "1817–1819",
+      "url": "https://gutenberg.pglaf.org/cache/epub/35698/pg35698.txt"
+    },
+    {
+      "author": "Dante Gabriel Rossetti",
+      "work": "The House of Life",
+      "year": "1881",
+      "url": "https://gutenberg.pglaf.org/cache/epub/3692/pg3692.txt"
+    },
+    {
+      "author": "William Wordsworth",
+      "work": "Prefatory Sonnet (“Nuns fret not”), Poems, in Two Volumes",
+      "year": "1807",
+      "url": "https://en.wikisource.org/w/index.php?title=Poems%2C_in_Two_Volumes_(Wordsworth%2C_1807)%2FVolume_1%2FPrefatory_Sonnet_('Nuns_fret_not_at_their_Convent's_narrow_room')&action=render"
+    },
+    {
+      "author": "William Wordsworth",
+      "work": "“I wandered lonely as a Cloud”, Poems, in Two Volumes",
+      "year": "1807",
+      "url": "https://en.wikisource.org/w/index.php?title=Poems%2C_in_Two_Volumes_(Wordsworth%2C_1807)%2FVolume_2%2F%22I_wandered_lonely_as_a_Cloud%22&action=render"
+    },
+    {
+      "author": "William Wordsworth",
+      "work": "Lyrical Ballads, with Other Poems, 1800, Volume 1 (Preface)",
+      "year": "1800",
+      "url": "https://gutenberg.pglaf.org/cache/epub/8905/pg8905.txt"
+    },
+    {
+      "author": "John Milton",
+      "work": "“The Verse”, Paradise Lost (1674)",
+      "year": "1668",
+      "url": "https://en.wikisource.org/w/index.php?title=Paradise_Lost_(1674)%2FThe_Verse&action=render"
+    },
+    {
+      "author": "Ralph Waldo Emerson",
+      "work": "“The Poet”, Essays: Second Series",
+      "year": "1844",
+      "url": "https://gutenberg.pglaf.org/cache/epub/2945/pg2945.txt"
+    },
+    {
+      "author": "Ralph Waldo Emerson",
+      "work": "“The American Scholar”, in Miscellanies",
+      "year": "1837",
+      "url": "https://gutenberg.pglaf.org/cache/epub/71683/pg71683.txt"
+    },
+    {
+      "author": "Emily Dickinson",
+      "work": "Poems by Emily Dickinson, Three Series, Complete (with T. W. Higginson's Preface)",
+      "year": "1890–1896",
+      "url": "https://gutenberg.pglaf.org/cache/epub/12242/pg12242.txt"
+    },
+    {
+      "author": "Emily Dickinson and Thomas Wentworth Higginson",
+      "work": "“Emily Dickinson's Letters”, The Atlantic Monthly, vol. 68, no. 408",
+      "year": "1891",
+      "url": "https://en.wikisource.org/w/index.php?title=The_Atlantic_Monthly%2FVolume_68%2FNumber_408%2FEmily_Dickinson's_Letters&action=render"
+    },
+    {
+      "author": "Walt Whitman",
+      "work": "Leaves of Grass (1855), Preface",
+      "year": "1855",
+      "url": "https://en.wikisource.org/w/index.php?title=Leaves_of_Grass_(1855)&action=render"
+    },
+    {
+      "author": "Walt Whitman",
+      "work": "Leaves of Grass (1855), “I celebrate myself”",
+      "year": "1855",
+      "url": "https://en.wikisource.org/w/index.php?title=Leaves_of_Grass_(1855)%2FI_celebrate_myself&action=render"
+    },
+    {
+      "author": "Christina Rossetti",
+      "work": "Poems (“Monna Innominata”)",
+      "year": "1881",
+      "url": "https://gutenberg.pglaf.org/cache/epub/19188/pg19188.txt"
+    },
+    {
+      "author": "Matthew Arnold",
+      "work": "Poetical Works of Matthew Arnold (“Dover Beach”)",
+      "year": "1867",
+      "url": "https://gutenberg.pglaf.org/cache/epub/27739/pg27739.txt"
+    },
+    {
+      "author": "Matthew Arnold",
+      "work": "Essays in Criticism (“The Study of Poetry”)",
+      "year": "1880",
+      "url": "https://gutenberg.pglaf.org/cache/epub/77244/pg77244.txt"
+    },
+    {
+      "author": "Wilfred Owen",
+      "work": "Poems",
+      "year": "1920",
+      "url": "https://gutenberg.pglaf.org/1/0/3/1034/1034-0.txt"
+    },
+    {
+      "author": "Sir Philip Sidney",
+      "work": "A Defence of Poesie and Poems",
+      "year": "1595",
+      "url": "https://gutenberg.pglaf.org/cache/epub/1962/pg1962.txt"
+    }
+  ]
+}
