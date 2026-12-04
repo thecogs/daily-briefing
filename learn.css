@@ -480,6 +480,7 @@ a.ln-hero:active { transform: scale(0.985); }
 .ln-qnext[hidden] { display: none; }
 .ln-qnext { display: flex; align-items: center; gap: 0.875rem; flex-wrap: wrap; margin-top: 1rem; scroll-margin-bottom: var(--chrome-bottom); scroll-margin-top: var(--chrome-top); }
 .ln-qnext .ln-btn svg { width: 1.125rem; height: 1.125rem; }
+.ln-ro { flex-basis: 100%; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--bad); }
 .ln-swipe-hint { font-size: 0.8125rem; color: var(--ink-soft); display: none; }
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) { .ln-swipe-hint { display: inline; } }
 @media (max-width: 30rem) { .ln-qnext .ln-btn { flex: 1; } }

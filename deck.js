@@ -303,17 +303,20 @@
       return JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
     } catch (e) { return null; }
   }
+  // Returns false when the save was refused because another tab writes (this one is read-only); what is stored
+  // is then put back on screen.
   function save() {
     var A = window.AppState;
     if (useAppState && A.canWrite && A.account && A.account() && !A.canWrite()) {
-      lastCanon = null; setTimeout(function () { onRemote(STATE_KEY); }, 0);   // read-only tab: put back what is stored
-      return;
+      lastCanon = null; setTimeout(function () { onRemote(STATE_KEY); }, 0);
+      return false;
     }
     lastCanon = canon(st);
     try {
       if (useAppState) window.AppState.set(STATE_KEY, JSON.parse(JSON.stringify(st)));
       else localStorage.setItem(LOCAL_KEY, JSON.stringify(st));
     } catch (e) { console.error("deck: could not save", e); }
+    return true;
   }
   function todayCounts(today) { var c = countsToday(st, today); return [today, c[0], c[1]]; }
   function rollDay(today) { myCounts(st, today); }
@@ -1006,10 +1009,20 @@
   function grade(g, velocity) {
     var cur = sess && sess.cur;
     if (!cur || !cur.answered || cur.leaving) return;
+    var item = cur.item, id = item.id, today = dayNum(), before = JSON.stringify(st);
+    var wasNew = applyGrade(st, id, g, today, item.kind);
+    if (!save()) {
+      // Not saved: another tab writes. The card stays, ungraded, until this tab writes again.
+      st = normalize(JSON.parse(before)); lastCanon = canon(st);
+      var note = cur.el.querySelector(".dk-ro");
+      if (!note) { note = document.createElement("p"); note.className = "dk-ro"; note.setAttribute("role", "status"); cur.el.querySelector(".dk-act").appendChild(note); }
+      note.textContent = "Not saved: Daily Briefing is open in another tab. Press “Use here”, then grade this word again.";
+      return;
+    }
+    var stale = cur.el.querySelector(".dk-ro");
+    if (stale) stale.remove();
     cur.leaving = true;
     stopSpeech();
-    var item = cur.item, id = item.id, today = dayNum();
-    var wasNew = applyGrade(st, id, g, today, item.kind);
     if (item.kind !== "again") {
       sess.done++;
       if (wasNew) sess.fresh++;
@@ -1022,7 +1035,6 @@
         sess.queue.splice(Math.min(sess.queue.length, sess.i + 1 + AGAIN_GAP), 0, { id: id, kind: "again" });
       }
     }
-    save();
     buzz(g === 1 ? [10, 40, 10] : 8);
     maybeTick(false);
     leave(cur, g === 1 ? -1 : 1, velocity || 0);
@@ -1262,9 +1274,14 @@
       say("“" + plain(dup.fr) + "” is already in your deck" + (r && r[3] ? " (suspended)." : "."), "no");
       return;
     }
-    var id = hashId("m|" + fr);
+    var id = hashId("m|" + fr), before = JSON.stringify(st);
     addHandCard(st, id, fr, en);
-    save();
+    if (!save()) {
+      // Not saved (this tab is not the one that writes): keep what was typed so it can be added again.
+      st = normalize(JSON.parse(before)); lastCanon = canon(st);
+      say("Not saved. Press “Use here” if Daily Briefing is open in another tab, then add it again.", "no");
+      return;
+    }
     rederive(true);
     form.reset();
     say("Added. It joins your next review.", "ok");

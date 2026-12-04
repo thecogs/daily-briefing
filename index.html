@@ -858,7 +858,7 @@
   })();
   function paintWriter() {
     var W = window.Writer;
-    readOnly = !!(W && W.account() && !W.isWriter());
+    readOnly = !!(W && W.account() && !W.isWriter() && !(W.blocked && W.blocked()));   // blocked: a storage problem (header)
     document.body.classList.toggle("is-readonly", readOnly);
     document.getElementById("readOnlyBar").hidden = !readOnly;
   }
@@ -915,16 +915,19 @@
     var d = daySync ? daySync.status() : { pending: 0, unsaved: daySync ? 0 : 1, failing: 0 };
     var a = window.AppState && AppState.status ? AppState.status() : { pending: 0, unsaved: 0, failing: 0 };
     var warn = document.getElementById("saveWarning"), sync = document.getElementById("syncStatus");
-    if (warn) warn.hidden = !(d.unsaved || a.unsaved);
+    if (warn) warn.hidden = !(d.unsaved || a.unsaved || (window.Writer && Writer.blocked && Writer.blocked()));
     if (!sync) return;
-    var pending = (d.connected || a.connected) && (d.pending || a.pending);
+    // Shown whenever either store has queued work; whether it is connected only changes the wording.
+    var pending = !!(d.pending || a.pending), connected = !!(d.connected || a.connected);
     var failing = Math.max(d.failing || 0, a.failing || 0), why = (d.failing >= a.failing ? d.reason : a.reason) || d.reason || a.reason;
     sync.hidden = !pending;
     if (!pending) return;
-    var bad = failing >= 3;
+    var bad = connected && failing >= 3;
     sync.classList.toggle("is-warn", bad);
-    sync.textContent = bad ? "Not synced: " + (SYNC_REASONS[why] || "will retry") : "Saved on this device · sync pending";
-    sync.title = bad ? "Your changes are kept on this device and will be sent when this is resolved." : "Your latest changes are on this device and will be confirmed by the server shortly.";
+    sync.textContent = bad ? "Not synced: " + (SYNC_REASONS[why] || "will retry") : connected ? "Saved on this device · sync pending" : "Saved on this device · not synced yet";
+    sync.title = bad ? "Your changes are kept on this device and will be sent when this is resolved."
+      : connected ? "Your latest changes are on this device and will be confirmed by the server shortly."
+      : "Your changes are kept on this device and will be sent once you’re online and signed in.";
   }
   setInterval(paintStatus, 5000);
   var fifteen = null;   // "Today's 15 minutes", set up in startApp
@@ -1630,7 +1633,8 @@
           var tick = !todayState.french;
           todayState._story = { id: s.id, s: score, t: total, at: Date.now() };
           if (tick) todayState.french = true;
-          persistDay(key);
+          // Refused because another tab writes: the quiz keeps its result for another try ("Use here" first).
+          if (persistDay(key) === false && window.Writer && !Writer.isWriter()) return false;
           paintCTA(true);
           storySlots.forEach(function (other) { if (other !== slot && other.isConnected) renderStory(other, s); });
           try { quizEl.scrollIntoView({ block: "nearest", behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); } catch (e) {}

@@ -330,8 +330,10 @@
     try { var r = JSON.parse(localStorage.getItem(recentKey())); return r && typeof r === "object" && !Array.isArray(r) ? r : {}; } catch (e) { return {}; }
   }
   function touch(id) {
-    if (window.Writer && !window.Writer.isWriter()) return;   // a read-only tab (another tab writes) stores nothing
-    try { var r = recent(); r[id] = Date.now(); localStorage.setItem(recentKey(), JSON.stringify(r)); } catch (e) {}
+    var r = recent(); r[id] = Date.now();
+    // Through the writer lease's fenced write (state.js): a tab that isn't this device's writer stores nothing.
+    if (window.Writer && window.Writer.setItem) { window.Writer.setItem(recentKey(), JSON.stringify(r)); return; }
+    try { localStorage.setItem(recentKey(), JSON.stringify(r)); } catch (e) {}
   }
   function courseState(c, p, rec) {
     var done = 0, next = null, at = 0;
@@ -358,11 +360,20 @@
     if (day._review && Array.isArray(day._review.cleared)) {
       day._review.cleared = day._review.cleared.filter(function (q) { return String(q).indexOf(id + "#") !== 0; });
     }
-    opts.persist(t.key);
+    // Refused because another tab writes (the stored day is put back on screen): report it, record nothing more.
+    if (opts.persist(t.key) === false && window.Writer && !window.Writer.isWriter()) return false;
     opts.setTaskDone("fact", true);
     if (l.course.id === FRENCH_ID) opts.setTaskDone("french", true);
     touch(l.course.id);
     refreshOutside();
+    return true;
+  }
+  // Under the button that couldn't save: why, and what to do.
+  function refusedNote(where) {
+    if (!where) return;
+    var note = where.querySelector(".ln-ro");
+    if (!note) { note = document.createElement("p"); note.className = "ln-ro"; note.setAttribute("role", "status"); where.appendChild(note); }
+    note.textContent = "Not saved: Daily Briefing is open in another tab. Press “Use here”, then try again.";
   }
   function recordCleared(key) {
     var t = todayRecord(), day = t.day;
@@ -832,7 +843,11 @@
       if (st !== current || st.leaving || !st.answered) return;
       st.leaving = true;
       if (st.anim) { st.anim.stop(); st.anim = null; }
-      if (i + 1 >= items.length) { cfg.onDone(results); return; }
+      if (i + 1 >= items.length) {
+        // A finish that couldn't be saved (another tab writes) keeps this card and its results for another try.
+        if (cfg.onDone(results) === false) { st.leaving = false; refusedNote(st.el.querySelector(".ln-qnext")); }
+        return;
+      }
       i++;
       var el = st.el;
       if (reduced()) { el.remove(); show(true); return; }
@@ -943,7 +958,7 @@
       '<div class="ln-quiz-host"></div></div></div>';
     window.scrollTo(0, 0);
     runQuiz(root.querySelector(".ln-quiz-host"), l.quiz.map(function (q) { return { q: q, lesson: l, course: c }; }), {
-      onDone: function (results) { finishLesson(c, l, results); }
+      onDone: function (results) { return finishLesson(c, l, results); }
     });
   }
   function headline(score, total) {
@@ -954,7 +969,7 @@
   function finishLesson(c, l, results) {
     var score = results.filter(function (r) { return r.ok; }).length, total = results.length;
     var missed = results.filter(function (r) { return !r.ok; }).map(function (r) { return r.item.q.i; });
-    recordLesson(l, score, total, missed);
+    if (!recordLesson(l, score, total, missed)) return false;
     view.mode = "result";
     var p = progress(), streak = learningStreak(p), done = Object.keys(p.lessons).length;
     var next = c.lessons[l.n];
@@ -1080,7 +1095,7 @@
       t.textContent = open ? "Hide translation" : "Show translation";
     }
     else if (act === "quiz" && cl.l) startLessonQuiz(cl.c, cl.l);
-    else if (act === "finish" && cl.l) finishLesson(cl.c, cl.l, []);
+    else if (act === "finish" && cl.l) { if (finishLesson(cl.c, cl.l, []) === false) refusedNote(t.closest(".ln-cta")); }
     else if (act === "exit-quiz") { view.mode = "read"; render(true); }
     else if (act === "review-again") { startReview(); window.scrollTo(0, 0); }
     else if (act === "reload") { load(); render(true); }
@@ -1163,7 +1178,7 @@
         onDone: function (results) {
           var score = results.filter(function (r) { return r.ok; }).length;
           var missed = results.filter(function (r) { return !r.ok; }).map(function (r) { return r.item.q.i; });
-          if (cfg && cfg.onDone) cfg.onDone(score, results.length, missed);
+          if (cfg && cfg.onDone) return cfg.onDone(score, results.length, missed);   // false: not saved, try again
         }
       });
       return true;

@@ -219,6 +219,7 @@
     function bump(t) { return Math.max(now, (typeof t === "number" && isFinite(t) ? t : 0) + 1); }
     function bare(o, drop) { if (!isObj(o)) return o || null; var c = {}; Object.keys(o).forEach(function (k) { if (k !== drop) c[k] = o[k]; }); return JSON.stringify(c, Object.keys(c).sort()); }
     if (s.last && bare(prev.last, "t") !== bare(s.last, "t")) s.last.t = bump(Math.max(prev.last && prev.last.t || 0, s.last.t || 0));
+    else if (s.last && !s.last.t && prev.last && prev.last.t) s.last.t = prev.last.t;   // unchanged place: keep its stamp
     if (bare(prev.prefs, "t") !== bare(s.prefs, "t")) s.prefs.t = bump(Math.max(prev.prefs && prev.prefs.t || 0, s.prefs.t || 0));
     if ((prev.ps || 0) !== (s.ps || 0)) s.tps = bump(Math.max(prev.tps || 0, s.tps || 0));
     var pp = prev.plan || null, np = s.plan || null;
@@ -1169,23 +1170,25 @@
     }
     return +R.verses[ans].getAttribute("data-v");
   }
+  // Save the verse now at the top, if it changed. Stored on the device at once (one small synchronous write), so
+  // closing the tab or handing over to another keeps the latest place; AppState sends it to the server later.
+  function capturePos() {
+    if (!R || !visible() || !R.art.isConnected) return;
+    var v = topVerse();
+    if (!v || v === R.topV) return;
+    R.topV = v;
+    var l = st().last;
+    S.last = { book: R.id, chapter: R.c, verse: v };
+    if (R.ended || (l && l.book === R.id && l.chapter === R.c && l.done)) S.last.done = true;
+    commit();
+  }
   function onScroll() {
     if (!R || scrollTicking) return;
     scrollTicking = true;
-    requestAnimationFrame(function () {
-      scrollTicking = false;
-      if (!R || !visible() || !R.art.isConnected) return;
-      var v = topVerse();
-      if (!v || v === R.topV) return;
-      R.topV = v;
-      var l = st().last;
-      S.last = { book: R.id, chapter: R.c, verse: v };
-      if (R.ended || (l && l.book === R.id && l.chapter === R.c && l.done)) S.last.done = true;
-      clearTimeout(posTimer);
-      posTimer = setTimeout(commit, 900);
-    });
+    requestAnimationFrame(function () { scrollTicking = false; capturePos(); });
   }
-  function flushPos() { if (posTimer) commit(); }
+  // Leaving (page hidden, tab closed, reader closed): do not wait for the next frame, which may never come.
+  function flushPos() { capturePos(); if (posTimer) commit(); }
   // Reaching the end of a chapter marks it read, once the end has stayed on screen for a moment.
   function watchEnd() {
     var mark = R.art.querySelector("[data-endmark]");

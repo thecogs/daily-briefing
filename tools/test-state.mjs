@@ -51,6 +51,11 @@ function sharedStorage() {
       return new Promise((resolve, reject) => {
         const job = { win, cb, resolve, reject };
         if (opts.steal) q.waiting.unshift(job); else q.waiting.push(job);
+        // A waiting request can be withdrawn with { signal } (not combinable with ifAvailable or steal).
+        if (opts.signal) opts.signal.addEventListener("abort", () => {
+          const i = q.waiting.indexOf(job);
+          if (i !== -1) { q.waiting.splice(i, 1); const e = new Error("The request was aborted"); e.name = "AbortError"; reject(e); }
+        }, { once: true });
         s.pump(name);
       });
     },
@@ -141,23 +146,29 @@ function loadWindow(storage, hostname = "thecogs.github.io", o = {}) {
 // ------------------------------------------------------------------ stub server
 function fakeServer() {
   const rows = new Map();   // "uid|date" -> row
-  const srv = { rows, offline: false, reject: false, delay: 0, cap: 1000, calls: [], held: [], hold: null, stamp: 0, refuse: null, onWrite: null, maxUrl: 16000 };
+  const srv = { rows, offline: false, reject: false, delay: 0, cap: 1000, calls: [], held: [], hold: null, stamp: 0, refuse: null, onWrite: null, maxUrl: 16000, holdExec: null, execHeld: [] };
   srv.put = (uid, date, tasks, cardio = {}) => rows.set(uid + "|" + date, { user_id: uid, log_date: date, tasks, cardio, updated_at: srv.nextStamp() });
   srv.get = (uid, date) => rows.get(uid + "|" + date);
   srv.nextStamp = () => "2026-12-03T00:00:00." + String(++srv.stamp).padStart(6, "0") + "+00:00";
   // The server does its work when the request arrives; delay and hold only slow the answer down, so a
   // held read returns what the row was when it was asked for, like a slow response on a real network.
+  // holdExec holds a request up on the way, before the server runs it; releaseExec lets it arrive (and run) later.
   function respond(kind, fn) {
-    let out;
-    if (srv.reject) out = { reject: true };
-    else if (srv.offline) out = { value: { data: null, error: { message: "TypeError: Failed to fetch" } } };
-    else { try { out = { value: fn() }; } catch (e) { out = { value: { data: null, error: { message: String(e) } } }; } }
+    const compute = () => {
+      if (srv.reject) return { reject: true };
+      if (srv.offline) return { value: { data: null, error: { message: "TypeError: Failed to fetch" } } };
+      try { return { value: fn() }; } catch (e) { return { value: { data: null, error: { message: String(e) } } }; }
+    };
     return new Promise((resolve, reject) => {
-      const go = () => setTimeout(() => (out.reject ? reject(new TypeError("Failed to fetch")) : resolve(out.value)), srv.delay);
-      if (srv.hold && srv.hold(kind)) srv.held.push(go); else go();
+      const answer = (out) => {
+        const go = () => setTimeout(() => (out.reject ? reject(new TypeError("Failed to fetch")) : resolve(out.value)), srv.delay);
+        if (srv.hold && srv.hold(kind)) srv.held.push(go); else go();
+      };
+      if (srv.holdExec && srv.holdExec(kind)) srv.execHeld.push(() => answer(compute())); else answer(compute());
     });
   }
   srv.release = () => { const h = srv.held.splice(0); h.forEach((go) => go()); };
+  srv.releaseExec = () => { const h = srv.execHeld.splice(0); h.forEach((run) => run()); };
   const clone = (x) => JSON.parse(JSON.stringify(x));
   const canon = (v) => Array.isArray(v) ? "[" + v.map(canon).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}" : JSON.stringify(v);
   const eqv = (r, c, v) => (c === "tasks" || c === "cardio") ? canon(r[c]) === canon(JSON.parse(v)) : r[c] === v;
@@ -626,6 +637,7 @@ await test("merges keep the app's day objects (in place)", async () => {
 await test("a failed local save is reported, not silently confirmed", async () => {
   const storage = sharedStorage(), errors = [];
   const app = openApp(storage, null, "u1", { opts: { onSaveError: (e) => errors.push(e) } });
+  await tick(0);                                   // the lease first (a claim storage refuses is R5-2)
   storage.full = true;
   await app.edit(D3, (t) => { t.pray = true; });
   assert.ok(errors.length >= 1, "reported");
@@ -848,6 +860,7 @@ await test("P a downloaded day that can't be stored on the device fails the pull
   const srv = fakeServer(), storage = sharedStorage();
   srv.put("u1", D1, { pray: true });
   const app = openApp(storage, srv, "u1");
+  await tick(0);
   storage.full = true;
   const r = await app.sync.pull();
   assert.equal(r.ok, false);
@@ -1263,6 +1276,182 @@ await testLocks("W11 'Use here' mid-upload: the old writer's request is cancelle
   assert.equal(await B.sync.flush(), true); assert.equal(await B.w.AppState.flush(), true);
   eq(srv.get("u1", D3).tasks, { pray: true });
   eq(srv.get("u1", "1970-01-01").tasks._state.srs.v.c.w, [1, 1, 0, 0, 5]);
+});
+
+// ================================================================== round 5 (review of the single-writer rebuild)
+await test("R5-1 an undo is never reversed by an update the network held up: the new writer advances the row first", async () => {
+  const srv = fakeServer(), storage = sharedStorage();
+  srv.put("u1", D3, { pray: false });
+  const A = openApp(storage, srv, "u1"), B = openApp(storage, srv, "u1");
+  await A.sync.pull();
+  await A.edit(D3, (t) => { t.pray = true; });
+  srv.holdExec = (kind) => kind === "update";     // A's update is held up on the way, before the server runs it
+  A.sync.flush();
+  await tick(10);
+  srv.holdExec = null;
+  await A.edit(D3, (t) => { t.pray = false; });   // the undo...
+  assert.equal(await writerOf(B).takeOver(), true);   // ...then "Use here" in another tab
+  assert.equal(await B.sync.flush(), true);
+  srv.releaseExec();                               // the held-up update reaches the server only now
+  await tick(10);
+  eq(srv.get("u1", D3).tasks, { pray: false }, "the late update lost its compare-and-swap");
+  await B.sync.pull();
+  eq(B.store[D3], { pray: false }); eq(B.sync.dirtyDates(), []);
+});
+
+await testLocks("R5-2 a takeover whose fencing key can't be stored is refused: never two writers", async () => {
+  const storage = sharedStorage();
+  const A = openApp(storage, null, "u1"), B = openApp(storage, null, "u1");
+  await tick(5);
+  await A.edit(D3, (t) => { t.pray = true; });
+  storage.freeze(A.w);                             // A can't answer, so B takes the lock by force...
+  const p = writerOf(B).takeOver();
+  await tick(100);
+  storage.fullAll = true;                          // ...and storage refuses B's fencing key
+  assert.equal(await p, false, "B does not become the writer");
+  storage.fullAll = false;
+  storage.thaw(A.w, false);
+  assert.equal(writerOf(B).isWriter(), false);
+  assert.equal(writerOf(B).blocked(), true, "B reports a storage problem, not another tab");
+  B.store[D3].lift = true;
+  assert.equal(B.sync.persist(D3), false, "B's write is refused");
+  await tick(0);                                   // a lock is released asynchronously
+  assert.equal(storage.queues.get("mlg1:u1:writer").holder, null, "B released the lock");
+  A.store[D3].shower = true;
+  assert.equal(A.sync.persist(D3), true, "A is still the one writer");
+  eq(JSON.parse(storage.getItem("mlg1:u1:d:" + D3)).t, { pray: true, shower: true });
+});
+
+await test("R5-2 a tab whose claim storage refused claims again once storage works, at the next write attempt", async () => {
+  const storage = sharedStorage();
+  storage.fullAll = true;                          // storage refuses everything from the start
+  const A = openApp(storage, null, "u1");
+  await tick(5);
+  assert.equal(writerOf(A).isWriter(), false); assert.equal(writerOf(A).blocked(), true);
+  storage.fullAll = false;                         // space again
+  A.store[D3] = { pray: true }; A.cardio[D3] = {};
+  // This attempt starts a new claim. With Web Locks that completes a moment later, so the attempt itself is
+  // refused (and put back on screen); without them the claim is immediate and the attempt is stored.
+  assert.equal(A.sync.persist(D3), !!process.env.NO_LOCKS);
+  await tick(5);
+  assert.equal(writerOf(A).isWriter(), true); assert.equal(writerOf(A).blocked(), false);
+  await A.edit(D3, (t) => { t.lift = true; });
+  assert.equal(JSON.parse(storage.getItem("mlg1:u1:d:" + D3)).t.lift, true);
+});
+
+await testLocks("R5-3 a claim still pending when the page is hidden is dropped: a late grant is handed back", async () => {
+  const storage = sharedStorage();
+  const A = openApp(storage, null, "u1");
+  A.w.__fire("pagehide", { persisted: true });      // before the (asynchronous) grant
+  await tick(5);
+  assert.equal(writerOf(A).isWriter(), false);
+  assert.equal(storage.queues.get("mlg1:u1:writer").holder, null, "the late grant was handed back");
+  A.store[D3] = { pray: true }; A.cardio[D3] = {};
+  assert.equal(A.sync.persist(D3), false, "a background edit is refused");
+  A.w.__fire("pageshow", { persisted: true }); await tick(5);
+  assert.equal(writerOf(A).isWriter(), true, "back on screen, it writes again");
+});
+
+await testLocks("R5-3 'Use here' overlapping a focus claim ends with exactly one writer, holding the lock", async () => {
+  const storage = sharedStorage();
+  const A = openApp(storage, null, "u1"), B = openApp(storage, null, "u1");
+  await tick(5);
+  // B gets focus just after A has handed over, before B hears that it has.
+  const ch = storage.channels.find((c) => c.win === A.w), post = ch.postMessage.bind(ch);
+  ch.postMessage = (d) => { if (d.type === "released") setTimeout(() => B.w.__fire("focus", {}), 0); post(d); };
+  assert.equal(await writerOf(B).takeOver(), true);
+  await tick(20);
+  assert.equal(writerOf(B).isWriter(), true); assert.equal(writerOf(A).isWriter(), false);
+  const q = storage.queues.get("mlg1:u1:writer");
+  assert.ok(q.holder && q.holder.win === B.w, "B holds the lock");
+});
+
+await testLocks("R5-3 a single visible tab always ends up the writer: hidden and shown, back/forward cache, sign-out and in, an abandoned 'Use here', the writer closing", async () => {
+  const storage = sharedStorage();
+  const A = openApp(storage, null, "u1"), doc = A.w.document;
+  const lone = async (what) => {
+    for (let i = 0; i < 30 && !writerOf(A).isWriter(); i++) await tick(10);
+    assert.equal(writerOf(A).isWriter(), true, what);
+  };
+  await lone("start");
+  doc.visibilityState = "hidden"; A.w.__fireDoc("visibilitychange"); await tick(10);
+  doc.visibilityState = "visible"; A.w.__fireDoc("visibilitychange");
+  await lone("hidden, then shown");
+  A.w.__fire("pagehide", { persisted: true }); doc.visibilityState = "hidden"; await tick(10);
+  assert.equal(writerOf(A).isWriter(), false, "away: the lease is released");
+  doc.visibilityState = "visible"; A.w.__fire("pageshow", { persisted: true });
+  await lone("restored from the back/forward cache");
+  A.sync.attach(null, null); A.w.AppState.connect(null, null);
+  A.sync.attach(null, "u1"); A.w.AppState.connect(null, "u1");
+  await lone("signed out and in again");
+  const B = openApp(storage, null, "u1"); await tick(10);
+  assert.equal(await writerOf(B).takeOver(), true);
+  const p = writerOf(A).takeOver();
+  doc.visibilityState = "hidden"; A.w.__fireDoc("visibilitychange");      // "Use here" abandoned midway
+  assert.equal(await p, false);
+  storage.kill(B.w);
+  doc.visibilityState = "visible"; A.w.__fireDoc("visibilitychange");
+  await lone("after an abandoned 'Use here' and the other tab closing");
+  const C = openApp(storage, null, "u1"); await tick(10);
+  assert.equal(await writerOf(C).takeOver(), true); await tick(10);
+  assert.equal(writerOf(A).isWriter(), false);
+  storage.kill(C.w);                                 // no event reaches A: it was waiting for the lease
+  await lone("the writer tab closed while this one was on screen");
+});
+
+await test("R5-4 a day edit the device refused to store survives a pull, and the warning stays until it is stored", async () => {
+  const srv = fakeServer(), storage = sharedStorage();
+  srv.put("u1", D3, { pray: true });
+  const app = openApp(storage, srv, "u1");
+  await app.sync.pull();
+  storage.fullAll = true;
+  await app.edit(D3, (t) => { t.lift = true; });   // refused by the device
+  assert.equal(app.sync.status().unsaved, 1);
+  const row = srv.get("u1", D3); row.tasks = { pray: true, shower: true }; row.updated_at = srv.nextStamp();   // another device
+  await app.sync.pull();                           // still full
+  assert.equal(app.store[D3].lift, true, "kept on screen"); assert.equal(app.sync.status().unsaved, 1, "warning stays");
+  storage.fullAll = false;
+  await app.sync.pull();                           // space again
+  assert.equal(app.store[D3].lift, true, "still there");
+  assert.equal(app.sync.status().unsaved, 0, "warning cleared once stored");
+  assert.equal(JSON.parse(storage.getItem("mlg1:u1:d:" + D3)).t.lift, true);
+  await app.sync.pull();
+  eq(srv.get("u1", D3).tasks, { pray: true, shower: true, lift: true });
+  eq(app.store[D3], { pray: true, shower: true, lift: true });
+});
+
+await test("R5-4 an AppState value the device refused to store survives taking the lease again, and saveNow keeps the warning until stored", async () => {
+  const storage = sharedStorage();
+  const w = loadWindow(storage), S = w.AppState;
+  await S.connect(null, "u1");
+  S.set("probe", 1);
+  storage.fullAll = true;
+  S.set("probe", 2);                               // refused by the device
+  assert.equal(S.isSaved(), false);
+  w.__fire("pagehide", { persisted: true }); await tick(5);
+  w.__fire("pageshow", { persisted: true }); await tick(5);   // the lease again, storage still full
+  assert.equal(S.get("probe"), 2, "kept"); assert.equal(S.isSaved(), false);
+  S.saveNow();
+  assert.equal(S.isSaved(), false, "saveNow doesn't clear the warning while it can't store");
+  storage.fullAll = false;
+  w.__fire("pagehide", { persisted: true }); await tick(5);
+  w.__fire("pageshow", { persisted: true }); await tick(5);
+  assert.equal(S.get("probe"), 2); assert.equal(S.isSaved(), true);
+  assert.equal(JSON.parse(storage.getItem("mlg1:u1:state")).entries.probe.v, 2);
+});
+
+await testLocks("R5-7 Writer.setItem writes only while this tab holds the lease and the fencing key", async () => {
+  const storage = sharedStorage();
+  const A = openApp(storage, null, "u1"), B = openApp(storage, null, "u1");
+  await tick(5);
+  assert.equal(A.w.Writer.setItem("x", "1"), true);
+  assert.equal(B.w.Writer.setItem("x", "2"), false);
+  storage.freeze(A.w);
+  assert.equal(await writerOf(B).takeOver(), true);
+  storage.thaw(A.w, false);
+  assert.equal(writerOf(A).isWriter(), true, "A hasn't heard yet");
+  assert.equal(A.w.Writer.setItem("x", "3"), false, "the fencing key refuses it");
+  assert.equal(storage.getItem("x"), "1");
 });
 
 console.log(`\n${passed} passed, ${failed} failed` + (skipped ? `, ${skipped} skipped` : ""));

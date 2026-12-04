@@ -280,43 +280,67 @@
    * One tab per device writes an account's data: the tab holding the Web Lock "mlg1:<account>:writer". It also
    * stores its page id under that name in localStorage (the fencing key), and every write to the account's
    * storage and every upload checks both, so a tab that was frozen and wakes after another took over goes
-   * read-only before writing anything. Other tabs are read-only and follow the writer through storage events.
-   * takeOver() ("Use here") takes the lock if it is free; otherwise it asks the writer over BroadcastChannel to
-   * hand over and, with no answer in about 200 ms, steals the lock. pagehide/freeze release the lease;
-   * pageshow/resume/shown/focus take it again if it is free. A crashed tab's lock is released by the browser and
-   * leaves nothing to recover. Without Web Locks the fencing key alone decides: the last tab to claim it writes.
+   * read-only before writing anything. A tab that can't store and read back its own id doesn't write at all
+   * (blocked: a storage problem). Other tabs are read-only and follow the writer through storage events.
+   * At most one acquisition is in flight per tab; leaving or hiding the page, or switching account, drops it,
+   * and a grant that still arrives is handed straight back. A visible tab that isn't the writer waits for the
+   * lease, so a lone visible tab always ends up writing. takeOver() ("Use here") takes the lock if it is free;
+   * otherwise it asks the writer over BroadcastChannel to hand over and, with no answer in about 200 ms, steals
+   * it. pagehide/freeze release the lease; pageshow/resume/shown/focus take it again if it is free. A crashed
+   * tab's lock is released by the browser and leaves nothing to recover. Without Web Locks the fencing key
+   * alone decides: the last tab to claim it writes.
    */
   function createWriter(storage, win) {
     var doc = win.document, locks = win.navigator && win.navigator.locks, chan = null;
     if (!locks || typeof locks.request !== "function") locks = null;
     try { if (typeof win.BroadcastChannel === "function") chan = new win.BroadcastChannel(NS + ":writer"); } catch (e) {}
-    var acct = null, writer = false, release = null, holdNo = 0, mark = null, answered = null, listeners = [];
+    var acct = null, writer = false, release = null, holdNo = 0, answered = null, listeners = [];
+    var attempt = 0, pending = null, waiting = null, followTimer = null, blocked = false, retryTimer = null;
     var settled = Promise.resolve(false);
     function fenceKey(a) { return NS + ":" + a + ":writer"; }
     function fence(a) { try { return storage ? storage.getItem(fenceKey(a)) : null; } catch (e) { return null; } }
+    function shown() { return !doc || doc.visibilityState !== "hidden"; }
     function emit(on, why) { listeners.slice().forEach(function (fn) { try { fn(on, why); } catch (e) { console.error(e); } }); }
     function letGo() { var r = release; release = null; holdNo++; if (r) r(); }
-    function lose(why) { letGo(); if (writer) { writer = false; emit(false, why); } }
+    function lose(why) {
+      letGo();
+      if (writer) { writer = false; emit(false, why); }
+      if (why === "taken") follow(0);                 // wait behind the new writer
+      else if (why === "handed-over") follow(1000);   // give the taker time to get it first
+    }
+    // Drop the acquisition in flight: a waiting request is withdrawn, and a grant that still arrives is handed back.
+    function abandon() {
+      attempt++; pending = null; answered = null; clearTimeout(followTimer);
+      if (waiting) { var w = waiting; waiting = null; try { w.abort(); } catch (e) {} }
+    }
     function become(a) {
       if (a !== acct) { letGo(); return false; }
-      mark = TAB;
-      try { storage.setItem(fenceKey(a), TAB); }
-      catch (e) {
-        // Storage full: holding the lock, write anyway and fence on what the key holds now (a tab that takes
-        // over changes it). Without the lock there is nothing to go on.
-        if (!release && storage) return false;
-        mark = fence(a);
+      var ok = false;
+      try { storage.setItem(fenceKey(a), TAB); ok = storage.getItem(fenceKey(a)) === TAB; } catch (e) {}
+      if (!ok) {
+        // Can't fence this claim (storage full or blocked): never write without it. Release the lock for
+        // another tab, and report a storage problem rather than "open in another tab".
+        letGo();
+        blocked = true;
+        emit(false, "storage");
+        // Try again a little later while on screen (and at the next write attempt, see canWrite).
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(function () { if (blocked) back(); }, 5000);
+        return false;
       }
+      blocked = false;
+      clearTimeout(retryTimer);
       if (!writer) { writer = true; emit(true, "claimed"); }
       return true;
     }
-    // Resolves true once the lock is held. It stays held until letGo(), or until another tab steals it.
-    function hold(a, opts) {
+    // Resolves true once the lock is held for acquisition n. It stays held until letGo(), or until another tab
+    // steals it. A grant for an acquisition that is no longer current is handed straight back.
+    function hold(a, opts, n) {
       return new Promise(function (resolve) {
         var mine = 0;
         try {
           Promise.resolve(locks.request(fenceKey(a), opts, function (lock) {
-            if (!lock || a !== acct || release) { resolve(false); return null; }
+            if (!lock || n !== attempt || a !== acct || release || writer) { resolve(false); return null; }
             mine = ++holdNo;
             return new Promise(function (r) { release = r; resolve(true); });
           })).then(null, function () {
@@ -326,18 +350,47 @@
         } catch (e) { resolve(false); }
       });
     }
+    // The end of acquisition n: become the writer if it is still current, otherwise hand back what it got.
+    function settle(a, n, ok) {
+      if (n === attempt) pending = null;
+      if (ok && n === attempt) return become(a);
+      if (ok) letGo();
+      if (n === attempt && !blocked) follow(0);
+      return false;
+    }
     function claim(start) {
       var a = acct;
       if (!a || writer) return Promise.resolve(writer);
-      // Without locks only a start-up claim takes the key; coming back only resumes this tab's own claim.
-      if (!locks) return Promise.resolve(start || fence(a) === TAB ? become(a) : false);
-      return hold(a, { ifAvailable: true }).then(function (ok) { return ok && become(a); });
+      // Without locks only a start-up claim (or one storage refused) takes the key; coming back only resumes
+      // this tab's own claim.
+      if (!locks) return Promise.resolve(start || blocked || fence(a) === TAB ? become(a) : false);
+      if (pending) return pending;                   // one acquisition at a time
+      if (waiting) return Promise.resolve(false);    // already queued for the lease
+      abandon();
+      var n = attempt;
+      pending = hold(a, { ifAvailable: true }, n).then(function (ok) { return settle(a, n, ok); });
+      return pending;
+    }
+    // A visible tab that isn't the writer queues for the lease, and gets it as soon as it is free.
+    function follow(delay) {
+      clearTimeout(followTimer);
+      followTimer = setTimeout(function () {
+        var a = acct;
+        if (!a || writer || !locks || pending || waiting || blocked || !shown()) return;
+        abandon();
+        var n = attempt, ac = typeof AbortController === "function" ? new AbortController() : null;
+        waiting = ac || { abort: function () {} };
+        hold(a, ac ? { signal: ac.signal } : {}, n).then(function (ok) {
+          if (n === attempt) waiting = null;
+          if (ok && n === attempt) become(a); else if (ok) letGo();
+        });
+      }, delay);
     }
     function back() {
-      if (!acct || writer || (doc && doc.visibilityState === "hidden")) return;
-      settled = claim(false).then(function (ok) { if (!ok) emit(false, "busy"); return ok; });
+      if (!acct || writer || !shown()) return;
+      settled = claim(false).then(function (ok) { if (!ok && !blocked) emit(false, "busy"); return ok; });
     }
-    function away() { if (writer || release) lose("away"); }
+    function away() { abandon(); if (writer || release) lose("away"); }
     if (chan) chan.onmessage = function (e) {
       var m = e && e.data;
       if (!isObj(m) || !acct || m.acct !== acct || m.from === TAB) return;
@@ -345,7 +398,11 @@
       else if (m.type === "released" && answered) answered();
     };
     if (win.addEventListener) {
-      win.addEventListener("storage", function (e) { if (writer && e && e.key === fenceKey(acct) && fence(acct) !== mark) lose("taken"); });
+      win.addEventListener("storage", function (e) {
+        if (!acct || !e || e.key !== fenceKey(acct)) return;
+        if (writer && fence(acct) !== TAB) lose("taken");
+        else if (!writer) follow(0);                 // someone else writes now: wait behind them
+      });
       win.addEventListener("pagehide", away);
       win.addEventListener("pageshow", back);
       win.addEventListener("focus", back);
@@ -353,39 +410,55 @@
     if (doc && doc.addEventListener) {
       doc.addEventListener("freeze", away);
       doc.addEventListener("resume", back);
-      doc.addEventListener("visibilitychange", function () { if (doc.visibilityState === "visible") back(); });
+      doc.addEventListener("visibilitychange", function () { if (shown()) back(); else if (!writer) abandon(); });
     }
     return {
-      // Work as this account (null: signed out). Resolves once it is known whether this tab writes.
+      // Work as this account (null: signed out). Resolves once it is known whether this tab writes now.
       useAccount: function (a) {
         if ((a || null) === acct) return settled;
+        abandon();
         lose("account");
         acct = a || null;
+        blocked = false;
         return (settled = claim(true));
       },
       takeOver: function () {
         var a = acct;
         if (!a || writer) return Promise.resolve(writer);
         if (!locks) return Promise.resolve(become(a));
-        return (settled = hold(a, { ifAvailable: true }).then(function (free) {
-          return free || new Promise(function (resolve) {
+        abandon();                                   // replaces any acquisition in flight
+        var n = attempt;
+        pending = hold(a, { ifAvailable: true }, n).then(function (free) {
+          if (free || n !== attempt) return free;
+          return new Promise(function (resolve) {
             var go = function () {
               go = function () {}; answered = null;
-              hold(a, { ifAvailable: true }).then(function (ok) { return ok || hold(a, { steal: true }); }).then(resolve);
+              if (n !== attempt) { resolve(false); return; }   // abandoned meanwhile
+              hold(a, { ifAvailable: true }, n).then(function (ok) {
+                return ok || n !== attempt ? ok : hold(a, { steal: true }, n);
+              }).then(resolve);
             };
             answered = function () { go(); };
             if (chan) chan.postMessage({ type: "release", acct: a, from: TAB });
             setTimeout(function () { go(); }, chan ? 200 : 0);
           });
-        }).then(function (ok) { return ok && become(a); }));
+        }).then(function (ok) { return settle(a, n, ok); });
+        return (settled = pending);
       },
       // May this tab write account a now? A failed fencing check drops writer status at once.
       canWrite: function (a) {
+        if (!writer && blocked && a && a === acct) back();   // storage refused the claim: try again now
         if (!writer || !a || a !== acct) return false;
-        if (fence(a) !== mark) { lose("taken"); return false; }
+        if (fence(a) !== TAB) { lose("taken"); return false; }
         return true;
       },
+      // A write outside AppState and DaySync (localStorage key k), fenced the same way.
+      setItem: function (k, v) {
+        if (!this.canWrite(acct)) return false;
+        try { storage.setItem(k, v); return true; } catch (e) { return false; }
+      },
       isWriter: function () { return writer; },
+      blocked: function () { return blocked; },
       account: function () { return acct; },
       settled: function () { return settled; },
       onChange: function (fn) { if (typeof fn === "function") listeners.push(fn); }
@@ -412,7 +485,9 @@
     var store = o.store, cardio = o.cardio;
     var win = o.win || (typeof window !== "undefined" ? window : {});
     var acct = null, client = null, gen = 0, inflight = [];
-    var unsaved = {};                               // days whose last change could not be stored on this device
+    // Days whose change this device refused to store (full): { doc, paths }, kept and put back over anything
+    // that arrives for that day (a download, a reload, an acknowledgement) until it is stored.
+    var unsaved = {};
     var flushing = null, flushGen = -1, again = false, timer = null, fails = 0, reason = null;
 
     function prefix() { return NS + ":" + acct + ":d:"; }
@@ -432,10 +507,21 @@
     // The only way a day reaches storage: by the writer tab, checked at the moment of writing.
     function writeRec(d, rec) {
       if (!canWrite()) return false;
-      if (writeJSON(storage, keyOf(d), rec)) { delete unsaved[d]; return true; }
-      unsaved[d] = true;
+      if (writeJSON(storage, keyOf(d), rec)) return true;
       tell(o.onSaveError, new Error("could not save " + d));
       return false;
+    }
+    // Put a refused change back on top of what is stored for day d, queued, and store it. Returns whether it is
+    // stored now; if not, it stays on screen (and in `unsaved`).
+    function resave(d) {
+      var u = unsaved[d];
+      if (!u) return true;
+      var rec = readRec(d), doc = applyPaths(u.paths, u.doc, rec ? docOf(rec) : emptyDoc());
+      var next = make(doc, tracking() ? union(validPaths(rec && rec.q), u.paths) : [], validPaths(rec && rec.u), (rec ? rec.r : 0) + 1);
+      var ok = writeRec(d, next);
+      if (ok) delete unsaved[d];
+      if (writer.isWriter() && show(d, next)) notify([d]);
+      return ok;
     }
     function notify(dates) { if (dates.length) tell(o.onMerged, dates); }
     // Show a stored record (in place). Returns whether the screen changed.
@@ -449,9 +535,11 @@
       var p = prefix();
       return storageKeys(storage).filter(function (k) { return k.indexOf(p) === 0; }).map(function (k) { return k.slice(p.length); }).filter(isDayKey);
     }
-    // Everything stored for this account, into the app's objects (in place).
+    // Everything stored for this account, into the app's objects (in place), with refused changes put back.
     function reload() {
-      return localDates().filter(function (d) { var rec = readRec(d); return !!rec && show(d, rec); });
+      var changed = localDates().filter(function (d) { var rec = readRec(d); return !unsaved[d] && !!rec && show(d, rec); });
+      Object.keys(unsaved).forEach(resave);
+      return changed;
     }
 
     // ---- the old shared cache: only for the account the old client was signed in as (noteLegacyOwner), and
@@ -469,6 +557,7 @@
         var doc = { t: sanitize(obj(oldStore[d])), c: sanitize(obj(oldCardio[d])) };
         if (isEmptyDoc(doc)) return;
         used.push(d);
+        if (unsaved[d]) { ok = false; return; }      // a refused change is put back first
         var rec = readRec(d), cur = rec ? docOf(rec) : emptyDoc(), qNow = validPaths(rec && rec.q);
         var paths = pathsOf(doc).filter(function (p) { return qNow.indexOf(p) === -1; });
         var next = applyUnion(paths, doc, cur), u = tracking() ? union(validPaths(rec && rec.u), paths) : [];
@@ -513,7 +602,8 @@
       var mem = memDoc(d);
       var mine = diffPaths(mem, rec ? docOf(rec) : emptyDoc());
       var next = make(mem, tracking() ? union(validPaths(rec && rec.q), mine) : [], validPaths(rec && rec.u), (rec ? rec.r : 0) + 1);
-      if (writeRec(d, next)) { tell(o.onSaved); schedule(); }
+      if (writeRec(d, next)) { delete unsaved[d]; tell(o.onSaved); schedule(); }
+      else unsaved[d] = { doc: clone(mem), paths: union(unsaved[d] ? unsaved[d].paths : [], mine) };
       tell(o.onStatus);
       return true;
     }
@@ -565,6 +655,7 @@
     // that was stored; if not, the fields stay queued and the next flush redoes it (a read and this step).
     function ack(ctx, d, s, merged) {
       if (ctx.gen !== gen || ctx.acct !== acct) return false;
+      if (!resave(d)) return fail("storage");
       var rec = readRec(d), cur = rec ? docOf(rec) : s.doc;
       var q = validPaths(rec && rec.q).filter(function (p) { return !(s.q.indexOf(p) !== -1 && same(getAt(cur, p), getAt(s.doc, p))); });
       var u = validPaths(rec && rec.u).filter(function (p) { return s.u.indexOf(p) === -1; });
@@ -581,7 +672,8 @@
         if (!r.ok || ctx.gen !== gen) return false;
         var row = r.row, server = row ? rowDoc(row) : emptyDoc();
         var merged = onto(s, server);
-        if (row && same(merged, server)) return ack(ctx, d, s, merged);
+        // Written even when the row already holds these values: moving updated_at on makes any older write
+        // still on its way (from a tab that has since handed over) fail its compare-and-swap.
         if (!canWrite()) return fail("read-only");
         var write;
         if (row) {
@@ -616,14 +708,22 @@
       if (!client || !acct || !tracking() || !canWrite()) return Promise.resolve(false);
       if (flushing && flushGen === gen) { again = true; return flushing; }
       var ctx = { client: client, acct: acct, gen: gen };
+      // A change this device refused to store (storage full) exists only in memory: store it first, so a first
+      // edit on a new day is queued like any other. While one still cannot be stored, the flush has not succeeded.
+      Object.keys(unsaved).forEach(resave);
+      var stuck = Object.keys(unsaved).length > 0;
       var dates = dirtyDates();
-      if (!dates.length) { retireLegacy(); fails = 0; reason = null; tell(o.onStatus); return Promise.resolve(true); }
+      if (!dates.length) {
+        if (stuck) { reason = "storage"; tell(o.onStatus); return Promise.resolve(false); }
+        retireLegacy(); fails = 0; reason = null; tell(o.onStatus); return Promise.resolve(true);
+      }
       flushGen = gen;
       var run = dates.reduce(function (p, d) {
         return p.then(function (ok) { return pushDay(ctx, d).then(function (one) { return ok && one; }); });
       }, Promise.resolve(true)).then(function (ok) {
         if (flushing === run) flushing = null;
         if (ctx.gen !== gen) return false;
+        if (ok && stuck) { ok = false; reason = "storage"; }
         if (ok) { fails = 0; reason = null; retireLegacy(); }
         else { fails++; schedule(backoff(fails)); }   // still queued: try again later, waiting longer each time
         tell(o.onStatus);
@@ -671,6 +771,7 @@
             var changed = [], failed = false;
             res.rows.forEach(function (row) {
               var d = row.log_date, doc = rowDoc(row), rec = readRec(d), cur = rec ? rec.r : 0;
+              if (unsaved[d]) { if (!resave(d)) failed = true; return; }   // a refused change goes first (queued)
               if (queued(rec)) return;                             // waiting to go up: ours is newer
               if (cur !== (startRev[d] || 0)) return;              // changed since this download began
               if (rec && same(docOf(rec), doc)) return;
@@ -963,10 +1064,16 @@
       return Object.keys(keys).filter(function (k) { return !same(before[k] && before[k].v, after[k] && after[k].v); });
     }
     function tellStatus() { if (statusFn) { try { statusFn(); } catch (e) {} } }
-    // Take the stored copy as it is (it was written by this account's writer tab).
+    // Take the stored copy (written by this account's writer tab). Values this device refused to store
+    // (unsavedKeys: key -> { v, t }) go back on top, as the writer, until they are stored.
     function adopt(stored) {
-      var before = mem.entries;
+      var before = mem.entries, keep = keysOf(unsavedKeys);
       mem = stored ? { entries: sanitize(stored.entries), dirty: stored.dirty } : { entries: {}, dirty: false };
+      if (keep.length && canWrite()) {
+        mem.entries = mergeEntries(mem.entries, unsavedKeys);
+        if (acct !== LOCAL_ACCOUNT) mem.dirty = true;
+        save(keep);
+      }
       notify(changedKeys(before, mem.entries));
     }
     // Saving (the writer only): the whole state, synchronously. If the device refuses, the keys stay marked
@@ -974,7 +1081,7 @@
     function save(keys) {
       if (!canWrite()) return false;
       if (writeJSON(storage, keyOf(), { acct: acct, dirty: mem.dirty, entries: mem.entries, w: token() })) { unsavedKeys = {}; tellStatus(); return true; }
-      (keys || []).forEach(function (k) { unsavedKeys[k] = true; });
+      (keys || []).forEach(function (k) { if (has(mem.entries, k)) unsavedKeys[k] = mem.entries[k]; });
       if (saveErrorFn) { try { saveErrorFn(new Error("state not saved")); } catch (e) {} }
       tellStatus();
       return false;
@@ -1030,10 +1137,9 @@
         mem.entries = mergeEntries(mem.entries, remote);
         var heard = changedKeys(before, mem.entries);
         if (heard.length) { save(heard); notify(heard); }
-        if (!changedKeys(remote, mem.entries).length && keysOf(remote).length === keysOf(mem.entries).length) {
-          if (changeNo === startNo && mem.dirty) { mem.dirty = false; save([]); }
-          return true;
-        }
+        // Nothing to send only when this device has no unconfirmed change. A dirty state is written even if the
+        // server already matches: that write moves updated_at on, so a delayed older request loses its check.
+        if (!mem.dirty && !changedKeys(remote, mem.entries).length && keysOf(remote).length === keysOf(mem.entries).length) return true;
         if (!canWrite()) { reason = "read-only"; return false; }
         var nextTasks = Object.assign(sanitize(tasks), { _state: clone(mem.entries) });
         var write;
@@ -1142,7 +1248,7 @@
       },
       sync: sync,
       flush: function () { if (timer) { clearTimeout(timer); timer = null; } return mem.dirty ? sync() : Promise.resolve(true); },
-      saveNow: function () { if (Object.keys(unsavedKeys).length) save(Object.keys(unsavedKeys)); },
+      saveNow: function () { var keep = keysOf(unsavedKeys); if (keep.length && canWrite()) { mem.entries = mergeEntries(mem.entries, unsavedKeys); save(keep); } },
       isDirty: function () { return mem.dirty; },
       account: function () { return acct; },
       onSaveError: function (fn) { saveErrorFn = typeof fn === "function" ? fn : null; },
@@ -1164,6 +1270,8 @@
   window.Writer = {
     takeOver: writer.takeOver,
     isWriter: writer.isWriter,
+    blocked: writer.blocked,
+    setItem: function (k, v) { return writer.setItem(k, v); },
     account: writer.account,
     settled: writer.settled,
     onChange: writer.onChange

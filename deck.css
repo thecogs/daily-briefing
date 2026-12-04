@@ -118,6 +118,7 @@
 
 /* reveal and grade */
 .dk-act { display: flex; flex-direction: column; gap: 0.625rem; }
+.dk-ro { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--bad); text-align: center; }
 .dk-reveal { width: 100%; }
 .dk-kbd {
   margin-left: 0.5rem; padding: 0.0625rem 0.4375rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
