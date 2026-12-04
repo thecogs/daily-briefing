@@ -15,12 +15,15 @@ A personal daily-routine dashboard and learning center: a static site, no build 
 - [Why some things link out instead of embedding](#why-some-things-link-out-instead-of-embedding)
 - [Data and storage](#data-and-storage)
 - [Running locally](#running-locally)
+- [Offline and installing](#offline-and-installing)
 - [Deploying changes](#deploying-changes)
 - [Content sources and licensing](#content-sources-and-licensing)
 
 ## What it does
 
-Three tabs: **Today**, **Learn** and **History**.
+Four tabs: **Today**, **Learn**, **Bible** and **History**, all in one page: lessons, the Bible reader, the word deck and the crossword open inside it, and the browser's Back button and deep links (`#learn/…`, `#bible/…`, `#deck`, `#story`, `#history`) work throughout. It installs as an app (see [Offline and installing](#offline-and-installing)) and opens offline once it has been visited.
+
+**Today's 15 minutes**, the button at the top of Today, runs a short guided sequence with nothing to choose: today's French story and its quiz, then the next lesson in the course touched most recently, then the next unread psalm. A slim strip shows the step ("1 of 3 · Story") with Next, Skip and Exit; steps already done today are skipped, and finishing all three turns the button into "Done for today".
 
 **Today** tracks 14 daily habits as one-tap checkboxes that move into a "Completed today" list when done (tap the chip to undo). Progress, a 14-day strip and a day streak are computed from what you've checked off. Some habits open into their own tile:
 
@@ -28,12 +31,14 @@ Three tabs: **Today**, **Learn** and **History**.
 - **Strength training** and **Cardio** (hike, run or 10k steps): plain check-offs.
 - **Read a poem**: a real, different poem fetched live every day from [PoetryDB](https://poetrydb.org) (public domain).
 - **Pray**: a daily passage from the Douay-Rheims Bible, with a link to the [day's Mass readings](https://bible.usccb.org/daily-bible-reading).
-- **20 min of French**: a French story of the day from `data/french-stories.json` (listen to it, open the glossary, take the short quiz, read the original), then the next lesson of the French course, with the older rotating short reads folded underneath. Finishing the story quiz or a French lesson ticks the habit.
+- **20 min of French**: a French story of the day from `data/french-stories.json` (listen to it, open the glossary, take the short quiz, read the original), then the next lesson of the French course, with the older rotating short reads folded underneath. Finishing the story quiz or a French lesson ticks the habit. A **word deck** card on top shows how many words are due: the glossary of every story whose quiz you've finished and the vocabulary of every finished French lesson become flashcards (`#deck`), reviewed on a spaced schedule (Leitner boxes, 1 to 64 days; well-known words switch to typing the French). Reviewing 10 words in a day, or everything due, also ticks French.
 - **Crossword**: Stan Newman's Daily Crossword (the one Dictionary.com runs), playable inside the tile on wider screens and in a full-screen sheet on phones, with an "Open in new tab" fallback; plus a quick 5×5 warm-up generated every day.
 - **Morning stretch**: Baduanjin, the "Eight Pieces of Brocade" qigong set.
-- **Learn something new**: a shuffleable fact tile; finishing any lesson ticks this habit.
+- **Learn something new**: one fact a day from `data/facts.json`, with its topic and a link to its source (Shuffle shows another); finishing any lesson ticks this habit. If the file can't be read the tile says so; it never shows unsourced facts.
 
 **Learn** is a set of short courses. Each course is units of four 5-minute lessons and one longer capstone, every lesson ending in a quiz. Missed questions come back in Review until answered correctly. Finishing a lesson is recorded against the day, so it shows in History and syncs across devices.
+
+**Bible** is the whole Douay-Rheims (Challoner revision, 73 books) read in the page from `data/bible/`: every book grouped by testament with chapters read, a quick-jump field ("jn 3", "ps 22", "1 sam 3", "apoc"), a long-form reader (text size, verse numbers on or off, book and chapter pickers, Previous/Next across books, swipe and arrow keys), bookmarks, copy with reference, verse links (`#bible/john/3/16`), reading plans (the Gospels in 30 days, the Psalms in a month, the New Testament in 90 days, the whole Bible in a year, or one book at a time) and a one-tap download of every book for offline reading. A chapter counts as read when you reach its end or tap **Mark as read**. Your place, read chapters, plan and bookmarks are saved under `bible` in `AppState`, so they sync across devices. Today shows a **Continue reading** card with the plan's next reading.
 
 **History** lists every past day with the habits and lessons completed.
 
@@ -48,7 +53,7 @@ Two kinds of course:
 - **Written courses** (French, history, biology, medicine): original lessons written for this project.
 - **Human-text-only courses** (poetry and literature, Scripture): every reading is quoted word for word from a named author in a public-domain edition, checked by script against the fetched source. Only the titles and quiz questions are written for the project. Scripture is always the Douay-Rheims Bible (Challoner revision).
 
-The daily verses are built the same way: `data/verse-refs.txt` is a curated list of references, and `tools/build-verses.mjs` copies the text for each out of the Douay-Rheims (Project Gutenberg ebook 8300) into `data/verses.json`.
+The daily verses are built the same way: `data/verse-refs.txt` is a curated list of references, and `tools/build-verses.mjs` copies the text for each out of the Douay-Rheims in `data/bible/` (built from Project Gutenberg ebook 1581) into `data/verses.json`.
 
 ## Authentication and sync
 
@@ -62,7 +67,19 @@ To stand this up for a new Supabase project:
 4. **Authentication → URL Configuration**: set **Site URL** (and add to **Redirect URLs**) to the app's real deployed URL — e.g. `https://thecogs.github.io/daily-briefing/`. Skipping this sends people back to Supabase's placeholder `localhost:3000` after sign-in instead of the app.
 5. **Project Settings → API**: copy the **Project URL** and **anon public** key into the `SUPABASE_URL` / `SUPABASE_ANON_KEY` constants near the top of the script in `index.html`.
 
-The first time a device with existing local history signs in, that history is imported into Supabase automatically (see `loadRemoteData` in `index.html`).
+The first time a device with existing local history signs in, that history is imported into Supabase automatically.
+
+Sync is in `state.js` (`DaySync` for days, `AppState` for everything else), used by `index.html`:
+
+- **Kept per account.** Everything on the device is stored under keys for the signed-in account (`mlg1:<account id>:…`), so another person signing in on the same device starts from their own data and never sees, or uploads, the previous person's. The shared cache older versions kept goes only to the account the old version was signed in as (read from the session it left behind; with none it is left untouched). Its days are merged in gently (they fill gaps, and a completed habit or lesson beats a not-done one), and the old cache is removed only once the server has confirmed every one of them.
+- **One writer per device.** Only one tab per device changes anything: the one holding the account's writer lease (a Web Lock, `navigator.locks`, plus a fencing key `mlg1:<account>:writer` that every save and upload checks, so a tab that wakes from being frozen after another took over is refused before it writes). Other tabs are read-only: they follow the writer's changes live, dim and block the controls that change data, and show "Daily Briefing is open in another tab. This one is read-only." with a **Use here** button, which asks the writer to hand over and takes the lease after about 200 ms if it doesn't answer. Leaving a page releases its lease; coming back takes it again only if it's free. Without Web Locks the last tab to open writes. An installed iPhone or iPad app and a Safari tab don't share storage: they count as two devices, and each fetches the other's changes from the server when it is shown or focused.
+- **Saved on the device first.** The writer stores each change, with its queue, synchronously at the moment it's made, so a tab that closes or crashes right after an edit loses nothing and leaves nothing to recover. The header shows a red "Not saved on this device" while any day or key could not be stored (storage full or blocked), a quiet "Saved on this device · sync pending" while anything is not yet confirmed by the server, and "Not synced: <reason>" (offline, signed out, refused by the server, too large to send) after repeated failures.
+- **Field by field to the server.** A changed field (a habit, unticking one, one lesson result in `_learn`, one step in `_fifteen`, one cleared review question, one cardio option) stays queued until an upload of that exact value is confirmed, so an undo made while an upload is in flight is never lost, even if the tab closes. Only the writer uploads, one day at a time; every request has a 15-second time limit and is cancelled when the tab loses the lease or the account changes. The upload reads the row, applies only the queued fields, and writes it back only if the row is exactly as it was read: the same `updated_at` and, when the request stays a safe size (about 6 KB encoded), the same `tasks` and `cardio`; a "too long" answer (414/431) retries on `updated_at` alone. The new `updated_at` is always at least a millisecond past the one read and past the device clock. A row whose `updated_at` is null is matched with `is null`. It never writes unconditionally: if it keeps losing a race or the database refuses, the fields stay queued and it tries again later, waiting longer each time. No schema change.
+- **Safe downloads.** On start-up, on reconnect (`online`), when the app is shown or focused again and when a tab becomes the writer, queued days go up first, then every row comes down in pages (past Supabase's 1,000-row limit). A day with queued fields, or changed since the download began, is never replaced; nothing is ever deleted or queued by a download; a day that can't be stored makes the download count as failed. Answers that arrive after the account changed, or after signing out, are thrown away.
+- **Offline start.** Offline with an expired token, supabase-js can't refresh the session and reports none, but keeps it stored. The app then opens from the device's copy as that account and connects once the token refreshes. Only a real sign-out (or a session supabase-js deletes) shows the sign-in screen. If the sign-in library itself can't load, the app still opens for an account that signed in before.
+- **Midnight.** A tab left open moves to the new day at midnight and before recording anything, so a lesson finished at 00:10 counts for the new day; it reloads for the new day's picks when that interrupts nothing.
+
+`node tools/test-state.mjs` tests all of this against a stubbed Supabase client (accounts, the writer lease and read-only tabs, two devices, races, slow reads, timeouts, paging, merges; `NO_LOCKS=1` runs it as a browser without Web Locks). The signed-in browser path can't run off the deployed URL; on `localhost` a test can hand the page a stub client as `window.__DB_TEST_CLIENT__` (the deployed site ignores it). Real Supabase has not been exercised by these tests.
 
 ## Why some things link out instead of embedding
 
@@ -72,13 +89,18 @@ The crossword is the one embed that works. Dictionary.com's own page refuses fra
 
 ## Data and storage
 
-Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). Learning progress rides in the same `tasks` column under keys that start with `_` (`_learn` for finished lessons and scores, `_review` for cleared review questions, `_story` for the day's French story quiz), so it needed no schema change. `localStorage` plays a supporting role: it's an offline cache written alongside every sync, and it's the source for the one-time import into Supabase on a device's first sign-in.
+Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). Learning progress rides in the same `tasks` column under keys that start with `_` (`_learn` for finished lessons and scores, `_review` for cleared review questions, `_story` for the day's French story quiz), so it needed no schema change. `localStorage` holds each account's copy on the device (see [Authentication and sync](#authentication-and-sync)); it is what the app opens from offline, and the source for the one-time import into Supabase on an account's first sign-in.
 
 | Key | What it holds |
 |---|---|
-| `morning-ledger-v7` | Local cache of each day's checkbox state, keyed by date |
+| `mlg1:<account>:d:<date>` | One day for one account: `{ t: tasks, c: cardio, q: fields waiting to go up, u: old-cache fields waiting to go up, r: revision, w: write id }` |
+| `mlg1:<account>:state` | That account's `AppState` copy, whether it has unsent changes, and a write id |
+| `mlg1:<account>:writer` | The page id of this device's writer tab for that account (the fencing key; see "One writer per device") |
+| `mlg1:legacy-owner`, `mlg1:<account>:legacy` | Whose the old shared cache (`morning-ledger-v7`, `morning-ledger-cardio-log-v1`) was, and that account's record of merging it; the old cache is removed once the server has confirmed it |
+| `morning-ledger-learn-recent-v1:<account>`, `morning-ledger-fifteen-run-v1:<account>` (session) | Recently opened courses, and a guided run in progress, per account |
 | `morning-ledger-idx-v7` | Which rotating poem/verse/lesson was picked for each date (not synced — deterministic from the date, so it's identical on every device anyway) |
-| `morning-ledger-cardio-log-v1` | Local cache of which cardio option(s) were checked each day |
+
+**State that isn't tied to a day** (Bible reading place and plans under `bible`, flashcard scheduling under `srs`) goes through `window.AppState` in `state.js`: `get(key)`, `set(key, value)`, `subscribe(fn)` and `ready`. Its server copy is one extra `daily_logs` row per user with `log_date = '1970-01-01'` and `tasks = { "_state": { "<key>": { "v": value, "t": ms } } }`; two devices merge key by key, written back only if the row is unchanged since it was read. `AppState.registerMerge(key, fn)` sets how a key's two copies combine; `bible` and `srs` merge at the level you edit them (reading place and settings by their own timestamps, read chapters and bookmarks one by one with removals remembered, flashcards per card by latest review), and any other key takes the newest copy. Everything that walks days skips that row (`DaySync` never lets it into the day store, and History, the streak, the 14-day strip and the Learn progress scan all filter it). "Today's 15 minutes" records its steps in the day's `tasks._fifteen`.
 
 The Supabase project URL and anon key are embedded in `index.html` — that's expected for Supabase's client-side model; the anon key can't read or write anyone's data on its own, only what the row-level security policies allow for the signed-in user. The database password and the Google OAuth client secret are **not** in this repo (see `.env`, which is gitignored) — they're only needed once, inside Supabase's own dashboard.
 
@@ -93,6 +115,16 @@ python3 -m http.server 8080
 
 On `localhost` the app skips sign-in and runs on local storage only ("local preview"), because Google and Supabase only redirect back to the deployed URL (see [Authentication and sync](#authentication-and-sync)). Verify the actual sign-in flow on the deployed site.
 
+The service worker also runs on `localhost`. It is network-first, so edits show on reload; to test the subpath the live site uses, serve a parent folder with the repo linked in as `daily-briefing/` and open `http://localhost:<port>/daily-briefing/`.
+
+## Offline and installing
+
+- `manifest.webmanifest` and the icons in `icons/` make it installable: **Install app** in the header on Chrome, Edge and Android; on iPhone and iPad a one-time note on Today explains Share → Add to Home Screen. Sign in in Safari before adding it to the Home Screen: an installed iOS web app keeps its own storage, and Google sign-in started inside it may not come back to it.
+- `sw.js` caches the app so it opens offline once visited. Pages, code, styles and small JSON (courses, stories, facts, verses, Mass readings) are network first, so a deploy shows up on the next load, with the cached copy used offline or when the network stalls. `data/bible/*.json` is cache first in its own cache and is kept when the app updates. It never touches other sites (Supabase, PoetryDB, the crossword), anything but GET, or sign-in callbacks (`?code=`, `error=`, `access_token=`).
+- When `sw.js` changes, the new version takes over at once and the page offers **Reload**. Bump `VERSION` in `sw.js` when its `CORE` or `OPTIONAL` list changes; bump `BIBLE_VERSION` only if the Bible files themselves change. Every `CORE` file must cache or the new version does not install at all (the previous one stays in charge with its complete cache).
+- An **Offline** badge shows in the header while there's no connection; changes made then are queued and synced when it returns.
+- supabase-js is vendored and pinned in `vendor/` (version and SHA-384 in `vendor/README.md`), so start-up never depends on a CDN.
+
 ## Deploying changes
 
 Pushing to `main` is enough — GitHub Pages serves directly from the branch root (Settings → Pages → Deploy from a branch → `main` / `/`).
@@ -106,9 +138,10 @@ git push
 ## Content sources and licensing
 
 - Poems on the Today tab: fetched live from PoetryDB (Dickinson, Blake, Keats, Shelley, Whitman and Rossetti, all public domain in the US). A small bundled set is shown only if the fetch fails.
-- Scripture: the Douay-Rheims Bible, Challoner revision, public domain, copied from Project Gutenberg ebook 8300.
+- Scripture: the Douay-Rheims Bible, Challoner revision, public domain, copied from Project Gutenberg ebook 1581.
 - Poetry and Scripture courses: public-domain texts, each listed with its source in the course's `sources` and shown at the foot of the course page.
-- Other courses, the fun facts, the short French reads, the qigong descriptions and the crossword word bank: written for this project.
+- Other courses, the short French reads, the qigong descriptions and the crossword word bank: written for this project.
+- Facts of the day (`data/facts.json`): written for this project, each linking to the source it rests on.
 - French stories of the day: short French texts written for this project about real news stories, each linking to the original report.
 - The daily crossword: Stan Newman's Daily Crossword, played in Arkadium's own player (their content, ads and terms), not copied here.
 

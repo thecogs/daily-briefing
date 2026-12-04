@@ -2,6 +2,7 @@
   "id": "biology-how-life-works",
   "title": "Biology: How Life Works",
   "emoji": "🧬",
+  "color": "teal",
   "tagline": "Mechanisms, the experiments that proved them, and the arguments still unsettled.",
   "description": "Molecular and evolutionary biology at the level of mechanism: proton gradients and rotary motors, genome structure and regulation, population genetics and the limits of selection, and the microbial world that supplied most of the laboratory's tools. Each unit builds from the key experiments, names the numbers that are well established, and says plainly where the field still disagrees.",
   "level": "Advanced",

@@ -16,6 +16,8 @@ const warn = (where, msg) => { warnings++; console.log(`warn   ${where}: ${msg}`
 const isStr = (v) => typeof v === "string" && v.trim().length > 0;
 const words = (s) => (String(s).match(/\S+/g) || []).length;
 const BAD_MARKUP = /<[a-zA-Z/][^>]*>|\]\(|^#{1,6}\s/m;
+// Subject colours defined in index.html ([data-subj="..."]) and accepted by learn.js. Keep the three lists in step.
+const COLORS = ["oxblood", "navy", "plum", "gold", "forest", "teal", "brick"];
 
 function blockText(b) {
   switch (b.type) {
@@ -69,6 +71,8 @@ for (const id of ids) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) err(id, "id must be lowercase kebab-case");
   for (const f of ["title", "emoji", "tagline", "description", "level"]) if (!isStr(c[f])) err(id, `missing ${f}`);
   if (isStr(c.tagline) && c.tagline.length > 90) warn(id, "tagline over 90 characters");
+  if (c.color === undefined) warn(id, `no color; the course will use the main accent (pick one of ${COLORS.join(", ")})`);
+  else if (!COLORS.includes(c.color)) err(id, `color must be one of ${COLORS.join(", ")} (got ${JSON.stringify(c.color)})`);
   if (!Array.isArray(c.units) || !c.units.length) { err(id, "no units"); continue; }
 
   const seen = new Set();

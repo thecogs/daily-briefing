@@ -1,0 +1,1173 @@
+/*
+ * state.js: the app's storage and sync layer. Plain script, no dependencies. Load it before learn.js and the
+ * feature modules. Tested by tools/test-state.mjs.
+ *
+ * Everything on the device is kept per account, under keys that start "mlg1:<account>:", so one person's
+ * history never shows up for, or gets uploaded by, the next person who signs in on the same device. Local
+ * preview (localhost) uses the account "local".
+ *
+ * 1. window.AppState: state that is not tied to a day (Bible place and plan under "bible", flashcards under
+ *    "srs", any future key).
+ *      AppState.get(key)          the value (a copy), or undefined. Synchronous.
+ *      AppState.set(key, value)   saves on the device and syncs a moment later. Values are JSON. Always set a new
+ *                                 value: mutating what get() returned does nothing.
+ *      AppState.subscribe(fn)     fn(key) runs when a value changed because another device, another tab or an
+ *                                 account switch changed it. Returns an unsubscribe function.
+ *      AppState.ready             resolves once the first server load has been tried (at once when there is no
+ *                                 server). Never rejects.
+ *      AppState.registerMerge(key, fn(local, remote) -> merged)
+ *                                 how two copies of a key combine (otherwise the newest copy wins). Built in:
+ *                                 "bible" and "srs" (see mergeBible and mergeSrs below for the shapes).
+ *      AppState.isSaved()         whether the last save to this device's storage succeeded.
+ *    Server copy (no schema change): the daily_logs row dated 1970-01-01, tasks = { _state: { key: { v, t } } }.
+ *
+ * 2. window.DaySync: one daily_logs row per date ({ tasks, cardio }). index.html creates it once and keeps the
+ *    store/cardio objects it hands over; DaySync fills them for the signed-in account and updates them in place.
+ *
+ * 3. window.Writer: which tab writes. One tab per device writes each account's data, the one holding the
+ *    writer lease (see createWriter). Every other tab is read-only: it shows what the writer stores, and
+ *    AppState.set() and DaySync.persist() refuse there. Writer.takeOver() is the "Use here" button.
+ *
+ * How an edit gets to the server without losing it, or anyone else's:
+ *  - Each date is its own record on the device: { t: tasks, c: cardio, q: fields waiting to go up, u: fields from
+ *    the old cache waiting to go up, r: revision, w: write id }. A field stays in q from the moment it is changed
+ *    until an upload of that exact value is confirmed, so an edit (or an undo) made while an upload is in flight
+ *    stays queued even if the tab then closes.
+ *  - Only the writer tab stores anything, synchronously, at the moment of the edit: a crash or a closed tab loses
+ *    nothing and leaves nothing to recover.
+ *  - An upload reads the server row, applies only the queued fields, and writes back only if the row is exactly
+ *    as read: same updated_at and, for normal-sized days, the same tasks and cardio (so an old client that writes
+ *    without touching updated_at is caught too). Otherwise it reads again. It never writes unconditionally: if it
+ *    keeps losing, or the database refuses, the fields stay queued and it tries again later.
+ *  - A download never touches a date with queued fields, or one that changed since the download began, never
+ *    deletes anything, and never queues anything.
+ *  - Every request has a time limit and remembers the account and connection it was made for; losing the lease
+ *    or switching account cancels it, and an answer that arrives after that is thrown away.
+ */
+(function () {
+  "use strict";
+
+  var SENTINEL = "1970-01-01";
+  var TABLE = "daily_logs";
+  var DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var NS = "mlg1";
+  var LOCAL_ACCOUNT = "local";
+  var LEGACY_STORE = "morning-ledger-v7";           // the shared cache older clients kept
+  var LEGACY_CARDIO = "morning-ledger-cardio-log-v1";
+  var LEGACY_DIRTY = "morning-ledger-dirty-v1";     // an earlier unsent-dates queue, recording its owner
+  var LEGACY_STATE = "morning-ledger-state-v1";     // an earlier AppState cache, recording its owner
+  var LEGACY_OWNER = NS + ":legacy-owner";          // whose the shared cache was (see noteLegacyOwner)
+  var PAGE = 500;
+  var CAS_TRIES = 4;
+  var URL_LIMIT = 6000;                             // encoded filter size above which a day is matched on updated_at only
+  var DAY_PUSH_DELAY = 400;
+  var STATE_PUSH_DELAY = 1200;
+  var READY_TIMEOUT = 8000;
+  var SEP = "\u001f";
+  // Maps inside a day's tasks that merge entry by entry rather than as a whole.
+  var MAP_KEYS = { _learn: 1, _fifteen: 1 };
+  // Names that would reach an object's prototype if assigned: never read from or written to synced data.
+  // (A list of strings: "__proto__" in an object literal would not create a property to check against.)
+  var RESERVED = ["__proto__", "constructor", "prototype"];
+
+  // ------------------------------------------------------------------------------------------- helpers
+  function isDayKey(k) { return typeof k === "string" && DAY_RE.test(k) && k !== SENTINEL; }
+  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function safeKey(k) { return typeof k === "string" && k.length > 0 && k.length <= 200 && RESERVED.indexOf(k) === -1 && k.indexOf(SEP) === -1; }
+  function dict() { return Object.create(null); }   // a lookup table for untrusted keys
+  function plain(d) { var o = {}; Object.keys(d).forEach(function (k) { if (safeKey(k)) o[k] = d[k]; }); return o; }
+  function keysOf(o) { return isObj(o) ? Object.keys(o).filter(safeKey) : []; }
+  function obj(v) { return isObj(v) ? v : {}; }
+  // A deep copy that keeps only plain JSON and drops reserved keys at every level.
+  function sanitize(v) {
+    if (Array.isArray(v)) return v.map(sanitize);
+    if (isObj(v)) { var o = {}; keysOf(v).forEach(function (k) { o[k] = sanitize(v[k]); }); return o; }
+    return typeof v === "number" || typeof v === "string" || typeof v === "boolean" || v === null ? v : null;
+  }
+  function clone(v) { return v === undefined ? undefined : sanitize(JSON.parse(JSON.stringify(v))); }
+  // JSON with sorted keys, so two copies of the same data always compare equal.
+  function canon(v) {
+    if (v === undefined) return "u";
+    if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
+    if (isObj(v)) return "{" + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ":" + canon(v[k]); }).join(",") + "}";
+    return JSON.stringify(v);
+  }
+  function same(a, b) { return a === b || canon(a) === canon(b); }
+  function num(v) { return typeof v === "number" && isFinite(v) ? v : 0; }
+  function union(a, b) {
+    var out = (a || []).slice();
+    (b || []).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); });
+    return out;
+  }
+  function readJSON(storage, k) {
+    try { var raw = storage && storage.getItem(k); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function writeJSON(storage, k, v) {
+    try { if (!storage) return false; storage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
+  }
+  function removeKey(storage, k) { try { if (storage) storage.removeItem(k); } catch (e) {} }
+  function storageKeys(storage) {
+    var out = [];
+    try { for (var i = 0; i < storage.length; i++) { var k = storage.key(i); if (k) out.push(k); } } catch (e) {}
+    return out;
+  }
+  var tokenNo = 0;
+  var TAB = null;                                   // this page's id (set at the bottom): the writer's fencing value
+  // An id for one write to the device: unique within this tab even with a stopped clock, random across tabs.
+  function token() { return Date.now().toString(36) + "." + (++tokenNo).toString(36) + "." + Math.random().toString(36).slice(2, 8); }
+  // A Supabase call resolves { data, error } or rejects (network); both end up as one shape.
+  function settle(p) {
+    try {
+      return Promise.resolve(p).then(function (res) { return res || {}; }, function (err) { return { error: err || new Error("failed"), network: true }; });
+    } catch (e) { return Promise.resolve({ error: e, network: true }); }
+  }
+  function isDuplicate(err) { return !!err && (err.code === "23505" || /duplicate key/i.test(String(err.message || ""))); }
+  // A timestamptz from the server (or from this file) in microseconds.
+  function stampMicros(s) {
+    var m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2})(?:\.(\d+))?(Z|[+-]\d{2}(?::?\d{2})?)?$/.exec(String(s || ""));
+    if (!m) return 0;
+    var tz = !m[4] || m[4] === "Z" ? "Z" : m[4].length === 3 ? m[4] + ":00" : m[4].replace(/^([+-]\d{2})(\d{2})$/, "$1:$2");
+    var base = Date.parse(m[1] + "T" + m[2] + tz);
+    return isFinite(base) ? base * 1000 + Number(((m[3] || "") + "000000").slice(0, 6)) : 0;
+  }
+  // The next row version: at least a full millisecond past the version just read, and past this device's
+  // clock, so it always changes even when this device's clock is behind or stopped.
+  function nextStamp(read) { return new Date(Math.max(Date.now(), Math.ceil((stampMicros(read) + 1000) / 1000))).toISOString(); }
+  // How long the equality filters on tasks and cardio make the request URL, as sent (percent-encoded).
+  function matchSize(tj, cj) { return encodeURIComponent("eq." + tj).length + encodeURIComponent("eq." + cj).length + 200; }
+  // Why a request failed, in words the header can show.
+  function reasonOf(res) {
+    var e = res.error || {}, st = res.status || e.status, msg = String(e.message || "");
+    if (res.network || /failed to fetch|network/i.test(msg)) return "offline";
+    if (st === 414 || st === 431 || /too long|too large/i.test(msg)) return "too-large";
+    if (st === 401 || /jwt|token|auth/i.test(msg) || e.code === "PGRST301" || e.code === "PGRST302") return "signed-out";
+    return "refused";
+  }
+  function tooLarge(res) { return !!res.error && reasonOf(res) === "too-large"; }
+  function onDomReady(win) {
+    var doc = win && win.document;
+    if (!doc || doc.readyState !== "loading") return Promise.resolve();
+    return new Promise(function (r) { doc.addEventListener("DOMContentLoaded", function () { r(); }); });
+  }
+  // Every database request: at most REQ_TIMEOUT, and cancellable (writer lost, account switched), so a stalled
+  // fetch never holds up the next upload. Cancellers stay in `inflight` until the request ends.
+  var REQ_TIMEOUT = 15000;
+  function request(builder, inflight) {
+    var ac = typeof AbortController === "function" ? new AbortController() : null, stop;
+    var b = ac && typeof builder.abortSignal === "function" ? builder.abortSignal(ac.signal) : builder;
+    var cut = new Promise(function (r) { stop = r; });
+    var c = { abort: function (why) { if (ac) ac.abort(); stop({ error: { message: why || "the request was cancelled" }, network: true }); } };
+    var t = setTimeout(function () { c.abort("the request timed out"); }, REQ_TIMEOUT);
+    inflight.push(c);
+    return Promise.race([settle(b), cut]).then(function (res) { clearTimeout(t); var i = inflight.indexOf(c); if (i !== -1) inflight.splice(i, 1); return res; });
+  }
+  function cancelAll(inflight) { inflight.splice(0).forEach(function (c) { c.abort(); }); }
+  function backoff(n) { return Math.min(60000, 2000 * Math.pow(2, Math.max(0, n - 1))) * (0.75 + Math.random() * 0.5); }
+
+  // ------------------------------------------------------------------------------------------- day fields
+  // A day is { t: tasks, c: cardio }. A field path is parts joined by SEP:
+  //   t<k>                        a habit or other value in tasks (including an explicit false)
+  //   t<map><entry>               one entry of _learn or _fifteen
+  //   t_review<sub>#<json item>   one member of an array inside _review (cleared questions)
+  //   c<option>                   one cardio option
+  function docOf(rec) { return { t: sanitize(obj(rec && rec.t)), c: sanitize(obj(rec && rec.c)) }; }
+  function rowDoc(row) { return { t: sanitize(obj(row && row.tasks)), c: sanitize(obj(row && row.cardio)) }; }
+  function emptyDoc() { return { t: {}, c: {} }; }
+  function isEmptyDoc(d) { return !Object.keys(d.t).length && !Object.keys(d.c).length; }
+  function pathsOf(doc) {
+    var out = [];
+    keysOf(doc.t).forEach(function (k) {
+      var v = doc.t[k];
+      if (MAP_KEYS[k] && isObj(v)) keysOf(v).forEach(function (s) { out.push(["t", k, s].join(SEP)); });
+      else if (k === "_review" && isObj(v)) keysOf(v).forEach(function (s) {
+        if (Array.isArray(v[s])) v[s].forEach(function (item) { out.push(["t", k, s, "#" + JSON.stringify(item)].join(SEP)); });
+        else out.push(["t", k, s].join(SEP));
+      });
+      else out.push(["t", k].join(SEP));
+    });
+    keysOf(doc.c).forEach(function (k) { out.push(["c", k].join(SEP)); });
+    return out;
+  }
+  // A path from storage is checked before use: two to four parts, known roots, no reserved keys.
+  function parsePath(path) {
+    if (typeof path !== "string") return null;
+    var p = path.split(SEP);
+    if (p.length < 2 || p.length > 4 || (p[0] !== "t" && p[0] !== "c") || !safeKey(p[1])) return null;
+    if (p.length >= 3 && (p[0] !== "t" || !safeKey(p[2]))) return null;
+    if (p.length === 4) {
+      if (p[1] !== "_review" || p[3].charAt(0) !== "#") return null;
+      try { p[3] = { item: sanitize(JSON.parse(p[3].slice(1))) }; } catch (e) { return null; }
+    }
+    return p;
+  }
+  function validPaths(list) { return (Array.isArray(list) ? list : []).filter(function (p) { return !!parsePath(p); }); }
+  function getAt(doc, path) {
+    var p = parsePath(path);
+    if (!p) return undefined;
+    var root = p[0] === "c" ? doc.c : doc.t;
+    if (p.length === 2) return has(root, p[1]) ? root[p[1]] : undefined;
+    var sub = has(root, p[1]) ? root[p[1]] : undefined;
+    if (!isObj(sub)) return undefined;
+    if (p.length === 3) return has(sub, p[2]) ? sub[p[2]] : undefined;
+    var arr = has(sub, p[2]) ? sub[p[2]] : undefined, item = p[3].item;
+    return Array.isArray(arr) && arr.some(function (x) { return same(x, item); }) ? true : undefined;
+  }
+  function putAt(doc, path, v) {
+    var p = parsePath(path);
+    if (!p) return;
+    var root = p[0] === "c" ? doc.c : doc.t;
+    if (p.length === 2) { if (v === undefined) delete root[p[1]]; else root[p[1]] = clone(v); return; }
+    if (!isObj(root[p[1]])) { if (v === undefined) return; root[p[1]] = {}; }
+    var sub = root[p[1]];
+    if (p.length === 3) { if (v === undefined) delete sub[p[2]]; else sub[p[2]] = clone(v); return; }
+    var item = p[3].item;
+    if (!Array.isArray(sub[p[2]])) { if (v === undefined) return; sub[p[2]] = []; }
+    var arr = sub[p[2]], i = -1;
+    arr.forEach(function (x, k) { if (i === -1 && same(x, item)) i = k; });
+    if (v === undefined) { if (i !== -1) arr.splice(i, 1); } else if (i === -1) arr.push(item);
+  }
+  function depth(p) { return p.split(SEP).length; }
+  // The fields where a differs from b.
+  function diffPaths(a, b) {
+    var all = {};
+    pathsOf(a).concat(pathsOf(b)).forEach(function (p) { all[p] = 1; });
+    return Object.keys(all).filter(function (p) { return !same(getAt(a, p), getAt(b, p)); })
+      .sort(function (x, y) { return depth(x) - depth(y); });
+  }
+  // Copy those fields from src onto a copy of dst.
+  function applyPaths(paths, src, dst) {
+    var out = { t: clone(obj(dst.t)), c: clone(obj(dst.c)) };
+    paths.slice().sort(function (x, y) { return depth(x) - depth(y); }).forEach(function (p) { putAt(out, p, getAt(src, p)); });
+    return out;
+  }
+  // The old cache's fields are merged gently: they fill gaps, and a completed (true) value beats a not-done
+  // one, but they never remove or overwrite anything else that is already there.
+  function applyUnion(paths, src, dst) {
+    var out = { t: clone(obj(dst.t)), c: clone(obj(dst.c)) };
+    paths.slice().sort(function (x, y) { return depth(x) - depth(y); }).forEach(function (p) {
+      var L = getAt(src, p), S = getAt(out, p);
+      if (L === undefined) return;
+      if (S === undefined || (L === true && S !== true)) putAt(out, p, L);
+    });
+    return out;
+  }
+  function replaceInPlace(target, key, value) {
+    var cur = target[key], next = sanitize(obj(value));
+    if (isObj(cur)) {
+      Object.keys(cur).forEach(function (k) { delete cur[k]; });
+      keysOf(next).forEach(function (k) { cur[k] = next[k]; });
+    } else target[key] = next;
+  }
+
+  // ------------------------------------------------------------------------------------------- the old cache's owner
+  // Older clients kept one shared cache with no owner. The first time this code runs on a device, it notes
+  // whose Supabase session the old client left behind; only that account may ever adopt the cache. With no
+  // session (and not on localhost, where there are no accounts) the cache is left untouched for good.
+  // sessionKey is this project's own supabase-js key ("sb-<project ref>-auth-token"); other projects on the same
+  // origin (GitHub Pages hosts several) never count. index.html calls this before supabase-js starts.
+  function noteLegacyOwner(storage, sessionKey, local) {
+    if (!storage || readJSON(storage, LEGACY_OWNER) || !(readJSON(storage, LEGACY_STORE) || readJSON(storage, LEGACY_CARDIO))) return;
+    var q = readJSON(storage, LEGACY_DIRTY), sess = sessionKey ? readJSON(storage, sessionKey) : null;
+    var u = sess && (sess.user || (sess.currentSession && sess.currentSession.user));
+    var uid = (isObj(q) && typeof q.uid === "string" && q.uid) || (u && typeof u.id === "string" ? u.id : null) || (local ? LOCAL_ACCOUNT : null);
+    writeJSON(storage, LEGACY_OWNER, { uid: uid, at: Date.now() });
+  }
+  function legacyOwner(storage) { var o = readJSON(storage, LEGACY_OWNER); return isObj(o) && typeof o.uid === "string" ? o.uid : null; }
+
+  // ======================================================================================= the writer lease
+  /*
+   * One tab per device writes an account's data: the tab holding the Web Lock "mlg1:<account>:writer". It also
+   * stores its page id under that name in localStorage (the fencing key), and every write to the account's
+   * storage and every upload checks both, so a tab that was frozen and wakes after another took over goes
+   * read-only before writing anything. Other tabs are read-only and follow the writer through storage events.
+   * takeOver() ("Use here") takes the lock if it is free; otherwise it asks the writer over BroadcastChannel to
+   * hand over and, with no answer in about 200 ms, steals the lock. pagehide/freeze release the lease;
+   * pageshow/resume/shown/focus take it again if it is free. A crashed tab's lock is released by the browser and
+   * leaves nothing to recover. Without Web Locks the fencing key alone decides: the last tab to claim it writes.
+   */
+  function createWriter(storage, win) {
+    var doc = win.document, locks = win.navigator && win.navigator.locks, chan = null;
+    if (!locks || typeof locks.request !== "function") locks = null;
+    try { if (typeof win.BroadcastChannel === "function") chan = new win.BroadcastChannel(NS + ":writer"); } catch (e) {}
+    var acct = null, writer = false, release = null, holdNo = 0, mark = null, answered = null, listeners = [];
+    var settled = Promise.resolve(false);
+    function fenceKey(a) { return NS + ":" + a + ":writer"; }
+    function fence(a) { try { return storage ? storage.getItem(fenceKey(a)) : null; } catch (e) { return null; } }
+    function emit(on, why) { listeners.slice().forEach(function (fn) { try { fn(on, why); } catch (e) { console.error(e); } }); }
+    function letGo() { var r = release; release = null; holdNo++; if (r) r(); }
+    function lose(why) { letGo(); if (writer) { writer = false; emit(false, why); } }
+    function become(a) {
+      if (a !== acct) { letGo(); return false; }
+      mark = TAB;
+      try { storage.setItem(fenceKey(a), TAB); }
+      catch (e) {
+        // Storage full: holding the lock, write anyway and fence on what the key holds now (a tab that takes
+        // over changes it). Without the lock there is nothing to go on.
+        if (!release && storage) return false;
+        mark = fence(a);
+      }
+      if (!writer) { writer = true; emit(true, "claimed"); }
+      return true;
+    }
+    // Resolves true once the lock is held. It stays held until letGo(), or until another tab steals it.
+    function hold(a, opts) {
+      return new Promise(function (resolve) {
+        var mine = 0;
+        try {
+          Promise.resolve(locks.request(fenceKey(a), opts, function (lock) {
+            if (!lock || a !== acct || release) { resolve(false); return null; }
+            mine = ++holdNo;
+            return new Promise(function (r) { release = r; resolve(true); });
+          })).then(null, function () {
+            resolve(false);
+            if (mine && mine === holdNo) { release = null; holdNo++; if (a === acct) lose("taken"); }   // stolen
+          });
+        } catch (e) { resolve(false); }
+      });
+    }
+    function claim(start) {
+      var a = acct;
+      if (!a || writer) return Promise.resolve(writer);
+      // Without locks only a start-up claim takes the key; coming back only resumes this tab's own claim.
+      if (!locks) return Promise.resolve(start || fence(a) === TAB ? become(a) : false);
+      return hold(a, { ifAvailable: true }).then(function (ok) { return ok && become(a); });
+    }
+    function back() {
+      if (!acct || writer || (doc && doc.visibilityState === "hidden")) return;
+      settled = claim(false).then(function (ok) { if (!ok) emit(false, "busy"); return ok; });
+    }
+    function away() { if (writer || release) lose("away"); }
+    if (chan) chan.onmessage = function (e) {
+      var m = e && e.data;
+      if (!isObj(m) || !acct || m.acct !== acct || m.from === TAB) return;
+      if (m.type === "release" && writer) { lose("handed-over"); chan.postMessage({ type: "released", acct: acct, from: TAB }); }
+      else if (m.type === "released" && answered) answered();
+    };
+    if (win.addEventListener) {
+      win.addEventListener("storage", function (e) { if (writer && e && e.key === fenceKey(acct) && fence(acct) !== mark) lose("taken"); });
+      win.addEventListener("pagehide", away);
+      win.addEventListener("pageshow", back);
+      win.addEventListener("focus", back);
+    }
+    if (doc && doc.addEventListener) {
+      doc.addEventListener("freeze", away);
+      doc.addEventListener("resume", back);
+      doc.addEventListener("visibilitychange", function () { if (doc.visibilityState === "visible") back(); });
+    }
+    return {
+      // Work as this account (null: signed out). Resolves once it is known whether this tab writes.
+      useAccount: function (a) {
+        if ((a || null) === acct) return settled;
+        lose("account");
+        acct = a || null;
+        return (settled = claim(true));
+      },
+      takeOver: function () {
+        var a = acct;
+        if (!a || writer) return Promise.resolve(writer);
+        if (!locks) return Promise.resolve(become(a));
+        return (settled = hold(a, { ifAvailable: true }).then(function (free) {
+          return free || new Promise(function (resolve) {
+            var go = function () {
+              go = function () {}; answered = null;
+              hold(a, { ifAvailable: true }).then(function (ok) { return ok || hold(a, { steal: true }); }).then(resolve);
+            };
+            answered = function () { go(); };
+            if (chan) chan.postMessage({ type: "release", acct: a, from: TAB });
+            setTimeout(function () { go(); }, chan ? 200 : 0);
+          });
+        }).then(function (ok) { return ok && become(a); }));
+      },
+      // May this tab write account a now? A failed fencing check drops writer status at once.
+      canWrite: function (a) {
+        if (!writer || !a || a !== acct) return false;
+        if (fence(a) !== mark) { lose("taken"); return false; }
+        return true;
+      },
+      isWriter: function () { return writer; },
+      account: function () { return acct; },
+      settled: function () { return settled; },
+      onChange: function (fn) { if (typeof fn === "function") listeners.push(fn); }
+    };
+  }
+
+  // ======================================================================================= DaySync
+  /*
+   * DaySync.create(o) with o: {
+   *   client, userId        optional; usually given later through attach()
+   *   store, cardio         the app's objects keyed by date; filled and updated in place, never replaced
+   *   storage               localStorage (or a stand-in)
+   *   onMerged(dates)       days changed by another device, by the writer tab or by an upload's merge: repaint them
+   *   onSaveError(err)      a day could not be saved on this device (storage full or blocked)
+   *   onSaved()             a day was saved on this device
+   *   onStatus()            what status() reports may have changed
+   *   onReadOnly()          a change was refused: another tab writes (see the writer lease)
+   * }
+   * Returns { attach(client, account), persist(date) -> accepted?, flush(), pull(), dirtyDates(), status(),
+   * isConnected(), account() }. Only the writer tab stores or uploads anything.
+   */
+  function createDaySync(o) {
+    var storage = o.storage;
+    var store = o.store, cardio = o.cardio;
+    var win = o.win || (typeof window !== "undefined" ? window : {});
+    var acct = null, client = null, gen = 0, inflight = [];
+    var unsaved = {};                               // days whose last change could not be stored on this device
+    var flushing = null, flushGen = -1, again = false, timer = null, fails = 0, reason = null;
+
+    function prefix() { return NS + ":" + acct + ":d:"; }
+    function keyOf(d) { return prefix() + d; }
+    function readRec(d) { var r = readJSON(storage, keyOf(d)); return isObj(r) && typeof r.r === "number" ? r : null; }
+    function queued(rec) { return !!rec && ((Array.isArray(rec.q) && rec.q.length > 0) || (Array.isArray(rec.u) && rec.u.length > 0)); }
+    function tracking() { return acct !== LOCAL_ACCOUNT; }   // local preview has no server: nothing to queue
+    function canWrite() { return !!acct && writer.canWrite(acct); }
+    function memDoc(d) { return { t: sanitize(obj(store[d])), c: sanitize(obj(cardio[d])) }; }
+    function make(doc, q, u, r) {
+      var rec = { t: doc.t, c: doc.c, r: r, w: token() };
+      if (q && q.length) rec.q = q;
+      if (u && u.length) rec.u = u;
+      return rec;
+    }
+    function tell(fn, arg) { if (fn) { try { fn(arg); } catch (e) { console.error(e); } } }
+    // The only way a day reaches storage: by the writer tab, checked at the moment of writing.
+    function writeRec(d, rec) {
+      if (!canWrite()) return false;
+      if (writeJSON(storage, keyOf(d), rec)) { delete unsaved[d]; return true; }
+      unsaved[d] = true;
+      tell(o.onSaveError, new Error("could not save " + d));
+      return false;
+    }
+    function notify(dates) { if (dates.length) tell(o.onMerged, dates); }
+    // Show a stored record (in place). Returns whether the screen changed.
+    function show(d, rec) {
+      var doc = docOf(rec);
+      if (same(memDoc(d), doc)) return false;
+      replaceInPlace(store, d, doc.t); replaceInPlace(cardio, d, doc.c);
+      return true;
+    }
+    function localDates() {
+      var p = prefix();
+      return storageKeys(storage).filter(function (k) { return k.indexOf(p) === 0; }).map(function (k) { return k.slice(p.length); }).filter(isDayKey);
+    }
+    // Everything stored for this account, into the app's objects (in place).
+    function reload() {
+      return localDates().filter(function (d) { var rec = readRec(d); return !!rec && show(d, rec); });
+    }
+
+    // ---- the old shared cache: only for the account the old client was signed in as (noteLegacyOwner), and
+    // only by the writer. Every day in it (from the tasks or the cardio cache) is merged gently (applyUnion),
+    // never over a field already queued, and queued as such. The old cache is removed only once every one of
+    // those days is stored with nothing left in its queue or its unconfirmed set.
+    function claimKey() { return NS + ":" + acct + ":legacy"; }
+    function claimLegacy() {
+      var rawStore = readJSON(storage, LEGACY_STORE), rawCardio = readJSON(storage, LEGACY_CARDIO);
+      if (!(isObj(rawStore) || isObj(rawCardio)) || legacyOwner(storage) !== acct || !canWrite()) return;
+      var claim = readJSON(storage, claimKey());
+      if (isObj(claim) && claim.merged) { retireLegacy(); return; }
+      var oldStore = obj(rawStore), oldCardio = obj(rawCardio), used = [], ok = true, changed = [];
+      union(Object.keys(oldStore).filter(isDayKey), Object.keys(oldCardio).filter(isDayKey)).forEach(function (d) {
+        var doc = { t: sanitize(obj(oldStore[d])), c: sanitize(obj(oldCardio[d])) };
+        if (isEmptyDoc(doc)) return;
+        used.push(d);
+        var rec = readRec(d), cur = rec ? docOf(rec) : emptyDoc(), qNow = validPaths(rec && rec.q);
+        var paths = pathsOf(doc).filter(function (p) { return qNow.indexOf(p) === -1; });
+        var next = applyUnion(paths, doc, cur), u = tracking() ? union(validPaths(rec && rec.u), paths) : [];
+        if (rec && same(next, cur) && same(u, validPaths(rec.u))) return;
+        var nrec = make(next, qNow, u, (rec ? rec.r : 0) + 1);
+        if (writeRec(d, nrec)) { if (show(d, nrec)) changed.push(d); } else ok = false;
+      });
+      notify(changed);
+      if (!ok || !canWrite()) return;                // storage full: the claim waits for next time
+      writeJSON(storage, claimKey(), { merged: true, dates: used, at: Date.now() });
+      retireLegacy();
+    }
+    function retireLegacy() {
+      var claim = readJSON(storage, claimKey());
+      if (!isObj(claim) || !claim.merged || !(readJSON(storage, LEGACY_STORE) || readJSON(storage, LEGACY_CARDIO))) return;
+      var waiting = (Array.isArray(claim.dates) ? claim.dates : []).some(function (d) {
+        var r = isDayKey(d) ? readRec(d) : null;
+        return !r || queued(r);
+      });
+      if (waiting || !canWrite()) return;
+      removeKey(storage, LEGACY_STORE);
+      removeKey(storage, LEGACY_CARDIO);
+      removeKey(storage, LEGACY_DIRTY);
+    }
+
+    // ---- saving on the device: the writer only, synchronously, before anything else happens
+    function persist(d) {
+      if (!acct || !isDayKey(d)) return false;
+      var rec = readRec(d);
+      if (!canWrite()) {
+        // Another tab writes: refuse, and put back what is stored.
+        var changed = false;
+        if (rec) changed = show(d, rec);
+        else if (Object.keys(obj(store[d])).length || Object.keys(obj(cardio[d])).length) { replaceInPlace(store, d, {}); replaceInPlace(cardio, d, {}); changed = true; }
+        if (changed) notify([d]);
+        tell(o.onReadOnly);
+        return false;
+      }
+      // What changed is the difference from the stored record (only this tab writes it). If the device refuses
+      // the write, the record stays as it was: the change stays on screen, the next save finds it again, and the
+      // warning stays on.
+      var mem = memDoc(d);
+      var mine = diffPaths(mem, rec ? docOf(rec) : emptyDoc());
+      var next = make(mem, tracking() ? union(validPaths(rec && rec.q), mine) : [], validPaths(rec && rec.u), (rec ? rec.r : 0) + 1);
+      if (writeRec(d, next)) { tell(o.onSaved); schedule(); }
+      tell(o.onStatus);
+      return true;
+    }
+    function schedule(delay) {
+      if (!client || !acct || !tracking() || !writer.isWriter()) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { timer = null; flush(); }, delay == null ? DAY_PUSH_DELAY : Math.max(delay, DAY_PUSH_DELAY));
+    }
+    function dirtyDates() { return localDates().filter(function (d) { return queued(readRec(d)); }).sort(); }
+
+    if (win.addEventListener) {
+      // The writer tab stored a day of this account (so this tab is read-only): show it.
+      win.addEventListener("storage", function (e) {
+        if (!acct || !e || typeof e.key !== "string" || e.key.indexOf(prefix()) !== 0) return;
+        var d = e.key.slice(prefix().length), rec = isDayKey(d) ? readRec(d) : null;
+        if (rec && show(d, rec)) notify([d]);
+      });
+    }
+    writer.onChange(function (on) {
+      if (!acct || writer.account() !== acct) return;
+      gen++;
+      cancelAll(inflight);
+      clearTimeout(timer);
+      flushing = null;
+      if (on) {
+        // Now the writer: start again from exactly what is stored.
+        notify(reload());
+        claimLegacy();
+        fails = 0; reason = null;
+        schedule(0);
+      }
+      tell(o.onStatus);
+    });
+
+    // ---- uploading (the writer only)
+    function fail(why) { reason = why; return false; }
+    function readOne(ctx, d) {
+      return request(ctx.client.from(TABLE).select("log_date, tasks, cardio, updated_at").eq("user_id", ctx.acct).eq("log_date", d), inflight)
+        .then(function (res) {
+          if (res.error || !Array.isArray(res.data)) { reason = reasonOf(res); return { ok: false }; }
+          return { ok: true, row: res.data.filter(function (r) { return r && r.log_date === d; })[0] || null };
+        });
+    }
+    function onto(s, doc) {
+      var gentle = s.u.filter(function (p) { return s.q.indexOf(p) === -1; });
+      return applyPaths(s.q, s.doc, applyUnion(gentle, s.doc, doc));
+    }
+    // The server confirmed `merged` for day d. Fields sent and not changed since leave the queue. Returns whether
+    // that was stored; if not, the fields stay queued and the next flush redoes it (a read and this step).
+    function ack(ctx, d, s, merged) {
+      if (ctx.gen !== gen || ctx.acct !== acct) return false;
+      var rec = readRec(d), cur = rec ? docOf(rec) : s.doc;
+      var q = validPaths(rec && rec.q).filter(function (p) { return !(s.q.indexOf(p) !== -1 && same(getAt(cur, p), getAt(s.doc, p))); });
+      var u = validPaths(rec && rec.u).filter(function (p) { return s.u.indexOf(p) === -1; });
+      var next = make(applyPaths(q, cur, applyUnion(u, cur, merged)), q, u, (rec ? rec.r : 0) + 1);
+      if (!writeRec(d, next)) return fail(writer.isWriter() ? "storage" : "read-only");
+      if (show(d, next)) notify([d]);
+      return true;
+    }
+    // Apply the queued fields to the row as it is on the server and write it back only if the row is exactly as
+    // read. Losing means read again; after CAS_TRIES, or a refusal, give up for now (the fields stay queued).
+    // Never an unconditional write. plain: match on updated_at only (the day is too large to match as JSON).
+    function casDay(ctx, d, s, tries, plain) {
+      return readOne(ctx, d).then(function (r) {
+        if (!r.ok || ctx.gen !== gen) return false;
+        var row = r.row, server = row ? rowDoc(row) : emptyDoc();
+        var merged = onto(s, server);
+        if (row && same(merged, server)) return ack(ctx, d, s, merged);
+        if (!canWrite()) return fail("read-only");
+        var write;
+        if (row) {
+          write = ctx.client.from(TABLE).update({ tasks: merged.t, cardio: merged.c, updated_at: nextStamp(row.updated_at) })
+            .eq("user_id", ctx.acct).eq("log_date", d);
+          write = row.updated_at == null ? write.is("updated_at", null) : write.eq("updated_at", row.updated_at);
+          // Also require the day itself unchanged (jsonb equality), which catches a writer that leaves updated_at
+          // alone; skipped when that would make the request URL too long.
+          var tj = JSON.stringify(row.tasks == null ? {} : row.tasks), cj = JSON.stringify(row.cardio == null ? {} : row.cardio);
+          if (!plain && matchSize(tj, cj) <= URL_LIMIT) write = write.eq("tasks", tj).eq("cardio", cj);
+          write = write.select("log_date");
+        } else {
+          write = ctx.client.from(TABLE).insert({ user_id: ctx.acct, log_date: d, tasks: merged.t, cardio: merged.c, updated_at: nextStamp(null) }).select("log_date");
+        }
+        return request(write, inflight).then(function (res) {
+          if (ctx.gen !== gen) return false;
+          if (tooLarge(res)) return plain ? fail("too-large") : casDay(ctx, d, s, tries, true);
+          var lost = row ? !res.error && Array.isArray(res.data) && res.data.length === 0 : isDuplicate(res.error);
+          if (lost) return tries > 1 ? casDay(ctx, d, s, tries - 1, plain) : fail("conflict");
+          if (res.error) return fail(reasonOf(res));
+          return ack(ctx, d, s, merged);
+        });
+      });
+    }
+    function pushDay(ctx, d) {
+      if (ctx.gen !== gen || !canWrite()) return Promise.resolve(false);
+      var rec = readRec(d);
+      if (!queued(rec)) return Promise.resolve(true);
+      return casDay(ctx, d, { doc: docOf(rec), q: validPaths(rec.q), u: validPaths(rec.u) }, CAS_TRIES, false);
+    }
+    function flushNow() {
+      if (!client || !acct || !tracking() || !canWrite()) return Promise.resolve(false);
+      if (flushing && flushGen === gen) { again = true; return flushing; }
+      var ctx = { client: client, acct: acct, gen: gen };
+      var dates = dirtyDates();
+      if (!dates.length) { retireLegacy(); fails = 0; reason = null; tell(o.onStatus); return Promise.resolve(true); }
+      flushGen = gen;
+      var run = dates.reduce(function (p, d) {
+        return p.then(function (ok) { return pushDay(ctx, d).then(function (one) { return ok && one; }); });
+      }, Promise.resolve(true)).then(function (ok) {
+        if (flushing === run) flushing = null;
+        if (ctx.gen !== gen) return false;
+        if (ok) { fails = 0; reason = null; retireLegacy(); }
+        else { fails++; schedule(backoff(fails)); }   // still queued: try again later, waiting longer each time
+        tell(o.onStatus);
+        if (again) { again = false; if (ok && dirtyDates().length) return flushNow(); }
+        return ok;
+      }, function (e) { if (flushing === run) flushing = null; console.error(e); fails++; reason = reason || "refused"; schedule(backoff(fails)); tell(o.onStatus); return false; });
+      flushing = run;
+      return run;
+    }
+    function flush() { return writer.settled().then(flushNow); }
+
+    // ---- downloading (the writer only; the other tabs follow it through storage events)
+    // Every day row, oldest first, in pages that follow log_date. Starting after 1970-01-01 leaves the AppState
+    // row out of the query itself.
+    function fetchAll(ctx) {
+      var rows = [], after = SENTINEL, pages = 0;
+      function page() {
+        return request(ctx.client.from(TABLE).select("log_date, tasks, cardio").eq("user_id", ctx.acct)
+          .gt("log_date", after).order("log_date", { ascending: true }).limit(PAGE), inflight).then(function (res) {
+          if (ctx.gen !== gen) return { rows: null };
+          if (res.error || !Array.isArray(res.data)) { reason = reasonOf(res); return { rows: pages ? rows : null, complete: false }; }
+          pages++;
+          var got = res.data.filter(function (r) { return r && isDayKey(r.log_date) && r.log_date > after; });
+          if (!got.length) return { rows: rows, complete: true };
+          rows = rows.concat(got);
+          after = got[got.length - 1].log_date;
+          return pages > 2000 ? { rows: rows, complete: false } : page();
+        });
+      }
+      return page();
+    }
+    // ok is true only if every queued day went up and every row came down and was stored; error says why not.
+    function pull() {
+      return writer.settled().then(function () {
+        if (!client || !acct || !tracking()) return { ok: false, changed: [] };
+        if (!canWrite()) return { ok: false, error: "read-only", changed: [] };
+        var ctx = { client: client, acct: acct, gen: gen };
+        return flushNow().then(function (pushed) {
+          if (ctx.gen !== gen) return { ok: false, changed: [] };
+          var pushReason = pushed ? null : reason;
+          var startRev = {};
+          localDates().forEach(function (d) { var r = readRec(d); startRev[d] = r ? r.r : 0; });
+          return fetchAll(ctx).then(function (res) {
+            if (ctx.gen !== gen || !res.rows) return { ok: false, error: pushReason || reason, changed: [] };
+            var changed = [], failed = false;
+            res.rows.forEach(function (row) {
+              var d = row.log_date, doc = rowDoc(row), rec = readRec(d), cur = rec ? rec.r : 0;
+              if (queued(rec)) return;                             // waiting to go up: ours is newer
+              if (cur !== (startRev[d] || 0)) return;              // changed since this download began
+              if (rec && same(docOf(rec), doc)) return;
+              var next = make(doc, null, null, cur + 1);
+              if (!writeRec(d, next)) { failed = true; return; }
+              if (show(d, next)) changed.push(d);
+            });
+            notify(changed);
+            var ok = pushed !== false && res.complete && !failed;
+            tell(o.onStatus);
+            return { ok: ok, error: ok ? null : (pushReason || (failed ? (writer.isWriter() ? "storage" : "read-only") : reason)), changed: changed };
+          });
+        });
+      });
+    }
+
+    var api = {
+      // Work as this account (null: signed out). A different account reloads the store from its own records.
+      attach: function (c, userId) {
+        gen++;
+        cancelAll(inflight);
+        clearTimeout(timer);
+        client = c || null;
+        var next = userId || null;
+        if (next !== acct) {
+          acct = next;
+          Object.keys(store).forEach(function (d) { delete store[d]; });
+          Object.keys(cardio).forEach(function (d) { delete cardio[d]; });
+          unsaved = {};
+          if (acct) reload();
+        }
+        flushing = null; fails = 0; reason = null;
+        writer.useAccount(acct);
+        claimLegacy();
+        schedule(0);
+        tell(o.onStatus);
+      },
+      persist: persist,
+      flush: flush,
+      pull: pull,
+      dirtyDates: dirtyDates,
+      // pending: days not yet confirmed by the server; unsaved: days not stored on this device; failing: uploads
+      // that failed in a row; reason: why (offline, signed-out, refused, too-large, conflict, storage, read-only);
+      // readOnly: another tab is the writer.
+      status: function () {
+        return { pending: acct && tracking() ? dirtyDates().length : 0, unsaved: Object.keys(unsaved).length, failing: fails, reason: reason,
+          connected: !!(client && acct && tracking()), readOnly: !!acct && !writer.isWriter() };
+      },
+      isConnected: function () { return !!(client && acct && tracking()); },
+      account: function () { return acct; }
+    };
+    if (o.userId) api.attach(o.client, o.userId);
+    return api;
+  }
+
+  // ======================================================================================= merges for AppState
+  function posInt(v) { return typeof v === "number" && v % 1 === 0 && v > 0 && v < 100000 ? v : 0; }
+  // The newer of two values by a timestamp field; equal stamps fall back to a fixed order so every device
+  // picks the same one.
+  function newest(x, y, tx, ty) {
+    if (tx > ty) return x;
+    if (ty > tx) return y;
+    return canon(x === undefined ? null : x) >= canon(y === undefined ? null : y) ? x : y;
+  }
+  function maxStamps(a, b) {
+    var out = dict();
+    [a, b].forEach(function (m) {
+      keysOf(m).forEach(function (k) { var t = num(m[k]); if (!has(out, k) || t > out[k]) out[k] = t; });
+    });
+    return out;
+  }
+  // { key: [0 or 1, t] } maps (explicit off/on with a stamp): the newest per key; at the same stamp, off wins.
+  function mergeToggles(a, b) {
+    var out = dict();
+    [a, b].forEach(function (x) {
+      keysOf(x).forEach(function (k) {
+        var e = x[k];
+        if (!Array.isArray(e) || (e[0] !== 0 && e[0] !== 1)) return;
+        if (!has(out, k) || num(e[1]) > out[k][1] || (num(e[1]) === out[k][1] && e[0] < out[k][0])) out[k] = [e[0], num(e[1])];
+      });
+    });
+    return out;
+  }
+  function planKey(p) { return p.i ? "i:" + p.i : "o:" + [p.id, p.start, p.book || "", p.per || ""].join("|"); }
+  /*
+   * "bible" (bible.js). Shape, all fields optional:
+   *   last  { book, chapter, verse, done?, t }    where you are; the newest t wins
+   *   read  { book: [chapters] }                  union across devices...
+   *   rx    { "book|chapter": [0 or 1, t] }       ...then each explicit un-mark (0) or re-mark (1), newest per chapter
+   *   marks [{ book, chapter, verse, t }]          union by verse; t = when it was added
+   *   mx    { "book|chapter|verse": t }           deletions; a bookmark goes if deleted at or after it was added
+   *   plan  { id, start, done: [days], dx?: { day: [0 or 1, t] }, i?, book?, per? } | null
+   *         tp: when the plan was set, changed or stopped. The same plan instance (same i; without i, same id,
+   *         start, book and per) merges its days: union, then each explicit untick/retick, newest per day.
+   *         Different instances (a plan restarted) take the newest by tp.
+   *   prefs { size, numbers, t }                  newest t
+   *   ps    number, tps: t                        the Psalter cursor; newest
+   * Saved state from before timestamps (no t) still merges: it counts as oldest.
+   */
+  function mergeBible(a, b) {
+    a = obj(a); b = obj(b);
+    var out = {};
+    var last = newest(a.last, b.last, num(obj(a.last).t), num(obj(b.last).t));
+    out.last = isObj(last) ? clone(last) : null;
+
+    var read = dict();
+    [a.read, b.read].forEach(function (r) {
+      keysOf(r).forEach(function (book) {
+        if (Array.isArray(r[book])) r[book].forEach(function (c) { if (posInt(c)) { if (!has(read, book)) read[book] = dict(); read[book][c] = 1; } });
+      });
+    });
+    var rx = mergeToggles(a.rx, b.rx);
+    Object.keys(rx).forEach(function (k) {
+      var cut = k.lastIndexOf("|"), book = k.slice(0, cut), c = posInt(+k.slice(cut + 1));
+      if (!safeKey(book) || !c) return;
+      if (rx[k][0] === 0) { if (has(read, book)) delete read[book][c]; }
+      else { if (!has(read, book)) read[book] = dict(); read[book][c] = 1; }
+    });
+    out.read = {};
+    Object.keys(read).sort().forEach(function (book) {
+      var list = Object.keys(read[book]).map(Number).sort(function (x, y) { return x - y; });
+      if (list.length) out.read[book] = list;
+    });
+    if (Object.keys(rx).length) out.rx = plain(rx);
+
+    var mx = maxStamps(a.mx, b.mx);
+    var marks = dict();
+    [a.marks, b.marks].forEach(function (list) {
+      if (!Array.isArray(list)) return;
+      list.forEach(function (m, i) {
+        if (!isObj(m) || !safeKey(m.book) || !posInt(m.chapter) || !posInt(m.verse)) return;
+        var k = m.book + "|" + m.chapter + "|" + m.verse;
+        var t = typeof m.t === "number" ? m.t : -(i + 1);        // old bookmarks keep their order, oldest last
+        if (!has(marks, k) || t > marks[k].t) marks[k] = { book: m.book, chapter: m.chapter, verse: m.verse, t: t };
+      });
+    });
+    out.marks = Object.keys(marks).filter(function (k) { return !has(mx, k) || mx[k] < marks[k].t; })
+      .map(function (k) { return marks[k]; })
+      .sort(function (x, y) { return y.t - x.t || (x.book + x.chapter + "|" + x.verse < y.book + y.chapter + "|" + y.verse ? -1 : 1); });
+    var mxKeys = Object.keys(mx).sort(function (x, y) { return mx[y] - mx[x] || (x < y ? -1 : 1); }).slice(0, 500);
+    if (mxKeys.length) { out.mx = {}; mxKeys.forEach(function (k) { out.mx[k] = mx[k]; }); }
+
+    var tpa = num(a.tp) || num(obj(a.plan).t), tpb = num(b.tp) || num(obj(b.plan).t);
+    var pa = isObj(a.plan) ? a.plan : null, pb = isObj(b.plan) ? b.plan : null;
+    if (pa && pb && planKey(pa) === planKey(pb)) {
+      var days = dict();
+      [pa.done, pb.done].forEach(function (l) { if (Array.isArray(l)) l.forEach(function (d) { if (typeof d === "number" && d >= 0 && d % 1 === 0) days[d] = 1; }); });
+      var dx = mergeToggles(pa.dx, pb.dx);
+      Object.keys(dx).forEach(function (d) { if (dx[d][0] === 0) delete days[d]; else if (/^\d+$/.test(d)) days[d] = 1; });
+      out.plan = clone(newest(pa, pb, tpa, tpb));
+      out.plan.done = Object.keys(days).map(Number).sort(function (x, y) { return x - y; });
+      if (Object.keys(dx).length) out.plan.dx = plain(dx); else delete out.plan.dx;
+    } else out.plan = clone(newest(pa, pb, tpa, tpb)) || null;
+    if (tpa || tpb) out.tp = Math.max(tpa, tpb);
+
+    var prefs = newest(a.prefs, b.prefs, num(obj(a.prefs).t), num(obj(b.prefs).t));
+    if (isObj(prefs)) out.prefs = clone(prefs);
+    var tsa = num(a.tps), tsb = num(b.tps);
+    out.ps = tsa === tsb ? Math.max(num(a.ps), num(b.ps)) : tsa > tsb ? num(a.ps) : num(b.ps);
+    if (tsa || tsb) out.tps = Math.max(tsa, tsb);
+    return out;
+  }
+  /*
+   * "srs" (deck.js). Shape:
+   *   v 1
+   *   c  { id: [due, box, lapses?, suspended?, t?] }  per card the entry with the latest t (review or change) wins
+   *   m  { id: [French, English, t?] }                hand-added cards, per id, newest t
+   *   x  [ids], xt { id: t }                          deleted cards (union); a hand card re-added after its deletion
+   *                                                   (m t > xt) comes back, with only a schedule newer than that
+   *   a  { story id: day }                            stories added; union, earliest day
+   *   s  { n, r, t? }                                 settings; newest t
+   *   dd { device: [day, new words introduced, cards graded] }   per device, today's counters (they add up);
+   *                                                   same device: the later day, then the larger of each
+   *   d  [day, introduced, graded]                    the single counter older versions kept; the larger of each
+   */
+  function mergeSrs(a, b) {
+    a = obj(a); b = obj(b);
+    var out = { v: 1, c: {}, m: {}, a: {}, x: [] };
+    var ca = obj(a.c), cb = obj(b.c);
+    keysOf(ca).concat(keysOf(cb)).forEach(function (id) {
+      if (has(out.c, id)) return;
+      var ea = has(ca, id) ? ca[id] : null, eb = has(cb, id) ? cb[id] : null;
+      if (!Array.isArray(ea)) { if (Array.isArray(eb)) out.c[id] = clone(eb); return; }
+      if (!Array.isArray(eb)) { out.c[id] = clone(ea); return; }
+      var ta = num(ea[4]), tb = num(eb[4]);
+      if (ta !== tb) { out.c[id] = clone(ta > tb ? ea : eb); return; }
+      out.c[id] = clone(num(ea[1]) !== num(eb[1]) ? (num(ea[1]) > num(eb[1]) ? ea : eb)
+        : num(ea[0]) !== num(eb[0]) ? (num(ea[0]) > num(eb[0]) ? ea : eb) : newest(ea, eb, 0, 0));
+    });
+    var ma = obj(a.m), mb = obj(b.m);
+    keysOf(ma).concat(keysOf(mb)).forEach(function (id) {
+      if (has(out.m, id)) return;
+      var ea = has(ma, id) ? ma[id] : null, eb = has(mb, id) ? mb[id] : null;
+      var v = !Array.isArray(ea) ? eb : !Array.isArray(eb) ? ea : newest(ea, eb, num(ea[2]), num(eb[2]));
+      if (Array.isArray(v)) out.m[id] = clone(v);
+    });
+    var xt = maxStamps(a.xt, b.xt);
+    var x = dict();
+    [a.x, b.x].forEach(function (l) { if (Array.isArray(l)) l.forEach(function (id) { if (safeKey(id)) x[id] = 1; }); });
+    Object.keys(x).sort().forEach(function (id) {
+      var when = num(xt[id]);
+      if (out.m[id] && num(out.m[id][2]) > when) {
+        // Re-added by hand after the deletion: keep it, but never a schedule from before the deletion.
+        if (out.c[id] && num(out.c[id][4]) <= when) delete out.c[id];
+        delete xt[id];
+        return;
+      }
+      out.x.push(id);
+      delete out.m[id];
+      delete out.c[id];
+    });
+    Object.keys(xt).forEach(function (id) { if (out.x.indexOf(id) === -1) delete xt[id]; });
+    if (Object.keys(xt).length) out.xt = plain(xt);
+    [a.a, b.a].forEach(function (s) {
+      keysOf(s).forEach(function (id) { var d = num(s[id]); if (!has(out.a, id) || d < out.a[id]) out.a[id] = d; });
+    });
+    var sa = obj(a.s), sb = obj(b.s);
+    var s = Object.keys(sa).length || Object.keys(sb).length ? newest(sa, sb, num(sa.t), num(sb.t)) : null;
+    if (isObj(s) && Object.keys(s).length) out.s = clone(s);
+    var da = Array.isArray(a.d) ? a.d : null, db = Array.isArray(b.d) ? b.d : null;
+    if (da || db) {
+      if (!da) out.d = clone(db);
+      else if (!db) out.d = clone(da);
+      else if (num(da[0]) === num(db[0])) out.d = [num(da[0]), Math.max(num(da[1]), num(db[1])), Math.max(num(da[2]), num(db[2]))];
+      else out.d = clone(num(da[0]) > num(db[0]) ? da : db);
+    }
+    var dd = dict(), latest = 0;
+    [a.dd, b.dd].forEach(function (m) {
+      keysOf(m).forEach(function (dev) {
+        var e = m[dev];
+        if (!Array.isArray(e)) return;
+        var v = [num(e[0]), num(e[1]), num(e[2])], cur = dd[dev];
+        if (!cur || v[0] > cur[0]) dd[dev] = v;
+        else if (v[0] === cur[0]) dd[dev] = [v[0], Math.max(v[1], cur[1]), Math.max(v[2], cur[2])];
+        latest = Math.max(latest, v[0]);
+      });
+    });
+    Object.keys(dd).forEach(function (dev) { if (dd[dev][0] < latest - 7) delete dd[dev]; });
+    if (Object.keys(dd).length) out.dd = plain(dd);
+    return out;
+  }
+
+  // ======================================================================================= AppState
+  // env: { storage, win }
+  function createAppState(env) {
+    var storage = env.storage, win = env.win || {};
+    var acct = null, client = null, gen = 0, inflight = [];
+    var mem = { entries: {}, dirty: false };
+    var unsavedKeys = {}, reason = null, statusFn = null, readOnlyFn = null, saveErrorFn = null;
+    var changeNo = 0;                       // bumps on every local set(); a sync only clears dirty if none came in
+    var merges = {};
+    var listeners = [];
+    var timer = null, syncing = null, syncGen = -1, again = false, fails = 0, connects = 0;
+    var resolveReady, readyDone = false;
+    var ready = new Promise(function (r) { resolveReady = r; });
+    function markReady() { if (!readyDone) { readyDone = true; resolveReady(); } }
+    setTimeout(markReady, READY_TIMEOUT);
+
+    function keyOf() { return NS + ":" + acct + ":state"; }
+    function canWrite() { return !!acct && writer.canWrite(acct); }
+    function readStored() {
+      var s = readJSON(storage, keyOf());
+      return isObj(s) && isObj(s.entries) && s.acct === acct ? { entries: s.entries, dirty: !!s.dirty, w: s.w || null } : null;
+    }
+    function notify(keys) {
+      keys.forEach(function (k) {
+        listeners.slice().forEach(function (fn) { try { fn(k); } catch (e) { console.error(e); } });
+      });
+    }
+    // Merge two { key: { v, t } } maps key by key: a registered merge where there is one, else the newer copy.
+    function mergeEntries(local, remote) {
+      var out = {}, keys = {};
+      keysOf(local).concat(keysOf(remote)).forEach(function (k) { keys[k] = 1; });
+      Object.keys(keys).forEach(function (k) {
+        var L = has(local, k) && isObj(local[k]) ? local[k] : null, R = has(remote, k) && isObj(remote[k]) ? remote[k] : null;
+        if (!R) { out[k] = L; return; }
+        if (!L) { out[k] = { v: clone(R.v), t: num(R.t) }; return; }
+        if (num(L.t) === num(R.t) && same(L.v, R.v)) { out[k] = L; return; }   // the same copy: nothing to merge
+        if (has(merges, k)) {
+          try { out[k] = { v: merges[k](clone(L.v), clone(R.v)), t: Math.max(num(L.t), num(R.t)) }; return; }
+          catch (e) { console.error("merge " + k + " failed:", e); }
+        }
+        out[k] = newest(L, R, num(L.t), num(R.t));
+      });
+      return out;
+    }
+    function changedKeys(before, after) {
+      var keys = {};
+      keysOf(before).concat(keysOf(after)).forEach(function (k) { keys[k] = 1; });
+      return Object.keys(keys).filter(function (k) { return !same(before[k] && before[k].v, after[k] && after[k].v); });
+    }
+    function tellStatus() { if (statusFn) { try { statusFn(); } catch (e) {} } }
+    // Take the stored copy as it is (it was written by this account's writer tab).
+    function adopt(stored) {
+      var before = mem.entries;
+      mem = stored ? { entries: sanitize(stored.entries), dirty: stored.dirty } : { entries: {}, dirty: false };
+      notify(changedKeys(before, mem.entries));
+    }
+    // Saving (the writer only): the whole state, synchronously. If the device refuses, the keys stay marked
+    // unsaved, the warning stays on, and they go with the next save.
+    function save(keys) {
+      if (!canWrite()) return false;
+      if (writeJSON(storage, keyOf(), { acct: acct, dirty: mem.dirty, entries: mem.entries, w: token() })) { unsavedKeys = {}; tellStatus(); return true; }
+      (keys || []).forEach(function (k) { unsavedKeys[k] = true; });
+      if (saveErrorFn) { try { saveErrorFn(new Error("state not saved")); } catch (e) {} }
+      tellStatus();
+      return false;
+    }
+    if (win.addEventListener) {
+      // The writer tab saved this account's state (so this tab is read-only): show it.
+      win.addEventListener("storage", function (e) {
+        if (acct && e && e.key === keyOf() && !canWrite()) adopt(readStored());
+      });
+    }
+    // An AppState cache from before accounts were kept apart: only for the account it recorded, or, with no
+    // owner recorded, for the owner of the old shared cache (see noteLegacyOwner); removed once merged and stored.
+    function claimLegacy() {
+      var old = readJSON(storage, LEGACY_STATE);
+      if (!isObj(old) || !isObj(old.entries) || !canWrite()) return;
+      var owner = typeof old.uid === "string" ? old.uid : legacyOwner(storage);
+      if (owner !== acct) return;
+      var before = mem.entries;
+      mem.entries = mergeEntries(mem.entries, sanitize(old.entries));
+      mem.dirty = mem.dirty || !!old.dirty;
+      if (save(keysOf(old.entries))) removeKey(storage, LEGACY_STATE);
+      notify(changedKeys(before, mem.entries));
+    }
+    writer.onChange(function (on) {
+      if (!acct || writer.account() !== acct) return;
+      gen++;
+      cancelAll(inflight);
+      clearTimeout(timer); timer = null;
+      syncing = null;
+      if (on) {
+        adopt(readStored());                 // now the writer: start again from exactly what is stored
+        claimLegacy();
+        fails = 0; reason = null;
+        if (mem.dirty) schedule(0);
+      }
+      tellStatus();
+    });
+
+    function readRow(ctx) {
+      return request(ctx.client.from(TABLE).select("tasks, cardio, updated_at").eq("user_id", ctx.acct).eq("log_date", SENTINEL), inflight)
+        .then(function (res) {
+          if (res.error || !Array.isArray(res.data)) { reason = reasonOf(res); return { ok: false }; }
+          return { ok: true, row: res.data[0] || null };
+        });
+    }
+    // Read the 1970-01-01 row, merge, and write the merge back only if the row is unchanged since the read.
+    // Losing every try (or a refusal) leaves it for later: never an unconditional write.
+    function casState(ctx, startNo, tries) {
+      return readRow(ctx).then(function (r) {
+        if (!r.ok || ctx.gen !== gen) return false;
+        var row = r.row, tasks = row ? obj(row.tasks) : {}, remote = sanitize(obj(tasks._state));
+        var before = mem.entries;
+        mem.entries = mergeEntries(mem.entries, remote);
+        var heard = changedKeys(before, mem.entries);
+        if (heard.length) { save(heard); notify(heard); }
+        if (!changedKeys(remote, mem.entries).length && keysOf(remote).length === keysOf(mem.entries).length) {
+          if (changeNo === startNo && mem.dirty) { mem.dirty = false; save([]); }
+          return true;
+        }
+        if (!canWrite()) { reason = "read-only"; return false; }
+        var nextTasks = Object.assign(sanitize(tasks), { _state: clone(mem.entries) });
+        var write;
+        if (row) {
+          write = ctx.client.from(TABLE).update({ tasks: nextTasks, updated_at: nextStamp(row.updated_at) })
+            .eq("user_id", ctx.acct).eq("log_date", SENTINEL);
+          write = (row.updated_at == null ? write.is("updated_at", null) : write.eq("updated_at", row.updated_at)).select("log_date");
+        } else {
+          write = ctx.client.from(TABLE).insert({ user_id: ctx.acct, log_date: SENTINEL, tasks: nextTasks, cardio: {}, updated_at: nextStamp(null) }).select("log_date");
+        }
+        return request(write, inflight).then(function (res) {
+          if (ctx.gen !== gen) return false;
+          var lost = row ? !res.error && Array.isArray(res.data) && res.data.length === 0 : isDuplicate(res.error);
+          if (lost) { if (tries > 1) return casState(ctx, startNo, tries - 1); reason = "conflict"; return false; }
+          if (res.error) { reason = reasonOf(res); return false; }
+          if (changeNo === startNo) { mem.dirty = false; save([]); }
+          return true;
+        });
+      });
+    }
+    function syncNow() {
+      if (!client || !acct || !canWrite()) return Promise.resolve(false);
+      // One sync at a time per connection; a new account (or connection) starts its own at once.
+      if (syncing && syncGen === gen) { again = true; return syncing; }
+      var ctx = { client: client, acct: acct, gen: gen };
+      syncGen = gen;
+      var run = casState(ctx, changeNo, CAS_TRIES).then(function (ok) {
+        if (syncing === run) syncing = null;
+        if (ctx.gen !== gen) return false;
+        if (ok) { fails = 0; reason = null; } else { fails++; schedule(backoff(fails)); }
+        tellStatus();
+        if (again) { again = false; schedule(); }
+        return ok;
+      }, function (e) { if (syncing === run) syncing = null; console.error(e); fails++; schedule(backoff(fails)); tellStatus(); return false; });
+      syncing = run;
+      return run;
+    }
+    function sync() { return writer.settled().then(syncNow); }
+    function schedule(delay) {
+      if (!client || !acct || !writer.isWriter()) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { timer = null; sync(); }, delay == null ? STATE_PUSH_DELAY : Math.max(delay, STATE_PUSH_DELAY));
+    }
+
+    var api = {
+      ready: ready,
+      get: function (key) {
+        var e = acct && has(mem.entries, key) ? mem.entries[key] : null;
+        return e ? (e.v === undefined ? null : clone(e.v)) : undefined;
+      },
+      // Returns the stored value, or undefined when refused (signed out, or another tab writes).
+      set: function (key, value) {
+        if (!safeKey(key)) throw new Error("AppState.set needs a plain string key");
+        if (!acct) return undefined;
+        if (!canWrite()) { if (readOnlyFn) { try { readOnlyFn(key); } catch (e) {} } return undefined; }
+        var prev = has(mem.entries, key) ? mem.entries[key] : null;
+        mem.entries[key] = { v: value === undefined ? null : clone(value), t: Math.max(Date.now(), prev ? num(prev.t) + 1 : 0) };
+        if (acct !== LOCAL_ACCOUNT) mem.dirty = true;
+        changeNo++;
+        save([key]);
+        schedule();
+        tellStatus();
+        return api.get(key);
+      },
+      subscribe: function (fn) {
+        if (typeof fn !== "function") return function () {};
+        listeners.push(fn);
+        return function () { listeners = listeners.filter(function (f) { return f !== fn; }); };
+      },
+      registerMerge: function (key, fn) { if (safeKey(key) && typeof fn === "function") merges[key] = fn; },
+      keys: function () { return keysOf(mem.entries); },
+      // Whether this tab may change state now (it is the device's writer for the signed-in account).
+      canWrite: canWrite,
+      // Whether everything set here is stored on this device.
+      isSaved: function () { return !Object.keys(unsavedKeys).length; },
+      status: function () {
+        return { pending: acct && acct !== LOCAL_ACCOUNT && mem.dirty ? 1 : 0, unsaved: Object.keys(unsavedKeys).length, failing: fails, reason: reason,
+          connected: !!(client && acct), readOnly: !!acct && !writer.isWriter() };
+      },
+      onStatus: function (fn) { statusFn = typeof fn === "function" ? fn : null; },
+      onReadOnly: function (fn) { readOnlyFn = typeof fn === "function" ? fn : null; },
+
+      // ---- shell only (index.html) ----
+      // connect(client, account): work as this account (client null = no server: local preview, offline or
+      // signed out). The first call resolves `ready` once the server has answered or failed.
+      connect: function (c, userId) {
+        gen++;
+        cancelAll(inflight);
+        clearTimeout(timer); timer = null;
+        syncing = null;
+        client = c || null;
+        fails = 0;
+        var next = userId || null;
+        if (next !== acct) {
+          acct = next;
+          unsavedKeys = {}; reason = null;
+          adopt(acct ? readStored() : null);
+        }
+        var lease = writer.useAccount(acct);
+        claimLegacy();
+        var no = ++connects;
+        // Merges registered by deferred modules are in place once the document has loaded.
+        return Promise.all([lease, onDomReady(win)]).then(function () {
+          return no === connects && client && acct ? syncNow() : false;
+        }).then(function (ok) { markReady(); return ok; });
+      },
+      sync: sync,
+      flush: function () { if (timer) { clearTimeout(timer); timer = null; } return mem.dirty ? sync() : Promise.resolve(true); },
+      saveNow: function () { if (Object.keys(unsavedKeys).length) save(Object.keys(unsavedKeys)); },
+      isDirty: function () { return mem.dirty; },
+      account: function () { return acct; },
+      onSaveError: function (fn) { saveErrorFn = typeof fn === "function" ? fn : null; },
+      SENTINEL: SENTINEL
+    };
+    api.registerMerge("bible", mergeBible);
+    api.registerMerge("srs", mergeSrs);
+    api._merges = { bible: mergeBible, srs: mergeSrs };   // for tests
+    return api;
+  }
+
+  var storage = null;
+  try { storage = window.localStorage; } catch (e) {}
+  TAB = token().replace(/\./g, "");
+  if (typeof window.__DB_REQ_TIMEOUT__ === "number" && window.__DB_REQ_TIMEOUT__ > 0) REQ_TIMEOUT = window.__DB_REQ_TIMEOUT__;   // tests
+  var writer = createWriter(storage, window);
+  var AppState = createAppState({ storage: storage, win: window });
+  window.AppState = AppState;
+  window.Writer = {
+    takeOver: writer.takeOver,
+    isWriter: writer.isWriter,
+    account: writer.account,
+    settled: writer.settled,
+    onChange: writer.onChange
+  };
+  window.DaySync = { SENTINEL: SENTINEL, LOCAL_ACCOUNT: LOCAL_ACCOUNT, isDayKey: isDayKey, create: createDaySync,
+    noteLegacyOwner: noteLegacyOwner, _sanitize: sanitize };
+})();

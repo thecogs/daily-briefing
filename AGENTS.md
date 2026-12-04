@@ -21,6 +21,7 @@ To extend a course, append units or lessons. Never change or reuse an existing l
   "id": "example-course",
   "title": "Short course title",
   "emoji": "🧪",
+  "color": "teal",
   "tagline": "One line that makes someone want to start (under 90 characters).",
   "description": "Two or three sentences: what it covers and what you can do afterwards.",
   "level": "Beginner",
@@ -45,6 +46,21 @@ To extend a course, append units or lessons. Never change or reuse an existing l
   ]
 }
 ```
+
+### Subject colour
+
+`color` gives the course its subject colour: its card on Learn, progress bars, badges, lesson eyebrows and heading rules, takeaways, quiz accents and its row under Continue learning. Pick one of `navy`, `plum`, `gold`, `forest`, `teal`, `brick` (or `oxblood`, the app's main accent) for the subject, and reuse a colour for a related subject rather than inventing one:
+
+| Colour | Use for |
+|---|---|
+| `navy` | French and other languages |
+| `plum` | Poetry and literature |
+| `gold` | Scripture, prayer, the Bible |
+| `forest` | History, politics, ideas |
+| `teal` | Biology and the life sciences |
+| `brick` | Medicine and health |
+
+A course without `color` uses the main oxblood accent (the validator warns). The names are defined once, as CSS custom properties in the `<style>` block of `index.html` (`--navy`, `--navy-fill`, `--navy-hover`, `--navy-hero`, `--navy-deep`, `--navy-wash`, light and dark), and applied by putting `data-subj="navy"` on any container: inside it, `--accent*` and the `--subj*` tokens take that colour. Use the same attribute for subject screens outside courses (Bible screens use `data-subj="gold"`). A new colour needs its tokens in all three theme blocks of `index.html`, a `[data-subj="..."]` rule there, and its name added to `SUBJECT_COLORS` in `learn.js` and `COLORS` in `tools/validate-courses.mjs`; check its text contrast (4.5:1) in both themes before using it. Quiz right and wrong answers keep their own olive and rust, with a tick, a cross, a dashed outline and a label, so they never depend on hue.
 
 ### Shape of a course
 
@@ -82,7 +98,7 @@ Every question has an `explain` that teaches: say why the right answer is right,
 - Pitch it high. The reader is a well-read adult, not a school pupil: aim at a strong upper-level university course told by a first-rate writer. Give the real mechanisms, the key experiments or sources and how they showed what they showed, the technical vocabulary (defined once, in passing), and the live debates. Never simplify to the point of being wrong.
 - Accuracy over colour. State only what is well established; where experts disagree or a popular claim is a myth, say so. Never invent quotations, dates, statistics or study results.
 - Quote only public-domain text (poems and prose whose authors died before 1955). Describe modern works instead of quoting them.
-- Scripture is always the Catholic Bible: the Douay-Rheims (Challoner revision), with its 73 books, book names and Psalm numbering. Scripture text is never generated, paraphrased, completed or typed from memory, anywhere in a course, the app or its copy. It is copied by script or by hand from a fetched copy of the Douay-Rheims and checked against it. The daily verses are built this way: curate `data/verse-refs.txt`, then run `node tools/build-verses.mjs /path/to/pg8300.txt` (Project Gutenberg ebook 8300) to write `data/verses.json`.
+- Scripture is always the Catholic Bible: the Douay-Rheims (Challoner revision), with its 73 books, book names and Psalm numbering. Scripture text is never generated, paraphrased, completed or typed from memory, anywhere in a course, the app or its copy. It is copied by script or by hand from a fetched copy of the Douay-Rheims and checked against it. The daily verses are built this way: curate `data/verse-refs.txt`, then run `node tools/build-verses.mjs`, which copies each passage out of `data/bible/` (the whole Douay-Rheims, built by `tools/build-bible.mjs` from Project Gutenberg ebook 1581) into `data/verses.json`.
 - Medicine and health courses teach how the body works. They are not advice; do not tell the reader what to take or do about a condition.
 - Each lesson stands on its own but builds on the ones before it.
 
@@ -118,8 +134,42 @@ Scripture, poetry and literature courses (`scripture-study`, `poetry-and-literat
 - Never change or reuse an `id`: the day's pick and the quiz result (`tasks._story`) are stored against it. Add stories anywhere in the file; the rotation shows each story once before any repeats.
 - Run `node tools/validate-stories.mjs` after editing. It must pass with no errors.
 
+## Word deck (French flashcards)
+
+`deck.js` and `deck.css` are the `#deck` review screen and the "words due" card in the French tile (`window.Deck`: `init`, `mountTile`, `show`, `addStory`, `dueCount`; documented at the top of `deck.js`). No card text is written for it: a story's glossary joins the deck once its quiz is finished (`tasks._story`), and a French course lesson's `terms` and French `pairs` once the lesson is finished (`tasks._learn`); the owner can add his own words too.
+
+- Card ids are a hash of the source and the French text, so editing a glossary entry or term makes a new card (its old progress is dropped). Fix typos freely, but don't reword entries just for style.
+- `terms` rows containing `→` and English labels (a term ending in "-ing") are skipped; anything else in a French lesson's `terms` or `pairs` becomes a card.
+- Scheduling state lives in `AppState` under `srs` (only ids, due day, box and lapses; text only for hand-added words). Don't store card text there.
+
+## Bible reader
+
+`bible.js` and `bible.css` are the `#bible` screens and the "Continue reading" card on Today (`window.Bible`: `init`, `show`, `mountContinue`, `nextPsalmRoute`, `loadBook`; documented at the top of `bible.js`). Routes: `#bible`, `#bible/plans`, `#bible/<book id>`, `#bible/<book id>/<chapter>` and `#bible/<book id>/<chapter>/<verse>` (scrolls to the verse and highlights it).
+
+- The reader shows only text from `data/bible/` plus neutral interface labels: no summaries, introductions, devotional copy or quizzes. Titles, `headings` and the prologue (Ecclesiasticus, Lamentations) are shown exactly as stored; empty verse strings (Psalms 115 and 147 in Vulgate numbering) are skipped, keeping the true verse numbers.
+- Reading plans are generated in code from `data/bible/index.json` (an even split of chapters over the plan's days). Never hand-type chapter lists. Don't rename plan ids (`gospels-30`, `psalms-30`, `nt-90`, `bible-365`, `book`): saved plans point at them.
+- All saved state is one `AppState` key, `bible`: `{ last, read: { <book id>: [chapters] }, plan, prefs, marks, ps }` (shape at the top of `bible.js`). Keep it chapter-level and compact.
+- It only ticks a habit when the reader presses its "Mark Pray done" button after finishing a plan day; never tick habits automatically.
+
+## Mass readings
+
+`mass.js` shows the day's Mass readings in the Pray tile (`Mass.mount(el, "YYYY-MM-DD")`). `data/mass/<year>.json` holds only references: which passages the lectionary for the dioceses of the United States reads that day, and where each one is in the Douay-Rheims numbering of `data/bible`. The text is always loaded from `data/bible`. A reading that could not be mapped with certainty has `"dr": null` and a `note`; the app then shows the reference and a link to the USCCB page for the day, never a guess.
+
+- Rebuild with `node tools/build-mass.mjs fetch` then `node tools/build-mass.mjs build` (sources, method and limits are in `data/mass/README.md`). Never edit the year files by hand, and never add a reference or a mapping from memory.
+- `node tools/check-mass.mjs` must pass with no errors. After a rebuild, also run the text checks (`--semantic --kjv <file>` and `--usccb`) and read every reading they flag before accepting the data.
+- Extend to a new year by adding that year's USCCB calendar to the build and rebuilding.
+
 ## Rules for code changes
 
 - Keep it a static site: no build step, no new dependencies.
 - Keep every existing habit, tile and control working. Consolidate rather than remove.
 - Learning progress is stored inside each day's `tasks` JSON under keys that start with `_`, so it syncs through the existing `daily_logs` table. Code that counts habits must keep ignoring `_` keys.
+- One tab per device writes (`state.js`, `createWriter`): the holder of the account's Web Lock lease, checked against the fencing key `mlg1:<account>:writer` before every save and upload. Other tabs are read-only: `persist` and `AppState.set` refuse there (and put the stored value back), and `index.html` dims and blocks the controls listed in `WRITE_CONTROLS` and shows the "Use here" bar. A new control that changes data needs adding to `WRITE_CONTROLS`; a module that writes storage itself must check `AppState.canWrite()` first.
+- Every change to a day goes through `persistDay(date)` in `index.html`, right after the change and in the same task. The writer stores it, with its queue, synchronously; the changed fields stay queued until the server confirms those values, and `daily_logs` is only ever written conditionally (never an unconditional upsert). Never write a stored day or the AppState copy outside that path. Never write `daily_logs` or the `mlg1:` storage keys any other way, and never replace the `store` or `cardioLog` objects: merges update them in place.
+- Inside a day's `tasks`, `_learn` and `_fifteen` merge entry by entry and `_review.cleared` member by member; every other key merges as a whole. A new map that two devices may both add to needs adding to `MAP_KEYS` in `state.js`.
+- Record completions through `setTaskDone`, or call `ensureToday()` first: it moves the page to the new day after midnight so nothing lands on yesterday.
+- State that isn't tied to a day uses `window.AppState` (`state.js`): `get(key)`, `set(key, value)` (always set a new value; `get` returns a copy), `subscribe(fn)`, `ready`, and `registerMerge(key, fn)` for how two devices' copies combine (without one the newer copy wins). `bible` and `srs` have merges in `state.js` that rely on the timestamps `bible.js` and `deck.js` write (each stamp at least one past the item's previous stamp, so a slow clock still wins with the newest change; plans carry an instance id and per-day tick stamps; flashcard counters are per device); change those shapes together. Synced dictionaries never accept `__proto__`, `constructor` or `prototype` keys. Its server copy is the `daily_logs` row dated `1970-01-01`. Any code that walks the store by date must skip that date (`DaySync.isDayKey(k)` is the test); `node tools/test-state.mjs` must pass after touching `state.js`.
+- Anything read back from storage, `AppState`, another device or the URL is untrusted: validate it and escape it (or set it with `textContent`) before it reaches the page.
+- Feature modules (`bible.js`, `mass.js`, `deck.js`) load with `<script defer>`; `index.html` calls them only after `DOMContentLoaded` and only through guarded calls, so a missing module never breaks the page. A new route needs an entry in `routeOf()` in `index.html` and a view container.
+- `sw.js` is the offline cache. Bump its `VERSION` when you add a file the app needs at start-up (and add it to `CORE`, which must all cache for a version to install; content goes in `OPTIONAL`); bump `BIBLE_VERSION` only if `data/bible/` changes. New styles for the shell go in `shell.css`, using the colour tokens defined in `index.html`, never hardcoded colours.
+- Third-party code is vendored and pinned in `vendor/` with its SHA-384 (see `vendor/README.md`); never load scripts from a CDN.

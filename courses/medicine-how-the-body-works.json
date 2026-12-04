@@ -2,6 +2,7 @@
   "id": "medicine-how-the-body-works",
   "title": "Medicine: Mechanisms of Health and Disease",
   "emoji": "🫀",
+  "color": "brick",
   "tagline": "Physiology, disease and drugs at medical-school depth, and how medicine knows what works.",
   "description": "First-year medical school physiology and pathophysiology, told as mechanisms with their numbers: pressure–volume loops, Starling forces, the oxygen curve, the nephron, acid–base, ion channels, hormones and immunity down to MHC. Then what goes wrong in heart failure, diabetes, sepsis, autoimmunity and cancer, how drugs act and move through the body, and how trials, tests and statistics separate real effects from wishful thinking. It explains how the body and medicine work; it is not health advice.",
   "level": "Advanced",

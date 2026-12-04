@@ -6,6 +6,9 @@
  *   Learn.show(parts | null)         on every route change: the path after "#learn/" as an array, or null when leaving
  *   Learn.mountNextLesson(el, id)    paint a course's next lesson into el (kept fresh); false if that course isn't loaded
  *   Learn.historyHTML(dayTasks)      the lessons finished on one day, as HTML for the History tab ("" if none)
+ *   Learn.suggestNext()              { href, title, course } of the lesson Learn leads with, or null
+ *   Learn.hasLesson(course, lesson)  whether the loaded catalogue has it (null while loading)
+ *   Learn.refresh()                  repaint the Today tile and mounts (after remote progress arrives)
  *   Learn.fmt / listenHTML / say / stopSpeech / quiz   shared pieces for Today's French story (see the bottom)
  *
  * Progress lives inside each day's tasks object so it syncs through the app's existing persistDay path:
@@ -77,6 +80,9 @@
   function kindLabel(l) { return l.kind === "deep" ? "Deep dive" : "Bite"; }
   function kindChip(l) { return '<span class="ln-chip ln-kind ' + l.kind + '">' + kindLabel(l) + '</span>'; }
   function tint(c) { return "tint-" + (courses.indexOf(c) % 6 + 6) % 6; }
+  // A course's optional "color" names one of the subject colours defined in index.html ([data-subj="..."]).
+  var SUBJECT_COLORS = ["oxblood", "navy", "plum", "gold", "forest", "teal", "brick"];
+  function subjAttr(c) { return c && c.color ? ' data-subj="' + c.color + '"' : ""; }
 
   var ICON = {
     back: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -197,7 +203,8 @@
       id: id, title: raw.title, emoji: str(raw.emoji) ? raw.emoji : "📘",
       tagline: str(raw.tagline) ? raw.tagline : "", description: str(raw.description) ? raw.description : "",
       level: str(raw.level) ? raw.level : "", units: [], lessons: [], lessonById: {},
-      sources: cleanSources(raw.sources)
+      sources: cleanSources(raw.sources),
+      color: SUBJECT_COLORS.indexOf(raw.color) !== -1 ? raw.color : ""
     };
     raw.units.forEach(function (u) {
       if (!u || typeof u !== "object" || !Array.isArray(u.lessons)) return;
@@ -266,7 +273,8 @@
   }
   function progress() {
     var s = allDays();
-    var days = Object.keys(s).filter(function (k) { return DAY_RE.test(k); }).sort();
+    // 1970-01-01 is the row that holds AppState (state.js), never a day.
+    var days = Object.keys(s).filter(function (k) { return DAY_RE.test(k) && k !== "1970-01-01"; }).sort();
     var lessons = {}, qstate = {}, active = {}, answered = 0, correct = 0;
     days.forEach(function (k) {
       var day = s[k] || {}, l = learnOf(day);
@@ -316,9 +324,14 @@
     });
     return out;
   }
-  function recent() { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || {}; } catch (e) { return {}; } }
+  // Which course was opened when, kept per account so another person on this device doesn't inherit it.
+  function recentKey() { return RECENT_KEY + (opts && opts.account ? ":" + opts.account : ""); }
+  function recent() {
+    try { var r = JSON.parse(localStorage.getItem(recentKey())); return r && typeof r === "object" && !Array.isArray(r) ? r : {}; } catch (e) { return {}; }
+  }
   function touch(id) {
-    try { var r = recent(); r[id] = Date.now(); localStorage.setItem(RECENT_KEY, JSON.stringify(r)); } catch (e) {}
+    if (window.Writer && !window.Writer.isWriter()) return;   // a read-only tab (another tab writes) stores nothing
+    try { var r = recent(); r[id] = Date.now(); localStorage.setItem(recentKey(), JSON.stringify(r)); } catch (e) {}
   }
   function courseState(c, p, rec) {
     var done = 0, next = null, at = 0;
@@ -527,7 +540,7 @@
     else {
       html += '<div class="ln-trows">' + picks.map(function (x) {
         var l = x.st.next;
-        return '<a class="ln-trow" href="' + lessonHref(l) + '">' +
+        return '<a class="ln-trow"' + subjAttr(x.c) + ' href="' + lessonHref(l) + '">' +
           '<span class="ln-badge ' + tint(x.c) + '" aria-hidden="true">' + esc(x.c.emoji) + '</span>' +
           '<span class="ln-trow-text"><span class="ln-trow-course">' + esc(x.c.title) + '</span>' +
           '<span class="ln-trow-title">' + fmt(l.title) + '</span>' +
@@ -547,13 +560,13 @@
     if (!c) return;
     var st = courseState(c, progress());
     if (!st.next) {
-      m.el.innerHTML = '<div class="ln-mount"><div class="ln-mount-eyebrow">' + esc(c.title) + '</div><div class="ln-mount-title">Course complete</div>' +
+      m.el.innerHTML = '<div class="ln-mount"' + subjAttr(c) + '><div class="ln-mount-eyebrow">' + esc(c.title) + '</div><div class="ln-mount-title">Course complete</div>' +
         '<p class="ln-mount-hook">You’ve finished all ' + st.total + ' lessons. Revisit any of them, or clear your review pile.</p>' +
         '<div class="ln-mount-foot"><a class="ln-btn" href="' + courseHref(c) + '">Open course</a></div></div>';
       return;
     }
     var l = st.next;
-    m.el.innerHTML = '<div class="ln-mount"><div class="ln-mount-eyebrow">' + esc(c.title) + ' · Lesson ' + l.n + ' of ' + st.total + '</div>' +
+    m.el.innerHTML = '<div class="ln-mount"' + subjAttr(c) + '><div class="ln-mount-eyebrow">' + esc(c.title) + ' · Lesson ' + l.n + ' of ' + st.total + '</div>' +
       '<div class="ln-mount-title">' + fmt(l.title) + '</div>' + (l.hook ? '<p class="ln-mount-hook">' + fmt(l.hook) + '</p>' : "") +
       '<div class="ln-mount-foot"><span class="ln-mount-meta">' + kindLabel(l) + ' · ' + l.minutes + ' min</span><a class="ln-btn primary" href="' + lessonHref(l) + '">Start lesson</a></div></div>';
   }
@@ -612,7 +625,7 @@
     html += '<section class="ln-top">';
     if (hero) {
       var l = hero.st.next;
-      html += '<a class="ln-hero" href="' + lessonHref(l) + '">' +
+      html += '<a class="ln-hero"' + subjAttr(hero.c) + ' href="' + lessonHref(l) + '">' +
         '<span class="ln-hero-eyebrow">' + (touched ? "Continue" : "Start here") + ' · ' + esc(hero.c.emoji) + ' ' + esc(hero.c.title) + '</span>' +
         '<span class="ln-hero-title">' + fmt(l.title) + '</span>' +
         (l.hook ? '<span class="ln-hero-hook">' + fmt(l.hook) + '</span>' : "") +
@@ -632,7 +645,7 @@
     html += '<h3 class="ln-section">All courses</h3><div class="ln-catalogue">';
     states.forEach(function (x) {
       var c = x.c, st = x.st, cta = st.next ? (st.done ? "Continue" : "Start") : "Review course";
-      html += '<article class="ln-card glass">' +
+      html += '<article class="ln-card glass"' + subjAttr(c) + '>' +
         '<a class="ln-card-main" href="' + courseHref(c) + '"><span class="ln-badge lg ' + tint(c) + '" aria-hidden="true">' + esc(c.emoji) + '</span>' +
         '<span class="ln-card-text"><span class="ln-card-title">' + esc(c.title) + '</span>' + (c.tagline ? '<span class="ln-card-tag">' + fmt(c.tagline) + '</span>' : "") + '</span></a>' +
         bar(st.done / st.total) +
@@ -763,6 +776,7 @@
       var item = items[i];
       var card = document.createElement("div");
       card.className = "ln-qcard glass-thick";
+      if (item.course && item.course.color) card.setAttribute("data-subj", item.course.color);   // review mixes courses
       card.tabIndex = -1;
       card.innerHTML = questionHTML(item, i, items.length, cfg.context);
       stage.appendChild(card);
@@ -1028,6 +1042,9 @@
     stopSpeech();
     sayList = [];
     var root = opts.view;
+    // A course, its lessons, quiz and result take the course's subject colour (crumb included).
+    var subj = status === "ready" && route.length && byId[route[0]] ? byId[route[0]].color : "";
+    if (subj) root.setAttribute("data-subj", subj); else root.removeAttribute("data-subj");
     if (status !== "ready") root.innerHTML = statusHTML();
     else if (!route.length) root.innerHTML = homeHTML();
     else if (route[0] === "review" && route.length === 1) { startReview(); after(fresh, false); return; }
@@ -1081,6 +1098,7 @@
      *   persist(k)  the app's persistDay: local cache plus Supabase upsert of that day
      *   setTaskDone(id, done)  the app's habit setter (progress, chips, sync)
      *   onReady()   optional, called once courses have loaded or failed
+     *   account     optional, the signed-in account (keeps the recently opened courses per account)
      */
     init: function (o) {
       opts = o;
@@ -1105,6 +1123,24 @@
       return true;
     },
     historyHTML: function (day) { return opts ? historyHTML(day) : ""; },
+    // The lesson the Learn page leads with: the next one in the course touched most recently, else the
+    // first course not finished. { href, title, course } or null (courses not loaded, or all done).
+    suggestNext: function () {
+      if (!opts || status !== "ready") return null;
+      var p = progress(), rec = recent();
+      var open = courses.map(function (c) { return { c: c, st: courseState(c, p, rec) }; }).filter(function (x) { return x.st.next; });
+      var pick = open.filter(function (x) { return x.st.touched; }).sort(function (a, b) { return b.st.touched - a.st.touched; })[0] || open[0];
+      return pick ? { href: lessonHref(pick.st.next), title: plain(pick.st.next.title), course: pick.c.title } : null;
+    },
+    // Whether that lesson exists in the loaded catalogue: true or false, or null while courses are loading.
+    hasLesson: function (courseId, lessonId) {
+      if (!opts || status !== "ready") return null;
+      var c = Object.prototype.hasOwnProperty.call(byId, courseId) ? byId[courseId] : null;
+      return !!(c && Object.prototype.hasOwnProperty.call(c.lessonById, lessonId));
+    },
+    // Repaint what Learn shows outside its own tab (the Today tile, mounted next lessons), e.g. after
+    // another device's progress was merged in.
+    refresh: function () { if (opts && status === "ready") refreshOutside(); },
 
     // Shared pieces for content outside the Learn tab (the French story on Today). None needs init.
     // Learn.fmt(s)                         escape text and render its **bold** / *italic*

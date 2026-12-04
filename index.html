@@ -11,6 +11,12 @@
 <meta property="og:title" content="Daily Briefing">
 <meta property="og:description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, a daily crossword, and short courses, all in one page.">
 <meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Briefing">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%237d1d2c%22/><path d=%22M28 52 L44 68 L74 34%22 stroke=%22%23ffffff%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
 <script>
   // Apply a saved Light/Dark choice before first paint so there is no flash. "Auto" follows the system.
@@ -23,7 +29,9 @@
     for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", t === "dark" ? "#171311" : "#f5f1ea");
   })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Pinned and served from this repo (vendor/README.md) so the app starts offline. If it fails to load, the app still opens from this device's copy. -->
+<script src="vendor/supabase-js-2.117.2.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok"></script>
+<script src="state.js"></script>
 
 <style>
   :root {
@@ -60,6 +68,16 @@
     --hero-a: #852333; --hero-b: #5a1520; --hero-ink: #7d1d2c; --done-a: #4d6338; --done-b: #3a4d2b;
     --hero-glow: rgba(255,226,200,0.16); --cta-bg: #fbf6ef;
     --bd-light: 1; --bd-dark: 0;
+
+    /* Subject colours ("Library"): one deep colour per subject, applied with data-subj="<name>" (see below).
+       ink: text, fine rules, bars · fill: solid buttons · hover · hero/deep: the hero card gradient (deep is also its CTA text) · wash: chips, tracks, boxes. */
+    --oxblood: var(--accent); --oxblood-fill: var(--accent-fill); --oxblood-hover: var(--accent-hover); --oxblood-hero: var(--hero-a); --oxblood-deep: var(--hero-b); --oxblood-wash: var(--accent-wash);
+    --navy: #1f3a5f; --navy-fill: #1f3a5f; --navy-hover: #142d4f; --navy-hero: #1f3a5f; --navy-deep: #0f233f; --navy-wash: #e2ebf4;
+    --plum: #5b2a4e; --plum-fill: #5b2a4e; --plum-hover: #4b1e40; --plum-hero: #5b2a4e; --plum-deep: #3d1833; --plum-wash: #f3e5ee;
+    --gold: #805f0b; --gold-fill: #8a6417; --gold-hover: #7a5609; --gold-hero: #674600; --gold-deep: #493000; --gold-wash: #f4e9d4;
+    --forest: #2f5440; --forest-fill: #2f5440; --forest-hover: #234634; --forest-hero: #2f5440; --forest-deep: #1e3a2b; --forest-wash: #e0ede5;
+    --teal: #1f5c5c; --teal-fill: #1f5c5c; --teal-hover: #124e4e; --teal-hero: #155757; --teal-deep: #0a3d3d; --teal-wash: #ddeeed;
+    --brick: #9a3b22; --brick-fill: #9a3b22; --brick-hover: #872f17; --brick-hero: #8c2d14; --brick-deep: #661e0b; --brick-wash: #f9e5dd;
   }
   /* A critically damped spring (damping 1, response ~0.4 s) sampled for CSS. Use with ~560 ms durations. */
   @supports (transition-timing-function: linear(0, 1)) {
@@ -89,6 +107,12 @@
       --hero-a: #7a2330; --hero-b: #4e141d; --hero-ink: #7d1d2c; --done-a: #4a5f35; --done-b: #374729;
       --hero-glow: rgba(255,214,186,0.1); --cta-bg: #f5ede4;
       --bd-light: 0; --bd-dark: 1;
+      --navy: #9ebee2; --navy-fill: #39567e; --navy-hover: #41628d; --navy-hero: #304b70; --navy-deep: #213654; --navy-wash: #1b2634;
+      --plum: #dba8cb; --plum-fill: #703f63; --plum-hover: #7e496f; --plum-hero: #66385a; --plum-deep: #4a233e; --plum-wash: #301f2b;
+      --gold: #e1bb6f; --gold-fill: #795215; --gold-hover: #865d1c; --gold-hero: #664203; --gold-deep: #4e3104; --gold-wash: #2f2512;
+      --forest: #95c9aa; --forest-fill: #366049; --forest-hover: #3e6c53; --forest-hero: #2d543f; --forest-deep: #1c3d2c; --forest-wash: #182a20;
+      --teal: #89ccca; --teal-fill: #226363; --teal-hover: #287070; --teal-hero: #165555; --teal-deep: #104040; --teal-wash: #122a2a;
+      --brick: #ea9b7c; --brick-fill: #903f29; --brick-hover: #9f4932; --brick-hero: #7a2f1b; --brick-deep: #5e2315; --brick-wash: #371f18;
     }
   }
   :root[data-theme="dark"] {
@@ -114,8 +138,43 @@
     --hero-a: #7a2330; --hero-b: #4e141d; --hero-ink: #7d1d2c; --done-a: #4a5f35; --done-b: #374729;
     --hero-glow: rgba(255,214,186,0.1); --cta-bg: #f5ede4;
     --bd-light: 0; --bd-dark: 1;
+    --navy: #9ebee2; --navy-fill: #39567e; --navy-hover: #41628d; --navy-hero: #304b70; --navy-deep: #213654; --navy-wash: #1b2634;
+    --plum: #dba8cb; --plum-fill: #703f63; --plum-hover: #7e496f; --plum-hero: #66385a; --plum-deep: #4a233e; --plum-wash: #301f2b;
+    --gold: #e1bb6f; --gold-fill: #795215; --gold-hover: #865d1c; --gold-hero: #664203; --gold-deep: #4e3104; --gold-wash: #2f2512;
+    --forest: #95c9aa; --forest-fill: #366049; --forest-hover: #3e6c53; --forest-hero: #2d543f; --forest-deep: #1c3d2c; --forest-wash: #182a20;
+    --teal: #89ccca; --teal-fill: #226363; --teal-hover: #287070; --teal-hero: #165555; --teal-deep: #104040; --teal-wash: #122a2a;
+    --brick: #ea9b7c; --brick-fill: #903f29; --brick-hover: #9f4932; --brick-hero: #7a2f1b; --brick-deep: #5e2315; --brick-wash: #371f18;
   }
   @media (min-width: 48rem) { :root { --chrome-top: 5.25rem; --chrome-bottom: 3.5rem; } }
+
+  /* ---------- subject colour ----------
+     Put data-subj="navy" (oxblood, navy, plum, gold, forest, teal or brick) on any container and everything inside it that uses
+     the accent takes that subject's colour: --accent, --accent-fill, --accent-wash and the hero tokens are rebound there, and
+     --subj, --subj-fill, --subj-hover, --subj-wash, --subj-track, --on-subj are available to name it directly. Without data-subj
+     the --subj tokens are the main oxblood accent. Habit checkmarks and the quiz right/wrong states use their own tokens. */
+  :root {
+    --subj: var(--accent); --subj-fill: var(--accent-fill); --subj-hover: var(--accent-hover); --subj-wash: var(--accent-wash);
+    --subj-hero: var(--hero-a); --subj-deep: var(--hero-b); --subj-track: var(--track); --on-subj: var(--on-accent);
+  }
+  [data-subj="oxblood"] { --subj: var(--oxblood); --subj-fill: var(--oxblood-fill); --subj-hover: var(--oxblood-hover); --subj-hero: var(--oxblood-hero); --subj-deep: var(--oxblood-deep); --subj-wash: var(--oxblood-wash); }
+  [data-subj="navy"] { --subj: var(--navy); --subj-fill: var(--navy-fill); --subj-hover: var(--navy-hover); --subj-hero: var(--navy-hero); --subj-deep: var(--navy-deep); --subj-wash: var(--navy-wash); }
+  [data-subj="plum"] { --subj: var(--plum); --subj-fill: var(--plum-fill); --subj-hover: var(--plum-hover); --subj-hero: var(--plum-hero); --subj-deep: var(--plum-deep); --subj-wash: var(--plum-wash); }
+  [data-subj="gold"] { --subj: var(--gold); --subj-fill: var(--gold-fill); --subj-hover: var(--gold-hover); --subj-hero: var(--gold-hero); --subj-deep: var(--gold-deep); --subj-wash: var(--gold-wash); }
+  [data-subj="forest"] { --subj: var(--forest); --subj-fill: var(--forest-fill); --subj-hover: var(--forest-hover); --subj-hero: var(--forest-hero); --subj-deep: var(--forest-deep); --subj-wash: var(--forest-wash); }
+  [data-subj="teal"] { --subj: var(--teal); --subj-fill: var(--teal-fill); --subj-hover: var(--teal-hover); --subj-hero: var(--teal-hero); --subj-deep: var(--teal-deep); --subj-wash: var(--teal-wash); }
+  [data-subj="brick"] { --subj: var(--brick); --subj-fill: var(--brick-fill); --subj-hover: var(--brick-hover); --subj-hero: var(--brick-hero); --subj-deep: var(--brick-deep); --subj-wash: var(--brick-wash); }
+  [data-subj] {
+    --accent: var(--subj); --accent-fill: var(--subj-fill); --accent-hover: var(--subj-hover); --accent-wash: var(--subj-wash);
+    --accent-shadow: color-mix(in srgb, var(--subj-deep) 30%, transparent);
+    --hero-a: var(--subj-hero); --hero-b: var(--subj-deep); --hero-ink: var(--subj-deep);
+    --subj-track: var(--subj-wash); --on-subj: var(--on-accent);
+  }
+  /* A subject tile or course card wears its colour as a thin rule along the top edge, like a coloured index tab. */
+  .tile[data-subj], .ln-card[data-subj] { position: relative; }
+  .tile[data-subj]::before, .ln-card[data-subj]::before {
+    content: ""; position: absolute; top: -1px; left: var(--r-lg); right: var(--r-lg); height: 3px; border-radius: 0 0 3px 3px;
+    background: var(--subj); pointer-events: none;
+  }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -328,6 +387,7 @@
   .poem-author { font-size: 0.8125rem; color: var(--ink-soft); font-weight: 500; margin-top: -0.25rem; }
   .poem-body { font-family: var(--font-read); font-size: 1.0625rem; line-height: 1.7; white-space: pre-line; }
   .verse-body { font-family: var(--font-read); font-size: 1.1875rem; line-height: 1.6; font-style: italic; letter-spacing: -0.005em; }
+  [data-subj] .verse-slot:not(:empty) { padding-left: 1rem; box-shadow: inset 3px 0 0 var(--subj); }
   .verse-ref { font-size: 0.8125rem; color: var(--ink-soft); font-weight: 600; font-style: normal; }
   .verse-slot { display: flex; flex-direction: column; gap: 0.5rem; animation: fade 300ms ease backwards; }
   .verse-slot:empty { display: none; }
@@ -470,6 +530,10 @@
 </style>
 <link rel="stylesheet" href="learn.css">
 <link rel="stylesheet" href="today-extras.css">
+<link rel="stylesheet" href="bible.css">
+<link rel="stylesheet" href="mass.css">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="shell.css">
 </head>
 <body data-tab="today">
 
@@ -489,6 +553,7 @@
 </div>
 
 <div class="page" id="pageRoot" style="display:none;">
+  <div class="readonly-bar glass-thick" id="readOnlyBar" role="status" hidden><span>Daily Briefing is open in another tab. This one is read-only.</span><button class="btn-ghost glass-chip" id="useHereBtn" type="button">Use here</button></div>
   <header class="masthead">
     <div class="mast-main">
       <div class="eyebrow"><span class="brand">Daily Briefing</span><span id="dateLine"></span></div>
@@ -501,18 +566,21 @@
         <button class="seg-btn" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
         <button class="seg-btn" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
       </div>
-      <div class="account-row"><span class="account-email" id="accountEmail"></span><button class="btn-ghost glass-chip" id="signOutBtn" type="button">Sign out</button></div>
+      <div class="account-row"><span class="net-pill is-warn" id="saveWarning" role="alert" title="This device’s storage is full or blocked, so your latest change may not be kept. Free some space or leave private browsing." hidden>Not saved on this device</span><span class="net-pill is-quiet" id="syncStatus" role="status" hidden>Saved on this device · sync pending</span><span class="net-pill" id="netStatus" role="status" title="Changes are saved on this device and sync when you’re back online." hidden>Offline</span><button class="btn-ghost glass-chip" id="installBtn" type="button" hidden>Install app</button><span class="account-email" id="accountEmail"></span><button class="btn-ghost glass-chip" id="signOutBtn" type="button">Sign out</button></div>
     </div>
   </header>
 
-  <nav class="tabbar glass-chip" aria-label="Sections">
+  <nav class="tabbar glass-chip" aria-label="Sections" data-tabs="4">
     <span class="tab-lens" aria-hidden="true"></span>
     <button class="tab-btn active" id="tabToday" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span></button>
     <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span></button>
+    <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span></button>
     <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span></button>
   </nav>
 
   <div class="dashboard" id="view-today">
+    <div class="span-4 install-note glass" id="installNote" hidden></div>
+    <div class="span-4 fifteen" id="fifteen"></div>
     <div class="tile span-1 stat-tile" id="tile-progress">
       <div class="tile-label">Today</div>
       <div class="prog">
@@ -532,6 +600,7 @@
     </div>
 
     <div class="tile span-4" id="tile-learn"></div>
+    <div class="span-4 bible-continue" id="tile-bible" hidden></div>
 
     <div class="section-eyebrow span-4">Physical performance</div>
     <div class="tile span-2" id="tile-strength"></div>
@@ -539,9 +608,9 @@
     <div class="tile span-4" id="tile-stretch"></div>
 
     <div class="section-eyebrow span-4">Mind &amp; spirit</div>
-    <div class="tile span-2" id="tile-poem"></div>
-    <div class="tile span-2" id="tile-verse"></div>
-    <div class="tile span-2" id="tile-french"></div>
+    <div class="tile span-2" id="tile-poem" data-subj="plum"></div>
+    <div class="tile span-2" id="tile-verse" data-subj="gold"></div>
+    <div class="tile span-2" id="tile-french" data-subj="navy"></div>
     <div class="tile span-2" id="tile-crossword"></div>
     <div class="tile span-2" id="tile-fact"></div>
     <div class="tile span-2" id="tile-checklist"></div>
@@ -554,18 +623,29 @@
 
   <div id="view-learn" class="learn-view" style="display:none;"></div>
 
+  <div id="view-bible" class="bible-view" style="display:none;"></div>
+
+  <div id="view-deck" class="deck-view" style="display:none;"></div>
+
+  <div id="view-story" class="story-view" style="display:none;"></div>
+
   <div id="view-history" class="history-view" style="display:none;">
     <header><h2 class="page-title">History</h2><p class="page-sub">Every day you’ve recorded, newest first.</p></header>
     <div id="historyList"></div>
   </div>
 </div>
 
+<div class="fifteen-strip glass-thick" id="fifteenStrip" role="region" aria-label="Today’s 15 minutes" hidden></div>
+<div class="shell-toast glass-thick" id="updateToast" role="status" hidden><span>Updated. Reload to use the new version.</span><button class="btn primary" type="button" id="updateReload">Reload</button></div>
+
 <script src="learn.js"></script>
+<!-- Feature modules. Each is optional: every call into them is guarded, so a missing file never breaks the page. -->
+<script defer src="bible.js"></script>
+<script defer src="mass.js"></script>
+<script defer src="deck.js"></script>
 <script>
 (function () {
-  var STORAGE_KEY = "morning-ledger-v7";
   var IDX_KEY = "morning-ledger-idx-v7";
-  var CARDIO_LOG_KEY = "morning-ledger-cardio-log-v1";
 
   var ALL_TASK_IDS = ["make-bed","shower","pray","book","journal","poem","french","crossword","fact","stretch","lift","cardio","diet","creatine"];
 
@@ -585,38 +665,6 @@
     "diet":     { emoji: "🥗", label: "Dial in my diet" },
     "creatine": { emoji: "💊", label: "Creatine" }
   };
-
-  var FACTS = [
-    "Octopuses have three hearts, and two of them stop beating when they swim.",
-    "Honey never spoils — sealed jars found in ancient Egyptian tombs are still edible.",
-    "A group of flamingos is called a flamboyance.",
-    "The Eiffel Tower grows about 6 inches taller in summer as the iron expands.",
-    "Bananas are botanically berries, but strawberries aren't.",
-    "Wombat droppings are cube-shaped, which keeps them from rolling away.",
-    "There are more possible chess games than atoms in the observable universe.",
-    "Sea otters hold hands while sleeping so they don't drift apart.",
-    "The shortest war in history lasted about 38 minutes (Britain vs. Zanzibar, 1896).",
-    "Sharks existed before trees — sharks are about 400 million years old.",
-    "A day on Venus is longer than a year on Venus.",
-    "Scotland's national animal is the unicorn.",
-    "Cows have best friends and get stressed when separated from them.",
-    "The dot over a lowercase 'i' or 'j' has a name: a tittle.",
-    "Butterflies taste with their feet.",
-    "Hot water can freeze faster than cold water under certain conditions — it's called the Mpemba effect.",
-    "A single cloud can weigh more than a million pounds.",
-    "Jupiter's moon Europa has an ocean with likely twice as much water as Earth.",
-    "Slugs have four noses.",
-    "The world's oldest known recipe is for beer, from ancient Sumeria.",
-    "Wood frogs can survive being frozen solid through winter.",
-    "The Great Wall of China is not visible from space with the naked eye — that's a myth.",
-    "Starfish don't have brains or blood.",
-    "Some turtles breathe through their butts.",
-    "Venus is the only planet that spins clockwise.",
-    "The longest common word without a vowel is 'rhythms'.",
-    "Elephants are one of the few animals that can recognize themselves in a mirror.",
-    "A bolt of lightning is roughly five times hotter than the surface of the sun.",
-    "Koalas have fingerprints nearly identical to humans."
-  ];
 
   // A new mini crossword every day: pick a 5-letter "spine" word (the down
   // clue), then independently pick a 3-letter across word for each of rows
@@ -724,8 +772,12 @@
     for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
     return h;
   }
+  // A real day: "YYYY-MM-DD", and never 1970-01-01, the row that holds AppState (see state.js).
+  function isDayKey(k) { return /^\d{4}-\d{2}-\d{2}$/.test(k) && k !== "1970-01-01"; }
   function loadJSON(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
-  function saveJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  // For optional, re-derivable data only (rotation picks, dismissed hints): a full or blocked storage must
+  // never stop the app. Days go through DaySync, which reports a failed save.
+  function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }); }
 
   // ==================== Supabase auth + sync ====================
@@ -736,60 +788,162 @@
   var CANONICAL_URL = "https://thecogs.github.io/daily-briefing/";
   var SUPABASE_URL = "https://hppgdbhadeqzmocqlybw.supabase.co";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhwcGdkYmhhZGVxem1vY3FseWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc1MzY2MDcsImV4cCI6MjEwMzExMjYwN30.CbfIeXD2xBc9BLd26zQ4PkgLZKeT9kPqK5UKaMjUUiE";
+  // supabase-js keeps the session in localStorage under this key (its default for this project URL).
+  // Read only to tell "never signed in" from "signed in, but the token couldn't be refreshed offline".
+  var SESSION_KEY = "sb-" + SUPABASE_URL.split("//")[1].split(".")[0] + "-auth-token";
   // Local preview: sign-in can't complete off the deployed URL, so on localhost the app runs on
-  // localStorage only and never talks to Supabase.
+  // localStorage only and never talks to Supabase. A test on localhost may hand in a stub client as
+  // window.__DB_TEST_CLIENT__ to drive the signed-in path; the deployed site never looks at it.
   var LOCAL_PREVIEW = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-  var supa = LOCAL_PREVIEW ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  var TEST_CLIENT = LOCAL_PREVIEW && window.__DB_TEST_CLIENT__ ? window.__DB_TEST_CLIENT__ : null;
+  var USE_AUTH = !LOCAL_PREVIEW || !!TEST_CLIENT;
+  var supa = TEST_CLIENT;
+  // Before supabase-js touches the stored session: whose was the old shared cache? (state.js, noteLegacyOwner)
+  try { if (window.DaySync && DaySync.noteLegacyOwner) DaySync.noteLegacyOwner(window.localStorage, SESSION_KEY, LOCAL_PREVIEW); } catch (e) {}
+  if (!LOCAL_PREVIEW) {
+    // The library is vendored, but if it still failed to load the app opens from this device's copy.
+    try { if (window.supabase && window.supabase.createClient) supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+    catch (e) { console.error("sign-in library failed to start:", e); }
+  }
   var currentUser = null;
+  // The days of whichever account is signed in. DaySync (state.js) fills these once the account is known,
+  // from that account's own records on this device, and merges server and other-tab changes into them in
+  // place, so references held elsewhere stay valid. The shared cache older versions kept is merged only into
+  // the account the old version was signed in as, and removed only once the server has confirmed it.
   var store = {};
   var cardioLog = {};
   var key = todayKey();
-
-  function persistDay(dateKey) {
-    saveJSON(STORAGE_KEY, store);
-    saveJSON(CARDIO_LOG_KEY, cardioLog);
-    if (!currentUser || !supa) return;
-    supa.from("daily_logs").upsert({
-      user_id: currentUser.id,
-      log_date: dateKey,
-      tasks: store[dateKey] || {},
-      cardio: cardioLog[dateKey] || {}
-    }).then(function (res) { if (res.error) console.error("sync failed:", res.error); });
+  var bootedAs = null;                  // the account the page was started for
+  var onNewDay = null;                  // set by startApp: moves to a new day after midnight
+  var onRemoteMerge = function () {};   // startApp repaints Today here when another device's changes arrive
+  var safeStorage = null;
+  try { safeStorage = window.localStorage; } catch (e) {}
+  var daySync = window.DaySync ? DaySync.create({
+    client: null, userId: null, store: store, cardio: cardioLog, storage: safeStorage,
+    onMerged: function (dates) { onRemoteMerge(dates); },
+    onSaveError: paintStatus,
+    onSaved: paintStatus,
+    onStatus: paintStatus,
+    onReadOnly: flashReadOnly
+  }) : null;
+  if (window.AppState && AppState.onSaveError) AppState.onSaveError(paintStatus);
+  if (window.AppState && AppState.onStatus) AppState.onStatus(paintStatus);
+  if (window.AppState && AppState.onReadOnly) AppState.onReadOnly(flashReadOnly);
+  function attachAccount(client, account) {
+    if (daySync) daySync.attach(client, account);
+    if (window.AppState) AppState.connect(client, account);
+    if (window.Writer) Writer.settled().then(paintWriter);
   }
 
-  function loadRemoteData(user) {
-    return supa.from("daily_logs").select("log_date, tasks, cardio").eq("user_id", user.id)
-      .then(function (res) {
-        if (res.error) throw res.error;
-        var rows = res.data;
-        if (!rows || rows.length === 0) {
-          var localStore = loadJSON(STORAGE_KEY);
-          var localCardio = loadJSON(CARDIO_LOG_KEY);
-          var dates = Object.keys(localStore);
-          if (dates.length) {
-            var importRows = dates.map(function (d) {
-              return { user_id: user.id, log_date: d, tasks: localStore[d] || {}, cardio: localCardio[d] || {} };
-            });
-            return supa.from("daily_logs").upsert(importRows).then(function (importRes) {
-              return importRes.error ? [] : importRows;
-            });
-          }
-          return [];
-        }
-        return rows;
-      })
-      .then(function (rows) {
-        store = {}; cardioLog = {};
-        rows.forEach(function (row) {
-          store[row.log_date] = row.tasks || {};
-          cardioLog[row.log_date] = row.cardio || {};
-        });
-      })
-      .catch(function (e) {
-        console.error("could not load remote data, falling back to local:", e);
-        store = loadJSON(STORAGE_KEY);
-        cardioLog = loadJSON(CARDIO_LOG_KEY);
-      });
+  // ==================== One writer per device ====================
+  // Only one tab per device changes anything (state.js, the writer lease). The others follow its changes as they
+  // happen, but the controls that change data are dimmed and blocked, and a bar offers "Use here", which moves
+  // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
+  // devices, and each fetches the other's changes when shown or focused.)
+  var WRITE_CONTROLS = [
+    '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
+    ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
+    ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
+    '[data-act="v-mark"]', '[data-act="unmark"]', '[data-act="toggle-read"]', '[data-act^="plan-"]', '[data-act="pray"]',
+    '[data-act="size-down"]', '[data-act="size-up"]', '[data-act="nums"]', "[data-custom-plan] button",       // Bible
+    '[data-dk="start"]', '[data-dk="grade"]', '[data-dk="giveup"]', '[data-dk="reveal"]', '[data-dk="suspend-current"]',
+    '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button"   // word deck
+  ].join(",");
+  var WRITE_FORMS = ".ln-fill, .dk-type, .dk-add, [data-custom-plan]";
+  var readOnly = false;
+  (function () {
+    var s = document.createElement("style");
+    s.textContent = "body.is-readonly :is(" + WRITE_CONTROLS + ") { opacity: 0.45; cursor: not-allowed; }";
+    document.head.appendChild(s);
+  })();
+  function paintWriter() {
+    var W = window.Writer;
+    readOnly = !!(W && W.account() && !W.isWriter());
+    document.body.classList.toggle("is-readonly", readOnly);
+    document.getElementById("readOnlyBar").hidden = !readOnly;
+  }
+  var flashTimer = null;
+  function flashReadOnly() {
+    var bar = document.getElementById("readOnlyBar");
+    if (!bar || bar.hidden) return;
+    bar.classList.remove("is-flash");
+    void bar.offsetWidth;
+    bar.classList.add("is-flash");
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { bar.classList.remove("is-flash"); }, 1200);
+  }
+  ["click", "keydown", "submit"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (!readOnly || (type === "keydown" && e.key !== " " && e.key !== "Enter")) return;
+      var t = e.target && e.target.closest ? e.target.closest(type === "submit" ? WRITE_FORMS : WRITE_CONTROLS) : null;
+      if (!t) return;
+      e.preventDefault();
+      e.stopPropagation();
+      flashReadOnly();
+    }, true);
+  });
+  document.getElementById("useHereBtn").addEventListener("click", function () {
+    var btn = this;
+    if (!window.Writer) return;
+    btn.disabled = true;
+    Writer.takeOver().then(function () { btn.disabled = false; paintWriter(); });
+  });
+  if (window.Writer) Writer.onChange(function (on, why) {
+    // Hidden (coming back decides again) or switching account (attachAccount repaints once that's settled).
+    if (why === "away" || why === "account") return;
+    paintWriter();
+    paintStatus();
+    if (on && booted) syncNow(true);     // writing here now: fetch what changed elsewhere
+  });
+
+  // Every change to a day goes through here: saved on the device at once (by this device's writer tab; a
+  // read-only tab is refused, and state.js puts the stored day back on screen), queued field by field, then
+  // sent. A field leaves the queue only once the server has that value, so edits made offline are never lost.
+  // If the device itself refuses the save (storage full or blocked), the header says so (onSaveError).
+  function persistDay(dateKey) {
+    var queued = daySync ? daySync.persist(dateKey) : false;
+    paintStatus();
+    if (fifteen) fifteen.paint();
+    return queued;
+  }
+  // The header says how safe the latest changes are:
+  //  - "Not saved on this device" (red) while any day or key could not be stored here (storage full/blocked);
+  //  - "Saved on this device · sync pending" (quiet) while anything here is not yet confirmed by the server;
+  //  - "Not synced: <reason>" (red) once uploads have failed several times in a row.
+  var SYNC_REASONS = { offline: "offline", "signed-out": "signed out", refused: "refused by the server", "too-large": "too large to send", conflict: "kept changing elsewhere", storage: "device storage full", "read-only": "open in another tab" };
+  function paintStatus() {
+    var d = daySync ? daySync.status() : { pending: 0, unsaved: daySync ? 0 : 1, failing: 0 };
+    var a = window.AppState && AppState.status ? AppState.status() : { pending: 0, unsaved: 0, failing: 0 };
+    var warn = document.getElementById("saveWarning"), sync = document.getElementById("syncStatus");
+    if (warn) warn.hidden = !(d.unsaved || a.unsaved);
+    if (!sync) return;
+    var pending = (d.connected || a.connected) && (d.pending || a.pending);
+    var failing = Math.max(d.failing || 0, a.failing || 0), why = (d.failing >= a.failing ? d.reason : a.reason) || d.reason || a.reason;
+    sync.hidden = !pending;
+    if (!pending) return;
+    var bad = failing >= 3;
+    sync.classList.toggle("is-warn", bad);
+    sync.textContent = bad ? "Not synced: " + (SYNC_REASONS[why] || "will retry") : "Saved on this device · sync pending";
+    sync.title = bad ? "Your changes are kept on this device and will be sent when this is resolved." : "Your latest changes are on this device and will be confirmed by the server shortly.";
+  }
+  setInterval(paintStatus, 5000);
+  var fifteen = null;   // "Today's 15 minutes", set up in startApp
+  function storedUser() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY));
+      var u = s && (s.user || (s.currentSession && s.currentSession.user));
+      return u && u.id ? { id: u.id, email: u.email || "" } : null;
+    } catch (e) { return null; }
+  }
+  // Push what's queued, then pull everything and merge: on sign-in, when the connection comes back and
+  // when the app is shown again (at most every 15 s unless forced).
+  var lastSyncAt = 0;
+  function syncNow(force) {
+    if (!daySync || !daySync.isConnected()) return Promise.resolve();
+    if (!force && Date.now() - lastSyncAt < 15000) return Promise.resolve();
+    lastSyncAt = Date.now();
+    if (window.AppState) AppState.sync();
+    return daySync.pull().then(function () { paintStatus(); }, function (e) { console.error("sync failed:", e); paintStatus(); });
   }
 
   document.getElementById("googleSignInBtn").addEventListener("click", function () {
@@ -845,37 +999,176 @@
     } catch (e) {}
   }
 
+  // ==================== Boot ====================
+  // Feature modules load with <script defer>, which runs after this script, so anything that calls
+  // them waits for DOMContentLoaded (deferred scripts have all run by then).
+  var domReady = false, domQueue = [];
+  document.addEventListener("DOMContentLoaded", function () {
+    domReady = true;
+    domQueue.splice(0).forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
+  });
+  function whenModules(fn) { if (domReady) { try { fn(); } catch (e) { console.error(e); } } else domQueue.push(fn); }
+
   var booted = false;
-  if (LOCAL_PREVIEW) {
+  function boot() {
+    if (booted) return;
     booted = true;
-    store = loadJSON(STORAGE_KEY);
-    cardioLog = loadJSON(CARDIO_LOG_KEY);
-    document.getElementById("accountEmail").textContent = "local preview";
-    document.getElementById("signOutBtn").style.display = "none";
     document.getElementById("authGate").style.display = "none";
     document.getElementById("pageRoot").style.display = "";
     startApp();
-  } else supa.auth.onAuthStateChange(function (event, session) {
+  }
+  function showGate(message) {
+    document.getElementById("pageRoot").style.display = "none";
+    document.getElementById("authGate").style.display = "flex";
+    document.getElementById("authError").textContent = message || "";
+  }
+  // Signed in before, but no live session right now (offline, or the library didn't load): open from
+  // this device's copy as that account. Edits queue up and sync once a session is back.
+  function bootOffline(u) {
+    document.getElementById("accountEmail").textContent = u.email;
+    bootedAs = u.id;
+    attachAccount(null, u.id);
+    boot();
+  }
+  // Bumped on sign-out: a start-up still waiting for its first download (or its 5-second fallback) belongs to
+  // the old session and must not open the app afterwards.
+  var authGen = 0, bootTimer = null;
+  function onAuth(event, session) {
     if (!session) {
-      document.getElementById("pageRoot").style.display = "none";
-      document.getElementById("authGate").style.display = "flex";
+      if (event === "SIGNED_OUT") {
+        authGen++;
+        clearTimeout(bootTimer);
+        currentUser = null;
+        attachAccount(null, null);               // detach both stores: nothing more is shown, saved or sent
+        if (booted) location.reload(); else showGate();
+        return;
+      }
+      // No session at start-up. If one is still stored, its refresh failed for lack of network
+      // (supabase-js only deletes it on a real rejection): open offline, connect when it refreshes.
+      var cached = storedUser();
+      if (!booted && cached) bootOffline(cached);
+      else if (!booted) showGate();
       return;
     }
+    // A different account than the one this page was started for: start over cleanly as that account.
+    if (booted && bootedAs && bootedAs !== session.user.id) { location.reload(); return; }
+    var changed = !currentUser || currentUser.id !== session.user.id;
     currentUser = session.user;
-    if (booted) return;
-    booted = true;
-    document.getElementById("accountEmail").textContent = session.user.email || "";
-    loadRemoteData(currentUser).then(function () {
-      document.getElementById("authGate").style.display = "none";
-      document.getElementById("pageRoot").style.display = "";
-      startApp();
+    if (changed) {
+      document.getElementById("accountEmail").textContent = session.user.email || "";
+      bootedAs = session.user.id;
+      attachAccount(supa, session.user.id);
+    }
+    if (booted) { if (changed) syncNow(true); return; }
+    // Wait for the server copy, but only a few seconds: on a slow connection the app opens from this
+    // device's copy and the server's changes are merged in when they arrive. Either way only if nobody signed
+    // out in the meantime.
+    var g = authGen;
+    clearTimeout(bootTimer);
+    bootTimer = setTimeout(function () { if (g === authGen) boot(); }, 5000);
+    syncNow(true).then(function () { clearTimeout(bootTimer); if (g === authGen) boot(); });
+  }
+  if (!USE_AUTH) {
+    document.getElementById("accountEmail").textContent = "local preview";
+    document.getElementById("signOutBtn").style.display = "none";
+    bootedAs = window.DaySync ? DaySync.LOCAL_ACCOUNT : "local";
+    attachAccount(null, bootedAs);
+    boot();
+  } else if (!supa) {
+    var cachedUser = storedUser();
+    if (window.AppState && !cachedUser) AppState.connect(null, null);
+    if (cachedUser) bootOffline(cachedUser);
+    else showGate("Sign-in couldn’t load. Check your connection, then reload.");
+  } else {
+    // If no auth callback arrives at all (offline, the token refresh hanging), open as the cached account
+    // after a few seconds anyway. Cancelled by a sign-out or a normal start-up; a live session that arrives
+    // later attaches sync (onAuth).
+    var cachedOwner = storedUser(), g0 = authGen;
+    if (cachedOwner) bootTimer = setTimeout(function () { if (!booted && g0 === authGen && !currentUser) bootOffline(cachedOwner); }, 5000);
+    // supabase-js asks that no other Supabase call runs inside this callback, so the work is deferred.
+    supa.auth.onAuthStateChange(function (event, session) {
+      setTimeout(function () { onAuth(event, session); }, 0);
     });
+  }
+  // Back online, or the app shown or focused again: send what's queued and fetch what changed elsewhere.
+  window.addEventListener("online", function () { updateNetStatus(); syncNow(true); });
+  window.addEventListener("offline", updateNetStatus);
+  window.addEventListener("focus", function () { if (booted) syncNow(false); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      // A hidden page may never come back (phones discard them). Edits are already on the device: send them.
+      if (daySync) daySync.flush();
+      if (window.AppState) { if (AppState.saveNow) AppState.saveNow(); AppState.flush(); }
+      return;
+    }
+    // An installed app can sit in memory for days: a new day means a fresh Today (see newDayCheck).
+    if (booted && onNewDay && onNewDay()) return;
+    syncNow(false);
+    if (swReg) swReg.update().catch(function () {});
   });
+
+  // ==================== Installable app: service worker, offline badge, install hint ====================
+  var swReg = null;
+  function updateNetStatus() {
+    document.getElementById("netStatus").hidden = navigator.onLine !== false;
+  }
+  updateNetStatus();
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || LOCAL_PREVIEW)) {
+    var hadController = !!navigator.serviceWorker.controller;
+    // A new version takes over at once (sw.js skips waiting); say so rather than reloading under the user.
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) { hadController = true; return; }
+      document.getElementById("updateToast").hidden = false;
+    });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+        .then(function (reg) { swReg = reg; })
+        .catch(function (e) { console.warn("offline support unavailable:", e); });
+    });
+  }
+  document.getElementById("updateReload").addEventListener("click", function () { location.reload(); });
+  (function () {
+    var btn = document.getElementById("installBtn"), deferred = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    btn.addEventListener("click", function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; }, function () {});
+    });
+    window.addEventListener("appinstalled", function () { deferred = null; btn.hidden = true; });
+
+    // iOS has no install prompt: a one-time note on Today explains Share, then Add to Home Screen.
+    var IOS_KEY = "morning-ledger-ios-install-v1";
+    var ua = navigator.userAgent || "";
+    // navigator.standalone exists only in iOS/iPadOS WebKit; iPads report a Mac platform with touch.
+    var ios = "standalone" in navigator && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+    var standalone = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    var seen = false;
+    try { seen = !!localStorage.getItem(IOS_KEY); } catch (e) {}
+    if (!ios || standalone || seen) return;
+    var note = document.getElementById("installNote");
+    note.innerHTML = '<span class="install-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M6.5 11H5.75A1.75 1.75 0 0 0 4 12.75v6.5c0 .97.78 1.75 1.75 1.75h12.5c.97 0 1.75-.78 1.75-1.75v-6.5c0-.97-.78-1.75-1.75-1.75H17.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '<p><strong>Add Daily Briefing to your Home Screen.</strong> Tap <b>Share</b>, then <b>Add to Home Screen</b>. It opens full screen and works offline. Stay signed in here first, then add it.</p>' +
+      '<button type="button" class="btn-ghost glass-chip" data-act="dismiss-install">Got it</button>';
+    note.hidden = false;
+    note.querySelector('[data-act="dismiss-install"]').addEventListener("click", function () {
+      note.hidden = true;
+      try { localStorage.setItem(IOS_KEY, "1"); } catch (e) {}
+    });
+  })();
 
   function startApp() {
   if (!store[key]) store[key] = {};
+  if (!cardioLog[key]) cardioLog[key] = {};
   var mountFrenchCourse = function () {};
+  // Today's two objects are held for the whole session. Remote merges update them in place (DaySync),
+  // so these references stay the live copy.
   var todayState = store[key];
+  var cardioToday = cardioLog[key];
 
   var idxStore = loadJSON(IDX_KEY);
   function pickIndex(name, length) {
@@ -886,7 +1179,6 @@
     saveJSON(IDX_KEY, idxStore);
     return idx;
   }
-  var factIdx = pickIndex("fact", FACTS.length);
   var frIdx = pickIndex("fr", FRENCH.length);
 
   var hour = new Date().getHours();
@@ -968,10 +1260,37 @@
       if (host) host.setAttribute("aria-checked", done ? "true" : "false");
     });
   }
+  // The day everything is recorded against. A tab left open past midnight moves to the new day before any
+  // completion is recorded (and at midnight itself, below), so a lesson finished at 00:10 counts for the
+  // new day, never yesterday.
+  var rolledOver = false;
+  function ensureToday() {
+    var now = todayKey();
+    if (now === key) return false;
+    key = now;
+    if (!store[key]) store[key] = {};
+    if (!cardioLog[key]) cardioLog[key] = {};
+    todayState = store[key];
+    cardioToday = cardioLog[key];
+    rolledOver = true;
+    reflectToday();
+    renderProgress();
+    renderHistory();
+    if (fifteen) fifteen.paint();
+    return true;
+  }
+  // Record a habit: the save and the on-screen change together.
   function setTaskDone(id, nowDone) {
+    ensureToday();
     if (todayState[id] === nowDone) return;
     todayState[id] = nowDone;
     persistDay(key);
+    showTaskDone(id, nowDone);
+  }
+  // Only the on-screen change (the chip, the tile folding away, the ring), for a habit already saved.
+  function showTaskDone(id, nowDone) {
+    if (!!todayState[id] !== nowDone) return;
+    if (!!doneListEl.querySelector('.done-chip[data-id="' + id + '"]') === nowDone) return;
     setCheckboxVisual(id, nowDone);
     if (nowDone) buzz(8);
     var reg = registry[id];
@@ -986,6 +1305,7 @@
     renderHistory();
   }
   function toggleTask(id) {
+    ensureToday();
     setTaskDone(id, !todayState[id]);
   }
   function checkboxHTML(id) {
@@ -1039,16 +1359,16 @@
       ["run", "🏃", "Run"],
       ["steps", "🔢", "10k steps"]
     ];
-    var today = cardioLog[key] || {};
+    // cardioToday is read at the time of each change, so after midnight a tick lands on the new day.
 
-    function anyChecked() { return CARDIO_OPTIONS.some(function (o) { return !!today[o[0]]; }); }
+    function anyChecked() { return CARDIO_OPTIONS.some(function (o) { return !!cardioToday[o[0]]; }); }
 
     var html = contentHead("cardio") + '<div class="content-body">';
     html += '<div class="cd-desc">Check off whichever you did today.</div>';
     html += '<div class="cardio-options group">';
     CARDIO_OPTIONS.forEach(function (o) {
-      html += '<div class="chk-row cardio-opt" data-opt="' + o[0] + '" role="checkbox" tabindex="0" aria-checked="' + !!today[o[0]] + '">' +
-        '<div class="chk-box' + (today[o[0]] ? ' done' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>' +
+      html += '<div class="chk-row cardio-opt" data-opt="' + o[0] + '" role="checkbox" tabindex="0" aria-checked="' + !!cardioToday[o[0]] + '">' +
+        '<div class="chk-box' + (cardioToday[o[0]] ? ' done' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>' +
         '<span class="chk-emoji">' + o[1] + '</span><span class="chk-text">' + o[2] + '</span></div>';
     });
     html += '</div></div>';
@@ -1057,12 +1377,12 @@
 
     tile.querySelectorAll(".cardio-opt").forEach(function (row) {
       function flip() {
+        ensureToday();
         var opt = row.dataset.opt;
-        today[opt] = !today[opt];
-        cardioLog[key] = today;
+        cardioToday[opt] = !cardioToday[opt];
         persistDay(key);
-        row.querySelector(".chk-box").classList.toggle("done", today[opt]);
-        row.setAttribute("aria-checked", !!today[opt]);
+        row.querySelector(".chk-box").classList.toggle("done", cardioToday[opt]);
+        row.setAttribute("aria-checked", !!cardioToday[opt]);
         setTaskDone("cardio", anyChecked());
       }
       row.addEventListener("click", flip);
@@ -1131,9 +1451,30 @@
   (function () {
     var tile = document.getElementById("tile-verse");
     tile.innerHTML = contentHead("pray") +
-      '<div class="content-body"><div class="verse-slot"></div>' +
+      '<div class="content-body"><div class="mass-slot" hidden></div><div class="verse-wrap"><div class="verse-slot"></div></div>' +
       '<div><a class="btn-link" href="https://bible.usccb.org/daily-bible-reading" target="_blank" rel="noopener">Today’s Mass readings ↗</a></div></div>';
     wireContentHead(tile, "pray");
+    // The day's Mass readings (mass.js, Douay-Rheims) lead the tile when the module is there. Once they
+    // have rendered, the verse of the day folds underneath so the tile stays a sensible length; if the
+    // day has no readings (mass.js then shows only a link), the verse stays open.
+    whenModules(function () {
+      if (!window.Mass || typeof Mass.mount !== "function") return;
+      var slot = tile.querySelector(".mass-slot");
+      slot.hidden = false;
+      var watch = window.MutationObserver ? new MutationObserver(function () {
+        if (!slot.querySelector(".mass-head")) return;
+        watch.disconnect();
+        var wrap = tile.querySelector(".verse-wrap");
+        if (!wrap || wrap.parentNode.tagName === "DETAILS") return;
+        var fold = document.createElement("details");
+        fold.className = "verse-fold";
+        fold.innerHTML = '<summary>Verse of the day</summary>';
+        wrap.parentNode.insertBefore(fold, wrap);
+        fold.appendChild(wrap);
+      }) : null;
+      if (watch) watch.observe(slot, { childList: true, subtree: true });
+      callModule(window.Mass, "mount", [slot, key]);
+    });
     fetch("data/verses.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("verses " + r.status); return r.json(); })
       .then(function (list) {
@@ -1196,17 +1537,23 @@
     saveJSON(IDX_KEY, idxStore);
     return s;
   }
-  function mountFrenchStory(slot, onShown) {
-    fetch("data/french-stories.json", { cache: "no-cache" })
+  // Today's story, or null if the file is missing or has none. Fetched once, shared by the French tile
+  // and the #story page (the first step of "Today's 15 minutes").
+  var storyPromise = null, storySlots = [];
+  function todayStory() {
+    return storyPromise || (storyPromise = fetch("data/french-stories.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("stories " + r.status); return r.json(); })
-      .then(function (list) {
-        var stories = cleanStories(list);
-        if (!stories.length) return;
-        renderStory(slot, pickStory(stories));
-        slot.hidden = false;
-        onShown();
-      })
-      .catch(function () {});
+      .then(function (list) { var stories = cleanStories(list); return stories.length ? pickStory(stories) : null; })
+      .catch(function () { return null; }));
+  }
+  function mountFrenchStory(slot, onShown) {
+    todayStory().then(function (s) {
+      if (!s) return;
+      renderStory(slot, s);
+      slot.hidden = false;
+      onShown();
+      if (fifteen) fifteen.paint();
+    });
   }
   function renderStory(slot, s) {
     var L = window.Learn && Learn.quiz ? Learn : null;
@@ -1230,12 +1577,15 @@
         (s.source.name ? '<span class="note">' + esc(s.source.name) + '</span>' : '') + '</div>';
     }
     slot.innerHTML = html;
+    if (storySlots.indexOf(slot) === -1) storySlots.push(slot);
 
     // Listening: the whole story reads paragraph by paragraph and marks the one being read.
     function mark(k) {
       slot.querySelectorAll(".fs-para").forEach(function (p, i) { p.classList.toggle("is-reading", i === k); });
     }
-    slot.addEventListener("click", function (e) {
+    // A slot can be repainted (the story is shown in two places), so only one click handler is kept.
+    if (slot._fsClick) slot.removeEventListener("click", slot._fsClick);
+    slot.addEventListener("click", slot._fsClick = function (e) {
       var btn = e.target.closest ? e.target.closest(".ln-listen") : null;
       if (!btn || !L) return;
       var para = btn.closest(".fs-para");
@@ -1247,27 +1597,45 @@
 
     var quizEl = slot.querySelector(".fs-quiz");
     if (!quizEl) return;
-    function done() { var r = todayState._story; return r && typeof r === "object" && r.id === s.id ? r : null; }
+    // Today's result for this story, only if it is well formed: it comes back from storage and from other
+    // devices, so it is checked here and its numbers are written as text, never as HTML.
+    function done() {
+      var r = todayState._story;
+      if (!r || typeof r !== "object" || r.id !== s.id) return null;
+      var sc = r.s, tot = r.t;
+      return Number.isInteger(sc) && Number.isInteger(tot) && sc >= 0 && tot >= 1 && sc <= tot && tot <= 50 ? { s: sc, t: tot } : null;
+    }
     function paintCTA(justFinished) {
       var r = done();
       var n = s.quiz.length;
-      quizEl.innerHTML = '<div class="fs-cta' + (justFinished ? ' is-result' : '') + '"><div class="fs-cta-text">' + (r
-        ? '<strong>' + (justFinished ? (r.s === r.t ? "Parfait." : r.s / r.t >= 0.5 ? "Bien joué." : "Worth another read.") + ' ' : 'Quiz done · ') + r.s + ' of ' + r.t + '</strong>' +
-          '<span>' + (justFinished ? "French is ticked for today." : "Fancy another go?") + '</span>'
-        : '<strong>Quick quiz</strong><span>' + n + (n === 1 ? ' question' : ' questions') + ' on the story. Finishing it ticks French.</span>') +
-        '</div><button type="button" class="btn' + (r ? '' : ' primary') + '" data-fs="quiz">' + (r ? "Retake" : "Start quiz") + '</button></div>';
-      quizEl.querySelector('[data-fs="quiz"]').addEventListener("click", start);
+      quizEl.innerHTML = '<div class="fs-cta' + (justFinished ? ' is-result' : '') + '"><div class="fs-cta-text"><strong></strong><span></span></div>' +
+        '<button type="button" class="btn' + (r ? '' : ' primary') + '" data-fs="quiz"></button></div>';
+      quizEl.querySelector(".fs-cta-text strong").textContent = r
+        ? (justFinished ? (r.s === r.t ? "Parfait. " : r.s / r.t >= 0.5 ? "Bien joué. " : "Worth another read. ") : "Quiz done · ") + r.s + " of " + r.t
+        : "Quick quiz";
+      quizEl.querySelector(".fs-cta-text span").textContent = r
+        ? (justFinished ? "French is ticked for today." : "Fancy another go?")
+        : n + (n === 1 ? " question" : " questions") + " on the story. Finishing it ticks French.";
+      var btn = quizEl.querySelector('[data-fs="quiz"]');
+      btn.textContent = r ? "Retake" : "Start quiz";
+      btn.addEventListener("click", start);
     }
     function start() {
       quizEl.innerHTML = '<div class="fs-quiz-host"></div>';
       var ok = L.quiz(quizEl.firstChild, s.quiz, {
         onDone: function (score, total) {
+          ensureToday();
+          // The score and the French tick are saved together, at once; only the tile folding away waits,
+          // so closing the app during that beat loses nothing.
+          var tick = !todayState.french;
           todayState._story = { id: s.id, s: score, t: total, at: Date.now() };
+          if (tick) todayState.french = true;
           persistDay(key);
           paintCTA(true);
+          storySlots.forEach(function (other) { if (other !== slot && other.isConnected) renderStory(other, s); });
           try { quizEl.scrollIntoView({ block: "nearest", behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); } catch (e) {}
           // A beat to see the score before the tile folds away into Completed.
-          if (!todayState.french) setTimeout(function () { setTaskDone("french", true); }, 1600);
+          if (tick) setTimeout(function () { showTaskDone("french", true); }, 1600);
         }
       });
       if (!ok) quizEl.innerHTML = '<p class="note">This story’s quiz couldn’t be read.</p>';
@@ -1280,7 +1648,7 @@
     var f = FRENCH[frIdx];
     var tile = document.getElementById("tile-french");
     var hasVoice = typeof window.speechSynthesis !== "undefined";
-    var html = contentHead("french") + '<div class="content-body"><section class="fs" hidden aria-label="French story of the day"></section><div class="fr-course" hidden></div><div class="fr-daily">';
+    var html = contentHead("french") + '<div class="content-body"><div class="fr-deck" hidden></div><section class="fs" hidden aria-label="French story of the day"></section><div class="fr-course" hidden></div><div class="fr-daily">';
     html += '<div class="fr-title">' + esc(f.title) + '<span class="fr-level">' + esc(f.level) + '</span></div>';
     html += '<div class="fr-text">' + esc(f.fr) + '</div>';
     html += '<div class="fr-grammar">' + f.grammar + '</div>';
@@ -1501,22 +1869,48 @@
     });
   })();
 
-  // ---- Fact tile ----
+  // ---- Fact tile: one sourced fact a day from data/facts.json ({ id, topic, fact, source: { name, url } }) ----
+  // Picked by today's date like the other tiles; Shuffle shows another. If the file can't be read the
+  // tile says so quietly: it never falls back to unsourced facts.
   (function () {
     var tile = document.getElementById("tile-fact");
+    var facts = null, factIdx = 0;
     function render() {
-      tile.innerHTML = contentHead("fact") +
-        '<div class="content-body"><div class="fact-text" id="factText">' + esc(FACTS[factIdx]) + '</div>' +
-        '<div class="fact-actions"><button class="btn" id="factShuffle">Shuffle</button></div></div>';
+      var body;
+      if (facts === null) body = '<div class="note">Finding today’s fact…</div>';
+      else if (!facts.length) body = '<div class="note">Today’s fact couldn’t load. It will be here next time you open the app.</div>';
+      else {
+        var f = facts[factIdx];
+        body = (f.topic ? '<div class="fact-topic">' + esc(f.topic) + '</div>' : '') +
+          '<div class="fact-text" id="factText">' + esc(f.fact) + '</div>' +
+          '<div class="fact-foot"><a class="fact-source" href="' + escAttr(f.url) + '" target="_blank" rel="noopener noreferrer">Source: ' + esc(f.source) + ' ↗</a>' +
+          (facts.length > 1 ? '<div class="fact-actions"><button class="btn" id="factShuffle" type="button">Shuffle</button></div>' : '') + '</div>';
+      }
+      tile.innerHTML = contentHead("fact") + '<div class="content-body">' + body + '</div>';
       wireContentHead(tile, "fact");
-      tile.querySelector("#factShuffle").addEventListener("click", function () {
+      var shuffle = tile.querySelector("#factShuffle");
+      if (shuffle) shuffle.addEventListener("click", function () {
         var next = factIdx;
-        while (next === factIdx) next = Math.floor(Math.random() * FACTS.length);
+        while (next === factIdx) next = Math.floor(Math.random() * facts.length);
         factIdx = next;
         render();
       });
     }
     render();
+    fetch("data/facts.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("facts " + r.status); return r.json(); })
+      .then(function (list) {
+        facts = (Array.isArray(list) ? list : []).filter(function (f) {
+          return f && strOK(f.fact) && f.source && typeof f.source === "object" && strOK(f.source.url) && /^https?:\/\//i.test(f.source.url);
+        }).map(function (f) {
+          var host = "";
+          try { host = new URL(f.source.url).hostname.replace(/^www\./, ""); } catch (e) {}
+          return { topic: strOK(f.topic) ? f.topic : "", fact: f.fact, url: f.source.url, source: strOK(f.source.name) ? f.source.name : host };
+        });
+        if (facts.length) factIdx = pickIndex("fact-sourced", facts.length) % facts.length;
+      })
+      .catch(function () { facts = []; })
+      .then(render);
   })();
 
   // ---- initial pass: instantly hide anything already done today ----
@@ -1579,7 +1973,7 @@
   // ---- History tab ----
   function renderHistoryTab() {
     var el = document.getElementById("historyList");
-    var dates = Object.keys(store).sort().reverse();
+    var dates = Object.keys(store).filter(isDayKey).sort().reverse();
     if (dates.length === 0) {
       el.innerHTML = '<div class="hist-empty">Nothing recorded yet.</div>';
       return;
@@ -1608,12 +2002,66 @@
     el.innerHTML = html;
   }
 
-  // ---- Tabs and routes: no hash = Today, #learn[/course[/lesson]] or #learn/review, #history ----
-  var TABS = ["today", "learn", "history"];
-  var views = { today: document.getElementById("view-today"), learn: document.getElementById("view-learn"), history: document.getElementById("view-history") };
-  var tabBtns = { today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), history: document.getElementById("tabHistory") };
+  // ---- Another device's changes arrived (DaySync merged them in place): repaint what shows them ----
+  function reflectToday() {
+    ALL_TASK_IDS.forEach(function (id) {
+      var done = !!todayState[id];
+      var chip = doneListEl.querySelector('.done-chip[data-id="' + id + '"]');
+      var reg = registry[id];
+      setCheckboxVisual(id, done);
+      if (done && !chip) { addChip(id); if (reg) reg.unit.style.display = "none"; }
+      else if (!done && chip) { removeChip(id); if (reg) reg.unit.style.display = ""; }
+    });
+    document.querySelectorAll("#tile-cardio .cardio-opt").forEach(function (row) {
+      var on = !!cardioToday[row.getAttribute("data-opt")];
+      row.querySelector(".chk-box").classList.toggle("done", on);
+      row.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+  function refill(obj, src) {
+    Object.keys(obj).forEach(function (k) { delete obj[k]; });
+    if (src) Object.keys(src).forEach(function (k) { obj[k] = src[k]; });
+  }
+  onRemoteMerge = function (dates) {
+    // Merges are in place, but a dropped date is deleted: keep today's held objects as the live copy.
+    if (store[key] !== todayState) { refill(todayState, store[key]); store[key] = todayState; }
+    if (cardioLog[key] !== cardioToday) { refill(cardioToday, cardioLog[key]); cardioLog[key] = cardioToday; }
+    if (dates.indexOf(key) !== -1) reflectToday();
+    renderProgress();
+    renderHistory();
+    if (currentView === "history") renderHistoryTab();
+    callModule(window.Learn, "refresh");
+    if (fifteen) fifteen.paint();
+  };
+
+  // ---- Tabs and routes ----
+  // No hash = Today. #learn[/course[/lesson]] or #learn/review, #bible[/book/chapter] or #bible/plans,
+  // #history, #deck (French word review) and #story (today's French story); both open from Today.
+  var TABS = ["today", "learn", "bible", "history"];
+  var views = {
+    today: document.getElementById("view-today"), learn: document.getElementById("view-learn"),
+    bible: document.getElementById("view-bible"), history: document.getElementById("view-history"),
+    deck: document.getElementById("view-deck"), story: document.getElementById("view-story")
+  };
+  var tabBtns = { today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
   var tabbar = document.querySelector(".tabbar");
-  var currentTab = null, routedHash = null;
+  var currentTab = null, currentView = null, routedHash = null;
+  function routeOf(parts) {
+    var p = parts[0];
+    if (p === "learn" || p === "bible" || p === "history") return { view: p, tab: p };
+    if (p === "deck") return { view: "deck", tab: "today" };
+    if (p === "story") return { view: "story", tab: "today" };
+    return { view: "today", tab: "today" };
+  }
+  // Calls into the feature modules go through here: a module that is missing or throws never breaks the page.
+  function callModule(mod, name, args) {
+    try { if (mod && typeof mod[name] === "function") return mod[name].apply(mod, args || []); }
+    catch (e) { console.error(name + " failed:", e); }
+  }
+  function goToday() {
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);
+    route();
+  }
   function hashParts() {
     return location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(function (p) {
       try { return decodeURIComponent(p); } catch (e) { return p; }
@@ -1631,28 +2079,50 @@
       item.classList.add("materialize");
     });
   }
-  function route() {
-    if (currentTab && location.hash === routedHash) return;
+  // force: render the current route again even if the hash hasn't changed (modules just loaded).
+  function route(force) {
+    if (!force && currentView && location.hash === routedHash) return;
     routedHash = location.hash;
-    var parts = hashParts();
-    var tab = parts[0] === "learn" || parts[0] === "history" ? parts[0] : "today";
-    if (tab !== currentTab) {
-      var first = currentTab === null;
-      currentTab = tab;
+    var parts = hashParts(), r = routeOf(parts), prevView = currentView;
+    // Past midnight with a reload still owed: coming back to Today or History is the moment to take it.
+    if (rolledOver && prevView && (r.view === "today" || r.view === "history")) { location.reload(); return; }
+    var entered = r.view !== currentView;
+    if (entered) {
+      currentView = r.view;
+      currentTab = r.tab;
+      Object.keys(views).forEach(function (v) { views[v].style.display = v === r.view ? "" : "none"; });
       TABS.forEach(function (t) {
-        var on = t === tab;
-        views[t].style.display = on ? "" : "none";
+        var on = t === r.tab;
         tabBtns[t].classList.toggle("active", on);
         if (on) tabBtns[t].setAttribute("aria-current", "page"); else tabBtns[t].removeAttribute("aria-current");
       });
-      tabbar.style.setProperty("--i", TABS.indexOf(tab));
-      document.body.setAttribute("data-tab", tab);
-      if (tab === "history") renderHistoryTab();
-      if (!first) window.scrollTo(0, 0);
-      if (tab !== "learn") enterView(views[tab]);
+      tabbar.style.setProperty("--i", TABS.indexOf(r.tab));
+      document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" ? r.view : r.tab);
+      if (r.view === "history") renderHistoryTab();
+      if (prevView !== null) window.scrollTo(0, 0);
+      if (r.view === "today" || r.view === "history") enterView(views[r.view]);
     }
-    if (window.Learn) Learn.show(tab === "learn" ? parts.slice(1) : null);
+    if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
+    if ((entered || force) && r.view === "story") showStory();
+    if (window.Learn) Learn.show(r.view === "learn" ? parts.slice(1) : null);
+    if (r.view === "bible") callModule(window.Bible, "show", [parts.slice(1)]);
+    else if (prevView === "bible") callModule(window.Bible, "show", [null]);
+    if (fifteen) fifteen.paint();
   }
+
+  // ---- #story: today's French story on its own page (same renderer as the French tile) ----
+  function showStory() {
+    var v = views.story;
+    v.innerHTML = '<nav class="ln-crumb" aria-label="Back"><a class="ln-back glass-chip" href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span></a></nav>' +
+      '<div class="ln-page narrow"><article class="story-page glass-thick" data-subj="navy"><section class="fs" aria-label="French story of the day"><p class="note">Loading today’s story…</p></section></article></div>';
+    var slot = v.querySelector(".fs");
+    todayStory().then(function (s) {
+      if (!slot.isConnected) return;
+      if (!s) { slot.innerHTML = '<p class="note">Today’s story couldn’t load. Check your connection, then try again.</p>'; return; }
+      renderStory(slot, s);
+    });
+  }
+
   TABS.forEach(function (t) {
     tabBtns[t].addEventListener("click", function () {
       var target = t === "today" ? "" : "#" + t;
@@ -1662,11 +2132,167 @@
       route();
     });
   });
-  window.addEventListener("hashchange", route);
-  window.addEventListener("popstate", route);
+  window.addEventListener("hashchange", function () { route(); });
+  window.addEventListener("popstate", function () { route(); });
 
   renderProgress();
   renderHistory();
+
+  // ---- Today's 15 minutes: today's French story, the next lesson, then the next psalm ----
+  // One tap, nothing to choose. Each step is an existing screen (#story, #learn/<course>/<lesson>,
+  // #bible/...); a slim strip says where you are, with Next (done, go on), Skip and Exit. Steps already
+  // done today are skipped. The day's record is tasks._fifteen = { story, lesson, psalm: true, done: ms }
+  // ("_" keys are never counted as habits); which step is showing lives in sessionStorage.
+  fifteen = (function () {
+    // Kept per account (M) and per tab; a run belongs to one day and one account (I).
+    var RUN_KEY = "morning-ledger-fifteen-run-v1:" + (bootedAs || "");
+    var host = document.getElementById("fifteen");
+    var strip = document.getElementById("fifteenStrip");
+    var story = null, justFinished = false;
+    todayStory().then(function (s) { story = s; paint(); });
+    function rec() { var f = todayState._fifteen; return f && typeof f === "object" && !Array.isArray(f) ? f : null; }
+    function flagged(id) { var f = rec(); return !!(f && f[id]); }
+    var STEPS = [
+      { id: "story", label: "Story",
+        ready: function () { return !!story; },
+        done: function () { var r = todayState._story; return flagged("story") || !!(r && story && r.id === story.id); },
+        href: function () { return "#story"; } },
+      // Offered only when there is a real lesson to open (courses loaded and not all finished). The run keeps
+      // the lesson it opened, so Next can't record some other lesson, or the course list, as done.
+      { id: "lesson", label: "Lesson",
+        ready: function () { return pinnedLesson() ? true : !!nextLesson(); },
+        done: function () { var l = todayState._learn; return flagged("lesson") || !!(l && typeof l === "object" && Object.keys(l).length); },
+        href: function () { return pinnedLesson() || nextLesson().href; } },
+      { id: "psalm", label: "Psalm",
+        ready: function () { return !!(run && run.psalm) || !!nextPsalm(); },
+        done: function () { return flagged("psalm"); },
+        href: function () { return run && run.psalm ? run.psalm : nextPsalm(); } }
+    ];
+    function nextLesson() {
+      var n = callModule(window.Learn, "suggestNext");
+      return n && LESSON_RE.test(n.href || "") ? n : null;
+    }
+    // The lesson this run opened, only once the course catalogue has loaded and still has it.
+    function pinnedLesson() {
+      if (!run || !run.lesson) return null;
+      var m = /^#learn\/([^/]+)\/([^/]+)$/.exec(run.lesson);
+      return m && callModule(window.Learn, "hasLesson", [m[1], m[2]]) === true ? run.lesson : null;
+    }
+    // A run from another day or another account is over (a tab left open past midnight, a different sign-in).
+    function expire() {
+      if (run && (run.day !== key || run.acct !== bootedAs)) { run = null; saveRun(); }
+    }
+    function nextPsalm() {
+      var h = window.Bible ? callModule(window.Bible, "nextPsalmRoute") : null;
+      return typeof h === "string" && PSALM_RE.test(h) ? h : null;
+    }
+    var LESSON_RE = /^#learn\/[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/, PSALM_RE = /^#bible\/psalms\/\d{1,3}$/;
+    var run = null;
+    try { run = JSON.parse(sessionStorage.getItem(RUN_KEY)); } catch (e) {}
+    if (!run || typeof run !== "object" || run.day !== key || run.acct !== bootedAs || !STEPS[run.i]) run = null;
+    else {
+      if (run.lesson && !LESSON_RE.test(run.lesson)) delete run.lesson;
+      if (run.psalm && !PSALM_RE.test(run.psalm)) delete run.psalm;
+    }
+    function saveRun() {
+      try { if (run) sessionStorage.setItem(RUN_KEY, JSON.stringify(run)); else sessionStorage.removeItem(RUN_KEY); } catch (e) {}
+    }
+    function ready() { return STEPS.filter(function (s) { return s.ready(); }); }
+    function allDone() { var r = ready(); return r.length > 0 && r.every(function (s) { return s.done(); }); }
+    function go(href) { if (location.hash === href) route(true); else location.hash = href; }
+    function advance() {
+      ensureToday(); expire();
+      for (var j = (run ? run.i : -1) + 1; j < STEPS.length; j++) {
+        if (STEPS[j].ready() && !STEPS[j].done()) {
+          var keep = pinnedLesson();
+          run = { day: key, acct: bootedAs, i: j };
+          if (keep) run.lesson = keep;
+          if (STEPS[j].id === "lesson" && !run.lesson) run.lesson = nextLesson().href;
+          if (STEPS[j].id === "psalm") run.psalm = nextPsalm();
+          saveRun();
+          go(STEPS[j].href());
+          paint();
+          return;
+        }
+      }
+      finish();
+    }
+    function finish() {
+      ensureToday();
+      run = null;
+      saveRun();
+      if (allDone()) {
+        var f = rec() || (todayState._fifteen = {});
+        if (!f.done) { f.done = Date.now(); justFinished = true; buzz([18, 70, 26]); }
+        persistDay(key);
+      }
+      goToday();
+      paint();
+      try { host.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    }
+    function exit() { run = null; saveRun(); goToday(); paint(); }
+    function stepNext() {
+      // Midnight may have passed since the step opened: the run then ends rather than ticking the new day.
+      ensureToday(); expire();
+      if (!run) { goToday(); paint(); return; }
+      var s = run && STEPS[run.i];
+      if (s && s.id === "lesson" && !pinnedLesson()) {
+        // The lesson isn't (or isn't yet) in the loaded courses: never record it as done.
+        if (callModule(window.Learn, "hasLesson", ["", ""]) === null) return;      // courses still loading: wait
+        var n = nextLesson();
+        if (n) { run.lesson = n.href; saveRun(); go(n.href); paint(); } else advance();
+        return;
+      }
+      if (s && !flagged(s.id)) { var f = rec() || (todayState._fifteen = {}); f[s.id] = true; persistDay(key); }
+      advance();
+    }
+    var DOTS = function (list, current) {
+      return '<span class="fifteen-dots" aria-hidden="true">' + list.map(function (s) {
+        return '<i class="' + (s.done() ? "is-done" : s === current ? "is-now" : "") + '"></i>';
+      }).join("") + '</span>';
+    };
+    function paint() {
+      expire();
+      var list = ready();
+      host.hidden = !list.length;
+      if (!list.length) { strip.hidden = true; return; }
+      var doneN = list.filter(function (s) { return s.done(); }).length;
+      var current = run ? STEPS[run.i] : null;
+      if (allDone() && !run) {
+        host.innerHTML = '<div class="fifteen-card is-done' + (justFinished ? " is-fresh" : "") + '" role="status">' +
+          '<span class="fifteen-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.8 3.8 7.2-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+          '<span class="fifteen-text"><strong>Done for today</strong><span>' + list.map(function (s, i) { return i ? s.label.toLowerCase() : s.label; }).join(", ").replace(/, ([^,]*)$/, " and $1") + ': all finished. See you tomorrow.</span></span>' +
+          DOTS(list, null) + '</div>';
+      } else {
+        var sub = run && current
+          ? "Step " + (list.indexOf(current) + 1) + " of " + list.length + " · " + current.label + ". Tap to go back to it."
+          : doneN ? doneN + " of " + list.length + " done. Pick up where you left off."
+          : "Today’s French story, your next lesson, then a psalm. One tap, nothing to choose.";
+        host.innerHTML = '<button type="button" class="fifteen-card fifteen-btn">' +
+          '<span class="fifteen-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.8v10.4l8.2-5.2z" fill="currentColor"/></svg></span>' +
+          '<span class="fifteen-text"><strong>Today’s 15 minutes</strong><span>' + sub + '</span></span>' + DOTS(list, current) + '</button>';
+        host.querySelector(".fifteen-btn").addEventListener("click", function () {
+          if (run && current) go(current.href()); else { run = null; advance(); }
+        });
+      }
+      if (!run || !current) { strip.hidden = true; document.body.classList.remove("has-fifteen"); return; }
+      var isLast = !STEPS.slice(run.i + 1).some(function (s) { return s.ready() && !s.done(); });
+      var stepDone = current.done();
+      strip.innerHTML = '<span class="fifteen-strip-label"><strong>' + (list.indexOf(current) + 1) + ' of ' + list.length + '</strong> · ' + current.label + '</span>' +
+        DOTS(list, current) +
+        '<span class="fifteen-strip-actions">' +
+        (isLast ? '' : '<button type="button" class="btn-ghost" data-ff="skip">Skip</button>') +
+        '<button type="button" class="btn' + (stepDone ? " primary" : "") + '" data-ff="next">' + (isLast ? "Finish" : "Next") + '</button>' +
+        '<button type="button" class="fifteen-x" data-ff="exit" aria-label="Exit today’s 15 minutes" title="Exit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>';
+      strip.hidden = false;
+      document.body.classList.add("has-fifteen");
+      strip.querySelector('[data-ff="next"]').addEventListener("click", stepNext);
+      var skip = strip.querySelector('[data-ff="skip"]');
+      if (skip) skip.addEventListener("click", advance);
+      strip.querySelector('[data-ff="exit"]').addEventListener("click", exit);
+    }
+    return { paint: paint };
+  })();
 
   // ---- Learning center (learn.js). Today never waits for courses to load. ----
   if (window.Learn) {
@@ -1674,19 +2300,62 @@
       view: views.learn,
       todayTile: document.getElementById("tile-learn"),
       getStore: function () { return store; },
-      today: function () { return key; },
+      today: function () { ensureToday(); return key; },
+      account: bootedAs,
       dayKey: todayKey,
       persist: persistDay,
       setTaskDone: setTaskDone,
       onReady: function () {
         mountFrenchCourse();
-        if (currentTab === "history") renderHistoryTab();
+        if (currentView === "history") renderHistoryTab();
+        if (fifteen) fifteen.paint();
       }
     });
   } else {
     document.getElementById("tile-learn").style.display = "none";
     views.learn.innerHTML = '<div class="tile"><p class="note">The learning center couldn’t load. Reload the page to try again.</p></div>';
   }
+
+  // ---- Feature modules (bible.js, mass.js, deck.js), each optional ----
+  // Mass mounts itself into the Pray tile (see the verse tile above). If a module didn't load, its
+  // screen says so quietly and everything else carries on.
+  function moduleMissing(what) {
+    return '<div class="ln-page narrow"><div class="ln-empty glass"><p><strong>' + what + ' couldn’t load.</strong> Check your connection, then reload.</p></div></div>';
+  }
+  // ---- Midnight: move to the new day at once (ensureToday), then reload for the new day's picks (poem,
+  // verse, story, fact, Mass readings) when that interrupts nothing: on Today or History, nothing being
+  // typed, no puzzle open. Otherwise the reload waits for the next visit to Today or History (route above).
+  function newDayCheck() {
+    if (!ensureToday() && !rolledOver) return false;
+    var a = document.activeElement;
+    var busy = (currentView !== "today" && currentView !== "history") ||
+      (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) ||
+      !!document.querySelector(".xw-sheet:not([hidden]), #tile-crossword.xw-playing");
+    if (busy) return false;
+    location.reload();
+    return true;
+  }
+  (function armMidnight() {
+    var now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+    // Re-armed at least every hour, so a sleeping device or a changed clock can't leave it far out.
+    setTimeout(function () { newDayCheck(); armMidnight(); }, Math.max(500, Math.min(next - now, 3600 * 1000)));
+  })();
+  onNewDay = newDayCheck;
+
+  whenModules(function () {
+    if (window.Bible) {
+      callModule(window.Bible, "init", [{ view: views.bible, today: function () { ensureToday(); return key; }, setTaskDone: setTaskDone }]);
+      var bibleSlot = document.getElementById("tile-bible");
+      if (typeof Bible.mountContinue === "function") { callModule(window.Bible, "mountContinue", [bibleSlot]); bibleSlot.hidden = false; }
+    } else views.bible.innerHTML = moduleMissing("The Bible reader");
+    if (window.Deck) {
+      callModule(window.Deck, "init", [{ setTaskDone: setTaskDone, today: function () { ensureToday(); return key; }, getStore: function () { return store; } }]);
+      var deckSlot = document.querySelector("#tile-french .fr-deck");
+      if (deckSlot && typeof Deck.mountTile === "function") { callModule(window.Deck, "mountTile", [deckSlot]); deckSlot.hidden = false; }
+    } else views.deck.innerHTML = moduleMissing("The word deck");
+    if (currentView) route(true);
+    else if (fifteen) fifteen.paint();
+  });
   route();
   }
 })();

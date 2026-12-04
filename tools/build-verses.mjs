@@ -1,29 +1,22 @@
 #!/usr/bin/env node
 // Builds data/verses.json by copying verse text, word for word, out of the
-// Douay-Rheims Bible (Challoner revision), Project Gutenberg ebook #8300.
+// Douay-Rheims Bible (Challoner revision) in data/bible/, which tools/build-bible.mjs
+// copies from Project Gutenberg ebook #1581.
 // No verse text is typed by hand or generated: only data/verse-refs.txt is curated.
-// Usage: node tools/build-verses.mjs /path/to/pg8300.txt
+// Usage: node tools/build-verses.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = process.argv[2];
-if (!src) { console.error("usage: node tools/build-verses.mjs /path/to/pg8300.txt"); process.exit(2); }
 
-// Parse "Book Chapter N" headings and "C:V. text" verse paragraphs.
+// Read the Bible from data/bible/ (built by tools/build-bible.mjs from ebook 1581).
 const bible = new Map(); // "Book C:V" -> text
-let book = null, chapter = null, cur = null;
-const flush = () => { if (cur) bible.set(cur.key, cur.lines.join(" ").replace(/\s+/g, " ").trim()); cur = null; };
-for (const line of readFileSync(src, "utf8").replace(/\r/g, "").split("\n")) {
-  const head = line.match(/^(.+) Chapter (\d+)$/);
-  if (head) { flush(); book = head[1]; chapter = +head[2]; continue; }
-  if (!line.trim()) { flush(); continue; }
-  const v = line.match(/^(\d+):(\d+)\. (.*)$/);
-  if (v && book && +v[1] === chapter) { flush(); cur = { key: `${book} ${v[1]}:${v[2]}`, lines: [v[3]] }; continue; }
-  if (cur) cur.lines.push(line.trim());
+const index = JSON.parse(readFileSync(join(root, "data", "bible", "index.json"), "utf8"));
+for (const b of index.books) {
+  const book = JSON.parse(readFileSync(join(root, "data", "bible", `${b.id}.json`), "utf8"));
+  for (const ch of book.chapters) ch.verses.forEach((t, i) => { if (t) bible.set(`${b.name} ${ch.n}:${i + 1}`, t); });
 }
-flush();
 
 // Psalms 10 to 112 and 116 to 145 in the Vulgate count are one behind the Hebrew count.
 const modernPsalm = (n) => ((n >= 10 && n <= 112) || (n >= 116 && n <= 145)) ? n + 1 : null;
