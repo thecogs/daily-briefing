@@ -723,11 +723,15 @@
       }, Promise.resolve(true)).then(function (ok) {
         if (flushing === run) flushing = null;
         if (ctx.gen !== gen) return false;
-        if (ok && stuck) { ok = false; reason = "storage"; }
+        // A day that could not be stored when this run began (or was refused during it) is tried once more here:
+        // a caller that joined this run must not be told "saved" while that day never left this device.
+        var held = Object.keys(unsaved);
+        held.forEach(resave);
+        if (ok && Object.keys(unsaved).length) { ok = false; reason = "storage"; }
         if (ok) { fails = 0; reason = null; retireLegacy(); }
         else { fails++; schedule(backoff(fails)); }   // still queued: try again later, waiting longer each time
         tell(o.onStatus);
-        if (again) { again = false; if (ok && dirtyDates().length) return flushNow(); }
+        if (again || held.length) { again = false; if (ok && dirtyDates().length) return flushNow(); }
         return ok;
       }, function (e) { if (flushing === run) flushing = null; console.error(e); fails++; reason = reason || "refused"; schedule(backoff(fails)); tell(o.onStatus); return false; });
       flushing = run;

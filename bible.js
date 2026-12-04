@@ -1843,7 +1843,8 @@
         if (document.visibilityState === "hidden") flushPos();
         else if (R && R.endVisible) { R.endSince = Date.now(); checkEnd(); }
       });
-      window.addEventListener("pagehide", flushPos);
+      // Capture phase: this must run before state.js gives up the writer lease on the same event.
+      window.addEventListener("pagehide", flushPos, true);
       if (window.AppState && typeof window.AppState.subscribe === "function") {
         window.AppState.subscribe(function (k) { if (k === KEY) remoteChanged(); });
         if (window.AppState.ready && typeof window.AppState.ready.then === "function") window.AppState.ready.then(remoteChanged, function () {});

@@ -313,8 +313,13 @@
     }
     lastCanon = canon(st);
     try {
-      if (useAppState) window.AppState.set(STATE_KEY, JSON.parse(JSON.stringify(st)));
-      else localStorage.setItem(LOCAL_KEY, JSON.stringify(st));
+      if (useAppState) {
+        // set() answers undefined when it refused (the lease moved to another tab since the check above).
+        if (A.set(STATE_KEY, JSON.parse(JSON.stringify(st))) === undefined && A.account && A.account()) {
+          lastCanon = null; setTimeout(function () { onRemote(STATE_KEY); }, 0);
+          return false;
+        }
+      } else localStorage.setItem(LOCAL_KEY, JSON.stringify(st));
     } catch (e) { console.error("deck: could not save", e); }
     return true;
   }
