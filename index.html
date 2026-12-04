@@ -2,291 +2,596 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daily Briefing</title>
-<meta name="description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, and a daily crossword, all in one page.">
-<meta name="theme-color" content="#17324f">
+<meta name="description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, a daily crossword, and short courses, all in one page.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171311" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Daily Briefing">
-<meta property="og:description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, and a daily crossword, all in one page.">
+<meta property="og:description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, a daily crossword, and short courses, all in one page.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%2317324f%22/><path d=%22M28 52 L44 68 L74 34%22 stroke=%22%23d8ab5f%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Briefing">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%237d1d2c%22/><path d=%22M28 52 L44 68 L74 34%22 stroke=%22%23ffffff%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+<script>
+  // Apply a saved Light/Dark choice before first paint so there is no flash. "Auto" follows the system.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("morning-ledger-theme-v1"); } catch (e) {}
+    if (t !== "light" && t !== "dark") return;
+    document.documentElement.setAttribute("data-theme", t);
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", t === "dark" ? "#171311" : "#f5f1ea");
+  })();
+</script>
+<!-- Pinned and served from this repo (vendor/README.md) so the app starts offline. If it fails to load, the app still opens from this device's copy. -->
+<script src="vendor/supabase-js-2.117.2.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok"></script>
+<script src="state.js"></script>
 
 <style>
   :root {
-    --bg: #f0efe9;
-    --surface: #ffffff;
-    --surface-soft: #f7f5f0;
-    --border: #e1ddd0;
-    --ink: #17160f;
-    --ink-soft: #6b6656;
-    --ink-faint: #a49e8b;
-    --accent: #17324f;
-    --accent-2: #a97b2f;
-    --accent-2-wash: #f3e6cf;
-    --accent-dark: #0d1f33;
-    --accent-wash: #e7edf1;
-    --success: #2f6b4f;
-    --success-wash: #e5f0e9;
-    --bad: #a3352b;
-    --bad-wash: #f6e6e4;
-    --shadow: 0 1px 2px rgba(23,22,15,0.06), 0 1px 1px rgba(23,22,15,0.04);
+    color-scheme: light;
+    --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-read: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --r-sm: 0.625rem; --r-md: 0.875rem; --r-lg: 1.25rem; --r-xl: 1.625rem;
+    --blur-chip: 16px; --blur: 26px; --blur-thick: 44px;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --spring: var(--ease-out);
+    --chrome-top: 1rem;
+    --chrome-bottom: calc(6.75rem + env(safe-area-inset-bottom));
+
+    /* Warm paper, ink-brown text, one oxblood accent. Status colours are earthy (olive, ochre, rust) so none reads as the accent. */
+    --bg: #f5f1ea;
+    --ink: #211b17; --ink-soft: #645a52; --ink-faint: #8c8178;
+    --accent: #7d1d2c; --accent-fill: #7d1d2c; --accent-hover: #661724; --on-accent: #fffaf5; --accent-shadow: rgba(92,21,32,0.24);
+    --accent-wash: #efe6e0;
+    --warm: #87561a; --warm-wash: #f3e9d8;
+    --success: #476436; --success-fill: #5b7a45; --success-wash: #e7ebdc;
+    --bad: #a3401f; --bad-wash: #f5e6dc;
+    --on-status: #fffaf5;
+    --glass: rgba(255,252,247,0.62); --glass-thick: rgba(255,252,248,0.82); --glass-chip: rgba(255,252,247,0.72);
+    --glass-border: rgba(255,250,243,0.7); --glass-edge: rgba(255,255,255,0.85); --glass-line: rgba(60,38,24,0.08);
+    --solid: #fcf9f4; --contrast-border: #6a5f57;
+    --lens: #fffdf9; --lens-shadow: 0 1px 3px rgba(60,38,24,0.12), 0 0 0 0.5px rgba(60,38,24,0.08);
+    --inner: #fffdf9; --inner-2: #f4efe8; --hairline: rgba(60,38,24,0.1); --hairline-strong: rgba(60,38,24,0.2); --track: rgba(70,45,30,0.09);
+    --shadow-sm: 0 1px 2px rgba(60,38,24,0.05), 0 4px 14px -6px rgba(60,38,24,0.1);
+    --shadow-md: 0 1px 2px rgba(60,38,24,0.04), 0 12px 32px -14px rgba(60,38,24,0.14);
+    --shadow-lg: 0 2px 6px rgba(60,38,24,0.05), 0 28px 60px -22px rgba(60,38,24,0.22);
+    --edge-tint: rgba(245,241,234,0.6);
+    --tint-0: #efe5d8; --tint-1: #ece4dd; --tint-2: #e8e5d9; --tint-3: #ebe4de; --tint-4: #efe2dc; --tint-5: #efe8d6;
+    --hero-a: #852333; --hero-b: #5a1520; --hero-ink: #7d1d2c; --done-a: #4d6338; --done-b: #3a4d2b;
+    --hero-glow: rgba(255,226,200,0.16); --cta-bg: #fbf6ef;
+    --bd-light: 1; --bd-dark: 0;
+
+    /* Subject colours ("Library"): one deep colour per subject, applied with data-subj="<name>" (see below).
+       ink: text, fine rules, bars · fill: solid buttons · hover · hero/deep: the hero card gradient (deep is also its CTA text) · wash: chips, tracks, boxes. */
+    --oxblood: var(--accent); --oxblood-fill: var(--accent-fill); --oxblood-hover: var(--accent-hover); --oxblood-hero: var(--hero-a); --oxblood-deep: var(--hero-b); --oxblood-wash: var(--accent-wash);
+    --navy: #1f3a5f; --navy-fill: #1f3a5f; --navy-hover: #142d4f; --navy-hero: #1f3a5f; --navy-deep: #0f233f; --navy-wash: #e2ebf4;
+    --plum: #5b2a4e; --plum-fill: #5b2a4e; --plum-hover: #4b1e40; --plum-hero: #5b2a4e; --plum-deep: #3d1833; --plum-wash: #f3e5ee;
+    --gold: #805f0b; --gold-fill: #8a6417; --gold-hover: #7a5609; --gold-hero: #674600; --gold-deep: #493000; --gold-wash: #f4e9d4;
+    --forest: #2f5440; --forest-fill: #2f5440; --forest-hover: #234634; --forest-hero: #2f5440; --forest-deep: #1e3a2b; --forest-wash: #e0ede5;
+    --teal: #1f5c5c; --teal-fill: #1f5c5c; --teal-hover: #124e4e; --teal-hero: #155757; --teal-deep: #0a3d3d; --teal-wash: #ddeeed;
+    --brick: #9a3b22; --brick-fill: #9a3b22; --brick-hover: #872f17; --brick-hero: #8c2d14; --brick-deep: #661e0b; --brick-wash: #f9e5dd;
+  }
+  /* A critically damped spring (damping 1, response ~0.4 s) sampled for CSS. Use with ~560 ms durations. */
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root { --spring: linear(0, 0.007 1.3%, 0.042 3.5%, 0.111 6.1%, 0.209 9.2%, 0.323 12.6%, 0.441 16.2%, 0.554 20.1%, 0.655 24.3%, 0.74 28.6%, 0.81 33.2%, 0.864 37.9%, 0.905 42.8%, 0.935 47.9%, 0.956 53.1%, 0.971 58.5%, 0.981 64%, 0.988 69.7%, 0.993 75.5%, 0.995 81.4%, 0.997 87.5%, 0.998 93.7%, 1); }
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #12131a; --surface: #1b1c24; --surface-soft: #21222b; --border: #33343e;
-      --ink: #eeece4; --ink-soft: #aaa79a; --ink-faint: #726e60;
-      --accent: #6f9bc4; --accent-2: #d8ab5f; --accent-2-wash: #33291a;
-      --accent-dark: #0d1f33; --accent-wash: #1b2b3a;
-      --success: #57b487; --success-wash: #15301f;
-      --bad: #e0776a; --bad-wash: #341814;
-      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 1px rgba(0,0,0,0.3);
+      color-scheme: dark;
+      --bg: #171311;
+      --ink: #f0e9e2; --ink-soft: #b3a79d; --ink-faint: #81766d;
+      --accent: #e4877c; --accent-fill: #922c37; --accent-hover: #a3333f; --on-accent: #fff7f2; --accent-shadow: rgba(0,0,0,0.45);
+      --accent-wash: #36201f;
+      --warm: #d3ad66; --warm-wash: #2e2517;
+      --success: #a6bf88; --success-fill: #67864b; --success-wash: #212a1b;
+      --bad: #eb9a5f; --bad-wash: #392216;
+      --on-status: #171311;
+      --glass: rgba(42,35,31,0.58); --glass-thick: rgba(36,30,27,0.82); --glass-chip: rgba(48,40,35,0.66);
+      --glass-border: rgba(255,238,220,0.07); --glass-edge: rgba(255,238,220,0.11); --glass-line: rgba(0,0,0,0.3);
+      --solid: #211b18; --contrast-border: #a89c92;
+      --lens: #3d332e; --lens-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --inner: #241e1b; --inner-2: #2e2723; --hairline: rgba(255,235,215,0.08); --hairline-strong: rgba(255,235,215,0.16); --track: rgba(255,235,215,0.1);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -6px rgba(0,0,0,0.45);
+      --shadow-md: 0 1px 2px rgba(0,0,0,0.28), 0 14px 36px -14px rgba(0,0,0,0.55);
+      --shadow-lg: 0 2px 6px rgba(0,0,0,0.28), 0 30px 64px -22px rgba(0,0,0,0.65);
+      --edge-tint: rgba(23,19,17,0.55);
+      --tint-0: #3a2d24; --tint-1: #362a28; --tint-2: #33302a; --tint-3: #352c29; --tint-4: #3a2a28; --tint-5: #393025;
+      --hero-a: #7a2330; --hero-b: #4e141d; --hero-ink: #7d1d2c; --done-a: #4a5f35; --done-b: #374729;
+      --hero-glow: rgba(255,214,186,0.1); --cta-bg: #f5ede4;
+      --bd-light: 0; --bd-dark: 1;
+      --navy: #9ebee2; --navy-fill: #39567e; --navy-hover: #41628d; --navy-hero: #304b70; --navy-deep: #213654; --navy-wash: #1b2634;
+      --plum: #dba8cb; --plum-fill: #703f63; --plum-hover: #7e496f; --plum-hero: #66385a; --plum-deep: #4a233e; --plum-wash: #301f2b;
+      --gold: #e1bb6f; --gold-fill: #795215; --gold-hover: #865d1c; --gold-hero: #664203; --gold-deep: #4e3104; --gold-wash: #2f2512;
+      --forest: #95c9aa; --forest-fill: #366049; --forest-hover: #3e6c53; --forest-hero: #2d543f; --forest-deep: #1c3d2c; --forest-wash: #182a20;
+      --teal: #89ccca; --teal-fill: #226363; --teal-hover: #287070; --teal-hero: #165555; --teal-deep: #104040; --teal-wash: #122a2a;
+      --brick: #ea9b7c; --brick-fill: #903f29; --brick-hover: #9f4932; --brick-hero: #7a2f1b; --brick-deep: #5e2315; --brick-wash: #371f18;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #12131a; --surface: #1b1c24; --surface-soft: #21222b; --border: #33343e;
-    --ink: #eeece4; --ink-soft: #aaa79a; --ink-faint: #726e60;
-    --accent: #6f9bc4; --accent-2: #d8ab5f; --accent-2-wash: #33291a;
-    --accent-dark: #0d1f33; --accent-wash: #1b2b3a;
-    --success: #57b487; --success-wash: #15301f;
-    --bad: #e0776a; --bad-wash: #341814;
-    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 1px rgba(0,0,0,0.3);
+    color-scheme: dark;
+    --bg: #171311;
+    --ink: #f0e9e2; --ink-soft: #b3a79d; --ink-faint: #81766d;
+    --accent: #e4877c; --accent-fill: #922c37; --accent-hover: #a3333f; --on-accent: #fff7f2; --accent-shadow: rgba(0,0,0,0.45);
+    --accent-wash: #36201f;
+    --warm: #d3ad66; --warm-wash: #2e2517;
+    --success: #a6bf88; --success-fill: #67864b; --success-wash: #212a1b;
+    --bad: #eb9a5f; --bad-wash: #392216;
+    --on-status: #171311;
+    --glass: rgba(42,35,31,0.58); --glass-thick: rgba(36,30,27,0.82); --glass-chip: rgba(48,40,35,0.66);
+    --glass-border: rgba(255,238,220,0.07); --glass-edge: rgba(255,238,220,0.11); --glass-line: rgba(0,0,0,0.3);
+    --solid: #211b18; --contrast-border: #a89c92;
+    --lens: #3d332e; --lens-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    --inner: #241e1b; --inner-2: #2e2723; --hairline: rgba(255,235,215,0.08); --hairline-strong: rgba(255,235,215,0.16); --track: rgba(255,235,215,0.1);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -6px rgba(0,0,0,0.45);
+    --shadow-md: 0 1px 2px rgba(0,0,0,0.28), 0 14px 36px -14px rgba(0,0,0,0.55);
+    --shadow-lg: 0 2px 6px rgba(0,0,0,0.28), 0 30px 64px -22px rgba(0,0,0,0.65);
+    --edge-tint: rgba(23,19,17,0.55);
+    --tint-0: #3a2d24; --tint-1: #362a28; --tint-2: #33302a; --tint-3: #352c29; --tint-4: #3a2a28; --tint-5: #393025;
+    --hero-a: #7a2330; --hero-b: #4e141d; --hero-ink: #7d1d2c; --done-a: #4a5f35; --done-b: #374729;
+    --hero-glow: rgba(255,214,186,0.1); --cta-bg: #f5ede4;
+    --bd-light: 0; --bd-dark: 1;
+    --navy: #9ebee2; --navy-fill: #39567e; --navy-hover: #41628d; --navy-hero: #304b70; --navy-deep: #213654; --navy-wash: #1b2634;
+    --plum: #dba8cb; --plum-fill: #703f63; --plum-hover: #7e496f; --plum-hero: #66385a; --plum-deep: #4a233e; --plum-wash: #301f2b;
+    --gold: #e1bb6f; --gold-fill: #795215; --gold-hover: #865d1c; --gold-hero: #664203; --gold-deep: #4e3104; --gold-wash: #2f2512;
+    --forest: #95c9aa; --forest-fill: #366049; --forest-hover: #3e6c53; --forest-hero: #2d543f; --forest-deep: #1c3d2c; --forest-wash: #182a20;
+    --teal: #89ccca; --teal-fill: #226363; --teal-hover: #287070; --teal-hero: #165555; --teal-deep: #104040; --teal-wash: #122a2a;
+    --brick: #ea9b7c; --brick-fill: #903f29; --brick-hover: #9f4932; --brick-hero: #7a2f1b; --brick-deep: #5e2315; --brick-wash: #371f18;
   }
+  @media (min-width: 48rem) { :root { --chrome-top: 5.25rem; --chrome-bottom: 3.5rem; } }
+
+  /* ---------- subject colour ----------
+     Put data-subj="navy" (oxblood, navy, plum, gold, forest, teal or brick) on any container and everything inside it that uses
+     the accent takes that subject's colour: --accent, --accent-fill, --accent-wash and the hero tokens are rebound there, and
+     --subj, --subj-fill, --subj-hover, --subj-wash, --subj-track, --on-subj are available to name it directly. Without data-subj
+     the --subj tokens are the main oxblood accent. Habit checkmarks and the quiz right/wrong states use their own tokens. */
+  :root {
+    --subj: var(--accent); --subj-fill: var(--accent-fill); --subj-hover: var(--accent-hover); --subj-wash: var(--accent-wash);
+    --subj-hero: var(--hero-a); --subj-deep: var(--hero-b); --subj-track: var(--track); --on-subj: var(--on-accent);
+  }
+  [data-subj="oxblood"] { --subj: var(--oxblood); --subj-fill: var(--oxblood-fill); --subj-hover: var(--oxblood-hover); --subj-hero: var(--oxblood-hero); --subj-deep: var(--oxblood-deep); --subj-wash: var(--oxblood-wash); }
+  [data-subj="navy"] { --subj: var(--navy); --subj-fill: var(--navy-fill); --subj-hover: var(--navy-hover); --subj-hero: var(--navy-hero); --subj-deep: var(--navy-deep); --subj-wash: var(--navy-wash); }
+  [data-subj="plum"] { --subj: var(--plum); --subj-fill: var(--plum-fill); --subj-hover: var(--plum-hover); --subj-hero: var(--plum-hero); --subj-deep: var(--plum-deep); --subj-wash: var(--plum-wash); }
+  [data-subj="gold"] { --subj: var(--gold); --subj-fill: var(--gold-fill); --subj-hover: var(--gold-hover); --subj-hero: var(--gold-hero); --subj-deep: var(--gold-deep); --subj-wash: var(--gold-wash); }
+  [data-subj="forest"] { --subj: var(--forest); --subj-fill: var(--forest-fill); --subj-hover: var(--forest-hover); --subj-hero: var(--forest-hero); --subj-deep: var(--forest-deep); --subj-wash: var(--forest-wash); }
+  [data-subj="teal"] { --subj: var(--teal); --subj-fill: var(--teal-fill); --subj-hover: var(--teal-hover); --subj-hero: var(--teal-hero); --subj-deep: var(--teal-deep); --subj-wash: var(--teal-wash); }
+  [data-subj="brick"] { --subj: var(--brick); --subj-fill: var(--brick-fill); --subj-hover: var(--brick-hover); --subj-hero: var(--brick-hero); --subj-deep: var(--brick-deep); --subj-wash: var(--brick-wash); }
+  [data-subj] {
+    --accent: var(--subj); --accent-fill: var(--subj-fill); --accent-hover: var(--subj-hover); --accent-wash: var(--subj-wash);
+    --accent-shadow: color-mix(in srgb, var(--subj-deep) 30%, transparent);
+    --hero-a: var(--subj-hero); --hero-b: var(--subj-deep); --hero-ink: var(--subj-deep);
+    --subj-track: var(--subj-wash); --on-subj: var(--on-accent);
+  }
+  /* A subject tile or course card wears its colour as a thin rule along the top edge, like a coloured index tab. */
+  .tile[data-subj], .ln-card[data-subj] { position: relative; }
+  .tile[data-subj]::before, .ln-card[data-subj]::before {
+    content: ""; position: absolute; top: -1px; left: var(--r-lg); right: var(--r-lg); height: 3px; border-radius: 0 0 3px 3px;
+    background: var(--subj); pointer-events: none;
+  }
+
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-padding-top: var(--chrome-top); scroll-padding-bottom: var(--chrome-bottom); }
   body {
-    background: var(--bg); color: var(--ink);
-    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-    min-height: 100vh; padding: 20px 16px 56px;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; color: var(--ink); font-family: var(--font-ui); font-size: 1rem; line-height: 1.45; letter-spacing: -0.003em;
+    min-height: 100vh; min-height: 100dvh;
+    padding: max(1.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) var(--chrome-bottom) max(1rem, env(safe-area-inset-left));
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   }
-  .page { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+  ::selection { background: var(--accent-wash); }
 
-  .navbar {
-    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-    color: #fff; border-radius: 6px; padding: 20px 24px;
-    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;
-    box-shadow: var(--shadow);
+  /* ---------- ambient backdrop: a quiet warm wash the glass picks up ---------- */
+  .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bd { position: absolute; inset: -8%; transition: opacity 600ms ease; }
+  .bd-light {
+    opacity: var(--bd-light);
+    background:
+      radial-gradient(46rem 30rem at 12% -6%, rgba(236,206,170,0.42), transparent 70%),
+      radial-gradient(36rem 28rem at 96% 4%, rgba(196,140,124,0.14), transparent 70%),
+      radial-gradient(48rem 34rem at 70% 104%, rgba(222,204,176,0.34), transparent 70%),
+      #f5f1ea;
   }
-  .navbar-eyebrow { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.65; font-family: "IBM Plex Mono", monospace; margin-bottom: 4px; }
-  .navbar h1 { font-family: "Fraunces", Georgia, serif; font-size: 24px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
-  .navbar .navsub { font-size: 12.5px; opacity: 0.8; margin-top: 5px; font-family: "IBM Plex Mono", monospace; }
-  .navbar .date { font-size: 12.5px; opacity: 0.75; font-family: "IBM Plex Mono", monospace; text-align: right; }
+  .bd-dark {
+    opacity: var(--bd-dark);
+    background:
+      radial-gradient(46rem 30rem at 12% -6%, rgba(120,52,44,0.22), transparent 70%),
+      radial-gradient(48rem 34rem at 80% 104%, rgba(96,70,44,0.18), transparent 70%),
+      #171311;
+  }
 
-  .dashboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  /* ---------- materials ---------- */
+  .tile, .glass, .glass-thick, .glass-chip, .hist-day {
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(130%); backdrop-filter: blur(var(--blur)) saturate(130%);
+    border: 1px solid var(--glass-border);
+  }
+  .tile, .glass, .hist-day {
+    background: var(--glass); border-radius: var(--r-lg);
+    box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 0.5px var(--glass-line), var(--shadow-md);
+  }
+  .glass-thick {
+    --blur: var(--blur-thick); background: var(--glass-thick); border-radius: var(--r-xl);
+    box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 0.5px var(--glass-line), var(--shadow-lg);
+  }
+  .glass-chip {
+    --blur: var(--blur-chip); background: var(--glass-chip); border-radius: 999px;
+    box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 0.5px var(--glass-line), var(--shadow-sm);
+  }
+  /* solid group inside glass: never translucent on translucent */
+  .group { border-radius: var(--r-md); background: var(--inner); box-shadow: inset 0 0 0 1px var(--hairline); overflow: hidden; }
+
+  /* scroll-edge fades where floating chrome overlaps content */
+  .edge { position: fixed; left: 0; right: 0; z-index: 25; pointer-events: none; opacity: 0; transition: opacity 240ms ease;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .edge-top { top: 0; height: 4.5rem; background: linear-gradient(to bottom, var(--edge-tint), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent); mask-image: linear-gradient(to bottom, #000 35%, transparent); }
+  .edge-bottom { bottom: 0; height: calc(5.75rem + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--edge-tint), transparent);
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent); }
+
+  /* ---------- layout ---------- */
+  .page { max-width: 68rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+  .dashboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.875rem; }
   .span-1 { grid-column: span 1; }
   .span-2 { grid-column: span 2; }
   .span-4 { grid-column: span 4; }
-  @media (max-width: 860px) { .dashboard { grid-template-columns: repeat(2, 1fr); } .span-4 { grid-column: span 2; } }
-  @media (max-width: 520px) { .dashboard { grid-template-columns: 1fr; } .span-1, .span-2, .span-4 { grid-column: span 1; } }
+  @media (max-width: 54rem) { .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } .span-4 { grid-column: span 2; } }
 
+  /* ---------- masthead ---------- */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.875rem 1.25rem; flex-wrap: wrap; padding: 0.5rem 0.25rem 0; }
+  .mast-main { min-width: 0; }
+  /* Off the Today tab the page has its own title, so the greeting steps aside. */
+  body:not([data-tab="today"]) .masthead h1, body:not([data-tab="today"]) .navsub { display: none; }
+  .eyebrow { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .eyebrow .brand { color: var(--ink-soft); }
+  .masthead h1 { margin: 0.5rem 0 0; font-family: var(--font-read); font-size: clamp(2.375rem, 1.75rem + 2.6vw, 3.375rem); font-weight: 500; letter-spacing: -0.022em; line-height: 1.04; }
+  .navsub { margin-top: 0.4375rem; color: var(--ink-soft); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .mast-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.625rem; }
+  .account-row { display: flex; align-items: center; gap: 0.625rem; }
+  .account-email { font-size: 0.8125rem; color: var(--ink-soft); max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .btn-ghost {
+    min-height: 2.25rem; padding: 0 0.875rem; color: var(--ink); font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer;
+    transition: transform 100ms ease-out;
+  }
+  .btn-ghost:active { transform: scale(0.96); }
+  .seg { display: inline-flex; gap: 0.125rem; padding: 0.1875rem; }
+  .seg-btn {
+    min-height: 2rem; padding: 0 0.75rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft);
+    font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 100ms ease-out, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  }
+  .seg-btn:active { transform: scale(0.95); }
+  .seg-btn[aria-pressed="true"] { background: var(--lens); color: var(--ink); box-shadow: var(--lens-shadow); }
+  @media (max-width: 47.99rem) {
+    .mast-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; flex-wrap: wrap; }
+  }
+  @media (pointer: coarse) { .seg-btn, .btn-ghost { min-height: 2.75rem; } .seg-btn { padding: 0 0.875rem; } }
+
+  /* ---------- floating tab bar ---------- */
+  .tabbar {
+    --blur: 22px; position: sticky; top: max(0.75rem, env(safe-area-inset-top)); z-index: 40; align-self: center;
+    display: flex; gap: 0.25rem; padding: 0.3125rem; width: min(23rem, 100%);
+  }
+  .tab-lens {
+    position: absolute; top: 0.3125rem; bottom: 0.3125rem; left: 0.3125rem; width: calc((100% - 1.125rem) / 3);
+    border-radius: 999px; background: var(--lens); box-shadow: var(--lens-shadow);
+    transform: translateX(calc(var(--i, 0) * (100% + 0.25rem))); transition: transform 560ms var(--spring);
+  }
+  .tab-btn {
+    position: relative; flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+    min-height: 2.75rem; padding: 0 0.625rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft);
+    font: inherit; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: color 200ms ease, transform 100ms ease-out;
+  }
+  .tab-btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
+  .tab-btn.active { color: var(--accent); }
+  .tab-btn:active { transform: scale(0.95); }
+  @media (max-width: 47.99rem) {
+    .tabbar { position: fixed; top: auto; bottom: calc(0.75rem + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(22rem, calc(100% - 2rem)); }
+    .edge-bottom { opacity: 1; }
+  }
+  @media (min-width: 48rem) { html.is-scrolled .edge-top { opacity: 1; } }
+
+  /* ---------- tiles ---------- */
+  .tile { padding: 1.125rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; transition: opacity 200ms ease; }
+  @media (max-width: 26rem) { .tile { padding: 1rem; } }
+  .tile-label { font-size: 0.71875rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-soft); }
   .section-eyebrow {
-    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--ink-faint); padding: 4px 2px 0; display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 1rem; padding: 1.125rem 0.25rem 0.125rem;
+    font-family: var(--font-read); font-size: 1.4375rem; font-weight: 500; letter-spacing: -0.012em; line-height: 1.2;
   }
-  .section-eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .section-eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--hairline-strong); }
+  .page-title { margin: 0; font-family: var(--font-read); font-size: 2.375rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.08; }
+  .page-sub { margin: 0.375rem 0 0; color: var(--ink-soft); font-size: 1rem; }
+  .note { font-size: 0.78125rem; color: var(--ink-soft); line-height: 1.45; }
 
-  .tile {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
-    box-shadow: var(--shadow); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  .stat-tile { justify-content: space-between; }
+  .prog { display: flex; align-items: center; gap: 0.875rem; }
+  .ring { position: relative; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; flex: none; }
+  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 9; }
+  .ring-track { stroke: var(--track); }
+  .ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 800ms var(--spring), stroke 300ms ease; }
+  .ring-label { position: relative; font-size: 1.25rem; font-weight: 750; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .ring-label small { font-size: 0.6em; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
+  .stat-sub { font-size: 0.8125rem; color: var(--ink-soft); line-height: 1.35; }
+  #tile-progress.all-done .ring-fill { stroke: var(--success-fill); }
+  #tile-progress.all-done .ring { animation: ring-pop 600ms var(--spring); }
+  .streak { display: flex; align-items: center; gap: 0.375rem; }
+  .stat-num { font-size: 2.75rem; font-weight: 750; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .flame { font-size: 1.75rem; filter: grayscale(1); opacity: 0.45; transition: filter 400ms ease, opacity 400ms ease; }
+  #tile-streak.is-hot .flame { filter: none; opacity: 1; }
+  #tile-streak.is-hot .stat-num { color: var(--warm); }
+  .history { display: flex; gap: 0.3125rem; align-items: flex-end; height: 3.75rem; flex: 1; }
+  .history .day { flex: 1; height: 16%; min-height: 0.375rem; border-radius: 0.3125rem; background: var(--track); }
+  .history .day[data-ratio="low"] { height: 42%; background: var(--warm); opacity: 0.45; }
+  .history .day[data-ratio="mid"] { height: 72%; background: var(--warm); opacity: 0.85; }
+  .history .day[data-ratio="full"] { height: 100%; background: var(--success-fill); }
+  .history .day.today { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* checkboxes and rows */
+  .chk-box {
+    flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--ink-faint);
+    display: grid; place-items: center; transition: background-color 160ms ease, border-color 160ms ease, transform 100ms ease-out;
   }
-  .tile-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .chk-box svg { width: 0.875rem; height: 0.875rem; opacity: 0; transform: scale(0.4); transition: opacity 120ms ease, transform 420ms var(--spring); }
+  .chk-box.done { background: var(--success-fill); border-color: var(--success-fill); }
+  .chk-box.done svg { opacity: 1; transform: none; }
+  .chk-row {
+    display: flex; align-items: center; gap: 0.75rem; min-height: 2.875rem; padding: 0.5rem 0.875rem; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+    transition: background-color 120ms ease, opacity 200ms ease;
+  }
+  .group > .chk-row + .chk-row { box-shadow: inset 0 1px 0 var(--hairline); }
+  .chk-row:active { background: var(--inner-2); }
+  .chk-row:active .chk-box, .content-head:active .chk-box { transform: scale(0.86); }
+  .chk-row:focus-visible { outline-offset: -3px; }
+  .chk-emoji { font-size: 1.125rem; width: 1.5rem; text-align: center; }
+  .chk-text { font-size: 1rem; font-weight: 500; }
 
-  .stat-num { font-family: "IBM Plex Mono", monospace; font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent-2); line-height: 1; }
-  .stat-sub { font-size: 12.5px; color: var(--ink-soft); }
-  .stat-bar { height: 7px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; margin-top: 2px; }
-  .stat-bar-fill { height: 100%; background: var(--accent-2); border-radius: 999px; width: 0%; transition: width 0.4s ease; }
-  @media (prefers-reduced-motion: reduce) { .stat-bar-fill { transition: none; } }
-  .history { display: flex; gap: 4px; align-items: flex-end; flex: 1; }
-  .history .day { flex: 1; height: 30px; border-radius: 3px; background: var(--surface-soft); }
-  .history .day[data-ratio="full"] { background: var(--success); }
-  .history .day[data-ratio="mid"] { background: var(--accent-2); opacity: 0.6; }
-  .history .day[data-ratio="low"] { background: var(--accent-2); opacity: 0.28; }
-  .history .day.today { box-shadow: inset 0 0 0 2px var(--accent-dark); }
-
-  .chk-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; overflow: hidden; }
-  .chk-box { flex: none; width: 18px; height: 18px; border-radius: 4px; border: 2px solid var(--ink-faint); display: flex; align-items: center; justify-content: center; }
-  .chk-box svg { width: 11px; height: 11px; opacity: 0; }
-  .chk-box.done { background: var(--success); border-color: var(--success); }
-  .chk-box.done svg { opacity: 1; }
-  .chk-emoji { font-size: 15px; }
-  .chk-text { font-size: 14px; font-weight: 500; }
-  .chk-row:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-
-  .content-head { display: flex; align-items: center; gap: 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .content-head .title { font-size: 15px; font-weight: 600; }
-  .content-head .emoji { font-size: 17px; }
-  .content-body { overflow: hidden; }
+  .content-head {
+    display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin: -0.375rem -0.5rem; padding: 0.375rem 0.5rem;
+    border-radius: var(--r-sm); cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+    transition: background-color 120ms ease;
+  }
+  .content-head:active { background: var(--track); }
+  .content-head .title { font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.012em; }
+  .content-head .emoji { font-size: 1.375rem; }
+  .content-body { overflow: hidden; display: flex; flex-direction: column; gap: 0.625rem; }
 
   button.btn {
-    background: var(--surface); border: 1px solid var(--border); color: var(--accent);
-    border-radius: 5px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-height: 2.375rem; padding: 0.5rem 1rem;
+    border: 0; border-radius: 999px; background: var(--inner); color: var(--accent); box-shadow: inset 0 0 0 1px var(--hairline);
+    font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: transform 100ms ease-out, background-color 150ms ease;
   }
-  button.btn:hover { background: var(--accent-wash); }
-  button.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  button.btn.primary:hover { opacity: 0.92; }
-
+  button.btn:hover { background: var(--inner-2); }
+  button.btn:active { transform: scale(0.97); }
+  button.btn.primary { background: var(--accent-fill); color: var(--on-accent); box-shadow: 0 1px 2px var(--accent-shadow), 0 8px 18px -8px var(--accent-shadow); }
+  button.btn.primary:hover { background: var(--accent-hover); }
   a.btn-link {
-    display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff;
-    border-radius: 5px; padding: 8px 14px; font-size: 13px; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.375rem; padding: 0.5rem 1rem; border-radius: 999px;
+    background: var(--accent-wash); color: var(--accent); font-size: 0.9375rem; font-weight: 600; text-decoration: none;
+    transition: transform 100ms ease-out;
   }
-  a.btn-link:hover { opacity: 0.9; }
+  a.btn-link:active { transform: scale(0.97); }
+  @media (pointer: coarse) { button.btn, a.btn-link { min-height: 2.75rem; } }
 
-  .poem-title { font-family: "Fraunces", Georgia, serif; font-size: 18px; font-weight: 600; margin: 4px 0 0; }
-  .poem-author { font-size: 12px; color: var(--ink-soft); font-family: "IBM Plex Mono", monospace; margin-bottom: 6px; }
-  .poem-body { font-family: "Fraunces", Georgia, serif; font-size: 15px; line-height: 1.7; white-space: pre-line; }
-  .verse-body { font-family: "Fraunces", Georgia, serif; font-size: 15.5px; line-height: 1.7; font-style: italic; }
-  .verse-ref { font-size: 12.5px; color: var(--ink-soft); font-family: "IBM Plex Mono", monospace; font-style: normal; margin-top: 4px; }
+  .poem-title { font-family: var(--font-read); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; margin: 0.125rem 0 0; }
+  .poem-author { font-size: 0.8125rem; color: var(--ink-soft); font-weight: 500; margin-top: -0.25rem; }
+  .poem-body { font-family: var(--font-read); font-size: 1.0625rem; line-height: 1.7; white-space: pre-line; }
+  .verse-body { font-family: var(--font-read); font-size: 1.1875rem; line-height: 1.6; font-style: italic; letter-spacing: -0.005em; }
+  [data-subj] .verse-slot:not(:empty) { padding-left: 1rem; box-shadow: inset 3px 0 0 var(--subj); }
+  .verse-ref { font-size: 0.8125rem; color: var(--ink-soft); font-weight: 600; font-style: normal; }
+  .verse-slot { display: flex; flex-direction: column; gap: 0.5rem; animation: fade 300ms ease backwards; }
+  .verse-slot:empty { display: none; }
 
-  .stretch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 10px; margin-top: 4px; }
-  .qi-row { padding: 8px 0; border-bottom: 1px solid var(--border); }
-  .qi-head { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; font-weight: 500; }
-  .qi-num { font-family: "IBM Plex Mono", monospace; color: var(--accent-2); font-size: 12px; font-weight: 700; flex: none; }
-  .qi-head .dur { margin-left: auto; font-family: "IBM Plex Mono", monospace; color: var(--ink-soft); font-size: 12px; font-weight: 400; }
-  .qi-cue { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin-top: 3px; padding-left: 20px; }
-  .note { font-size: 11.5px; color: var(--ink-faint); }
-
-  /* ---------- Strength / Cardio tiles ---------- */
-  .lift-note { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
-  .cd-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
-  .cardio-options { display: flex; flex-direction: column; margin-top: 6px; }
-
-  .xw-link-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    background: var(--accent-wash); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px;
+  .stretch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.5rem; }
+  .qi-row { padding: 0.75rem 0.875rem; border-radius: var(--r-md); background: var(--inner); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .qi-head { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
+  .qi-num {
+    flex: none; display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%;
+    background: var(--inner-2); color: var(--ink-soft); font-size: 0.75rem; font-weight: 700; transform: translateY(-0.0625rem);
   }
-  .xw-link-card .xw-lc-title { font-weight: 600; font-size: 14px; }
-  .xw-link-card .xw-lc-sub { font-size: 12px; color: var(--ink-soft); }
-  .xw-grid { display: grid; grid-template-columns: repeat(5, 36px); grid-template-rows: repeat(5, 36px); gap: 3px; }
+  .qi-head .dur { margin-left: auto; color: var(--ink-soft); font-size: 0.78125rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .qi-cue { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.5; margin-top: 0.25rem; padding-left: 1.875rem; }
+
+  .lift-note { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.5; }
+  .cd-desc { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.55; }
+  .cardio-options { display: flex; flex-direction: column; }
+
+  .xw-link-card { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.875rem 1rem; border-radius: var(--r-md); background: var(--accent-wash); }
+  .xw-link-card .xw-lc-title { font-weight: 650; font-size: 0.9375rem; }
+  .xw-link-card .xw-lc-sub { font-size: 0.8125rem; color: var(--ink-soft); }
+  .xw-link-card a.btn-link { background: var(--accent-fill); color: var(--on-accent); flex: none; }
+  .xw-grid { display: grid; grid-template-columns: repeat(5, 2.375rem); grid-template-rows: repeat(5, 2.375rem); gap: 0.25rem; }
   .xw-cell { position: relative; }
   .xw-cell.blocked { background: transparent; }
   .xw-cell input {
-    width: 100%; height: 100%; text-align: center; font-size: 16px; font-weight: 600; text-transform: uppercase;
-    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 3px;
-    color: var(--ink); padding: 0; font-family: "IBM Plex Mono", monospace;
+    width: 100%; height: 100%; padding: 0; text-align: center; text-transform: uppercase;
+    background: var(--inner); border: 1px solid var(--hairline-strong); border-radius: 0.5rem; color: var(--ink);
+    font-family: var(--font-ui); font-size: 1.125rem; font-weight: 700;
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
   }
-  .xw-cell input:focus { border-color: var(--accent); outline: none; }
-  .xw-cell input.correct { background: var(--success-wash); border-color: var(--success); }
-  .xw-cell input.incorrect { border-color: var(--bad); }
-  .xw-num { position: absolute; top: 1px; left: 2px; font-size: 8px; color: var(--ink-faint); font-family: "IBM Plex Mono", monospace; pointer-events: none; }
-  .xw-clues { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
-  .xw-clues b { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); margin-top: 6px; }
-  .xw-row { display: flex; gap: 14px; flex-wrap: wrap; }
-  .xw-actions { display: flex; gap: 8px; align-items: center; }
-  .xw-status { font-size: 12.5px; color: var(--success); font-weight: 600; }
+  .xw-cell input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); outline: none; }
+  .xw-cell input.correct { background: var(--success-wash); border-color: var(--success); color: var(--success); }
+  .xw-cell input.incorrect { border-color: var(--bad); background: var(--bad-wash); }
+  .xw-num { position: absolute; top: 0.125rem; left: 0.25rem; font-size: 0.5625rem; font-weight: 600; color: var(--ink-soft); pointer-events: none; }
+  .xw-clues { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; line-height: 1.4; min-width: 0; flex: 1 1 9rem; }
+  .xw-clues b { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-soft); margin-top: 0.375rem; }
+  .xw-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .xw-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .xw-status { font-size: 0.875rem; color: var(--success); font-weight: 700; }
 
-  .fr-level { display: inline-block; background: var(--accent-2-wash); color: var(--accent-2); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
-  .fr-title { font-weight: 600; font-size: 15px; margin: 2px 0 4px; }
-  .fr-text { font-size: 14.5px; line-height: 1.6; }
-  .fr-grammar { font-size: 12.5px; background: var(--surface-soft); border-left: 3px solid var(--accent); padding: 7px 10px; margin-top: 8px; border-radius: 0 4px 4px 0; color: var(--ink-soft); }
+  .fr-level { display: inline-block; background: var(--warm-wash); color: var(--warm); font-size: 0.6875rem; font-weight: 700; padding: 0.125rem 0.5rem; border-radius: 999px; margin-left: 0.5rem; vertical-align: 0.125rem; letter-spacing: 0.02em; }
+  .fr-title { font-weight: 650; font-size: 1.0625rem; letter-spacing: -0.012em; margin: 0.125rem 0 0; }
+  .fr-text { font-family: var(--font-read); font-size: 1.0625rem; line-height: 1.65; }
+  .fr-grammar { font-size: 0.875rem; background: var(--inner); box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--hairline); padding: 0.625rem 0.875rem 0.625rem 1rem; border-radius: var(--r-sm); color: var(--ink-soft); line-height: 1.5; }
   .fr-grammar b { color: var(--ink); }
-  .fr-translation { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .fr-translation { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.55; padding-top: 0.625rem; border-top: 1px dashed var(--hairline-strong); }
   .fr-translation.hidden { display: none; }
-  .fr-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .fr-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .fr-vocab { display: flex; flex-direction: column; }
-  .fr-vocab-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--border); }
-  .fr-vocab-row:last-child { border-bottom: none; }
-  .fr-vocab-row .fr-word { font-weight: 500; }
-  .fr-vocab-row .fr-en { color: var(--ink-soft); }
+  .fr-vocab-row { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.875rem; padding: 0.5625rem 0.875rem; }
+  .fr-vocab-row + .fr-vocab-row { box-shadow: inset 0 1px 0 var(--hairline); }
+  .fr-vocab-row .fr-word { font-weight: 600; }
+  .fr-vocab-row .fr-en { color: var(--ink-soft); text-align: right; }
+  .fr-daily { display: flex; flex-direction: column; gap: 0.625rem; }
+  .fr-more { border-radius: var(--r-md); background: var(--inner); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .fr-more > summary {
+    display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 0.875rem; cursor: pointer; list-style: none;
+    font-size: 0.875rem; font-weight: 600; color: var(--accent); border-radius: var(--r-md);
+  }
+  .fr-more > summary::-webkit-details-marker { display: none; }
+  .fr-more > summary::after { content: ""; margin-left: auto; width: 0.5rem; height: 0.5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-0.125rem, -0.125rem); transition: transform 300ms var(--spring); }
+  .fr-more[open] > summary::after { transform: rotate(-135deg) translate(-0.125rem, -0.125rem); }
+  .fr-more > .fr-daily { padding: 0.25rem 0.875rem 0.875rem; }
+  .fr-more .fr-vocab.group { background: var(--inner-2); box-shadow: none; }
+  .fr-more .fr-grammar { background: var(--inner-2); box-shadow: inset 3px 0 0 var(--accent); }
 
-  .fact-text { font-size: 14px; line-height: 1.55; }
+  .fact-text { font-size: 1rem; line-height: 1.55; }
   .fact-actions { display: flex; justify-content: flex-end; }
 
   #tile-completed { display: none; }
   #tile-completed.show { display: flex; }
-  .done-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .done-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .done-chip {
-    display: flex; align-items: center; gap: 6px; background: var(--surface-soft); border: 1px solid var(--border);
-    border-radius: 999px; padding: 5px 10px 5px 8px; font-size: 12.5px; cursor: pointer;
+    display: flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+    border-radius: 999px; background: var(--inner); box-shadow: inset 0 0 0 1px var(--hairline); font-size: 0.875rem; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+    transition: transform 100ms ease-out, background-color 150ms ease; animation: chip-in 480ms var(--spring) backwards;
   }
   .done-chip:hover { background: var(--success-wash); }
-  .done-chip .dc-check { color: var(--success); font-size: 13px; }
-  .done-chip .dc-text { color: var(--ink-soft); text-decoration: line-through; }
+  .done-chip:active { transform: scale(0.95); }
+  .done-chip .dc-check { color: var(--success); font-weight: 700; }
+  .done-chip .dc-text { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--ink-faint); }
+  @media (pointer: coarse) { .done-chip { min-height: 2.75rem; } }
 
-  /* ---------- Tabs / History ---------- */
-  .tabbar { display: flex; gap: 6px; }
-  .tab-btn {
-    background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft);
-    border-radius: 5px; padding: 7px 16px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer;
-  }
-  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .tab-btn:hover:not(.active) { background: var(--accent-wash); }
-  .hist-day {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
-    box-shadow: var(--shadow); padding: 12px 16px; margin-bottom: 10px;
-  }
-  .hist-day-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .hist-day-date { font-weight: 600; font-size: 14px; }
-  .hist-day-count { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-soft); }
-  .hist-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .hist-chip {
-    display: flex; align-items: center; gap: 5px; background: var(--success-wash); color: var(--success);
-    border-radius: 999px; padding: 4px 9px; font-size: 12px; font-weight: 500;
-  }
-  .hist-empty { font-size: 13px; color: var(--ink-faint); font-style: italic; }
+  /* ---------- History tab ---------- */
+  .history-view { width: 100%; max-width: 46rem; margin: 0 auto; }
+  .history-view > header { padding: 0.25rem 0.25rem 1rem; }
+  .hist-day { padding: 0.875rem 1.125rem 1rem; margin-bottom: 0.75rem; }
+  .hist-day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.625rem; }
+  .hist-day-date { font-weight: 650; font-size: 1rem; letter-spacing: -0.01em; }
+  .hist-day-count { font-size: 0.8125rem; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .hist-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .hist-chip { display: flex; align-items: center; gap: 0.3125rem; background: var(--success-wash); color: var(--ink); border-radius: 999px; padding: 0.3125rem 0.625rem; font-size: 0.8125rem; font-weight: 500; }
+  .hist-empty { font-size: 0.875rem; color: var(--ink-soft); font-style: italic; }
 
-  /* ---------- Auth ---------- */
-  .auth-gate {
-    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+  /* ---------- sign-in ---------- */
+  .auth-gate { position: fixed; inset: 0; z-index: 50; overflow-y: auto; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+  .auth-card { width: 100%; max-width: 22.5rem; padding: 2.25rem 1.75rem 1.75rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .app-mark {
+    display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.125rem; margin-bottom: 0.5rem;
+    background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), var(--shadow-md);
   }
-  .auth-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-    box-shadow: var(--shadow); padding: 32px 28px; max-width: 360px; text-align: center;
+  .app-mark svg { width: 2.25rem; height: 2.25rem; }
+  .auth-card h1 { margin: 0.25rem 0 0; font-family: var(--font-read); font-size: 1.875rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  .auth-card p { margin: 0.25rem 0 1rem; font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.5; }
+  .auth-card button.btn.primary { width: 100%; min-height: 3rem; font-size: 1rem; }
+
+  /* ---------- motion ---------- */
+  .materialize { animation: materialize 480ms var(--spring) backwards; }
+  .unit-out { opacity: 0; transform: scale(0.97); pointer-events: none; transition: opacity 180ms ease, transform 220ms var(--ease-out); }
+  .unit-in { animation: materialize 460ms var(--spring) backwards; }
+  @keyframes materialize { from { opacity: 0; transform: translateY(0.375rem) scale(0.965); filter: blur(8px); } }
+  @keyframes chip-in { from { opacity: 0; transform: scale(0.6); } }
+  @keyframes ring-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes fade { from { opacity: 0; } }
+  html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+    transition: background-color 450ms ease, color 450ms ease, border-color 450ms ease, box-shadow 450ms ease, fill 450ms ease, stroke 450ms ease, opacity 600ms ease !important;
   }
-  .auth-card .navbar-eyebrow { color: var(--ink-faint); }
-  .auth-card h1 { font-family: "Fraunces", Georgia, serif; font-size: 22px; font-weight: 600; margin: 8px 0 10px; }
-  .auth-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 20px; }
-  .auth-card button.btn.primary { width: 100%; padding: 11px; font-size: 14px; }
-  .account-row { display: flex; align-items: center; gap: 10px; }
-  .account-email { font-size: 12px; opacity: 0.75; font-family: "IBM Plex Mono", monospace; }
-  .btn-ghost-light {
-    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff;
-    border-radius: 5px; padding: 5px 11px; font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer;
+
+  @media (prefers-reduced-motion: reduce) {
+    .materialize, .unit-in, .done-chip { animation: fade 200ms ease backwards; }
+    #tile-progress.all-done .ring { animation: none; }
+    .tab-lens { transition: none; }
+    .ring-fill, .chk-box svg { transition: opacity 150ms ease; }
+    .unit-out { transform: none; }
   }
-  .btn-ghost-light:hover { background: rgba(255,255,255,0.25); }
+  @media (prefers-reduced-transparency: reduce) {
+    .tile, .glass, .glass-thick, .glass-chip, .hist-day { background: var(--solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .edge { display: none; }
+  }
+  @media (prefers-contrast: more) {
+    .tile, .glass, .glass-thick, .glass-chip, .hist-day {
+      background: var(--solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+      border: 1px solid var(--contrast-border) !important;
+    }
+    .group, .qi-row, .done-chip, button.btn, .ln-opt, .ln-lessons, .ln-trow, .ln-terms, .ln-pairs, .ln-say, .ln-mount, .xw-cell input { box-shadow: inset 0 0 0 1px var(--contrast-border) !important; }
+    .edge { display: none; }
+  }
 </style>
+<link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="today-extras.css">
+<link rel="stylesheet" href="bible.css">
+<link rel="stylesheet" href="mass.css">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="shell.css">
 </head>
-<body>
+<body data-tab="today">
+
+<div class="backdrop" aria-hidden="true"><div class="bd bd-light"></div><div class="bd bd-dark"></div></div>
+<div class="edge edge-top" aria-hidden="true"></div>
+<div class="edge edge-bottom" aria-hidden="true"></div>
 
 <div id="authGate" class="auth-gate">
-  <div class="auth-card">
-    <div class="navbar-eyebrow">Daily Briefing</div>
+  <div class="auth-card glass-thick">
+    <div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="eyebrow">Daily Briefing</div>
     <h1>Sign in to continue</h1>
-    <p>Your habits, streak, and history sync across every device you sign into.</p>
+    <p>Your habits, streak, history and course progress sync across every device you sign into.</p>
     <button class="btn primary" id="googleSignInBtn" type="button">Sign in with Google</button>
-    <div class="note" id="authError" style="margin-top:12px;"></div>
+    <div class="note" id="authError" style="margin-top:0.75rem;"></div>
   </div>
 </div>
 
 <div class="page" id="pageRoot" style="display:none;">
-  <div class="navbar">
-    <div>
-      <div class="navbar-eyebrow">Daily Briefing</div>
+  <div class="readonly-bar glass-thick" id="readOnlyBar" role="status" hidden><span>Daily Briefing is open in another tab. This one is read-only.</span><button class="btn-ghost glass-chip" id="useHereBtn" type="button">Use here</button></div>
+  <header class="masthead">
+    <div class="mast-main">
+      <div class="eyebrow"><span class="brand">Daily Briefing</span><span id="dateLine"></span></div>
       <h1 id="greeting">Good morning.</h1>
       <div class="navsub" id="navSub"></div>
     </div>
-    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
-      <div class="date" id="dateLine"></div>
-      <div class="account-row"><span class="account-email" id="accountEmail"></span><button class="btn-ghost-light" id="signOutBtn" type="button">Sign out</button></div>
+    <div class="mast-side">
+      <div class="seg glass-chip" role="group" aria-label="Appearance">
+        <button class="seg-btn" type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+        <button class="seg-btn" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button class="seg-btn" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="account-row"><span class="net-pill is-warn" id="saveWarning" role="alert" title="This device’s storage is full or blocked, so your latest change may not be kept. Free some space or leave private browsing." hidden>Not saved on this device</span><span class="net-pill is-quiet" id="syncStatus" role="status" hidden>Saved on this device · sync pending</span><span class="net-pill" id="netStatus" role="status" title="Changes are saved on this device and sync when you’re back online." hidden>Offline</span><button class="btn-ghost glass-chip" id="installBtn" type="button" hidden>Install app</button><span class="account-email" id="accountEmail"></span><button class="btn-ghost glass-chip" id="signOutBtn" type="button">Sign out</button></div>
     </div>
-  </div>
+  </header>
 
-  <div class="tabbar">
-    <button class="tab-btn active" id="tabToday" type="button">Today</button>
-    <button class="tab-btn" id="tabHistory" type="button">History</button>
-  </div>
+  <nav class="tabbar glass-chip" aria-label="Sections" data-tabs="4">
+    <span class="tab-lens" aria-hidden="true"></span>
+    <button class="tab-btn active" id="tabToday" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span></button>
+    <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span></button>
+    <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span></button>
+    <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span></button>
+  </nav>
 
   <div class="dashboard" id="view-today">
-    <div class="tile span-1">
+    <div class="span-4 install-note glass" id="installNote" hidden></div>
+    <div class="span-4 fifteen" id="fifteen"></div>
+    <div class="tile span-1 stat-tile" id="tile-progress">
       <div class="tile-label">Today</div>
-      <div class="stat-num"><span id="doneCount">0</span><span style="font-size:16px;color:var(--ink-faint);">/<span id="totalCount">14</span></span></div>
-      <div class="stat-bar"><div class="stat-bar-fill" id="barFill"></div></div>
+      <div class="prog">
+        <span class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring-track" cx="40" cy="40" r="34"/><circle class="ring-fill" id="progressRing" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"/></svg>
+          <span class="ring-label"><span id="doneCount">0</span><small>/<span id="totalCount">14</span></small></span></span>
+        <span class="stat-sub">habits done</span>
+      </div>
     </div>
-    <div class="tile span-1">
+    <div class="tile span-1 stat-tile" id="tile-streak">
       <div class="tile-label">Streak</div>
-      <div class="stat-num" id="streakNum">0</div>
+      <div class="streak"><span class="flame" aria-hidden="true">🔥</span><span class="stat-num" id="streakNum">0</span></div>
       <div class="stat-sub">days complete</div>
     </div>
     <div class="tile span-2">
@@ -294,15 +599,18 @@
       <div class="history" id="history"></div>
     </div>
 
+    <div class="tile span-4" id="tile-learn"></div>
+    <div class="span-4 bible-continue" id="tile-bible" hidden></div>
+
     <div class="section-eyebrow span-4">Physical performance</div>
     <div class="tile span-2" id="tile-strength"></div>
     <div class="tile span-2" id="tile-cardio"></div>
     <div class="tile span-4" id="tile-stretch"></div>
 
     <div class="section-eyebrow span-4">Mind &amp; spirit</div>
-    <div class="tile span-2" id="tile-poem"></div>
-    <div class="tile span-2" id="tile-verse"></div>
-    <div class="tile span-2" id="tile-french"></div>
+    <div class="tile span-2" id="tile-poem" data-subj="plum"></div>
+    <div class="tile span-2" id="tile-verse" data-subj="gold"></div>
+    <div class="tile span-2" id="tile-french" data-subj="navy"></div>
     <div class="tile span-2" id="tile-crossword"></div>
     <div class="tile span-2" id="tile-fact"></div>
     <div class="tile span-2" id="tile-checklist"></div>
@@ -313,17 +621,31 @@
     </div>
   </div>
 
+  <div id="view-learn" class="learn-view" style="display:none;"></div>
+
+  <div id="view-bible" class="bible-view" style="display:none;"></div>
+
+  <div id="view-deck" class="deck-view" style="display:none;"></div>
+
+  <div id="view-story" class="story-view" style="display:none;"></div>
+
   <div id="view-history" class="history-view" style="display:none;">
-    <div class="tile-label" style="margin-bottom:8px;">Past days</div>
+    <header><h2 class="page-title">History</h2><p class="page-sub">Every day you’ve recorded, newest first.</p></header>
     <div id="historyList"></div>
   </div>
 </div>
 
+<div class="fifteen-strip glass-thick" id="fifteenStrip" role="region" aria-label="Today’s 15 minutes" hidden></div>
+<div class="shell-toast glass-thick" id="updateToast" role="status" hidden><span>Updated. Reload to use the new version.</span><button class="btn primary" type="button" id="updateReload">Reload</button></div>
+
+<script src="learn.js"></script>
+<!-- Feature modules. Each is optional: every call into them is guarded, so a missing file never breaks the page. -->
+<script defer src="bible.js"></script>
+<script defer src="mass.js"></script>
+<script defer src="deck.js"></script>
 <script>
 (function () {
-  var STORAGE_KEY = "morning-ledger-v7";
   var IDX_KEY = "morning-ledger-idx-v7";
-  var CARDIO_LOG_KEY = "morning-ledger-cardio-log-v1";
 
   var ALL_TASK_IDS = ["make-bed","shower","pray","book","journal","poem","french","crossword","fact","stretch","lift","cardio","diet","creatine"];
 
@@ -343,61 +665,6 @@
     "diet":     { emoji: "🥗", label: "Dial in my diet" },
     "creatine": { emoji: "💊", label: "Creatine" }
   };
-
-  var FACTS = [
-    "Octopuses have three hearts, and two of them stop beating when they swim.",
-    "Honey never spoils — sealed jars found in ancient Egyptian tombs are still edible.",
-    "A group of flamingos is called a flamboyance.",
-    "The Eiffel Tower grows about 6 inches taller in summer as the iron expands.",
-    "Bananas are botanically berries, but strawberries aren't.",
-    "Wombat droppings are cube-shaped, which keeps them from rolling away.",
-    "There are more possible chess games than atoms in the observable universe.",
-    "Sea otters hold hands while sleeping so they don't drift apart.",
-    "The shortest war in history lasted about 38 minutes (Britain vs. Zanzibar, 1896).",
-    "Sharks existed before trees — sharks are about 400 million years old.",
-    "A day on Venus is longer than a year on Venus.",
-    "Scotland's national animal is the unicorn.",
-    "Cows have best friends and get stressed when separated from them.",
-    "The dot over a lowercase 'i' or 'j' has a name: a tittle.",
-    "Butterflies taste with their feet.",
-    "Hot water can freeze faster than cold water under certain conditions — it's called the Mpemba effect.",
-    "A single cloud can weigh more than a million pounds.",
-    "Jupiter's moon Europa has an ocean with likely twice as much water as Earth.",
-    "Slugs have four noses.",
-    "The world's oldest known recipe is for beer, from ancient Sumeria.",
-    "Wood frogs can survive being frozen solid through winter.",
-    "The Great Wall of China is not visible from space with the naked eye — that's a myth.",
-    "Starfish don't have brains or blood.",
-    "Some turtles breathe through their butts.",
-    "Venus is the only planet that spins clockwise.",
-    "The longest common word without a vowel is 'rhythms'.",
-    "Elephants are one of the few animals that can recognize themselves in a mirror.",
-    "A bolt of lightning is roughly five times hotter than the surface of the sun.",
-    "Koalas have fingerprints nearly identical to humans."
-  ];
-
-  var POEMS = [
-    { title: "The Road Not Taken", author: "Robert Frost",
-      body: "Two roads diverged in a yellow wood,\nAnd sorry I could not travel both\nAnd be one traveler, long I stood\nAnd looked down one as far as I could\nTo where it bent in the undergrowth;\n\nThen took the other, as just as fair,\nAnd having perhaps the better claim,\nBecause it was grassy and wanted wear;\nThough as for that the passing there\nHad worn them really about the same,\n\nAnd both that morning equally lay\nIn leaves no step had trodden black.\nOh, I kept the first for another day!\nYet knowing how way leads on to way,\nI doubted if I should ever come back.\n\nI shall be telling this with a sigh\nSomewhere ages and ages hence:\nTwo roads diverged in a wood, and I—\nI took the one less traveled by,\nAnd that has made all the difference." },
-    { title: "The Tyger", author: "William Blake",
-      body: "Tyger Tyger, burning bright,\nIn the forests of the night,\nWhat immortal hand or eye\nCould frame thy fearful symmetry?\n\nIn what distant deeps or skies\nBurnt the fire of thine eyes?\nOn what wings dare he aspire?\nWhat the hand dare seize the fire?\n\nAnd what shoulder, and what art,\nCould twist the sinews of thy heart?\nAnd when thy heart began to beat,\nWhat dread hand? and what dread feet?\n\nWhat the hammer? what the chain?\nIn what furnace was thy brain?\nWhat the anvil? What dread grasp\nDare its deadly terrors clasp?\n\nWhen the stars threw down their spears,\nAnd water'd heaven with their tears,\nDid he smile his work to see?\nDid he who made the Lamb make thee?\n\nTyger Tyger, burning bright,\nIn the forests of the night,\nWhat immortal hand or eye,\nDare frame thy fearful symmetry?" },
-    { title: "Nothing Gold Can Stay", author: "Robert Frost",
-      body: "Nature's first green is gold,\nHer hardest hue to hold.\nHer early leaf's a flower;\nBut only so an hour.\nThen leaf subsides to leaf.\nSo Eden sank to grief,\nSo dawn goes down to day.\nNothing gold can stay." },
-    { title: "“Hope” is the thing with feathers", author: "Emily Dickinson",
-      body: "“Hope” is the thing with feathers -\nThat perches in the soul -\nAnd sings the tune without the words -\nAnd never stops - at all -\n\nAnd sweetest - in the Gale - is heard -\nAnd sore must be the storm -\nThat could abash the little Bird\nThat kept so many warm -\n\nI've heard it in the chillest land -\nAnd on the strangest Sea -\nYet - never - in Extremity,\nIt asked a crumb - of me." },
-    { title: "Fire and Ice", author: "Robert Frost",
-      body: "Some say the world will end in fire,\nSome say in ice.\nFrom what I've tasted of desire\nI hold with those who favor fire.\nBut if it had to perish twice,\nI think I know enough of hate\nTo say that for destruction ice\nIs also great\nAnd would suffice." }
-  ];
-
-  var VERSES = [
-    { ref: "John 3:16 (KJV)", text: "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life." },
-    { ref: "Philippians 4:6–7 (KJV)", text: "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus." },
-    { ref: "Psalm 23:1 (KJV)", text: "The LORD is my shepherd; I shall not want." },
-    { ref: "Proverbs 3:5–6 (KJV)", text: "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths." },
-    { ref: "Isaiah 41:10 (KJV)", text: "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness." },
-    { ref: "Jeremiah 29:11 (KJV)", text: "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end." },
-    { ref: "Romans 8:28 (KJV)", text: "And we know that all things work together for good to them that love God, to them who are the called according to his purpose." }
-  ];
 
   // A new mini crossword every day: pick a 5-letter "spine" word (the down
   // clue), then independently pick a 3-letter across word for each of rows
@@ -505,8 +772,12 @@
     for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
     return h;
   }
+  // A real day: "YYYY-MM-DD", and never 1970-01-01, the row that holds AppState (see state.js).
+  function isDayKey(k) { return /^\d{4}-\d{2}-\d{2}$/.test(k) && k !== "1970-01-01"; }
   function loadJSON(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
-  function saveJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  // For optional, re-derivable data only (rotation picks, dismissed hints): a full or blocked storage must
+  // never stop the app. Days go through DaySync, which reports a failed save.
+  function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }); }
 
   // ==================== Supabase auth + sync ====================
@@ -517,87 +788,390 @@
   var CANONICAL_URL = "https://thecogs.github.io/daily-briefing/";
   var SUPABASE_URL = "https://hppgdbhadeqzmocqlybw.supabase.co";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhwcGdkYmhhZGVxem1vY3FseWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc1MzY2MDcsImV4cCI6MjEwMzExMjYwN30.CbfIeXD2xBc9BLd26zQ4PkgLZKeT9kPqK5UKaMjUUiE";
-  var supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  // supabase-js keeps the session in localStorage under this key (its default for this project URL).
+  // Read only to tell "never signed in" from "signed in, but the token couldn't be refreshed offline".
+  var SESSION_KEY = "sb-" + SUPABASE_URL.split("//")[1].split(".")[0] + "-auth-token";
+  // Local preview: sign-in can't complete off the deployed URL, so on localhost the app runs on
+  // localStorage only and never talks to Supabase. A test on localhost may hand in a stub client as
+  // window.__DB_TEST_CLIENT__ to drive the signed-in path; the deployed site never looks at it.
+  var LOCAL_PREVIEW = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var TEST_CLIENT = LOCAL_PREVIEW && window.__DB_TEST_CLIENT__ ? window.__DB_TEST_CLIENT__ : null;
+  var USE_AUTH = !LOCAL_PREVIEW || !!TEST_CLIENT;
+  var supa = TEST_CLIENT;
+  // Before supabase-js touches the stored session: whose was the old shared cache? (state.js, noteLegacyOwner)
+  try { if (window.DaySync && DaySync.noteLegacyOwner) DaySync.noteLegacyOwner(window.localStorage, SESSION_KEY, LOCAL_PREVIEW); } catch (e) {}
+  if (!LOCAL_PREVIEW) {
+    // The library is vendored, but if it still failed to load the app opens from this device's copy.
+    try { if (window.supabase && window.supabase.createClient) supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+    catch (e) { console.error("sign-in library failed to start:", e); }
+  }
   var currentUser = null;
+  // The days of whichever account is signed in. DaySync (state.js) fills these once the account is known,
+  // from that account's own records on this device, and merges server and other-tab changes into them in
+  // place, so references held elsewhere stay valid. The shared cache older versions kept is merged only into
+  // the account the old version was signed in as, and removed only once the server has confirmed it.
   var store = {};
   var cardioLog = {};
   var key = todayKey();
-
-  function persistDay(dateKey) {
-    saveJSON(STORAGE_KEY, store);
-    saveJSON(CARDIO_LOG_KEY, cardioLog);
-    if (!currentUser) return;
-    supa.from("daily_logs").upsert({
-      user_id: currentUser.id,
-      log_date: dateKey,
-      tasks: store[dateKey] || {},
-      cardio: cardioLog[dateKey] || {}
-    }).then(function (res) { if (res.error) console.error("sync failed:", res.error); });
+  var bootedAs = null;                  // the account the page was started for
+  var onNewDay = null;                  // set by startApp: moves to a new day after midnight
+  var onRemoteMerge = function () {};   // startApp repaints Today here when another device's changes arrive
+  var safeStorage = null;
+  try { safeStorage = window.localStorage; } catch (e) {}
+  var daySync = window.DaySync ? DaySync.create({
+    client: null, userId: null, store: store, cardio: cardioLog, storage: safeStorage,
+    onMerged: function (dates) { onRemoteMerge(dates); },
+    onSaveError: paintStatus,
+    onSaved: paintStatus,
+    onStatus: paintStatus,
+    onReadOnly: flashReadOnly
+  }) : null;
+  if (window.AppState && AppState.onSaveError) AppState.onSaveError(paintStatus);
+  if (window.AppState && AppState.onStatus) AppState.onStatus(paintStatus);
+  if (window.AppState && AppState.onReadOnly) AppState.onReadOnly(flashReadOnly);
+  function attachAccount(client, account) {
+    if (daySync) daySync.attach(client, account);
+    if (window.AppState) AppState.connect(client, account);
+    if (window.Writer) Writer.settled().then(paintWriter);
   }
 
-  function loadRemoteData(user) {
-    return supa.from("daily_logs").select("log_date, tasks, cardio").eq("user_id", user.id)
-      .then(function (res) {
-        if (res.error) throw res.error;
-        var rows = res.data;
-        if (!rows || rows.length === 0) {
-          var localStore = loadJSON(STORAGE_KEY);
-          var localCardio = loadJSON(CARDIO_LOG_KEY);
-          var dates = Object.keys(localStore);
-          if (dates.length) {
-            var importRows = dates.map(function (d) {
-              return { user_id: user.id, log_date: d, tasks: localStore[d] || {}, cardio: localCardio[d] || {} };
-            });
-            return supa.from("daily_logs").upsert(importRows).then(function (importRes) {
-              return importRes.error ? [] : importRows;
-            });
-          }
-          return [];
-        }
-        return rows;
-      })
-      .then(function (rows) {
-        store = {}; cardioLog = {};
-        rows.forEach(function (row) {
-          store[row.log_date] = row.tasks || {};
-          cardioLog[row.log_date] = row.cardio || {};
-        });
-      })
-      .catch(function (e) {
-        console.error("could not load remote data, falling back to local:", e);
-        store = loadJSON(STORAGE_KEY);
-        cardioLog = loadJSON(CARDIO_LOG_KEY);
-      });
+  // ==================== One writer per device ====================
+  // Only one tab per device changes anything (state.js, the writer lease). The others follow its changes as they
+  // happen, but the controls that change data are dimmed and blocked, and a bar offers "Use here", which moves
+  // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
+  // devices, and each fetches the other's changes when shown or focused.)
+  var WRITE_CONTROLS = [
+    '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
+    ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
+    ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
+    '[data-act="v-mark"]', '[data-act="unmark"]', '[data-act="toggle-read"]', '[data-act^="plan-"]', '[data-act="pray"]',
+    '[data-act="size-down"]', '[data-act="size-up"]', '[data-act="nums"]', "[data-custom-plan] button",       // Bible
+    '[data-dk="start"]', '[data-dk="grade"]', '[data-dk="giveup"]', '[data-dk="reveal"]', '[data-dk="suspend-current"]',
+    '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button"   // word deck
+  ].join(",");
+  var WRITE_FORMS = ".ln-fill, .dk-type, .dk-add, [data-custom-plan]";
+  var readOnly = false;
+  (function () {
+    var s = document.createElement("style");
+    s.textContent = "body.is-readonly :is(" + WRITE_CONTROLS + ") { opacity: 0.45; cursor: not-allowed; }";
+    document.head.appendChild(s);
+  })();
+  function paintWriter() {
+    var W = window.Writer;
+    readOnly = !!(W && W.account() && !W.isWriter() && !(W.blocked && W.blocked()));   // blocked: a storage problem (header)
+    document.body.classList.toggle("is-readonly", readOnly);
+    document.getElementById("readOnlyBar").hidden = !readOnly;
+  }
+  var flashTimer = null;
+  function flashReadOnly() {
+    var bar = document.getElementById("readOnlyBar");
+    if (!bar || bar.hidden) return;
+    bar.classList.remove("is-flash");
+    void bar.offsetWidth;
+    bar.classList.add("is-flash");
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { bar.classList.remove("is-flash"); }, 1200);
+  }
+  ["click", "keydown", "submit"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (!readOnly || (type === "keydown" && e.key !== " " && e.key !== "Enter")) return;
+      var t = e.target && e.target.closest ? e.target.closest(type === "submit" ? WRITE_FORMS : WRITE_CONTROLS) : null;
+      if (!t) return;
+      e.preventDefault();
+      e.stopPropagation();
+      flashReadOnly();
+    }, true);
+  });
+  document.getElementById("useHereBtn").addEventListener("click", function () {
+    var btn = this;
+    if (!window.Writer) return;
+    btn.disabled = true;
+    Writer.takeOver().then(function () { btn.disabled = false; paintWriter(); });
+  });
+  if (window.Writer) Writer.onChange(function (on, why) {
+    // Hidden (coming back decides again) or switching account (attachAccount repaints once that's settled).
+    if (why === "away" || why === "account") return;
+    paintWriter();
+    paintStatus();
+    if (on && booted) syncNow(true);     // writing here now: fetch what changed elsewhere
+  });
+
+  // Every change to a day goes through here: saved on the device at once (by this device's writer tab; a
+  // read-only tab is refused, and state.js puts the stored day back on screen), queued field by field, then
+  // sent. A field leaves the queue only once the server has that value, so edits made offline are never lost.
+  // If the device itself refuses the save (storage full or blocked), the header says so (onSaveError).
+  function persistDay(dateKey) {
+    var queued = daySync ? daySync.persist(dateKey) : false;
+    paintStatus();
+    if (fifteen) fifteen.paint();
+    return queued;
+  }
+  // The header says how safe the latest changes are:
+  //  - "Not saved on this device" (red) while any day or key could not be stored here (storage full/blocked);
+  //  - "Saved on this device · sync pending" (quiet) while anything here is not yet confirmed by the server;
+  //  - "Not synced: <reason>" (red) once uploads have failed several times in a row.
+  var SYNC_REASONS = { offline: "offline", "signed-out": "signed out", refused: "refused by the server", "too-large": "too large to send", conflict: "kept changing elsewhere", storage: "device storage full", "read-only": "open in another tab" };
+  function paintStatus() {
+    var d = daySync ? daySync.status() : { pending: 0, unsaved: daySync ? 0 : 1, failing: 0 };
+    var a = window.AppState && AppState.status ? AppState.status() : { pending: 0, unsaved: 0, failing: 0 };
+    var warn = document.getElementById("saveWarning"), sync = document.getElementById("syncStatus");
+    if (warn) warn.hidden = !(d.unsaved || a.unsaved || (window.Writer && Writer.blocked && Writer.blocked()));
+    if (!sync) return;
+    // Shown whenever either store has queued work; whether it is connected only changes the wording.
+    var pending = !!(d.pending || a.pending), connected = !!(d.connected || a.connected);
+    var failing = Math.max(d.failing || 0, a.failing || 0), why = (d.failing >= a.failing ? d.reason : a.reason) || d.reason || a.reason;
+    sync.hidden = !pending;
+    if (!pending) return;
+    var bad = connected && failing >= 3;
+    sync.classList.toggle("is-warn", bad);
+    sync.textContent = bad ? "Not synced: " + (SYNC_REASONS[why] || "will retry") : connected ? "Saved on this device · sync pending" : "Saved on this device · not synced yet";
+    sync.title = bad ? "Your changes are kept on this device and will be sent when this is resolved."
+      : connected ? "Your latest changes are on this device and will be confirmed by the server shortly."
+      : "Your changes are kept on this device and will be sent once you’re online and signed in.";
+  }
+  setInterval(paintStatus, 5000);
+  var fifteen = null;   // "Today's 15 minutes", set up in startApp
+  function storedUser() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY));
+      var u = s && (s.user || (s.currentSession && s.currentSession.user));
+      return u && u.id ? { id: u.id, email: u.email || "" } : null;
+    } catch (e) { return null; }
+  }
+  // Push what's queued, then pull everything and merge: on sign-in, when the connection comes back and
+  // when the app is shown again (at most every 15 s unless forced).
+  var lastSyncAt = 0;
+  function syncNow(force) {
+    if (!daySync || !daySync.isConnected()) return Promise.resolve();
+    if (!force && Date.now() - lastSyncAt < 15000) return Promise.resolve();
+    lastSyncAt = Date.now();
+    if (window.AppState) AppState.sync();
+    return daySync.pull().then(function () { paintStatus(); }, function (e) { console.error("sync failed:", e); paintStatus(); });
   }
 
   document.getElementById("googleSignInBtn").addEventListener("click", function () {
+    if (!supa) return;
     supa.auth.signInWithOAuth({ provider: "google", options: { redirectTo: CANONICAL_URL } });
   });
   document.getElementById("signOutBtn").addEventListener("click", function () {
+    if (!supa) return;
     supa.auth.signOut().then(function () { location.reload(); });
   });
 
-  var booted = false;
-  supa.auth.onAuthStateChange(function (event, session) {
-    if (!session) {
-      document.getElementById("pageRoot").style.display = "none";
-      document.getElementById("authGate").style.display = "flex";
-      return;
+  // ==================== Appearance: Auto / Light / Dark ====================
+  var THEME_KEY = "morning-ledger-theme-v1";
+  var THEME_COLORS = { light: "#f5f1ea", dark: "#171311" };
+  var reduceMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var themeFadeTimer = null;
+  function applyTheme(mode, animate) {
+    var root = document.documentElement;
+    if (animate && !reduceMotionMQ.matches) {
+      root.classList.add("theme-fade");
+      clearTimeout(themeFadeTimer);
+      themeFadeTimer = setTimeout(function () { root.classList.remove("theme-fade"); }, 650);
     }
-    currentUser = session.user;
+    var forced = mode === "light" || mode === "dark";
+    if (forced) root.setAttribute("data-theme", mode); else root.removeAttribute("data-theme");
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      var media = m.getAttribute("media") || "";
+      m.setAttribute("content", forced ? THEME_COLORS[mode] : THEME_COLORS[media.indexOf("dark") !== -1 ? "dark" : "light"]);
+    });
+    document.querySelectorAll("[data-theme-choice]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-theme-choice") === (forced ? mode : "auto") ? "true" : "false");
+    });
+  }
+  (function () {
+    var mode = "auto";
+    try { var saved = localStorage.getItem(THEME_KEY); if (saved === "light" || saved === "dark") mode = saved; } catch (e) {}
+    applyTheme(mode, false);
+    document.querySelectorAll("[data-theme-choice]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var choice = b.getAttribute("data-theme-choice");
+        try { if (choice === "auto") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, choice); } catch (e) {}
+        applyTheme(choice, true);
+      });
+    });
+  })();
+  window.addEventListener("scroll", function () {
+    document.documentElement.classList.toggle("is-scrolled", window.scrollY > 8);
+  }, { passive: true });
+  function buzz(pattern) {
+    try {
+      var ua = navigator.userActivation;
+      if (navigator.vibrate && (!ua || ua.hasBeenActive)) navigator.vibrate(pattern);
+    } catch (e) {}
+  }
+
+  // ==================== Boot ====================
+  // Feature modules load with <script defer>, which runs after this script, so anything that calls
+  // them waits for DOMContentLoaded (deferred scripts have all run by then).
+  var domReady = false, domQueue = [];
+  document.addEventListener("DOMContentLoaded", function () {
+    domReady = true;
+    domQueue.splice(0).forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
+  });
+  function whenModules(fn) { if (domReady) { try { fn(); } catch (e) { console.error(e); } } else domQueue.push(fn); }
+
+  var booted = false;
+  function boot() {
     if (booted) return;
     booted = true;
-    document.getElementById("accountEmail").textContent = session.user.email || "";
-    loadRemoteData(currentUser).then(function () {
-      document.getElementById("authGate").style.display = "none";
-      document.getElementById("pageRoot").style.display = "";
-      startApp();
+    document.getElementById("authGate").style.display = "none";
+    document.getElementById("pageRoot").style.display = "";
+    startApp();
+  }
+  function showGate(message) {
+    document.getElementById("pageRoot").style.display = "none";
+    document.getElementById("authGate").style.display = "flex";
+    document.getElementById("authError").textContent = message || "";
+  }
+  // Signed in before, but no live session right now (offline, or the library didn't load): open from
+  // this device's copy as that account. Edits queue up and sync once a session is back.
+  function bootOffline(u) {
+    document.getElementById("accountEmail").textContent = u.email;
+    bootedAs = u.id;
+    attachAccount(null, u.id);
+    boot();
+  }
+  // Bumped on sign-out: a start-up still waiting for its first download (or its 5-second fallback) belongs to
+  // the old session and must not open the app afterwards.
+  var authGen = 0, bootTimer = null;
+  function onAuth(event, session) {
+    if (!session) {
+      if (event === "SIGNED_OUT") {
+        authGen++;
+        clearTimeout(bootTimer);
+        currentUser = null;
+        attachAccount(null, null);               // detach both stores: nothing more is shown, saved or sent
+        if (booted) location.reload(); else showGate();
+        return;
+      }
+      // No session at start-up. If one is still stored, its refresh failed for lack of network
+      // (supabase-js only deletes it on a real rejection): open offline, connect when it refreshes.
+      var cached = storedUser();
+      if (!booted && cached) bootOffline(cached);
+      else if (!booted) showGate();
+      return;
+    }
+    // A different account than the one this page was started for: start over cleanly as that account.
+    if (booted && bootedAs && bootedAs !== session.user.id) { location.reload(); return; }
+    var changed = !currentUser || currentUser.id !== session.user.id;
+    currentUser = session.user;
+    if (changed) {
+      document.getElementById("accountEmail").textContent = session.user.email || "";
+      bootedAs = session.user.id;
+      attachAccount(supa, session.user.id);
+    }
+    if (booted) { if (changed) syncNow(true); return; }
+    // Wait for the server copy, but only a few seconds: on a slow connection the app opens from this
+    // device's copy and the server's changes are merged in when they arrive. Either way only if nobody signed
+    // out in the meantime.
+    var g = authGen;
+    clearTimeout(bootTimer);
+    bootTimer = setTimeout(function () { if (g === authGen) boot(); }, 5000);
+    syncNow(true).then(function () { clearTimeout(bootTimer); if (g === authGen) boot(); });
+  }
+  if (!USE_AUTH) {
+    document.getElementById("accountEmail").textContent = "local preview";
+    document.getElementById("signOutBtn").style.display = "none";
+    bootedAs = window.DaySync ? DaySync.LOCAL_ACCOUNT : "local";
+    attachAccount(null, bootedAs);
+    boot();
+  } else if (!supa) {
+    var cachedUser = storedUser();
+    if (window.AppState && !cachedUser) AppState.connect(null, null);
+    if (cachedUser) bootOffline(cachedUser);
+    else showGate("Sign-in couldn’t load. Check your connection, then reload.");
+  } else {
+    // If no auth callback arrives at all (offline, the token refresh hanging), open as the cached account
+    // after a few seconds anyway. Cancelled by a sign-out or a normal start-up; a live session that arrives
+    // later attaches sync (onAuth).
+    var cachedOwner = storedUser(), g0 = authGen;
+    if (cachedOwner) bootTimer = setTimeout(function () { if (!booted && g0 === authGen && !currentUser) bootOffline(cachedOwner); }, 5000);
+    // supabase-js asks that no other Supabase call runs inside this callback, so the work is deferred.
+    supa.auth.onAuthStateChange(function (event, session) {
+      setTimeout(function () { onAuth(event, session); }, 0);
     });
+  }
+  // Back online, or the app shown or focused again: send what's queued and fetch what changed elsewhere.
+  window.addEventListener("online", function () { updateNetStatus(); syncNow(true); });
+  window.addEventListener("offline", updateNetStatus);
+  window.addEventListener("focus", function () { if (booted) syncNow(false); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      // A hidden page may never come back (phones discard them). Edits are already on the device: send them.
+      if (daySync) daySync.flush();
+      if (window.AppState) { if (AppState.saveNow) AppState.saveNow(); AppState.flush(); }
+      return;
+    }
+    // An installed app can sit in memory for days: a new day means a fresh Today (see newDayCheck).
+    if (booted && onNewDay && onNewDay()) return;
+    syncNow(false);
+    if (swReg) swReg.update().catch(function () {});
   });
+
+  // ==================== Installable app: service worker, offline badge, install hint ====================
+  var swReg = null;
+  function updateNetStatus() {
+    document.getElementById("netStatus").hidden = navigator.onLine !== false;
+  }
+  updateNetStatus();
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || LOCAL_PREVIEW)) {
+    var hadController = !!navigator.serviceWorker.controller;
+    // A new version takes over at once (sw.js skips waiting); say so rather than reloading under the user.
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) { hadController = true; return; }
+      document.getElementById("updateToast").hidden = false;
+    });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+        .then(function (reg) { swReg = reg; })
+        .catch(function (e) { console.warn("offline support unavailable:", e); });
+    });
+  }
+  document.getElementById("updateReload").addEventListener("click", function () { location.reload(); });
+  (function () {
+    var btn = document.getElementById("installBtn"), deferred = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    btn.addEventListener("click", function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; }, function () {});
+    });
+    window.addEventListener("appinstalled", function () { deferred = null; btn.hidden = true; });
+
+    // iOS has no install prompt: a one-time note on Today explains Share, then Add to Home Screen.
+    var IOS_KEY = "morning-ledger-ios-install-v1";
+    var ua = navigator.userAgent || "";
+    // navigator.standalone exists only in iOS/iPadOS WebKit; iPads report a Mac platform with touch.
+    var ios = "standalone" in navigator && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+    var standalone = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    var seen = false;
+    try { seen = !!localStorage.getItem(IOS_KEY); } catch (e) {}
+    if (!ios || standalone || seen) return;
+    var note = document.getElementById("installNote");
+    note.innerHTML = '<span class="install-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M6.5 11H5.75A1.75 1.75 0 0 0 4 12.75v6.5c0 .97.78 1.75 1.75 1.75h12.5c.97 0 1.75-.78 1.75-1.75v-6.5c0-.97-.78-1.75-1.75-1.75H17.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+      '<p><strong>Add Daily Briefing to your Home Screen.</strong> Tap <b>Share</b>, then <b>Add to Home Screen</b>. It opens full screen and works offline. Stay signed in here first, then add it.</p>' +
+      '<button type="button" class="btn-ghost glass-chip" data-act="dismiss-install">Got it</button>';
+    note.hidden = false;
+    note.querySelector('[data-act="dismiss-install"]').addEventListener("click", function () {
+      note.hidden = true;
+      try { localStorage.setItem(IOS_KEY, "1"); } catch (e) {}
+    });
+  })();
 
   function startApp() {
   if (!store[key]) store[key] = {};
+  if (!cardioLog[key]) cardioLog[key] = {};
+  var mountFrenchCourse = function () {};
+  // Today's two objects are held for the whole session. Remote merges update them in place (DaySync),
+  // so these references stay the live copy.
   var todayState = store[key];
+  var cardioToday = cardioLog[key];
 
   var idxStore = loadJSON(IDX_KEY);
   function pickIndex(name, length) {
@@ -608,9 +1182,6 @@
     saveJSON(IDX_KEY, idxStore);
     return idx;
   }
-  var factIdx = pickIndex("fact", FACTS.length);
-  var poemIdx = pickIndex("poem", POEMS.length);
-  var verseIdx = pickIndex("verse", VERSES.length);
   var frIdx = pickIndex("fr", FRENCH.length);
 
   var hour = new Date().getHours();
@@ -645,35 +1216,90 @@
     updateCompletedVisibility();
   }
 
-  function collapseUnit(el, cb) {
-    el.style.maxHeight = el.scrollHeight + "px";
-    el.style.overflow = "hidden";
-    el.style.transition = "none";
-    void el.offsetHeight;
-    requestAnimationFrame(function () {
-      el.style.transition = "max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease, padding 0.3s ease";
-      el.style.maxHeight = "0px"; el.style.opacity = "0";
-      el.style.marginTop = "0px"; el.style.marginBottom = "0px";
-      el.style.paddingTop = "0px"; el.style.paddingBottom = "0px";
+  // Layout changes animate with transforms only (FLIP): measure, change, then slide everything that
+  // moved from where it was. Measuring the live position first means a change mid-flight starts from
+  // what is on screen rather than jumping.
+  function flipLayout(mutate) {
+    if (reduceMotionMQ.matches) { mutate(); return; }
+    var els = Array.prototype.slice.call(document.querySelectorAll("#view-today > *, #checklist-rows > .chk-row"));
+    var before = els.map(function (e) { return e.getBoundingClientRect(); });
+    els.forEach(function (e) { e.style.transition = "none"; e.style.transform = ""; });
+    mutate();
+    var moved = [];
+    els.forEach(function (e, i) {
+      var a = before[i];
+      if (e.style.display === "none" || (!a.width && !a.height)) return;
+      var b = e.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) { e.style.transition = ""; return; }
+      e.style.transform = "translate(" + dx + "px," + dy + "px)";
+      moved.push(e);
     });
-    setTimeout(function () { el.style.display = "none"; if (cb) cb(); }, 320);
+    void document.body.offsetWidth;
+    moved.forEach(function (e) { e.style.transition = "transform 560ms var(--spring)"; e.style.transform = ""; });
+    setTimeout(function () { moved.forEach(function (e) { if (!e.style.transform) e.style.transition = ""; }); }, 600);
+  }
+  // The chip appears at once; the unit fades in place, then the layout closes the gap.
+  function collapseUnit(el) {
+    clearTimeout(el._unitTimer);
+    el.classList.remove("unit-in");
+    if (reduceMotionMQ.matches || el.offsetParent === null) { el.classList.remove("unit-out"); el.style.display = "none"; return; }
+    el.classList.add("unit-out");
+    el._unitTimer = setTimeout(function () {
+      flipLayout(function () { el.style.display = "none"; el.classList.remove("unit-out"); });
+    }, 190);
   }
   function expandUnit(el) {
-    el.style.display = ""; el.style.transition = ""; el.style.maxHeight = ""; el.style.opacity = "";
-    el.style.marginTop = ""; el.style.marginBottom = ""; el.style.paddingTop = ""; el.style.paddingBottom = ""; el.style.overflow = "";
+    clearTimeout(el._unitTimer);
+    var wasHidden = el.style.display === "none";
+    el.classList.remove("unit-out");
+    if (!wasHidden) return;
+    flipLayout(function () { el.style.display = ""; });
+    el.classList.add("unit-in");
   }
   function setCheckboxVisual(id, done) {
-    document.querySelectorAll('[data-checkbox-for="' + id + '"]').forEach(function (box) { box.classList.toggle("done", done); });
+    document.querySelectorAll('[data-checkbox-for="' + id + '"]').forEach(function (box) {
+      box.classList.toggle("done", done);
+      var host = box.closest('[role="checkbox"]');
+      if (host) host.setAttribute("aria-checked", done ? "true" : "false");
+    });
   }
+  // The day everything is recorded against. A tab left open past midnight moves to the new day before any
+  // completion is recorded (and at midnight itself, below), so a lesson finished at 00:10 counts for the
+  // new day, never yesterday.
+  var rolledOver = false;
+  function ensureToday() {
+    var now = todayKey();
+    if (now === key) return false;
+    key = now;
+    if (!store[key]) store[key] = {};
+    if (!cardioLog[key]) cardioLog[key] = {};
+    todayState = store[key];
+    cardioToday = cardioLog[key];
+    rolledOver = true;
+    reflectToday();
+    renderProgress();
+    renderHistory();
+    if (fifteen) fifteen.paint();
+    return true;
+  }
+  // Record a habit: the save and the on-screen change together.
   function setTaskDone(id, nowDone) {
+    ensureToday();
     if (todayState[id] === nowDone) return;
     todayState[id] = nowDone;
     persistDay(key);
+    showTaskDone(id, nowDone);
+  }
+  // Only the on-screen change (the chip, the tile folding away, the ring), for a habit already saved.
+  function showTaskDone(id, nowDone) {
+    if (!!todayState[id] !== nowDone) return;
+    if (!!doneListEl.querySelector('.done-chip[data-id="' + id + '"]') === nowDone) return;
     setCheckboxVisual(id, nowDone);
+    if (nowDone) buzz(8);
     var reg = registry[id];
     if (nowDone) {
-      if (reg) collapseUnit(reg.unit, function () { addChip(id); });
-      else addChip(id);
+      addChip(id);
+      if (reg) collapseUnit(reg.unit);
     } else {
       removeChip(id);
       if (reg) expandUnit(reg.unit);
@@ -682,6 +1308,7 @@
     renderHistory();
   }
   function toggleTask(id) {
+    ensureToday();
     setTaskDone(id, !todayState[id]);
   }
   function checkboxHTML(id) {
@@ -691,7 +1318,7 @@
   (function () {
     var el = document.getElementById("tile-checklist");
     var items = ["make-bed", "shower", "book", "journal", "diet", "creatine"];
-    var html = '<div class="tile-label">Checklist</div><div id="checklist-rows">';
+    var html = '<div class="tile-label">Checklist</div><div id="checklist-rows" class="group">';
     items.forEach(function (id) {
       var m = TASK_META[id];
       html += '<div class="chk-row" data-id="' + id + '" role="checkbox" tabindex="0" aria-checked="' + !!todayState[id] + '">' +
@@ -735,16 +1362,16 @@
       ["run", "🏃", "Run"],
       ["steps", "🔢", "10k steps"]
     ];
-    var today = cardioLog[key] || {};
+    // cardioToday is read at the time of each change, so after midnight a tick lands on the new day.
 
-    function anyChecked() { return CARDIO_OPTIONS.some(function (o) { return !!today[o[0]]; }); }
+    function anyChecked() { return CARDIO_OPTIONS.some(function (o) { return !!cardioToday[o[0]]; }); }
 
     var html = contentHead("cardio") + '<div class="content-body">';
     html += '<div class="cd-desc">Check off whichever you did today.</div>';
-    html += '<div class="cardio-options">';
+    html += '<div class="cardio-options group">';
     CARDIO_OPTIONS.forEach(function (o) {
-      html += '<div class="chk-row cardio-opt" data-opt="' + o[0] + '" role="checkbox" tabindex="0" aria-checked="' + !!today[o[0]] + '">' +
-        '<div class="chk-box' + (today[o[0]] ? ' done' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>' +
+      html += '<div class="chk-row cardio-opt" data-opt="' + o[0] + '" role="checkbox" tabindex="0" aria-checked="' + !!cardioToday[o[0]] + '">' +
+        '<div class="chk-box' + (cardioToday[o[0]] ? ' done' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>' +
         '<span class="chk-emoji">' + o[1] + '</span><span class="chk-text">' + o[2] + '</span></div>';
     });
     html += '</div></div>';
@@ -753,12 +1380,12 @@
 
     tile.querySelectorAll(".cardio-opt").forEach(function (row) {
       function flip() {
+        ensureToday();
         var opt = row.dataset.opt;
-        today[opt] = !today[opt];
-        cardioLog[key] = today;
+        cardioToday[opt] = !cardioToday[opt];
         persistDay(key);
-        row.querySelector(".chk-box").classList.toggle("done", today[opt]);
-        row.setAttribute("aria-checked", !!today[opt]);
+        row.querySelector(".chk-box").classList.toggle("done", cardioToday[opt]);
+        row.setAttribute("aria-checked", !!cardioToday[opt]);
         setTaskDone("cardio", anyChecked());
       }
       row.addEventListener("click", flip);
@@ -781,7 +1408,7 @@
       '<div style="margin-top:10px;"><a class="btn-link" href="https://www.poetryfoundation.org/poems/poem-of-the-day" target="_blank" rel="noopener">Also see Poetry Foundation’s pick ↗</a></div>' +
       '<div class="note" style="margin-top:8px;">' + (isLive
         ? "Fetched live from PoetryDB (public domain), picked by today’s date from ~800 poems across 6 poets."
-        : "Couldn’t reach PoetryDB — showing a bundled poem instead.") + '</div></div>';
+        : "Couldn’t reach PoetryDB. Showing a saved poem from the same source.") + '</div></div>';
     wireContentHead(tile, "poem");
   }
   (function () {
@@ -806,20 +1433,63 @@
         renderPoem({ title: poem.title, author: poem.author, body: body }, true);
       })
       .catch(function () {
-        renderPoem(POEMS[poemIdx], false);
+        // Offline copies are real poems saved from PoetryDB by tools/build-poems.mjs, never typed in.
+        return fetch("data/poems.json")
+          .then(function (r) { if (!r.ok) throw new Error("bad response"); return r.json(); })
+          .then(function (saved) {
+            if (!Array.isArray(saved) || !saved.length) throw new Error("no poems");
+            renderPoem(saved[dayHash("poem:" + key) % saved.length], false);
+          });
+      })
+      .catch(function () {
+        tile.innerHTML = contentHead("poem") + '<div class="content-body"><div class="note">Couldn’t fetch a poem just now.</div>' +
+          '<div style="margin-top:10px;"><a class="btn-link" href="https://www.poetryfoundation.org/poems/poem-of-the-day" target="_blank" rel="noopener">Poetry Foundation’s pick ↗</a></div></div>';
+        wireContentHead(tile, "poem");
       });
   })();
 
-  // ---- Verse tile ----
+  // ---- Verse tile: a Douay-Rheims verse from data/verses.json, picked by today's date ----
+  // Scripture text only ever comes from that file. While it loads, or if it can't be read,
+  // the tile shows no verse at all: never a bundled or reconstructed one.
   (function () {
-    var v = VERSES[verseIdx];
     var tile = document.getElementById("tile-verse");
     tile.innerHTML = contentHead("pray") +
-      '<div class="content-body"><div class="verse-body">“' + esc(v.text) + '”</div>' +
-      '<div class="verse-ref">' + esc(v.ref) + '</div>' +
-      '<div style="margin-top:10px;"><a class="btn-link" href="https://www.bible.com/verse-of-the-day" target="_blank" rel="noopener">Today’s actual pick on Bible.com ↗</a></div>' +
-      '<div class="note" style="margin-top:8px;">Bible.com blocks cross-site fetching too, and matching their exact daily pick needs their official (keyed) API. This rotates a real KJV verse from a curated list instead.</div></div>';
+      '<div class="content-body"><div class="mass-slot" hidden></div><div class="verse-wrap"><div class="verse-slot"></div></div>' +
+      '<div><a class="btn-link" href="https://bible.usccb.org/daily-bible-reading" target="_blank" rel="noopener">Today’s Mass readings ↗</a></div></div>';
     wireContentHead(tile, "pray");
+    // The day's Mass readings (mass.js, Douay-Rheims) lead the tile when the module is there. Once they
+    // have rendered, the verse of the day folds underneath so the tile stays a sensible length; if the
+    // day has no readings (mass.js then shows only a link), the verse stays open.
+    whenModules(function () {
+      if (!window.Mass || typeof Mass.mount !== "function") return;
+      var slot = tile.querySelector(".mass-slot");
+      slot.hidden = false;
+      var watch = window.MutationObserver ? new MutationObserver(function () {
+        if (!slot.querySelector(".mass-head")) return;
+        watch.disconnect();
+        var wrap = tile.querySelector(".verse-wrap");
+        if (!wrap || wrap.parentNode.tagName === "DETAILS") return;
+        var fold = document.createElement("details");
+        fold.className = "verse-fold";
+        fold.innerHTML = '<summary>Verse of the day</summary>';
+        wrap.parentNode.insertBefore(fold, wrap);
+        fold.appendChild(wrap);
+      }) : null;
+      if (watch) watch.observe(slot, { childList: true, subtree: true });
+      callModule(window.Mass, "mount", [slot, key]);
+    });
+    fetch("data/verses.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("verses " + r.status); return r.json(); })
+      .then(function (list) {
+        var verses = Array.isArray(list) ? list.filter(function (v) {
+          return v && typeof v.ref === "string" && v.ref.trim() && typeof v.text === "string" && v.text.trim();
+        }) : [];
+        if (!verses.length) return;
+        var v = verses[pickIndex("dr-verse", verses.length) % verses.length];
+        tile.querySelector(".verse-slot").innerHTML = '<div class="verse-body">“' + esc(v.text.trim()) + '”</div>' +
+          '<div class="verse-ref">' + esc(v.ref.trim()) + ', Douay-Rheims</div>';
+      })
+      .catch(function () {});
   })();
 
   // ---- Stretch tile: Baduanjin qigong set ----
@@ -837,12 +1507,152 @@
     wireContentHead(tile, "stretch");
   })();
 
+  // ---- French story of the day: data/french-stories.json, one story a day with a short quiz ----
+  // The file is optional. If it is missing or malformed, the French tile shows what it had before.
+  // Finishing the quiz records today's tasks._story = { id, s: score, t: total, at: ms } ("_" keys are
+  // never counted as habits) and ticks French, the same as finishing a French lesson.
+  function strOK(v) { return typeof v === "string" && v.trim().length > 0; }
+  function escAttr(s) { return esc(s).replace(/"/g, "&quot;"); }
+  function cleanStories(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (s) {
+      return s && strOK(s.id) && strOK(s.title) && Array.isArray(s.paragraphs) && s.paragraphs.some(strOK);
+    }).map(function (s) {
+      var src = s.source && typeof s.source === "object" && strOK(s.source.url) && /^https?:\/\//i.test(s.source.url) ? s.source : null;
+      return {
+        id: s.id, title: s.title, when: strOK(s.when) ? s.when : "",
+        paragraphs: s.paragraphs.filter(strOK),
+        glossary: Array.isArray(s.glossary) ? s.glossary.filter(function (g) { return Array.isArray(g) && strOK(g[0]) && strOK(g[1]); }) : [],
+        quiz: Array.isArray(s.quiz) ? s.quiz : [],
+        source: src ? { name: strOK(src.name) ? src.name : "", url: src.url } : null
+      };
+    });
+  }
+  // Stable all day. Stories go round in a fixed shuffled order (by id), so each one comes up once
+  // before any repeats, whatever order the file is in.
+  function pickStory(stories) {
+    var pinKey = "fr-story:" + key;
+    for (var i = 0; i < stories.length; i++) if (stories[i].id === idxStore[pinKey]) return stories[i];
+    var order = stories.slice().sort(function (a, b) { return dayHash("story:" + a.id) - dayHash("story:" + b.id) || (a.id < b.id ? -1 : 1); });
+    var dayNum = Math.round(Date.UTC(+key.slice(0, 4), +key.slice(5, 7) - 1, +key.slice(8, 10)) / 864e5);
+    var s = order[dayNum % order.length];
+    idxStore[pinKey] = s.id;
+    saveJSON(IDX_KEY, idxStore);
+    return s;
+  }
+  // Today's story, or null if the file is missing or has none. Fetched once, shared by the French tile
+  // and the #story page (the first step of "Today's 15 minutes").
+  var storyPromise = null, storySlots = [];
+  function todayStory() {
+    return storyPromise || (storyPromise = fetch("data/french-stories.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("stories " + r.status); return r.json(); })
+      .then(function (list) { var stories = cleanStories(list); return stories.length ? pickStory(stories) : null; })
+      .catch(function () { return null; }));
+  }
+  function mountFrenchStory(slot, onShown) {
+    todayStory().then(function (s) {
+      if (!s) return;
+      renderStory(slot, s);
+      slot.hidden = false;
+      onShown();
+      if (fifteen) fifteen.paint();
+    });
+  }
+  function renderStory(slot, s) {
+    var L = window.Learn && Learn.quiz ? Learn : null;
+    var fmt = L ? L.fmt : function (t) { return esc(String(t).replace(/\*/g, "")); };
+    var html = '<div class="fs-eyebrow"><span>Story of the day</span>' + (s.when ? '<span>' + esc(s.when) + '</span>' : '') + '</div>' +
+      '<h3 class="fs-title" lang="fr">' + fmt(s.title) + '</h3>';
+    var listenAll = L ? L.listenHTML("Listen") : "";
+    if (listenAll) html += '<div class="fs-tools">' + listenAll + '</div>';
+    html += '<div class="fs-body" lang="fr">' + s.paragraphs.map(function (p, i) {
+      return '<div class="fs-para" data-p="' + i + '"><p>' + fmt(p) + '</p>' + (L ? L.listenHTML("") : "") + '</div>';
+    }).join("") + '</div>';
+    if (s.glossary.length) {
+      html += '<details class="fs-fold"><summary>Glossary · ' + s.glossary.length + (s.glossary.length === 1 ? ' expression' : ' expressions') + '</summary>' +
+        '<dl class="fs-gloss">' + s.glossary.map(function (g) {
+          return '<div class="fs-term"><dt lang="fr">' + fmt(g[0]) + '</dt><dd>' + fmt(g[1]) + '</dd></div>';
+        }).join("") + '</dl></details>';
+    }
+    if (L && s.quiz.length) html += '<div class="fs-quiz"></div>';
+    if (s.source) {
+      html += '<div class="fs-source"><a class="btn-link" href="' + escAttr(s.source.url) + '" target="_blank" rel="noopener">Read the original ↗</a>' +
+        (s.source.name ? '<span class="note">' + esc(s.source.name) + '</span>' : '') + '</div>';
+    }
+    slot.innerHTML = html;
+    if (storySlots.indexOf(slot) === -1) storySlots.push(slot);
+
+    // Listening: the whole story reads paragraph by paragraph and marks the one being read.
+    function mark(k) {
+      slot.querySelectorAll(".fs-para").forEach(function (p, i) { p.classList.toggle("is-reading", i === k); });
+    }
+    // A slot can be repainted (the story is shown in two places), so only one click handler is kept.
+    if (slot._fsClick) slot.removeEventListener("click", slot._fsClick);
+    slot.addEventListener("click", slot._fsClick = function (e) {
+      var btn = e.target.closest ? e.target.closest(".ln-listen") : null;
+      if (!btn || !L) return;
+      var para = btn.closest(".fs-para");
+      if (para) {
+        var n = +para.getAttribute("data-p");
+        L.say(s.paragraphs[n], "fr-FR", btn, function (k) { mark(k === -1 ? -1 : n); });
+      } else L.say(s.paragraphs, "fr-FR", btn, mark);
+    });
+
+    var quizEl = slot.querySelector(".fs-quiz");
+    if (!quizEl) return;
+    // Today's result for this story, only if it is well formed: it comes back from storage and from other
+    // devices, so it is checked here and its numbers are written as text, never as HTML.
+    function done() {
+      var r = todayState._story;
+      if (!r || typeof r !== "object" || r.id !== s.id) return null;
+      var sc = r.s, tot = r.t;
+      return Number.isInteger(sc) && Number.isInteger(tot) && sc >= 0 && tot >= 1 && sc <= tot && tot <= 50 ? { s: sc, t: tot } : null;
+    }
+    function paintCTA(justFinished) {
+      var r = done();
+      var n = s.quiz.length;
+      quizEl.innerHTML = '<div class="fs-cta' + (justFinished ? ' is-result' : '') + '"><div class="fs-cta-text"><strong></strong><span></span></div>' +
+        '<button type="button" class="btn' + (r ? '' : ' primary') + '" data-fs="quiz"></button></div>';
+      quizEl.querySelector(".fs-cta-text strong").textContent = r
+        ? (justFinished ? (r.s === r.t ? "Parfait. " : r.s / r.t >= 0.5 ? "Bien joué. " : "Worth another read. ") : "Quiz done · ") + r.s + " of " + r.t
+        : "Quick quiz";
+      quizEl.querySelector(".fs-cta-text span").textContent = r
+        ? (justFinished ? "French is ticked for today." : "Fancy another go?")
+        : n + (n === 1 ? " question" : " questions") + " on the story. Finishing it ticks French.";
+      var btn = quizEl.querySelector('[data-fs="quiz"]');
+      btn.textContent = r ? "Retake" : "Start quiz";
+      btn.addEventListener("click", start);
+    }
+    function start() {
+      quizEl.innerHTML = '<div class="fs-quiz-host"></div>';
+      var ok = L.quiz(quizEl.firstChild, s.quiz, {
+        onDone: function (score, total) {
+          ensureToday();
+          // The score and the French tick are saved together, at once; only the tile folding away waits,
+          // so closing the app during that beat loses nothing.
+          var tick = !todayState.french;
+          todayState._story = { id: s.id, s: score, t: total, at: Date.now() };
+          if (tick) todayState.french = true;
+          // Refused because another tab writes: the quiz keeps its result for another try ("Use here" first).
+          if (persistDay(key) === false && window.Writer && !Writer.isWriter()) return false;
+          paintCTA(true);
+          storySlots.forEach(function (other) { if (other !== slot && other.isConnected) renderStory(other, s); });
+          try { quizEl.scrollIntoView({ block: "nearest", behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); } catch (e) {}
+          // A beat to see the score before the tile folds away into Completed.
+          if (tick) setTimeout(function () { showTaskDone("french", true); }, 1600);
+        }
+      });
+      if (!ok) quizEl.innerHTML = '<p class="note">This story’s quiz couldn’t be read.</p>';
+    }
+    paintCTA(false);
+  }
+
   // ---- French tile ----
   (function () {
     var f = FRENCH[frIdx];
     var tile = document.getElementById("tile-french");
     var hasVoice = typeof window.speechSynthesis !== "undefined";
-    var html = contentHead("french") + '<div class="content-body">';
+    var html = contentHead("french") + '<div class="content-body"><div class="fr-deck" hidden></div><section class="fs" hidden aria-label="French story of the day"></section><div class="fr-course" hidden></div><div class="fr-daily">';
     html += '<div class="fr-title">' + esc(f.title) + '<span class="fr-level">' + esc(f.level) + '</span></div>';
     html += '<div class="fr-text">' + esc(f.fr) + '</div>';
     html += '<div class="fr-grammar">' + f.grammar + '</div>';
@@ -850,13 +1660,33 @@
     html += '<div class="fr-actions">';
     if (hasVoice) html += '<button class="btn" data-act="speak">🔊 Listen</button>';
     html += '<button class="btn" data-act="translate">Show translation</button></div>';
-    html += '<div class="tile-label" style="margin-top:10px;">Vocab &amp; expressions</div><div class="fr-vocab">';
+    html += '<div class="tile-label" style="margin-top:0.25rem;">Vocab &amp; expressions</div><div class="fr-vocab group">';
     f.vocab.forEach(function (v) {
       html += '<div class="fr-vocab-row"><span class="fr-word">' + esc(v[0]) + '</span><span class="fr-en">' + esc(v[1]) + '</span></div>';
     });
-    html += '</div></div>';
+    html += '</div></div></div>';
     tile.innerHTML = html;
     wireContentHead(tile, "french");
+
+    // Today's story (data/french-stories.json) leads the tile, then the French course's next lesson;
+    // once either has loaded, today's short read folds underneath. If neither loads, the tile stays
+    // exactly as above.
+    function foldDaily() {
+      var daily = tile.querySelector(".fr-daily");
+      if (daily.parentNode.tagName === "DETAILS") return;
+      var more = document.createElement("details");
+      more.className = "fr-more";
+      more.innerHTML = '<summary>Today’s short read · ' + esc(f.title) + '</summary>';
+      daily.parentNode.insertBefore(more, daily);
+      more.appendChild(daily);
+    }
+    mountFrenchCourse = function () {
+      var slot = tile.querySelector(".fr-course");
+      if (!window.Learn || !Learn.mountNextLesson(slot, "french-b1-b2")) return;
+      slot.hidden = false;
+      foldDaily();
+    };
+    mountFrenchStory(tile.querySelector(".fs"), foldDaily);
 
     var speakBtn = tile.querySelector('[data-act="speak"]');
     if (speakBtn) {
@@ -876,6 +1706,96 @@
     });
   })();
 
+  // ---- Daily crossword, played in the page ----
+  // Stan Newman's Daily Crossword is the puzzle Dictionary.com runs. Dictionary.com's page frames it from
+  // its puzzle partner Arkadium, and that player is served with "Content-Security-Policy: frame-ancestors *"
+  // and "X-Frame-Options: ALLOWALL", so it can be framed here too (Dictionary.com's own page, the NYT and
+  // Apple News all refuse framing). It loads only when asked for, because it opens with a video ad. Wide
+  // tiles play it inline with a full-screen button; narrow screens open it in a full-screen sheet. Closing
+  // keeps the game alive, so "Resume puzzle" picks up where you left off.
+  var XW_PAGE = "https://www.dictionary.com/games/crossword";
+  var XW_EMBED = "https://dictionary.arkadiumarena.com/arenaapi/game/stans-daily-crossword/html5";
+  var XW_ICON = {
+    open: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5h4v4M15.5 4.5 9 11M8.5 5.5h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    full: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 8V4.5H8M12 4.5h3.5V8M15.5 12v3.5H12M8 15.5H4.5V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    close: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  function wireDailyCrossword(tile) {
+    var playBtn = tile.querySelector('[data-xw="play"]');
+    var inlineHost = tile.querySelector(".xw-inline");
+    var pageRoot = document.getElementById("pageRoot");
+    var frameEl = null, sheet = null, where = null;
+    var canFull = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    function isFull() { return !!frameEl && (document.fullscreenElement || document.webkitFullscreenElement) === frameEl; }
+    function exitFull() { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+
+    function build(mode) {
+      where = mode;
+      frameEl = document.createElement("div");
+      frameEl.className = "xw-frame";
+      frameEl.innerHTML = '<div class="xw-bar"><span class="xw-bar-title">Stan’s Daily Crossword</span>' +
+        '<button type="button" class="xw-bar-btn xw-done" data-xw="done">Mark done</button>' +
+        '<a class="xw-bar-btn" href="' + XW_PAGE + '" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">' + XW_ICON.open + '</a>' +
+        (mode === "inline" && canFull ? '<button type="button" class="xw-bar-btn" data-xw="full" aria-label="Full screen" title="Full screen">' + XW_ICON.full + '</button>' : '') +
+        '<button type="button" class="xw-bar-btn" data-xw="close" aria-label="Close the puzzle" title="Close">' + XW_ICON.close + '</button></div>' +
+        '<iframe class="xw-iframe" src="' + XW_EMBED + '" title="Stan Newman’s Daily Crossword" allow="fullscreen" ' +
+        'sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>';
+      if (mode === "sheet") {
+        sheet = document.createElement("div");
+        sheet.className = "xw-sheet";
+        sheet.setAttribute("role", "dialog");
+        sheet.setAttribute("aria-modal", "true");
+        sheet.setAttribute("aria-label", "Daily crossword");
+        sheet.hidden = true;
+        sheet.appendChild(frameEl);
+        document.body.appendChild(sheet);
+        sheet.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      } else inlineHost.appendChild(frameEl);
+      frameEl.querySelector('[data-xw="close"]').addEventListener("click", close);
+      frameEl.querySelector('[data-xw="done"]').addEventListener("click", function () { close(); setTaskDone("crossword", true); });
+      var full = frameEl.querySelector('[data-xw="full"]');
+      if (full) full.addEventListener("click", function () {
+        if (isFull()) { exitFull(); return; }
+        try { (frameEl.requestFullscreen || frameEl.webkitRequestFullscreen).call(frameEl); } catch (e) {}
+      });
+    }
+    // Phones get the sheet. Wider screens play in the tile, which takes the full row while the puzzle is open.
+    function open() {
+      if (!frameEl) build(window.innerWidth >= 600 ? "inline" : "sheet");
+      if (where === "sheet") {
+        sheet.hidden = false;
+        document.documentElement.classList.add("xw-lock");
+        pageRoot.inert = true;
+        try { frameEl.querySelector('[data-xw="close"]').focus({ preventScroll: true }); } catch (e) {}
+      } else {
+        flipLayout(function () {
+          tile.classList.add("xw-playing");
+          inlineHost.hidden = false;
+          playBtn.hidden = true;
+        });
+        setTimeout(function () {
+          try { frameEl.scrollIntoView({ block: "nearest", behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); } catch (e) {}
+        }, reduceMotionMQ.matches ? 0 : 420);
+      }
+    }
+    function close() {
+      if (!frameEl) return;
+      exitFull();
+      if (where === "sheet") {
+        sheet.hidden = true;
+        document.documentElement.classList.remove("xw-lock");
+        pageRoot.inert = false;
+      } else flipLayout(function () {
+        inlineHost.hidden = true;
+        tile.classList.remove("xw-playing");
+      });
+      playBtn.hidden = false;
+      playBtn.textContent = "Resume puzzle";
+      try { playBtn.focus({ preventScroll: true }); } catch (e) {}
+    }
+    playBtn.addEventListener("click", open);
+  }
+
   // ---- Crossword tile ----
   (function () {
     var puz = pickCrosswordSeeded(key);
@@ -891,9 +1811,12 @@
     var numberAt = { "0,1": 1, "0,2": 2, "2,1": 3, "4,1": 4 };
 
     var html = contentHead("crossword") + '<div class="content-body">';
-    html += '<div class="xw-link-card"><div><div class="xw-lc-title">Today’s full crossword</div><div class="xw-lc-sub">Dictionary.com — Mini, Easy &amp; Sunday puzzles</div></div>' +
-      '<a class="btn-link" href="https://www.dictionary.com/games/crossword" target="_blank" rel="noopener">Play ↗</a></div>';
-    html += '<div class="tile-label" style="margin-top:2px;">Or a quick warm-up here</div>';
+    html += '<div class="xw-daily"><div class="xw-daily-title">Today’s Daily Crossword</div>' +
+      '<div class="xw-daily-sub">Stan Newman’s puzzle, the one Dictionary.com runs. New every day; a short ad plays before it starts.</div>' +
+      '<div class="xw-daily-actions"><button class="btn primary" type="button" data-xw="play">Play here</button>' +
+      '<a class="btn-link" href="' + XW_PAGE + '" target="_blank" rel="noopener">Open in new tab ↗</a></div>' +
+      '<div class="xw-inline" hidden></div></div>';
+    html += '<details class="xw-mini"><summary>Quick 5×5 warm-up</summary><div class="xw-mini-body">';
     html += '<div class="xw-row"><div class="xw-grid">';
     for (var r = 0; r < 5; r++) {
       for (var c = 0; c < 5; c++) {
@@ -913,9 +1836,10 @@
       html += '<div>' + n + '. ' + esc(a.clue) + '</div>';
     });
     html += '<b>Down</b><div>2. ' + esc(puz.down.clue) + '</div></div></div>';
-    html += '<div class="xw-actions"><button class="btn" data-act="check">Check</button><button class="btn" data-act="reveal">Reveal</button><span class="xw-status" data-status></span></div></div>';
+    html += '<div class="xw-actions"><button class="btn" data-act="check">Check</button><button class="btn" data-act="reveal">Reveal</button><span class="xw-status" data-status></span></div></div></details></div>';
     tile.innerHTML = html;
     wireContentHead(tile, "crossword");
+    wireDailyCrossword(tile);
 
     var inputs = tile.querySelectorAll(".xw-cell input");
     inputs.forEach(function (inp) {
@@ -949,22 +1873,48 @@
     });
   })();
 
-  // ---- Fact tile ----
+  // ---- Fact tile: one sourced fact a day from data/facts.json ({ id, topic, fact, source: { name, url } }) ----
+  // Picked by today's date like the other tiles; Shuffle shows another. If the file can't be read the
+  // tile says so quietly: it never falls back to unsourced facts.
   (function () {
     var tile = document.getElementById("tile-fact");
+    var facts = null, factIdx = 0;
     function render() {
-      tile.innerHTML = contentHead("fact") +
-        '<div class="content-body"><div class="fact-text" id="factText">' + esc(FACTS[factIdx]) + '</div>' +
-        '<div class="fact-actions"><button class="btn" id="factShuffle">Shuffle</button></div></div>';
+      var body;
+      if (facts === null) body = '<div class="note">Finding today’s fact…</div>';
+      else if (!facts.length) body = '<div class="note">Today’s fact couldn’t load. It will be here next time you open the app.</div>';
+      else {
+        var f = facts[factIdx];
+        body = (f.topic ? '<div class="fact-topic">' + esc(f.topic) + '</div>' : '') +
+          '<div class="fact-text" id="factText">' + esc(f.fact) + '</div>' +
+          '<div class="fact-foot"><a class="fact-source" href="' + escAttr(f.url) + '" target="_blank" rel="noopener noreferrer">Source: ' + esc(f.source) + ' ↗</a>' +
+          (facts.length > 1 ? '<div class="fact-actions"><button class="btn" id="factShuffle" type="button">Shuffle</button></div>' : '') + '</div>';
+      }
+      tile.innerHTML = contentHead("fact") + '<div class="content-body">' + body + '</div>';
       wireContentHead(tile, "fact");
-      tile.querySelector("#factShuffle").addEventListener("click", function () {
+      var shuffle = tile.querySelector("#factShuffle");
+      if (shuffle) shuffle.addEventListener("click", function () {
         var next = factIdx;
-        while (next === factIdx) next = Math.floor(Math.random() * FACTS.length);
+        while (next === factIdx) next = Math.floor(Math.random() * facts.length);
         factIdx = next;
         render();
       });
     }
     render();
+    fetch("data/facts.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("facts " + r.status); return r.json(); })
+      .then(function (list) {
+        facts = (Array.isArray(list) ? list : []).filter(function (f) {
+          return f && strOK(f.fact) && f.source && typeof f.source === "object" && strOK(f.source.url) && /^https?:\/\//i.test(f.source.url);
+        }).map(function (f) {
+          var host = "";
+          try { host = new URL(f.source.url).hostname.replace(/^www\./, ""); } catch (e) {}
+          return { topic: strOK(f.topic) ? f.topic : "", fact: f.fact, url: f.source.url, source: strOK(f.source.name) ? f.source.name : host };
+        });
+        if (facts.length) factIdx = pickIndex("fact-sourced", facts.length) % facts.length;
+      })
+      .catch(function () { facts = []; })
+      .then(render);
   })();
 
   // ---- initial pass: instantly hide anything already done today ----
@@ -978,12 +1928,18 @@
 
   // ---- progress / streak / history ----
   function allTasksDone(state) { return ALL_TASK_IDS.every(function (id) { return state[id]; }); }
+  var RING_C = 213.63;   // 2 * PI * r for the r=34 progress ring
+  var wasAllDone = null;
   function renderProgress() {
     var done = ALL_TASK_IDS.filter(function (id) { return todayState[id]; }).length;
     document.getElementById("doneCount").textContent = done;
     document.getElementById("totalCount").textContent = ALL_TASK_IDS.length;
-    document.getElementById("barFill").style.width = Math.round((done / ALL_TASK_IDS.length) * 100) + "%";
+    document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - done / ALL_TASK_IDS.length)).toFixed(2);
     document.getElementById("navSub").textContent = done + " of " + ALL_TASK_IDS.length + " priorities handled";
+    var allDone = done === ALL_TASK_IDS.length;
+    document.getElementById("tile-progress").classList.toggle("all-done", allDone);
+    if (allDone && wasAllDone === false) buzz([20, 80, 30]);   // same frame the ring turns green
+    wasAllDone = allDone;
   }
   function computeStreak() {
     var streak = 0;
@@ -1014,13 +1970,14 @@
     }
     var streak = computeStreak();
     document.getElementById("streakNum").textContent = streak;
+    document.getElementById("tile-streak").classList.toggle("is-hot", streak > 0);
     document.getElementById("navSub").textContent += " · " + streak + "-day streak";
   }
 
   // ---- History tab ----
   function renderHistoryTab() {
     var el = document.getElementById("historyList");
-    var dates = Object.keys(store).sort().reverse();
+    var dates = Object.keys(store).filter(isDayKey).sort().reverse();
     if (dates.length === 0) {
       el.innerHTML = '<div class="hist-empty">Nothing recorded yet.</div>';
       return;
@@ -1033,9 +1990,10 @@
       var label = d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
       html += '<div class="hist-day"><div class="hist-day-head"><span class="hist-day-date">' + label + '</span>' +
         '<span class="hist-day-count">' + doneIds.length + '/' + ALL_TASK_IDS.length + '</span></div>';
-      if (doneIds.length === 0) {
+      var lessonsHTML = window.Learn ? Learn.historyHTML(dayState) : "";
+      if (doneIds.length === 0 && !lessonsHTML) {
         html += '<div class="hist-empty">Nothing completed.</div>';
-      } else {
+      } else if (doneIds.length) {
         html += '<div class="hist-chips">';
         doneIds.forEach(function (id) {
           var m = TASK_META[id];
@@ -1043,27 +2001,366 @@
         });
         html += '</div>';
       }
-      html += '</div>';
+      html += lessonsHTML + '</div>';
     });
     el.innerHTML = html;
   }
 
-  var tabToday = document.getElementById("tabToday");
-  var tabHistory = document.getElementById("tabHistory");
-  var viewToday = document.getElementById("view-today");
-  var viewHistory = document.getElementById("view-history");
-  tabToday.addEventListener("click", function () {
-    tabToday.classList.add("active"); tabHistory.classList.remove("active");
-    viewToday.style.display = ""; viewHistory.style.display = "none";
+  // ---- Another device's changes arrived (DaySync merged them in place): repaint what shows them ----
+  function reflectToday() {
+    ALL_TASK_IDS.forEach(function (id) {
+      var done = !!todayState[id];
+      var chip = doneListEl.querySelector('.done-chip[data-id="' + id + '"]');
+      var reg = registry[id];
+      setCheckboxVisual(id, done);
+      if (done && !chip) { addChip(id); if (reg) reg.unit.style.display = "none"; }
+      else if (!done && chip) { removeChip(id); if (reg) reg.unit.style.display = ""; }
+    });
+    document.querySelectorAll("#tile-cardio .cardio-opt").forEach(function (row) {
+      var on = !!cardioToday[row.getAttribute("data-opt")];
+      row.querySelector(".chk-box").classList.toggle("done", on);
+      row.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+  function refill(obj, src) {
+    Object.keys(obj).forEach(function (k) { delete obj[k]; });
+    if (src) Object.keys(src).forEach(function (k) { obj[k] = src[k]; });
+  }
+  onRemoteMerge = function (dates) {
+    // Merges are in place, but a dropped date is deleted: keep today's held objects as the live copy.
+    if (store[key] !== todayState) { refill(todayState, store[key]); store[key] = todayState; }
+    if (cardioLog[key] !== cardioToday) { refill(cardioToday, cardioLog[key]); cardioLog[key] = cardioToday; }
+    if (dates.indexOf(key) !== -1) reflectToday();
+    renderProgress();
+    renderHistory();
+    if (currentView === "history") renderHistoryTab();
+    callModule(window.Learn, "refresh");
+    if (fifteen) fifteen.paint();
+  };
+
+  // ---- Tabs and routes ----
+  // No hash = Today. #learn[/course[/lesson]] or #learn/review, #bible[/book/chapter] or #bible/plans,
+  // #history, #deck (French word review) and #story (today's French story); both open from Today.
+  var TABS = ["today", "learn", "bible", "history"];
+  var views = {
+    today: document.getElementById("view-today"), learn: document.getElementById("view-learn"),
+    bible: document.getElementById("view-bible"), history: document.getElementById("view-history"),
+    deck: document.getElementById("view-deck"), story: document.getElementById("view-story")
+  };
+  var tabBtns = { today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
+  var tabbar = document.querySelector(".tabbar");
+  var currentTab = null, currentView = null, routedHash = null;
+  function routeOf(parts) {
+    var p = parts[0];
+    if (p === "learn" || p === "bible" || p === "history") return { view: p, tab: p };
+    if (p === "deck") return { view: "deck", tab: "today" };
+    if (p === "story") return { view: "story", tab: "today" };
+    return { view: "today", tab: "today" };
+  }
+  // Calls into the feature modules go through here: a module that is missing or throws never breaks the page.
+  function callModule(mod, name, args) {
+    try { if (mod && typeof mod[name] === "function") return mod[name].apply(mod, args || []); }
+    catch (e) { console.error(name + " failed:", e); }
+  }
+  function goToday() {
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);
+    route();
+  }
+  function hashParts() {
+    return location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(function (p) {
+      try { return decodeURIComponent(p); } catch (e) { return p; }
+    });
+  }
+  function enterView(el) {
+    if (reduceMotionMQ.matches) return;
+    var items = el.querySelectorAll(":scope > .tile, :scope > .section-eyebrow, #historyList > .hist-day");
+    var n = 0;
+    items.forEach(function (item) {
+      if (item.style.display === "none" || n > 9) return;
+      item.classList.remove("materialize");
+      void item.offsetWidth;
+      item.style.animationDelay = (n++ * 28) + "ms";
+      item.classList.add("materialize");
+    });
+  }
+  // force: render the current route again even if the hash hasn't changed (modules just loaded).
+  function route(force) {
+    if (!force && currentView && location.hash === routedHash) return;
+    routedHash = location.hash;
+    var parts = hashParts(), r = routeOf(parts), prevView = currentView;
+    // Past midnight with a reload still owed: coming back to Today or History is the moment to take it.
+    if (rolledOver && prevView && (r.view === "today" || r.view === "history")) { location.reload(); return; }
+    var entered = r.view !== currentView;
+    if (entered) {
+      currentView = r.view;
+      currentTab = r.tab;
+      Object.keys(views).forEach(function (v) { views[v].style.display = v === r.view ? "" : "none"; });
+      TABS.forEach(function (t) {
+        var on = t === r.tab;
+        tabBtns[t].classList.toggle("active", on);
+        if (on) tabBtns[t].setAttribute("aria-current", "page"); else tabBtns[t].removeAttribute("aria-current");
+      });
+      tabbar.style.setProperty("--i", TABS.indexOf(r.tab));
+      document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" ? r.view : r.tab);
+      if (r.view === "history") renderHistoryTab();
+      if (prevView !== null) window.scrollTo(0, 0);
+      if (r.view === "today" || r.view === "history") enterView(views[r.view]);
+    }
+    if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
+    if ((entered || force) && r.view === "story") showStory();
+    if (window.Learn) Learn.show(r.view === "learn" ? parts.slice(1) : null);
+    if (r.view === "bible") callModule(window.Bible, "show", [parts.slice(1)]);
+    else if (prevView === "bible") callModule(window.Bible, "show", [null]);
+    if (fifteen) fifteen.paint();
+  }
+
+  // ---- #story: today's French story on its own page (same renderer as the French tile) ----
+  function showStory() {
+    var v = views.story;
+    v.innerHTML = '<nav class="ln-crumb" aria-label="Back"><a class="ln-back glass-chip" href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span></a></nav>' +
+      '<div class="ln-page narrow"><article class="story-page glass-thick" data-subj="navy"><section class="fs" aria-label="French story of the day"><p class="note">Loading today’s story…</p></section></article></div>';
+    var slot = v.querySelector(".fs");
+    todayStory().then(function (s) {
+      if (!slot.isConnected) return;
+      if (!s) { slot.innerHTML = '<p class="note">Today’s story couldn’t load. Check your connection, then try again.</p>'; return; }
+      renderStory(slot, s);
+    });
+  }
+
+  TABS.forEach(function (t) {
+    tabBtns[t].addEventListener("click", function () {
+      var target = t === "today" ? "" : "#" + t;
+      if (location.hash === target) { window.scrollTo({ top: 0, behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); return; }
+      if (t === "today") history.pushState(null, "", location.pathname + location.search);
+      else location.hash = target;
+      route();
+    });
   });
-  tabHistory.addEventListener("click", function () {
-    tabHistory.classList.add("active"); tabToday.classList.remove("active");
-    viewToday.style.display = "none"; viewHistory.style.display = "";
-    renderHistoryTab();
-  });
+  window.addEventListener("hashchange", function () { route(); });
+  window.addEventListener("popstate", function () { route(); });
 
   renderProgress();
   renderHistory();
+
+  // ---- Today's 15 minutes: today's French story, the next lesson, then the next psalm ----
+  // One tap, nothing to choose. Each step is an existing screen (#story, #learn/<course>/<lesson>,
+  // #bible/...); a slim strip says where you are, with Next (done, go on), Skip and Exit. Steps already
+  // done today are skipped. The day's record is tasks._fifteen = { story, lesson, psalm: true, done: ms }
+  // ("_" keys are never counted as habits); which step is showing lives in sessionStorage.
+  fifteen = (function () {
+    // Kept per account (M) and per tab; a run belongs to one day and one account (I).
+    var RUN_KEY = "morning-ledger-fifteen-run-v1:" + (bootedAs || "");
+    var host = document.getElementById("fifteen");
+    var strip = document.getElementById("fifteenStrip");
+    var story = null, justFinished = false;
+    todayStory().then(function (s) { story = s; paint(); });
+    function rec() { var f = todayState._fifteen; return f && typeof f === "object" && !Array.isArray(f) ? f : null; }
+    function flagged(id) { var f = rec(); return !!(f && f[id]); }
+    var STEPS = [
+      { id: "story", label: "Story",
+        ready: function () { return !!story; },
+        done: function () { var r = todayState._story; return flagged("story") || !!(r && story && r.id === story.id); },
+        href: function () { return "#story"; } },
+      // Offered only when there is a real lesson to open (courses loaded and not all finished). The run keeps
+      // the lesson it opened, so Next can't record some other lesson, or the course list, as done.
+      { id: "lesson", label: "Lesson",
+        ready: function () { return pinnedLesson() ? true : !!nextLesson(); },
+        done: function () { var l = todayState._learn; return flagged("lesson") || !!(l && typeof l === "object" && Object.keys(l).length); },
+        href: function () { return pinnedLesson() || nextLesson().href; } },
+      { id: "psalm", label: "Psalm",
+        ready: function () { return !!(run && run.psalm) || !!nextPsalm(); },
+        done: function () { return flagged("psalm"); },
+        href: function () { return run && run.psalm ? run.psalm : nextPsalm(); } }
+    ];
+    function nextLesson() {
+      var n = callModule(window.Learn, "suggestNext");
+      return n && LESSON_RE.test(n.href || "") ? n : null;
+    }
+    // The lesson this run opened, only once the course catalogue has loaded and still has it.
+    function pinnedLesson() {
+      if (!run || !run.lesson) return null;
+      var m = /^#learn\/([^/]+)\/([^/]+)$/.exec(run.lesson);
+      return m && callModule(window.Learn, "hasLesson", [m[1], m[2]]) === true ? run.lesson : null;
+    }
+    // A run from another day or another account is over (a tab left open past midnight, a different sign-in).
+    function expire() {
+      if (run && (run.day !== key || run.acct !== bootedAs)) { run = null; saveRun(); }
+    }
+    function nextPsalm() {
+      var h = window.Bible ? callModule(window.Bible, "nextPsalmRoute") : null;
+      return typeof h === "string" && PSALM_RE.test(h) ? h : null;
+    }
+    var LESSON_RE = /^#learn\/[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/, PSALM_RE = /^#bible\/psalms\/\d{1,3}$/;
+    var run = null;
+    try { run = JSON.parse(sessionStorage.getItem(RUN_KEY)); } catch (e) {}
+    if (!run || typeof run !== "object" || run.day !== key || run.acct !== bootedAs || !STEPS[run.i]) run = null;
+    else {
+      if (run.lesson && !LESSON_RE.test(run.lesson)) delete run.lesson;
+      if (run.psalm && !PSALM_RE.test(run.psalm)) delete run.psalm;
+    }
+    function saveRun() {
+      try { if (run) sessionStorage.setItem(RUN_KEY, JSON.stringify(run)); else sessionStorage.removeItem(RUN_KEY); } catch (e) {}
+    }
+    function ready() { return STEPS.filter(function (s) { return s.ready(); }); }
+    function allDone() { var r = ready(); return r.length > 0 && r.every(function (s) { return s.done(); }); }
+    function go(href) { if (location.hash === href) route(true); else location.hash = href; }
+    function advance() {
+      ensureToday(); expire();
+      for (var j = (run ? run.i : -1) + 1; j < STEPS.length; j++) {
+        if (STEPS[j].ready() && !STEPS[j].done()) {
+          var keep = pinnedLesson();
+          run = { day: key, acct: bootedAs, i: j };
+          if (keep) run.lesson = keep;
+          if (STEPS[j].id === "lesson" && !run.lesson) run.lesson = nextLesson().href;
+          if (STEPS[j].id === "psalm") run.psalm = nextPsalm();
+          saveRun();
+          go(STEPS[j].href());
+          paint();
+          return;
+        }
+      }
+      finish();
+    }
+    function finish() {
+      ensureToday();
+      run = null;
+      saveRun();
+      if (allDone()) {
+        var f = rec() || (todayState._fifteen = {});
+        if (!f.done) { f.done = Date.now(); justFinished = true; buzz([18, 70, 26]); }
+        persistDay(key);
+      }
+      goToday();
+      paint();
+      try { host.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    }
+    function exit() { run = null; saveRun(); goToday(); paint(); }
+    function stepNext() {
+      // Midnight may have passed since the step opened: the run then ends rather than ticking the new day.
+      ensureToday(); expire();
+      if (!run) { goToday(); paint(); return; }
+      var s = run && STEPS[run.i];
+      if (s && s.id === "lesson" && !pinnedLesson()) {
+        // The lesson isn't (or isn't yet) in the loaded courses: never record it as done.
+        if (callModule(window.Learn, "hasLesson", ["", ""]) === null) return;      // courses still loading: wait
+        var n = nextLesson();
+        if (n) { run.lesson = n.href; saveRun(); go(n.href); paint(); } else advance();
+        return;
+      }
+      if (s && !flagged(s.id)) { var f = rec() || (todayState._fifteen = {}); f[s.id] = true; persistDay(key); }
+      advance();
+    }
+    var DOTS = function (list, current) {
+      return '<span class="fifteen-dots" aria-hidden="true">' + list.map(function (s) {
+        return '<i class="' + (s.done() ? "is-done" : s === current ? "is-now" : "") + '"></i>';
+      }).join("") + '</span>';
+    };
+    function paint() {
+      expire();
+      var list = ready();
+      host.hidden = !list.length;
+      if (!list.length) { strip.hidden = true; return; }
+      var doneN = list.filter(function (s) { return s.done(); }).length;
+      var current = run ? STEPS[run.i] : null;
+      if (allDone() && !run) {
+        host.innerHTML = '<div class="fifteen-card is-done' + (justFinished ? " is-fresh" : "") + '" role="status">' +
+          '<span class="fifteen-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.8 3.8 7.2-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+          '<span class="fifteen-text"><strong>Done for today</strong><span>' + list.map(function (s, i) { return i ? s.label.toLowerCase() : s.label; }).join(", ").replace(/, ([^,]*)$/, " and $1") + ': all finished. See you tomorrow.</span></span>' +
+          DOTS(list, null) + '</div>';
+      } else {
+        var sub = run && current
+          ? "Step " + (list.indexOf(current) + 1) + " of " + list.length + " · " + current.label + ". Tap to go back to it."
+          : doneN ? doneN + " of " + list.length + " done. Pick up where you left off."
+          : "Today’s French story, your next lesson, then a psalm. One tap, nothing to choose.";
+        host.innerHTML = '<button type="button" class="fifteen-card fifteen-btn">' +
+          '<span class="fifteen-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.8v10.4l8.2-5.2z" fill="currentColor"/></svg></span>' +
+          '<span class="fifteen-text"><strong>Today’s 15 minutes</strong><span>' + sub + '</span></span>' + DOTS(list, current) + '</button>';
+        host.querySelector(".fifteen-btn").addEventListener("click", function () {
+          if (run && current) go(current.href()); else { run = null; advance(); }
+        });
+      }
+      if (!run || !current) { strip.hidden = true; document.body.classList.remove("has-fifteen"); return; }
+      var isLast = !STEPS.slice(run.i + 1).some(function (s) { return s.ready() && !s.done(); });
+      var stepDone = current.done();
+      strip.innerHTML = '<span class="fifteen-strip-label"><strong>' + (list.indexOf(current) + 1) + ' of ' + list.length + '</strong> · ' + current.label + '</span>' +
+        DOTS(list, current) +
+        '<span class="fifteen-strip-actions">' +
+        (isLast ? '' : '<button type="button" class="btn-ghost" data-ff="skip">Skip</button>') +
+        '<button type="button" class="btn' + (stepDone ? " primary" : "") + '" data-ff="next">' + (isLast ? "Finish" : "Next") + '</button>' +
+        '<button type="button" class="fifteen-x" data-ff="exit" aria-label="Exit today’s 15 minutes" title="Exit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span>';
+      strip.hidden = false;
+      document.body.classList.add("has-fifteen");
+      strip.querySelector('[data-ff="next"]').addEventListener("click", stepNext);
+      var skip = strip.querySelector('[data-ff="skip"]');
+      if (skip) skip.addEventListener("click", advance);
+      strip.querySelector('[data-ff="exit"]').addEventListener("click", exit);
+    }
+    return { paint: paint };
+  })();
+
+  // ---- Learning center (learn.js). Today never waits for courses to load. ----
+  if (window.Learn) {
+    Learn.init({
+      view: views.learn,
+      todayTile: document.getElementById("tile-learn"),
+      getStore: function () { return store; },
+      today: function () { ensureToday(); return key; },
+      account: bootedAs,
+      dayKey: todayKey,
+      persist: persistDay,
+      setTaskDone: setTaskDone,
+      onReady: function () {
+        mountFrenchCourse();
+        if (currentView === "history") renderHistoryTab();
+        if (fifteen) fifteen.paint();
+      }
+    });
+  } else {
+    document.getElementById("tile-learn").style.display = "none";
+    views.learn.innerHTML = '<div class="tile"><p class="note">The learning center couldn’t load. Reload the page to try again.</p></div>';
+  }
+
+  // ---- Feature modules (bible.js, mass.js, deck.js), each optional ----
+  // Mass mounts itself into the Pray tile (see the verse tile above). If a module didn't load, its
+  // screen says so quietly and everything else carries on.
+  function moduleMissing(what) {
+    return '<div class="ln-page narrow"><div class="ln-empty glass"><p><strong>' + what + ' couldn’t load.</strong> Check your connection, then reload.</p></div></div>';
+  }
+  // ---- Midnight: move to the new day at once (ensureToday), then reload for the new day's picks (poem,
+  // verse, story, fact, Mass readings) when that interrupts nothing: on Today or History, nothing being
+  // typed, no puzzle open. Otherwise the reload waits for the next visit to Today or History (route above).
+  function newDayCheck() {
+    if (!ensureToday() && !rolledOver) return false;
+    var a = document.activeElement;
+    var busy = (currentView !== "today" && currentView !== "history") ||
+      (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) ||
+      !!document.querySelector(".xw-sheet:not([hidden]), #tile-crossword.xw-playing");
+    if (busy) return false;
+    location.reload();
+    return true;
+  }
+  (function armMidnight() {
+    var now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+    // Re-armed at least every hour, so a sleeping device or a changed clock can't leave it far out.
+    setTimeout(function () { newDayCheck(); armMidnight(); }, Math.max(500, Math.min(next - now, 3600 * 1000)));
+  })();
+  onNewDay = newDayCheck;
+
+  whenModules(function () {
+    if (window.Bible) {
+      callModule(window.Bible, "init", [{ view: views.bible, today: function () { ensureToday(); return key; }, setTaskDone: setTaskDone }]);
+      var bibleSlot = document.getElementById("tile-bible");
+      if (typeof Bible.mountContinue === "function") { callModule(window.Bible, "mountContinue", [bibleSlot]); bibleSlot.hidden = false; }
+    } else views.bible.innerHTML = moduleMissing("The Bible reader");
+    if (window.Deck) {
+      callModule(window.Deck, "init", [{ setTaskDone: setTaskDone, today: function () { ensureToday(); return key; }, getStore: function () { return store; } }]);
+      var deckSlot = document.querySelector("#tile-french .fr-deck");
+      if (deckSlot && typeof Deck.mountTile === "function") { callModule(window.Deck, "mountTile", [deckSlot]); deckSlot.hidden = false; }
+    } else views.deck.innerHTML = moduleMissing("The word deck");
+    if (currentView) route(true);
+    else if (fifteen) fifteen.paint();
+  });
+  route();
   }
 })();
 </script>

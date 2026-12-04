@@ -1,0 +1,1402 @@
+{
+  "id": "scripture-study",
+  "title": "Scripture in Context",
+  "emoji": "📖",
+  "color": "gold",
+  "tagline": "Whole chapters of the Douay-Rheims Bible, read around your morning verses.",
+  "description": "Four units of reading in the Catholic Bible: what it says of its own books, well-loved verses read in long passages from their chapters, reading with the Church, and a walk through Philippians. Nearly every page is Scripture, copied word for word from the Douay-Rheims Bible (Challoner revision), with a few lines from the Fathers and Catholic commentators in public-domain editions; only the titles, headings and one-line summaries were written by the course builder.",
+  "level": "Beginner",
+  "sources": [
+    {
+      "author": "English College at Douai and Rheims; revised by Bishop Richard Challoner (d. 1781)",
+      "work": "The Holy Bible, Douay-Rheims Version, Challoner Revision, with annotations (Project Gutenberg eBook #1581)",
+      "year": "1582, 1609-1610; revised 1749-1752",
+      "url": "https://gutenberg.pglaf.org/1/5/8/1581/1581-0.txt"
+    },
+    {
+      "author": "St Jerome; tr. W. H. Fremantle",
+      "work": "Letters XXII, LIII and CVII; Preface to the Four Gospels (Nicene and Post-Nicene Fathers, Series 2, vol. 6)",
+      "year": "1892 (CCEL print basis)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf206/cache/npnf206.txt"
+    },
+    {
+      "author": "St Augustine; tr. J. G. Pilkington",
+      "work": "Confessions, Book IX (Nicene and Post-Nicene Fathers, Series 1, vol. 1)",
+      "year": "1886 (CCEL print basis)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf101/cache/npnf101.txt"
+    },
+    {
+      "author": "St John Chrysostom; tr. J. B. Morris and W. H. Simcox, rev. George B. Stevens",
+      "work": "Homilies on Romans, Homily XV (Nicene and Post-Nicene Fathers, Series 1, vol. 11)",
+      "year": "undated (CCEL print basis: Edinburgh, T&T Clark)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf111/cache/npnf111.txt"
+    },
+    {
+      "author": "St John Chrysostom; tr. W. C. Cotton",
+      "work": "Homilies on Philippians: Introductory Discourse and Homilies II, VI, XII (Nicene and Post-Nicene Fathers, Series 1, vol. 13)",
+      "year": "undated (CCEL print basis: Edinburgh, T&T Clark)",
+      "url": "https://ccel.org/ccel/s/schaff/npnf113/cache/npnf113.txt"
+    },
+    {
+      "author": "George J. Reid (d. 1937)",
+      "work": "Canon of the Holy Scriptures, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Canon_of_the_Holy_Scriptures&action=render"
+    },
+    {
+      "author": "Louis Saltet (d. 1952)",
+      "work": "St. Jerome, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/St._Jerome&action=render"
+    },
+    {
+      "author": "Bernard Ward (d. 1920)",
+      "work": "Douay Bible, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Douay_Bible&action=render"
+    },
+    {
+      "author": "Michael Faulhaber (d. 1952)",
+      "work": "Jeremias, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Jeremias_%28the_Prophet%29&action=render"
+    },
+    {
+      "author": "Charles L. Souvay (d. 1939)",
+      "work": "Isaias, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Isaias&action=render"
+    },
+    {
+      "author": "Walter Drum (d. 1921)",
+      "work": "Psalms, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Psalms&action=render"
+    },
+    {
+      "author": "Walter Drum (d. 1921)",
+      "work": "Parallelism, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Parallelism&action=render"
+    },
+    {
+      "author": "William Barry (d. 1930)",
+      "work": "Parables, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Parables&action=render"
+    },
+    {
+      "author": "August Merk (d. 1945)",
+      "work": "Epistle to the Romans, Catholic Encyclopedia",
+      "year": "1913",
+      "url": "https://en.wikisource.org/w/index.php?title=Catholic_Encyclopedia_%281913%29/Epistle_to_the_Romans&action=render"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "The shape of the Catholic Bible",
+      "summary": "What the Bible says of its own books, how its story begins and ends, and how it came to us in Latin and then English.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "The books of the Bible",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Scripture on its own books: Moses writes the law, Esdras reads it to the people, Nehemias gathers a library; with the Council of Trent's list.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Moses writes the law"
+            },
+            {
+              "type": "quote",
+              "text": "And Moses wrote this law, and delivered it to the priests the sons of Levi, who carried the ark of the covenant of the Lord, and to all the ancients of Israel.\nAnd he commanded them, saying: After seven years, in the year of remission, in the feast of tabernacles,\nWhen all Israel come together, to appear in the sight of the Lord thy God in the place which the Lord shall choose, thou shalt read the words of this law before all Israel, in their hearing.\nAnd the people being all assembled together, both men and women, children and strangers, that are within thy gates: that hearing they may learn, and fear the Lord your God, and keep, and fulfil all the words of this law:\nThat their children also, who now are ignorant, may hear, and fear the Lord their God, all the days that they live in the land whither you are going over the Jordan to possess it.\n[...]\nTherefore after Moses had wrote the words of this law in a volume, and finished it:\nHe commanded the Levites, who carried the ark of the covenant of the Lord, saying:\nTake this book, and put it in the side of the ark of the covenant of the Lord your God: that it may be there for a testimony against thee.",
+              "cite": "Deuteronomy 31:9-13, 24-26 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Esdras reads the law to the people"
+            },
+            {
+              "type": "quote",
+              "text": "And the seventh month came: and the children of Israel were in their cities. And all the people were gathered together as one man to the street which is before the water gate, and they spoke to Esdras the scribe, to bring the book of the law of Moses, which the Lord had commanded to Israel.\nThen Esdras the priest brought the law before the multitude of men and women, and all those that could understand, in the first day of the seventh month.\nAnd he read it plainly in the street that was before the water gate, from the morning until midday, before the men, and the women, and all those that could understand: and the ears of all the people were attentive to the book.\nAnd Esdras the scribe stood upon a step of wood, which he had made to speak upon, and there stood by him Mathathias, and Semeia, and Ania, and Uria, and Helcia, and Maasia, on his right hand: and on the left, Phadaia, Misael, and Melchia, and Hasum, and Hasbadana, Zacharia and Mosollam.\nAnd Esdras opened the book before all the people: for he was above all the people: and when he had opened it, all the people stood.\nAnd Esdras blessed the Lord the great God: and all the people answered, Amen, amen: lifting up their hands: and they bowed down, and adored God with their faces to the ground.\nNow Josue, and Bani, and Serebia, Jamin, Accub, Sephtai, Odia, Maasia, Celtia, Azarias, Jozabed, Hanan, Phalaia, the Levites, made silence among the people to hear the law: and the people stood in their place.\nAnd they read in the book of the law of God distinctly and plainly to be understood: and they understood when it was read.\nAnd Nehemias (he is Athersatha) and Esdras the priest and scribe, and the Levites who interpreted to all the people, said: This is a holy day to the Lord our God: do not mourn, nor weep: for all the people wept, when they heard the words of the law.\nAnd he said to them: Go, eat fat meats, and drink sweet wine, and send portions to them that have not prepared for themselves: because it is the holy day of the Lord, and be not sad: for the joy of the Lord is our strength.\nAnd the Levites stilled all the people, saying: Hold your peace, for the day is holy, and be not sorrowful.\nSo all the people went to eat and drink, and to send portions, and to make great mirth: because they understood the words that he had taught them.",
+              "cite": "2 Esdras 8:1-12 (Douay-Rheims; the book is called Nehemiah in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Nehemias gathers the books"
+            },
+            {
+              "type": "quote",
+              "text": "And these same things were set down in the memoirs, and commentaries of Nehemias: and how he made a library, and gathered together out of the countries, the books both of the prophets, and of David, and the epistles of the kings, and concerning the holy gifts.\nAnd in like manner Judas also gathered together all such things as were lost by the war we had, and they are in our possession.\nWherefore, if you want these things, send some that may fetch them to you.",
+              "cite": "2 Machabees 2:13-15 (Douay-Rheims; 2 Maccabees in modern Catholic Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Luke 24:44-45"
+            },
+            {
+              "type": "quote",
+              "text": "And he said to them: These are the words which I spoke to you while I was yet with you, that all things must needs be fulfilled which are written in the law of Moses and in the prophets and in the psalms, concerning me.\nThen he opened their understanding, that they might understand the scriptures.",
+              "cite": "Luke 24:44-45 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "2 Timothy 3:14-17"
+            },
+            {
+              "type": "quote",
+              "text": "But continue thou in those things which thou hast learned and which have been committed to thee, knowing of whom thou hast learned them:\nAnd because from thy infancy thou hast known the holy scriptures which can instruct thee to salvation by the faith which is in Christ Jesus.\nAll scripture, inspired of God, is profitable to teach, to reprove, to correct, to instruct in justice:\nThat the man of God may be perfect, furnished to every good work.",
+              "cite": "2 Timothy 3:14-17 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "John 20:30-31"
+            },
+            {
+              "type": "quote",
+              "text": "Many other signs also did Jesus in the sight of his disciples, which are not written in this book.\nBut these are written, that you may believe that Jesus is the Christ, the Son of God: and that believing, you may have life in his name.",
+              "cite": "John 20:30-31 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "The Council of Trent's list"
+            },
+            {
+              "type": "quote",
+              "text": "The most explicit definition of the Catholic Canon is that given by the Council of Trent, Session IV, 1546. For the O. T. its catalogue reads as follows: \"The five books of Moses (Genesis, Exodus, Leviticus, Numbers, Deuteronomy), Josue, Judges, Ruth, the four books of Kings, two of Paralipomenon, the first and second of Esdras (which latter is called Nehemias), Tobias, Judith, Esther, Job, the Davidic Psalter (in number one hundred and fifty Psalms), Proverbs, Ecclesiastes, the Canticle of Canticles, Wisdom, Ecclesiasticus, Isaias, Jeremias, with Baruch, Ezechiel, Daniel, the twelve minor Prophets (Osee, Joel, Amos, Abdias, Jonas, Micheas, Nahum, Habacuc, Sophonias, Aggeus, Zacharias, Malachias), two books of Machabees, the first and second\". The order of books copies that of the Council of Florence, 1442, and in its general plan is that of the Septuagint. The divergence of titles from those found in the Protestant versions is due to the fact that the official Latin Vulgate retained the forms of the Septuagint.\n[...]\nThe Catholic N. T., as defined by the Council of Trent, does not differ, as regards the books contained, from that of all Christian bodies at present.",
+              "cite": "George J. Reid, “Canon of the Holy Scriptures”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "And they read in the book of the law of God distinctly and plainly to be understood: and they understood when it was read.",
+            "Then he opened their understanding, that they might understand the scriptures.",
+            "But these are written, that you may believe that Jesus is the Christ, the Son of God: and that believing, you may have life in his name."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u1-l2",
+          "title": "From Genesis to the Apocalypse",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The first page of the Bible, the six days and the seventh, and the last chapters of the Apocalypse.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The creation"
+            },
+            {
+              "type": "quote",
+              "text": "In the beginning God created heaven, and earth.\nAnd the earth was void and empty, and darkness was upon the face of the deep; and the spirit of God moved over the waters.\nAnd God said: Be light made. And light was made.\nAnd God saw the light that it was good; and he divided the light from the darkness.\nAnd he called the light Day, and the darkness Night; and there was evening and morning one day.\nAnd God said: Let there be a firmament made amidst the waters: and let it divide the waters from the waters.\nAnd God made a firmament, and divided the waters that were under the firmament, from those that were above the firmament, and it was so.\nAnd God called the firmament, Heaven; and the evening and morning were the second day.\nGod also said; Let the waters that are under the heaven, be gathered together into one place: and let the dry land appear. And it was so done.\nAnd God called the dry land, Earth; and the gathering together of the waters, he called Seas. And God saw that it was good.\nAnd he said: let the earth bring forth green herb, and such as may seed, and the fruit tree yielding fruit after its kind, which may have seed in itself upon the earth. And it was so done.\nAnd the earth brought forth the green herb, and such as yieldeth seed according to its kind, and the tree that beareth fruit, having seed each one according to its kind. And God saw that it was good.\nAnd the evening and the morning were the third day.\nAnd God said: Let there be lights made in the firmament of heaven, to divide the day and the night, and let them be for signs, and for seasons, and for days and years:\nTo shine in the firmament of heaven, and to give light upon the earth, and it was so done.\nAnd God made two great lights: a greater light to rule the day; and a lesser light to rule the night: and the stars.\nAnd he set them in the firmament of heaven to shine upon the earth.\nAnd to rule the day and the night, and to divide the light and the darkness. And God saw that it was good.\nAnd the evening and morning were the fourth day.\nGod also said: let the waters bring forth the creeping creature having life, and the fowl that may fly over the earth under the firmament of heaven.\nAnd God created the great whales, and every living and moving creature, which the waters brought forth, according to their kinds, and every winged fowl according to its kind. And God saw that it was good.\nAnd he blessed them, saying: Increase and multiply, and fill the waters of the sea: and let the birds be multiplied upon the earth.\nAnd the evening and morning were the fifth day.\nAnd God said: Let the earth bring forth the living creature in its kind, cattle and creeping things, and beasts of the earth, according to their kinds. And it was so done.\nAnd God made the beasts of the earth according to their kinds, and cattle, and every thing that creepeth on the earth after its kind. And God saw that it was good.\nAnd he said: Let us make man to our image and likeness: and let him have dominion over the fishes of the sea, and the fowls of the air, and the beasts, and the whole earth, and every creeping creature that moveth upon the earth.\nAnd God created man to his own image: to the image of God he created him: male and female he created them.\nAnd God blessed them, saying: Increase and multiply, and fill the earth, and subdue it, and rule over the fishes of the sea, and the fowls of the air, and all living creatures that move upon the earth.\nAnd God said: Behold I have given you every herb bearing seed upon the earth, and all trees that have in themselves seed of their own kind, to be your meat:\nAnd to all beasts of the earth, and to every fowl of the air, and to all that move upon the earth, and wherein there is life, that they may have to feed upon. And it was so done.\nAnd God saw all the things that he had made, and they were very good. And the evening and morning were the sixth day.\nSo the heavens and the earth were finished, and all the furniture of them.\nAnd on the seventh day God ended his work which he had made: and he rested on the seventh day from all his work which he had done.\nAnd he blessed the seventh day, and sanctified it: because in it he had rested from all his work which God created and made.",
+              "cite": "Genesis 1:1-2:3 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Apocalypse 21"
+            },
+            {
+              "type": "quote",
+              "text": "And I saw a new heaven and a new earth. For the first heaven and the first earth was gone: and the sea is now no more.\nAnd I, John, saw the holy city, the new Jerusalem, coming down out of heaven from God, prepared as a bride adorned for her husband.\nAnd I heard a great voice from the throne, saying: Behold the tabernacle of God with men: and he will dwell with them. And they shall be his people: and God himself with them shall be their God.\nAnd God shall wipe away all tears from their eyes: and death shall be no more. Nor mourning, nor crying, nor sorrow shall be any more, for the former things are passed away.\nAnd he that sat on the throne, said: Behold, I make all things new. And he said to me: Write. For these words are most faithful and true.\nAnd he said to me: It is done. I am Alpha and Omega: the Beginning and the End. To him that thirsteth, I will give of the fountain of the water of life, freely.\nHe that shall overcome shall possess these things. And I will be his God: and he shall be my son.",
+              "cite": "Apocalypse 21:1-7 (Douay-Rheims; Revelation 21:1-7 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "The last verses of the Bible"
+            },
+            {
+              "type": "quote",
+              "text": "He that giveth testimony of these things, saith: Surely, I come quickly: Amen. Come, Lord Jesus.\nThe grace of our Lord Jesus Christ be with you all. Amen.",
+              "cite": "Apocalypse 22:20-21 (Douay-Rheims; Revelation 22:20-21 in most modern Bibles)"
+            }
+          ],
+          "takeaways": [
+            "In the beginning God created heaven, and earth.",
+            "And God saw all the things that he had made, and they were very good.",
+            "And he that sat on the throne, said: Behold, I make all things new."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u1-l3",
+          "title": "St Jerome and the Latin Bible",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "A translator's prologue inside the Bible itself, the tongues of Pentecost and a title in Hebrew, Greek and Latin; with St Jerome's preface to Pope Damasus.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The prologue to Ecclesiasticus"
+            },
+            {
+              "type": "quote",
+              "text": "The knowledge of many and great things hath been shewn us by the law, and the prophets, and others that have followed them: for which things Israel is to be commended for doctrine and wisdom, because not only they that speak must needs be skilful, but strangers also, both speaking and writing, may by their means become most learned. My grandfather Jesus, after he had much given himself to a diligent reading of the law, and the prophets, and other books, that were delivered to us from our fathers, had a mind also to write something himself, pertaining to doctrine and wisdom; that such as are desirous to learn, and are made knowing in these things, may be more and more attentive in mind, and be strengthened to live according to the law. I entreat you therefore to come with benevolence, and to read with attention, and to pardon us for those things wherein we may seem, while we follow the image of wisdom, to come short in the composition of words; for the Hebrew words have not the same force in them when translated into another tongue. And not only these, but the law also itself, and the prophets, and the rest of the books, have no small difference, when they are spoken in their own language. For in the eight and thirtieth year coming into Egypt, when Ptolemy Evergetes was king, and continuing there a long time, I found there books left, of no small nor contemptible learning. Therefore I thought it good, and necessary for me to bestow some diligence and labour to interpret this book; and with much watching and study in some space of time, I brought the book to an end, and set it forth for the service of them that are willing to apply their mind, and to learn how they ought to conduct themselves, who purpose to lead their life according to the law of the Lord.",
+              "cite": "Ecclesiasticus, the Prologue (Douay-Rheims; the book is called Sirach in modern Catholic Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Pentecost"
+            },
+            {
+              "type": "quote",
+              "text": "And when the days of the Pentecost were accomplished, they were all together in one place:\nAnd suddenly there came a sound from heaven, as of a mighty wind coming: and it filled the whole house where they were sitting.\nAnd there appeared to them parted tongues, as it were of fire: and it sat upon every one of them.\nAnd they were all filled with the Holy Ghost: and they began to speak with divers tongues, according as the Holy Ghost gave them to speak.\nNow there were dwelling at Jerusalem, Jews, devout men, out of every nation under heaven.\nAnd when this was noised abroad, the multitude came together, and were confounded in mind, because that every man heard them speak in his own tongue.\nAnd they were all amazed, and wondered, saying: Behold, are not all these that speak Galileans?\nAnd how have we heard, every man our own tongue wherein we were born?\nParthians and Medes and Elamites and inhabitants of Mesopotamia, Judea, and Cappadocia, Pontus and Asia,\nPhrygia and Pamphylia, Egypt and the parts of Libya about Cyrene, and strangers of Rome,\nJews also, and proselytes, Cretes, and Arabians: we have heard them speak in our own tongues the wonderful works of God.\nAnd they were all astonished, and wondered, saying one to another: What meaneth this?\nBut others mocking, said: These men are full of new wine.",
+              "cite": "Acts 2:1-13 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "The title on the cross"
+            },
+            {
+              "type": "quote",
+              "text": "And Pilate wrote a title also: and he put it upon the cross. And the writing was: JESUS OF NAZARETH, THE KING OF THE JEWS.\nThis title therefore many of the Jews did read: because the place where Jesus was crucified was nigh to the city. And it was written in Hebrew, in Greek, and in Latin.\nThen the chief priests of the Jews said to Pilate: Write not: The King of the Jews. But that he said: I am the King of the Jews.\nPilate answered: What I have written, I have written.",
+              "cite": "John 19:19-22 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "1 Corinthians 14"
+            },
+            {
+              "type": "quote",
+              "text": "But now, brethren, if I come to you speaking with tongues, what shall I profit you, unless I speak to you either in revelation or in knowledge or in prophecy or in doctrine?\nEven things without life that give sound, whether pipe or harp, except they give a distinction of sounds, how shall it be known what is piped or harped?\nFor if the trumpet give an uncertain sound, who shall prepare himself to the battle?\nSo likewise you, except you utter by the tongue plain speech, how shall it be known what is said? For you shall be speaking into the air.\nThere are, for example, so many kinds of tongues in this world: and none is without voice.\nIf then I know not the power of the voice, I shall be to him to whom I speak a barbarian: and he that speaketh a barbarian to me.",
+              "cite": "1 Corinthians 14:6-11 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "St Jerome"
+            },
+            {
+              "type": "quote",
+              "text": "Born at Stridon, a town on the confines of Dalmatia and Pannonia, about the year 340-2; died at Bethlehem, 30 September, 420.\n[...]\nBetween 390 and 405, St. Jerome gave all his attention to the translation of the Old Testament according to the Hebrew, but this work alternated with many others.",
+              "cite": "Louis Saltet, “St. Jerome”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "St Jerome to Pope Damasus"
+            },
+            {
+              "type": "quote",
+              "text": "You urge me to revise the old Latin version, and, as it were, to sit in judgment on the copies of the Scriptures which are now scattered throughout the whole world; and, inasmuch as they differ from one another, you would have me decide which of them agree with the Greek original.\n[...]\nI therefore promise in this short Preface the four Gospels only, which are to be taken in the following order, Matthew, Mark, Luke, John, as they have been revised by a comparison of the Greek manuscripts. Only early ones have been used. But to avoid any great divergences from the Latin which we are accustomed to read, I have used my pen with some restraint, and while I have corrected only such passages as seemed to convey a different meaning, I have allowed the rest to remain as they are.",
+              "cite": "St Jerome, Preface to the Four Gospels, addressed to Pope Damasus, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            }
+          ],
+          "takeaways": [
+            "Jews also, and proselytes, Cretes, and Arabians: we have heard them speak in our own tongues the wonderful works of God.",
+            "And it was written in Hebrew, in Greek, and in Latin.",
+            "Between 390 and 405, St. Jerome gave all his attention to the translation of the Old Testament according to the Hebrew, but this work alternated with many others."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u1-l4",
+          "title": "A walk through the Old Testament",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The praise of the fathers in Ecclesiasticus 44 and 49, and Hebrews 11 on the faith of Abel, Noe, Abraham and the prophets; with one request from St Jerome.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Ecclesiasticus 44"
+            },
+            {
+              "type": "quote",
+              "text": "Let us now praise men of renown and our fathers in their generation.\nThe Lord hath wrought great glory through his magnificence from the beginning.\nSuch as have borne rule in their dominions, men of great power, and endued with their wisdom, shewing forth in the prophets the dignity of prophets,\nAnd ruling over the present people, and by the strength of wisdom instructing the people in most holy words.\nSuch as by their skill sought out musical tunes, and published canticles of the scriptures.\nRich men in virtue, studying beautifulness: living at peace in their houses.\nAll these have gained glory in their generations, and were praised in their days.\nThey that were born of them have left a name behind them, that their praises might be related:\nAnd there are some, of whom there is no memorial: who are perished, as if they had never been: and are become as if they had never been born, and their children with them.\nBut these were men of mercy, whose godly deeds have not failed:\nGood things continue with their seed,\nTheir posterity are a holy inheritance, and their seed hath stood in the covenants.\nAnd their children for their sakes remain for ever: their seed and their glory shall not be forsaken.\nTheir bodies are buried in peace, and their name liveth unto generation and generation.\nLet the people shew forth their wisdom, and the church declare their praise.",
+              "cite": "Ecclesiasticus 44:1-15 (Douay-Rheims; the book is called Sirach in modern Catholic Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Ecclesiasticus 49"
+            },
+            {
+              "type": "quote",
+              "text": "The memory of Josias is like the composition of a sweet smell made by the art of a perfumer:\nHis remembrance shall be sweet as honey in every mouth, and as music at a banquet of wine.\nHe was directed by God unto the repentance of the nation, and he took away the abominations of wickedness.\nAnd he directed his heart towards the Lord, and in the days of sinners he strengthened godliness.\nExcept David, and Ezechias and Josias, all committed sin.\nFor the kings of Juda forsook the law of the most High, and despised the fear of God.\nSo they gave their kingdom to others, and their glory to a strange nation,\nThey burnt the chosen city of holiness, and made the streets thereof desolate according to the prediction of Jeremias.\nFor they treated him evil, who was consecrated a prophet from his mother’s womb, to overthrow, and pluck up, and destroy, and to build again, and renew.\nIt was Ezechiel that saw the glorious vision, which was shewn him upon the chariot of cherubims.\nFor he made mention of the enemies under the figure of rain, and of doing good to them that shewed right ways.\nAnd may the bones of the twelve prophets spring up out of their place: for they strengthened Jacob, and redeemed themselves by strong faith.\nHow shall we magnify Zorobabel? for he was as a signet on the right hand;\nIn like manner Jesus the son of Josedec who in their days built the house, and set up a holy temple to the Lord, prepared for everlasting glory.\nAnd let Nehemias be a long time remembered, who raised up for us our walls that were cast down, and set up the gates and the bars, who rebuilt our houses.",
+              "cite": "Ecclesiasticus 49:1-15 (Douay-Rheims; the book is called Sirach in modern Catholic Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Hebrews 11"
+            },
+            {
+              "type": "quote",
+              "text": "Now, faith is the substance of things to be hoped for, the evidence of things that appear not.\nFor by this the ancients obtained a testimony.\nBy faith we understand that the world was framed by the word of God: that from invisible things visible things might be made.\nBy faith Abel offered to God a sacrifice exceeding that of Cain, by which he obtained a testimony that he was just, God giving testimony to his gifts. And by it he being dead yet speaketh.\nBy faith Henoch was translated that he should not see death: and he was not found because God had translated him. For before his translation he had testimony that he pleased God.\nBut without faith it is impossible to please God. For he that cometh to God must believe that he is: and is a rewarder to them that seek him.\nBy faith Noe, having received an answer concerning those things which as yet were not seen, moved with fear, framed the ark for the saving of his house: by the which he condemned the world and was instituted heir of the justice which is by faith.\nBy faith he that is called Abraham obeyed to go out into a place which he was to receive for an inheritance. And he went out, not knowing whither he went.\nBy faith he abode in the land of promise, as in a strange country, dwelling in cottages, with Isaac and Jacob, the co-heirs of the same promise.\nFor he looked for a city that hath foundations: whose builder and maker is God.\n[...]\nAnd what shall I yet say? For the time would fail me to tell of Gedeon, Barac, Samson, Jephthe, David, Samuel, and the prophets:\nWho by faith conquered kingdoms, wrought justice, obtained promises, stopped the mouths of lions,\nQuenched the violence of fire, escaped the edge of the sword, recovered strength from weakness, became valiant in battle, put to flight the armies of foreigners.\nWomen received their dead raised to life again. But others were racked, not accepting deliverance, that they might find a better resurrection.\nAnd others had trial of mockeries and stripes: moreover also of bands and prisons.\nThey were stoned, they were cut asunder, they were tempted, they were put to death by the sword, they wandered about in sheepskins, in goatskins, being in want, distressed, afflicted:\nOf whom the world was not worthy: wandering in deserts, in mountains and in dens and in caves of the earth.\nAnd all these, being approved by the testimony of faith, received not the promise:\nGod providing some better thing for us, that they should not be perfected without us.",
+              "cite": "Hebrews 11:1-10, 32-40 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "St Jerome's request"
+            },
+            {
+              "type": "quote",
+              "text": "I beg of you, my dear brother, to live among these books, to meditate upon them, to know nothing else, to seek nothing else. Does not such a life seem to you a foretaste of heaven here on earth?",
+              "cite": "St Jerome, Letter LIII, to Paulinus, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            }
+          ],
+          "takeaways": [
+            "Let us now praise men of renown and our fathers in their generation.",
+            "Now, faith is the substance of things to be hoped for, the evidence of things that appear not.",
+            "I beg of you, my dear brother, to live among these books, to meditate upon them, to know nothing else, to seek nothing else."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u1-l5",
+          "title": "The book written twice, and the Douay-Rheims",
+          "kind": "deep",
+          "minutes": 13,
+          "hook": "Jeremias 36, where a king burns the prophet's book and it is written again; Baruch reading his book to the exiles in Babylon; and the Catholic Encyclopedia's short account of the Douay-Rheims.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Jeremias 36: the book is written"
+            },
+            {
+              "type": "quote",
+              "text": "And it came to pass in the fourth year of Joakim the son of Josias king of Juda, that this word came to Jeremias by the Lord, saying:\nTake thee a roll of a book, and thou shalt write in it all the words that I have spoken to thee against Israel and Juda, and against all the nations from the day that I spoke to thee, from the days of Josias even to this day.\nIf so be, when the house of Juda shall hear all the evils that I purpose to do unto them, that they may return every man from his wicked way: and I will forgive their iniquity, and their sin.\nSo Jeremias called Baruch the son of Nerias: and Baruch wrote from the mouth of Jeremias all the words of the Lord, which he spoke to him, upon the roll of a book.\nAnd Jeremias commanded Baruch, saying: I am shut up, and cannot go into the house of the Lord.\nGo thou in therefore, and read out of the volume, which thou hast written from my mouth, the words of the Lord, in the hearing of all the people in the house of the Lord on the fasting day: and also thou shalt read them in the hearing of all Juda that come out of their cities:\nIf so be they may present their supplication before the Lord, and may return every one from his wicked way: for great is the wrath and indignation which the Lord hath pronounced against this people.\nAnd Baruch the son of Nerias did according to all that Jeremias the prophet had commanded him, reading out of the volume the words of the Lord in the house of the Lord.\nAnd it came to pass in the fifth year of Joakim the son of Josias king of Juda, in the ninth month, that they proclaimed a fast before the Lord to all the people in Jerusalem, and to all the people that were come together out of the cities of Juda to Jerusalem.\nAnd Baruch read out of the volume the words of Jeremias in the house of the Lord, in the treasury of Gamarias the son of Saphan the scribe, in the upper court, in the entry of the new gate of the house of the Lord, in the hearing of all the people.\nAnd when Micheas the son of Gamarias the son of Saphan had heard out of the book all the words of the Lord,\nHe went down into the king’s house to the secretary’s chamber: and behold all the princes sat there, Elisama the scribe, and Dalaias the son of Semeias, and Elnathan the son of Achobor, and Gamarias the son of Saphan, and Sedecias the son of Hananias, and all the princes.\nAnd Micheas told them all the words that he had heard when Baruch read out of the volume in the hearing of the people.\nTherefore all the princes sent Judi the son of Nathanias, the son of Selemias, the son of Chusi, to Baruch, saying: Take in thy hand the volume in which thou hast read in the hearing of the people, and come. So Baruch the son of Nerias took the volume in his hand, and came to them.\nAnd they said to him: Sit down and read these things in our hearing. And Baruch read in their hearing.\nAnd when they had heard all the words, they looked upon one another with astonishment, and they said to Baruch: We must tell the king all these words.\nAnd they asked him, saying: Tell us how didst thou write all these words from his mouth.\nAnd Baruch said to them: With his mouth he pronounced all these words as if he were reading to me: and I wrote in a volume with ink.\nAnd the princes said to Baruch: Go, and hide thee, both thou and Jeremias, and let no man know where you are.",
+              "cite": "Jeremias 36:1-19 (Douay-Rheims; Jeremiah 36:1-19 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Jeremias 36: the king burns the book"
+            },
+            {
+              "type": "quote",
+              "text": "And they went in to the king into the court: but they laid up the volume in the chamber of Elisama the scribe: and they told all the words in the hearing of the king.\nAnd the king sent Judi that he should take the volume: who bringing it out of the chamber of Elisama the scribe, read it in the hearing of the king, and of all the princes that stood about the king.\nNow the king sat in the winter house, in the ninth month: and there was a hearth before him full of burning coals.\nAnd when Judi had read three or four pages, he cut it with the penknife, and he cast it into the fire, that was upon the hearth, till all the volume was consumed with the fire that was on the hearth.\nAnd the king and all his servants that heard all these words were not afraid, nor did they rend their garments.\nBut yet Elnathan, and Dalaias, and Gamarias spoke to the king, not to burn the book: and he heard them not.\nAnd the king commanded Jeremiel the son of Amelech, and Saraias the son of Ezriel, and Selemias the son of Abdeel, to take up Baruch the scribe, and Jeremias the prophet: but the Lord hid them.\nAnd the word of the Lord came to Jeremias the prophet, after that the king had burnt the volume, and the words that Baruch had written from the mouth of Jeremias, saying:\nTake thee again another volume: and write in it all the former words that were in the first volume which Joakim the king of Juda hath burnt.\nAnd thou shalt say to Joakim the king of Juda: Thus saith the Lord: Thou hast burnt that volume, saying: Why hast thou written therein, and said: The king of Babylon shall come speedily, and shall lay waste this land: and shall cause to cease from thence man and beast?\nTherefore thus saith the Lord against Joakim the king of Juda: He shall have none to sit upon the throne of David: and his dead body shall be cast out to the heat by day, and to the frost by night.\nAnd I will punish him, and his seed and his servants, for their iniquities, and I will bring upon them, and upon the inhabitants of Jerusalem, and upon the men of Juda all the evil that I have pronounced against them, but they have not heard.\nAnd Jeremias took another volume, and gave it to Baruch the son of Nerias the scribe: who wrote in it from the mouth of Jeremias all the words of the book which Joakim the king of Juda had burnt with fire: and there were added besides many more words than had been before.",
+              "cite": "Jeremias 36:20-32 (Douay-Rheims; Jeremiah 36:20-32 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Baruch in Babylon"
+            },
+            {
+              "type": "quote",
+              "text": "And these are the words of the book, which Baruch the son of Nerias, the son of Maasias, the son of Sedecias, the son of Sedei, the son of Helcias, wrote in Babylonia.\nIn the fifth year, in the seventh day of the month, at the time that the Chaldeans took Jerusalem, and burnt it with fire.\nAnd Baruch read the words of this book in the hearing of Jechonias the son of Joakim king of Juda, and in the hearing of all the people that came to hear the book.\nAnd in the hearing of the nobles, the sons of the kings, and in the hearing of the ancients, and in the hearing of the people, from the least even to the greatest of them that dwelt in Babylonia, by the river Sedi.\nAnd when they heard it they wept, and fasted, and prayed before the Lord.\nAnd they made a collection of money according to every man’s power.\nAnd they sent it to Jerusalem to Joakim the priest, the son of Helcias, the son of Salom, and to the priests, and to all the people, that were found with him in Jerusalem:\nAt the time when he received the vessels of the temple of the Lord, which had been taken away out of the temple, to return them into the land of Juda the tenth day of the month Sivan, the silver vessels, which Sedecias the son of Josias king of Juda had made,\nAfter that Nabuchodonosor the king of Babylon had carried away Jechonias, and the princes, and all the powerful men, and the people of the land from Jerusalem, and brought them bound to Babylon.\nAnd they said: Behold we have sent you money, buy with it holocausts, and frankincense, and make meat offerings, and offerings for sin at the altar of the Lord our God:\nAnd pray ye for the life of Nabuchodonosor the king of Babylon, and for the life of Balthasar his son, that their days may be upon earth as the days of heaven:\nAnd that the Lord may give us strength, and enlighten our eyes, that we may live under the shadow of Nabuchodonosor the king of Babylon, and under the shadow of Balthasar his son, and may serve them many days, and may find favour in their sight.\nAnd pray ye for us to the Lord our God: for we have sinned against the Lord our God, and his wrath is not turned away from us even to this day.\nAnd read ye this book, which we have sent to you to be read in the temple of the Lord, on feasts, and proper days.",
+              "cite": "Baruch 1:1-14 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 136"
+            },
+            {
+              "type": "quote",
+              "text": "A psalm of David, for Jeremias.\nUpon the rivers of Babylon, there we sat and wept: when we remembered Sion:\nOn the willows in the midst thereof we hung up our instruments.\nFor there they that led us into captivity required of us the words of songs. And they that carried us away, said: Sing ye to us a hymn of the songs of Sion.\nHow shall we sing the song of the Lord in a strange land?\nIf I forget thee, O Jerusalem, let my right hand be forgotten.\nLet my tongue cleave to my jaws, if I do not remember thee: If I make not Jerusalem the beginning of my joy.\nRemember, O Lord, the children of Edom, in the day of Jerusalem: Who say: Rase it, rase it, even to the foundation thereof.\nO daughter of Babylon, miserable: blessed shall he be who shall repay thee thy payment which thou hast paid us.\nBlessed be he that shall take and dash thy little ones against the rock.",
+              "cite": "Psalm 136 (Douay-Rheims; Psalm 137 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Baruch 3 and 4"
+            },
+            {
+              "type": "quote",
+              "text": "Hear, O Israel, the commandments of life: give ear, that thou mayst learn wisdom.\nHow happeneth it, O Israel, that thou art in thy enemies’ land?\nThou art grown old in a strange country, thou art defiled with the dead: thou art counted with them that go down into hell.\nThou hast forsaken the fountain of wisdom:\nFor if thou hadst walked in the way of God, thou hadst surely dwelt in peace for ever.\nLearn where is wisdom, where is strength, where is understanding: that thou mayst know also where is length of days and life, where is the light of the eyes, and peace.\nWho hath found out her place? and who hath gone in to her treasures?\nWhere are the princes of the nations, and they that rule over the beasts that are upon the earth?\nThat take their diversion with the birds of the air.\nThat hoard up silver and gold, wherein men trust, and there is no end of their getting? who work in silver and are solicitous, and their works are unsearchable.\nThey are cut off, and are gone down to hell, and others are risen up in their place.\nYoung men have seen the light, and dwelt upon the earth: but the way of knowledge they have not known,\nNor have they understood the paths thereof, neither have their children received it, it is far from their face.\nIt hath not been heard of in the land of Chanaan, neither hath it been seen in Theman.\nThe children of Agar also, that search after the wisdom that is of the earth, the merchants of Merrha, and of Theman, and the tellers of fables, and searchers of prudence and understanding: but the way of wisdom they have not known, neither have they remembered her paths.\nO Israel, how great is the house of God, and how vast is the place of his possession!\nIt is great, and hath no end: it is high and immense.\nThere were the giants, those renowned men that were from the beginning, of great stature, expert in war.\nThe Lord chose not them, neither did they find the way of knowledge: therefore did they perish.\nAnd because they had not wisdom, they perished through their folly.\nWho hath gone up into heaven, and taken her, and brought her down from the clouds?\nWho hath passed over the sea, and found her, and brought her preferably to chosen gold?\nThere is none that is able to know her ways, nor that can search out her paths:\nBut he that knoweth all things, knoweth her, and hath found her out with his understanding: he that prepared the earth for evermore, and filled it with cattle and fourfooted beasts:\nHe that sendeth forth the light, and it goeth: and hath called it, and it obeyeth him with trembling.\nAnd the stars have given light in their watches, and rejoiced:\nThey were called, and they said: Here we are: and with cheerfulness they have shined forth to him that made them.\nThis is our God, and there shall no other be accounted of in comparison of him.\nHe found out all the way of knowledge, and gave it to Jacob his servant, and to Israel his beloved.\nAfterwards he was seen upon earth, and conversed with men.\nThis is the book of the commandments of God, and the law, that is for ever: all they that keep it, shall come to life: but they that have forsaken it, to death.\nReturn, O Jacob, and take hold of it, walk in the way by its brightness, in the presence of the light thereof.\nGive not thy honour to another, nor thy dignity to a strange nation.\nWe are happy, O Israel: because the things that are pleasing to God, are made known to us.",
+              "cite": "Baruch 3:9-4:4 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Rheims, 1582, and Douai, 1609-10"
+            },
+            {
+              "type": "quote",
+              "text": "In the year 1578, owing to political troubles, the college was temporarily transferred from Douai (which was then in the dominions of the King of Spain) to Reims, and during its sojourn there, in 1582, the New Testament was published, and became consequently known as the \"Rheims Testament\".\n[...]\nThe Old Testament was delayed by want of means, until the whole Bible was eventually published in two quarto volumes, in 1609 and 1610, by which time the college had returned to Douai, and the recommendation was signed by three doctors of that university.",
+              "cite": "Bernard Ward, “Douay Bible”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "Bishop Challoner's revision"
+            },
+            {
+              "type": "quote",
+              "text": "Although the Bibles in use in the twentieth century by the Catholics of England and Ireland are popularly styled the Douay Version, they are most improperly so called; they are founded, with more or less alteration, on a series of revisions undertaken by Bishop Challoner in 1749-52. His object was to meet the practical want felt by the Catholics of his day of a Bible moderate in size and price, in readable English, and with notes more suitable to the time.\n[...]\nThe changes introduced by him were so considerable that, according to Cardinal Newman, they \"almost amounted to a new translation\".",
+              "cite": "Bernard Ward, “Douay Bible”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "Take thee again another volume: and write in it all the former words that were in the first volume which Joakim the king of Juda hath burnt.",
+            "This is the book of the commandments of God, and the law, that is for ever: all they that keep it, shall come to life: but they that have forsaken it, to death.",
+            "The changes introduced by him were so considerable that, according to Cardinal Newman, they \"almost amounted to a new translation\"."
+          ],
+          "quiz": []
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Morning verses at home",
+      "summary": "Six of the morning verses read in long passages from their own chapters, beside related passages; Philippians 4:6-7 comes in Unit 4.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "Jeremias 29:11 and the letter to Babylon",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The first part of the letter Jeremias sent to the exiles in Babylon, the promise of return in chapter 31, and Psalm 125.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The letter"
+            },
+            {
+              "type": "quote",
+              "text": "Now these are the words of the letter which Jeremias the prophet sent from Jerusalem to the residue of the ancients that were carried into captivity, and to the priests, and to the prophets, and to all the people, whom Nabuchodonosor had carried away from Jerusalem to Babylon:\nAfter that Jechonias the king, and the queen, and the eunuchs, and the princes of Juda, and of Jerusalem, and the craftsmen, and the engravers were departed out of Jerusalem:\nBy the hand of Elasa the son of Saphan, and Gamarias the son of Helcias, whom Sedecias king of Juda sent to Babylon to Nabuchodonosor king of Babylon, saying:\nThus saith the Lord of hosts the God of Israel, to all that are carried away captives, whom I have caused to be carried away from Jerusalem to Babylon:\nBuild ye houses, and dwell in them: and plant orchards, and eat the fruit of them.\nTake ye wives, and beget sons and daughters: and take wives for your sons, and give your daughters to husbands, and let them bear sons and daughters: and be ye multiplied there, and be not few in number.\nAnd seek the peace of the city, to which I have caused you to be carried away captives; and pray to the Lord for it: for in the peace thereof shall be your peace.\nFor thus saith the Lord of hosts the God of Israel: Let not your prophets that are in the midst of you, and your diviners deceive you: and give no heed to your dreams which you dream:\nFor they prophesy falsely to you in my name: and I have not sent them, saith the Lord.\nFor thus saith the Lord: When the seventy years shall begin to be accomplished in Babylon, I will visit you: and I will perform my good word in your favour, to bring you again to this place.\nFor I know the thoughts that I think towards you, saith the Lord, thoughts of peace, and not of affliction, to give you an end and patience.\nAnd you shall call upon me, and you shall go: and you shall pray to me, and I will hear you.\nYou shall seek me, and shall find me: when you shall seek me with all your heart.\nAnd I will be found by you, saith the Lord: and I will bring back your captivity, and I will gather you out of all nations, and from all the places to which I have driven you out, saith the Lord: and I will bring you back from the place to which I caused you to be carried away captive.",
+              "cite": "Jeremias 29:1-14 (Douay-Rheims; Jeremiah 29:1-14 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Jeremias 31"
+            },
+            {
+              "type": "quote",
+              "text": "At that time, saith the Lord, I will be the God of all the families of Israel, and they shall be my people.\nThus saith the Lord: The people that were left and escaped from the sword, found grace in the desert: Israel shall go to his rest.\nThe Lord hath appeared from afar to me. Yea I have loved thee with an everlasting love, therefore have I drawn thee, taking pity on thee.\nAnd I will build thee again, and thou shalt be built, O virgin of Israel: thou shalt again be adorned with thy timbrels, and shalt go forth in the dances of them that make merry.\nThou shalt yet plant vineyards in the mountains of Samaria: the planters shall plant, and they shall not gather the vintage before the time.\nFor there shall be a day, in which the watchmen on mount Ephraim, shall cry: Arise, and let us go up to Sion to the Lord our God.\nFor thus saith the Lord: Rejoice ye in the joy of Jacob, and neigh before the head of the Gentiles: shout ye, and sing, and say: Save, O Lord, thy people, the remnant of Israel.\nBehold I will bring them from the north country, and will gather them from the ends of the earth and among them shall be the blind, and the lame, the woman with child, and she that is bringing forth, together, a great company of them returning hither.\nThey shall come with weeping: and I will bring them back in mercy: and I will bring them through the torrents of waters in a right way, and they shall not stumble in it: for I am a father to Israel, and Ephraim is my firstborn.\nHear the word of the Lord, O ye nations, and declare it in the islands that are afar off, and say: He that scattered Israel will gather him: and he will keep him as the shepherd doth his flock.\nFor the Lord hath redeemed Jacob, and delivered him out of the hand of one that was mightier than he.\nAnd they shall come, and shall give praise in mount Sion: and they shall flow together to the good things of the Lord, for the corn, and wine, and oil, and the increase of cattle and herds, and their soul shall be as a watered garden, and they shall be hungry no more.\nThen shall the virgin rejoice in the dance, the young men and old men together: and I will turn their mourning into joy, and will comfort them, and make them joyful after their sorrow.\nAnd I will fill the soul of the priests with fatness: and my people shall be filled with my good things, saith the Lord.",
+              "cite": "Jeremias 31:1-14 (Douay-Rheims; Jeremiah 31:1-14 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 125"
+            },
+            {
+              "type": "quote",
+              "text": "A gradual canticle.\nWhen the Lord brought back the captivity of Sion, we became like men comforted.\nThen was our mouth filled with gladness; and our tongue with joy. Then shall they say among the Gentiles: The Lord hath done great things for them.\nThe Lord hath done great things for us: we are become joyful.\nTurn again our captivity, O Lord, as a stream in the south.\nThey that sow in tears shall reap in joy.\nGoing they went and wept, casting their seeds.\nBut coming they shall come with joyfulness, carrying their sheaves.",
+              "cite": "Psalm 125 (Douay-Rheims; Psalm 126 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "The Catholic Encyclopedia on this letter"
+            },
+            {
+              "type": "quote",
+              "text": "Both in a letter to the exiles in Babylon, and by word of mouth, Jeremias exhorts the captives to conform to the decrees of Jahweh (xxvi-xxix).",
+              "cite": "Michael Faulhaber, “Jeremias”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "For I know the thoughts that I think towards you, saith the Lord, thoughts of peace, and not of affliction, to give you an end and patience.",
+            "You shall seek me, and shall find me: when you shall seek me with all your heart.",
+            "Yea I have loved thee with an everlasting love, therefore have I drawn thee, taking pity on thee."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u2-l2",
+          "title": "Isaias 41:10 and the words of comfort",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The verse in its passage, with the opening and the close of Isaias 40 and the opening of Isaias 43.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Where these chapters begin"
+            },
+            {
+              "type": "quote",
+              "text": "The second collection (xl-lvi) deals throughout with Israel's restoration from the Babylonian exile.",
+              "cite": "Charles L. Souvay, “Isaias”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "quote",
+              "text": "Be comforted, be comforted, my people, saith your God.\nSpeak ye to the heart of Jerusalem, and call to her: for her evil is come to an end, her iniquity is forgiven: she hath received of the hand of the Lord double for all her sins.\nThe voice of one crying in the desert: Prepare ye the way of the Lord, make straight in the wilderness the paths of our God.\nEvery valley shall be exalted, and every mountain and hill shall be made low, and the crooked shall become straight, and the rough ways plain.\nAnd the glory of the Lord shall be revealed, and all flesh together shall see, that the mouth of the Lord hath spoken.\nThe voice of one, saying: Cry. And I said: What shall I cry? All flesh is grass, and all the glory thereof as the flower of the field.\nThe grass is withered, and the flower is fallen, because the spirit of the Lord hath blown upon it. Indeed the people is grass:\nThe grass is withered, and the flower is fallen: but the word of our Lord endureth for ever.\nGet thee up upon a high mountain, thou that bringest good tidings to Sion: lift up thy voice with strength, thou that bringest good tidings to Jerusalem: lift it up, fear not. Say to the cities of Juda: Behold your God:\nBehold the Lord God shall come with strength, and his arm shall rule: Behold his reward is with him and his work is before him.\nHe shall feed his flock like a shepherd: he shall gather together the lambs with his arm, and shall take them up in his bosom, and he himself shall carry them that are with young.",
+              "cite": "Isaias 40:1-11 (Douay-Rheims; Isaiah 40:1-11 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "The end of Isaias 40"
+            },
+            {
+              "type": "quote",
+              "text": "And to whom have ye likened me, or made me equal, saith the Holy One?\nLift up your eyes on high, and see who hath created these things: who bringeth out their host by number, and calleth them all by their names: by the greatness of his might, and strength, and power, not one of them was missing.\nWhy sayest thou, O Jacob, and speakest, O Israel: My way is hid from the Lord, and my judgment is passed over from my God?\nKnowest thou not, or hast thou not heard? the Lord is the everlasting God, who hath created the ends of the earth: he shall not faint, nor labour, neither is there any searching out of his wisdom.\nIt is he that giveth strength to the weary, and increaseth force and might to them that are not.\nYouths shall faint, and labour, and young men shall fall by infirmity.\nBut they that hope in the Lord shall renew their strength, they shall take wings as eagles, they shall run and not be weary, they shall walk and not faint.",
+              "cite": "Isaias 40:25-31 (Douay-Rheims; Isaiah 40:25-31 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "The passage"
+            },
+            {
+              "type": "quote",
+              "text": "But thou Israel, art my servant, Jacob whom I have chosen, the seed of Abraham my friend:\nIn whom I have taken thee from the ends of the earth, and from the remote parts thereof have called thee, and said to thee: Thou art my servant, I have chosen thee, and have not cast thee away.\nFear not, for I am with thee: turn not aside, for I am thy God: I have strengthened thee, and have helped thee, and the right hand of my just one hath upheld thee.\nBehold all that fight against thee shall be confounded and ashamed, they shall be as nothing, and the men shall perish that strive against thee.\nThou shalt seek them, and shalt not find the men that resist thee: they shall be as nothing: and as a thing consumed the men that war against thee.\nFor I am the Lord thy God, who take thee by the hand, and say to thee: Fear not, I have helped thee.\nFear not, thou worm of Jacob, you that are dead of Israel: I have helped thee, saith the Lord: and thy Redeemer the Holy One of Israel.\nI have made thee as a new thrashing wain, with teeth like a saw: thou shalt thrash the mountains, and break them in pieces: and shalt make the hills as chaff.\nThou shalt fan them, and the wind shall carry them away, and the whirlwind shall scatter them: and thou shalt rejoice in the Lord, in the Holy One of Israel thou shalt be joyful.\nThe needy and the poor seek for waters, and there are none: their tongue hath been dry with thirst. I the Lord will hear them, I the God of Israel will not forsake them.\nI will open rivers in the high hills, and fountains in the midst of the plains: I will turn the desert into pools of waters, and the impassable land into streams of waters.\nI will plant in the wilderness the cedar, and the thorn, and the myrtle, and the olive tree: I will set in the desert the fir tree, the elm, and the box tree together:\nThat they may see and know, and consider, and understand together that the hand of the Lord hath done this, and the Holy One of Israel hath created it.",
+              "cite": "Isaias 41:8-20 (Douay-Rheims; Isaiah 41:8-20 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Isaias 43"
+            },
+            {
+              "type": "quote",
+              "text": "And now thus saith the Lord that created thee, O Jacob, and formed thee, O Israel: Fear not, for I have redeemed thee, and called thee by thy name: thou art mine.\nWhen thou shalt pass through the waters, I will be with thee, and the rivers shall not cover thee: when thou shalt walk in the fire, thou shalt not be burnt, and the flames shall not burn in thee:\nFor I am the Lord thy God, the Holy One of Israel, thy Saviour: I have given Egypt for thy atonement, Ethiopia and Saba for thee.\nSince thou becamest honourable in my eyes, thou art glorious: I have loved thee, and I will give men for thee, and people for thy life.\nFear not, for I am with thee: I will bring thy seed from the east, and gather thee from the west.\nI will say to the north: Give up: and to the south: Keep not back: bring my sons from afar, and my daughters from the ends of the earth.\nAnd every one that calleth upon my name, I have created him for my glory. I have formed him, and made him.",
+              "cite": "Isaias 43:1-7 (Douay-Rheims; Isaiah 43:1-7 in most modern Bibles)"
+            }
+          ],
+          "takeaways": [
+            "Be comforted, be comforted, my people, saith your God.",
+            "But they that hope in the Lord shall renew their strength, they shall take wings as eagles, they shall run and not be weary, they shall walk and not faint.",
+            "Fear not, for I am with thee: turn not aside, for I am thy God: I have strengthened thee, and have helped thee, and the right hand of my just one hath upheld thee."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u2-l3",
+          "title": "The Shepherd psalm: Psalm 22",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The psalm most Bibles number 23, with the shepherd of Ezechiel 34, the good shepherd of John 10 and the lost sheep of Luke 15.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Why the number differs"
+            },
+            {
+              "type": "quote",
+              "text": "The printed Hebrew Bible lists 150 psalms.\n[...]\nThe Vulgate follows the numeration of the Septuagint but omits Ps. cli.\n[...]\nEach numeration has its defects; neither is preferable to the other.",
+              "cite": "Walter Drum, “Psalms”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "The psalm"
+            },
+            {
+              "type": "quote",
+              "text": "A psalm for David. The Lord ruleth me: and I shall want nothing.\nHe hath set me in a place of pasture. He hath brought me up, on the water of refreshment:\nHe hath converted my soul. He hath led me on the paths of justice, for his own name’s sake.\nFor though I should walk in the midst of the shadow of death, I will fear no evils, for thou art with me. Thy rod and thy staff, they have comforted me.\nThou hast prepared a table before me against them that afflict me. Thou hast anointed my head with oil; and my chalice which inebriateth me, how goodly is it!\nAnd thy mercy will follow me all the days of my life. And that I may dwell in the house of the Lord unto length of days.",
+              "cite": "Psalm 22 (Douay-Rheims; Psalm 23 in most modern Bibles)"
+            },
+            {
+              "type": "quote",
+              "text": "Ruleth me.... In Hebrew, Is my shepherd, viz., to feed, guide, and govern me.",
+              "cite": "Note on Psalm 22:1 in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "Ezechiel 34"
+            },
+            {
+              "type": "quote",
+              "text": "For thus saith the Lord God: Behold I myself will seek my sheep, and will visit them.\nAs the shepherd visiteth his flock in the day when he shall be in the midst of his sheep that were scattered, so will I visit my sheep, and will deliver them out of all the places where they have been scattered in the cloudy and dark day.\nAnd I will bring them out from the peoples, and will gather them out of the countries, and will bring them to their own land: and I will feed them in the mountains of Israel, by the rivers, and in all the habitations of the land.\nI will feed them in the most fruitful pastures, and their pastures shall be in the high mountains of Israel: there shall they rest on the green grass, and be fed in fat pastures upon the mountains of Israel.\nI will feed my sheep: and I will cause them to lie down, saith the Lord God.\nI will seek that which was lost: and that which was driven away, I will bring again: and I will bind up that which was broken, and I will strengthen that which was weak, and that which was fat and strong I will preserve, and I will feed them in judgment.",
+              "cite": "Ezechiel 34:11-16 (Douay-Rheims; Ezekiel 34:11-16 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "John 10"
+            },
+            {
+              "type": "quote",
+              "text": "Amen, amen, I say to you: He that entereth not by the door into the sheepfold but climbeth up another way, the same is a thief and a robber.\nBut he that entereth in by the door is the shepherd of the sheep.\nTo him the porter openeth: and the sheep hear his voice. And he calleth his own sheep by name and leadeth them out.\nAnd when he hath let out his own sheep, he goeth before them: and the sheep follow him, because they know his voice.\nBut a stranger they follow not, but fly from him, because they know not the voice of strangers.\nThis proverb Jesus spoke to them. But they understood not what he spoke to them.\nJesus therefore said to them again: Amen, amen, I say to you, I am the door of the sheep.\nAll others, as many as have come, are thieves and robbers: and the sheep heard them not.\nI am the door. By me, if any man enter in, he shall be saved: and he shall go in and go out, and shall find pastures.\nThe thief cometh not, but for to steal and to kill and to destroy. I am come that they may have life and may have it more abundantly.\nI am the good shepherd. The good shepherd giveth his life for his sheep.\nBut the hireling and he that is not the shepherd, whose own the sheep are not, seeth the wolf coming and leaveth the sheep and flieth: and the wolf catcheth and scattereth the sheep,\nAnd the hireling flieth, because he is a hireling: and he hath no care for the sheep.\nI am the good shepherd: and I know mine, and mine know me.\nAs the Father knoweth me, and I know the Father: and I lay down my life for my sheep.\nAnd other sheep I have that are not of this fold: them also I must bring. And they shall hear my voice: And there shall be one fold and one shepherd.\nTherefore doth the Father love me: because I lay down my life, that I may take it again.\nNo man taketh it away from me: but I lay it down of myself. And I have power to lay it down: and I have power to take it up again. This commandment have I received of my Father.",
+              "cite": "John 10:1-18 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Luke 15"
+            },
+            {
+              "type": "quote",
+              "text": "And he spoke to them this parable, saying:\nWhat man of you that hath an hundred sheep, and if he shall lose one of them, doth he not leave the ninety-nine in the desert and go after that which was lost, until he find it?\nAnd when he hath found it, lay it upon his shoulders, rejoicing?\nAnd coming home, call together his friends and neighbours, saying to them: Rejoice with me, because I have found my sheep that was lost?\nI say to you that even so there shall be joy in heaven upon one sinner that doth penance, more than upon ninety-nine just who need not penance.",
+              "cite": "Luke 15:3-7 (Douay-Rheims)"
+            }
+          ],
+          "takeaways": [
+            "The Lord ruleth me: and I shall want nothing.",
+            "For though I should walk in the midst of the shadow of death, I will fear no evils, for thou art with me.",
+            "The good shepherd giveth his life for his sheep."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u2-l4",
+          "title": "Proverbs 3:5-6 in its chapter",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The whole of Proverbs 3, with the call to seek wisdom in chapter 2 and Wisdom speaking of the beginning in chapter 8.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The book"
+            },
+            {
+              "type": "quote",
+              "text": "This Book is so called, because it consists of wise and weighty sentences: regulating the morals of men: and directing them to wisdom and virtue. And these sentences are also called PARABLES, because great truths are often couched in them under certain figures and similitudes.",
+              "cite": "Introduction to the Book of Proverbs in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "Proverbs 2"
+            },
+            {
+              "type": "quote",
+              "text": "My son, if thou wilt receive my words, and wilt hide my commandments with thee,\nThat thy ear may hearken to wisdom: incline thy heart to know prudence.\nFor if thou shalt call for wisdom, and incline thy heart to prudence:\nIf thou shalt seek her as money, and shalt dig for her as for a treasure:\nThen shalt thou understand the fear of the Lord, and shalt find the knowledge of God:\nBecause the Lord giveth wisdom: and out of his mouth cometh prudence and knowledge.\nHe wilt keep the salvation of the righteous, and protect them that walk in simplicity,\nKeeping the paths of justice, and guarding the ways of saints.\nThen shalt thou understand justice, and judgment, and equity, and every good path.",
+              "cite": "Proverbs 2:1-9 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "The chapter"
+            },
+            {
+              "type": "quote",
+              "text": "My son, forget not my law, and let thy heart keep my commandments.\nFor they shall add to thee length of days, and years of life, and peace.\nLet not mercy and truth leave thee, put them about thy neck, and write them in the tables of thy heart.\nAnd thou shalt find grace, and good understanding before God and men.\nHave confidence in the Lord with all thy heart, and lean not upon thy own prudence.\nIn all thy ways think on him, and he will direct thy steps.\nBe not wise in thy own conceit: fear God, and depart from evil:\nFor it shall be health to thy navel, and moistening to thy bones.\nHonour the Lord with thy substance, and give him of the first of all thy fruits;\nAnd thy barns shall be filled with abundance, and thy presses shall run over with wine.\nMy son, reject not the correction of the Lord: and do not faint when thou art chastised by him:\nFor whom the Lord loveth, he chastiseth: and as a father in the son he pleaseth himself.\nBlessed is the man that findeth wisdom, and is rich in prudence:\nThe purchasing thereof is better than the merchandise of silver, and her fruit than the chief and purest gold:\nShe is more precious than all riches: and all the things that are desired, are not to be compared to her.\nLength of days is in her right hand, and in her left hand riches and glory.\nHer ways are beautiful ways, and all her paths are peaceable.\nShe is a tree of life to them that lay hold on her: and he that shall retain her is blessed.\nThe Lord by wisdom hath founded the earth, hath established the heavens by prudence.\nBy his wisdom the depths have broken out, and the clouds grow thick with dew.\nMy son, let not these things depart from thy eyes: keep the law and counsel:\nAnd there shall be life to thy soul, and grace to thy mouth.\nThen shalt thou walk confidently in thy way, and thy foot shall not stumble:\nIf thou sleep, thou shalt not fear: thou shalt rest, and thy sleep shall be sweet.\nBe not afraid of sudden fear, nor of the power of the wicked falling upon thee.\nFor the Lord will be at thy side, and will keep thy foot that thou be not taken.\nDo not withhold him from doing good, who is able: if thou art able, do good thyself also.\nSay not to thy friend: Go, and come again: and to morrow I will give to thee: when thou canst give at present.\nPractise not evil against thy friend, when he hath confidence in thee.\nStrive not against a man without cause, when he hath done thee no evil.\nEnvy not the unjust man, and do not follow his ways.\nFor every mocker is an abomination to the Lord, and his communication is with the simple.\nWant is from the Lord in the house of the wicked: but the habitations of the just shall be blessed.\nHe shall scorn the scorners, and to the meek he will give grace.\nThe wise shall possess glory: the promotion of fools is disgrace.",
+              "cite": "Proverbs 3 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Proverbs 8"
+            },
+            {
+              "type": "quote",
+              "text": "The Lord possessed me in the beginning of his ways, before he made any thing from the beginning.\nI was set up from eternity, and of old, before the earth was made.\nThe depths were not as yet, and I was already conceived, neither had the fountains of waters as yet sprung out.\nThe mountains, with their huge bulk, had not as yet been established: before the hills, I was brought forth:\nHe had not yet made the earth, nor the rivers, nor the poles of the world.\nWhen he prepared the heavens, I was present: when with a certain law, and compass, he enclosed the depths:\nWhen he established the sky above, and poised the fountains of waters:\nWhen he compassed the sea with its bounds, and set a law to the waters that they should not pass their limits: when he balanced the foundations of the earth;\nI was with him forming all things: and was delighted every day, playing before him at all times;\nPlaying in the world: and my delights were to be with the children of men.\nNow, therefore, ye children, hear me: blessed are they that keep my ways.\nHear instruction, and be wise, and refuse it not.\nBlessed is the man that heareth me, and that watcheth daily at my gates, and waiteth at the posts of my doors.\nHe that shall find me, shall find life, and shall have salvation from the Lord.\nBut he that shall sin against me shall hurt his own soul. All that hate me love death.",
+              "cite": "Proverbs 8:22-36 (Douay-Rheims)"
+            }
+          ],
+          "takeaways": [
+            "Have confidence in the Lord with all thy heart, and lean not upon thy own prudence.",
+            "In all thy ways think on him, and he will direct thy steps.",
+            "For whom the Lord loveth, he chastiseth: and as a father in the son he pleaseth himself."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u2-l5",
+          "title": "John 3:16 and Romans 8:28 in their chapters",
+          "kind": "deep",
+          "minutes": 11,
+          "hook": "The whole of John 3, with the brazen serpent of Numbers 21 and Wisdom 16, then Joseph forgiving his brothers and the whole of Romans 8.",
+          "body": [
+            {
+              "type": "h",
+              "text": "John 3"
+            },
+            {
+              "type": "quote",
+              "text": "And there was a man of the Pharisees, named Nicodemus, a ruler of the Jews.\nThis man came to Jesus by night and said to him: Rabbi, we know that thou art come a teacher from God; for no man can do these signs which thou dost, unless God be with him.\nJesus answered and said to him: Amen, amen, I say to thee, unless a man be born again, he cannot see the kingdom of God.\nNicodemus saith to him: How can a man be born when he is old? Can he enter a second time into his mother’s womb and be born again?\nJesus answered: Amen, amen, I say to thee, unless a man be born again of water and the Holy Ghost, he cannot enter into the kingdom of God.\nThat which is born of the flesh is flesh: and that which is born of the Spirit is spirit.\nWonder not that I said to thee: You must be born again.\nThe Spirit breatheth where he will and thou hearest his voice: but thou knowest not whence he cometh and whither he goeth. So is every one that is born of the Spirit.\nNicodemus answered and said to him: How can these things be done?\nJesus answered and said to him: Art thou a master in Israel, and knowest not these things?\nAmen, amen, I say to thee that we speak what we know and we testify what we have seen: and you receive not our testimony.\nIf I have spoken to you earthly things, and you believe not: how will you believe, if I shall speak to you heavenly things?\nAnd no man hath ascended into heaven, but he that descended from heaven, the Son of man who is in heaven.\nAnd as Moses lifted up the serpent in the desert, so must the Son of man be lifted up:\nThat whosoever believeth in him may not perish, but may have life everlasting.\nFor God so loved the world, as to give his only begotten Son: that whosoever believeth in him may not perish, but may have life everlasting.\nFor God sent not his Son into the world, to judge the world: but that the world may be saved by him.\nHe that believeth in him is not judged. But he that doth not believe is already judged: because he believeth not in the name of the only begotten Son of God.\nAnd this is the judgment: Because the light is come into the world and men loved darkness rather than the light: for their works were evil.\nFor every one that doth evil hateth the light and cometh not to the light, that his works may not be reproved.\nBut he that doth truth cometh to the light, that his works may be made manifest: because they are done in God.\nAfter these things, Jesus and his disciples came into the land of Judea: and there he abode with them and baptized.\nAnd John also was baptizing in Ennon near Salim: because there was much water there. And they came and were baptized.\nFor John was not yet cast into prison.\nAnd there arose a question between some of John’s disciples and the Jews, concerning purification.\nAnd they came to John and said to him: Rabbi, he that was with thee beyond the Jordan, to whom thou gavest testimony: behold, he baptizeth and all men come to him.\nJohn answered and said: A man cannot receive any thing, unless it be given him from heaven.\nYou yourselves do bear me witness that I said, I am not Christ, but that I am sent before him.\nHe that hath the bride is the bridegroom: but the friend of the bridegroom, who standeth and heareth Him, rejoiceth with joy because of the bridegroom’s voice. This my joy therefore is fulfilled.\nHe must increase: but I must decrease.\nHe that cometh from above is above all. He that is of the earth, of the earth he is, and of the earth he speaketh. He that cometh from heaven is above all.\nAnd what he hath seen and heard, that he testifieth: and no man receiveth his testimony.\nHe that hath received his testimony hath set to his seal that God is true.\nFor he whom God hath sent speaketh the words of God: for God doth not give the Spirit by measure.\nThe Father loveth the Son: and he hath given all things into his hand.\nHe that believeth in the Son hath life everlasting: but he that believeth not the Son shall not see life: but the wrath of God abideth on him.",
+              "cite": "John 3 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Numbers 21"
+            },
+            {
+              "type": "quote",
+              "text": "And they marched from mount Hor, by the way that leadeth to the Red Sea, to compass the land of Edom. And the people began to be weary of their journey and labour:\nAnd speaking against God and Moses, they said: Why didst thou bring us out of Egypt, to die in the wilderness? There is no bread, nor have we any waters: our soul now loatheth this very light food.\nWherefore the Lord sent among the people fiery serpents, which bit them and killed many of them.\nUpon which they came to Moses, and said; We have sinned, because we have spoken against the Lord and thee: pray that he may take away these serpents from us. And Moses prayed for the people.\nAnd the Lord said to him: Make a brazen serpent, and set it up for a sign: whosoever being struck shall look on it, shall live.\nMoses therefore made a brazen serpent, and set it up for a sign: which when they that were bitten looked upon, they were healed.",
+              "cite": "Numbers 21:4-9 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Wisdom 16"
+            },
+            {
+              "type": "quote",
+              "text": "For when the fierce rage of beasts came upon these, they were destroyed by the bitings of crooked serpents.\nBut thy wrath endured not for ever, but they were troubled for a short time for their correction, having a sign of salvation, to put them in remembrance of the commandment of thy law.\nFor he that turned to it, was not healed by that which he saw, but by thee, the Saviour of all.\nAnd in this thou didst shew to our enemies, that thou art he who deliverest from all evil.\nFor the bitings of locusts, and of flies, killed them, and there was found no remedy for their life: because they were worthy to be destroyed by such things.\nBut not even the teeth of venomous serpents overcame thy children: for thy mercy came and healed them.\nFor they were examined for the remembrance of thy words, and were quickly healed, lest falling into deep forgetfulness, they might not be able to use thy help.\nFor it was neither herb, nor mollifying plaster, that healed them, but thy word, O Lord, which healeth all things.\nFor it is thou, O Lord, that hast power of life and death, and leadest down to the gates of death, and bringest back again:",
+              "cite": "Wisdom 16:5-13 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Genesis 50"
+            },
+            {
+              "type": "quote",
+              "text": "Now he being dead, his brethren were afraid, and talked one with another: Lest perhaps he should remember the wrong he suffered, and requite us all the evil that we did to him.\nAnd they sent a message to him, saying: Thy father commanded us before he died,\nThat we should say thus much to thee from him: I beseech thee to forget the wickedness of thy brethren, and the sin and malice they practised against thee: we also pray thee, to forgive the servants of the God of thy father this wickedness. And when Joseph heard this, he wept.\nAnd his brethren came to him; and worshipping prostrate on the ground, they said: We are thy servants.\nAnd he answered them: Fear not: can we resist the will of God?\nYou thought evil against me: but God turned it into good, that he might exalt me, as at present you see, and might save many people.\nFear not: I will feed you and your children. And he comforted them, and spoke gently and mildly.",
+              "cite": "Genesis 50:15-21 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 8"
+            },
+            {
+              "type": "quote",
+              "text": "There is now therefore no condemnation to them that are in Christ Jesus, who walk not according to the flesh.\nFor the law of the spirit of life, in Christ Jesus, hath delivered me from the law of sin and of death.\nFor what the law could not do, in that it was weak through the flesh, God, sending his own Son in the likeness of sinful flesh and of sin, hath condemned sin in the flesh.\nThat the justification of the law might be fulfilled in us who walk not according to the flesh, but according to the spirit.\nFor they that are according to the flesh mind the things that are of the flesh: but they that are according to the spirit mind the things that are of the spirit.\nFor the wisdom of the flesh is death: but the wisdom of the spirit is life and peace.\nBecause the wisdom of the flesh is an enemy to God. For it is not subject to the law of God: neither can it be.\nAnd they who are in the flesh cannot please God.\nBut you are not in the flesh, but in the spirit, if so be that the Spirit of God dwell in you. Now if any man have not the Spirit of Christ, he is none of his.\nAnd if Christ be in you, the body indeed is dead, because of sin: but the spirit liveth, because of justification.\nAnd if the Spirit of him that raised up Jesus from the dead dwell in you; he that raised up Jesus Christ, from the dead shall quicken also your mortal bodies, because of his Spirit that dwelleth in you.\nTherefore, brethren, we are debtors, not to the flesh to live according to the flesh.\nFor if you live according to the flesh, you shall die: but if by the Spirit you mortify the deeds of the flesh, you shall live.\nFor whosoever are led by the Spirit of God, they are the sons of God.\nFor you have not received the spirit of bondage again in fear: but you have received the spirit of adoption of sons, whereby we cry: Abba (Father).\nFor the Spirit himself giveth testimony to our spirit that we are the sons of God.\nAnd if sons, heirs also; heirs indeed of God and joint heirs with Christ: yet so, if we suffer with him, that we may be also glorified with him.\nFor I reckon that the sufferings of this time are not worthy to be compared with the glory to come that shall be revealed in us.\nFor the expectation of the creature waiteth for the revelation of the sons of God.\nFor the creature was made subject to vanity: not willingly, but by reason of him that made it subject, in hope.\nBecause the creature also itself shall be delivered from the servitude of corruption, into the liberty of the glory of the children of God.\nFor we know that every creature groaneth and travaileth in pain, even till now.\nAnd not only it, but ourselves also, who have the firstfruits of the Spirit: even we ourselves groan within ourselves, waiting for the adoption of the sons of God, the redemption of our body.\nFor we are saved by hope. But hope that is seen is not hope. For what a man seeth, why doth he hope for?\nBut if we hope for that which we see not, we wait for it with patience.\nLikewise, the Spirit also helpeth our infirmity. For, we know not what we should pray for as we ought: but the Spirit himself asketh for us with unspeakable groanings,\nAnd he that searcheth the hearts knoweth what the Spirit desireth: because he asketh for the saints according to God.\nAnd we know that to them that love God all things work together unto good: to such as, according to his purpose, are called to be saints.\nFor whom he foreknew, he also predestinated to be made conformable to the image of his Son: that he might be the Firstborn amongst many brethren.\nAnd whom he predestinated, them he also called. And whom he called, them he also justified. And whom he justified, them he also glorified.\nWhat shall we then say to these things? If God be for us, who is against us?\nHe that spared not even his own Son, but delivered him up for us all, how hath he not also, with him, given us all things?\nWho shall accuse against the elect of God? God is he that justifieth:\nWho is he that shall condemn? Christ Jesus that died: yea that is risen also again, who is at the right hand of God, who also maketh intercession for us.\nWho then shall separate us from the love of Christ? Shall tribulation? Or distress? Or famine? Or nakedness? Or danger? Or persecution? Or the sword?\n(As it is written: For thy sake, we are put to death all the day long. We are accounted as sheep for the slaughter.)\nBut in all these things we overcome, because of him that hath loved us.\nFor I am sure that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor might,\nNor height, nor depth, nor any other creature, shall be able to separate us from the love of God which is in Christ Jesus our Lord.",
+              "cite": "Romans 8 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on Romans 8:28"
+            },
+            {
+              "type": "quote",
+              "text": "Now when he speaks of \"all things,\" he mentions even the things that seem painful.",
+              "cite": "St John Chrysostom, Homilies on Romans, Homily XV, tr. J. B. Morris and W. H. Simcox, rev. G. B. Stevens (Nicene and Post-Nicene Fathers, Series 1, vol. 11)"
+            }
+          ],
+          "takeaways": [
+            "For God so loved the world, as to give his only begotten Son: that whosoever believeth in him may not perish, but may have life everlasting.",
+            "You thought evil against me: but God turned it into good, that he might exalt me, as at present you see, and might save many people.",
+            "And we know that to them that love God all things work together unto good: to such as, according to his purpose, are called to be saints.",
+            "Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God which is in Christ Jesus our Lord."
+          ],
+          "quiz": []
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Reading with the Church",
+      "summary": "Reading with a guide, Hebrew poetry, the psalms as prayer, the parables and St Paul's letters, with a few words from the Fathers and the Church.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "Reading with a guide",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The Ethiopian reading Isaias in his chariot, the chapter of Isaias he was reading, and Christ expounding the scriptures to two disciples in Luke 24; with a few lines from St Jerome.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Philip and the Ethiopian"
+            },
+            {
+              "type": "quote",
+              "text": "Now an angel of the Lord spoke to Philip, saying: Arise, go towards the south, to the way that goeth down from Jerusalem into Gaza: this is desert.\nAnd rising up, he went. And behold, a man of Ethiopia, an eunuch, of great authority under Candace the queen of the Ethiopians, who had charge over all her treasures, had come to Jerusalem to adore.\nAnd he was returning, sitting in his chariot and reading Isaias the prophet.\nAnd the Spirit said to Philip: Go near and join thyself to this chariot.\nAnd Philip running thither, heard him reading the prophet Isaias. And he said: Thinkest thou that thou understandest what thou readest?\nWho said: And how can I, unless some man shew me? And he desired Philip that he would come up and sit with him.\nAnd the place of the scripture which he was reading was this: He was led as a sheep to the slaughter: and like a lamb without voice before his shearer, so openeth he not his mouth.\nIn humility his judgment was taken away. His generation who shall declare, for his life shall be taken from the earth?\nAnd the eunuch answering Philip, said: I beseech thee, of whom doth the prophet speak this? Of himself, or of some other man?\nThen Philip, opening his mouth and beginning at this scripture, preached unto him Jesus.\nAnd as they went on their way, they came to a certain water. And the eunuch said: See, here is water: What doth hinder me from being baptized?\nAnd Philip said: If thou believest with all thy heart, thou mayest. And he answering, said: I believe that Jesus Christ is the Son of God.\nAnd he commanded the chariot to stand still. And they went down into the water, both Philip and the eunuch. And he baptized him.\nAnd when they were come up out of the water, the Spirit of the Lord took away Philip: and the eunuch saw him no more. And he went on his way rejoicing.\nBut Philip was found in Azotus: and passing through, he preached the gospel to all the cities, till he came to Cæsarea.",
+              "cite": "Acts 8:26-40 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "The passage he was reading"
+            },
+            {
+              "type": "quote",
+              "text": "Behold my servant shall understand, he shall be exalted, and extolled, and shall be exceeding high.\nAs many have been astonished at thee, so shall his visage be inglorious among men, and his form among the sons of men.\nHe shall sprinkle many nations, kings shall shut their mouth at him: for they to whom it was not told of him, have seen: and they that heard not, have beheld.\nWho hath believed our report? and to whom is the arm of the Lord revealed?\nAnd he shall grow up as a tender plant before him, and as a root out of a thirsty ground: there is no beauty in him, nor comeliness: and we have seen him, and there was no sightliness, that we should be desirous of him:\nDespised, and the most abject of men, a man of sorrows, and acquainted with infirmity: and his look was as it were hidden and despised, whereupon we esteemed him not.\nSurely he hath borne our infirmities and carried our sorrows: and we have thought him as it were a leper, and as one struck by God and afflicted.\nBut he was wounded for our iniquities, he was bruised for our sins: the chastisement of our peace was upon him, and by his bruises we are healed.\nAll we like sheep have gone astray, every one hath turned aside into his own way: and the Lord hath laid on him the iniquity of us all.\nHe was offered because it was his own will, and he opened not his mouth: he shall be led as a sheep to the slaughter, and shall be dumb as a lamb before his shearer, and he shall not open his mouth.\nHe was taken away from distress, and from judgment: who shall declare his generation? because he is cut off out of the land of the living: for the wickedness of my people have I struck him.\nAnd he shall give the ungodly for his burial, and the rich for his death: because he hath done no iniquity, neither was there deceit in his mouth.\nAnd the Lord was pleased to bruise him in infirmity: if he shall lay down his life for sin, he shall see a longlived seed, and the will of the Lord shall be prosperous in his hand.\nBecause his soul hath laboured, he shall see and be filled: by his knowledge shall this my just servant justify many, and he shall bear their iniquities.\nTherefore will I distribute to him very many, and he shall divide the spoils of the strong, because he hath delivered his soul unto death, and was reputed with the wicked: and he hath borne the sins of many, and hath prayed for the transgressors.",
+              "cite": "Isaias 52:13-53:12 (Douay-Rheims; Isaiah 52:13-53:12 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Luke 24"
+            },
+            {
+              "type": "quote",
+              "text": "Then he said to them: O foolish and slow of heart to believe in all things, Which the prophets have spoken.\nOught not Christ to have suffered these things and so, to enter into his glory?\nAnd beginning at Moses and all the prophets, he expounded to them in all the scriptures the things that were concerning him.\nAnd they drew nigh to the town whither they were going: and he made as though he would go farther.\nBut they constrained him, saying: Stay with us, because it is towards evening and the day is now far spent. And he went in with them.\nAnd it came to pass, whilst he was at table with them, he took bread and blessed and brake and gave to them.\nAnd their eyes were opened: and they knew him. And he vanished out of their sight.\nAnd they said one to the other: Was not our heart burning within us, whilst he spoke in the way and opened to us the scriptures?",
+              "cite": "Luke 24:25-32 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "St Jerome on this story"
+            },
+            {
+              "type": "quote",
+              "text": "Then Philip came and shewed him Jesus, who was concealed beneath the letter.\n[...]\nThese instances have been just touched upon by me (the limits of a letter forbid a more discursive treatment of them) to convince you that in the holy scriptures you can make no progress unless you have a guide to shew you the way.",
+              "cite": "St Jerome, Letter LIII, to Paulinus, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            }
+          ],
+          "takeaways": [
+            "Who said: And how can I, unless some man shew me?",
+            "Then Philip, opening his mouth and beginning at this scripture, preached unto him Jesus.",
+            "And they said one to the other: Was not our heart burning within us, whilst he spoke in the way and opened to us the scriptures?"
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u3-l2",
+          "title": "Hebrew poetry: lines in balance",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Father Walter Drum of the Catholic Encyclopedia on parallelism, then whole psalms and a run of proverbs to hear it in.",
+          "body": [
+            {
+              "type": "h",
+              "text": "What parallelism is"
+            },
+            {
+              "type": "quote",
+              "text": "The balance of verse with verse, an essential and characteristic feature in Hebrew poetry. Either by repetition or by antithesis or by some other device, thought is set over against thought, form balances form, in such wise as to bring the meaning home to one strikingly and agreeably.",
+              "cite": "Walter Drum, “Parallelism”, Catholic Encyclopedia (1913)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 1"
+            },
+            {
+              "type": "quote",
+              "text": "Blessed is the man who hath not walked in the counsel of the ungodly, nor stood in the way of sinners, nor sat in the chair of pestilence:\nBut his will is in the law of the Lord, and on his law he shall meditate day and night.\nAnd he shall be like a tree which is planted near the running waters, which shall bring forth its fruit, in due season. And his leaf shall not fall off: and all whatsoever he shall do shall prosper.\nNot so the wicked, not so: but like the dust, which the wind driveth from the face of the earth.\nTherefore the wicked shall not rise again in judgment: nor sinners in the council of the just.\nFor the Lord knoweth the way of the just: and the way of the wicked shall perish.",
+              "cite": "Psalm 1 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 18"
+            },
+            {
+              "type": "quote",
+              "text": "Unto the end. A Psalm for David.\nThe heavens shew forth the glory of God, and the firmament declareth the work of his hands.\nDay to day uttereth speech, and night to night sheweth knowledge.\nThere are no speeches nor languages, where their voices are not heard.\nTheir sound hath gone forth into all the earth: and their words unto the ends of the world.\nHe hath set his tabernacle in the sun: and he as a bridegroom coming out of his bridechamber, Hath rejoiced as a giant to run the way:\nHis going out is from the end of heaven, And his circuit even to the end thereof: and there is no one that can hide himself from his heat.\nThe law of the Lord is unspotted, converting souls: the testimony of the Lord is faithful, giving wisdom to little ones.\nThe justices of the Lord are right, rejoicing hearts: the commandment of the Lord is lightsome, enlightening the eyes.\nThe fear of the Lord is holy, enduring for ever and ever: the judgments of the Lord are true, justified in themselves.\nMore to be desired than gold and many precious stones: and sweeter than honey and the honeycomb.\nFor thy servant keepeth them, and in keeping them there is a great reward.\nWho can understand sins? from my secret ones cleanse me, O Lord:\nAnd from those of others spare thy servant. If they shall have no dominion over me, then shall I be without spot: and I shall be cleansed from the greatest sin.\nAnd the words of my mouth shall be such as may please: and the meditation of my heart always in thy sight. O Lord, my helper and my Redeemer.",
+              "cite": "Psalm 18 (Douay-Rheims; Psalm 19 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 120"
+            },
+            {
+              "type": "quote",
+              "text": "A gradual canticle.\nI have lifted up my eyes to the mountains, from whence help shall come to me.\nMy help is from the Lord, who made heaven and earth.\nMay he not suffer thy foot to be moved: neither let him slumber that keepeth thee.\nBehold he shall neither slumber nor sleep, that keepeth Israel.\nThe Lord is thy keeper, the Lord is thy protection upon thy right hand.\nThe sun shall not burn thee by day: nor the moon by night.\nThe Lord keepeth thee from all evil: may the Lord keep thy soul.\nMay the Lord keep thy coming in and thy going out; from henceforth now and for ever.",
+              "cite": "Psalm 120 (Douay-Rheims; Psalm 121 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Proverbs 15"
+            },
+            {
+              "type": "quote",
+              "text": "A mild answer breaketh wrath: but a harsh word stirreth up fury.\nThe tongue of the wise adorneth knowledge: but the mouth of fools bubbleth out folly.\nThe eyes of the Lord in every place behold the good and the evil.\nA peaceable tongue is a tree of life: but that which is immoderate, shall crush the spirit.\nA fool laugheth at the instruction of his father: but he that regardeth reproofs shall become prudent. In abundant justice there is the greatest strength: but the devices of the wicked shall be rooted out.\nThe house of the just is very much strength: and in the fruits of the wicked is trouble.\nThe lips of the wise shall disperse knowledge: the heart of fools shall be unlike.\nThe victims of the wicked are abominable to the Lord: the vows of the just are acceptable.\nThe way of the wicked is an abomination to the Lord: he that followeth justice is beloved by him.\nInstruction is grievous to him that forsaketh the way of life: he that hateth reproof shall die.\nHell and destruction are before the Lord: how much more the hearts of the children of men?\nA corrupt man loveth not one that reproveth him: nor will he go to the wise.\nA glad heart maketh a cheerful countenance: but by grief of mind the spirit is cast down.\nThe heart of the wise seeketh instruction: and the mouth of fools feedeth on foolishness.\nAll the days of the poor are evil: a secure mind is like a continual feast.\nBetter is a little with the fear of the Lord, than great treasures without content.\nIt is better to be invited to herbs with love, than to a fatted calf with hatred.",
+              "cite": "Proverbs 15:1-17 (Douay-Rheims)"
+            }
+          ],
+          "takeaways": [
+            "The heavens shew forth the glory of God, and the firmament declareth the work of his hands.",
+            "My help is from the Lord, who made heaven and earth.",
+            "A mild answer breaketh wrath: but a harsh word stirreth up fury."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u3-l3",
+          "title": "The psalms as prayer: morning and night",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Five whole psalms that speak of the morning, the evening and the night, with St Augustine on reading the psalms.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Psalm 62"
+            },
+            {
+              "type": "quote",
+              "text": "A psalm of David while he was in the desert of Edom.\nO God, my God, to thee do I watch at break of day. For thee my soul hath thirsted; for thee my flesh, O how many ways!\nIn a desert land, and where there is no way, and no water: so in the sanctuary have I come before thee, to see thy power and thy glory.\nFor thy mercy is better than lives: thee my lips will praise.\nThus will I bless thee all my life long: and in thy name I will lift up my hands.\nLet my soul be filled as with marrow and fatness: and my mouth shall praise thee with joyful lips.\nIf I have remembered thee upon my bed, I will meditate on thee in the morning:\nBecause thou hast been my helper. And I will rejoice under the covert of thy wings:\nMy soul hath stuck close to thee: thy right hand hath received me.\nBut they have sought my soul in vain, they shall go into the lower parts of the earth:\nThey shall be delivered into the hands of the sword, they shall be the portions of foxes.\nBut the king shall rejoice in God, all they shall be praised that swear by him: because the mouth is stopped of them that speak wicked things.",
+              "cite": "Psalm 62 (Douay-Rheims; Psalm 63 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 5"
+            },
+            {
+              "type": "quote",
+              "text": "Unto the end, for her that obtaineth the inheritance. A psalm for David.\nGive ear, O Lord, to my words, understand my cry.\nHearken to the voice of my prayer, O my King and my God.\nFor to thee will I pray: O Lord, in the morning thou shalt hear my voice.\nIn the morning I will stand before thee, and I will see: because thou art not a God that willest iniquity.\nNeither shall the wicked dwell near thee: nor shall the unjust abide before thy eyes.\nThou hatest all the workers of iniquity: thou wilt destroy all that speak a lie. The bloody and the deceitful man the Lord will abhor.\nBut as for me in the multitude of thy mercy, I will come into thy house; I will worship towards thy holy temple, in thy fear.\nConduct me, O Lord, in thy justice: because of my enemies, direct my way in thy sight.\nFor there is no truth in their mouth: their heart is vain.\nTheir throat is an open sepulchre: they dealt deceitfully with their tongues: judge them, O God. Let them fall from their devices: according to the multitude of their wickednesses cast them out: for they have provoked thee, O Lord.\nBut let all them be glad that hope in thee: they shall rejoice for ever, and thou shalt dwell in them. And all they that love thy name shall glory in thee.\nFor thou wilt bless the just. O Lord, thou hast crowned us, as with a shield of thy good will.",
+              "cite": "Psalm 5 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 140"
+            },
+            {
+              "type": "quote",
+              "text": "A psalm of David.\nI have cried to thee, O Lord, hear me: hearken to my voice, when I cry to thee.\nLet my prayer be directed as incense in thy sight; the lifting up of my hands, as evening sacrifice.\nSet a watch, O Lord, before my mouth: and a door round about my lips.\nIncline not my heart to evil words; to make excuses in sins. With men that work iniquity: and I will not communicate with the choicest of them.\nThe just man shall correct me in mercy, and shall reprove me: but let not the oil of the sinner fatten my head. For my prayer shall still be against the things with which they are well pleased:\nTheir judges falling upon the rock have been swallowed up. They shall hear my words, for they have prevailed:\nAs when the thickness of the earth is broken up upon the ground: Our bones are scattered by the side of hell.\nBut to thee, O Lord, Lord, are my eyes: in thee have I put my trust, take not away my soul.\nKeep me from the snare, which they have laid for me, and from the stumblingblocks of them that work iniquity.\nThe wicked shall fall in his net: I am alone until I pass.",
+              "cite": "Psalm 140 (Douay-Rheims; Psalm 141 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 4"
+            },
+            {
+              "type": "quote",
+              "text": "Unto the end, in verses. A psalm for David.\nWhen I called upon him, the God of my justice heard me: when I was in distress, thou hast enlarged me. Have mercy on me: and hear my prayer.\nO ye sons of men, how long will you be dull of heart? why do you love vanity, and seek after lying?\nKnow ye also that the Lord hath made his holy one wonderful: the Lord will hear me when I shall cry unto him.\nBe ye angry, and sin not: the things you say in your hearts, be sorry for them upon your beds.\nOffer up the sacrifice of justice, and trust in the Lord: many say, Who sheweth us good things?\nThe light of thy countenance, O Lord, is signed upon us: thou hast given gladness in my heart.\nBy the fruit of their corn, their wine, and oil, they are multiplied.\nIn peace in the self same I will sleep, and I will rest:\nFor thou, O Lord, singularly hast settled me in hope.",
+              "cite": "Psalm 4 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 133"
+            },
+            {
+              "type": "quote",
+              "text": "A gradual canticle.\nBehold now bless ye the Lord, all ye servants of the Lord: Who stand in the house of the Lord, in the courts of the house of our God.\nIn the nights lift up your hands to the holy places, and bless ye the Lord.\nMay the Lord out of Sion bless thee, he that made heaven and earth.",
+              "cite": "Psalm 133 (Douay-Rheims; Psalm 134 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "St Augustine remembers"
+            },
+            {
+              "type": "quote",
+              "text": "What utterances used I to send up unto Thee in those Psalms, and how was I inflamed towards Thee by them, and burned to rehearse them, if it were possible, throughout the whole world, against the pride of the human race!\n[...]\nI alternately quaked with fear, and warmed with hope, and with rejoicing in Thy mercy, O Father.",
+              "cite": "St Augustine, Confessions, Book IX, chapter 4, tr. J. G. Pilkington (Nicene and Post-Nicene Fathers, Series 1, vol. 1)"
+            }
+          ],
+          "takeaways": [
+            "O God, my God, to thee do I watch at break of day.",
+            "Let my prayer be directed as incense in thy sight; the lifting up of my hands, as evening sacrifice.",
+            "In the nights lift up your hands to the holy places, and bless ye the Lord."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u3-l4",
+          "title": "The parable of the sower",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The parable of the sower and its explanation in Matthew 13, two more parables of seed in Mark 4, and Isaias 55 on the word of God.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The parable and its explanation"
+            },
+            {
+              "type": "quote",
+              "text": "The same day Jesus going out of the house, sat by the sea side.\nAnd great multitudes were gathered together unto him, so that he went up into a boat and sat: and all the multitude stood on the shore.\nAnd he spoke to them many things in parables, saying: Behold the sower went forth to sow.\nAnd whilst he soweth some fell by the way side, and the birds of the air came and ate them up.\nAnd other some fell upon stony ground, where they had not much earth: and they sprung up immediately, because they had no deepness of earth.\nAnd when the sun was up they were scorched: and because they had not root, they withered away.\nAnd others fell among thorns: and the thorns grew up and choked them.\nAnd others fell upon good ground: and they brought forth fruit, some an hundred fold, some sixty fold, and some thirty fold.\nHe that hath ears to hear, let him hear.\nAnd his disciples came and said to him: Why speakest thou to them in parables?\nWho answered and said to them: Because to you it is given to know the mysteries of the kingdom of heaven: but to them it is not given.\nFor he that hath, to him shall be given, and he shall abound: but he that hath not, from him shall be taken away that also which he hath.\nTherefore do I speak to them in parables: because seeing they see not, and hearing they hear not, neither do they understand.\nAnd the prophecy of Isaias is fulfilled in them, who saith: By hearing you shall hear, and shall not understand: and seeing you shall see, and shall not perceive.\nFor the heart of this people is grown gross, and with their ears they have been dull of hearing, and their eyes they have shut: lest at any time they should see with their eyes, and hear with their ears, and understand with their heart, and be converted, and I should heal them.\nBut blessed are your eyes, because they see, and your ears, because they hear.\nFor, amen, I say to you, many prophets and just men have desired to see the things that you see, and have not seen them: and to hear the things that you hear and have not heard them.\nHear you therefore the parable of the sower.\nWhen any one heareth the word of the kingdom, and understandeth it not, there cometh the wicked one, and catcheth away that which was sown in his heart: this is he that received the seed by the way side.\nAnd he that received the seed upon stony ground, is he that heareth the word, and immediately receiveth it with joy.\nYet hath he not root in himself, but is only for a time: and when there ariseth tribulation and persecution because of the word, he is presently scandalized.\nAnd he that received the seed among thorns, is he that heareth the word, and the care of this world and the deceitfulness of riches choketh up the word, and he becometh fruitless.\nBut he that received the seed upon good ground, is he that heareth the word, and understandeth, and beareth fruit, and yieldeth the one an hundredfold, and another sixty, and another thirty.",
+              "cite": "Matthew 13:1-23 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Mark 4"
+            },
+            {
+              "type": "quote",
+              "text": "And he said: So is the kingdom of God, as if a man should cast seed into the earth,\nAnd should sleep, and rise, night and day, and the seed should spring, and grow up whilst he knoweth not.\nFor the earth of itself bringeth forth fruit, first the blade, then the ear, afterwards the full corn in the ear.\nAnd when the fruit is brought forth, immediately he putteth in the sickle, because the harvest is come.\nAnd he said: To what shall we liken the kingdom of God? or to what parable shall we compare it?\nIt is as a grain of mustard seed: which when it is sown in the earth, is less than all the seeds that are in the earth:\nAnd when it is sown, it groweth up, and becometh greater than all herbs, and shooteth out great branches, so that the birds of the air may dwell under the shadow thereof.",
+              "cite": "Mark 4:26-32 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Isaias 55"
+            },
+            {
+              "type": "quote",
+              "text": "Seek ye the Lord, while he may be found: call upon him, while he is near.\nLet the wicked forsake his way, and the unjust man his thoughts, and let him return to the Lord, and he will have mercy on him, and to our God: for he is bountiful to forgive.\nFor my thoughts are not your thoughts: nor your ways my ways, saith the Lord.\nFor as the heavens are exalted above the earth, so are my ways exalted above your ways, and my thoughts above your thoughts.\nAnd as the rain and the snow come down from heaven, and return no more thither, but soak the earth, and water it, and make it to spring, and give seed to the sower, and bread to the eater:\nSo shall my word be, which shall go forth from my mouth: it shall not return to me void, but it shall do whatsoever I please, and shall prosper in the things for which I sent it.\nFor you shall go out with joy, and be led forth with peace: the mountains and the hills shall sing praise before you, and all the trees of the country shall clap their hands.\nInstead of the shrub, shall come up the fir tree, and instead of the nettle, shall come up the myrtle tree: and the Lord shall be named for an everlasting sign, that shall not be taken away.",
+              "cite": "Isaias 55:6-13 (Douay-Rheims; Isaiah 55:6-13 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "The Catholic Encyclopedia on parables"
+            },
+            {
+              "type": "quote",
+              "text": "The word parable (Hebrew mashal; Syrian mathla, Greek parabole) signifies in general a comparison, or a parallel, by which one thing is used to illustrate another. It is a likeness taken from the sphere of real, or sensible, or earthly incidents, in order to convey an ideal, or spiritual, or heavenly meaning.\n[...]\nThe image or comparison remains. It is primitive, interesting, and easily remembered; and its various applications give it a continual freshness. The story came into use long before the system, and will survive when systems are forgotten.",
+              "cite": "William Barry, “Parables”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "He that hath ears to hear, let him hear.",
+            "But he that received the seed upon good ground, is he that heareth the word, and understandeth, and beareth fruit, and yieldeth the one an hundredfold, and another sixty, and another thirty.",
+            "So shall my word be, which shall go forth from my mouth: it shall not return to me void, but it shall do whatsoever I please, and shall prosper in the things for which I sent it."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u3-l5",
+          "title": "Following St Paul's argument",
+          "kind": "deep",
+          "minutes": 11,
+          "hook": "2 Peter 3 on St Paul's letters, then the Epistle to the Romans read in long stretches, from its opening to the greetings of Tertius.",
+          "body": [
+            {
+              "type": "h",
+              "text": "St Peter on St Paul's letters"
+            },
+            {
+              "type": "quote",
+              "text": "Wherefore, dearly beloved, waiting for these things, be diligent that you may be found before him unspotted and blameless in peace.\nAnd account the longsuffering of our Lord, salvation: as also our most dear brother Paul, according to the wisdom given him, hath written to you:\nAs also in all his epistles, speaking in them of these things; in which are certain things hard to be understood, which the unlearned and unstable wrest, as they do also the other scriptures, to their own destruction.\nYou therefore, brethren, knowing these things before, take heed, lest being led aside by the error of the unwise, you fall from your own steadfastness.\nBut grow in grace and in the knowledge of our Lord and Saviour Jesus Christ. To him be glory both now and unto the day of eternity, Amen.",
+              "cite": "2 Peter 3:14-18 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Bishop Challoner's introduction to Romans"
+            },
+            {
+              "type": "quote",
+              "text": "St. Paul wrote this epistle at Corinth, when he was preparing to go to Jerusalem with the charitable contributions collected in Achaia and Macedonia for the relief of the Christians in Judea; which was about twenty-four years after Our Lord’s Ascension. It was written in Greek; but at the same time translated into Latin, for the benefit of those who did not understand that language. And though it is not the first of his Epistles in the order of time, yet it is first placed on account of sublimity of the matter contained in it, of the preeminence of the place to which it was sent, and in veneration of the Church.",
+              "cite": "Introduction to the Epistle to the Romans in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 1"
+            },
+            {
+              "type": "quote",
+              "text": "Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God.\nWhich he had promised before, by his prophets, in the holy scriptures,\nConcerning his Son, who was made to him of the seed of David, according to the flesh,\nWho was predestinated the Son of God in power, according to the spirit of sanctification, by the resurrection of our Lord Jesus Christ from the dead:\nBy whom we have received grace and apostleship for obedience to the faith, in all nations, for his name:\nAmong whom are you also the called of Jesus Christ:\nTo all that are at Rome, the beloved of God, called to be saints. Grace to you and peace, from God our Father and from the Lord Jesus Christ.\nFirst, I give thanks to my God, through Jesus Christ, for you all: because your faith is spoken of in the whole world.\nFor God is my witness, whom I serve in my spirit in the gospel of his Son, that without ceasing I make a commemoration of you:\nAlways in my prayers making request, if by any means now at length I may have a prosperous journey, by the will of God, to come unto you.\nFor I long to see you that I may impart unto you some spiritual grace, to strengthen you:\nThat is to say, that I may be comforted together in you by that which is common to us both, your faith and mine.\nAnd I would not have you ignorant, brethren, that I have often purposed to come unto you (and have been hindered hitherto) that I might have some fruit among you also, even as among other Gentiles.\nTo the Greeks and to the barbarians, to the wise and to the unwise, I am a debtor.\nSo (as much as is in me) I am ready to preach the gospel to you also that are at Rome.\nFor I am not ashamed of the gospel. For it is the power of God unto salvation to every one that believeth: to the Jew first and to the Greek.\nFor the justice of God is revealed therein, from faith unto faith, as it is written: The just man liveth by faith.",
+              "cite": "Romans 1:1-17 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 3"
+            },
+            {
+              "type": "quote",
+              "text": "But now, without the law, the justice of God is made manifest, being witnessed by the law and the prophets.\nEven the justice of God, by faith of Jesus Christ, unto all, and upon all them that believe in him: for there is no distinction.\nFor all have sinned and do need the glory of God.\nBeing justified freely by his grace, through the redemption that is in Christ Jesus,\nWhom God hath proposed to be a propitiation, through faith in his blood, to the shewing of his justice, for the remission of former sins,\nThrough the forbearance of God, for the shewing of his justice in this time: that he himself may be just and the justifier of him who is of the faith of Jesus Christ.\nWhere is then thy boasting? It is excluded. By what law? Of works? No, but by the law of faith.\nFor we account a man to be justified by faith, without the works of the law.\nIs he the God of the Jews only? Is he not also of the Gentiles? yes, of the Gentiles also.\nFor it is one God that justifieth circumcision by faith and uncircumcision through faith.\nDo we then, destroy the law through faith? God forbid! But we establish the law.",
+              "cite": "Romans 3:21-31 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 5"
+            },
+            {
+              "type": "quote",
+              "text": "Being justified therefore by faith, let us have peace with God, through our Lord Jesus Christ:\nBy whom also we have access through faith into this grace wherein we stand: and glory in the hope of the glory of the sons of God.\nAnd not only so: but we glory also in tribulations, knowing that tribulation worketh patience;\nAnd patience trial; and trial hope;\nAnd hope confoundeth not: because the charity of God is poured forth in our hearts, by the Holy Ghost who is given to us.\nFor why did Christ, when as yet we were weak, according to the time, die for the ungodly?\nFor scarce for a just man will one die: yet perhaps for a good man some one would dare to die.\nBut God commendeth his charity towards us: because when as yet we were sinners according to the time.\nChrist died for us. Much more therefore, being now justified by his blood, shall we be saved from wrath through him.\nFor if, when we were enemies, we were reconciled to God by the death of his Son: much more, being reconciled, shall we be saved by his life.\nAnd not only so: but also we glory in God, through our Lord Jesus Christ, by whom we have now received reconciliation.",
+              "cite": "Romans 5:1-11 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 6"
+            },
+            {
+              "type": "quote",
+              "text": "What shall we say, then? Shall we continue in sin, that grace may abound?\nGod forbid! For we that are dead to sin, how shall we live any longer therein?\nKnow you not that all we who are baptized in Christ Jesus are baptized in his death?\nFor we are buried together with him by baptism into death: that, as Christ is risen from the dead by the glory of the Father, so we also may walk in newness of life.\nFor if we have been planted together in the likeness of his death, we shall be also in the likeness of his resurrection.\nKnowing this, that our old man is crucified with him, that the body of sin may be destroyed, to the end that we may serve sin no longer.\nFor he that is dead is justified from sin.\nNow, if we be dead with Christ, we believe that we shall live also together with Christ.\nKnowing that Christ, rising again from the dead, dieth now no more. Death shall no more have dominion over him.\nFor in that he died to sin, he died once: but in that he liveth, he liveth unto God.\nSo do you also reckon that you are dead to sin, but alive unto God, in Christ Jesus our Lord.\nLet not sin therefore reign in your mortal body, so as to obey the lusts thereof.\nNeither yield ye your members as instruments of iniquity unto sin: but present yourselves to God, as those that are alive from the dead; and your members as instruments of justice unto God.\nFor sin shall not have dominion over you: for you are not under the law, but under grace.",
+              "cite": "Romans 6:1-14 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 10"
+            },
+            {
+              "type": "quote",
+              "text": "But what saith the scripture? The word is nigh thee; even in thy mouth and in thy heart. This is the word of faith, which we preach.\nFor if thou confess with thy mouth the Lord Jesus and believe in thy heart that God hath raised him up from the dead, thou shalt be saved.\nFor, with the heart, we believe unto justice: but, with the mouth, confession is made unto salvation.\nFor the scripture saith: Whosoever believeth in him shall not be confounded.\nFor there is no distinction of the Jew and the Greek: for the same is Lord over all, rich unto all that call upon him.\nFor whosoever shall call upon the name of the Lord shall be saved.\nHow then shall they call on him in whom they have not believed? Or how shall they believe him of whom they have not heard? And how shall they hear without a preacher?\nAnd how shall they preach unless they be sent, as it is written: How beautiful are the feet of them that preach the gospel of peace, of them that bring glad tidings of good things?\nBut all do not obey the gospel. For Isaias saith: Lord, who hath believed our report?\nFaith then cometh by hearing; and hearing by the word of Christ.",
+              "cite": "Romans 10:8-17 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 11:33-36"
+            },
+            {
+              "type": "quote",
+              "text": "O the depth of the riches of the wisdom and of the knowledge of God! How incomprehensible are his judgments, and how unsearchable his ways!\nFor who hath known the mind of the Lord? Or who hath been his counsellor?\nOr who hath first given to him, and recompense shall be made him?\nFor of him, and by him, and in him, are all things: to him be glory for ever. Amen.",
+              "cite": "Romans 11:33-36 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 12"
+            },
+            {
+              "type": "quote",
+              "text": "I beseech you therefore, brethren, by the mercy of God, that you present your bodies a living sacrifice, holy, pleasing unto God, your reasonable service.\nAnd be not conformed to this world: but be reformed in the newness of your mind, that you may prove what is the good and the acceptable and the perfect will of God.\nFor I say, by the grace that is given me, to all that are among you, not to be more wise than it behoveth to be wise, but to be wise unto sobriety and according as God hath divided to every one the measure of faith.\nFor as in one body we have many members, but all the members have not the same office:\nSo we, being many, are one body in Christ; and every one members one of another:\nAnd having different gifts, according to the grace that is given us, either prophecy, to be used according to the rule of faith;\nOr ministry, in ministering; or he that teacheth, in doctrine;\nHe that exhorteth, in exhorting; he that giveth, with simplicity; he that ruleth, with carefulness; he that sheweth mercy, with cheerfulness.\nLet love be without dissimulation. Hating that which is evil, cleaving to that which is good,\nLoving one another with the charity of brotherhood: with honour preventing one another.\nIn carefulness not slothful. In spirit fervent. Serving the Lord.\nRejoicing in hope. Patient in tribulation. Instant in prayer.\nCommunicating to the necessities of the saints. Pursuing hospitality.\nBless them that persecute you: bless, and curse not.\nRejoice with them that rejoice: weep with them that weep.\nBeing of one mind one towards another. Not minding high things, but consenting to the humble. Be not wise in your own conceits.\nTo no man rendering evil for evil. Providing good things, not only in the sight of God but also in the sight of all men.\nIf it be possible, as much as is in you, have peace with all men.\nRevenge not yourselves, my dearly beloved; but give place unto wrath, for it is written: Revenge is mine, I will repay, saith the Lord.\nBut if thy enemy be hungry, give him to eat; if he thirst, give him to drink. For, doing this, thou shalt heap coals of fire upon his head.\nBe not overcome by evil: but overcome evil by good.",
+              "cite": "Romans 12 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 15"
+            },
+            {
+              "type": "quote",
+              "text": "Now, we that are stronger ought to bear the infirmities of the weak and not to please ourselves.\nLet every one of you please his neighbour unto good, to edification.\nFor Christ did not please himself: but, as it is written: The reproaches of them that reproached thee fell upon me.\nFor what things soever were written were written for our learning: that, through patience and the comfort of the scriptures, we might have hope.\nNow the God of patience and of comfort grant you to be of one mind, one towards another, according to Jesus Christ:\nThat with one mind and with one mouth you may glorify God and the Father of our Lord Jesus Christ.",
+              "cite": "Romans 15:1-6 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Romans 16"
+            },
+            {
+              "type": "quote",
+              "text": "Timothy, my fellow labourer, saluteth you: and Lucius and Jason and Sosipater, my kinsmen.\nI, Tertius, who wrote this epistle, salute you in the Lord.\nCaius, my host, and the whole church saluteth you. Erastus, the treasurer of the city, saluteth you: and Quartus, a brother.\nThe grace of our Lord Jesus Christ be with you all. Amen.\nNow to him that is able to establish you, according to my gospel and the preaching of Jesus Christ, according to the revelation of the mystery which was kept secret from eternity;\n(Which now is made manifest by the scriptures of the prophets, according to the precept of the eternal God, for the obedience of faith) known among all nations:\nTo God, the only wise, through Jesus Christ, to whom be honour and glory for ever and ever. Amen.",
+              "cite": "Romans 16:21-27 (Douay-Rheims)"
+            },
+            {
+              "type": "quote",
+              "text": "Much becomes clear when we remember the personality of St. Paul and his custom of dictating his Epistles.",
+              "cite": "August Merk, “Epistle to the Romans”, Catholic Encyclopedia (1913)"
+            }
+          ],
+          "takeaways": [
+            "For it is the power of God unto salvation to every one that believeth: to the Jew first and to the Greek.",
+            "O the depth of the riches of the wisdom and of the knowledge of God!",
+            "I beseech you therefore, brethren, by the mercy of God, that you present your bodies a living sacrifice, holy, pleasing unto God, your reasonable service.",
+            "Be not overcome by evil: but overcome evil by good."
+          ],
+          "quiz": []
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "The Epistle to the Philippians",
+      "summary": "One whole letter read chapter by chapter with the passages that belong beside it and a few lines from St John Chrysostom, ending with Scripture on reading every day.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "The church at Philippi",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Acts 16 on the first Christians at Philippi, with the Douay introduction to the letter and Chrysostom's opening words.",
+          "body": [
+            {
+              "type": "h",
+              "text": "The letter"
+            },
+            {
+              "type": "quote",
+              "text": "The Philippians were the first among the Macedonians converted to the faith. They had a great veneration for St. Paul and supplied his wants when he was a prisoner in Rome, sending to him by Epaphroditus, by whom he sent this Epistle; in which he recommends charity, unity and humility and warns them against false teachers, whom he calls dogs and enemies of the cross of Christ. He also returns thanks for their benefactions.",
+              "cite": "Introduction to the Epistle to the Philippians in the Douay-Rheims Bible (Challoner revision)"
+            },
+            {
+              "type": "h",
+              "text": "How the church began"
+            },
+            {
+              "type": "quote",
+              "text": "And when they had passed through Phrygia and the country of Galatia, they were forbidden by the Holy Ghost to preach the word in Asia.\nAnd when they were come into Mysia, they attempted to go into Bithynia: and the Spirit of Jesus suffered them not.\nAnd when they had passed through Mysia, they went down to Troas.\nAnd a vision was shewed to Paul in the night, which was a man of Macedonia standing and beseeching him and saying: Pass over into Macedonia and help us.\nAnd as soon as he had seen the vision, immediately we sought to go into Macedonia: being assured that God had called us to preach the gospel to them.\nAnd sailing from Troas, we came with a straight course to Samothracia, and the day following to Neapolis.\nAnd from thence to Philippi, which is the chief city of part of Macedonia, a colony. And we were in this city some days conferring together.\nAnd upon the Sabbath day, we went forth without the gate by a river side, where it seemed that there was prayer: and sitting down, we spoke to the women that were assembled.\nAnd a certain woman named Lydia, a seller of purple, of the city of Thyatira, one that worshipped God, did hear: whose heart the Lord opened to attend to those things which were said by Paul.\nAnd when she was baptized, and her household, she besought us, saying: If you have judged me to be faithful to the Lord, come into my house and abide there. And she constrained us.\nAnd it came to pass, as we went to prayer, a certain girl having a pythonical spirit met us, who brought to her masters much gain by divining.\nThis same following Paul and us, cried out, saying: These men are the servants of the Most High God, who preach unto you the way of salvation.\nAnd this she did many days. But Paul being grieved, turned and said to the spirit: I command thee, in the name of Jesus Christ, to go out from her. And he went out the same hour.\nBut her masters, seeing that the hope of their gain was gone, apprehending Paul and Silas, brought them into the market place to the rulers.\nAnd presenting them to the magistrates, they said: These men disturb our city, being Jews:\nAnd preach a fashion which it is not lawful for us to receive nor observe, being Romans.\nAnd the people ran together against them: and the magistrates, rending off their clothes, commanded them to be beaten with rods.\nAnd when they had laid many stripes upon them, they cast them into prison, charging the gaoler to keep them diligently.\nWho having received such a charge, thrust them into the inner prison and made their feet fast in the stocks.\nAnd at midnight, Paul and Silas, praying, praised God. And they that were in prison heard them.\nAnd suddenly there was a great earthquake, so that the foundations of the prison were shaken. And immediately all the doors were opened and the bands of all were loosed.\nAnd the keeper of the prison, awakening out of his sleep and seeing the doors of the prison open, drawing his sword, would have killed himself, supposing that the prisoners had been fled.\nBut Paul cried with a loud voice, saying: Do thyself no harm, for we all are here.\nThen calling for a light, he went in: and trembling, fell down at the feet of Paul and Silas.\nAnd bringing them out, he said: Masters, what must I do, that I may be saved?\nBut they said: believe in the Lord Jesus: and thou shalt be saved, and thy house.\nAnd they preached the word of the Lord to him and to all that were in his house.\nAnd he, taking them the same hour of the night, washed their stripes: and himself was baptized, and all his house immediately.\nAnd when he had brought them into his own house, he laid the table for them: and rejoiced with all his house, believing God.\nAnd when the day was come, the magistrates sent the serjeants, saying: Let those men go.\nAnd the keeper of the prison told these words to Paul: The magistrates have sent to let you go. Now therefore depart. And go in peace.\nBut Paul said to them: They have beaten us publicly, uncondemned, men that are Romans, and have cast us into prison. And now do they thrust us out privately? Not so: but let them come.\nAnd let us out themselves. And the serjeants told these words to the magistrates. And they were afraid: hearing that they were Romans.\nAnd coming, they besought them: and bringing them out, they desired them to depart out of the city.\nAnd they went out of the prison and entered into the house of Lydia: and having seen the brethren, they comforted them and departed.",
+              "cite": "Acts 16:6-40 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom introduces the letter"
+            },
+            {
+              "type": "quote",
+              "text": "The Philippians are of a city in Macedonia, a city that is a colony, as Luke saith. Here that seller of purple was converted, a woman of uncommon piety and heedfulness. Here the ruler of the synagogue believed. Here was Paul scourged with Silas.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Introductory Discourse, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            }
+          ],
+          "takeaways": [
+            "And a vision was shewed to Paul in the night, which was a man of Macedonia standing and beseeching him and saying: Pass over into Macedonia and help us.",
+            "And at midnight, Paul and Silas, praying, praised God.",
+            "But they said: believe in the Lord Jesus: and thou shalt be saved, and thy house."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u4-l2",
+          "title": "Philippians 1: news from prison",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The whole of Philippians 1, a few lines from Chrysostom's Homily II, and the last verses of Acts, on Paul's two years in Rome.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Philippians 1"
+            },
+            {
+              "type": "quote",
+              "text": "Paul and Timothy, the servants of Jesus Christ: to all the saints in Christ Jesus who are at Philippi, with the bishops and deacons.\nGrace be unto you and peace, from God our Father and from the Lord Jesus Christ.\nI give thanks to my God in every remembrance of you:\nAlways in all my prayers making supplication for you all with joy:\nFor your communication in the gospel of Christ, from the first day until now.\nBeing confident of this very thing: that he who hath begun a good work in you will perfect it unto the day of Christ Jesus.\nAs it is meet for me to think this for you all, for that I have you in my heart; and that, in my bands and in the defence and confirmation of the gospel, you all are partakers of my joy.\nFor God is my witness how I long after you all in the bowels of Jesus Christ.\nAnd this I pray: That your charity may more and more abound in knowledge and in all understanding:\nThat you may approve the better things: that you may be sincere and without offence unto the day of Christ:\nFilled with the fruit of justice, through Jesus Christ, unto the glory and praise of God.\nNow, brethren, I desire you should know that the things which have happened to me have fallen out rather to the furtherance of the gospel:\nSo that my bands are made manifest in Christ, in all the court and in all other places.\nAnd many of the brethren in the Lord, growing confident by my bands, are much more bold to speak the word of God without fear.\nSome indeed, even out of envy and contention: but some also for good will preach Christ.\nSome out of charity, knowing that I am set for the defence of the gospel.\nAnd some out of contention preach Christ not sincerely: supposing that they raise affliction to my bands.\nBut what then? So that by all means, whether by occasion or by truth, Christ be preached: in this also I rejoice, yea, and will rejoice.\nFor I know that this shall fall out to me unto salvation, through your prayer and the supply of the Spirit of Jesus Christ,\nAccording to my expectation and hope; that in nothing I shall be confounded: but with all confidence, as always, so now also, shall Christ be magnified in my body, whether it be by life or by death.\nFor to me, to live is Christ: and to die is gain.\nAnd if to live in the flesh: this is to me the fruit of labour. And what I shall choose I know not.\nBut I am straitened between two: having a desire to be dissolved and to be with Christ, a thing by far the better.\nBut to abide still in the flesh is needful for you.\nAnd having this confidence, I know that I shall abide and continue with you all, for your furtherance and joy of faith:\nThat your rejoicing may abound in Christ Jesus for me, by my coming to you again.\nOnly let your conversation be worthy of the gospel of Christ: that, whether I come and see you, or, being absent, may hear of you, that you stand fast in one spirit, with one mind labouring together for the faith of the gospel.\nAnd in nothing be ye terrified by the adversaries: which to them is a cause of perdition, but to you of salvation, and this from God.\nFor unto you it is given for Christ, not only to believe in him, but also to suffer for him:\nHaving the same conflict as that which you have seen in me and now have heard of me.",
+              "cite": "Philippians 1 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on these verses"
+            },
+            {
+              "type": "quote",
+              "text": "It was likely they would grieve when they heard he was in bonds, and imagine that the preaching was at a stand. What then? He straightway destroys this suspicion.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Homily II, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            },
+            {
+              "type": "h",
+              "text": "Acts 28"
+            },
+            {
+              "type": "quote",
+              "text": "And when we were come to Rome, Paul was suffered to dwell by himself, with a soldier that kept him.\nAnd after the third day, he called together the chief of the Jews. And when they were assembled, he said to them: Men, brethren, I, having done nothing against the people or the custom of our fathers, was delivered prisoner from Jerusalem into the hands of the Romans.\nWho, when they had examined me, would have released me, for that there was no cause of death in me.\nBut the Jews contradicting it, I was constrained to appeal unto Caesar: not that I had anything to accuse my nation of.\nFor this cause therefore I desired to see you and to speak to you. Because that for the hope of Israel, I am bound with this chain.\nBut they said to him: We neither received letters concerning thee from Judea: neither did any of the brethren that came hither relate or speak any evil of thee.\nBut we desire to hear of thee what thou thinkest: for as concerning this sect, we know that it is every where contradicted.\nAnd when they had appointed him a day, there came very many to him unto his lodgings. To whom he expounded, testifying the kingdom of God and persuading them concerning Jesus, out of the law of Moses and the prophets, from morning until evening.\nAnd some believed the things that were said: but some believed not.\nAnd when they agreed not among themselves, they departed, Paul speaking this one word: Well did the Holy Ghost speak to our fathers by Isaias the prophet,\nSaying: Go to this people and say to them: With the ear you shall hear and shall not understand: and seeing you shall see and shall not perceive.\nFor the heart of this people is grown gross, and with their ears have they heard heavily and their eyes they have shut, lest perhaps they should see with their eyes and hear with their ears and understand with their heart and should be converted: and I should heal them.\nBe it known therefore to you that this salvation of God is sent to the Gentiles: and they will hear it.\nAnd when he had said these things, the Jews went out from him, having much reasoning among themselves.\nAnd he remained two whole years in his own hired lodging: and he received all that came in to him,\nPreaching the kingdom of God and teaching the things which concern the Lord Jesus Christ, with all confidence, without prohibition.",
+              "cite": "Acts 28:16-31 (Douay-Rheims)"
+            }
+          ],
+          "takeaways": [
+            "Being confident of this very thing: that he who hath begun a good work in you will perfect it unto the day of Christ Jesus.",
+            "For to me, to live is Christ: and to die is gain.",
+            "Preaching the kingdom of God and teaching the things which concern the Lord Jesus Christ, with all confidence, without prohibition."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u4-l3",
+          "title": "Philippians 2: an exhortation to humility",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The whole of Philippians 2, one line from Chrysostom, and Isaias 45:18-25.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Philippians 2"
+            },
+            {
+              "type": "quote",
+              "text": "If there be therefore any consolation in Christ, if any comfort of charity, if any society of the spirit, if any bowels of commiseration:\nFulfil ye my joy, that you be of one mind, having the same charity, being of one accord, agreeing in sentiment.\nLet nothing be done through contention: neither by vain glory. But in humility, let each esteem others better than themselves:\nEach one not considering the things that are his own, but those that are other men’s.\nFor let this mind be in you, which was also in Christ Jesus:\nWho being in the form of God, thought it not robbery to be equal with God:\nBut emptied himself, taking the form of a servant, being made in the likeness of men, and in habit found as a man.\nHe humbled himself, becoming obedient unto death, even to the death of the cross.\nFor which cause, God also hath exalted him and hath given him a name which is above all names:\nThat in the name of Jesus every knee should bow, of those that are in heaven, on earth, and under the earth:\nAnd that every tongue should confess that the Lord Jesus Christ is in the glory of God the Father.\nWherefore, my dearly beloved, (as you have always obeyed, not as in my presence only but much more now in my absence) with fear and trembling work out your salvation.\nFor it is God who worketh in you, both to will and to accomplish, according to his good will.\nAnd do ye all things without murmurings and hesitations:\nThat you may be blameless and sincere children of God, without reproof, in the midst of a crooked and perverse generation: among whom you shine as lights in the world.\nHolding forth the word of life to my glory in the day of Christ: because I have not run in vain, nor laboured in vain.\nYea, and if I be made a victim upon the sacrifice and service of your faith, I rejoice and congratulate with you all.\nAnd for the selfsame thing, do you also rejoice and congratulate with me.\nAnd I hope in the Lord Jesus to send Timothy unto you shortly, that I also may be of good comfort, when I know the things concerning you.\nFor I have no man so of the same mind, who with sincere affection is solicitous for you.\nFor all seek the things that are their own not the things that are Jesus Christ’s.\nNow know ye the proof of him: that as a son with the father, so hath he served with me in the gospel.\nHim therefore I hope to send unto you immediately: so soon as I shall see how it will go with me.\nAnd I trust in the Lord that I myself also shall come to you shortly.\nBut I have thought it necessary to send to you Epaphroditus, my brother and fellow labourer and fellow soldier, but your apostle: and he that hath ministered to my wants.\nFor indeed he longed after you all: and was sad, for that you had heard that he was sick.\nFor indeed he was sick, nigh unto death: but God had mercy on him. And not only on him, but on me also, lest I should have sorrow upon sorrow.\nTherefore, I sent him the more speedily: that seeing him again, you may rejoice, and I may be without sorrow.\nReceive him therefore with all joy in the Lord: and treat with honour such as he is.\nBecause for the work of Christ he came to the point of death: delivering his life, that he might fulfil that which on your part was wanting towards my service.",
+              "cite": "Philippians 2 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on this passage"
+            },
+            {
+              "type": "quote",
+              "text": "This too the blessed Paul did; in exhorting them to humility, he brought forward Christ.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Homily VI, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            },
+            {
+              "type": "h",
+              "text": "Isaias 45"
+            },
+            {
+              "type": "quote",
+              "text": "For thus saith the Lord that created the heavens, God himself that formed the earth, and made it, the very maker thereof: he did not create it in vain: he formed it to be inhabited. I am the Lord, and there is no other.\nI have not spoken in secret, in a dark place of the earth: I have not said to the seed of Jacob: Seek me in vain. I am the Lord that speak justice, that declare right things.\nAssemble yourselves, and come, and draw near together, ye that are saved of the Gentiles: they have no knowledge that set up the wood of their graven work, and pray to a god that cannot save.\nTell ye, and come, and consult together: who hath declared this from the beginning, who hath foretold this from that time? Have not I the Lord, and there is no God else besides me? A just God and a saviour, there is none besides me.\nBe converted to me, and you shall be saved, all ye ends of the earth: for I am God, and there is no other.\nI have sworn by myself, the word of justice shall go out of my mouth, and shall not return:\nFor every knee shall be bowed to me, and every tongue shall swear.\nTherefore shall he say: In the Lord are my justices and empire: they shall come to him, and all that resist him shall be confounded.",
+              "cite": "Isaias 45:18-25 (Douay-Rheims; Isaiah 45:18-25 in most modern Bibles)"
+            }
+          ],
+          "takeaways": [
+            "He humbled himself, becoming obedient unto death, even to the death of the cross.",
+            "For it is God who worketh in you, both to will and to accomplish, according to his good will.",
+            "Be converted to me, and you shall be saved, all ye ends of the earth: for I am God, and there is no other."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u4-l4",
+          "title": "Philippians 3 and the runner",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "The whole of Philippians 3, Chrysostom on the runner, and three more passages on the race: 1 Corinthians 9, Hebrews 12 and 2 Timothy 4.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Philippians 3"
+            },
+            {
+              "type": "quote",
+              "text": "As to the rest, my brethren, rejoice in the Lord. To write the same things to you, to me indeed is not wearisome, but to you is necessary.\nBeware of dogs: beware of evil workers: beware of the concision.\nFor we are the circumcision, who in spirit serve God and glory in Christ Jesus, not having confidence in the flesh.\nThough I might also have confidence in the flesh. If any other thinketh he may have confidence in the flesh, I more:\nBeing circumcised the eighth day, of the stock of Israel, of the tribe of Benjamin, an Hebrew of the Hebrews. According to the law, a Pharisee:\nAccording to zeal, persecuting the church of God: According to the justice that is in the law, conversing without blame.\nBut the things that were gain to me, the same I have counted loss for Christ.\nFurthermore, I count all things to be but loss for the excellent knowledge of Jesus Christ, my Lord: for whom I have suffered the loss of all things and count them but as dung, that I may gain Christ.\nAnd may be found in him, not having my justice, which is of the law, but that which is of the faith of Christ Jesus, which is of God: justice in faith.\nThat I may know him and the power of his resurrection and the fellowship of his sufferings: being made conformable to his death,\nIf by any means I may attain to the resurrection which is from the dead.\nNot as though I had already attained, or were already perfect: but I follow after, if I may by any means apprehend, wherein I am also apprehended by Christ Jesus.\nBrethren, I do not count myself to have apprehended. But one thing I do: Forgetting the things that are behind and stretching forth myself to those that are before,\nI press towards the mark, to the prize of the supernal vocation of God in Christ Jesus.\nLet us therefore, as many as are perfect, be thus minded: and if in any thing you be otherwise minded, this also God will reveal to you,\nNevertheless, whereunto we are come, that we be of the same mind, let us also continue in the same rule.\nBe ye followers of me, brethren: and observe them who walk so as you have our model.\nFor many walk, of whom I have told you often (and now tell you weeping) that they are enemies of the cross of Christ:\nWhose end is destruction: whose God is their belly: and whose glory is in their shame: who mind earthly things.\nBut our conversation is in heaven: from whence also we look for the Saviour, our Lord Jesus Christ,\nWho will reform the body of our lowness, made like to the body of his glory, according to the operation whereby also he is able to subdue all things unto himself.",
+              "cite": "Philippians 3 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "St John Chrysostom on the runner"
+            },
+            {
+              "type": "quote",
+              "text": "For the runner reckons not up how many circuits he hath finished, but how many are left. We too should reckon up, not how far we are advanced in virtue, but how much remains for us.",
+              "cite": "St John Chrysostom, Homilies on Philippians, Homily XII, tr. W. C. Cotton (Nicene and Post-Nicene Fathers, Series 1, vol. 13)"
+            },
+            {
+              "type": "h",
+              "text": "1 Corinthians 9"
+            },
+            {
+              "type": "quote",
+              "text": "Know you not that they that run in the race, all run indeed, but one receiveth the prize. So run that you may obtain.\nAnd every one that striveth for the mastery refraineth himself from all things. And they indeed that they may receive a corruptible crown: but we an incorruptible one.\nI therefore so run, not as at an uncertainty: I so fight, not as one beating the air.\nBut I chastise my body and bring it into subjection: lest perhaps, when I have preached to others, I myself should become a castaway.",
+              "cite": "1 Corinthians 9:24-27 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Hebrews 12"
+            },
+            {
+              "type": "quote",
+              "text": "And therefore we also having so great a cloud of witnesses over our head, laying aside every weight and sin which surrounds us, let us run by patience to the fight proposed to us:\nLooking on Jesus, the author and finisher of faith, who, having joy set before him, endured the cross, despising the shame, and now sitteth on the right hand of the throne of God.\nFor think diligently upon him that endured such opposition from sinners against himself that you be not wearied, fainting in your minds.",
+              "cite": "Hebrews 12:1-3 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "2 Timothy 4"
+            },
+            {
+              "type": "quote",
+              "text": "For I am even now ready to be sacrificed: and the time of my dissolution is at hand.\nI have fought a good fight: I have finished my course: I have kept the faith.\nAs to the rest, there is laid up for me a crown of justice which the Lord the just judge will render to me in that day: and not only to me, but to them also that love his coming. Make haste to come to me quickly.",
+              "cite": "2 Timothy 4:6-8 (Douay-Rheims)"
+            }
+          ],
+          "takeaways": [
+            "I press towards the mark, to the prize of the supernal vocation of God in Christ Jesus.",
+            "So run that you may obtain.",
+            "I have fought a good fight: I have finished my course: I have kept the faith."
+          ],
+          "quiz": []
+        },
+        {
+          "id": "u4-l5",
+          "title": "Philippians 4 and a habit of daily reading",
+          "kind": "deep",
+          "minutes": 11,
+          "hook": "The whole of Philippians 4, which holds verses 6 and 7, then passages from across the Bible on hearing and reading the word of God, with St Jerome on reading every day.",
+          "body": [
+            {
+              "type": "h",
+              "text": "Philippians 4"
+            },
+            {
+              "type": "quote",
+              "text": "Therefore my dearly beloved brethren and most desired, my joy and my crown: so stand fast in the Lord, my dearly beloved.\nI beg of Evodia and I beseech Syntyche to be of one mind in the Lord.\nAnd I entreat thee also, my sincere companion, help those women who have laboured with me in the gospel, with Clement and the rest of my fellow labourers, whose names are in the book of life.\nRejoice in the Lord always: again, I say, rejoice.\nLet your modesty be known to all men. The Lord is nigh.\nBe nothing solicitous: but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God.\nAnd the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus.\nFor the rest, brethren, whatsoever things are true, whatsoever modest, whatsoever just, whatsoever holy, whatsoever lovely, whatsoever of good fame, if there be any virtue, if any praise of discipline: think on these things.\nThe things which you have both learned and received and heard and seen in me, these do ye: and the God of peace shall be with you.\nNow I rejoice in the Lord exceedingly that now at length your thought for me hath flourished again, as you did also think; but you were busied.\nI speak not as it were for want. For I have learned, in whatsoever state I am, to be content therewith.\nI know both how to be brought low, and I know how to abound (every where and in all things I am instructed): both to be full and to be hungry: both to abound and to suffer need.\nI can do all things in him who strengtheneth me.\nNevertheless, you have done well in communicating to my tribulation.\nAnd you also know, O Philippians, that in the beginning of the gospel, when I departed from Macedonia, no church communicated with me as concerning giving and receiving, but you only.\nFor unto Thessalonica also you sent once and again for my use.\nNot that I seek the gift: but I seek the fruit that may abound to your account.\nBut I have all and abound: I am filled, having received from Epaphroditus the things you sent, an odour of sweetness, an acceptable sacrifice, pleasing to God.\nAnd may my God supply all your want, according to his riches in glory in Christ Jesus.\nNow to God and our Father be glory, world without end. Amen.\nSalute ye every saint in Christ Jesus.\nThe brethren who are with me salute you. All the saints salute you: especially they that are of Caesar’s household.\nThe grace of our Lord Jesus Christ be with your spirit. Amen.",
+              "cite": "Philippians 4 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Deuteronomy 6"
+            },
+            {
+              "type": "quote",
+              "text": "Hear, O Israel, the Lord our God is one Lord.\nThou shalt love the Lord thy God with thy whole heart, and with thy whole soul, and with thy whole strength.\nAnd these words which I command thee this day, shall be in thy heart:\nAnd thou shalt tell them to thy children, and thou shalt meditate upon them sitting in thy house, and walking on thy journey, sleeping and rising.\nAnd thou shalt bind them as a sign on thy hand, and they shall be and shall move between thy eyes.\nAnd thou shalt write them in the entry, and on the doors of thy house.",
+              "cite": "Deuteronomy 6:4-9 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Josue 1"
+            },
+            {
+              "type": "quote",
+              "text": "Take courage therefore, and be very valiant: that thou mayst observe and do all the law, which Moses my servant hath commanded thee: turn not from it to the right hand or to the left, that thou mayst understand all things which thou dost.\nLet not the book of this law depart from thy mouth: but thou shalt meditate on it day and night, that thou mayst observe and do all things that are written in it: then shalt thou direct thy way, and understand it.\nBehold I command thee, take courage, and be strong. Fear not, and be not dismayed: because the Lord thy God is with thee in all things whatsoever thou shalt go to.",
+              "cite": "Josue 1:7-9 (Douay-Rheims; Joshua 1:7-9 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 118: Aleph and Beth"
+            },
+            {
+              "type": "quote",
+              "text": "Alleluia.\nALEPH.\nBlessed are the undefiled in the way, who walk in the law of the Lord.\nBlessed are they that search his testimonies: that seek him with their whole heart.\nFor they that work iniquity, have not walked in his ways.\nThou hast commanded thy commandments to be kept most diligently.\nO! that my ways may be directed to keep thy justifications.\nThen shall I not be confounded, when I shall look into all thy commandments.\nI will praise thee with uprightness of heart, when I shall have learned the judgments of thy justice.\nI will keep thy justifications: O! do not thou utterly forsake me.\nBETH.\nBy what doth a young man correct his way? by observing thy words.\nWith my whole heart have I sought after thee: let me not stray from thy commandments.\nThy words have I hidden in my heart, that I may not sin against thee.\nBlessed art thou, O Lord: teach me thy justifications.\nWith my lips I have pronounced all the judgments of thy mouth.\nI have been delighted in the way of thy testimonies, as in all riches.\nI will meditate on thy commandments: and I will consider thy ways.\nI will think of thy justifications: I will not forget thy words.",
+              "cite": "Psalm 118:1-16 (Douay-Rheims; Psalm 119:1-16 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Psalm 118: Mem and Nun"
+            },
+            {
+              "type": "quote",
+              "text": "MEM.\nO how have I loved thy law, O Lord! it is my meditation all the day.\nThrough thy commandment, thou hast made me wiser than my enemies: for it is ever with me.\nI have understood more than all my teachers: because thy testimonies are my meditation.\nI have had understanding above ancients: because I have sought thy commandments.\nI have restrained my feet from every evil way: that I may keep thy words.\nI have not declined from thy judgments, because thou hast set me a law.\nHow sweet are thy words to my palate! more than honey to my mouth.\nBy thy commandments I have had understanding: therefore have I hated every way of iniquity.\nNUN.\nThy word is a lamp to my feet, and a light to my paths.\nI have sworn and am determined to keep the judgments of thy justice.\nI have been humbled, O Lord, exceedingly: quicken thou me according to thy word.\nThe free offerings of my mouth make acceptable, O Lord: and teach me thy judgments.\nMy soul is continually in my hands: and I have not forgotten thy law.\nSinners have laid a snare for me: but I have not erred from thy precepts.\nI have purchased thy testimonies for an inheritance for ever: because they are the joy of my heart.\nI have inclined my heart to do thy justifications for ever, for the reward.",
+              "cite": "Psalm 118:97-112 (Douay-Rheims; Psalm 119:97-112 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Ecclesiasticus 6"
+            },
+            {
+              "type": "quote",
+              "text": "My son, from thy youth up receive instruction, and even to thy grey hairs thou shalt find wisdom.\nCome to her as one that plougheth, and soweth, and wait for her good fruits:\nFor in working about her thou shalt labour a little, and shalt quickly eat of her fruits.\nHow very unpleasant is wisdom to the unlearned, and the unwise will not continue with her.\nShe shall be to them as a mighty stone of trial, and they will cast her from them before it be long.\nFor the wisdom of doctrine is according to her name, and she is not manifest unto many, but with them to whom she is known, she continueth even to the sight of God.\nGive ear, my son, and take wise counsel, and cast not away my advice.\nPut thy feet into her fetters, and thy neck into her chains:\nBow down thy shoulder, and bear her, and be not grieved with her bands.\nCome to her with all thy mind, and keep her ways with all thy power.\nSearch for her, and she shall be made known to thee, and when thou hast gotten her, let her not go:\nFor in the latter end thou shalt find rest in her, and she shall be turned to thy joy.\nThen shall her fetters be a strong defence for thee, and a firm foundation, and her chain a robe of glory:\nFor in her is the beauty of life, and her bands are a healthful binding.\nThou shalt put her on as a robe of glory, and thou shalt set her upon thee as a crown of joy.\nMy son, if thou wilt attend to me, thou shalt learn: and if thou wilt apply thy mind, thou shalt be wise.\nIf thou wilt incline thy ear, thou shalt receive instruction: and if thou love to hear, thou shalt be wise.\nStand in the multitude of ancients that are wise, and join thyself from thy heart to their wisdom, that thou mayst hear every discourse of God, and the sayings of praise may not escape thee.\nAnd if thou see a man of understanding, go to him early in the morning, and let thy foot wear the steps of his doors.\nLet thy thoughts be upon the precepts of God, and meditate continually on his commandments: and he will give thee a heart, and the desire of wisdom shall be given to thee.",
+              "cite": "Ecclesiasticus 6:18-37 (Douay-Rheims; the book is called Sirach in modern Catholic Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "Luke 4"
+            },
+            {
+              "type": "quote",
+              "text": "And he came to Nazareth, where he was brought up: and he went into the synagogue, according to his custom, on the sabbath day: and he rose up to read.\nAnd the book of Isaias the prophet was delivered unto him. And as he unfolded the book, he found the place where it was written:\nThe spirit of the Lord is upon me. Wherefore he hath anointed me to preach the gospel to the poor, he hath sent me to heal the contrite of heart,\nTo preach deliverance to the captives and sight to the blind, to set at liberty them that are bruised, to preach the acceptable year of the Lord and the day of reward.\nAnd when he had folded the book, he restored it to the minister and sat down. And the eyes of all in the synagogue were fixed on him.\nAnd he began to say to them: This day is fulfilled this scripture in your ears.\nAnd all gave testimony to him. And they wondered at the words of grace that proceeded from his mouth. And they said: Is not this the son of Joseph?",
+              "cite": "Luke 4:16-22 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Luke 10"
+            },
+            {
+              "type": "quote",
+              "text": "Now it came to pass, as they went, that he entered into a certain town: and a certain woman named Martha received him into her house.\nAnd she had a sister called Mary, who, sitting also at the Lord’s feet, heard his word.\nBut Martha was busy about much serving. Who stood and said: Lord, hast thou no care that my sister hath left me alone to serve? Speak to her therefore, that she help me.\nAnd the Lord answering, said to her: Martha, Martha, thou art careful and art troubled about many things:\nBut one thing is necessary. Mary hath chosen the best part, which shall not be taken away from her.",
+              "cite": "Luke 10:38-42 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "The Bereans"
+            },
+            {
+              "type": "quote",
+              "text": "But the brethren immediately sent away Paul and Silas by night unto Berea. Who, when they were come thither, went into the synagogue of the Jews.\nNow these were more noble than those in Thessalonica, who received the word with all eagerness, daily searching the scriptures, whether these things were so.\nAnd many indeed of them believed: and of honourable women that were Gentiles and of men, not a few.",
+              "cite": "Acts 17:10-12 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "James 1"
+            },
+            {
+              "type": "quote",
+              "text": "You know, my dearest brethren. And let every man be swift to hear, but slow to speak and slow to anger.\nFor the anger of man worketh not the justice of God.\nWherefore, casting away all uncleanness and abundance of naughtiness, with meekness receive the ingrafted word, which is able to save your souls.\nBut be ye doers of the word and not hearers only, deceiving your own selves.\nFor if a man be a hearer of the word and not a doer, he shall be compared to a man beholding his own countenance in a glass.\nFor he beheld himself and went his way and presently forgot what manner of man he was.\nBut he that hath looked into the perfect law of liberty and hath continued therein, not becoming a forgetful hearer but a doer of the work: this man shall be blessed in his deed.",
+              "cite": "James 1:19-25 (Douay-Rheims)"
+            },
+            {
+              "type": "h",
+              "text": "Apocalypse 1"
+            },
+            {
+              "type": "quote",
+              "text": "The Revelation of Jesus Christ, which God gave unto him, to make known to his servants the things which must shortly come to pass: and signified, sending by his angel to his servant John,\nWho hath given testimony to the word of God and the testimony of Jesus Christ, what things soever he hath seen.\nBlessed is he that readeth and heareth the words of this prophecy: and keepeth those things which are written in it. For the time is at hand.",
+              "cite": "Apocalypse 1:1-3 (Douay-Rheims; Revelation 1:1-3 in most modern Bibles)"
+            },
+            {
+              "type": "h",
+              "text": "St Jerome on daily reading"
+            },
+            {
+              "type": "quote",
+              "text": "Read often, learn all that you can. Let sleep overcome you, the roll still in your hands; when your head falls, let it be on the sacred page.",
+              "cite": "St Jerome, Letter XXII, to Eustochium, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            },
+            {
+              "type": "quote",
+              "text": "Let her treasures be not silks or gems but manuscripts of the holy scriptures; and in these let her think less of gilding, and Babylonian parchment, and arabesque patterns, than of correctness and accurate punctuation. Let her begin by learning the psalter, and then let her gather rules of life out of the proverbs of Solomon. From the Preacher let her gain the habit of despising the world and its vanities. Let her follow the example set in Job of virtue and of patience. Then let her pass on to the gospels never to be laid aside when once they have been taken in hand. Let her also drink in with a willing heart the Acts of the Apostles and the Epistles.",
+              "cite": "St Jerome, Letter CVII, to Laeta, tr. W. H. Fremantle (Nicene and Post-Nicene Fathers, Series 2, vol. 6)"
+            }
+          ],
+          "takeaways": [
+            "Be nothing solicitous: but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God.",
+            "And the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus.",
+            "Let not the book of this law depart from thy mouth: but thou shalt meditate on it day and night, that thou mayst observe and do all things that are written in it: then shalt thou direct thy way, and understand it.",
+            "Thy word is a lamp to my feet, and a light to my paths."
+          ],
+          "quiz": []
+        }
+      ]
+    }
+  ]
+}

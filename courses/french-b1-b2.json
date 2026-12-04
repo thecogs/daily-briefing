@@ -1,0 +1,2874 @@
+{
+  "id": "french-b1-b2",
+  "title": "French: from B1 to B2",
+  "emoji": "🥐",
+  "color": "navy",
+  "tagline": "Tame the subjunctive, tell a great story and sound truly natural in French.",
+  "description": "Four units that take a solid B1 to a confident B2: the subjunctive without fear, storytelling with every past tense, arguing with nuance and hypotheses, and the pronouns, register and idioms of real speech. Every lesson teaches through short original French passages you can listen to, with English explanations and a quiz.",
+  "level": "Intermediate",
+  "units": [
+    {
+      "id": "u1",
+      "title": "The subjunctive without fear",
+      "summary": "Learn what switches the subjunctive on, build any form in seconds, and know when French quietly steps around it.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "A mood, not a tense",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "One word before *que* decides the shape of every verb that follows it.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A French friend sends you two texts on a Friday. The first: *Je sais que tu viens ce soir.* The second: *Je veux que tu viennes ce soir.* Same *que*, same *tu*, same evening, yet *viens* has turned into *viennes*. Nothing about time has changed. What changed is the speaker's stance: the first sentence states a fact, the second voices a wish."
+            },
+            {
+              "type": "p",
+              "text": "That is the subjunctive in one move. It is a mood, not a tense: the form a verb takes when its clause is not offered as plain fact but filtered through someone's will, feelings, sense of necessity or doubt. The switch almost always sits in the main clause, just before *que*."
+            },
+            {
+              "type": "h",
+              "text": "Four families of triggers"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Wanting and asking:** vouloir que, souhaiter que, préférer que, exiger que, demander que.",
+                "**Feelings:** être content que, avoir peur que, regretter que, être surpris que, c'est dommage que.",
+                "**Necessity and possibility:** il faut que, il est important que, il est possible que, il se peut que.",
+                "**Doubt and denial:** douter que, ne pas être sûr que, il est peu probable que, nier que."
+              ]
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Il faut que je parte avant minuit.",
+                  "I have to leave before midnight."
+                ],
+                [
+                  "Ma mère est ravie que tu sois là.",
+                  "My mother is delighted that you're here."
+                ],
+                [
+                  "C'est dommage qu'il ne puisse pas venir.",
+                  "It's a shame he can't come."
+                ],
+                [
+                  "Je doute qu'il fasse beau demain.",
+                  "I doubt the weather will be nice tomorrow."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Look at that last example. The subjunctive has no future of its own: *qu'il fasse beau demain* points at tomorrow with a present subjunctive. The time comes from the context, not from the verb."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "A trigger is not enough on its own; you also need a change of subject. *Je veux que je parte* is wrong. When the same person wants and does, French uses an infinitive: *Je veux partir.* Lesson 4 of this unit is all about these escape hatches."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Say these aloud and feel the same form come back each time: *Je veux que tu viennes. Il faut que tu viennes. Je suis content que tu viennes.* Three triggers, one *viennes*."
+            }
+          ],
+          "takeaways": [
+            "The subjunctive is a mood: it marks a clause as wanted, felt, needed or doubted rather than stated as fact.",
+            "The trigger sits in the main clause, usually just before *que*.",
+            "The present subjunctive also covers the future: *Je doute qu'il vienne demain.*",
+            "With no change of subject, French uses an infinitive instead: *Je veux partir.*"
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which sentence needs a subjunctive in the blank?",
+              "options": [
+                "Je suis sûr qu'il ___ raison.",
+                "Je sais qu'elle ___ en retard.",
+                "Je suis content qu'il ___ là.",
+                "Il est évident qu'ils ___ fatigués."
+              ],
+              "answer": 2,
+              "explain": "*Être content que* expresses a feeling, so it takes the subjunctive: *qu'il soit là*. Certainty, knowledge and evidence (*sûr*, *savoir*, *évident*) present facts and take the indicative."
+            },
+            {
+              "type": "fill",
+              "q": "Il faut que tu ___ (venir) avant huit heures.",
+              "answers": [
+                "viennes"
+              ],
+              "explain": "*Il faut que* is the classic necessity trigger. The present subjunctive of *venir* for *tu* is *viennes*."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is *Je veux que je parte* wrong?",
+              "options": [
+                "*Vouloir* never takes the subjunctive.",
+                "*Partir* has no subjunctive form.",
+                "It should be *je veux que je pars*.",
+                "Both clauses have the same subject, so French uses an infinitive: *je veux partir*."
+              ],
+              "answer": 3,
+              "explain": "*Vouloir que* does take the subjunctive, but only when someone else does the action: *je veux que tu partes*. When the subject is the same, French switches to the infinitive."
+            },
+            {
+              "type": "fill",
+              "q": "Je doute qu'il ___ (faire) beau ce week-end.",
+              "answers": [
+                "fasse"
+              ],
+              "explain": "*Douter que* expresses doubt, so the subjunctive follows. *Faire* becomes *fasse*, and the present subjunctive happily refers to the weekend ahead."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "Building the forms in ten seconds",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Take the *ils* form, drop *-ent*, and you already know most of the subjunctive.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Here's a trick that turns a scary mood into simple arithmetic. Take the present-tense *ils* form of almost any verb: *ils finissent, ils écrivent, ils partent, ils parlent*. Chop off *-ent*. What's left is your subjunctive stem: *finiss-, écriv-, part-, parl-*."
+            },
+            {
+              "type": "p",
+              "text": "Now add the endings *-e, -es, -e, -ions, -iez, -ent*: *que je finisse, que tu finisses, qu'elle finisse, que nous finissions, que vous finissiez, qu'ils finissent*. That one recipe covers the great majority of French verbs."
+            },
+            {
+              "type": "p",
+              "text": "With *-er* verbs, most forms sound exactly like the present: *que je parle* is pronounced like *je parle*. Only *nous* and *vous* give the game away: *que nous parlions*. With *-ir* and *-re* verbs you can hear the switch: *je pars* becomes *que je parte*, *j'écris* becomes *que j'écrive*."
+            },
+            {
+              "type": "h",
+              "text": "Verbs with two stems"
+            },
+            {
+              "type": "p",
+              "text": "Some verbs change stem between *ils* and *nous* in the present. They keep that split in the subjunctive: *nous* and *vous* borrow the *nous* stem."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "que je vienne, que nous venions",
+                  "venir: ils viennent, nous venons"
+                ],
+                [
+                  "que je prenne, que nous prenions",
+                  "prendre: ils prennent, nous prenons"
+                ],
+                [
+                  "que je boive, que nous buvions",
+                  "boire: ils boivent, nous buvons"
+                ],
+                [
+                  "que je reçoive, que nous recevions",
+                  "recevoir: ils reçoivent, nous recevons"
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "The truly irregular few"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "être",
+                  "que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient"
+                ],
+                [
+                  "avoir",
+                  "que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient"
+                ],
+                [
+                  "aller",
+                  "que j'aille, que nous allions"
+                ],
+                [
+                  "faire",
+                  "que je fasse, que nous fassions"
+                ],
+                [
+                  "pouvoir",
+                  "que je puisse, que nous puissions"
+                ],
+                [
+                  "savoir",
+                  "que je sache, que nous sachions"
+                ],
+                [
+                  "vouloir",
+                  "que je veuille, que nous voulions"
+                ],
+                [
+                  "falloir, pleuvoir",
+                  "qu'il faille, qu'il pleuve"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "*Que nous soyons* and *que nous ayons* have no *i* after the *y*; *soyions* and *ayions* are classic slips. Regular verbs with a *y* in the stem do get the *i*: *que nous voyions*, *que nous croyions*, because that's simply the stem *voy-* or *croy-* plus *-ions*."
+            }
+          ],
+          "takeaways": [
+            "Regular subjunctive: take the *ils* present, drop *-ent*, add *-e, -es, -e, -ions, -iez, -ent*.",
+            "Two-stem verbs such as *venir*, *prendre* and *boire* use the *nous* stem for *nous* and *vous*.",
+            "*Être*, *avoir*, *aller*, *faire*, *pouvoir*, *savoir* and *vouloir* are irregular and worth learning by ear."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Il faut que vous ___ (finir) ce dossier aujourd'hui.",
+              "answers": [
+                "finissiez"
+              ],
+              "explain": "*Ils finissent* gives the stem *finiss-*; add *-iez* for *vous*: *que vous finissiez*."
+            },
+            {
+              "type": "mcq",
+              "q": "Which is the correct subjunctive of *être* for *nous*?",
+              "options": [
+                "que nous soyions",
+                "que nous sommes",
+                "que nous étions",
+                "que nous soyons"
+              ],
+              "answer": 3,
+              "explain": "*Que nous soyons*, with no *i* after the *y*. *Sommes* is the indicative present and *étions* is the imparfait."
+            },
+            {
+              "type": "fill",
+              "q": "Il est possible qu'elle ___ (savoir) déjà la vérité.",
+              "answers": [
+                "sache"
+              ],
+              "explain": "*Il est possible que* triggers the subjunctive, and *savoir* is irregular: *que je sache, qu'elle sache*."
+            },
+            {
+              "type": "mcq",
+              "q": "Choose the right form: *Il faut que nous ___ le dernier métro.*",
+              "options": [
+                "prenions",
+                "prennions",
+                "prenons",
+                "prennent"
+              ],
+              "answer": 0,
+              "explain": "*Prendre* has two stems. *Nous* uses the *nous* stem *pren-* plus *-ions*: *que nous prenions*, with a single *n*."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "Conjunctions that pull the strings",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Some conjunctions summon the subjunctive every single time, and one famous lookalike never should.",
+          "body": [
+            {
+              "type": "p",
+              "text": "You already know *bien que*: *Bien qu'il pleuve, on sort.* Concession is just one member of a small club. A handful of conjunctions take the subjunctive every time, whatever comes before them, because what follows them is not presented as plain fact: a goal, a condition, something that hasn't happened yet, or something true but brushed aside."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "bien que, quoique",
+                  "although"
+                ],
+                [
+                  "pour que, afin que",
+                  "so that"
+                ],
+                [
+                  "avant que",
+                  "before"
+                ],
+                [
+                  "jusqu'à ce que",
+                  "until"
+                ],
+                [
+                  "à moins que",
+                  "unless"
+                ],
+                [
+                  "sans que",
+                  "without"
+                ],
+                [
+                  "à condition que, pourvu que",
+                  "provided that; *pourvu que* on its own also means *let's hope that*"
+                ],
+                [
+                  "de peur que, de crainte que",
+                  "for fear that"
+                ]
+              ]
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Je t'envoie l'adresse pour que tu ne te perdes pas.",
+                  "I'm sending you the address so you don't get lost."
+                ],
+                [
+                  "On attendra jusqu'à ce que la pluie s'arrête.",
+                  "We'll wait until the rain stops."
+                ],
+                [
+                  "Il est parti sans que nous le sachions.",
+                  "He left without our knowing."
+                ],
+                [
+                  "Pourvu qu'il fasse beau samedi !",
+                  "Let's hope it's nice on Saturday!"
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "The little *ne* that means nothing"
+            },
+            {
+              "type": "p",
+              "text": "In careful French, *avant que*, *à moins que* and *de peur que* often take a *ne* that isn't negative at all: *Pars avant qu'il ne soit trop tard.* This is the expletive *ne*. It's optional, it sounds formal, and it changes nothing: the sentence still means *before it's too late*. Leave it out in conversation and you'll sound perfectly natural. Just never add *pas* to it."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "*Après que* looks like the twin of *avant que*, but standard grammar gives it the indicative, because the event it introduces is treated as having happened: *On rangera après que les invités seront partis.* The subjunctive after *après que* is very common in speech, yet grammars and exams still mark it wrong. *Pendant que*, *parce que* and *tandis que* take the indicative too."
+            }
+          ],
+          "takeaways": [
+            "Conjunctions of goal, condition, time-before and concession take the subjunctive: *pour que*, *à moins que*, *avant que*, *bien que*.",
+            "The *ne* after *avant que* or *à moins que* is optional and not negative.",
+            "*Après que* takes the indicative in standard French, even though the subjunctive is common in speech."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which conjunction takes the indicative in standard French?",
+              "options": [
+                "avant que",
+                "pour que",
+                "à moins que",
+                "après que"
+              ],
+              "answer": 3,
+              "explain": "*Après que* introduces something treated as already done, so standard grammar gives it the indicative. The other three always take the subjunctive."
+            },
+            {
+              "type": "fill",
+              "q": "On ira à la plage, à moins qu'il ___ (pleuvoir).",
+              "answers": [
+                "pleuve",
+                "ne pleuve"
+              ],
+              "explain": "*À moins que* (unless) always takes the subjunctive. *Pleuvoir* gives *qu'il pleuve*; a formal speaker might add the expletive *ne*: *à moins qu'il ne pleuve*."
+            },
+            {
+              "type": "mcq",
+              "q": "In *Pars avant qu'il ne soit trop tard*, what does *ne* do?",
+              "options": [
+                "It makes the clause negative: before it is not too late.",
+                "Nothing to the meaning; it's an optional, formal *ne*.",
+                "It is required after every subjunctive.",
+                "It turns the subjunctive into an indicative."
+              ],
+              "answer": 1,
+              "explain": "This is the expletive *ne*. It adds a formal tone but no negation, and you can drop it without changing the meaning."
+            },
+            {
+              "type": "fill",
+              "q": "Je parle lentement pour que tout le monde ___ (comprendre).",
+              "answers": [
+                "comprenne"
+              ],
+              "explain": "*Pour que* expresses a goal and takes the subjunctive. From *ils comprennent*, the stem is *comprenn-*: *qu'il comprenne*."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "The escape hatches",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "French speakers dodge the subjunctive more often than textbooks admit, and the dodge is usually the right call.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Ask a French speaker to say *I want to leave* and you will never hear *je veux que je parte*. When the person wishing and the person doing are the same, French switches to an infinitive. That isn't a shortcut; it is the only correct option."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Je suis content d'être là.",
+                  "I'm glad to be here."
+                ],
+                [
+                  "Je suis content que tu sois là.",
+                  "I'm glad you're here."
+                ],
+                [
+                  "Elle a peur de rater son train.",
+                  "She's afraid of missing her train."
+                ],
+                [
+                  "Appelle-moi avant de partir.",
+                  "Call me before you leave."
+                ],
+                [
+                  "Il est parti sans dire au revoir.",
+                  "He left without saying goodbye."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Most conjunctions from the last lesson have a preposition twin for this: *avant que* becomes *avant de*, *pour que* becomes *pour*, *sans que* becomes *sans*, *à moins que* becomes *à moins de*, *de peur que* becomes *de peur de*. *Bien que* has no twin, so it keeps the subjunctive even with one subject: *Bien que je sois fatigué, je sors.*"
+            },
+            {
+              "type": "h",
+              "text": "False alarms"
+            },
+            {
+              "type": "p",
+              "text": "Some expressions feel uncertain yet take the indicative. *Espérer* is the famous one: *J'espère que tu vas bien*, never *que tu ailles bien*. Grammarians offer various explanations; it's easiest simply to learn it. Likewise *il est probable que* takes the indicative, while *il est possible que* takes the subjunctive."
+            },
+            {
+              "type": "p",
+              "text": "Opinion verbs flip with negation. Stated positively, *penser*, *croire* and *trouver* take the indicative: *Je pense qu'il a raison.* Negated, they usually take the subjunctive: *Je ne pense pas qu'il ait raison.* In an inverted question both moods are correct, and the subjunctive adds a note of doubt: *Crois-tu qu'il ait raison ?*"
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "*J'espère qu'il vienne* is a classic learner error. *Espérer que* takes the indicative, very often the future: *J'espère qu'il viendra.*"
+            }
+          ],
+          "takeaways": [
+            "Same subject in both halves means an infinitive: *je veux partir*, *avant de partir*, *pour comprendre*.",
+            "*Bien que* has no infinitive twin and keeps the subjunctive even with one subject.",
+            "*Espérer que* and *il est probable que* take the indicative.",
+            "*Penser* and *croire* take the indicative when positive and usually the subjunctive when negated."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "How do you say *I'm happy to see you*?",
+              "options": [
+                "Je suis heureux que je te voie.",
+                "Je suis heureux de te voir.",
+                "Je suis heureux que te voir.",
+                "Je suis heureux à te voir."
+              ],
+              "answer": 1,
+              "explain": "The person who is happy and the person who sees are the same, so French uses *de* + infinitive. *Que je te voie* would need a different subject."
+            },
+            {
+              "type": "fill",
+              "q": "J'espère que tu ___ (aller) mieux.",
+              "answers": [
+                "vas",
+                "iras"
+              ],
+              "explain": "*Espérer que* takes the indicative: *tu vas mieux* (you're better now) or *tu iras mieux* (you'll be better). The subjunctive *ailles* is the trap."
+            },
+            {
+              "type": "mcq",
+              "q": "Which sentence is correct in standard French?",
+              "options": [
+                "Je veux que je parte demain.",
+                "J'espère qu'elle soit là.",
+                "Je ne pense pas qu'il soit malade.",
+                "Je pense qu'il ait raison."
+              ],
+              "answer": 2,
+              "explain": "A negated *penser* usually takes the subjunctive, so *qu'il soit malade* is right. The others need an infinitive (*je veux partir*) or the indicative (*elle sera là*, *il a raison*)."
+            },
+            {
+              "type": "fill",
+              "q": "Il a pris un taxi pour ne pas ___ (être) en retard.",
+              "answers": [
+                "être"
+              ],
+              "explain": "The person taking the taxi and the person who might be late are the same, so *pour* + infinitive replaces *pour que* + subjunctive. Note that *ne pas* sits together before an infinitive."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "The fridge note",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "One passive-aggressive flatmate, one note on the fridge, and nearly every subjunctive trick in the book.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Every shared flat in France eventually produces one: a note stuck to the fridge, polite on the surface and seething underneath. It happens to be the perfect habitat for the subjunctive, because a note like this is nothing but wishes, demands, doubts and grudging concessions. Read it, listen to it, then we'll take it apart."
+            },
+            {
+              "type": "say",
+              "lang": "fr-FR",
+              "text": "Chers colocataires,\n\nIl faut que je vous parle de la cuisine. Je ne pense pas que quelqu'un l'ait nettoyée depuis le Nouvel An. Bien que je sois quelqu'un de patient, je commence à perdre mon sang-froid.\n\nJe ne demande pas grand-chose. Je voudrais simplement que chacun lave sa vaisselle avant d'aller se coucher. Pour que personne n'oublie, j'ai collé un planning sur la porte du frigo. Il est possible que ce planning vous paraisse ridicule ; je préfère qu'il soit ridicule plutôt qu'inutile.\n\nAutre chose : quelqu'un a mangé mon camembert. C'était le meilleur que j'aie jamais acheté. Je n'accuse personne, mais je doute que le chat ait ouvert le frigo tout seul. Qui que vous soyez, je vous pardonne, à condition que vous m'en rachetiez un d'ici vendredi.\n\nEnfin, quoi que vous pensiez de ce mot, je vous aime bien. Faites un effort, ne serait-ce que pour le chat. Pourvu que la paix revienne dans notre petite cuisine !\n\nMathis\n\nP.-S. Que celui qui a fini le café en rachète aussi.",
+              "translation": "Dear flatmates,\n\nI need to talk to you about the kitchen. I don't think anyone has cleaned it since New Year. Although I'm a patient person, I'm starting to lose my cool.\n\nI'm not asking for much. I'd simply like everyone to wash their dishes before going to bed. So that nobody forgets, I've stuck a rota on the fridge door. You may find this rota ridiculous; I'd rather it were ridiculous than useless.\n\nOne more thing: someone ate my camembert. It was the best one I've ever bought. I'm not accusing anyone, but I doubt the cat opened the fridge by itself. Whoever you are, I forgive you, provided you buy me another one by Friday.\n\nFinally, whatever you think of this note, I'm fond of you all. Make an effort, if only for the cat. Let's hope peace returns to our little kitchen!\n\nMathis\n\nPS: Would whoever finished the coffee please buy some more too."
+            },
+            {
+              "type": "h",
+              "text": "Spot the triggers"
+            },
+            {
+              "type": "p",
+              "text": "Mathis uses the subjunctive more than a dozen times, and every one has a reason you already know:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Necessity:** *il faut que je vous parle*.",
+                "**Wish and preference:** *je voudrais que chacun lave*, *je préfère qu'il soit*.",
+                "**Possibility:** *il est possible que ce planning vous paraisse*.",
+                "**Doubt and negated opinion:** *je doute que le chat ait ouvert*, *je ne pense pas que quelqu'un l'ait nettoyée*.",
+                "**Conjunctions:** *bien que je sois*, *pour que personne n'oublie*, *à condition que vous m'en rachetiez*.",
+                "**Hope, with no main clause at all:** *pourvu que la paix revienne*."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Notice the escape hatch too: *avant d'aller se coucher*, not *avant que chacun aille se coucher*. The person washing and the person going to bed are the same, so the infinitive wins."
+            },
+            {
+              "type": "h",
+              "text": "Going further: the past subjunctive"
+            },
+            {
+              "type": "p",
+              "text": "*Je ne pense pas que quelqu'un l'ait nettoyée* and *je doute que le chat ait ouvert le frigo* use the past subjunctive: the subjunctive of *avoir* or *être* plus a past participle. Use it when the action in the *que* clause happened before the moment of the main verb. Mathis doubts now; the cat's crime happened earlier."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Je suis contente que tu viennes.",
+                  "I'm glad you're coming."
+                ],
+                [
+                  "Je suis contente que tu sois venu.",
+                  "I'm glad you came."
+                ],
+                [
+                  "Il est possible qu'elle soit déjà partie.",
+                  "She may already have left."
+                ],
+                [
+                  "Je regrette qu'on ne se soit pas vus plus souvent.",
+                  "I'm sorry we didn't see each other more often."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The usual agreement rules still apply. In *l'ait nettoyée*, the past participle agrees with *l'*, which stands for *la cuisine*, a direct object placed before the verb."
+            },
+            {
+              "type": "h",
+              "text": "Going further: superlatives and things that may not exist"
+            },
+            {
+              "type": "p",
+              "text": "*C'était le meilleur que j'aie jamais acheté.* After a superlative, or after *le seul*, *le premier*, *le dernier* and *l'unique*, the relative clause often takes the subjunctive. It presents the claim as the speaker's judgement. The indicative is also correct when you're stating a plain, checkable fact."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "C'est le meilleur film que j'aie vu cette année.",
+                  "It's the best film I've seen this year."
+                ],
+                [
+                  "C'est la seule personne qui puisse m'aider.",
+                  "That's the only person who can help me (my judgement)."
+                ],
+                [
+                  "C'est la seule personne qui m'a aidé.",
+                  "That's the only person who helped me (a plain fact)."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The same logic applies when you describe something you're looking for that may not exist. *Je cherche un appartement qui ait un balcon* means any flat, if there is one, with a balcony. Once you've found it, the doubt is gone: *J'ai trouvé un appartement qui a un balcon.*"
+            },
+            {
+              "type": "h",
+              "text": "Going further: whoever, whatever, wherever"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "qui que + subjunctive",
+                  "whoever: *Qui que vous soyez, je vous pardonne.*"
+                ],
+                [
+                  "quoi que + subjunctive",
+                  "whatever: *Quoi que tu fasses, fais-le bien.*"
+                ],
+                [
+                  "où que + subjunctive",
+                  "wherever: *Où que tu ailles, je te suivrai.*"
+                ],
+                [
+                  "quel que soit + noun",
+                  "whatever the: *quel que soit le prix*, *quelles que soient tes raisons*; *quel* agrees with the noun."
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "*Quoi que* in two words means *whatever*; *quoique* in one word means *although*. *Quoi qu'il en soit*, the connector you already know, is the two-word version plus the subjunctive *soit*: literally *whatever may be the case*. Its cousin *ne serait-ce que* (if only, even just) looks similar but is a conditional with inversion, not a subjunctive."
+            },
+            {
+              "type": "h",
+              "text": "Going further: the subjunctive standing alone"
+            },
+            {
+              "type": "p",
+              "text": "Mathis signs off with *Que celui qui a fini le café en rachète aussi.* With no main clause, *que* plus the subjunctive gives an order or wish aimed at a third person: *Qu'il entre !* (Let him come in!), *Que la fête commence !* (Let the party begin!). A few fossils drop the *que* entirely: *Vive la France !*, *Ainsi soit-il* (so be it). These are all subjunctives hiding in plain sight."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Write your own three-line fridge note using *il faut que*, *bien que* and *pourvu que*. Then add one sentence with the past subjunctive: *Je ne crois pas que quelqu'un ait...*"
+            }
+          ],
+          "takeaways": [
+            "The past subjunctive (*que j'aie fini*, *qu'elle soit partie*) marks an action that came before the main verb.",
+            "After superlatives and *le seul*, the subjunctive presents a claim as your judgement: *le meilleur que j'aie jamais acheté*.",
+            "*Qui que*, *quoi que*, *où que* and *quel que soit* all take the subjunctive; *quoi que* means whatever, *quoique* means although.",
+            "*Que* + subjunctive on its own gives a third-person wish or order: *Qu'il entre !*"
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why does Mathis write *je doute que le chat ait ouvert le frigo* rather than *ouvre*?",
+              "options": [
+                "*Douter* always takes the past subjunctive.",
+                "The opening happened before the doubting, so he uses the past subjunctive.",
+                "*Ouvrir* has no present subjunctive.",
+                "The past subjunctive is more polite."
+              ],
+              "answer": 1,
+              "explain": "*Douter que* triggers the subjunctive, and because the fridge was opened before Mathis started doubting, he needs the past subjunctive: *ait ouvert*."
+            },
+            {
+              "type": "fill",
+              "q": "C'est le meilleur gâteau que j'___ jamais mangé.",
+              "answers": [
+                "aie",
+                "ai"
+              ],
+              "explain": "After a superlative the relative clause usually takes the subjunctive, here the past subjunctive: *que j'aie jamais mangé*, with *aie* the subjunctive of *avoir*. The indicative *ai* is also heard and accepted, but *aie* is the classic choice."
+            },
+            {
+              "type": "mcq",
+              "q": "___ tu dises, je ne changerai pas d'avis.",
+              "options": [
+                "Quoique",
+                "Bien que",
+                "Parce que",
+                "Quoi que"
+              ],
+              "answer": 3,
+              "explain": "The meaning is *whatever you say*, so you need the two-word *quoi que*. *Quoique* and *bien que* mean *although* and would leave the sentence incomplete."
+            },
+            {
+              "type": "fill",
+              "q": "You're looking for any colleague who can speak Japanese, and you don't know whether one exists: *Je cherche un collègue qui ___ (savoir) parler japonais.*",
+              "answers": [
+                "sache"
+              ],
+              "explain": "When the person you're describing may not exist, the relative clause takes the subjunctive: *qui sache*. If you knew a specific person, you'd say *qui sait*."
+            },
+            {
+              "type": "fill",
+              "q": "___ que soient tes raisons, tu dois t'excuser.",
+              "answers": [
+                "quelles"
+              ],
+              "explain": "*Quel que soit* agrees with the noun that follows. *Raisons* is feminine plural, so it's *quelles que soient*."
+            },
+            {
+              "type": "mcq",
+              "q": "You saw a friend yesterday. Which sentence says you're glad they came?",
+              "options": [
+                "Je suis content que tu viennes hier.",
+                "Je suis content que tu es venu hier.",
+                "Je suis content que tu sois venu hier.",
+                "Je suis content que tu venais hier."
+              ],
+              "answer": 2,
+              "explain": "*Être content que* needs the subjunctive, and the visit came before the feeling, so it's the past subjunctive: *que tu sois venu*. *Venir* takes *être*."
+            },
+            {
+              "type": "fill",
+              "q": "Let them do what they like! *Qu'ils ___ (faire) ce qu'ils veulent !*",
+              "answers": [
+                "fassent"
+              ],
+              "explain": "*Que* plus the subjunctive, with no main clause, gives a third-person order or wish. *Faire* becomes *fassent* for *ils*."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Telling stories",
+      "summary": "Set the scene, drive the plot, flash back and report what people said, the way French storytellers do.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "Scenery and action",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Every French story is a film set: the imparfait builds the scenery, the passé composé shouts *action*.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Read this aloud, slowly, like the opening of a film."
+            },
+            {
+              "type": "say",
+              "lang": "fr-FR",
+              "text": "Il était presque minuit. Il pleuvait, les rues étaient vides et je rentrais à pied en pensant à mon examen du lendemain. Soudain, quelqu'un a crié mon prénom. Je me suis retourné : il n'y avait personne.",
+              "translation": "It was almost midnight. It was raining, the streets were empty and I was walking home, thinking about my exam the next day. Suddenly, someone shouted my name. I turned round: there was nobody there."
+            },
+            {
+              "type": "p",
+              "text": "The first sentences build a set. Nothing happens in them: they give the time, the weather, an action already under way. Then *a crié* and *me suis retourné* move the plot forward. That is the whole division of labour, and *il n'y avait personne* drops us straight back into description."
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Imparfait, the scenery:** setting and description (*il faisait froid*), states and feelings (*j'étais inquiet*), actions already in progress (*je rentrais*), and habits (*le dimanche, on allait chez ma grand-mère*).",
+                "**Passé composé, the action:** single completed events (*il a crié*), sequences (*je me suis levé, j'ai ouvert la porte, je suis sorti*), and actions with a set limit, a duration or a number of times (*je l'ai appelé trois fois*)."
+              ]
+            },
+            {
+              "type": "h",
+              "text": "The interruption test"
+            },
+            {
+              "type": "p",
+              "text": "When the two meet in one sentence, the imparfait is the action already going on and the passé composé is what cuts across it: *Je dormais quand le téléphone a sonné.* Ask yourself: was it already happening, or did it happen? The first takes the imparfait, the second the passé composé."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "Long doesn't mean imparfait. *J'ai habité à Lyon pendant deux ans* takes the passé composé because those two years are a closed block, seen from outside. Use the imparfait to describe that period from the inside: *Quand j'habitais à Lyon, je prenais le métro tous les jours.*"
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Tell the start of your day in French: one imparfait sentence for the scene (*il faisait gris, j'étais encore fatigué*), then three passé composé verbs for what happened."
+            }
+          ],
+          "takeaways": [
+            "The imparfait sets the scene: description, feelings, actions in progress and habits.",
+            "The passé composé moves the plot: completed events, sequences and actions with a set limit.",
+            "A finished period seen as a block takes the passé composé: *j'ai vécu deux ans à Lyon*."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Quand j'étais petit, nous ___ (passer) tous nos étés en Bretagne.",
+              "answers": [
+                "passions"
+              ],
+              "explain": "A repeated habit in the past is scenery, not a single event, so it takes the imparfait: *nous passions*."
+            },
+            {
+              "type": "mcq",
+              "q": "Je lisais tranquillement quand la lumière ___.",
+              "options": [
+                "s'éteignait",
+                "s'est éteinte",
+                "s'éteint",
+                "s'éteindra"
+              ],
+              "answer": 1,
+              "explain": "Reading was already going on; the light going out is the event that cut across it, so it takes the passé composé: *s'est éteinte*."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does *J'ai vécu trois ans à Montréal* use the passé composé?",
+              "options": [
+                "*Vivre* never takes the imparfait.",
+                "It describes a habit.",
+                "The three years are a finished block, seen from outside.",
+                "It is background detail for another event."
+              ],
+              "answer": 2,
+              "explain": "A duration that is over and done, viewed as a whole, takes the passé composé. *Quand je vivais à Montréal...* would describe that time from the inside."
+            },
+            {
+              "type": "fill",
+              "q": "Ce matin-là, il ___ (faire) un froid de canard.",
+              "answers": [
+                "faisait"
+              ],
+              "explain": "Weather is scenery, so it takes the imparfait: *il faisait*. *Un froid de canard* is an idiom for bitter cold."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "Verbs that change meaning in the past",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "*Je savais* and *j'ai su* are not the same thing, and the difference is a plot twist.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In English, *I knew* covers two different situations: having known all along, and suddenly finding out. French splits them. *Je savais qu'il mentait*: you knew all along. *J'ai su qu'il mentait*: the moment you found out. Pick the wrong one and you've rewritten the plot."
+            },
+            {
+              "type": "p",
+              "text": "A handful of very common verbs work like this. In the imparfait they describe a state; in the passé composé they describe the moment something changed or was achieved."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Je connaissais Paul depuis l'école.",
+                  "I'd known Paul since school."
+                ],
+                [
+                  "J'ai connu Paul à une soirée.",
+                  "I met Paul at a party."
+                ],
+                [
+                  "Je pouvais nager pendant des heures.",
+                  "I could swim for hours (I was able to)."
+                ],
+                [
+                  "J'ai pu réparer le vélo.",
+                  "I managed to fix the bike."
+                ],
+                [
+                  "Je voulais partir.",
+                  "I wanted to leave."
+                ],
+                [
+                  "Il n'a pas voulu partir.",
+                  "He refused to leave."
+                ],
+                [
+                  "J'avais peur du noir.",
+                  "I was afraid of the dark."
+                ],
+                [
+                  "J'ai eu peur.",
+                  "I got a fright."
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Devoir, the trickiest of all"
+            },
+            {
+              "type": "p",
+              "text": "*Je devais l'appeler* means *I was supposed to call him*, and it often hints that the plan fell through: *Je devais partir lundi, mais...* *J'ai dû l'appeler* has two readings. It can mean *I had to call him* (and did), or, very often, a guess: *Il a dû oublier* means *He must have forgotten.* Context tells you which."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Finish these aloud: *Je savais que...* (something you knew all along) and *J'ai su que...* (a moment you found something out). Feel the difference between a state and a click."
+            }
+          ],
+          "takeaways": [
+            "Some verbs describe a state in the imparfait and an event in the passé composé.",
+            "*Je savais* means I knew; *j'ai su* means I found out. *Je connaissais* means I knew; *j'ai connu* means I met.",
+            "*Je devais* means I was supposed to; *j'ai dû* means I had to, or I must have."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "How do you say *I finally managed to get tickets*?",
+              "options": [
+                "Je pouvais enfin avoir des billets.",
+                "Je voulais enfin avoir des billets.",
+                "J'ai enfin pu avoir des billets.",
+                "Je savais enfin avoir des billets."
+              ],
+              "answer": 2,
+              "explain": "*Pouvoir* in the passé composé means *managed to*: a one-off success. *Je pouvais* would only describe an ability."
+            },
+            {
+              "type": "mcq",
+              "q": "*Il a dû se tromper de route* most likely means:",
+              "options": [
+                "He had to take the wrong road.",
+                "He was supposed to take the wrong road.",
+                "He wanted to take the wrong road.",
+                "He must have taken the wrong road."
+              ],
+              "answer": 3,
+              "explain": "Nobody is obliged to get lost, so *a dû* here is a guess about what happened: *he must have*."
+            },
+            {
+              "type": "fill",
+              "q": "C'est à Rome que j'___ (connaître) ma femme.",
+              "answers": [
+                "ai connu"
+              ],
+              "explain": "*Connaître* in the passé composé marks the moment you met someone: *j'ai connu ma femme* means *I met my wife*."
+            },
+            {
+              "type": "fill",
+              "q": "Je ___ (devoir) partir lundi, mais mon vol a été annulé.",
+              "answers": [
+                "devais"
+              ],
+              "explain": "*Je devais* means *I was supposed to*, and it sets up the *mais* that follows: the plan fell through."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "The past behind the past",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "When you arrived, the train *had already* left. French has a tense for that sinking feeling.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Picture it: *Quand je suis arrivé à la gare, le train était déjà parti.* Two past moments, and the order matters. The train left first; you arrived second, too late. The plus-que-parfait is the tense that marks the earlier event: the past behind the past."
+            },
+            {
+              "type": "p",
+              "text": "It's built like the passé composé, with the auxiliary in the imparfait: *j'avais mangé, tu avais vu, elle était partie, nous nous étions trompés.* Same choice between *avoir* and *être*, same agreement rules."
+            },
+            {
+              "type": "say",
+              "lang": "fr-FR",
+              "text": "Ce soir-là, Claire est rentrée très tard. Elle avait travaillé douze heures, elle n'avait rien mangé et elle avait oublié ses clés au bureau. Heureusement, sa voisine, qui avait gardé un double, était encore réveillée.",
+              "translation": "That evening, Claire got home very late. She had worked twelve hours, she hadn't eaten anything and she'd left her keys at the office. Luckily her neighbour, who had kept a spare, was still awake."
+            },
+            {
+              "type": "p",
+              "text": "One event moves the story forward (*est rentrée*). The plus-que-parfait reaches further back to explain the state she was in. Reach for it whenever you step back from your main timeline:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Explanations:** *Il était épuisé : il n'avait pas dormi de la nuit.*",
+                "**Firsts and nevers:** *Je n'avais jamais vu la mer avant ce voyage.*",
+                "**Regrets:** *Si seulement je l'avais su !*"
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "English often lets the simple past do this job: *I realised I forgot my keys.* French is stricter: *Je me suis rendu compte que j'avais oublié mes clés.* If one past event clearly came before another, use the plus-que-parfait. And note that *rendu* never agrees in *se rendre compte*, because *compte* is its direct object: *elle s'est rendu compte*."
+            }
+          ],
+          "takeaways": [
+            "The plus-que-parfait is the imparfait of *avoir* or *être* plus a past participle: *j'avais vu*, *elle était partie*.",
+            "It marks an event that happened before another moment in the past.",
+            "French uses it where English often keeps the simple past: *je me suis rendu compte que j'avais oublié*."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Quand nous sommes arrivés, le concert ___ déjà commencé.",
+              "answers": [
+                "avait"
+              ],
+              "explain": "The concert started before you arrived, so it takes the plus-que-parfait: *avait commencé*, the imparfait of *avoir* plus the past participle."
+            },
+            {
+              "type": "mcq",
+              "q": "Elle m'a montré la robe qu'elle ___ la veille.",
+              "options": [
+                "a achetée",
+                "achetait",
+                "avait achetée",
+                "ait achetée"
+              ],
+              "answer": 2,
+              "explain": "She bought the dress the day before she showed it, so the purchase takes the plus-que-parfait. *Achetée* agrees with *que*, which stands for *la robe* and comes before the verb."
+            },
+            {
+              "type": "fill",
+              "q": "Ils étaient épuisés : ils ___ (marcher) toute la journée.",
+              "answers": [
+                "avaient marché"
+              ],
+              "explain": "The walking explains the exhaustion and came before it, so it takes the plus-que-parfait: *ils avaient marché*."
+            },
+            {
+              "type": "mcq",
+              "q": "Which sentence is correct?",
+              "options": [
+                "Elles avaient perdues dans la forêt.",
+                "Elles s'avaient perdu dans la forêt.",
+                "Elles s'étaient perdu dans la forêt.",
+                "Elles s'étaient perdues dans la forêt."
+              ],
+              "answer": 3,
+              "explain": "Reflexive verbs take *être*, and here *se* is the direct object, so the participle agrees: *elles s'étaient perdues*."
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "He said that she said",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "Gossip is a grammar lesson: retelling what someone said shifts every tense one step back.",
+          "body": [
+            {
+              "type": "p",
+              "text": "On Monday your friend Léa says: *« Je suis fatiguée, je vais rester chez moi ce soir. »* On Friday you pass it on: *Léa m'a dit qu'elle était fatiguée et qu'elle allait rester chez elle ce soir-là.* Every verb slid one step into the past, *je* and *moi* became *elle*, and even *ce soir* became *ce soir-là*."
+            },
+            {
+              "type": "p",
+              "text": "The slide happens only when the reporting verb is in a past tense. *Léa dit qu'elle est fatiguée* changes nothing but the pronouns."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "présent → imparfait",
+                  "« Je suis prêt. » → Il a dit qu'il était prêt."
+                ],
+                [
+                  "passé composé → plus-que-parfait",
+                  "« J'ai fini. » → Il a dit qu'il avait fini."
+                ],
+                [
+                  "futur → conditionnel",
+                  "« Je viendrai. » → Il a dit qu'il viendrait."
+                ],
+                [
+                  "aller + infinitif → allait + infinitif",
+                  "« Je vais partir. » → Il a dit qu'il allait partir."
+                ],
+                [
+                  "impératif → de + infinitif",
+                  "« Viens ! » → Il m'a dit de venir."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The imparfait, the plus-que-parfait and the conditional stay as they are. Time words shift with the tenses: *aujourd'hui* becomes *ce jour-là*, *hier* becomes *la veille*, *demain* becomes *le lendemain*, *la semaine prochaine* becomes *la semaine suivante*."
+            },
+            {
+              "type": "h",
+              "text": "Reported questions"
+            },
+            {
+              "type": "p",
+              "text": "Questions lose their question shape. Yes-no questions take *si*; *qu'est-ce que* becomes *ce que*; *qu'est-ce qui* becomes *ce qui*; other question words stay put."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "« Tu viens ? » Il m'a demandé si je venais.",
+                  "He asked me if I was coming."
+                ],
+                [
+                  "« Qu'est-ce que tu veux ? » Elle m'a demandé ce que je voulais.",
+                  "She asked me what I wanted."
+                ],
+                [
+                  "« Qu'est-ce qui se passe ? » Il a demandé ce qui se passait.",
+                  "He asked what was going on."
+                ],
+                [
+                  "« Où est-ce que tu habites ? » Elle m'a demandé où j'habitais.",
+                  "She asked me where I lived."
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Good to know",
+              "text": "If something is still true when you report it, you may keep the present: *Il m'a dit qu'il habite à Lyon* (and he still does). General truths work the same way: *Galilée affirmait que la Terre tourne autour du Soleil.* Careful writers often shift anyway."
+            }
+          ],
+          "takeaways": [
+            "After a past reporting verb, tenses step back: présent to imparfait, passé composé to plus-que-parfait, futur to conditionnel.",
+            "Time words shift too: *demain* becomes *le lendemain*, *hier* becomes *la veille*.",
+            "Reported questions use *si*, *ce que* and *ce qui*; commands become *de* + infinitive."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "« Je partirai demain. » → Il a dit qu'il ___ le lendemain.",
+              "answers": [
+                "partirait"
+              ],
+              "explain": "A future in direct speech becomes a conditional in reported speech: *partirai* becomes *partirait*, and *demain* becomes *le lendemain*."
+            },
+            {
+              "type": "mcq",
+              "q": "« Qu'est-ce que tu as vu ? » → Elle m'a demandé ___",
+              "options": [
+                "qu'est-ce que j'avais vu.",
+                "ce que j'avais vu.",
+                "si j'avais vu.",
+                "ce qui j'avais vu."
+              ],
+              "answer": 1,
+              "explain": "*Qu'est-ce que* becomes *ce que* in a reported question, and the passé composé steps back to the plus-que-parfait: *ce que j'avais vu*."
+            },
+            {
+              "type": "fill",
+              "q": "« Range ta chambre ! » → Ma mère m'a dit ___ ranger ma chambre.",
+              "answers": [
+                "de"
+              ],
+              "explain": "A reported command becomes *dire de* + infinitive: *elle m'a dit de ranger ma chambre*."
+            },
+            {
+              "type": "mcq",
+              "q": "« J'ai perdu mon passeport hier. » → Il m'a expliqué qu'il ___ son passeport ___.",
+              "options": [
+                "a perdu / hier",
+                "perdait / le lendemain",
+                "avait perdu / le lendemain",
+                "avait perdu / la veille"
+              ],
+              "answer": 3,
+              "explain": "The passé composé steps back to the plus-que-parfait, and *hier* becomes *la veille*, the day before."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "The night train",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "A stalled night train, an old lady with a secret, and every past tense you own working together.",
+          "body": [
+            {
+              "type": "p",
+              "text": "You now have the full storyteller's kit: scenery in the imparfait, events in the passé composé, back-story in the plus-que-parfait, and reported speech to let your characters talk. Here they all are in one short story. Listen first without the translation and see how much of the plot you catch."
+            },
+            {
+              "type": "say",
+              "lang": "fr-FR",
+              "text": "Il était deux heures du matin et le train de nuit pour Briançon traversait une forêt couverte de neige. Dans le wagon, presque tout le monde dormait. Moi, je lisais, parce que je n'avais jamais réussi à dormir dans un train.\n\nSoudain, le train a ralenti, puis il s'est arrêté net. Les lumières se sont éteintes. Une vieille dame assise en face de moi a ouvert les yeux et m'a demandé calmement si nous étions déjà arrivés. Je lui ai répondu que non, que nous étions en pleine forêt.\n\nElle a souri. Elle m'a raconté qu'elle avait pris ce même train cinquante ans plus tôt, le soir où elle s'était enfuie de chez ses parents pour rejoindre un garçon qu'elle avait connu l'été précédent. Ce soir-là aussi, le train s'était arrêté au milieu de nulle part.\n\n« Et le garçon ? ai-je demandé.\n— Je l'ai épousé, a-t-elle répondu. Il m'attendait sur le quai avec un bouquet de fleurs complètement gelées. »\n\nAu bout d'une heure, le train est reparti. Quand nous sommes arrivés à Briançon, elle venait de s'endormir, et je n'ai jamais su son nom.",
+              "translation": "It was two in the morning and the night train to Briançon was crossing a snow-covered forest. In the carriage, almost everyone was asleep. I was reading, because I'd never managed to sleep on a train.\n\nSuddenly the train slowed down, then stopped dead. The lights went out. An old lady sitting opposite me opened her eyes and calmly asked me whether we had arrived already. I told her no, that we were in the middle of the forest.\n\nShe smiled. She told me she had taken this same train fifty years earlier, the night she ran away from her parents' house to join a boy she had met the summer before. That night too, the train had stopped in the middle of nowhere.\n\n'And the boy?' I asked.\n'I married him,' she replied. 'He was waiting for me on the platform with a bouquet of completely frozen flowers.'\n\nAfter an hour, the train set off again. When we arrived in Briançon, she had just fallen asleep, and I never found out her name."
+            },
+            {
+              "type": "h",
+              "text": "Map the tenses"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Imparfait for the set:** *il était deux heures*, *traversait*, *dormait*, *je lisais*, *il m'attendait*.",
+                "**Passé composé for the events:** *a ralenti*, *s'est arrêté*, *se sont éteintes*, *a ouvert*, *a souri*, *est reparti*.",
+                "**Plus-que-parfait for the back-story:** *je n'avais jamais réussi*, *elle avait pris*, *elle s'était enfuie*, *qu'elle avait connu*, *le train s'était arrêté*.",
+                "**Reported speech:** *m'a demandé si nous étions déjà arrivés* reports *« Est-ce que nous sommes déjà arrivés ? »*, and *je lui ai répondu que non* reports a simple *non*.",
+                "**A verb that changes meaning:** *je n'ai jamais su son nom*, I never found out her name."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Look at *cinquante ans plus tôt*. In her own words the old lady would have said *il y a cinquante ans*; retold, it shifts just as *hier* becomes *la veille* and *l'été dernier* becomes *l'été précédent*."
+            },
+            {
+              "type": "p",
+              "text": "Notice too how French punctuates dialogue. Guillemets open and close the whole exchange, a dash marks each change of speaker, and the speech tag is inverted: *ai-je demandé*, *a-t-elle répondu*. The *-t-* in *a-t-elle* is there purely for sound, to keep two vowels apart."
+            },
+            {
+              "type": "h",
+              "text": "Going further: had just, was about to"
+            },
+            {
+              "type": "p",
+              "text": "Two everyday constructions shift into the imparfait when they refer to the past. *Venir de* + infinitive means *to have just*: *Je viens de manger.* Put *venir* in the imparfait and you get *had just*: *elle venait de s'endormir*. *Aller* + infinitive in the imparfait gives *was about to* or *was going to*: *J'allais partir quand il a appelé.* With these meanings, the passé composé is impossible: *elle est venue de s'endormir* is simply wrong."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Le film venait de commencer quand on est arrivés.",
+                  "The film had just started when we arrived."
+                ],
+                [
+                  "J'allais justement t'appeler !",
+                  "I was just about to call you!"
+                ],
+                [
+                  "On allait sortir, mais il s'est mis à pleuvoir.",
+                  "We were going to go out, but it started to rain."
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Going further: recognise the passé simple"
+            },
+            {
+              "type": "p",
+              "text": "Open almost any French novel and the main events are not in the passé composé but in the passé simple, the literary past. It does the same job, events against an imparfait background, but it belongs to writing, not conversation. You need to recognise it, not to use it when you speak. Here is the middle of our story as a novelist would write it:"
+            },
+            {
+              "type": "say",
+              "lang": "fr-FR",
+              "text": "Soudain, le train ralentit, puis il s'arrêta net. Les lumières s'éteignirent. Une vieille dame assise en face de moi ouvrit les yeux et me demanda calmement si nous étions déjà arrivés.",
+              "translation": "Suddenly the train slowed down, then stopped dead. The lights went out. An old lady sitting opposite me opened her eyes and calmly asked me whether we had arrived already."
+            },
+            {
+              "type": "p",
+              "text": "Only the events changed; the imparfait and plus-que-parfait stayed exactly where they were. Regular forms are easy to spot: *-a* and *-èrent* for *-er* verbs (*il parla, ils parlèrent*), *-it* and *-irent* for regular *-ir* and *-re* verbs (*il finit, ils rendirent*), and *-ut* and *-urent* for many others (*il lut, ils burent*). The common irregulars are worth learning by sight:"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "il fut, ils furent",
+                  "être"
+                ],
+                [
+                  "il eut, ils eurent",
+                  "avoir"
+                ],
+                [
+                  "il fit, ils firent",
+                  "faire"
+                ],
+                [
+                  "il prit, ils prirent",
+                  "prendre"
+                ],
+                [
+                  "il vint, ils vinrent",
+                  "venir"
+                ],
+                [
+                  "il vit, ils virent",
+                  "voir"
+                ],
+                [
+                  "il put, il dut, il sut",
+                  "pouvoir, devoir, savoir"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Watch out",
+              "text": "*Elle vit* can be the passé simple of *voir* (she saw) or the present of *vivre* (she lives). *Il finit* is both the present and the passé simple of *finir*. The tenses around it will always tell you which."
+            },
+            {
+              "type": "callout",
+              "label": "Good to know",
+              "text": "When people tell a story out loud, they often switch to the present for drama: *Alors je rentre chez moi, et là, qu'est-ce que je vois ? Le chat sur la table !* This narrative present is completely normal in speech, and some novelists use it too."
+            }
+          ],
+          "takeaways": [
+            "A French story runs on three tenses: imparfait for the scene, passé composé for events, plus-que-parfait for the back-story.",
+            "*Venait de* means had just and *allait* + infinitive means was about to; both stay in the imparfait.",
+            "The passé simple is the written twin of the passé composé: learn to recognise *il fut*, *il eut*, *il fit*, *il vint*.",
+            "In retold speech, *il y a* becomes *plus tôt*: *il y a cinquante ans* becomes *cinquante ans plus tôt*."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why is it *le train s'était arrêté* in *Ce soir-là aussi, le train s'était arrêté au milieu de nulle part*?",
+              "options": [
+                "It describes a habit in the past.",
+                "It's an event from fifty years earlier, behind the story's main timeline.",
+                "It reports a future event.",
+                "It's the passé simple."
+              ],
+              "answer": 1,
+              "explain": "The old lady's journey fifty years before sits behind the night of the story, so it takes the plus-que-parfait."
+            },
+            {
+              "type": "fill",
+              "q": "Quand nous sommes arrivés, elle ___ (venir) de s'endormir.",
+              "answers": [
+                "venait"
+              ],
+              "explain": "*Venir de* in the past means *had just* and must be in the imparfait: *elle venait de s'endormir*."
+            },
+            {
+              "type": "mcq",
+              "q": "In a novel you read *Il fut surpris.* What is *fut*?",
+              "options": [
+                "The future of *être*",
+                "The imparfait of *être*",
+                "The subjunctive of *être*",
+                "The passé simple of *être*"
+              ],
+              "answer": 3,
+              "explain": "*Fut* is the passé simple of *être*, the literary equivalent of *a été*. The future would be *sera*, the imparfait *était*."
+            },
+            {
+              "type": "fill",
+              "q": "« Est-ce que nous sommes déjà arrivés ? » → Elle m'a demandé ___ nous étions déjà arrivés.",
+              "answers": [
+                "si"
+              ],
+              "explain": "A reported yes-no question is introduced by *si*, and the present steps back to the imparfait."
+            },
+            {
+              "type": "mcq",
+              "q": "*J'allais sortir quand il a commencé à pleuvoir* means:",
+              "options": [
+                "I went out when it started to rain.",
+                "I was about to go out when it started to rain.",
+                "I had gone out when it started to rain.",
+                "I would go out when it started to rain."
+              ],
+              "answer": 1,
+              "explain": "*Aller* + infinitive in the imparfait means *was about to*: you hadn't gone out yet when the rain began."
+            },
+            {
+              "type": "fill",
+              "q": "I never found out his name: *Je n'ai jamais ___ son nom.*",
+              "answers": [
+                "su"
+              ],
+              "explain": "*Savoir* in the passé composé means *to find out*, so *je n'ai jamais su* means *I never found out*."
+            },
+            {
+              "type": "mcq",
+              "q": "Which is the passé simple of *elle a ouvert la porte*?",
+              "options": [
+                "elle ouvrait la porte",
+                "elle avait ouvert la porte",
+                "elle ouvrit la porte",
+                "elle ouvrira la porte"
+              ],
+              "answer": 2,
+              "explain": "*Ouvrir* forms its passé simple in *-it*: *elle ouvrit*. The other options are the imparfait, the plus-que-parfait and the future."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Arguing and nuancing",
+      "summary": "Give reasons, concede gracefully, imagine what if, and hedge like a French editorialist.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "Four ways to say because",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "*Parce que*, *puisque*, *comme* and *car* all mean because, and they are not interchangeable.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A friend asks why you're skipping the party. *Parce que je suis malade* answers the question. *Puisque tu insistes, je viendrai* leans on a reason you both already know. *Comme il pleuvait, on est restés à la maison* opens with the cause, then delivers the result. French spreads *because* across several words, and each one has its own job."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "parce que",
+                  "because: answers *pourquoi ?* with new information."
+                ],
+                [
+                  "puisque",
+                  "since, given that: a cause the listener already knows or can't dispute. It can sound pointed: *Puisque tu sais tout...*"
+                ],
+                [
+                  "comme",
+                  "as, since: comes at the start of the sentence, before the main clause."
+                ],
+                [
+                  "car",
+                  "for: mostly written or formal. It doesn't normally open a sentence and can't answer *pourquoi ?* on its own."
+                ],
+                [
+                  "vu que, étant donné que",
+                  "seeing that, given that: *vu que* is the more casual of the two."
+                ],
+                [
+                  "grâce à, à cause de",
+                  "thanks to, because of: followed by a noun; *grâce à* for good outcomes, *à cause de* for bad ones."
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "The consequence side"
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Il y avait une grève, donc j'ai pris la voiture.",
+                  "There was a strike, so I took the car."
+                ],
+                [
+                  "Le musée était fermé ; c'est pourquoi nous sommes allés au parc.",
+                  "The museum was closed; that's why we went to the park."
+                ],
+                [
+                  "Les loyers ont augmenté. Par conséquent, beaucoup de familles quittent le centre.",
+                  "Rents have gone up. As a result, many families are leaving the city centre."
+                ],
+                [
+                  "Il a plu toute la nuit, si bien que la route a été coupée.",
+                  "It rained all night, so the road was cut off."
+                ],
+                [
+                  "Le train a été annulé, d'où notre retard.",
+                  "The train was cancelled, hence our delay."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "*Si bien que* takes the indicative, because the result really happened. *D'où* is followed directly by a noun, like English *hence*."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "*En effet* is a false friend. It doesn't mean *in effect*; it backs up what was just said, like *indeed* or *and that's because*: *Il est épuisé. En effet, il n'a pas dormi de la nuit.* And causal *comme* belongs at the start of the sentence; later on, it tends to read as *as* in the sense of *while* or *like*."
+            }
+          ],
+          "takeaways": [
+            "*Parce que* gives a new cause, *puisque* an obvious or shared one, *comme* opens the sentence, and *car* belongs to writing.",
+            "*Grâce à* and *à cause de* take a noun: *grâce à toi*, *à cause de la pluie*.",
+            "*En effet* confirms or explains what was just said; it never means in effect."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "___ tu connais si bien la ville, c'est toi qui conduis !",
+              "options": [
+                "Car",
+                "Grâce à",
+                "Puisque",
+                "Donc"
+              ],
+              "answer": 2,
+              "explain": "The cause is something you both know, and the tone is a little pointed: that's *puisque*. *Car* can't open the sentence, *grâce à* needs a noun, and *donc* introduces a result."
+            },
+            {
+              "type": "mcq",
+              "q": "On a raté le dernier métro ___ la grève.",
+              "options": [
+                "à cause de",
+                "parce que",
+                "grâce à",
+                "puisque"
+              ],
+              "answer": 0,
+              "explain": "*La grève* is a noun and the outcome is bad, so *à cause de*. *Parce que* and *puisque* need a full clause, and *grâce à* is for good outcomes."
+            },
+            {
+              "type": "fill",
+              "q": "Il a neigé toute la nuit, ___ bien que l'école a fermé.",
+              "answers": [
+                "si"
+              ],
+              "explain": "*Si bien que* introduces a result that actually happened, so it takes the indicative: *l'école a fermé*."
+            },
+            {
+              "type": "mcq",
+              "q": "*Elle parle très bien italien. En effet, elle a vécu dix ans à Rome.* Here *en effet* means:",
+              "options": [
+                "in effect",
+                "however",
+                "therefore",
+                "indeed, and that's because"
+              ],
+              "answer": 3,
+              "explain": "*En effet* backs up the previous sentence with an explanation. It is a classic false friend of English *in effect*."
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "Yes, but: the art of concession",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "You know *bien que*. Now meet *avoir beau*, the most French way to say no matter how hard I try.",
+          "body": [
+            {
+              "type": "p",
+              "text": "French arguments rarely say a flat *no*. They concede, then turn: *Certes, c'est cher, mais c'est délicieux.* You already have *bien que* plus the subjunctive. Here's the rest of the toolkit, sorted by what follows each word, because that's where the traps are."
+            },
+            {
+              "type": "h",
+              "text": "Followed by a clause"
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Bien qu'il soit riche, il vit très simplement.",
+                  "Although he's rich, he lives very simply."
+                ],
+                [
+                  "Même s'il pleut, on sortira.",
+                  "Even if it rains, we'll go out."
+                ],
+                [
+                  "Alors que tout le monde dormait, il travaillait.",
+                  "While everyone was sleeping, he was working."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "*Bien que* and *quoique* take the subjunctive; *même si* and *alors que* take the indicative. *Malgré*, and the more formal *en dépit de*, take a noun: *Malgré la pluie, on est sortis.*"
+            },
+            {
+              "type": "h",
+              "text": "Linking back to the last sentence"
+            },
+            {
+              "type": "p",
+              "text": "*Pourtant*, *cependant*, *toutefois* and *néanmoins* all mean roughly *however* or *yet*; *pourtant* carries a note of surprise. They often open a sentence but can sit inside one too: *Il est riche, et pourtant il vit simplement.* *En revanche* (on the other hand) is a different animal: it contrasts two facts without conceding anything. *La cuisine est minuscule. En revanche, le salon est immense.*"
+            },
+            {
+              "type": "h",
+              "text": "The star: avoir beau"
+            },
+            {
+              "type": "p",
+              "text": "*Avoir beau* + infinitive means *no matter how much*. The first half says how hard someone tries; the second half, with no connector at all, says it's no use. Conjugate *avoir*; *beau* never changes."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "J'ai beau chercher, je ne trouve pas mes clés.",
+                  "No matter how hard I look, I can't find my keys."
+                ],
+                [
+                  "Elle a beau protester, personne ne l'écoute.",
+                  "However much she protests, nobody listens to her."
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "*Même si* never takes the subjunctive, and it follows the same tense rules as *si*: *Même s'il était riche, il ne changerait rien.* Imparfait after *même si*, conditional in the main clause."
+            },
+            {
+              "type": "callout",
+              "label": "Good to know",
+              "text": "*Malgré que* + subjunctive is common in everyday speech, but many grammars and editors still reject it outside the old literary phrase *malgré que j'en aie*. In writing, use *bien que* instead."
+            }
+          ],
+          "takeaways": [
+            "*Bien que* and *quoique* take the subjunctive; *même si* and *alors que* take the indicative.",
+            "*Malgré* takes a noun; *pourtant*, *cependant* and *toutefois* are adverbs that push back against what came before.",
+            "*Avoir beau* + infinitive means no matter how much: *j'ai beau essayer, ça ne marche pas*."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Même s'il ___ (faire) froid demain, nous irons à la plage.",
+              "answers": [
+                "fait"
+              ],
+              "explain": "*Même si* follows the rules of *si*: present indicative for a real possibility, even when it refers to tomorrow. Never the subjunctive."
+            },
+            {
+              "type": "mcq",
+              "q": "J'ai ___ lui expliquer, il ne comprend rien.",
+              "options": [
+                "bien",
+                "malgré",
+                "beau",
+                "même"
+              ],
+              "answer": 2,
+              "explain": "*Avoir beau* + infinitive means *no matter how much*: however much I explain, he understands nothing."
+            },
+            {
+              "type": "mcq",
+              "q": "Which sentence is correct in careful written French?",
+              "options": [
+                "Malgré qu'il pleuve, on sort.",
+                "Même s'il pleuve, on sort.",
+                "Bien qu'il pleut, on sort.",
+                "Malgré la pluie, on sort."
+              ],
+              "answer": 3,
+              "explain": "*Malgré* takes a noun. *Malgré que* is frowned on in writing, *même si* takes the indicative (*s'il pleut*), and *bien que* takes the subjunctive (*qu'il pleuve*)."
+            },
+            {
+              "type": "fill",
+              "q": "Le quartier est bruyant. En ___, les loyers sont bas.",
+              "answers": [
+                "revanche"
+              ],
+              "explain": "*En revanche* sets one fact against another: the noise is a drawback, the low rent an advantage."
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "If only: si clauses in three gears",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "*Si j'avais su...* Three fixed patterns let you imagine, bargain and regret in French.",
+          "body": [
+            {
+              "type": "p",
+              "text": "*Si j'avais su...* Every French speaker can finish that sentence with a regret. Hypotheticals in French run on three fixed gears, and the tense right after *si* selects the gear."
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Real possibility:** *si* + présent, then présent, futur or impératif. *S'il fait beau demain, on ira à la mer. Si tu as faim, sers-toi.*",
+                "**Imagined present:** *si* + imparfait, then conditionnel présent. *Si j'avais le temps, j'apprendrais le piano.*",
+                "**Regret about the past:** *si* + plus-que-parfait, then conditionnel passé. *Si j'avais su, je ne serais pas venu.*"
+              ]
+            },
+            {
+              "type": "say",
+              "lang": "fr-FR",
+              "text": "Si je gagnais au loto, je n'arrêterais pas de travailler, mais j'achèterais une petite maison en Bretagne. Et si j'avais commencé à jouer plus tôt, j'y vivrais déjà depuis longtemps !",
+              "translation": "If I won the lottery, I wouldn't stop working, but I'd buy a little house in Brittany. And if I'd started playing sooner, I'd have been living there for years by now!"
+            },
+            {
+              "type": "h",
+              "text": "Mixing gears"
+            },
+            {
+              "type": "p",
+              "text": "A past condition can have a present result, exactly as in English: *Si j'avais pris le train de huit heures, je serais à Lyon maintenant.* Plus-que-parfait after *si*, conditionnel présent in the main clause. The second sentence of the lottery dream does the same."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "Never put a conditional straight after *si* meaning *if*. *Si j'aurais su* is a famous error, and French schoolchildren learn a pun to avoid it: *les scies n'aiment pas les raies* (saws don't like stripes), because *si* never takes the *-rais* endings. The future is out too: *s'il fait beau demain*, not *s'il fera beau*."
+            },
+            {
+              "type": "callout",
+              "label": "Exception",
+              "text": "This rule only covers *si* meaning *if*. When *si* means *whether*, in an indirect question, the future and conditional are fine: *Je me demande s'il viendra. Il m'a demandé si je viendrais.*"
+            }
+          ],
+          "takeaways": [
+            "*Si* + présent leads to présent, futur or impératif; *si* + imparfait to conditionnel; *si* + plus-que-parfait to conditionnel passé.",
+            "A past condition can have a present result: *si j'avais pris le train, je serais à Lyon*.",
+            "No conditional or future after *si* meaning if; after *si* meaning whether, both are fine."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Si j'___ (avoir) plus d'argent, je voyagerais davantage.",
+              "answers": [
+                "avais"
+              ],
+              "explain": "The main clause is in the conditional, so this is the imagined-present gear: *si* + imparfait, *si j'avais*."
+            },
+            {
+              "type": "fill",
+              "q": "Si tu m'avais prévenu, je ___ (venir) te chercher à la gare.",
+              "answers": [
+                "serais venu",
+                "serais venue"
+              ],
+              "explain": "*Si* + plus-que-parfait calls for the conditionnel passé. *Venir* takes *être*: *je serais venu*, or *venue* for a woman speaking."
+            },
+            {
+              "type": "mcq",
+              "q": "Which sentence is correct?",
+              "options": [
+                "Si j'aurais le temps, je t'aiderais.",
+                "Si j'avais le temps, je t'aiderais.",
+                "Si j'avais le temps, je t'aiderai.",
+                "Si j'aurai le temps, je t'aiderai."
+              ],
+              "answer": 1,
+              "explain": "*Si* + imparfait pairs with the conditional: *si j'avais..., je t'aiderais*. A conditional or future straight after *si* meaning *if* is always wrong."
+            },
+            {
+              "type": "mcq",
+              "q": "Je me demande s'il ___ demain.",
+              "options": [
+                "vienne",
+                "venait",
+                "viendra",
+                "soit venu"
+              ],
+              "answer": 2,
+              "explain": "Here *si* means *whether*, so the future is fine: *je me demande s'il viendra*. The ban on the future only applies to *si* meaning *if*."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "The conditional's other jobs",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "*Le ministre aurait démissionné* doesn't mean he would have resigned. It means nobody's confirmed it yet.",
+          "body": [
+            {
+              "type": "p",
+              "text": "French headlines regularly say things like *Le suspect aurait quitté le pays.* Read it as English and it sounds odd: the suspect would have left the country? In the news, the conditional flags information the journalist hasn't confirmed. It means *the suspect has reportedly left the country*, and it lets a paper pass on a claim without vouching for it."
+            },
+            {
+              "type": "p",
+              "text": "That's one of several jobs the conditional does outside *si* clauses:"
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Pourriez-vous m'aider, s'il vous plaît ?",
+                  "Could you help me, please? (politeness)"
+                ],
+                [
+                  "Je voudrais un café et deux croissants.",
+                  "I'd like a coffee and two croissants. (politeness)"
+                ],
+                [
+                  "Tu devrais l'appeler.",
+                  "You should call him. (advice)"
+                ],
+                [
+                  "J'aimerais tellement vivre au bord de la mer.",
+                  "I'd so love to live by the sea. (wish)"
+                ],
+                [
+                  "J'aurais dû partir plus tôt.",
+                  "I should have left earlier. (regret)"
+                ],
+                [
+                  "Tu aurais pu me prévenir !",
+                  "You could have warned me! (reproach)"
+                ],
+                [
+                  "Selon nos informations, l'incendie serait d'origine criminelle.",
+                  "According to our information, the fire was apparently started deliberately. (unconfirmed news)"
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Au cas où"
+            },
+            {
+              "type": "p",
+              "text": "*Au cas où* (in case) is one of the few conjunctions followed by the conditional: *Prends un parapluie au cas où il pleuvrait.* It also works on its own at the end of a sentence: *Je prends un pull, au cas où.*"
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "For regret, French puts *devoir* itself into the past conditional: *J'aurais dû te le dire* (I should have told you). Don't copy the English word order. *Il devrait être arrivé* exists, but it means something else: *he should have arrived by now*, a reasonable guess about the present."
+            }
+          ],
+          "takeaways": [
+            "The conditional softens requests and gives advice: *pourriez-vous*, *je voudrais*, *tu devrais*.",
+            "*J'aurais dû* and *tu aurais pu* express regret and reproach.",
+            "In the news, the conditional marks unconfirmed facts: *il aurait démissionné* means he has reportedly resigned."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "*Selon la presse, l'acteur se serait marié en secret.* This means:",
+              "options": [
+                "The actor should have married in secret.",
+                "The actor would have married in secret.",
+                "The actor will marry in secret.",
+                "The actor reportedly got married in secret."
+              ],
+              "answer": 3,
+              "explain": "In news writing, the past conditional reports an unconfirmed fact: the press says so, but the journalist isn't vouching for it."
+            },
+            {
+              "type": "fill",
+              "q": "I should have listened to you: *J'___ dû t'écouter.*",
+              "answers": [
+                "aurais"
+              ],
+              "explain": "Regret uses *devoir* in the past conditional: *j'aurais dû* + infinitive."
+            },
+            {
+              "type": "fill",
+              "q": "Prends ton manteau au cas où il ___ (faire) froid.",
+              "answers": [
+                "ferait"
+              ],
+              "explain": "*Au cas où* is followed by the conditional: *au cas où il ferait froid*."
+            },
+            {
+              "type": "mcq",
+              "q": "Which is the most polite way to ask a stranger for help?",
+              "options": [
+                "Vous pouvez m'aider ?",
+                "Pourriez-vous m'aider, s'il vous plaît ?",
+                "Aidez-moi.",
+                "Tu pourrais m'aider ?"
+              ],
+              "answer": 1,
+              "explain": "The conditional *pourriez*, the inversion and *s'il vous plaît* all add politeness. *Tu* would be too familiar with a stranger."
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "Pain au chocolat or chocolatine?",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "France's most delicious civil war, argued the way a French opinion column would argue it.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Some disputes never die because nobody really wants them to. Ask for a *pain au chocolat* in Toulouse or Bordeaux and you're stepping into one of the most cheerful quarrels in the French-speaking world. It makes the perfect subject for practising how French builds an argument: concede, counter, weigh, hypothesise and conclude. Here is a short opinion column."
+            },
+            {
+              "type": "say",
+              "lang": "fr-FR",
+              "text": "Peu de débats divisent la France aussi joyeusement que celui-ci. Dans la plus grande partie du pays, on demande un pain au chocolat ; dans le Sud-Ouest, on réclame une chocolatine, et gare à celui qui se trompe de mot à la boulangerie.\n\nCertes, la question peut paraître futile : il s'agit, après tout, de la même viennoiserie. Le débat mérite pourtant qu'on s'y arrête, ne serait-ce que pour ce qu'il révèle. D'une part, il montre à quel point les mots sont liés à l'identité d'une région. D'autre part, il rappelle que le français n'est pas une langue figée : il vit, il varie, et il se discute.\n\nLes partisans du pain au chocolat font valoir que leur terme est le plus répandu en France. Ceux de la chocolatine répliquent qu'un mot n'a pas besoin d'être majoritaire pour être légitime, et que le Québec, lui aussi, dit chocolatine. Quant à l'origine des deux termes, chacun a sa théorie, et aucune ne fait l'unanimité.\n\nSi l'on voulait trancher, on pourrait organiser un référendum. Mais à supposer qu'un camp l'emporte, l'autre continuerait sans doute à dire ce qu'il a toujours dit. Bien que la question paraisse insoluble, elle a au moins un mérite : elle nous rappelle que la langue appartient à ceux qui la parlent.\n\nQuoi qu'il en soit, tout le monde s'accorde sur l'essentiel : tiède, c'est encore meilleur.",
+              "translation": "Few debates divide France as cheerfully as this one. In most of the country, people ask for a pain au chocolat; in the south-west they demand a chocolatine, and woe betide anyone who uses the wrong word at the bakery.\n\nAdmittedly, the question may seem trivial: it is, after all, the same pastry. Yet the debate deserves a closer look, if only for what it reveals. On the one hand, it shows how closely words are tied to a region's identity. On the other, it reminds us that French is not a frozen language: it lives, it varies, and it is open to debate.\n\nSupporters of pain au chocolat point out that their term is the most widespread in France. Chocolatine's champions reply that a word doesn't need a majority to be legitimate, and that Quebec says chocolatine too. As for where the two words come from, everyone has a theory, and none is universally accepted.\n\nIf we wanted to settle it, we could hold a referendum. But even supposing one side won, the other would no doubt carry on saying what it has always said. Although the question looks unsolvable, it has at least one merit: it reminds us that a language belongs to those who speak it.\n\nWhatever the case, everyone agrees on what matters: warm, it's even better."
+            },
+            {
+              "type": "h",
+              "text": "The skeleton of the argument"
+            },
+            {
+              "type": "p",
+              "text": "French schools teach argument as a sequence of moves, and this little column runs through all of them. Each move has its own connectors."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Conceding",
+                  "*certes... pourtant* or *mais*, *il est vrai que... cependant*, *bien que* + subjunctive"
+                ],
+                [
+                  "Structuring",
+                  "*d'une part... d'autre part*, *non seulement... mais aussi*, *de plus*, *en outre*"
+                ],
+                [
+                  "Contrasting",
+                  "*en revanche*, *alors que*, *quant à* (as for)"
+                ],
+                [
+                  "Narrowing down",
+                  "*ne serait-ce que* (if only, even just), *d'autant plus que* (all the more so as)"
+                ],
+                [
+                  "Hypothesising",
+                  "*si l'on* + imparfait, *à supposer que* or *en admettant que* + subjunctive"
+                ],
+                [
+                  "Concluding",
+                  "*quoi qu'il en soit*, *en somme*, *en définitive*, and the casual *bref*"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "*Certes* is the signature move of French argument. It grants a point openly, which makes the *pourtant* or *mais* that follows land harder. Notice that the column never once says *je pense*: the concession, the two sides and the hypothesis do the persuading."
+            },
+            {
+              "type": "h",
+              "text": "Hedging with the conditional"
+            },
+            {
+              "type": "p",
+              "text": "The column floats its referendum in the conditional: *on pourrait organiser*, *l'autre continuerait*. The conditional lets you test an idea without committing to it, and it takes the edge off disagreement."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "On pourrait objecter que la question est futile.",
+                  "One could object that the question is trivial."
+                ],
+                [
+                  "Je dirais plutôt que c'est une question d'identité.",
+                  "I'd say rather that it's a question of identity."
+                ],
+                [
+                  "Il semblerait que le débat soit sans fin.",
+                  "It would seem the debate is endless."
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Two weighty phrases for essays"
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Il n'en reste pas moins que la langue évolue.",
+                  "The fact remains that language evolves."
+                ],
+                [
+                  "Force est de constater que personne n'a changé d'avis.",
+                  "One has to admit that nobody has changed their mind."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Both take the indicative and both sound formal: perfect for an essay or a carefully worded email, a little grand for the café."
+            },
+            {
+              "type": "h",
+              "text": "Two ways to say suppose"
+            },
+            {
+              "type": "p",
+              "text": "The column builds its hypothesis twice, in two different moods. *Si l'on voulait trancher* uses the imparfait, exactly as the *si* clauses of this unit taught. *À supposer qu'un camp l'emporte* uses the subjunctive, because *à supposer que* and *en admettant que* belong with the conjunctions from unit 1: what follows them is explicitly not presented as fact. Both lead to a conditional: *on pourrait*, *l'autre continuerait*."
+            },
+            {
+              "type": "h",
+              "text": "The l' in si l'on"
+            },
+            {
+              "type": "p",
+              "text": "*Si l'on voulait trancher*: that *l'* means nothing. Careful writing often puts it before *on* after *si*, *et*, *où* or *que*, to keep two vowels from colliding. In speech, *si on* is perfectly normal."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Pick your own trivial but passionate debate (tea or coffee, mountains or sea) and write four sentences: one with *certes... pourtant*, one with *d'une part... d'autre part*, one hypothesis with *si l'on* + imparfait, and a closing *quoi qu'il en soit*."
+            }
+          ],
+          "takeaways": [
+            "A French argument moves through concession, structure, contrast, hypothesis and conclusion, each with its own connectors.",
+            "*Certes... pourtant* grants a point and then turns it around.",
+            "*À supposer que* and *en admettant que* take the subjunctive; *si l'on* + imparfait leads to the conditional.",
+            "The conditional (*on pourrait*, *je dirais*) hedges a claim without giving it up."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In *Certes, la question peut paraître futile... Le débat mérite pourtant qu'on s'y arrête*, what does *certes* do?",
+              "options": [
+                "It concludes the argument.",
+                "It introduces a cause.",
+                "It grants a point before the writer turns against it.",
+                "It introduces an example."
+              ],
+              "answer": 2,
+              "explain": "*Certes* concedes openly (yes, it seems trivial), which sets up *pourtant* to deliver the real point."
+            },
+            {
+              "type": "fill",
+              "q": "Mais à supposer qu'un camp l'___ (emporter), l'autre continuerait.",
+              "answers": [
+                "emporte"
+              ],
+              "explain": "*À supposer que* introduces a hypothesis and takes the subjunctive: *qu'un camp l'emporte*. For *-er* verbs this form looks like the present indicative."
+            },
+            {
+              "type": "mcq",
+              "q": "*Ne serait-ce que pour ce qu'il révèle* means:",
+              "options": [
+                "if only for what it reveals",
+                "unless it reveals something",
+                "despite what it reveals",
+                "whatever it reveals"
+              ],
+              "answer": 0,
+              "explain": "*Ne serait-ce que* means *if only* or *even just*: it narrows the claim down to a minimum that still justifies it."
+            },
+            {
+              "type": "fill",
+              "q": "Si l'on ___ (vouloir) trancher, on pourrait organiser un référendum.",
+              "answers": [
+                "voulait"
+              ],
+              "explain": "The main clause is conditional (*on pourrait*), so *si* takes the imparfait: *si l'on voulait*."
+            },
+            {
+              "type": "mcq",
+              "q": "In *Quant à l'origine des deux termes...*, *quant à* means:",
+              "options": [
+                "when",
+                "as for",
+                "however much",
+                "although"
+              ],
+              "answer": 1,
+              "explain": "*Quant à* shifts the topic: *as for the origin of the two words*. Don't confuse it with *quand* (when)."
+            },
+            {
+              "type": "fill",
+              "q": "Les loyers sont trop élevés, d'___ plus que les salaires stagnent.",
+              "answers": [
+                "autant"
+              ],
+              "explain": "*D'autant plus que* means *all the more so as*: it adds a reason that strengthens the point already made."
+            },
+            {
+              "type": "mcq",
+              "q": "*Il n'en reste pas moins que la langue évolue* means:",
+              "options": [
+                "There's nothing left of the language.",
+                "The language is evolving less and less.",
+                "Language hardly evolves.",
+                "The fact remains that language evolves."
+              ],
+              "answer": 3,
+              "explain": "*Il n'en reste pas moins que* means *the fact remains that*: it holds on to a point despite what came before."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Sounding natural",
+      "summary": "Master *y*, *en* and pronoun pile-ups, switch between spoken and written French, and talk in idioms.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "Y: much more than there",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "*Ça y est*, *on y va*, *j'y pense*: one letter doing the work of a whole phrase.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Spend an hour around French speakers and you'll hear *y* dozens of times: *On y va ? Ça y est ! J'y suis presque.* It looks like a scrap of a word, but it replaces whole phrases, which is exactly why using it makes you sound fluent."
+            },
+            {
+              "type": "h",
+              "text": "Job 1: a place"
+            },
+            {
+              "type": "p",
+              "text": "*Y* replaces a place introduced by *à*, *en*, *dans*, *chez* or *sur*: *Tu vas à Lyon ? — Oui, j'y vais demain.* *Il est chez lui ? — Non, il n'y est pas.* Like other object pronouns, it sits before the verb, or before the auxiliary in compound tenses: *J'y suis déjà allé.*"
+            },
+            {
+              "type": "h",
+              "text": "Job 2: à + a thing or an idea"
+            },
+            {
+              "type": "p",
+              "text": "Verbs built with *à* turn their complement into *y*, as long as it isn't a person: *penser à son avenir* becomes *y penser*, *s'habituer au bruit* becomes *s'y habituer*, *tenir à une tradition* becomes *y tenir*."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Tu as pensé à acheter du pain ? — Oui, j'y ai pensé.",
+                  "Did you remember to buy bread? — Yes, I did."
+                ],
+                [
+                  "Tu crois aux fantômes ? — Non, je n'y crois pas.",
+                  "Do you believe in ghosts? — No, I don't."
+                ],
+                [
+                  "Je ne m'y attendais pas.",
+                  "I wasn't expecting that."
+                ],
+                [
+                  "J'y tiens beaucoup.",
+                  "It means a lot to me."
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "*Y* doesn't stand for people. *Je pense à ma sœur* becomes *je pense à elle*, not *j'y pense*. And with verbs like *parler à* or *téléphoner à*, a person becomes *lui* or *leur*: *je lui téléphone ce soir*."
+            },
+            {
+              "type": "h",
+              "text": "Everyday expressions"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Ça y est !",
+                  "That's it! Done! At last!"
+                ],
+                [
+                  "On y va ?",
+                  "Shall we go? Or, as a statement, let's go."
+                ],
+                [
+                  "Vas-y !",
+                  "Go on! Go for it! (*va* gets an *s* before *y*)"
+                ],
+                [
+                  "Je n'y peux rien.",
+                  "There's nothing I can do about it."
+                ],
+                [
+                  "il y a",
+                  "there is, there are: the same little *y*"
+                ],
+                [
+                  "s'y connaître en",
+                  "to know a lot about: *Il s'y connaît en vin.*"
+                ],
+                [
+                  "Ah, j'y suis !",
+                  "Ah, now I get it!"
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "*Y* replaces a place, or *à* + a thing or idea: *j'y vais*, *j'y pense*, *je m'y habitue*.",
+            "For people, use *à lui* or *à elle*, or *lui* and *leur*, never *y*.",
+            "Everyday French is full of *y*: *ça y est*, *on y va*, *je n'y peux rien*."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Tu t'habitues à ton nouveau travail ? — Oui, je ___ habitue petit à petit.",
+              "options": [
+                "m'en",
+                "m'y",
+                "me lui",
+                "me le"
+              ],
+              "answer": 1,
+              "explain": "*S'habituer à* + a thing becomes *s'y habituer*: *je m'y habitue*. *En* would replace *de*, and *lui* is for people."
+            },
+            {
+              "type": "mcq",
+              "q": "Tu penses souvent à ton grand-père ? — Oui, ___",
+              "options": [
+                "j'y pense souvent.",
+                "je lui pense souvent.",
+                "j'en pense souvent.",
+                "je pense souvent à lui."
+              ],
+              "answer": 3,
+              "explain": "*Penser à* + a person keeps *à* and a stressed pronoun: *je pense à lui*. *Y* is for things and ideas, and *penser* doesn't take *lui* before the verb."
+            },
+            {
+              "type": "fill",
+              "q": "Tu vas à la piscine ce soir ? — Non, je n'___ vais pas.",
+              "answers": [
+                "y"
+              ],
+              "explain": "*Y* replaces the place *à la piscine*. In the negative, *ne* comes before *y*: *je n'y vais pas*."
+            },
+            {
+              "type": "mcq",
+              "q": "*Je n'y peux rien* means:",
+              "options": [
+                "I can't go there.",
+                "I don't believe it.",
+                "There's nothing I can do about it.",
+                "I can't think about it."
+              ],
+              "answer": 2,
+              "explain": "*Je n'y peux rien* is a fixed expression: the situation is out of my hands."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "En: some, of it, and attitude",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "*J'en ai marre*, *je m'en fiche*, *je n'en reviens pas*: half of French attitude lives in two letters.",
+          "body": [
+            {
+              "type": "p",
+              "text": "*Tu veux du café ? — Non merci, j'en ai déjà bu trois.* That *en* stands for *du café*, and it isn't optional. With a number and no noun, *j'ai déjà bu trois* sounds like a sentence with a missing limb."
+            },
+            {
+              "type": "h",
+              "text": "Job 1: some, and how many"
+            },
+            {
+              "type": "p",
+              "text": "*En* replaces a noun introduced by *du*, *de la*, *des* or *de*, or by a number or quantity word. The number or quantity stays behind at the end:"
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Tu as des frères ? — Oui, j'en ai deux.",
+                  "Do you have any brothers? — Yes, I have two."
+                ],
+                [
+                  "Il reste du gâteau ? — Non, il n'en reste plus.",
+                  "Is there any cake left? — No, there's none left."
+                ],
+                [
+                  "Des livres ? J'en ai lu beaucoup cette année.",
+                  "Books? I've read lots this year."
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The past participle normally doesn't agree with *en*: *j'en ai lu*, not *j'en ai lus*."
+            },
+            {
+              "type": "h",
+              "text": "Job 2: de + a thing or an idea"
+            },
+            {
+              "type": "p",
+              "text": "Verbs and expressions built with *de* turn their complement into *en*: *parler de ce film* becomes *en parler*, *avoir besoin d'argent* becomes *en avoir besoin*, *revenir du marché* becomes *en revenir*. *On en parle demain ?* means *Shall we talk about it tomorrow?*"
+            },
+            {
+              "type": "h",
+              "text": "Job 3: attitude"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "J'en ai marre.",
+                  "I'm fed up (with it)."
+                ],
+                [
+                  "Je m'en fiche.",
+                  "I don't care. *Je m'en fous* says the same thing, more rudely."
+                ],
+                [
+                  "Je n'en reviens pas.",
+                  "I can't get over it. I can't believe it."
+                ],
+                [
+                  "Il m'en veut.",
+                  "He's angry with me; he holds it against me."
+                ],
+                [
+                  "On s'en sort.",
+                  "We're managing; we're getting by."
+                ],
+                [
+                  "Ne t'en fais pas.",
+                  "Don't worry about it."
+                ],
+                [
+                  "Je m'en vais.",
+                  "I'm off."
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "In an affirmative command, *-er* verbs get their *s* back before *en*, just as before *y*: *Manges-en ! Parles-en à ton père.* The *s* is there for the sound, so the two words link smoothly."
+            }
+          ],
+          "takeaways": [
+            "*En* replaces *de* + a thing and anything with a quantity; the number stays at the end: *j'en ai deux*.",
+            "Verbs built with *de* keep their complement as *en*: *en parler*, *en avoir besoin*.",
+            "*En* powers everyday attitude: *j'en ai marre*, *je m'en fiche*, *il m'en veut*."
+          ],
+          "quiz": [
+            {
+              "type": "fill",
+              "q": "Tu as des enfants ? — Oui, j'___ ai trois.",
+              "answers": [
+                "en"
+              ],
+              "explain": "*En* replaces *des enfants*, and the number *trois* stays at the end: *j'en ai trois*."
+            },
+            {
+              "type": "mcq",
+              "q": "*Il m'en veut depuis la soirée* means:",
+              "options": [
+                "He's wanted some from me since the party.",
+                "He's been waiting for me since the party.",
+                "He's held it against me since the party.",
+                "He's wanted me since the party."
+              ],
+              "answer": 2,
+              "explain": "*En vouloir à quelqu'un* means to bear a grudge against someone. It's a fixed expression; the literal *vouloir* meaning doesn't apply."
+            },
+            {
+              "type": "mcq",
+              "q": "Tu as besoin de mon aide ? — Oui, ___",
+              "options": [
+                "j'en ai besoin.",
+                "j'y ai besoin.",
+                "je l'ai besoin.",
+                "j'ai besoin d'en."
+              ],
+              "answer": 0,
+              "explain": "*Avoir besoin de* takes *de*, so its complement becomes *en*, placed before the verb: *j'en ai besoin*."
+            },
+            {
+              "type": "fill",
+              "q": "Des cerises ? ___-en, elles sont délicieuses ! (*manger*, *tu* form)",
+              "answers": [
+                "manges"
+              ],
+              "explain": "The *tu* command of an *-er* verb normally drops its *s* (*mange !*), but it comes back before *en* for the sound: *manges-en*."
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "Pronoun pile-ups",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "*Je te le dis*, *je le lui ai dit*, *il y en a*: one fixed order and you'll never stumble again.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Try saying *I gave it to her* in French. You need two pronouns, *le* (it) and *lui* (to her), and French has a strict order for them. Once you've got that order, *Je le lui ai donné* stops being a tongue-twister and starts sounding like music."
+            },
+            {
+              "type": "p",
+              "text": "Before the verb, pronouns line up in five slots:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Slot 1:** me, te, se, nous, vous",
+                "**Slot 2:** le, la, les",
+                "**Slot 3:** lui, leur",
+                "**Slot 4:** y",
+                "**Slot 5:** en"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Take at most one from each slot, in that order. Slots 1 and 3 never appear together: *je te le donne* and *je le lui donne* are fine, but there is no *te lui*."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-FR",
+              "items": [
+                [
+                  "Il me l'a dit hier.",
+                  "He told me yesterday."
+                ],
+                [
+                  "Je vais le lui expliquer.",
+                  "I'm going to explain it to him."
+                ],
+                [
+                  "Tu nous les montres ?",
+                  "Will you show them to us?"
+                ],
+                [
+                  "Il y en a encore.",
+                  "There's still some left."
+                ],
+                [
+                  "Je vous en prie.",
+                  "You're welcome. Or: please, go ahead."
+                ],
+                [
+                  "Elle s'en est souvenue.",
+                  "She remembered it."
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Commands"
+            },
+            {
+              "type": "p",
+              "text": "In an affirmative command, the pronouns move after the verb, joined by hyphens, and the direct object comes first: *Donne-le-moi. Envoie-la-leur.* *Moi* and *toi* shrink to *m'* and *t'* before *en*: *Donnez-m'en un peu. Va-t'en !* In a negative command, everything goes back before the verb in the normal order: *Ne me le donne pas.*"
+            },
+            {
+              "type": "callout",
+              "label": "Good to know",
+              "text": "In relaxed speech you'll sometimes hear *Donne-moi-le*. It's widespread but considered nonstandard; *Donne-le-moi* is the safe choice."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "When *le*, *la* or *les* stands before a verb in a compound tense, the past participle agrees with it, even in a pile-up: *La lettre ? Je la lui ai envoyée.*"
+            }
+          ],
+          "takeaways": [
+            "Before the verb: *me, te, se, nous, vous*, then *le, la, les*, then *lui, leur*, then *y*, then *en*.",
+            "In affirmative commands the direct object comes first: *donne-le-moi*, *donnez-m'en*.",
+            "*Y* and *en* always come last, with *en* at the very end: *il y en a*."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Tu as donné les clés à Marc ? — Oui, je ___ ai données.",
+              "options": [
+                "lui les",
+                "les lui",
+                "leur les",
+                "les leur"
+              ],
+              "answer": 1,
+              "explain": "*Les* (slot 2) comes before *lui* (slot 3). Marc is one person, so *lui*, not *leur*. *Données* agrees with *les clés*."
+            },
+            {
+              "type": "fill",
+              "q": "Ta voiture ? Prête-___-moi ce week-end !",
+              "answers": [
+                "la"
+              ],
+              "explain": "In an affirmative command the direct object comes first: *prête-la-moi*. *La* stands for *ta voiture*."
+            },
+            {
+              "type": "mcq",
+              "q": "How do you say *She told it to us*?",
+              "options": [
+                "Elle l'a nous dit.",
+                "Elle le nous a dit.",
+                "Elle nous a le dit.",
+                "Elle nous l'a dit."
+              ],
+              "answer": 3,
+              "explain": "Slot 1 (*nous*) comes before slot 2 (*le*), and both go before the auxiliary: *elle nous l'a dit*."
+            },
+            {
+              "type": "fill",
+              "q": "Des bonbons ? Donne-m'___ un, s'il te plaît !",
+              "answers": [
+                "en"
+              ],
+              "explain": "*En* replaces *des bonbons*, with *un* left at the end. In a command, *moi* becomes *m'* before *en*: *donne-m'en un*."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Spoken French, written French",
+          "kind": "bite",
+          "minutes": 5,
+          "hook": "*Je ne sais pas* and *chais pas* are the same sentence. Knowing when to use each is the B2 leap.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Overhear two friends in a café: *T'as vu le film ? — Ouais, mais j'ai pas trop aimé. Y avait trop de blabla.* Now read a newspaper review: *Nous n'avons guère été convaincus : le film souffre de dialogues interminables.* Same opinion, almost two different languages. A B2 speaker understands both and chooses between them."
+            },
+            {
+              "type": "h",
+              "text": "What changes in speech"
+            },
+            {
+              "type": "list",
+              "items": [
+                "The *ne* of negation mostly disappears: *je sais pas*, *c'est pas grave*.",
+                "*On* replaces *nous*: *on y va*, *on s'est bien amusés*.",
+                "*Ça* replaces *cela*; *il y a* shrinks to *y a*; *tu as* becomes *t'as*.",
+                "Questions run on intonation: *Tu viens ?* rather than *Viens-tu ?*",
+                "The topic goes up front and a pronoun picks it up: *Ce film, je l'ai vu trois fois. Moi, le fromage, j'adore ça.*"
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Familiar words and their neutral twins"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "le boulot, bosser",
+                  "le travail, travailler"
+                ],
+                [
+                  "la bagnole",
+                  "la voiture"
+                ],
+                [
+                  "le fric",
+                  "l'argent"
+                ],
+                [
+                  "le bouquin",
+                  "le livre"
+                ],
+                [
+                  "un mec, une nana",
+                  "un homme, une femme"
+                ],
+                [
+                  "bouffer",
+                  "manger"
+                ],
+                [
+                  "crevé",
+                  "épuisé, très fatigué"
+                ],
+                [
+                  "un truc",
+                  "une chose"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "None of these is wrong; each belongs to a register, the way *mate* and *colleague* both exist in English. *Bagnole* in a job interview sounds odd; *Veuillez agréer, Madame, l'expression de mes salutations distinguées* in a text to a friend sounds odder."
+            },
+            {
+              "type": "h",
+              "text": "What changes in writing"
+            },
+            {
+              "type": "p",
+              "text": "Written and formal French keeps every *ne*, prefers *nous* to *on*, uses inversion in questions (*Pourriez-vous...*), and has negations you'll rarely hear in the street: *ne... guère* (hardly) and the literary *ne... point* (not at all)."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "Dropping *ne* is natural in speech but looks careless in an email or an essay. The opposite trap exists too: a relaxed chat in which every *ne* is carefully kept can sound a little stiff."
+            }
+          ],
+          "takeaways": [
+            "Speech drops *ne*, prefers *on* and *ça*, and asks questions with intonation.",
+            "Familiar words like *boulot*, *bagnole* and *fric* are normal in speech but out of place in formal writing.",
+            "Writing keeps *ne*, uses inversion and has its own negations, such as *ne... guère*."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which sentence suits a formal email?",
+              "options": [
+                "J'sais pas si t'as reçu mon message.",
+                "Je ne sais pas si vous avez reçu mon message.",
+                "Je sais pas si vous avez reçu mon message.",
+                "Chais pas si vous l'avez eu."
+              ],
+              "answer": 1,
+              "explain": "A formal email keeps *ne* and uses *vous*. The others drop *ne* or squash words together the way speech does."
+            },
+            {
+              "type": "fill",
+              "q": "The neutral word for *le boulot*: le ___",
+              "answers": [
+                "travail"
+              ],
+              "explain": "*Boulot* is the familiar word for *travail*: perfect among friends, too casual for a cover letter."
+            },
+            {
+              "type": "mcq",
+              "q": "*Nous n'avons guère dormi* means:",
+              "options": [
+                "We didn't sleep at all.",
+                "We hardly slept.",
+                "We slept well.",
+                "We never sleep."
+              ],
+              "answer": 1,
+              "explain": "*Ne... guère* means *hardly* or *barely*. It belongs to written and formal French; in speech you'd say *on a à peine dormi*."
+            },
+            {
+              "type": "mcq",
+              "q": "Which is the everyday spoken version of *Il n'y a pas de problème*?",
+              "options": [
+                "Y a pas de problème.",
+                "N'y a-t-il pas de problème ?",
+                "Il n'a pas de problème.",
+                "Il y a pas problème."
+              ],
+              "answer": 0,
+              "explain": "Speech drops *ne* and shortens *il y a* to *y a*. *Il n'a pas de problème* means something else (he has no problem), and *de* can't be dropped."
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "Julien's terrible Saturday",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "A no-show date, a flatmate who drinks all the coffee, and a twist, told the way a French friend would tell it.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Textbook French is grammatical. Real French is grammatical and also full of idioms, fillers and shortcuts. Here is Julien telling a friend about his Saturday, the way people actually talk, dropped *ne*s and all. Listen for the idioms first; then we'll unpack them and go further into what makes speech sound native."
+            },
+            {
+              "type": "say",
+              "lang": "fr-FR",
+              "text": "Alors, samedi, j'avais rendez-vous avec Camille à midi devant le cinéma. J'y suis arrivé pile à l'heure. J'ai attendu vingt minutes, puis une heure : elle m'avait posé un lapin. Évidemment, il pleuvait des cordes, et j'avais oublié mon parapluie.\n\nBon, je me suis dit : pas la peine de se prendre la tête. Je suis rentré, j'ai voulu me faire un café... plus de café. J'en avais pourtant acheté la veille, mais mon coloc l'avait fini, comme d'hab. Franchement, j'en avais ras le bol.\n\nLe soir, Camille m'a appelé. Elle était pas dans son assiette depuis le matin, elle était restée au lit et elle avait complètement oublié notre rendez-vous. Elle s'en voulait à mort. J'ai fait semblant d'être vexé deux minutes, mais je suis pas rancunier.\n\nEt là, je suis tombé des nues : elle avait gagné deux billets pour Montréal, et elle voulait que je l'accompagne ! Moi qui pensais que la journée était fichue... Comme quoi, faut jamais jeter l'éponge trop vite.",
+              "translation": "So, on Saturday I was meeting Camille at noon outside the cinema. I got there bang on time. I waited twenty minutes, then an hour: she'd stood me up. Of course, it was pouring with rain, and I'd forgotten my umbrella.\n\nRight, I told myself: no point getting worked up. I went home and went to make myself a coffee... no coffee left. I'd bought some only the day before, but my flatmate had finished it, as usual. Honestly, I was fed up.\n\nIn the evening, Camille called me. She'd been feeling off since the morning, she'd stayed in bed and she'd completely forgotten our date. She felt terrible about it. I pretended to be offended for two minutes, but I don't hold grudges.\n\nAnd then I was flabbergasted: she'd won two tickets to Montreal, and she wanted me to come with her! And there I was thinking the day was ruined... Which just goes to show, you should never throw in the towel too soon."
+            },
+            {
+              "type": "h",
+              "text": "The idioms"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "poser un lapin à quelqu'un",
+                  "to stand someone up"
+                ],
+                [
+                  "pleuvoir des cordes",
+                  "to pour with rain"
+                ],
+                [
+                  "se prendre la tête",
+                  "to get worked up, to overthink (familiar)"
+                ],
+                [
+                  "en avoir ras le bol",
+                  "to be fed up (familiar)"
+                ],
+                [
+                  "ne pas être dans son assiette",
+                  "to feel off, to be under the weather"
+                ],
+                [
+                  "s'en vouloir",
+                  "to be annoyed with yourself, to blame yourself"
+                ],
+                [
+                  "tomber des nues",
+                  "to be flabbergasted, as if fallen from the clouds"
+                ],
+                [
+                  "jeter l'éponge",
+                  "to throw in the towel"
+                ],
+                [
+                  "comme quoi",
+                  "which just goes to show"
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "The grammar hiding in plain sight"
+            },
+            {
+              "type": "list",
+              "items": [
+                "**Y and en:** *j'y suis arrivé* (there), *j'en avais acheté* (some coffee), *j'en avais ras le bol*, *elle s'en voulait*.",
+                "**Tenses:** imparfait for the scene (*il pleuvait*), passé composé for events (*j'ai attendu*), plus-que-parfait for the back-story (*elle m'avait posé un lapin*, *mon coloc l'avait fini*).",
+                "**A verb that changes meaning:** *j'ai voulu me faire un café*, he set about making one and was thwarted.",
+                "**Subjunctive:** *elle voulait que je l'accompagne*.",
+                "**Spoken shortcuts:** no *ne* in *elle était pas* and *je suis pas*; no *il* in *faut jamais*; *comme d'hab* for *comme d'habitude*; *plus de café* as a whole sentence."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Two more spoken patterns are worth stealing. *Pas la peine de* + infinitive is the short form of *ce n'est pas la peine de*: there's no point. *C'est pas la peine de crier !* And in *Moi qui pensais...*, the verb agrees with *moi*, so it's *pensais*, not *pensait*. The same goes for *toi qui sais tout* or *nous qui étions là*."
+            },
+            {
+              "type": "callout",
+              "label": "Watch out",
+              "text": "*J'y suis arrivé* has a second life. Besides *I got there*, *y arriver* means *to manage*: *J'ai enfin fini ce puzzle, j'y suis arrivé !* Context tells you which."
+            },
+            {
+              "type": "h",
+              "text": "Going further: the glue words"
+            },
+            {
+              "type": "p",
+              "text": "Idioms are the fireworks, but what really makes speech sound native is the small glue that holds it together. Julien uses three in his first lines: *alors*, *bon*, *franchement*. These are the ones you'll hear most:"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "bon",
+                  "right, well: moves things along"
+                ],
+                [
+                  "ben",
+                  "well...: hesitation, from *bien*"
+                ],
+                [
+                  "du coup",
+                  "so, as a result: hugely common, and some people find it overused"
+                ],
+                [
+                  "en fait",
+                  "actually, in fact"
+                ],
+                [
+                  "genre",
+                  "like: very informal, mostly younger speakers"
+                ],
+                [
+                  "quoi",
+                  "at the end of a sentence, *you know*: *C'était nul, quoi.*"
+                ],
+                [
+                  "bref",
+                  "anyway, long story short"
+                ],
+                [
+                  "enfin",
+                  "I mean, to correct yourself: *Il est sympa, enfin, la plupart du temps.*"
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Going further: verlan"
+            },
+            {
+              "type": "p",
+              "text": "Verlan is slang made by flipping syllables; the name itself is *l'envers* (the reverse) turned inside out. A handful of verlan words have gone fully mainstream:"
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "une meuf",
+                  "une femme"
+                ],
+                [
+                  "relou",
+                  "lourd: annoying"
+                ],
+                [
+                  "chelou",
+                  "louche: dodgy, weird"
+                ],
+                [
+                  "ouf",
+                  "fou: *c'est ouf*, it's crazy"
+                ],
+                [
+                  "vénère",
+                  "énervé: angry, wound up"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Recognise them all; use them only with people who use them first. From a learner, verlan can sound like someone trying a little too hard."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "Idioms are frozen. *Il pleut des cordes* is idiomatic; swap *cordes* for *ficelles* and the spell breaks. Never translate an English idiom word for word either: *it's raining cats and dogs* is *il pleut des cordes*, and *to throw in the towel* is *jeter l'éponge*, a sponge rather than a towel."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Retell a small disaster from your own week in four spoken sentences. Use one idiom from this lesson, one *en*, one *y*, and at least one glue word: *bon*, *du coup* or *bref*."
+            }
+          ],
+          "takeaways": [
+            "Idioms such as *poser un lapin*, *tomber des nues* and *jeter l'éponge* are fixed: learn them whole and never swap a word.",
+            "Spoken French drops *ne* and sometimes *il*, and leans on glue words like *bon*, *du coup*, *en fait* and *quoi*.",
+            "Verlan words such as *meuf*, *chelou* and *relou* are worth recognising and best used only with people who use them.",
+            "*Y arriver* means both to get there and to manage."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "*Elle m'a posé un lapin* means:",
+              "options": [
+                "She gave me a rabbit.",
+                "She stood me up.",
+                "She played a trick on me.",
+                "She cooked for me."
+              ],
+              "answer": 1,
+              "explain": "*Poser un lapin à quelqu'un* means to stand someone up: Camille never showed."
+            },
+            {
+              "type": "fill",
+              "q": "J'en ai ras le ___ de ces réunions !",
+              "answers": [
+                "bol"
+              ],
+              "explain": "*En avoir ras le bol* means to be fed up. The *en* stands for *de ces réunions*."
+            },
+            {
+              "type": "mcq",
+              "q": "After finishing a fiendish puzzle, you shout *J'y suis arrivé !* Here it means:",
+              "options": [
+                "I managed it!",
+                "I arrived there!",
+                "I'm used to it!",
+                "I thought about it!"
+              ],
+              "answer": 0,
+              "explain": "*Y arriver* also means *to manage* or *to pull it off*. No place is involved here."
+            },
+            {
+              "type": "mcq",
+              "q": "Which is the careful written version of Julien's *faut jamais jeter l'éponge*?",
+              "options": [
+                "Il faut jamais jeter l'éponge.",
+                "Faut-il jamais jeter l'éponge.",
+                "Il ne faut jamais jeter l'éponge.",
+                "Il n'y a jamais jeter l'éponge."
+              ],
+              "answer": 2,
+              "explain": "Written French restores both the subject *il* and the *ne*: *Il ne faut jamais jeter l'éponge*."
+            },
+            {
+              "type": "fill",
+              "q": "Ce type est bizarre, vraiment ___. (*louche*, in verlan)",
+              "answers": [
+                "chelou"
+              ],
+              "explain": "Flip *louche* syllable by syllable and you get *chelou*: dodgy or weird."
+            },
+            {
+              "type": "mcq",
+              "q": "*Il n'est pas dans son assiette* means:",
+              "options": [
+                "He isn't hungry.",
+                "He's out of his depth.",
+                "He's feeling under the weather.",
+                "He's not at the table."
+              ],
+              "answer": 2,
+              "explain": "*Ne pas être dans son assiette* means to feel off or unwell, which is why Camille stayed in bed."
+            },
+            {
+              "type": "fill",
+              "q": "Quand j'ai appris la nouvelle, je suis tombé des ___.",
+              "answers": [
+                "nues"
+              ],
+              "explain": "*Tomber des nues*, literally to fall from the clouds, means to be flabbergasted. *Nues* is an old word for clouds."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

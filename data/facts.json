@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "ok-oll-korrect",
+    "topic": "Language",
+    "fact": "\"OK\" began in 1839 as a Boston newspaper joke, short for \"oll korrect\", a deliberate misspelling of \"all correct\". It survived because Martin Van Buren's 1840 campaign used it for his nickname, Old Kinderhook.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=OK"
+    }
+  },
+  {
+    "id": "recorde-equals-sign",
+    "topic": "Mathematics",
+    "fact": "The equals sign was invented by the Welsh physician Robert Recorde in *The Whetstone of Witte* (1557). He chose two parallel lines \"bicause noe 2 thynges can be moare equalle\".",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Recorde/"
+    }
+  },
+  {
+    "id": "conclave-with-a-key",
+    "topic": "Church",
+    "fact": "The word conclave comes from the Latin *cum clavis*, \"with a key\". The custom began after the papal election ending at Viterbo in 1271 dragged on for almost three years, until exasperated local authorities shut the cardinals in.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/04192a.htm"
+    }
+  },
+  {
+    "id": "metre-came-out-short",
+    "topic": "Science",
+    "fact": "The metre was meant to be one ten-millionth of the distance from the North Pole to the equator through Paris. Errors in measuring Earth's curvature left the platinum prototype 0.2 millimetres short, but it was kept anyway.",
+    "source": {
+      "name": "NIST",
+      "url": "https://www.nist.gov/si-redefinition/meter"
+    }
+  },
+  {
+    "id": "lind-scurvy-trial",
+    "topic": "Medicine",
+    "fact": "In 1747 James Lind, a Scottish naval surgeon unsure which of many proposed scurvy remedies to use, compared six of them in a prospective controlled trial. The Institute of Naval Medicine still uses a lemon tree emblem to mark his contribution.",
+    "source": {
+      "name": "James Lind Library",
+      "url": "https://www.jameslindlibrary.org/lind-j-1753/"
+    }
+  },
+  {
+    "id": "tardigrades-survived-space",
+    "topic": "Nature",
+    "fact": "In September 2007 about 3,000 tardigrades rode ESA's Foton-M3 capsule for 12 days in orbit, exposed to the vacuum of space. The vacuum and cosmic radiation, researchers reported, were not a problem for them.",
+    "source": {
+      "name": "European Space Agency",
+      "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
+    }
+  },
+  {
+    "id": "vikings-in-america-1021",
+    "topic": "History",
+    "fact": "Norse visitors were cutting timber in Newfoundland in exactly AD 1021. Researchers dated wood cut with metal tools by finding, in its tree rings, the radiocarbon spike left by a cosmic-ray burst in AD 993.",
+    "source": {
+      "name": "Nature",
+      "url": "https://www.nature.com/articles/s41586-021-03972-8"
+    }
+  },
+  {
+    "id": "ny-fed-gold-vault",
+    "topic": "Economics",
+    "fact": "The world's largest known store of monetary gold sits 80 feet below a Manhattan street: the New York Fed's vault held about 507,000 gold bars, some 6,331 tonnes, in 2024, resting on the island's bedrock.",
+    "source": {
+      "name": "Federal Reserve Bank of New York",
+      "url": "https://www.newyorkfed.org/aboutthefed/goldvault.html"
+    }
+  },
+  {
+    "id": "organ-piece-ends-2640",
+    "topic": "Music",
+    "fact": "In St Burchardi Church in Halberstadt, Germany, an organ has been playing John Cage's *Organ²/ASLSP* (\"As Slow As Possible\") since 2001. The performance is scheduled to last 639 years, ending in 2640; a single chord changed on 5 August 2026.",
+    "source": {
+      "name": "Classic FM",
+      "url": "https://www.classicfm.com/composers/cage/as-slow-a-possible-aslsp-germany-organ-chord-change/"
+    }
+  },
+  {
+    "id": "venus-day-longer-than-year",
+    "topic": "Space",
+    "fact": "Venus turns so slowly that one rotation takes 243 Earth days, longer than its 225-day year. Because it spins backwards, the Sun there rises in the west and sets in the east, and sunrise to sunset lasts 117 Earth days.",
+    "source": {
+      "name": "NASA Science",
+      "url": "https://science.nasa.gov/venus/venus-facts/"
+    }
+  },
+  {
+    "id": "chimborazo-not-everest",
+    "topic": "Geography",
+    "fact": "The point on Earth's surface farthest from its centre is not Everest but the summit of Chimborazo in Ecuador. It sits just one degree south of the equator, where the planet's bulge is greatest.",
+    "source": {
+      "name": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/highestpoint.html"
+    }
+  },
+  {
+    "id": "hoover-dam-ice-pipes",
+    "topic": "Engineering",
+    "fact": "Setting concrete gives off heat, so Hoover Dam was cooled as it was built: more than 582 miles of steel pipe were embedded in its blocks, carrying ice water from a refrigeration plant. Cooling was finished in March 1935.",
+    "source": {
+      "name": "US Bureau of Reclamation",
+      "url": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html"
+    }
+  },
+  {
+    "id": "ambassadors-hidden-skull",
+    "topic": "Art",
+    "fact": "Holbein's *The Ambassadors* (1533) hides a skull in plain sight: the smeared shape between the two men's feet resolves into one only when viewed from the lower right, a trick called anamorphosis. A crucifix hides at top left.",
+    "source": {
+      "name": "National Gallery, London",
+      "url": "https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors"
+    }
+  },
+  {
+    "id": "first-folio-saved-18-plays",
+    "topic": "Literature",
+    "fact": "Without the First Folio of 1623, eighteen of Shakespeare's plays, including *Macbeth*, *The Tempest*, *Julius Caesar* and *Twelfth Night*, might have been lost. About 750 copies were probably printed; 235 are known to survive.",
+    "source": {
+      "name": "Folger Shakespeare Library",
+      "url": "https://www.folger.edu/explore/shakespeare-in-print/first-folio/"
+    }
+  },
+  {
+    "id": "septuagint-seventy-two",
+    "topic": "Bible",
+    "fact": "The Septuagint, the Greek Old Testament, is named for a legend in the Letter of Aristeas: seventy-two Jewish scholars, six from each tribe, translated the Law for Ptolemy II's library in Alexandria and finished in exactly seventy-two days.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/13722a.htm"
+    }
+  },
+  {
+    "id": "eye-detects-single-photon",
+    "topic": "Body",
+    "fact": "The human eye can register a single photon. In a 2016 experiment using a quantum light source, volunteers detected single photons striking the cornea with a probability significantly above chance, settling a question open for over 70 years.",
+    "source": {
+      "name": "Nature Communications",
+      "url": "https://www.nature.com/articles/ncomms12172"
+    }
+  },
+  {
+    "id": "boycott-was-a-man",
+    "topic": "Language",
+    "fact": "To boycott is to do what Irish tenants did in 1880 to Charles Boycott, a land agent in County Mayo who refused to cut rents: his servants, farmhands, shops and even the post stopped serving him.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=boycott"
+    }
+  },
+  {
+    "id": "hamilton-carved-quaternions",
+    "topic": "Mathematics",
+    "fact": "On 16 October 1843, walking by Dublin's Royal Canal, William Rowan Hamilton suddenly saw how to multiply in four dimensions and carved the quaternion formula, i² = j² = k² = ijk = −1, into the stone of Broome Bridge.",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Hamilton/"
+    }
+  },
+  {
+    "id": "devils-advocate-was-a-job",
+    "topic": "Church",
+    "fact": "The \"devil's advocate\" was a real Vatican office. The Promoter of the Faith, in the Congregation of Rites set up by Pope Sixtus V, had to argue in writing every possible objection against declaring someone blessed or a saint.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/01168b.htm"
+    }
+  },
+  {
+    "id": "speed-of-light-exact",
+    "topic": "Science",
+    "fact": "The speed of light is not measured any more; it is defined. Since 1983 the metre has been the distance light travels in a vacuum in 1/299,792,458 of a second, which fixes light's speed at exactly 299,792,458 metres per second.",
+    "source": {
+      "name": "NIST",
+      "url": "https://www.nist.gov/si-redefinition/meter"
+    }
+  },
+  {
+    "id": "jenner-and-james-phipps",
+    "topic": "Medicine",
+    "fact": "On 14 May 1796 Edward Jenner took matter from cowpox sores on the hands of a dairymaid, Sarah Nelms, and inoculated an eight-year-old boy, James Phipps, the first step toward the eradication of smallpox.",
+    "source": {
+      "name": "Baylor University Medical Center Proceedings (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1200696/"
+    }
+  },
+  {
+    "id": "three-trillion-trees",
+    "topic": "Nature",
+    "fact": "Earth has about 3.04 trillion trees, according to a 2015 global survey built on hundreds of thousands of ground measurements, roughly ten times the previous estimate. About 1.3 trillion grow in tropical and subtropical forests.",
+    "source": {
+      "name": "Nature",
+      "url": "https://www.nature.com/articles/nature14967"
+    }
+  },
+  {
+    "id": "gettysburg-five-copies",
+    "topic": "History",
+    "fact": "Five manuscript copies of the Gettysburg Address are known. Edward Everett, who spoke for two hours first, wrote to Lincoln that he wished he had come as near the central idea \"in two hours, as you did in two minutes\".",
+    "source": {
+      "name": "Library of Congress",
+      "url": "https://www.loc.gov/exhibits/gettysburg-address/"
+    }
+  },
+  {
+    "id": "dollar-from-a-valley",
+    "topic": "Economics",
+    "fact": "The word dollar comes from a Bohemian valley. Silver coins minted at Joachimstal, now Jáchymov in the Czech Republic, were called Joachimstalers, shortened to *taler*, which became the Low German *daler* and then the English dollar.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=dollar"
+    }
+  },
+  {
+    "id": "bach-walked-to-lubeck",
+    "topic": "Music",
+    "fact": "In the autumn of 1705 the twenty-year-old J. S. Bach walked roughly 260 to 280 miles from Arnstadt to Lübeck to hear the organist Dieterich Buxtehude. Granted four weeks' leave, he stayed away nearly four months.",
+    "source": {
+      "name": "Gresham College",
+      "url": "https://www.gresham.ac.uk/watch-now/walking-fame-bachs-visit-buxtehude"
+    }
+  },
+  {
+    "id": "voyager-one-light-day",
+    "topic": "Space",
+    "fact": "In November 2026 Voyager 1, launched in 1977 to fly past Jupiter and Saturn, became the first human-made object to reach one light-day from Earth: a radio signal now takes a full day to reach it.",
+    "source": {
+      "name": "NASA Science",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+    }
+  },
+  {
+    "id": "new-madrid-river-backwards",
+    "topic": "Geography",
+    "fact": "During the great New Madrid earthquakes of 1811–12, witnesses said the Mississippi ran backwards. The USGS explains it as an illusion: local uplift of the riverbed and large waves travelling upstream made the river appear to reverse.",
+    "source": {
+      "name": "US Geological Survey",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/science/summary-1811-1812-new-madrid-earthquakes-sequence"
+    }
+  },
+  {
+    "id": "roman-concrete-self-heals",
+    "topic": "Engineering",
+    "fact": "Roman concrete has lasted two millennia partly because it heals itself. MIT researchers found that small lime lumps, long dismissed as sloppy mixing, react with water seeping into cracks and recrystallise as calcium carbonate, sealing them.",
+    "source": {
+      "name": "MIT News",
+      "url": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+    }
+  },
+  {
+    "id": "first-photograph-days-long",
+    "topic": "Art",
+    "fact": "The oldest surviving camera photograph, Nicéphore Niépce's view from his workroom window in 1827, was made on a pewter plate coated with bitumen and needed several days of exposure to sunlight.",
+    "source": {
+      "name": "Harry Ransom Center, University of Texas",
+      "url": "https://www.hrc.utexas.edu/niepce-heliograph/"
+    }
+  },
+  {
+    "id": "shakespeare-second-best-bed",
+    "topic": "Literature",
+    "fact": "Shakespeare's will mentions his wife Anne only once, leaving her \"my second best bed with the furniture\". Often read as a snub, it may not be: the best bed was customarily an heirloom left to the heir. The will also carries three of his six surviving signatures.",
+    "source": {
+      "name": "The National Archives (UK)",
+      "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/william-shakespeare/"
+    }
+  },
+  {
+    "id": "codex-vaticanus",
+    "topic": "Bible",
+    "fact": "The fourth-century Codex Vaticanus, which the Catholic Encyclopedia called the most important of all manuscripts of Holy Scripture, is catalogued in the Vatican Library simply as 1209. Each page carries three columns of forty lines, with no capital letters.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/04086a.htm"
+    }
+  },
+  {
+    "id": "bacteria-not-ten-to-one",
+    "topic": "Body",
+    "fact": "The claim that bacteria outnumber your cells ten to one is wrong. A 2016 recount estimated 38 trillion bacteria and 30 trillion human cells in a 70 kg man, roughly one to one, with the bacteria weighing about 0.2 kg.",
+    "source": {
+      "name": "PLOS Biology",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533"
+    }
+  },
+  {
+    "id": "serendipity-walpole",
+    "topic": "Language",
+    "fact": "Horace Walpole coined \"serendipity\" in a letter of 28 January 1754, after a Persian fairy tale, The Three Princes of Serendip, whose heroes kept discovering things they were not looking for. Serendip is an old name for Sri Lanka.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=serendipity"
+    }
+  },
+  {
+    "id": "germain-as-monsieur-leblanc",
+    "topic": "Mathematics",
+    "fact": "Sophie Germain corresponded with Gauss as \"M LeBlanc\", fearing ridicule as a woman. Her identity came out in 1806 when, remembering Archimedes' death, she asked a French general to protect Gauss during the occupation of Braunschweig.",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Germain/"
+    }
+  },
+  {
+    "id": "anno-domini-dionysius",
+    "topic": "Church",
+    "fact": "Counting years from the Incarnation (AD) was the idea of Dionysius Exiguus, a sixth-century abbot in Rome, who wanted to replace the \"Era of Diocletian\" so a persecutor's name would not be honoured. The papal chancery itself did not adopt it until the tenth century.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/05010b.htm"
+    }
+  },
+  {
+    "id": "le-grand-k",
+    "topic": "Science",
+    "fact": "Until 2019 the world's kilogram was a platinum-iridium cylinder cast in 1879, nicknamed Le Grand K and kept in a triple-locked vault outside Paris. In 2018 sixty nations voted to redefine it using the Planck constant instead.",
+    "source": {
+      "name": "NIST",
+      "url": "https://www.nist.gov/si-redefinition/kilogram"
+    }
+  },
+  {
+    "id": "smallpox-certified-gone",
+    "topic": "Medicine",
+    "fact": "Smallpox, which afflicted humanity for at least 3,000 years, is the only human infectious disease ever eradicated. After an intensified WHO campaign from 1967, the last natural case occurred in Somalia in 1977, and eradication was declared in 1980.",
+    "source": {
+      "name": "World Health Organization",
+      "url": "https://www.who.int/health-topics/smallpox"
+    }
+  },
+  {
+    "id": "electric-eel-860-volts",
+    "topic": "Nature",
+    "fact": "Electric eels are not one species but at least three. Describing a new one in 2019, scientists recorded a discharge of 860 volts, well above the 650 volts previously cited, making it the strongest living bioelectric generator known.",
+    "source": {
+      "name": "Nature Communications",
+      "url": "https://www.nature.com/articles/s41467-019-11690-z"
+    }
+  },
+  {
+    "id": "jeffersons-library",
+    "topic": "History",
+    "fact": "After the British burned the Capitol and the Library of Congress in 1814, Congress bought Thomas Jefferson's 6,487 books for $23,950 to start again. A Christmas Eve fire in 1851 destroyed nearly two-thirds of them.",
+    "source": {
+      "name": "Library of Congress",
+      "url": "https://www.loc.gov/exhibits/jefferson/jefflib.html"
+    }
+  },
+  {
+    "id": "newton-hunted-counterfeiters",
+    "topic": "Economics",
+    "fact": "Isaac Newton spent his last three decades at the Royal Mint: Warden from 1696, when his main duty was hunting down coin clippers and counterfeiters, then Master from Christmas Day 1699 until his death in 1727. His 1717 report fixed the guinea at 21 shillings.",
+    "source": {
+      "name": "The Royal Mint",
+      "url": "https://www.royalmint.com/stories/commemorate/sir-isaac-newton-and-the-royal-mint/"
+    }
+  },
+  {
+    "id": "stradivari-blind-test",
+    "topic": "Music",
+    "fact": "In a 2014 blind test, ten award-winning soloists wearing modified welder's goggles played six old Italian violins, five of them by Stradivari, against six new ones. Overall they preferred the new instruments and could not reliably tell old from new.",
+    "source": {
+      "name": "CBC News",
+      "url": "https://www.cbc.ca/news/science/stradivarius-violins-lose-in-blind-test-against-new-ones-1.2601191"
+    }
+  },
+  {
+    "id": "neutron-star-sugar-cube",
+    "topic": "Space",
+    "fact": "A neutron star packs the mass of a sun into a ball about 20 kilometres across. A sugar cube of its material would weigh about a trillion kilograms on Earth, roughly as much as a mountain.",
+    "source": {
+      "name": "NASA Imagine the Universe",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html"
+    }
+  },
+  {
+    "id": "challenger-deep",
+    "topic": "Geography",
+    "fact": "The deepest known point in the ocean, Challenger Deep in the Mariana Trench, lies about 10,935 metres down. It is named after HMS Challenger, whose crew first sounded the trench in 1875; the ocean's average depth is about 3,682 metres.",
+    "source": {
+      "name": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/oceandepth.html"
+    }
+  },
+  {
+    "id": "wright-first-flight",
+    "topic": "Engineering",
+    "fact": "The first powered aeroplane flight, at Kitty Hawk on 17 December 1903 with Orville Wright at the controls, lasted 12 seconds and covered 36 metres (120 feet). Wilbur's best flight that day went 852 feet in 59 seconds.",
+    "source": {
+      "name": "Smithsonian National Air and Space Museum",
+      "url": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000"
+    }
+  },
+  {
+    "id": "night-watch-cut-down",
+    "topic": "Art",
+    "fact": "Rembrandt's *Night Watch* had no title when finished in 1642; the name first appears in 1797. In 1715 it was moved to Amsterdam's Town Hall and pieces were cut from all four sides to fit it between two doors. They have never been found.",
+    "source": {
+      "name": "Rijksmuseum",
+      "url": "https://www.rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch"
+    }
+  },
+  {
+    "id": "milton-paradise-lost-fee",
+    "topic": "Literature",
+    "fact": "On 27 April 1667 John Milton sold the copyright of *Paradise Lost* to the printer Samuel Simmons for £5 down, plus £5 more after each of the first three impressions sold 1,300 copies.",
+    "source": {
+      "name": "Trinity College Library, Cambridge",
+      "url": "https://archives.trin.cam.ac.uk/index.php/transcript-of-an-agreement-between-a-john-milton-and-b-samuel-simmons-for-miltons-paradise-lost-27-apr-1667"
+    }
+  },
+  {
+    "id": "gutenberg-bible-vellum",
+    "topic": "Bible",
+    "fact": "The Gutenberg Bible, the first great book printed in Western Europe from movable metal type, was probably finished late in 1455 at Mainz. Only three perfect copies printed on vellum are known: in Washington, Paris and London.",
+    "source": {
+      "name": "Library of Congress",
+      "url": "https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html"
+    }
+  },
+  {
+    "id": "sarcophagus-flesh-eater",
+    "topic": "Language",
+    "fact": "*Sarcophagus* is Greek for \"flesh-eating\". It named a stone from Assos which, Pliny the Elder claimed, consumed the bodies laid in it within forty days, leaving only the teeth.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=sarcophagus"
+    }
+  },
+  {
+    "id": "archimedes-pi-96-gon",
+    "topic": "Mathematics",
+    "fact": "In his *Measurement of the Circle*, Archimedes proved that π lies between 3 10/71 and 3 1/7 by trapping a circle between inscribed and circumscribed regular polygons with 96 sides each.",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+    }
+  },
+  {
+    "id": "greccio-first-crib",
+    "topic": "Church",
+    "fact": "The Christmas crib as a staged scene owes much to St Francis of Assisi, who in 1223, with Pope Honorius III's blessing, recreated the scene of the Nativity for the villagers of Greccio, in central Italy.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/04488c.htm"
+    }
+  },
+  {
+    "id": "first-x-ray-wifes-hand",
+    "topic": "Science",
+    "fact": "The first X-ray photograph of a person showed the hand of Wilhelm Röntgen's wife: her bones and her ring cast shadows through the fainter outline of her flesh. Röntgen won the first Nobel Prize in Physics, in 1901.",
+    "source": {
+      "name": "Nobel Prize",
+      "url": "https://www.nobelprize.org/prizes/physics/1901/rontgen/biographical/"
+    }
+  },
+  {
+    "id": "forssmann-catheterised-himself",
+    "topic": "Medicine",
+    "fact": "In 1929 a German surgeon in training, Werner Forssmann, pushed a catheter 65 cm up a vein in his own arm into his heart, then walked to the X-ray department to photograph it. He later shared the 1956 Nobel Prize.",
+    "source": {
+      "name": "Nobel Prize",
+      "url": "https://www.nobelprize.org/prizes/medicine/1956/forssmann/biographical/"
+    }
+  },
+  {
+    "id": "von-frisch-bee-dance",
+    "topic": "Nature",
+    "fact": "Honeybees tell each other where food is by dancing. Karl von Frisch decoded the dance in the 1920s, showing that its pattern guides other bees to the nectar, and shared the 1973 Nobel Prize in Physiology or Medicine for it.",
+    "source": {
+      "name": "Nobel Prize",
+      "url": "https://www.nobelprize.org/prizes/medicine/1973/frisch/facts/"
+    }
+  },
+  {
+    "id": "pony-express-18-months",
+    "topic": "History",
+    "fact": "The Pony Express, now synonymous with the Old West, ran for only 18 months, from April 1860 to October 1861, carrying letters 1,800 miles from Missouri to California in ten days. It was shut down the day the telegraph linked San Francisco with New York.",
+    "source": {
+      "name": "National Park Service",
+      "url": "https://www.nps.gov/poex/learn/historyculture/index.htm"
+    }
+  },
+  {
+    "id": "pacioli-double-entry",
+    "topic": "Economics",
+    "fact": "Luca Pacioli's *Summa* (Venice, 1494), one of the earliest printed mathematics books, included a treatise on double-entry bookkeeping. Pacioli later taught at the Milan court, where he and Leonardo da Vinci became close friends.",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Pacioli/"
+    }
+  },
+  {
+    "id": "mozart-miserere-one-hearing",
+    "topic": "Music",
+    "fact": "Gregorio Allegri's *Miserere* was sung every Holy Week in the pope's chapel during Tenebrae. The young Mozart famously wrote out a copy of it after a single hearing, then corrected it at a second.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/10352c.htm"
+    }
+  },
+  {
+    "id": "mars-blue-sunsets",
+    "topic": "Space",
+    "fact": "Sunsets on Mars are blue. Fine Martian dust lets blue light pass through the atmosphere more efficiently than red, so the glow around the setting Sun is blue, the reverse of an Earth sunset, as a NASA rover photographed in Gale Crater.",
+    "source": {
+      "name": "NASA Science",
+      "url": "https://science.nasa.gov/resource/sunset-in-mars-gale-crater/"
+    }
+  },
+  {
+    "id": "mauna-kea-tallest",
+    "topic": "Geography",
+    "fact": "Everest is the highest peak above sea level, but not the tallest mountain. Measured from its base deep beneath the Pacific to its summit, Hawaii's Mauna Kea rises more than 10,210 metres; Everest's summit is 29,029 feet, about 8,848 metres, above sea level.",
+    "source": {
+      "name": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/highestpoint.html"
+    }
+  },
+  {
+    "id": "chicago-river-reversed",
+    "topic": "Engineering",
+    "fact": "To stop its sewage flowing into its own drinking water, Chicago reversed its river. In January 1900 a steam shovel cleared the last dirt from a 28-mile canal, and the Chicago River began flowing away from Lake Michigan toward the Mississippi.",
+    "source": {
+      "name": "Illinois-Indiana Sea Grant",
+      "url": "https://www.iiseagrant.org/chicagowaterwalk/cww5_rtcr_crm_riverruns.html"
+    }
+  },
+  {
+    "id": "ultramarine-dearer-than-gold",
+    "topic": "Art",
+    "fact": "Ultramarine blue, prized by painters for centuries, was made from lapis lazuli mined in Afghanistan. The best grades could be worth more than gold, so patrons often paid for the exact amount they wanted used.",
+    "source": {
+      "name": "National Gallery, London",
+      "url": "https://www.nationalgallery.org.uk/podcast/colour-stories-blue"
+    }
+  },
+  {
+    "id": "oed-reader-in-broadmoor",
+    "topic": "Literature",
+    "fact": "One of the Oxford English Dictionary's most prolific volunteers was W. C. Minor, a former American army surgeon who had shot a man dead in London in 1872. From Broadmoor asylum he sent thousands of quotations, 12,000 in 1899 alone; only Furnivall contributed more.",
+    "source": {
+      "name": "Examining the OED, Hertford College, Oxford",
+      "url": "https://oed.hertford.ox.ac.uk/quotations/reading-and-readers/individuals/"
+    }
+  },
+  {
+    "id": "mortgage-dead-pledge",
+    "topic": "Language",
+    "fact": "A mortgage is literally a \"dead pledge\" (Old French *mort gage*). Glanville's legal treatise of 1189 used the term for a loan in which the lender kept the profits of the pledged land without reducing the debt.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=mortgage"
+    }
+  },
+  {
+    "id": "fermat-margin",
+    "topic": "Mathematics",
+    "fact": "Pierre de Fermat scribbled in the margin of his Diophantus that he had a proof \"which this margin is too small to contain\". His son published the note in 1670. Historians doubt Fermat had a valid proof; Andrew Wiles's was accepted in 1994.",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/"
+    }
+  },
+  {
+    "id": "gregorian-calendar-ten-days",
+    "topic": "Church",
+    "fact": "To realign the calendar with the equinox, Pope Gregory XIII's reform simply deleted ten days: in October 1582, the 4th was followed by the 15th. Its principal author was a little-known Calabrian, Aloisius Lilius.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/09247c.htm"
+    }
+  },
+  {
+    "id": "mendel-ignored-for-decades",
+    "topic": "Science",
+    "fact": "Gregor Mendel, an Augustinian friar at Brünn, spent eight years breeding peas in his monastery garden and published his laws of inheritance in 1866. They went unrecognised for over three decades, until three scientists almost simultaneously drew attention to them.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/10180b.htm"
+    }
+  },
+  {
+    "id": "ether-day-1846",
+    "topic": "Medicine",
+    "fact": "On 16 October 1846, before a sceptical audience at Massachusetts General Hospital, surgeon John Collins Warren removed a tumour from a housepainter's neck while a dentist, William Morton, had him breathe ether from a sponge: the first successful public demonstration of surgical anaesthesia.",
+    "source": {
+      "name": "Linda Hall Library",
+      "url": "https://www.lindahall.org/about/news/scientist-of-the-day/ether-dome/"
+    }
+  },
+  {
+    "id": "prochlorococcus-oxygen",
+    "topic": "Nature",
+    "fact": "The smallest photosynthetic organism on Earth, the ocean bacterium *Prochlorococcus*, produces up to 20% of the oxygen in the entire biosphere, more than all the world's tropical rainforests combined.",
+    "source": {
+      "name": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
+    }
+  },
+  {
+    "id": "declaration-back-no-map",
+    "topic": "History",
+    "fact": "The back of the Declaration of Independence holds no treasure map, just a docket written along the bottom edge: \"Original Declaration of Independence dated 4th July 1776\", a label meant to be read when the parchment was rolled up for storage.",
+    "source": {
+      "name": "US National Archives",
+      "url": "https://www.archives.gov/founding-docs/declaration"
+    }
+  },
+  {
+    "id": "bank-of-england-giants-titans",
+    "topic": "Economics",
+    "fact": "The Bank of England prints notes nobody spends: \"Giants\" worth £1 million and \"Titans\" worth £100 million. First made in 1968, they never leave the Bank's building and exist to back the banknotes issued by Scottish and Northern Irish banks.",
+    "source": {
+      "name": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/about/history"
+    }
+  },
+  {
+    "id": "palestrina-saved-music-myth",
+    "topic": "Music",
+    "fact": "The story that Palestrina saved polyphonic church music by performing his *Missa Papae Marcelli* before sceptical cardinals is a legend. Haberl's study of the archives demolished it, though historians repeated it for nearly two hundred years.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/11421b.htm"
+    }
+  },
+  {
+    "id": "bennu-building-blocks",
+    "topic": "Space",
+    "fact": "Dust from the asteroid Bennu, brought to Earth by NASA's OSIRIS-REx in 2023, contains 14 of the 20 amino acids life uses to build proteins and all five nucleobases used in DNA and RNA.",
+    "source": {
+      "name": "NASA",
+      "url": "https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/"
+    }
+  },
+  {
+    "id": "seafloor-mostly-unmapped",
+    "topic": "Geography",
+    "fact": "We still lack a detailed map of most of the ocean floor. As of April 2026, only 28.7% of the global seafloor had been mapped with modern high-resolution multibeam sonar; even beneath US waters the figure was about 56%.",
+    "source": {
+      "name": "NOAA Ocean Exploration",
+      "url": "https://oceanservice.noaa.gov/facts/exploration.html"
+    }
+  },
+  {
+    "id": "harrison-carpenter-clocks",
+    "topic": "Engineering",
+    "fact": "John Harrison, whose timekeepers helped solve the longitude problem, was a carpenter by trade and a self-taught clockmaker. His 1720s longcase clocks kept time to a second a month; his sea watch H4, which ticks five times a second, was trialled on a voyage to Jamaica in 1761.",
+    "source": {
+      "name": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/stories/topics/harrisons-clocks-longitude-problem"
+    }
+  },
+  {
+    "id": "mona-lisa-theft-fame",
+    "topic": "Art",
+    "fact": "On 21 August 1911 the *Mona Lisa* vanished from the Louvre. Nothing was heard of it for over two years, until Vincenzo Peruggia, a glazier who had worked at the museum, tried to sell it to an Italian dealer. The theft made it more famous than ever.",
+    "source": {
+      "name": "Musée du Louvre",
+      "url": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana"
+    }
+  },
+  {
+    "id": "christmas-carol-at-own-cost",
+    "topic": "Literature",
+    "fact": "Dickens paid for *A Christmas Carol* himself so it could be a handsome book at just five shillings. Published in 1843, it sold 6,000 copies by Christmas Eve and went through thirteen printings within a year, yet made him little profit for years.",
+    "source": {
+      "name": "Sotheby's",
+      "url": "https://www.sothebys.com/en/articles/the-enduring-legacy-of-charles-dickens-and-a-christmas-carol"
+    }
+  },
+  {
+    "id": "window-wind-eye",
+    "topic": "Language",
+    "fact": "\"Window\" was brought to England by Scandinavian settlers: it is related to Old Norse *vindauga*, \"wind eye\", a poetic image from a time when a window was simply a hole for air, with no glass.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=window"
+    }
+  },
+  {
+    "id": "fibonacci-brought-numerals",
+    "topic": "Mathematics",
+    "fact": "Europe learned Hindu-Arabic numerals largely from Leonardo of Pisa, known as Fibonacci, whose *Liber abaci* of 1202 drew on what he learned as a boy in Bugia, in today's Algeria, where his father worked as a customs official.",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/"
+    }
+  },
+  {
+    "id": "first-jubilee-1300",
+    "topic": "Church",
+    "fact": "The first Christian Holy Year was proclaimed by Pope Boniface VIII on 22 February 1300, granting great indulgences to pilgrims who visited Rome's basilicas. His bull appealed only vaguely to precedents from earlier ages.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/08531c.htm"
+    }
+  },
+  {
+    "id": "nobel-to-the-dead",
+    "topic": "Science",
+    "fact": "Nobel Prizes cannot be awarded posthumously, yet Ralph Steinman holds one. He died three days before his 2011 medicine prize was announced, unknown to the committee, and the Nobel Foundation ruled that he should remain a laureate.",
+    "source": {
+      "name": "Nobel Prize",
+      "url": "https://www.nobelprize.org/prizes/facts/nobel-prize-facts/"
+    }
+  },
+  {
+    "id": "first-insulin-patient",
+    "topic": "Medicine",
+    "fact": "The first person treated with insulin was Leonard Thompson, 14 and wasting from diabetes, injected in Toronto on 11 January 1922. The crude first extract caused a severe reaction; Collip's purer one worked. Banting said insulin \"belongs to the world\".",
+    "source": {
+      "name": "Cureus (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8725071/"
+    }
+  },
+  {
+    "id": "bowhead-whale-200-years",
+    "topic": "Nature",
+    "fact": "Bowhead whales, Arctic giants up to 62 feet long and 200,000 pounds, may be extraordinarily long-lived: NOAA notes that their lifespan is unknown, but evidence suggests they can live more than 200 years.",
+    "source": {
+      "name": "NOAA Fisheries",
+      "url": "https://www.fisheries.noaa.gov/species/bowhead-whale"
+    }
+  },
+  {
+    "id": "britain-lost-eleven-days",
+    "topic": "History",
+    "fact": "Britain and its colonies did not adopt the Gregorian calendar until 1752, by which time they had to drop 11 days: September 1752 lost eleven dates, making it the first leap year in the modern sense in Britain.",
+    "source": {
+      "name": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/stories/time/which-years-are-leap-years-can-you-have-leap-seconds"
+    }
+  },
+  {
+    "id": "operation-bernhard-forgeries",
+    "topic": "Economics",
+    "fact": "In the Second World War the Nazis tried to wreck sterling with forgeries. Under Operation Bernhard, almost 9 million fake £5 notes worth £134 million were printed in Sachsenhausen concentration camp, more than 10% of all British banknotes then in circulation.",
+    "source": {
+      "name": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/about/history"
+    }
+  },
+  {
+    "id": "messiah-was-for-easter",
+    "topic": "Music",
+    "fact": "Handel's *Messiah*, now a Christmas staple, was conceived for Easter. He wrote it in just 24 days in London, and it premiered during Lent, on 13 April 1742 in Dublin's Fishamble Street, raising money for three local charities.",
+    "source": {
+      "name": "Handel and Haydn Society",
+      "url": "https://handelandhaydn.org/handels-messiah-fact-or-fiction/"
+    }
+  },
+  {
+    "id": "titan-rain-and-seas",
+    "topic": "Space",
+    "fact": "Saturn's moon Titan is the only place besides Earth known to have liquid on its surface, with clouds, rain, rivers, lakes and seas, but of liquid methane and ethane rather than water. It is also the only moon with a substantial atmosphere.",
+    "source": {
+      "name": "NASA Science",
+      "url": "https://science.nasa.gov/saturn/moons/titan/"
+    }
+  },
+  {
+    "id": "point-nemo",
+    "topic": "Geography",
+    "fact": "Point Nemo, in the South Pacific, is the spot on Earth farthest from any land, about 2,688 km from the nearest shore. If you stood there, the closest humans would be astronauts on the International Space Station, should it be passing overhead.",
+    "source": {
+      "name": "BBC Sky at Night Magazine",
+      "url": "https://www.skyatnightmagazine.com/earth-from-space/point-nemo"
+    }
+  },
+  {
+    "id": "first-web-server-label",
+    "topic": "Engineering",
+    "fact": "The world's first web server was Tim Berners-Lee's NeXT computer at CERN, running by the end of 1990 at the address info.cern.ch. To stop anyone switching it off, it bore a handwritten red label: \"This machine is a server. DO NOT POWER IT DOWN!!\"",
+    "source": {
+      "name": "CERN",
+      "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+    }
+  },
+  {
+    "id": "mona-lisa-on-poplar",
+    "topic": "Art",
+    "fact": "The *Mona Lisa* is not on canvas but on a panel of poplar wood, which has warped over the years until a crack appeared. Since 2005 it has been kept in a temperature- and humidity-controlled glass case, alone in the centre of the Louvre's Salle des États.",
+    "source": {
+      "name": "Musée du Louvre",
+      "url": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana"
+    }
+  },
+  {
+    "id": "tawdry-saint-audrey",
+    "topic": "Language",
+    "fact": "\"Tawdry\" is a slurred \"St Audrey\": cheap lace neckties sold at St Audrey's fair in Ely. Audrey, or Etheldreda, a seventh-century queen of Northumbria, died of a throat tumour, supposedly because she had delighted in fancy necklaces as a young woman.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=tawdry"
+    }
+  },
+  {
+    "id": "lovelace-caught-babbage",
+    "topic": "Mathematics",
+    "fact": "Ada Lovelace's notes on Babbage's Analytical Engine ran to about three times the length of the paper they annotated. By Babbage's own account, she caught a grave mistake he had made in the Bernoulli-number example that many now call the first computer program.",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/"
+    }
+  },
+  {
+    "id": "christmas-first-dated-354",
+    "topic": "Church",
+    "fact": "The earliest surviving record of Christmas on 25 December is a Roman almanac compiled in 354, the Philocalian Calendar, whose list of martyrs' feasts notes for that day: \"natus Christus in Betleem Iudeae\", Christ born in Bethlehem of Judea.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/03724b.htm"
+    }
+  },
+  {
+    "id": "helium-found-in-the-sun",
+    "topic": "Science",
+    "fact": "Helium was discovered in the Sun before anyone found it on Earth. On 20 October 1868 Norman Lockyer saw an unexplained yellow line in sunlight's spectrum and named the new element after Helios, the Greek sun god.",
+    "source": {
+      "name": "Science Museum, London",
+      "url": "https://blog.sciencemuseum.org.uk/150-years-since-the-discovery-of-helium/"
+    }
+  },
+  {
+    "id": "nightingale-statistician",
+    "topic": "Medicine",
+    "fact": "Florence Nightingale was a pioneering statistician as well as a nurse. Her \"rose\" diagram, now called a polar area diagram, showed the causes of death in her Crimean War hospital, and she was elected the first female member of the Royal Statistical Society.",
+    "source": {
+      "name": "King's College London",
+      "url": "https://www.kcl.ac.uk/people/florence-nightingale"
+    }
+  },
+  {
+    "id": "greenland-shark-centuries",
+    "topic": "Nature",
+    "fact": "The Greenland shark is the longest-lived vertebrate known. Radiocarbon in the eye lenses of 28 sharks showed the largest, 5.02 metres long, was between 272 and 512 years old, beating the bowhead whale's 211-year record.",
+    "source": {
+      "name": "Scientific American (from Nature)",
+      "url": "https://www.scientificamerican.com/article/near-blind-shark-is-world-s-longest-lived-vertebrate1/"
+    }
+  },
+  {
+    "id": "greenwich-why-zero",
+    "topic": "History",
+    "fact": "Greenwich became longitude zero in 1884 for practical reasons: the United States had already based its time zones on it, and about 72% of the world's commerce relied on sea charts that used Greenwich as their prime meridian.",
+    "source": {
+      "name": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/stories/time/greenwich-mean-time-gmt"
+    }
+  },
+  {
+    "id": "queen-first-monarch-on-notes",
+    "topic": "Economics",
+    "fact": "No monarch appeared on a Bank of England banknote until 1960, 266 years after the Bank's founding; before that, Britannia was the only figure. Portraits have since become an anti-counterfeiting feature, because people notice small differences in faces more readily than in objects.",
+    "source": {
+      "name": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/about/history"
+    }
+  },
+  {
+    "id": "hallelujah-standing-legend",
+    "topic": "Music",
+    "fact": "The custom of standing for the \"Hallelujah\" chorus rests on a story that George II rose to his feet at a London performance of *Messiah* in 1743. The earliest record of it was written in 1780, almost forty years later.",
+    "source": {
+      "name": "Handel and Haydn Society",
+      "url": "https://handelandhaydn.org/handels-messiah-fact-or-fiction/"
+    }
+  },
+  {
+    "id": "ligo-first-gravitational-wave",
+    "topic": "Space",
+    "fact": "On 14 September 2015, detectors in Louisiana and Washington State simultaneously caught ripples in spacetime from two black holes merging in the final fraction of a second before they fused, the first direct detection of gravitational waves.",
+    "source": {
+      "name": "LIGO, Caltech and MIT",
+      "url": "https://www.ligo.caltech.edu/detection"
+    }
+  },
+  {
+    "id": "green-sahara",
+    "topic": "Geography",
+    "fact": "As recently as 5,000 years ago the Sahara was green, with sprawling vegetation and numerous lakes; cave paintings there show hippos, elephants and giraffes. This African Humid Period ran from about 11,000 years ago and ended abruptly, within one or two centuries.",
+    "source": {
+      "name": "MIT News",
+      "url": "https://news.mit.edu/2013/sahara-was-far-less-dusty-than-today-0405"
+    }
+  },
+  {
+    "id": "web-given-away-1993",
+    "topic": "Engineering",
+    "fact": "On 30 April 1993 CERN released the World Wide Web's source code royalty-free, so anyone could use it without paying. By the end of that year there were over 500 known web servers, carrying about 1% of internet traffic.",
+    "source": {
+      "name": "CERN",
+      "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+    }
+  },
+  {
+    "id": "arnolfini-mirror",
+    "topic": "Art",
+    "fact": "In van Eyck's *Arnolfini Portrait* (1434), the convex mirror on the back wall reflects two men entering the room, and the painter's signature is written directly above it, prompting the suggestion that one of them is van Eyck himself.",
+    "source": {
+      "name": "National Gallery, London",
+      "url": "https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait"
+    }
+  },
+  {
+    "id": "nice-meant-ignorant",
+    "topic": "Language",
+    "fact": "\"Nice\" spent its early life as an insult: in Middle English it meant foolish, from the Latin *nescius*, \"ignorant\", literally \"not knowing\".",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=nice"
+    }
+  },
+  {
+    "id": "noether-symmetry-conservation",
+    "topic": "Mathematics",
+    "fact": "Noether's theorem, proved by Emmy Noether after Hilbert and Klein brought her to Göttingen in 1915 to help with relativity, links symmetries in physics to conservation laws. Einstein praised her \"penetrating mathematical thinking\".",
+    "source": {
+      "name": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/"
+    }
+  },
+  {
+    "id": "st-nicholas-stolen-to-bari",
+    "topic": "Church",
+    "fact": "St Nicholas, the fourth-century Bishop of Myra later identified with Santa Claus, does not rest where he died: in 1087 Italian merchants stole his body from Myra and carried it to Bari, where his relics remain.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/11063b.htm"
+    }
+  },
+  {
+    "id": "ytterby-four-elements",
+    "topic": "Science",
+    "fact": "A single mine outside Stockholm, Ytterby gruva, gave its name to four chemical elements: yttrium, ytterbium, terbium and erbium. Other rare earths found in its rocks include holmium, named after Stockholm, and thulium, after Thule.",
+    "source": {
+      "name": "Stockholm University",
+      "url": "https://www.su.se/english/divisions/stockholm-university-baltic-sea-centre/stockholm-university-baltic-sea-centre/hazardous-substances/blog-ytterby-elements-periodic-table-history"
+    }
+  },
+  {
+    "id": "penicillin-peoria-cantaloupe",
+    "topic": "Medicine",
+    "fact": "Fleming's mould could not make penicillin in bulk. In wartime Peoria, Illinois, USDA researcher Mary Hunt brought in a mouldy market cantaloupe whose *Penicillium rubens* yielded hundreds of times more, letting the Allies scale up production. The same strain is still used today.",
+    "source": {
+      "name": "Scientific American",
+      "url": "https://www.scientificamerican.com/article/illinois-announces-official-state-microbe/"
+    }
+  },
+  {
+    "id": "naked-mole-rat-fructose",
+    "topic": "Nature",
+    "fact": "Naked mole rats can survive 18 minutes with no oxygen at all and about six hours with very little. Deprived of air, their brain and heart cells switch to burning fructose, a process researchers compare to yeast fermenting alcohol.",
+    "source": {
+      "name": "PBS NewsHour",
+      "url": "https://www.pbs.org/newshour/science/naked-mole-rats-can-survive-18-minutes-without-oxygen-heres"
+    }
+  },
+  {
+    "id": "railway-time-gmt",
+    "topic": "History",
+    "fact": "British clocks were standardised by the railways before the law. Railway companies adopted Greenwich Mean Time as \"Railway Time\" in December 1847; GMT did not become Britain's legal standard time until 1880.",
+    "source": {
+      "name": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/stories/time/greenwich-mean-time-gmt"
+    }
+  },
+  {
+    "id": "war-stock-secret-1914",
+    "topic": "Economics",
+    "fact": "When Britain's 1914 war stocks were reported oversubscribed, they were not: the public bought too little, so the Bank of England quietly bought much of the stock with its own reserves and hid the fact to preserve confidence. Analysis of the Bank's ledgers recently uncovered it.",
+    "source": {
+      "name": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/about/history"
+    }
+  },
+  {
+    "id": "golden-record-opens-with-bach",
+    "topic": "Music",
+    "fact": "The music list on the Voyager Golden Record, now drifting through interstellar space, begins with the first movement of Bach's Brandenburg Concerto No. 2 and includes Chuck Berry's \"Johnny B. Goode\", alongside gamelan, mariachi and a Japanese shakuhachi.",
+    "source": {
+      "name": "NASA Science",
+      "url": "https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/"
+    }
+  },
+  {
+    "id": "silly-meant-blessed",
+    "topic": "Language",
+    "fact": "\"Silly\" once meant blessed. It descends from Old English *gesælig*, and in Middle English meant blessed, innocent or hapless before it slid all the way to foolish.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=silly"
+    }
+  },
+  {
+    "id": "banach-tarski-five-pieces",
+    "topic": "Mathematics",
+    "fact": "The Banach–Tarski paradox (1924) shows a solid ball can be cut into finitely many pieces, five at minimum, and reassembled by rotations and moves alone into two balls the same size as the original. It relies on the axiom of choice.",
+    "source": {
+      "name": "Wolfram MathWorld",
+      "url": "https://mathworld.wolfram.com/Banach-TarskiParadox.html"
+    }
+  },
+  {
+    "id": "three-saint-valentines",
+    "topic": "Church",
+    "fact": "There is no single St Valentine. The early martyrologies list at least three martyrs of that name under 14 February, including a priest at Rome and a bishop of Interamna (Terni), both apparently killed in the later third century.",
+    "source": {
+      "name": "Catholic Encyclopedia (1913), New Advent",
+      "url": "https://www.newadvent.org/cathen/15254a.htm"
+    }
+  },
+  {
+    "id": "clue-ball-of-thread",
+    "topic": "Language",
+    "fact": "A clue was originally a clew, a ball of thread. The modern sense comes from the thread Theseus unwound to find his way back out of the Cretan labyrinth.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=clue"
+    }
+  },
+  {
+    "id": "benford-leading-one",
+    "topic": "Mathematics",
+    "fact": "In many real-world collections of numbers, the leading digit is 1 about 30.1% of the time, not the 11.1% you would expect. This pattern, Benford's law, has become a tool for auditors and tax authorities hunting fabricated figures.",
+    "source": {
+      "name": "Wolfram MathWorld",
+      "url": "https://mathworld.wolfram.com/BenfordsLaw.html"
+    }
+  },
+  {
+    "id": "candidate-white-toga",
+    "topic": "Language",
+    "fact": "A candidate is etymologically \"one clothed in white\": the Latin *candidatus* comes from the white togas worn by Romans seeking office, from *candidus*, white, the same root that gives us candid.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=candidate"
+    }
+  },
+  {
+    "id": "four-colour-by-computer",
+    "topic": "Mathematics",
+    "fact": "The four colour theorem, that any map needs at most four colours so neighbours never match, was proved in 1977 by Appel and Haken with a computer's help. Their exhaustive case-checking was so hard to verify that a shorter independent proof came only in 1996.",
+    "source": {
+      "name": "Wolfram MathWorld",
+      "url": "https://mathworld.wolfram.com/Four-ColorTheorem.html"
+    }
+  },
+  {
+    "id": "robot-from-drudgery",
+    "topic": "Language",
+    "fact": "\"Robot\" comes from Karel Čapek's 1921 Czech play R.U.R. (Rossum's Universal Robots), built on *robota*, \"drudgery\". His robots were made to serve humanity as slave labour; the word reached English in 1923.",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=robot"
+    }
+  },
+  {
+    "id": "largest-prime-cloud-gpus",
+    "topic": "Mathematics",
+    "fact": "The largest known prime, 2 to the power 136,279,841, minus 1, has 41,024,320 digits. Luke Durant proved it prime in October 2024 using rented cloud GPUs, ending a 28-year run in which ordinary PCs had found each new record prime.",
+    "source": {
+      "name": "Great Internet Mersenne Prime Search",
+      "url": "https://www.mersenne.org/"
+    }
+  },
+  {
+    "id": "cipher-meant-zero",
+    "topic": "Language",
+    "fact": "A cipher was first the symbol 0, and the word can still mean zero. It came into English via Medieval Latin from the Arabic *sifr*, \"empty\", which was itself a translation of the Sanskrit *shunya*, \"cipher, dot\".",
+    "source": {
+      "name": "American Heritage Dictionary of the English Language",
+      "url": "https://ahdictionary.com/word/search.html?q=cipher"
+    }
+  }
+]

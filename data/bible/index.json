@@ -1,0 +1,663 @@
+{
+ "translation": "Douay-Rheims Bible (Challoner revision)",
+ "source": "Project Gutenberg ebook 1581",
+ "books": [
+  {
+   "id": "genesis",
+   "name": "Genesis",
+   "short": "Gen",
+   "testament": "old",
+   "group": "Pentateuch",
+   "chapters": 50,
+   "modern": null
+  },
+  {
+   "id": "exodus",
+   "name": "Exodus",
+   "short": "Ex",
+   "testament": "old",
+   "group": "Pentateuch",
+   "chapters": 40,
+   "modern": null
+  },
+  {
+   "id": "leviticus",
+   "name": "Leviticus",
+   "short": "Lev",
+   "testament": "old",
+   "group": "Pentateuch",
+   "chapters": 27,
+   "modern": null
+  },
+  {
+   "id": "numbers",
+   "name": "Numbers",
+   "short": "Num",
+   "testament": "old",
+   "group": "Pentateuch",
+   "chapters": 36,
+   "modern": null
+  },
+  {
+   "id": "deuteronomy",
+   "name": "Deuteronomy",
+   "short": "Deut",
+   "testament": "old",
+   "group": "Pentateuch",
+   "chapters": 34,
+   "modern": null
+  },
+  {
+   "id": "josue",
+   "name": "Josue",
+   "short": "Jos",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 24,
+   "modern": "Joshua"
+  },
+  {
+   "id": "judges",
+   "name": "Judges",
+   "short": "Judg",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 21,
+   "modern": null
+  },
+  {
+   "id": "ruth",
+   "name": "Ruth",
+   "short": "Ruth",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 4,
+   "modern": null
+  },
+  {
+   "id": "1-kings",
+   "name": "1 Kings",
+   "short": "1 Kgs",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 31,
+   "modern": "1 Samuel"
+  },
+  {
+   "id": "2-kings",
+   "name": "2 Kings",
+   "short": "2 Kgs",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 24,
+   "modern": "2 Samuel"
+  },
+  {
+   "id": "3-kings",
+   "name": "3 Kings",
+   "short": "3 Kgs",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 22,
+   "modern": "1 Kings"
+  },
+  {
+   "id": "4-kings",
+   "name": "4 Kings",
+   "short": "4 Kgs",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 25,
+   "modern": "2 Kings"
+  },
+  {
+   "id": "1-paralipomenon",
+   "name": "1 Paralipomenon",
+   "short": "1 Par",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 29,
+   "modern": "1 Chronicles"
+  },
+  {
+   "id": "2-paralipomenon",
+   "name": "2 Paralipomenon",
+   "short": "2 Par",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 36,
+   "modern": "2 Chronicles"
+  },
+  {
+   "id": "1-esdras",
+   "name": "1 Esdras",
+   "short": "1 Esd",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 10,
+   "modern": "Ezra"
+  },
+  {
+   "id": "2-esdras",
+   "name": "2 Esdras",
+   "short": "2 Esd",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 13,
+   "modern": "Nehemiah"
+  },
+  {
+   "id": "tobias",
+   "name": "Tobias",
+   "short": "Tob",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 14,
+   "modern": "Tobit"
+  },
+  {
+   "id": "judith",
+   "name": "Judith",
+   "short": "Jdt",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 16,
+   "modern": null
+  },
+  {
+   "id": "esther",
+   "name": "Esther",
+   "short": "Esth",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 16,
+   "modern": null
+  },
+  {
+   "id": "job",
+   "name": "Job",
+   "short": "Job",
+   "testament": "old",
+   "group": "Wisdom",
+   "chapters": 42,
+   "modern": null
+  },
+  {
+   "id": "psalms",
+   "name": "Psalms",
+   "short": "Ps",
+   "testament": "old",
+   "group": "Wisdom",
+   "chapters": 150,
+   "modern": null
+  },
+  {
+   "id": "proverbs",
+   "name": "Proverbs",
+   "short": "Prov",
+   "testament": "old",
+   "group": "Wisdom",
+   "chapters": 31,
+   "modern": null
+  },
+  {
+   "id": "ecclesiastes",
+   "name": "Ecclesiastes",
+   "short": "Eccles",
+   "testament": "old",
+   "group": "Wisdom",
+   "chapters": 12,
+   "modern": null
+  },
+  {
+   "id": "canticle-of-canticles",
+   "name": "Canticle of Canticles",
+   "short": "Cant",
+   "testament": "old",
+   "group": "Wisdom",
+   "chapters": 8,
+   "modern": "Song of Songs"
+  },
+  {
+   "id": "wisdom",
+   "name": "Wisdom",
+   "short": "Wis",
+   "testament": "old",
+   "group": "Wisdom",
+   "chapters": 19,
+   "modern": null
+  },
+  {
+   "id": "ecclesiasticus",
+   "name": "Ecclesiasticus",
+   "short": "Ecclus",
+   "testament": "old",
+   "group": "Wisdom",
+   "chapters": 51,
+   "modern": "Sirach"
+  },
+  {
+   "id": "isaias",
+   "name": "Isaias",
+   "short": "Isa",
+   "testament": "old",
+   "group": "Major Prophets",
+   "chapters": 66,
+   "modern": "Isaiah"
+  },
+  {
+   "id": "jeremias",
+   "name": "Jeremias",
+   "short": "Jer",
+   "testament": "old",
+   "group": "Major Prophets",
+   "chapters": 52,
+   "modern": "Jeremiah"
+  },
+  {
+   "id": "lamentations",
+   "name": "Lamentations",
+   "short": "Lam",
+   "testament": "old",
+   "group": "Major Prophets",
+   "chapters": 5,
+   "modern": null
+  },
+  {
+   "id": "baruch",
+   "name": "Baruch",
+   "short": "Bar",
+   "testament": "old",
+   "group": "Major Prophets",
+   "chapters": 6,
+   "modern": null
+  },
+  {
+   "id": "ezechiel",
+   "name": "Ezechiel",
+   "short": "Ezech",
+   "testament": "old",
+   "group": "Major Prophets",
+   "chapters": 48,
+   "modern": "Ezekiel"
+  },
+  {
+   "id": "daniel",
+   "name": "Daniel",
+   "short": "Dan",
+   "testament": "old",
+   "group": "Major Prophets",
+   "chapters": 14,
+   "modern": null
+  },
+  {
+   "id": "osee",
+   "name": "Osee",
+   "short": "Os",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 14,
+   "modern": "Hosea"
+  },
+  {
+   "id": "joel",
+   "name": "Joel",
+   "short": "Joel",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 3,
+   "modern": null
+  },
+  {
+   "id": "amos",
+   "name": "Amos",
+   "short": "Amos",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 9,
+   "modern": null
+  },
+  {
+   "id": "abdias",
+   "name": "Abdias",
+   "short": "Abd",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 1,
+   "modern": "Obadiah"
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "short": "Jon",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 4,
+   "modern": "Jonah"
+  },
+  {
+   "id": "micheas",
+   "name": "Micheas",
+   "short": "Mich",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 7,
+   "modern": "Micah"
+  },
+  {
+   "id": "nahum",
+   "name": "Nahum",
+   "short": "Nah",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 3,
+   "modern": null
+  },
+  {
+   "id": "habacuc",
+   "name": "Habacuc",
+   "short": "Hab",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 3,
+   "modern": "Habakkuk"
+  },
+  {
+   "id": "sophonias",
+   "name": "Sophonias",
+   "short": "Soph",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 3,
+   "modern": "Zephaniah"
+  },
+  {
+   "id": "aggeus",
+   "name": "Aggeus",
+   "short": "Agg",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 2,
+   "modern": "Haggai"
+  },
+  {
+   "id": "zacharias",
+   "name": "Zacharias",
+   "short": "Zach",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 14,
+   "modern": "Zechariah"
+  },
+  {
+   "id": "malachias",
+   "name": "Malachias",
+   "short": "Mal",
+   "testament": "old",
+   "group": "Minor Prophets",
+   "chapters": 4,
+   "modern": "Malachi"
+  },
+  {
+   "id": "1-machabees",
+   "name": "1 Machabees",
+   "short": "1 Mach",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 16,
+   "modern": "1 Maccabees"
+  },
+  {
+   "id": "2-machabees",
+   "name": "2 Machabees",
+   "short": "2 Mach",
+   "testament": "old",
+   "group": "Historical",
+   "chapters": 15,
+   "modern": "2 Maccabees"
+  },
+  {
+   "id": "matthew",
+   "name": "Matthew",
+   "short": "Matt",
+   "testament": "new",
+   "group": "Gospels",
+   "chapters": 28,
+   "modern": null
+  },
+  {
+   "id": "mark",
+   "name": "Mark",
+   "short": "Mark",
+   "testament": "new",
+   "group": "Gospels",
+   "chapters": 16,
+   "modern": null
+  },
+  {
+   "id": "luke",
+   "name": "Luke",
+   "short": "Luke",
+   "testament": "new",
+   "group": "Gospels",
+   "chapters": 24,
+   "modern": null
+  },
+  {
+   "id": "john",
+   "name": "John",
+   "short": "John",
+   "testament": "new",
+   "group": "Gospels",
+   "chapters": 21,
+   "modern": null
+  },
+  {
+   "id": "acts",
+   "name": "Acts",
+   "short": "Acts",
+   "testament": "new",
+   "group": "Acts",
+   "chapters": 28,
+   "modern": "Acts of the Apostles"
+  },
+  {
+   "id": "romans",
+   "name": "Romans",
+   "short": "Rom",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 16,
+   "modern": null
+  },
+  {
+   "id": "1-corinthians",
+   "name": "1 Corinthians",
+   "short": "1 Cor",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 16,
+   "modern": null
+  },
+  {
+   "id": "2-corinthians",
+   "name": "2 Corinthians",
+   "short": "2 Cor",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 13,
+   "modern": null
+  },
+  {
+   "id": "galatians",
+   "name": "Galatians",
+   "short": "Gal",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 6,
+   "modern": null
+  },
+  {
+   "id": "ephesians",
+   "name": "Ephesians",
+   "short": "Eph",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 6,
+   "modern": null
+  },
+  {
+   "id": "philippians",
+   "name": "Philippians",
+   "short": "Phil",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 4,
+   "modern": null
+  },
+  {
+   "id": "colossians",
+   "name": "Colossians",
+   "short": "Col",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 4,
+   "modern": null
+  },
+  {
+   "id": "1-thessalonians",
+   "name": "1 Thessalonians",
+   "short": "1 Thess",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 5,
+   "modern": null
+  },
+  {
+   "id": "2-thessalonians",
+   "name": "2 Thessalonians",
+   "short": "2 Thess",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 3,
+   "modern": null
+  },
+  {
+   "id": "1-timothy",
+   "name": "1 Timothy",
+   "short": "1 Tim",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 6,
+   "modern": null
+  },
+  {
+   "id": "2-timothy",
+   "name": "2 Timothy",
+   "short": "2 Tim",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 4,
+   "modern": null
+  },
+  {
+   "id": "titus",
+   "name": "Titus",
+   "short": "Tit",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 3,
+   "modern": null
+  },
+  {
+   "id": "philemon",
+   "name": "Philemon",
+   "short": "Philem",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 1,
+   "modern": null
+  },
+  {
+   "id": "hebrews",
+   "name": "Hebrews",
+   "short": "Heb",
+   "testament": "new",
+   "group": "Pauline Epistles",
+   "chapters": 13,
+   "modern": null
+  },
+  {
+   "id": "james",
+   "name": "James",
+   "short": "Jas",
+   "testament": "new",
+   "group": "Catholic Epistles",
+   "chapters": 5,
+   "modern": null
+  },
+  {
+   "id": "1-peter",
+   "name": "1 Peter",
+   "short": "1 Pet",
+   "testament": "new",
+   "group": "Catholic Epistles",
+   "chapters": 5,
+   "modern": null
+  },
+  {
+   "id": "2-peter",
+   "name": "2 Peter",
+   "short": "2 Pet",
+   "testament": "new",
+   "group": "Catholic Epistles",
+   "chapters": 3,
+   "modern": null
+  },
+  {
+   "id": "1-john",
+   "name": "1 John",
+   "short": "1 John",
+   "testament": "new",
+   "group": "Catholic Epistles",
+   "chapters": 5,
+   "modern": null
+  },
+  {
+   "id": "2-john",
+   "name": "2 John",
+   "short": "2 John",
+   "testament": "new",
+   "group": "Catholic Epistles",
+   "chapters": 1,
+   "modern": null
+  },
+  {
+   "id": "3-john",
+   "name": "3 John",
+   "short": "3 John",
+   "testament": "new",
+   "group": "Catholic Epistles",
+   "chapters": 1,
+   "modern": null
+  },
+  {
+   "id": "jude",
+   "name": "Jude",
+   "short": "Jude",
+   "testament": "new",
+   "group": "Catholic Epistles",
+   "chapters": 1,
+   "modern": null
+  },
+  {
+   "id": "apocalypse",
+   "name": "Apocalypse",
+   "short": "Apoc",
+   "testament": "new",
+   "group": "Apocalypse",
+   "chapters": 22,
+   "modern": "Revelation"
+  }
+ ]
+}
