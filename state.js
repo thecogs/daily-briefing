@@ -17,8 +17,13 @@
  *                                 server). Never rejects.
  *      AppState.registerMerge(key, fn(local, remote) -> merged)
  *                                 how two copies of a key combine (otherwise the newest copy wins). Built in:
- *                                 "bible" and "srs" (see mergeBible and mergeSrs below for the shapes).
+ *                                 "bible", "srs" and "habits" (see mergeBible, mergeSrs and mergeHabits below
+ *                                 for the shapes).
+ *      AppState.cleanHabits(v)    a "habits" value with everything invalid dropped (read values through it).
+ *      AppState.habits            the daily list's rules, shared by index.html and the tests: clean, merge, list,
+ *                                 planFor, planMap, reconcileDay, edit, move, canAdd (see "habits" below).
  *      AppState.isSaved()         whether the last save to this device's storage succeeded.
+ *      AppState.revert(key)       drop a change to key that this device could not store (back to the stored copy).
  *    Server copy (no schema change): the daily_logs row dated 1970-01-01, tasks = { _state: { key: { v, t } } }.
  *
  * 2. window.DaySync: one daily_logs row per date ({ tasks, cardio }). index.html creates it once and keeps the
@@ -64,8 +69,12 @@
   var STATE_PUSH_DELAY = 1200;
   var READY_TIMEOUT = 8000;
   var SEP = "\u001f";
-  // Maps inside a day's tasks that merge entry by entry rather than as a whole.
-  var MAP_KEYS = { _learn: 1, _fifteen: 1 };
+  // Maps inside a day's tasks that merge entry by entry rather than as a whole. _plan: { <habit id>: 1 or 0 },
+  // which habits were on that day's list (see "habits" below).
+  var MAP_KEYS = { _learn: 1, _fifteen: 1, _plan: 1 };
+  // The built-in habits (index.html's ALL_TASK_IDS, same order), and the form of a custom habit's id.
+  var HABIT_IDS = ["make-bed", "shower", "pray", "book", "journal", "poem", "french", "crossword", "fact", "stretch", "lift", "cardio", "diet", "creatine"];
+  var CUSTOM_HABIT = /^c-[a-z0-9]{4,16}$/;
   // Names that would reach an object's prototype if assigned: never read from or written to synced data.
   // (A list of strings: "__proto__" in an object literal would not create a property to check against.)
   var RESERVED = ["__proto__", "constructor", "prototype"];
@@ -168,7 +177,7 @@
   // ------------------------------------------------------------------------------------------- day fields
   // A day is { t: tasks, c: cardio }. A field path is parts joined by SEP:
   //   t<k>                        a habit or other value in tasks (including an explicit false)
-  //   t<map><entry>               one entry of _learn or _fifteen
+  //   t<map><entry>               one entry of _learn, _fifteen or _plan
   //   t_review<sub>#<json item>   one member of an array inside _review (cleared questions)
   //   c<option>                   one cardio option
   function docOf(rec) { return { t: sanitize(obj(rec && rec.t)), c: sanitize(obj(rec && rec.c)) }; }
@@ -235,10 +244,23 @@
     return Object.keys(all).filter(function (p) { return !same(getAt(a, p), getAt(b, p)); })
       .sort(function (x, y) { return depth(x) - depth(y); });
   }
-  // Copy those fields from src onto a copy of dst.
+  // A _plan entry: rev * 2 + on (see "habits" below), or -1 if it isn't one.
+  var PLAN_MAX = Math.pow(2, 53) - 1;
+  function planEntry(v) { return typeof v === "number" && v >= 0 && v % 1 === 0 && v <= PLAN_MAX ? v : -1; }
+  function isPlanPath(p) { var s = p.split(SEP); return s.length === 3 && s[0] === "t" && s[1] === "_plan"; }
+  // Copy those fields from src onto a copy of dst. A _plan entry is the exception: where two copies meet, the one
+  // from the newer habit definition (the larger number) stays, whichever side it is on, so a late upload of an
+  // older plan can't undo a newer one, and a queued entry that loses leaves the queue once the server confirms.
   function applyPaths(paths, src, dst) {
     var out = { t: clone(obj(dst.t)), c: clone(obj(dst.c)) };
-    paths.slice().sort(function (x, y) { return depth(x) - depth(y); }).forEach(function (p) { putAt(out, p, getAt(src, p)); });
+    paths.slice().sort(function (x, y) { return depth(x) - depth(y); }).forEach(function (p) {
+      if (isPlanPath(p)) {
+        var L = planEntry(getAt(src, p)), S = planEntry(getAt(out, p));
+        if (L > S || (L === -1 && S === -1)) putAt(out, p, getAt(src, p));
+        return;
+      }
+      putAt(out, p, getAt(src, p));
+    });
     return out;
   }
   // The old cache's fields are merged gently: they fill gaps, and a completed (true) value beats a not-done
@@ -248,9 +270,22 @@
     paths.slice().sort(function (x, y) { return depth(x) - depth(y); }).forEach(function (p) {
       var L = getAt(src, p), S = getAt(out, p);
       if (L === undefined) return;
+      if (isPlanPath(p)) { if (planEntry(L) > planEntry(S)) putAt(out, p, L); return; }   // the larger entry stays
       if (S === undefined || (L === true && S !== true)) putAt(out, p, L);
     });
     return out;
+  }
+  // A day adopted from elsewhere (a download, an acknowledged upload, the old cache) never lowers a _plan entry:
+  // every valid entry of `mine` larger than doc's goes into doc (changed in place). Returns those paths, which the
+  // caller queues, so the server is corrected too (for a past day as well: its own entries are the only thing
+  // ever written back to a past day this way).
+  function keepPlan(mine, doc) {
+    var a = obj(mine && mine.t && mine.t._plan), raised = [];
+    keysOf(a).forEach(function (id) {
+      var v = planEntry(a[id]), p = ["t", "_plan", id].join(SEP);
+      if (v !== -1 && v > planEntry(getAt(doc, p))) { putAt(doc, p, v); raised.push(p); }
+    });
+    return raised;
   }
   function replaceInPlace(target, key, value) {
     var cur = target[key], next = sanitize(obj(value));
@@ -559,7 +594,8 @@
         used.push(d);
         if (unsaved[d]) { ok = false; return; }      // a refused change is put back first
         var rec = readRec(d), cur = rec ? docOf(rec) : emptyDoc(), qNow = validPaths(rec && rec.q);
-        var paths = pathsOf(doc).filter(function (p) { return qNow.indexOf(p) === -1; });
+        // Never over a field already queued, except a _plan entry: applyUnion keeps the larger of the two.
+        var paths = pathsOf(doc).filter(function (p) { return isPlanPath(p) || qNow.indexOf(p) === -1; });
         var next = applyUnion(paths, doc, cur), u = tracking() ? union(validPaths(rec && rec.u), paths) : [];
         if (rec && same(next, cur) && same(u, validPaths(rec.u))) return;
         var nrec = make(next, qNow, u, (rec ? rec.r : 0) + 1);
@@ -659,9 +695,12 @@
       var rec = readRec(d), cur = rec ? docOf(rec) : s.doc;
       var q = validPaths(rec && rec.q).filter(function (p) { return !(s.q.indexOf(p) !== -1 && same(getAt(cur, p), getAt(s.doc, p))); });
       var u = validPaths(rec && rec.u).filter(function (p) { return s.u.indexOf(p) === -1; });
-      var next = make(applyPaths(q, cur, applyUnion(u, cur, merged)), q, u, (rec ? rec.r : 0) + 1);
+      var doc = applyPaths(q, cur, applyUnion(u, cur, merged)), raised = keepPlan(cur, doc);
+      if (tracking()) q = union(q, raised);
+      var next = make(doc, q, u, (rec ? rec.r : 0) + 1);
       if (!writeRec(d, next)) return fail(writer.isWriter() ? "storage" : "read-only");
       if (show(d, next)) notify([d]);
+      if (raised.length) schedule();                       // the server held an older _plan entry: send ours
       return true;
     }
     // Apply the queued fields to the row as it is on the server and write it back only if the row is exactly as
@@ -772,18 +811,21 @@
           localDates().forEach(function (d) { var r = readRec(d); startRev[d] = r ? r.r : 0; });
           return fetchAll(ctx).then(function (res) {
             if (ctx.gen !== gen || !res.rows) return { ok: false, error: pushReason || reason, changed: [] };
-            var changed = [], failed = false;
+            var changed = [], failed = false, correct = false;
             res.rows.forEach(function (row) {
               var d = row.log_date, doc = rowDoc(row), rec = readRec(d), cur = rec ? rec.r : 0;
               if (unsaved[d]) { if (!resave(d)) failed = true; return; }   // a refused change goes first (queued)
               if (queued(rec)) return;                             // waiting to go up: ours is newer
               if (cur !== (startRev[d] || 0)) return;              // changed since this download began
-              if (rec && same(docOf(rec), doc)) return;
-              var next = make(doc, null, null, cur + 1);
+              var raised = rec ? keepPlan(docOf(rec), doc) : [];    // never lower a _plan entry we hold
+              if (rec && same(docOf(rec), doc) && !raised.length) return;
+              var next = make(doc, tracking() ? raised : null, null, cur + 1);
               if (!writeRec(d, next)) { failed = true; return; }
+              if (raised.length) correct = true;
               if (show(d, next)) changed.push(d);
             });
             notify(changed);
+            if (correct) schedule();
             var ok = pushed !== false && res.complete && !failed;
             tell(o.onStatus);
             return { ok: ok, error: ok ? null : (pushReason || (failed ? (writer.isWriter() ? "storage" : "read-only") : reason)), changed: changed };
@@ -1017,6 +1059,250 @@
     if (Object.keys(dd).length) out.dd = plain(dd);
     return out;
   }
+  /*
+   * "habits" (index.html: the editable daily list). Shape:
+   *   items { <id>: { label, emoji, days, order, hidden, del, t } }
+   *     id      one of the 14 built-in ids (HABIT_IDS) or a custom id "c-" + 4 to 16 of [a-z0-9]
+   *     label   1 to 60 characters (trimmed); required for a custom habit, an override for a built-in
+   *     emoji   up to 16 characters; optional
+   *     days    the weekdays it is on the list, ints 0 (Sunday) to 6; absent = every day
+   *     order   a number from -1e9 to 1e9; the list is sorted by order, then built-in position, then id (so
+   *             ties are always in the same order); a built-in without one keeps its place in HABIT_IDS
+   *     hidden  true: kept but off the list
+   *     del     true: a deleted custom habit (a tombstone: label and emoji stay so History can name it);
+   *             built-ins are never deleted, only hidden
+   *     t       ms (a whole number up to 2^51); every change stamps the item it changes, at least one past its
+   *             previous t
+   * A built-in with no item has its defaults (every day, shown, original place, label and emoji). Per id the
+   * item with the newest t wins; equal stamps pick by content, so every device ends with the same one. The merge
+   * is commutative, associative and idempotent: it never drops an accepted item or tombstone because of the order
+   * copies arrive in. Anything invalid is dropped. The app refuses to add a task once the map holds HABITS_LIMIT
+   * items (tombstones included); HABITS_HARD is only a bound against hostile data, and it keeps the built-ins and
+   * the lowest custom ids, a choice that depends on the ids alone, never on merge order.
+   *
+   * Each day's tasks._plan records which habits were on that day's list, one entry per habit this device knows
+   * (all built-ins, custom habits including deleted ones, and anything the day already listed): the number
+   * rev * 2 + on, where rev is the habit item's t (0 for a built-in with no item) and on is 1 if it was on the
+   * list, else 0. A habit's place on a given day follows from its definition and the weekday, so the entry from
+   * the newer definition is simply the larger number: wherever two copies of an entry meet (an upload,
+   * applyPaths; an adopted download, acknowledgement or old cache, keepPlan and applyUnion; a new save, planMap)
+   * the larger stays, whatever order they arrive in, and an entry never goes down. A plain 1 or 0
+   * reads the same way (on or off, rev 0). Counting takes entries whose low bit is 1. A day with nothing on its
+   * list is still a non-empty map (all even numbers), so it survives field-level sync. An id this device
+   * doesn't know keeps the value the day already had. A day without _plan is from before the list was editable
+   * and counts the 14 built-ins.
+   */
+  var HABITS_LIMIT = 200, HABITS_HARD = 1000, HABIT_T_MAX = Math.pow(2, 51);
+  function cleanHabit(id, e) {
+    if (!safeKey(id) || !isObj(e)) return null;
+    var builtin = HABIT_IDS.indexOf(id) !== -1;
+    if (!builtin && !CUSTOM_HABIT.test(id)) return null;
+    var out = {};
+    var label = typeof e.label === "string" ? e.label.trim().slice(0, 60).trim() : "";
+    if (label) out.label = label; else if (!builtin) return null;
+    var emoji = typeof e.emoji === "string" ? e.emoji.trim() : "";
+    if (emoji && emoji.length <= 16) out.emoji = emoji;
+    if (Array.isArray(e.days)) {
+      var seen = {};
+      e.days.forEach(function (d) { if (typeof d === "number" && d % 1 === 0 && d >= 0 && d <= 6) seen[d] = 1; });
+      out.days = Object.keys(seen).map(Number).sort(function (x, y) { return x - y; });
+    }
+    if (typeof e.order === "number" && isFinite(e.order) && Math.abs(e.order) <= 1e9) out.order = e.order;
+    if (e.hidden === true) out.hidden = true;
+    if (e.del === true && !builtin) out.del = true;
+    out.t = typeof e.t === "number" && e.t > 0 && e.t <= HABIT_T_MAX ? Math.floor(e.t) : 0;
+    return out;
+  }
+  // The hard bound: built-ins, then custom ids in id order. Keeping "the N lowest ids" of a union gives the same
+  // set however the union was built, so bounding inside every merge stays order independent.
+  function boundHabits(byId) {
+    var ids = Object.keys(byId), custom = ids.filter(function (id) { return HABIT_IDS.indexOf(id) === -1; }).sort();
+    var keep = ids.filter(function (id) { return HABIT_IDS.indexOf(id) !== -1; }).concat(custom).slice(0, HABITS_HARD).sort();
+    var out = { items: {} };
+    keep.forEach(function (id) { out.items[id] = byId[id]; });
+    return out;
+  }
+  function cleanHabits(v) {
+    var items = obj(obj(v).items), byId = dict();
+    keysOf(items).forEach(function (id) { var e = cleanHabit(id, items[id]); if (e) byId[id] = e; });
+    return boundHabits(byId);
+  }
+  function mergeHabits(a, b) {
+    var ia = cleanHabits(a).items, ib = cleanHabits(b).items, byId = dict();
+    keysOf(ia).concat(keysOf(ib)).forEach(function (id) {
+      if (byId[id]) return;
+      var x = has(ia, id) ? ia[id] : undefined, y = has(ib, id) ? ib[id] : undefined;
+      byId[id] = clone(x === undefined ? y : y === undefined ? x : newest(x, y, x.t, y.t));
+    });
+    return boundHabits(byId);
+  }
+  // Every habit that can be on the list (all built-ins, and custom habits not deleted), in list order:
+  // [{ id, builtin, idx, order, days (null = every day), hidden }]. items: a cleaned "habits" value's items.
+  function habitList(items) {
+    items = obj(items);
+    var out = [];
+    HABIT_IDS.forEach(function (id, i) {
+      var it = has(items, id) && isObj(items[id]) ? items[id] : {};
+      out.push({ id: id, builtin: true, idx: i, order: typeof it.order === "number" ? it.order : i, days: Array.isArray(it.days) ? it.days : null, hidden: !!it.hidden });
+    });
+    keysOf(items).forEach(function (id) {
+      var it = items[id];
+      if (HABIT_IDS.indexOf(id) !== -1 || !CUSTOM_HABIT.test(id) || !isObj(it) || it.del) return;
+      out.push({ id: id, builtin: false, idx: HABIT_IDS.length, order: typeof it.order === "number" ? it.order : 1000, days: Array.isArray(it.days) ? it.days : null, hidden: !!it.hidden });
+    });
+    return out.sort(function (a, b) { return a.order - b.order || a.idx - b.idx || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+  }
+  function isHabitId(id) { return typeof id === "string" && (HABIT_IDS.indexOf(id) !== -1 || CUSTOM_HABIT.test(id)); }
+  function weekdayOf(dateKey) { return new Date(dateKey + "T00:00:00").getDay(); }
+  // The habits that count on dateKey, in list order. Today (todayKey): the live list for today's weekday. A past
+  // day: its _plan entries with the low bit set (an empty or all-off _plan: nothing); without _plan: the 14 built-ins.
+  function planFor(items, dateKey, todayKey, day) {
+    var list = habitList(items);
+    if (dateKey === todayKey) {
+      var wd = weekdayOf(dateKey);
+      return list.filter(function (h) { return !h.hidden && (!h.days || h.days.indexOf(wd) !== -1); }).map(function (h) { return h.id; });
+    }
+    var p = isObj(day) ? day._plan : null;
+    if (!isObj(p)) return HABIT_IDS.slice();
+    var rank = dict();
+    list.forEach(function (h, i) { rank[h.id] = i; });
+    return Object.keys(p).filter(function (id) { var v = planEntry(p[id]); return v !== -1 && v % 2 === 1 && isHabitId(id); }).sort(function (a, b) {
+      var ra = has(rank, a) ? rank[a] : 1e6, rb = has(rank, b) ? rank[b] : 1e6;
+      return ra - rb || (a < b ? -1 : a > b ? 1 : 0);
+    });
+  }
+  // The _plan to store for today, given what the day has now (see the note above): each known habit's entry from
+  // the current definition, unless the day already holds a larger one (from a newer definition elsewhere).
+  function planMap(items, todayKey, prev) {
+    items = obj(items);
+    var next = {}, on = dict();
+    planFor(items, todayKey, todayKey, null).forEach(function (id) { on[id] = 1; });
+    var known = HABIT_IDS.concat(keysOf(items).filter(function (id) { return CUSTOM_HABIT.test(id); }));
+    function rev(id) { return has(items, id) && isObj(items[id]) ? num(items[id].t) : 0; }
+    known.forEach(function (id) { next[id] = rev(id) * 2 + (on[id] ? 1 : 0); });
+    if (isObj(prev)) keysOf(prev).forEach(function (id) {
+      var v = planEntry(prev[id]);
+      if (v === -1 || !isHabitId(id)) return;
+      if (!has(next, id) || v > next[id]) next[id] = v;     // unknown here, or from a newer definition: kept
+    });
+    var out = {};
+    Object.keys(next).sort().forEach(function (id) { out[id] = next[id]; });
+    return out;
+  }
+  // Has anything been saved for this day (tasks or cardio)? A day nobody has touched stays empty.
+  function daySaved(day, cardio) { return (isObj(day) && Object.keys(day).length > 0) || (isObj(cardio) && Object.keys(cardio).length > 0); }
+  // Today's saved day brought in line with the list: sets day._plan and returns true if it changed. Only for a
+  // day with something saved, in tasks or cardio (an untouched day gets its _plan with its first save).
+  function reconcileDay(items, todayKey, day, cardio) {
+    if (!isObj(day) || !daySaved(day, cardio)) return false;
+    var next = planMap(items, todayKey, day._plan);
+    if (isObj(day._plan) && same(day._plan, next)) return false;
+    day._plan = next;
+    return true;
+  }
+  // items with changes applied: patches { id: { field: value } } (undefined, null or false removes a field), each
+  // changed item stamped t = max(now, previous t + 1, rev of today's _plan entry for it + 1), so an edit always
+  // outranks the definition today's saved plan was made from, even one that hasn't arrived here yet (a slow clock
+  // can't lose it). plan: today's tasks._plan, optional. Returns a new map (the input is not changed), or null if
+  // a stamp would pass the 2^51 ceiling (the caller refuses the edit rather than store a stamp of 0).
+  function editHabits(items, patches, now, plan) {
+    var overflow = false;
+    var out = {};
+    keysOf(obj(items)).forEach(function (id) { out[id] = items[id]; });
+    keysOf(obj(patches)).forEach(function (id) {
+      if (!isHabitId(id)) return;
+      var prev = has(out, id) && isObj(out[id]) ? out[id] : {}, next = {};
+      Object.keys(prev).forEach(function (k) { next[k] = prev[k]; });
+      keysOf(patches[id]).forEach(function (k) {
+        var v = patches[id][k];
+        if (v === undefined || v === null || v === false) delete next[k]; else next[k] = v;
+      });
+      var planned = planEntry(isObj(plan) && has(plan, id) ? plan[id] : undefined);
+      next.t = Math.max(Math.floor(num(now)), num(prev.t) + 1, planned === -1 ? 0 : Math.floor(planned / 2) + 1);
+      if (next.t > HABIT_T_MAX) overflow = true;
+      out[id] = next;
+    });
+    return overflow ? null : out;
+  }
+  // Is this device's definition of habit id older than the one today's saved plan was made from (the day arrived
+  // before the list)?
+  function isStale(items, id, plan) {
+    var v = planEntry(isObj(plan) && has(plan, id) ? plan[id] : undefined);
+    if (v === -1 || !isHabitId(id)) return false;
+    var it = has(obj(items), id) && isObj(items[id]) ? items[id] : null, rev = Math.floor(v / 2);
+    return it ? rev > num(it.t) : rev > 0;
+  }
+  // May an edit to an existing habit go ahead now? Decided at once, never by waiting:
+  //   "stale"    online and isStale: refuse (change nothing); the page fetches the list in the background and the
+  //              user repeats the edit against the newer definition
+  //   "deleted"  the habit is deleted here: an ordinary edit is skipped (the tombstone's label stays); only
+  //              undo (restoring it) may change it
+  //   "ok"       otherwise; offline (online false) a stale definition is edited as is: the newest change wins
+  function checkEdit(items, id, plan, online, undo) {
+    var it = has(obj(items), id) && isObj(items[id]) ? items[id] : null;
+    if (it && it.del && !undo) return "deleted";
+    if (online !== false && isStale(items, id, plan)) return "stale";
+    return "ok";
+  }
+  // Habits whose entry in today's saved plan has the same rev as the live definition but the other on/off bit:
+  // two different definitions were stamped with the same t (the list merge picked one, the plan the larger
+  // entry). The writer settles it by stamping each again, unchanged, at rev + 1 (editHabits with now 0), which
+  // every device does identically from the merged list, and saving today's plan from that.
+  function planConflicts(items, todayKey, day) {
+    var p = isObj(day) ? day._plan : null;
+    if (!isObj(p)) return [];
+    var want = planMap(items, todayKey, null);
+    return keysOf(p).filter(function (id) {
+      var v = planEntry(p[id]), w = has(want, id) ? want[id] : -1;
+      return v !== -1 && w !== -1 && Math.floor(v / 2) === Math.floor(w / 2) && v !== w;
+    });
+  }
+  // Moving list[i] one place up (dir -1) or down (+1): { id: { order } } for the fewest items that need a new
+  // order, so the moved habit lands exactly one place over. If the two items it moves between share an order
+  // (two devices appended at once), that tied group is first spread out within the gap after it.
+  function moveHabit(list, i, dir) {
+    var j = i + dir;
+    if (!list[i] || j < 0 || j >= list.length) return null;
+    var rest = list.filter(function (h, k) { return k !== i; }).map(function (h) { return { id: h.id, order: h.order, was: h.order }; });
+    var bi = dir < 0 ? j : j - 1;               // the passed neighbour's index in rest
+    var ai = bi + dir;                          // the one beyond it, if any
+    // A finite order strictly beyond the edge, or strictly between both neighbours; null if there is none.
+    function place() {
+      var b = rest[bi], a = rest[ai], o = a ? (a.order + b.order) / 2 : b.order + dir;
+      if (!isFinite(o) || Math.abs(o) > 1e9) return null;           // outside what validation accepts
+      if (!a) return dir < 0 ? (o < b.order ? o : null) : (o > b.order ? o : null);
+      var lo = Math.min(a.order, b.order), hi = Math.max(a.order, b.order);
+      return o > lo && o < hi ? o : null;
+    }
+    var o = place();
+    if (o === null) {
+      var x = rest[bi].order, group = rest.filter(function (h) { return h.order === x; });
+      var after = rest.filter(function (h) { return h.order > x; }).reduce(function (m, h) { return Math.min(m, h.order); }, Infinity);
+      var step = ((after === Infinity ? x + group.length : after) - x) / group.length;
+      var spread = group.map(function (h, k) { return x + k * step; });
+      // Every spread order must itself be valid, or validation would drop it and move the task elsewhere.
+      if (isFinite(step) && step > 0 && spread.every(function (v) { return isFinite(v) && Math.abs(v) <= 1e9; })) {
+        group.forEach(function (h, k) { h.order = spread[k]; });
+        o = place();
+      } else o = null;
+      if (o === null) { rest.forEach(function (h, k) { h.order = k; }); o = place(); }   // out of precision: renumber
+    }
+    var out = {};
+    out[list[i].id] = { order: o };
+    rest.forEach(function (h) { if (h.order !== h.was) out[h.id] = { order: h.order }; });
+    return out;
+  }
+  // May task id be saved as a new task (see HABITS_LIMIT)? Only an id that already is an item bypasses the limit.
+  function canAddHabit(items, id) {
+    items = obj(items);
+    if (typeof id === "string" && has(items, id) && isObj(items[id])) return true;
+    return keysOf(items).length < HABITS_LIMIT;
+  }
+  var Habits = {
+    HABIT_IDS: HABIT_IDS.slice(), CUSTOM_RE: CUSTOM_HABIT, LIMIT: HABITS_LIMIT, HARD: HABITS_HARD,
+    clean: cleanHabits, merge: mergeHabits, list: habitList, isId: isHabitId, planFor: planFor, planMap: planMap,
+    reconcileDay: reconcileDay, planConflicts: planConflicts, isStale: isStale, checkEdit: checkEdit, daySaved: daySaved, planEntry: planEntry, edit: editHabits, move: moveHabit, canAdd: canAddHabit
+  };
 
   // ======================================================================================= AppState
   // env: { storage, win }
@@ -1253,6 +1539,17 @@
       sync: sync,
       flush: function () { if (timer) { clearTimeout(timer); timer = null; } return mem.dirty ? sync() : Promise.resolve(true); },
       saveNow: function () { var keep = keysOf(unsavedKeys); if (keep.length && canWrite()) { mem.entries = mergeEntries(mem.entries, unsavedKeys); save(keep); } },
+      // Drop a change to key that this device could not store: the value goes back to what is stored here (as the
+      // writer stored it), so the page never shows something that is not on disk. Returns whether it did.
+      revert: function (key) {
+        if (!acct || !has(unsavedKeys, key)) return false;
+        var s = readStored(), e = s && isObj(s.entries) && has(s.entries, key) && isObj(s.entries[key]) ? sanitize(s.entries[key]) : null;
+        if (e) mem.entries[key] = e; else delete mem.entries[key];
+        delete unsavedKeys[key];
+        tellStatus();
+        notify([key]);
+        return true;
+      },
       isDirty: function () { return mem.dirty; },
       account: function () { return acct; },
       onSaveError: function (fn) { saveErrorFn = typeof fn === "function" ? fn : null; },
@@ -1260,7 +1557,10 @@
     };
     api.registerMerge("bible", mergeBible);
     api.registerMerge("srs", mergeSrs);
-    api._merges = { bible: mergeBible, srs: mergeSrs };   // for tests
+    api.registerMerge("habits", mergeHabits);
+    api.cleanHabits = cleanHabits;
+    api.habits = Habits;
+    api._merges = { bible: mergeBible, srs: mergeSrs, habits: mergeHabits };   // for tests
     return api;
   }
 
