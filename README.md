@@ -50,7 +50,7 @@ Each course is one JSON file in [`courses/`](courses), listed in `courses/index.
 
 Two kinds of course:
 
-- **Written courses** (French, history, biology, medicine): original lessons written for this project.
+- **Written courses** (French, history, biology, medicine, systems thinking, how software runs, systems architecture, how AI models work): original lessons written for this project.
 - **Human-text-only courses** (poetry and literature, Scripture): every reading is quoted word for word from a named author in a public-domain edition, checked by script against the fetched source. Only the titles and quiz questions are written for the project. Scripture is always the Douay-Rheims Bible (Challoner revision).
 
 The daily verses are built the same way: `data/verse-refs.txt` is a curated list of references, and `tools/build-verses.mjs` copies the text for each out of the Douay-Rheims in `data/bible/` (built from Project Gutenberg ebook 1581) into `data/verses.json`.
