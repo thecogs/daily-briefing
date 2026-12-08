@@ -17,7 +17,7 @@ const isStr = (v) => typeof v === "string" && v.trim().length > 0;
 const words = (s) => (String(s).match(/\S+/g) || []).length;
 const BAD_MARKUP = /<[a-zA-Z/][^>]*>|\]\(|^#{1,6}\s/m;
 // Subject colours defined in index.html ([data-subj="..."]) and accepted by learn.js. Keep the three lists in step.
-const COLORS = ["oxblood", "navy", "plum", "gold", "forest", "teal", "brick"];
+const COLORS = ["oxblood", "navy", "plum", "gold", "forest", "teal", "brick", "slate"];
 
 function blockText(b) {
   switch (b.type) {

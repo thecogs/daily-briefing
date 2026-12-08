@@ -81,7 +81,7 @@
   function kindChip(l) { return '<span class="ln-chip ln-kind ' + l.kind + '">' + kindLabel(l) + '</span>'; }
   function tint(c) { return "tint-" + (courses.indexOf(c) % 6 + 6) % 6; }
   // A course's optional "color" names one of the subject colours defined in index.html ([data-subj="..."]).
-  var SUBJECT_COLORS = ["oxblood", "navy", "plum", "gold", "forest", "teal", "brick"];
+  var SUBJECT_COLORS = ["oxblood", "navy", "plum", "gold", "forest", "teal", "brick", "slate"];
   function subjAttr(c) { return c && c.color ? ' data-subj="' + c.color + '"' : ""; }
 
   var ICON = {

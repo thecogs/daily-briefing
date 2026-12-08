@@ -78,6 +78,7 @@
     --forest: #2f5440; --forest-fill: #2f5440; --forest-hover: #234634; --forest-hero: #2f5440; --forest-deep: #1e3a2b; --forest-wash: #e0ede5;
     --teal: #1f5c5c; --teal-fill: #1f5c5c; --teal-hover: #124e4e; --teal-hero: #155757; --teal-deep: #0a3d3d; --teal-wash: #ddeeed;
     --brick: #9a3b22; --brick-fill: #9a3b22; --brick-hover: #872f17; --brick-hero: #8c2d14; --brick-deep: #661e0b; --brick-wash: #f9e5dd;
+    --slate: #3d4a57; --slate-fill: #3d4a57; --slate-hover: #2f3b47; --slate-hero: #3d4a57; --slate-deep: #26313c; --slate-wash: #e4e8ec;
   }
   /* A critically damped spring (damping 1, response ~0.4 s) sampled for CSS. Use with ~560 ms durations. */
   @supports (transition-timing-function: linear(0, 1)) {
@@ -113,6 +114,7 @@
       --forest: #95c9aa; --forest-fill: #366049; --forest-hover: #3e6c53; --forest-hero: #2d543f; --forest-deep: #1c3d2c; --forest-wash: #182a20;
       --teal: #89ccca; --teal-fill: #226363; --teal-hover: #287070; --teal-hero: #165555; --teal-deep: #104040; --teal-wash: #122a2a;
       --brick: #ea9b7c; --brick-fill: #903f29; --brick-hover: #9f4932; --brick-hero: #7a2f1b; --brick-deep: #5e2315; --brick-wash: #371f18;
+      --slate: #b4c3d1; --slate-fill: #4a5866; --slate-hover: #546473; --slate-hero: #3f4c59; --slate-deep: #2a343e; --slate-wash: #1f262d;
     }
   }
   :root[data-theme="dark"] {
@@ -144,11 +146,12 @@
     --forest: #95c9aa; --forest-fill: #366049; --forest-hover: #3e6c53; --forest-hero: #2d543f; --forest-deep: #1c3d2c; --forest-wash: #182a20;
     --teal: #89ccca; --teal-fill: #226363; --teal-hover: #287070; --teal-hero: #165555; --teal-deep: #104040; --teal-wash: #122a2a;
     --brick: #ea9b7c; --brick-fill: #903f29; --brick-hover: #9f4932; --brick-hero: #7a2f1b; --brick-deep: #5e2315; --brick-wash: #371f18;
+    --slate: #b4c3d1; --slate-fill: #4a5866; --slate-hover: #546473; --slate-hero: #3f4c59; --slate-deep: #2a343e; --slate-wash: #1f262d;
   }
   @media (min-width: 48rem) { :root { --chrome-top: 5.25rem; --chrome-bottom: 3.5rem; } }
 
   /* ---------- subject colour ----------
-     Put data-subj="navy" (oxblood, navy, plum, gold, forest, teal or brick) on any container and everything inside it that uses
+     Put data-subj="navy" (oxblood, navy, plum, gold, forest, teal, brick or slate) on any container and everything inside it that uses
      the accent takes that subject's colour: --accent, --accent-fill, --accent-wash and the hero tokens are rebound there, and
      --subj, --subj-fill, --subj-hover, --subj-wash, --subj-track, --on-subj are available to name it directly. Without data-subj
      the --subj tokens are the main oxblood accent. Habit checkmarks and the quiz right/wrong states use their own tokens. */
@@ -163,6 +166,7 @@
   [data-subj="forest"] { --subj: var(--forest); --subj-fill: var(--forest-fill); --subj-hover: var(--forest-hover); --subj-hero: var(--forest-hero); --subj-deep: var(--forest-deep); --subj-wash: var(--forest-wash); }
   [data-subj="teal"] { --subj: var(--teal); --subj-fill: var(--teal-fill); --subj-hover: var(--teal-hover); --subj-hero: var(--teal-hero); --subj-deep: var(--teal-deep); --subj-wash: var(--teal-wash); }
   [data-subj="brick"] { --subj: var(--brick); --subj-fill: var(--brick-fill); --subj-hover: var(--brick-hover); --subj-hero: var(--brick-hero); --subj-deep: var(--brick-deep); --subj-wash: var(--brick-wash); }
+  [data-subj="slate"] { --subj: var(--slate); --subj-fill: var(--slate-fill); --subj-hover: var(--slate-hover); --subj-hero: var(--slate-hero); --subj-deep: var(--slate-deep); --subj-wash: var(--slate-wash); }
   [data-subj] {
     --accent: var(--subj); --accent-fill: var(--subj-fill); --accent-hover: var(--subj-hover); --accent-wash: var(--subj-wash);
     --accent-shadow: color-mix(in srgb, var(--subj-deep) 30%, transparent);

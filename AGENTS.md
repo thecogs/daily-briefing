@@ -49,7 +49,7 @@ To extend a course, append units or lessons. Never change or reuse an existing l
 
 ### Subject colour
 
-`color` gives the course its subject colour: its card on Learn, progress bars, badges, lesson eyebrows and heading rules, takeaways, quiz accents and its row under Continue learning. Pick one of `navy`, `plum`, `gold`, `forest`, `teal`, `brick` (or `oxblood`, the app's main accent) for the subject, and reuse a colour for a related subject rather than inventing one:
+`color` gives the course its subject colour: its card on Learn, progress bars, badges, lesson eyebrows and heading rules, takeaways, quiz accents and its row under Continue learning. Pick one of `navy`, `plum`, `gold`, `forest`, `teal`, `brick`, `slate` (or `oxblood`, the app's main accent) for the subject, and reuse a colour for a related subject rather than inventing one:
 
 | Colour | Use for |
 |---|---|
@@ -59,6 +59,7 @@ To extend a course, append units or lessons. Never change or reuse an existing l
 | `forest` | History, politics, ideas |
 | `teal` | Biology and the life sciences |
 | `brick` | Medicine and health |
+| `slate` | Computing, software and systems |
 
 A course without `color` uses the main oxblood accent (the validator warns). The names are defined once, as CSS custom properties in the `<style>` block of `index.html` (`--navy`, `--navy-fill`, `--navy-hover`, `--navy-hero`, `--navy-deep`, `--navy-wash`, light and dark), and applied by putting `data-subj="navy"` on any container: inside it, `--accent*` and the `--subj*` tokens take that colour. Use the same attribute for subject screens outside courses (Bible screens use `data-subj="gold"`). A new colour needs its tokens in all three theme blocks of `index.html`, a `[data-subj="..."]` rule there, and its name added to `SUBJECT_COLORS` in `learn.js` and `COLORS` in `tools/validate-courses.mjs`; check its text contrast (4.5:1) in both themes before using it. Quiz right and wrong answers keep their own olive and rust, with a tick, a cross, a dashed outline and a label, so they never depend on hue.
 
