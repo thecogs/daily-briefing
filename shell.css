@@ -563,11 +563,11 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 }
 .dp-logo span { color: inherit; }
 .dp-print, .gate-print {
-  width: 100%; background: url("valley-print.jpg") center 58% / cover no-repeat; aspect-ratio: 2.76;
-  margin: .9rem 0 1.15rem; mix-blend-mode: multiply; filter: grayscale(.82) contrast(1.08);
+  width: 100%; background: url("harbor-day.jpg") center / contain no-repeat; aspect-ratio: 3;
+  margin: .9rem 0 1.15rem; mix-blend-mode: multiply;
 }
-.dp-print { border-bottom: 1px solid var(--hairline-strong); }
-[data-appearance="dark"] .dp-print { mix-blend-mode: screen; filter: grayscale(1) invert(1) sepia(.65); opacity: .88; }
+.dp-print { flex: none; }
+[data-appearance="dark"] .dp-print { background-image: url("harbor-night.jpg"); mix-blend-mode: screen; }
 .dp-headline { font: 600 clamp(1.5rem, 2.15vw, 2.2rem)/1.12 var(--display); letter-spacing: -.022em; text-wrap: pretty; }
 .dp-conditions, .dp-summary { font: 400 1.07rem/1.45 var(--font-read); color: var(--ink-soft); }
 .dp-window { color: var(--ink-soft); gap: .15rem .75rem; }
@@ -582,7 +582,7 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 .dp-reader { width: min(100%, 56rem); }
 .dp-paper { border-radius: 0; box-shadow: none; background: none; padding: 0; }
 .dp-reader .dp-logo { font-size: clamp(3.1rem, 9vw, 6.8rem); margin: 1.1rem 0 .4rem; }
-.dp-reader .dp-print { aspect-ratio: 4.4; margin: 1rem 0 1.75rem; }
+.dp-reader .dp-print { margin: 1rem auto 1.55rem; max-width: 49rem; }
 .dp-reader .dp-overline { border-top: 2px solid var(--ink); }
 .dp-lead { font-family: var(--display); text-wrap: balance; }
 .dp-body { max-width: 68ch; }
@@ -617,7 +617,9 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 .gate-print { margin: 1.2rem 0 0; border-block: 3px double var(--ink); }
 .auth-card p { font: 400 1.14rem/1.45 var(--font-read); margin: 1.25rem 0; color: var(--ink-soft); text-wrap: balance; }
 .auth-card button.btn.primary { width: 100%; min-height: 3rem; }
-.auth-card .modes { margin-top: 1.3rem; }
+.auth-card .modes { margin-top: .95rem; }
+.gate-puzzle { display: block; color: var(--accent); margin-top: .75rem; padding: .45rem; font: 600 1.05rem/1.25 var(--display); text-decoration: none; }
+.gate-puzzle:hover { text-decoration: underline; text-underline-offset: .2em; }
 #authError:not(:empty) { margin-top: .8rem; }
 [data-appearance="dark"] .auth-gate { background: linear-gradient(90deg, var(--shade-mid), var(--shade-end)), var(--bg) url("study-lamp.jpg") 74% center / cover no-repeat; }
 [data-appearance="dark"] .auth-card { background: var(--sheet); margin-left: max(4vw, (100vw - 80rem) / 2); box-shadow: var(--shadow-lg); }
@@ -633,7 +635,6 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 }
 
 @media (min-width: 54.01rem) and (max-width: 70rem) {
-  .dp-cover .dp-print { aspect-ratio: 1.95; }
   .dp-cover .dp-cta { margin-top: 1.2rem; }
   .dp-cover .dp-headline { font-size: clamp(1.6rem, 2.65vw, 2rem); }
   .dp-cover .dp-primary { padding-inline: 1rem; }
@@ -725,7 +726,7 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
   .dp-form input { font-size: 1rem; }
   .dp-cover .dp-logo { font-size: clamp(2.25rem, 12.7vw, 4.6rem); }
   .dp-reader .dp-logo { font-size: clamp(2.25rem, 12.5vw, 4.7rem); }
-  .dp-reader .dp-print { aspect-ratio: 2.85; margin-bottom: 1rem; }
+  .dp-reader .dp-print { margin-bottom: 1rem; }
   .dp-cover .dp-headline, [data-appearance="dark"] .dp-cover .dp-headline { font-size: 1.72rem; }
   .dp-cover .dp-cta { gap: .35rem .85rem; }
   .dp-overline { font-size: .63rem; }

@@ -301,10 +301,6 @@
   .cd-desc { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.55; }
   .cardio-options { display: flex; flex-direction: column; }
 
-  .xw-link-card { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.875rem 1rem; border-radius: var(--r-md); background: var(--accent-wash); }
-  .xw-link-card .xw-lc-title { font-weight: 650; font-size: 0.9375rem; }
-  .xw-link-card .xw-lc-sub { font-size: 0.8125rem; color: var(--ink-soft); }
-  .xw-link-card a.btn-link { background: var(--accent-fill); color: var(--on-accent); flex: none; }
   .xw-grid { display: grid; grid-template-columns: repeat(5, 2.375rem); grid-template-rows: repeat(5, 2.375rem); gap: 0.25rem; }
   .xw-cell { position: relative; }
   .xw-cell.blocked { background: transparent; }
@@ -427,6 +423,7 @@
     <p>Sign in for your Dispatch, daily tasks, and reading list.</p>
     <button class="btn primary" id="googleSignInBtn" type="button">Sign in with Google</button>
     <div class="note" id="authError" role="alert"></div>
+    <a class="gate-puzzle" href="crossword.html">Play the crossword →</a>
     <div class="modes" role="group" aria-label="Appearance">
         <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
         <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.15 9.15 0 0 1 10 3a9.15 9.15 0 1 0 11 11Z"/></svg></button>
@@ -465,7 +462,12 @@
       <h1 id="greeting">Good morning.</h1>
       <div class="navsub" id="navSub"></div>
       <div class="habit-rule" aria-hidden="true"><span id="habitMeter"></span></div>
-      <a href="#dispatch" class="quick-edition">Read the Dispatch <span aria-hidden="true">→</span></a>
+      <div class="daily-links">
+        <a href="#dispatch" class="quick-edition">Read the Dispatch <span aria-hidden="true">→</span></a>
+        <button type="button" class="quick-crossword" id="jumpPuzzle" hidden aria-controls="tile-crossword">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="none" stroke="currentColor" d="M1.5 1.5h15v15h-15zM6.5 1.5v15m5 0v-15m-10 5h15m0 5h-15"/><path fill="currentColor" d="M12 2h4v4h-4zM7 7h4v4H7zM2 12h4v4H2z"/></svg>Crossword
+        </button>
+      </div>
     </div>
     <section class="dp-home" id="dayDesk" aria-label="Daily plan and Dispatch" hidden></section>
     <div class="fifteen" id="fifteen"></div>
@@ -503,9 +505,9 @@
     <div class="tile span-2" id="tile-poem" data-subj="plum"></div>
     <div class="tile span-2" id="tile-verse" data-subj="gold"></div>
     <div class="tile span-2" id="tile-french" data-subj="navy"></div>
-    <div class="tile span-2" id="tile-crossword"></div>
     <div class="tile span-2" id="tile-fact"></div>
-    <div class="tile span-2" id="tile-checklist"></div>
+    <div class="tile span-4" id="tile-checklist"></div>
+    <div class="tile span-4" id="tile-crossword" tabindex="-1"></div>
 
     <div class="tile span-4" id="tile-completed">
       <div class="tile-label">Completed today</div>
@@ -1324,6 +1326,7 @@
   }
   // Only the on-screen change (the chip, the tile folding away, the ring), for a habit already saved.
   function showTaskDone(id, nowDone) {
+    if (id === "crossword" && crossword) crossword.sync();
     if (!!todayState[id] !== nowDone) return;
     var reg = registry[id];
     if (!plannedToday()[id]) {
@@ -2255,94 +2258,156 @@
     });
   })();
 
-  // ---- Daily crossword, played in the page ----
-  // Stan Newman's Daily Crossword is the puzzle Dictionary.com runs. Dictionary.com's page frames it from
-  // its puzzle partner Arkadium, and that player is served with "Content-Security-Policy: frame-ancestors *"
-  // and "X-Frame-Options: ALLOWALL", so it can be framed here too (Dictionary.com's own page, the NYT and
-  // Apple News all refuse framing). It loads only when asked for, because it opens with a video ad. Wide
-  // tiles play it inline with a full-screen button; narrow screens open it in a full-screen sheet. Closing
-  // keeps the game alive, so "Resume puzzle" picks up where you left off.
+  // Dictionary.com links to this Arkadium player. Load one instance on Today, after our own
+  // first paint. The browser handles content blocking. No app data goes in the player URL.
   var XW_PAGE = "https://www.dictionary.com/games/crossword";
   var XW_EMBED = "https://dictionary.arkadiumarena.com/arenaapi/game/stans-daily-crossword/html5";
-  var XW_ICON = {
-    open: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5h4v4M15.5 4.5 9 11M8.5 5.5h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    full: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 8V4.5H8M12 4.5h3.5V8M15.5 12v3.5H12M8 15.5H4.5V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    close: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
-  };
+  var crossword;
+  function crosswordHTML() {
+    return '<dialog class="xw-frame" open aria-label="Daily crossword">' +
+      '<div class="xw-bar">' + contentHead("crossword") +
+        '<a class="xw-source" href="' + XW_PAGE + '" rel="noopener noreferrer" target="_blank">Dictionary.com ↗</a>' +
+        '<div class="xw-controls">' +
+        '<button class="xw-tool" type="button" data-xw="reload" aria-label="Reload puzzle" title="Reload puzzle">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-1 5M20 5v6h-6"/></svg></button>' +
+        '<button class="xw-tool" type="button" data-xw="full" aria-label="Full screen" title="Full screen">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>' +
+        '<button class="xw-tool" type="button" data-xw="fold" aria-controls="xw-stage" aria-expanded="true">Hide</button>' +
+        '<button class="xw-tool" type="button" data-xw="done">Mark done</button>' +
+        '</div></div>' +
+      '<div class="xw-stage" id="xw-stage"><span class="xw-message" role="status">Loading the daily crossword…</span></div>' +
+    '</dialog>';
+  }
   function wireDailyCrossword(tile) {
-    var playBtn = tile.querySelector('[data-xw="play"]');
-    var inlineHost = tile.querySelector(".xw-inline");
-    var pageRoot = document.getElementById("pageRoot");
-    var frameEl = null, sheet = null, where = null;
-    var canFull = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
-    function isFull() { return !!frameEl && (document.fullscreenElement || document.webkitFullscreenElement) === frameEl; }
-    function exitFull() { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
-
-    function build(mode) {
-      where = mode;
-      frameEl = document.createElement("div");
-      frameEl.className = "xw-frame";
-      frameEl.innerHTML = '<div class="xw-bar"><span class="xw-bar-title">Stan’s Daily Crossword</span>' +
-        '<button type="button" class="xw-bar-btn xw-done" data-xw="done">Mark done</button>' +
-        '<a class="xw-bar-btn" href="' + XW_PAGE + '" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab">' + XW_ICON.open + '</a>' +
-        (mode === "inline" && canFull ? '<button type="button" class="xw-bar-btn" data-xw="full" aria-label="Full screen" title="Full screen">' + XW_ICON.full + '</button>' : '') +
-        '<button type="button" class="xw-bar-btn" data-xw="close" aria-label="Close the puzzle" title="Close">' + XW_ICON.close + '</button></div>' +
-        '<iframe class="xw-iframe" src="' + XW_EMBED + '" title="Stan Newman’s Daily Crossword" allow="fullscreen" ' +
-        'sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>';
-      if (mode === "sheet") {
-        sheet = document.createElement("div");
-        sheet.className = "xw-sheet";
-        sheet.setAttribute("role", "dialog");
-        sheet.setAttribute("aria-modal", "true");
-        sheet.setAttribute("aria-label", "Daily crossword");
-        sheet.hidden = true;
-        sheet.appendChild(frameEl);
-        document.body.appendChild(sheet);
-        sheet.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-      } else inlineHost.appendChild(frameEl);
-      frameEl.querySelector('[data-xw="close"]').addEventListener("click", close);
-      frameEl.querySelector('[data-xw="done"]').addEventListener("click", function () { close(); setTaskDone("crossword", true); });
-      var full = frameEl.querySelector('[data-xw="full"]');
-      if (full) full.addEventListener("click", function () {
-        if (isFull()) { exitFull(); return; }
-        try { (frameEl.requestFullscreen || frameEl.webkitRequestFullscreen).call(frameEl); } catch (e) {}
-      });
+    var panel = tile.querySelector(".xw-frame");
+    var stage = tile.querySelector(".xw-stage");
+    var message = tile.querySelector(".xw-message");
+    var fold = tile.querySelector('[data-xw="fold"]');
+    var full = tile.querySelector('[data-xw="full"]');
+    var jump = document.getElementById("jumpPuzzle");
+    var player = null, pending = false, timer = null;
+    var modal = false;
+    // A dialog cannot itself request fullscreen. Expand the tile on desktop, the dialog on mobile.
+    var nativeFull = document.fullscreenEnabled && tile.requestFullscreen;
+    var nativeSheet = typeof panel.showModal === "function";
+    full.hidden = !(nativeFull || nativeSheet);
+    function expanded() { return document.fullscreenElement === tile || modal; }
+    function paintSize() {
+      var on = expanded();
+      panel.classList.toggle("is-expanded", on);
+      document.documentElement.classList.toggle("xw-lock", modal);
+      full.title = on ? "Exit full screen" : "Full screen";
+      full.setAttribute("aria-label", full.title);
+      full.setAttribute("aria-pressed", String(on));
     }
-    // Phones get the sheet. Wider screens play in the tile, which takes the full row while the puzzle is open.
-    function open() {
-      if (!frameEl) build(window.innerWidth >= 600 ? "inline" : "sheet");
-      if (where === "sheet") {
-        sheet.hidden = false;
-        document.documentElement.classList.add("xw-lock");
-        pageRoot.inert = true;
-        try { frameEl.querySelector('[data-xw="close"]').focus({ preventScroll: true }); } catch (e) {}
-      } else {
-        flipLayout(function () {
-          tile.classList.add("xw-playing");
-          inlineHost.hidden = false;
-          playBtn.hidden = true;
-        });
-        setTimeout(function () {
-          try { frameEl.scrollIntoView({ block: "nearest", behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); } catch (e) {}
-        }, reduceMotionMQ.matches ? 0 : 420);
+    function toPage() {
+      if (document.fullscreenElement === tile) document.exitFullscreen().catch(function () {});
+      if (modal) {
+        modal = false; panel.close(); panel.setAttribute("open", "");
+        paintSize();
+        full.focus({ preventScroll: true });
       }
     }
-    function close() {
-      if (!frameEl) return;
-      exitFull();
-      if (where === "sheet") {
-        sheet.hidden = true;
-        document.documentElement.classList.remove("xw-lock");
-        pageRoot.inert = false;
-      } else flipLayout(function () {
-        inlineHost.hidden = true;
-        tile.classList.remove("xw-playing");
-      });
-      playBtn.hidden = false;
-      playBtn.textContent = "Resume puzzle";
-      try { playBtn.focus({ preventScroll: true }); } catch (e) {}
+    function toSheet() {
+      if (!nativeSheet || !available()) return;
+      // Use the top layer on mobile without moving the iframe, which would reset its contents.
+      panel.close();
+      try { panel.showModal(); modal = true; }
+      catch (e) { panel.setAttribute("open", ""); }
+      paintSize();
     }
-    playBtn.addEventListener("click", open);
+    function available() {
+      return currentView === "today" && !!plannedToday().crossword && !todayState.crossword &&
+        document.getElementById("pageRoot").style.display !== "none";
+    }
+    function offline() {
+      if (player) return; // Keep an already-running puzzle alive, including on a flaky connection.
+      message.hidden = false;
+      message.textContent = "The daily puzzle needs a connection. The 5×5 below works offline.";
+    }
+    function load() {
+      pending = false;
+      if (player || !available() || stage.hidden) return;
+      if (navigator.onLine === false) { offline(); return; }
+      message.hidden = false;
+      message.textContent = "Loading the daily crossword…";
+      var frame = document.createElement("iframe");
+      frame.className = "xw-iframe";
+      frame.title = "Stan Newman’s Daily Crossword";
+      frame.loading = "eager";
+      frame.referrerPolicy = "no-referrer";
+      frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");
+      frame.setAttribute("allow","fullscreen");
+      frame.addEventListener("load", function () {
+        // An iframe load event cannot tell us whether the third-party game actually started.
+        if (player !== frame) return;
+        clearTimeout(timer); message.hidden = true;
+      });
+      player = frame;
+      timer = setTimeout(function () {
+        if (player === frame && !message.hidden) message.textContent = "Still loading. Try Reload puzzle or open Dictionary.com above.";
+      }, 12000);
+      frame.src = XW_EMBED;
+      stage.appendChild(frame);
+    }
+    function sync() {
+      var on = available();
+      jump.hidden = !on;
+      if (!on) { if (expanded()) toPage(); return; }
+      if (player || pending || stage.hidden) return;
+      if (navigator.onLine === false) { offline(); return; }
+      pending = true;
+      if (window.requestIdleCallback) window.requestIdleCallback(load, { timeout: 1000 });
+      else setTimeout(load, 0);
+    }
+    function reveal() {
+      stage.hidden = false;
+      fold.setAttribute("aria-expanded", "true"); fold.textContent = "Hide";
+      if (!player) load();
+    }
+    jump.addEventListener("click", function () {
+      if (!available()) return;
+      reveal();
+      tile.focus({ preventScroll: true });
+      tile.scrollIntoView({ block: "start", behavior: reduceMotionMQ.matches ? "auto" : "smooth" });
+    });
+    panel.addEventListener("cancel", function (e) { if (modal) { e.preventDefault(); toPage(); } });
+    document.addEventListener("fullscreenchange", paintSize);
+    full.addEventListener("click", function () {
+      if (expanded()) { toPage(); return; }
+      reveal();
+      if (nativeFull) tile.requestFullscreen().catch(toSheet);
+      else toSheet();
+    });
+    fold.addEventListener("click", function () {
+      if (stage.hidden) { reveal(); return; }
+      toPage();
+      stage.hidden = true;
+      fold.setAttribute("aria-expanded", "false"); fold.textContent = "Resume";
+    });
+    tile.querySelector('[data-xw="reload"]').addEventListener("click", function () {
+      if (!available()) return;
+      if (navigator.onLine === false) {
+        message.hidden = false;
+        message.textContent = "You’re offline. Reconnect to reload this puzzle.";
+        return;
+      }
+      clearTimeout(timer);
+      if (player) { player.remove(); player = null; }
+      reveal();
+    });
+    tile.querySelector('[data-xw="done"]').addEventListener("click", function () {
+      toPage();
+      setTaskDone("crossword", true);
+    });
+    window.addEventListener("online", function () {
+      if (player) message.hidden = true;
+      else sync();
+    });
+    window.addEventListener("offline", offline);
+    return { sync: sync, busy: function () {
+      return expanded() || (available() && !stage.hidden && player && document.activeElement === player);
+    } };
   }
 
   // ---- Crossword tile ----
@@ -2359,12 +2424,7 @@
     });
     var numberAt = { "0,1": 1, "0,2": 2, "2,1": 3, "4,1": 4 };
 
-    var html = contentHead("crossword") + '<div class="content-body">';
-    html += '<div class="xw-daily"><div class="xw-daily-title">Today’s Daily Crossword</div>' +
-      '<div class="xw-daily-sub">Stan Newman’s puzzle, the one Dictionary.com runs. New every day; a short ad plays before it starts.</div>' +
-      '<div class="xw-daily-actions"><button class="btn primary" type="button" data-xw="play">Play here</button>' +
-      '<a class="btn-link" href="' + XW_PAGE + '" target="_blank" rel="noopener">Open in new tab ↗</a></div>' +
-      '<div class="xw-inline" hidden></div></div>';
+    var html = crosswordHTML() + '<div class="content-body">';
     html += '<details class="xw-mini"><summary>Quick 5×5 warm-up</summary><div class="xw-mini-body">';
     html += '<div class="xw-row"><div class="xw-grid">';
     for (var r = 0; r < 5; r++) {
@@ -2388,7 +2448,7 @@
     html += '<div class="xw-actions"><button class="btn" data-act="check">Check</button><button class="btn" data-act="reveal">Reveal</button><span class="xw-status" data-status></span></div></div></details></div>';
     tile.innerHTML = html;
     wireContentHead(tile, "crossword");
-    wireDailyCrossword(tile);
+    crossword = wireDailyCrossword(tile);
 
     var inputs = tile.querySelectorAll(".xw-cell input");
     inputs.forEach(function (inp) {
@@ -2564,6 +2624,7 @@
   // Also used when the list changes: what is on today's list shows (folded away once done, with its chip);
   // anything else is hidden and has no chip, but keeps its tick.
   function reflectToday() {
+    if (crossword) crossword.sync();
     var on = plannedToday(), seen = Object.create(null);
     Object.keys(registry).concat(Object.keys(on)).forEach(function (id) {
       if (seen[id]) return;
@@ -2675,6 +2736,7 @@
         if (on) tabBtns[t].setAttribute("aria-current", "page"); else tabBtns[t].removeAttribute("aria-current");
       });
       document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" || r.view === "dispatch" ? r.view : r.tab);
+      if (crossword) crossword.sync();
       if (r.view === "history") renderHistoryTab();
       if (prevView !== null) window.scrollTo(0, 0);
       if (r.view === "today" || r.view === "history") enterView(views[r.view]);
@@ -2904,13 +2966,13 @@
   }
   // ---- Midnight: move to the new day at once (ensureToday), then reload for the new day's picks (poem,
   // verse, story, fact, Mass readings) when that interrupts nothing: on Today or History, nothing being
-  // typed, no puzzle open. Otherwise the reload waits for the next visit to Today or History (route above).
+  // typed, no active puzzle. Otherwise the reload waits for the next visit to Today or History (route above).
   function newDayCheck() {
     if (!ensureToday() && !rolledOver) return false;
     var a = document.activeElement;
     var busy = (currentView !== "today" && currentView !== "history") ||
       (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) ||
-      !!document.querySelector(".xw-sheet:not([hidden]), #tile-crossword.xw-playing, .hb-dialog[open]");
+      (crossword && crossword.busy()) || !!document.querySelector(".hb-dialog[open]");
     if (busy) return false;
     location.reload();
     return true;
