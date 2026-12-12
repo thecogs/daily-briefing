@@ -25,6 +25,7 @@
     var design = "almanac";
     try { if (localStorage.getItem("daily-briefing-design") === "desk") design = "desk"; } catch (e) {}
     document.documentElement.dataset.design = design;
+    try { if (localStorage.getItem("daily-briefing-navigation") === "top") document.documentElement.dataset.navigation = "top"; } catch (_) {}
     try { if (localStorage.getItem("daily-briefing-scene") === "fuji") document.documentElement.dataset.scene = "fuji"; } catch (_) {}
     try { t = localStorage.getItem("morning-ledger-theme-v1"); } catch (e) {}
     var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -476,16 +477,24 @@
   <div class="readonly-bar glass-thick" id="readOnlyBar" role="status" hidden><span>Daily Briefing is open in another tab. This one is read-only.</span><button class="btn-ghost glass-chip" id="useHereBtn" type="button">Use here</button></div>
   <header class="masthead folio-bar">
       <a class="brand" href="#" aria-label="Daily Briefing home"><svg class="quill" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M3 40c4-10 14-22 27-32C18 15 12 22 8 28 8 13 20 5 37 2c-1 6-3 11-6 15l-8 2 6 1a29 29 0 0 1-10 7l-4-.2 2.5 1.7-8 3.5-5 9z"/><path d="M7 39h25v1H7z"/></svg>Daily Briefing</a>
+      <button id="sidebarSwitch" type="button" aria-label="Use top tabs" title="Use top tabs" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg></button>
       <div class="tab-dock">
-        <nav class="tabbar" aria-label="Sections" data-tabs="4">
+        <nav class="tabbar" aria-label="Sections" data-tabs="5">
           <button class="tab-btn active" id="tabToday" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span><i class="nav-line" aria-hidden="true"></i></button>
+          <button class="tab-btn" id="tabDispatch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18h-5" /><path d="M18 14h-8" /><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /><rect width="8" height="4" x="10" y="6" rx="1" /></svg><span>Dispatch</span><i class="nav-line" aria-hidden="true"></i></button>
           <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span><i class="nav-line" aria-hidden="true"></i></button>
           <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span><i class="nav-line" aria-hidden="true"></i></button>
           <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span><i class="nav-line" aria-hidden="true"></i></button>
         </nav>
+        <nav class="study-links" aria-label="Study shortcuts">
+          <a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></svg>French story</a>
+          <a href="#deck"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>Word deck<span id="sideDue" hidden></span></a>
+          <a href="#learn/cases"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></svg>Casebook</a>
+        </nav>
+        <a id="sideLesson" hidden><small>Next lesson</small><strong></strong><span></span></a>
       </div>
       <div class="mast-side">
-        <button class="bar-control find-open" type="button" id="finderOpen" aria-label="Search Daily Briefing" title="Search Daily Briefing (⌘ K)" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k" hidden><svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg></button>
+        <button class="bar-control find-open" type="button" id="finderOpen" aria-label="Search Daily Briefing" title="Search Daily Briefing (⌘ K)" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k" hidden><svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
         <details class="look" id="appearanceMenu">
           <summary class="bar-control" aria-label="Appearance" title="Appearance"><svg class="ink-icon sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.3M12 20v2.2M1.8 12H4m16 0h2.2M4.8 4.8l1.6 1.6m11.2 11.2 1.6 1.6m0-14.4-1.6 1.6M6.4 17.6l-1.6 1.6"/></svg><svg class="ink-icon moon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M21 14A9.1 9.1 0 1 1 10 3a7.7 7.7 0 0 0 11 11Z"/></svg><svg class="ink-icon half" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></summary>
           <div class="look-panel">
@@ -528,7 +537,7 @@
       </button>
       <div class="daily-links">
         <button type="button" id="openFocus" hidden aria-haspopup="dialog"><svg class="ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8.2"/><path d="M10 2h4m-2 0v3m6.4 2.8 1.7-1.7M12 14l3-4"/></svg>Focus</button>
-        <a href="#dispatch" class="quick-edition">Dispatch</a>
+
         <button type="button" id="jumpFrench" hidden aria-controls="tile-french"><svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M18 15.5a3.5 3.5 0 0 0 3.5-3.5V7A3.5 3.5 0 0 0 18 3.5H6A3.5 3.5 0 0 0 2.5 7v5A3.5 3.5 0 0 0 6 15.5h1V21l6-5.5H18ZM7 8h10M7 11.5h6"/></svg>French</button>
         <button type="button" class="quick-crossword" id="jumpPuzzle" hidden aria-controls="tile-crossword">
           <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="none" stroke="currentColor" d="M1.5 1.5h15v15h-15zM6.5 1.5v15m5 0v-15m-10 5h15m0 5h-15"/><path fill="currentColor" d="M12 2h4v4h-4zM7 7h4v4H7zM2 12h4v4H2z"/></svg>Crossword
@@ -601,7 +610,8 @@
     <input type="search" id="finderField" name="query" aria-label="Search tasks, lessons and sections" placeholder="Search Daily Briefing" autocomplete="off" maxlength="90" enterkeyhint="search" autofocus>
     <button class="bar-control" type="button" aria-label="Cancel search">Cancel</button>
   </form>
-  <div id="findResults"></div><span class="sr" id="findStatus" role="status"></span>
+  <div id="findResults"></div>
+  <div class="find-help"><kbd>↑ ↓</kbd> Select <kbd>Return</kbd> Open <kbd>Esc</kbd> Close <kbd>&gt;</kbd> Actions</div><span class="sr" id="findStatus" role="status"></span>
 </dialog>
 <div class="fifteen-strip glass-thick" id="fifteenStrip" role="region" aria-label="Today’s 15 minutes" hidden></div>
 <div class="shell-toast glass-thick" id="updateToast" role="status" hidden><span>Updated. Reload to use the new version.</span><button class="btn primary" type="button" id="updateReload">Reload</button></div>
@@ -1047,7 +1057,7 @@
       });
     });
   })();
-  // Keep the four sections within reach from the top bar or compact dock.
+  // Keep the five sections within reach from the top bar or compact dock.
   var appearanceMenu = document.getElementById("appearanceMenu");
   document.addEventListener("click",function(e) {
     if (!appearanceMenu.contains(e.target)) appearanceMenu.open=false;
@@ -1533,7 +1543,7 @@
     checklistRows.innerHTML = sections.map(function (rows, i) {
       if (!rows) return "";
       return '<section class="routine-part" data-period="' + i + '"><h3><span class="routine-sun" aria-hidden="true">' + ROUTINE[i].mark + '</span>' +
-        ROUTINE[i].name + '</h3>' + rows + '</section>';
+        ROUTINE[i].name + '<span class="part-count"></span></h3>' + rows + '</section>';
     }).join("");
     checklistRows.querySelectorAll(".routine-row").forEach(function (row) {
       shortRows[row.getAttribute("data-id")] = row;
@@ -1559,12 +1569,17 @@
     checklistRows.querySelectorAll(".routine-part").forEach(function (part) {
       var rows = part.querySelectorAll(".routine-row:not([hidden])");
       part.hidden = !rows.length || (scoped && +part.dataset.period !== current && +part.dataset.period !== 3);
+      part.classList.toggle("is-current", +part.dataset.period === current);
+      part.querySelector(".part-count").textContent = rows.length + " left";
       if (!part.hidden) shown += rows.length;
     });
     nowFilter.textContent = scoped ? "Now · " + shown + " of " + remaining : "Now";
     nowFilter.setAttribute("aria-label",scoped ? "Now, " + shown + " of " + remaining + ". Show all habits" :
       "Now. Show " + ROUTINE[current].name + " and Anytime habits");
-    var pending = checklistRows.querySelector(".routine-row:not([hidden]) .chk-text");
+    // Keep the full checklist in schedule order, but offer the current period first.
+    var pending = checklistRows.querySelector('.routine-part[data-period="' + current + '"] .routine-row:not([hidden]) .chk-text') ||
+      checklistRows.querySelector('.routine-part[data-period="3"] .routine-row:not([hidden]) .chk-text') ||
+      checklistRows.querySelector(".routine-row:not([hidden]) .chk-text");
     document.getElementById("navNext").textContent = pending ? pending.textContent :
       Object.keys(on).length ? "All done for today" : "No habits scheduled";
     document.getElementById("jumpFrench").hidden = !on.french || !!todayState.french;
@@ -1582,7 +1597,8 @@
   }
   document.getElementById("navSub").addEventListener("click", function () {
     if (nowFilter.getAttribute("aria-pressed") === "true") nowFilter.click();
-    visitActivity(checklistEl);
+    var active = checklistRows.querySelector(".routine-part.is-current:not([hidden])");
+    visitActivity(active && matchMedia("(max-width:47.99rem)").matches ? active : checklistEl);
   });
   document.getElementById("jumpFrench").addEventListener("click", function () {
     var french = document.getElementById("tile-french");
@@ -2899,7 +2915,7 @@
       callModule(window.BriefHistory, "render", [{store, todayKey, countDay, habitMeta, recordedDay}]);
     }
     if (dates.length === 0) {
-      el.innerHTML = '<div class="hist-empty">Nothing recorded yet.</div>';
+      el.innerHTML = '<div class="hist-empty"><strong>Your week starts here.</strong><p>Check off a habit or finish a lesson to see it here.</p><a class="btn primary" href="#">Open Today</a></div>';
       showCalendar();
       return;
     }
@@ -2983,26 +2999,27 @@
     renderHistory();
     if (currentView === "history") renderHistoryTab();
     callModule(window.Learn, "refresh");
+    refreshShortcuts();
     if (fifteen) fifteen.paint();
   };
 
   // ---- Tabs and routes ----
   // No hash = Today. #learn[/course[/lesson]] or #learn/review, #bible[/book/chapter] or #bible/plans,
   // #history, #deck (French word review) and #story (today's French story); both open from Today.
-  var TABS = ["today", "learn", "bible", "history"];
+  var TABS = ["today", "dispatch", "learn", "bible", "history"];
   var views = {
     today: document.getElementById("view-today"), learn: document.getElementById("view-learn"),
     bible: document.getElementById("view-bible"), history: document.getElementById("view-history"),
     dispatch: document.getElementById("view-dispatch"),
     deck: document.getElementById("view-deck"), story: document.getElementById("view-story")
   };
-  var tabBtns = { today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
+  var tabBtns = { dispatch: document.getElementById("tabDispatch"), today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
   var currentTab = null, currentView = null, routedHash = null;
   function routeOf(parts) {
     var p = parts[0];
     if (p === "learn" || p === "bible" || p === "history") return { view: p, tab: p };
     if (p === "deck") return { view: "deck", tab: "today" };
-    if (p === "dispatch") return { view: "dispatch", tab: "today" };
+    if (p === "dispatch") return { view: "dispatch", tab: "dispatch" };
     if (p === "story") return { view: "story", tab: "today" };
     return { view: "today", tab: "today" };
   }
@@ -3011,6 +3028,36 @@
     try { if (mod && typeof mod[name] === "function") return mod[name].apply(mod, args || []); }
     catch (e) { console.error(name + " failed:", e); }
   }
+  // Read through the modules, so a private title or word count never needs another cache.
+  function refreshShortcuts() {
+    var next = callModule(window.Learn, "suggestNext");
+    var lesson = document.getElementById("sideLesson");
+    lesson.hidden = !next;
+    if (next) {
+      lesson.href = next.href;
+      lesson.querySelector("strong").textContent = next.title;
+      lesson.querySelector("span").textContent = next.course;
+    }
+  }
+  function showDue(due) {
+    var badge = document.getElementById("sideDue");
+    badge.hidden = !(due > 0);
+    badge.textContent = due > 0 ? due + " due" : "";
+  }
+  var sidebarSwitch = document.getElementById("sidebarSwitch");
+  function reflectSidebar() {
+    var shown = document.documentElement.dataset.navigation !== "top";
+    sidebarSwitch.setAttribute("aria-pressed", String(shown));
+    sidebarSwitch.title = shown ? "Use top tabs" : "Show sidebar";
+    sidebarSwitch.setAttribute("aria-label", sidebarSwitch.title);
+  }
+  sidebarSwitch.onclick = function () {
+    var html = document.documentElement;
+    html.dataset.navigation = html.dataset.navigation === "top" ? "side" : "top";
+    try { localStorage.setItem("daily-briefing-navigation", html.dataset.navigation); } catch (_) {}
+    reflectSidebar();
+  };
+  reflectSidebar();
   function goToday() {
     if (location.hash) history.pushState(null, "", location.pathname + location.search);
     route();
@@ -3025,6 +3072,10 @@
     if (!force && currentView && location.hash === routedHash) return;
     routedHash = location.hash;
     var parts = hashParts(), r = routeOf(parts), prevView = currentView;
+    document.querySelectorAll(".study-links a").forEach(function (link) {
+      if (link.hash === location.hash) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
     // Past midnight with a reload still owed: coming back to Today or History is the moment to take it.
     if (rolledOver && prevView && (r.view === "today" || r.view === "history") && !sessionInProgress()) { location.reload(); return; }
     var entered = r.view !== currentView;
@@ -3050,6 +3101,7 @@
       callModule(window.DispatchDesk, "show", [r.view === "dispatch" ? (parts[1] || "") : null]);
     }
     if (window.Learn) Learn.show(r.view === "learn" ? parts.slice(1) : null);
+    refreshShortcuts();
     if (r.view === "bible") callModule(window.Bible, "show", [parts.slice(1)]);
     else if (prevView === "bible") callModule(window.Bible, "show", [null]);
     if (fifteen) fifteen.paint();
@@ -3256,9 +3308,11 @@
       dayKey: todayKey,
       persist: persistDay,
       setTaskDone: setTaskDone,
+      onLesson: refreshShortcuts,
       onReady: function () {
         mountFrenchCourse();
         callModule(window.BriefFinder,"refreshStudy");
+        refreshShortcuts();
         if (currentView === "history") renderHistoryTab();
         if (fifteen) fifteen.paint();
       }
@@ -3316,12 +3370,13 @@
       if (typeof Bible.mountContinue === "function") { callModule(window.Bible, "mountContinue", [bibleSlot]); bibleSlot.hidden = false; }
     } else views.bible.innerHTML = moduleMissing("The Bible reader");
     if (window.Deck) {
-      callModule(window.Deck, "init", [{ setTaskDone: setTaskDone, today: function () { ensureToday(); return key; }, getStore: function () { return store; } }]);
+      callModule(window.Deck, "init", [{ onDue: showDue, setTaskDone: setTaskDone, today: function () { ensureToday(); return key; }, getStore: function () { return store; } }]);
       var deckSlot = document.querySelector("#tile-french .fr-deck");
       if (deckSlot && typeof Deck.mountTile === "function") { callModule(window.Deck, "mountTile", [deckSlot]); deckSlot.hidden = false; }
     } else views.deck.innerHTML = moduleMissing("The word deck");
     callModule(window.BriefPractice,"init",[{moves:QIGONG_MOVES}]);
     if (window.BriefFinder) callModule(window.BriefFinder,"init",[{today:goToday,visit:visitActivity}]);
+    refreshShortcuts();
     if (currentView) route(true);
     else if (fifteen) fifteen.paint();
   });

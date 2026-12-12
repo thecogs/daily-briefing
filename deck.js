@@ -790,6 +790,7 @@
     mounts = mounts.filter(function (el) { return el.isConnected; });
     var html = tileHTML();
     mounts.forEach(function (el) { if (el.innerHTML !== html) el.innerHTML = html; });
+    if (opts.onDue) opts.onDue(status === "ready" ? tallyOf(cards, st, dayNum()).toReview : 0);
   }
 
   // ---------------------------------------------------------------- the #deck screen

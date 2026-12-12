@@ -54,7 +54,8 @@
       return el && !el.hidden && el.style.display!=="none";
     }
     function paint(expandFrom=0) {
-      const words=clean(field.value).split(/\s+/).filter(Boolean);
+      const actionsOnly=field.value.trimStart().startsWith(">");
+      const words=clean(field.value.trimStart().replace(/^>/,"")).split(/\s+/).filter(Boolean);
       const match=s=>words.every(w=>clean(s).includes(w));
       list.replaceChildren();
       let total=0, firstNew;
@@ -73,7 +74,7 @@
         });
         list.append(section);
       }
-      const links=destinations.filter(([name,,id,other])=>
+      const links=actionsOnly ? [] : destinations.filter(([name,,id,other])=>
         (!id || available(byId(id))) && match(name+" "+other)
       ).map(([label,route,id])=>({label,detail:id?"Today":"Open",href:id?null:route,
         jump() {
@@ -82,7 +83,10 @@
           if (shortcut && !shortcut.hidden) { shortcut.click(); return null; }
           return byId(id);
         }}));
-      if (words.length) {
+      if (!words.length && !actionsOnly) {
+        group("In focus", (window.DispatchDesk?.findTasks?.(()=>true)||[]).filter(t=>t.priority));
+      }
+      if (words.length && !actionsOnly) {
         const pending=()=>Array.from(document.querySelectorAll("#checklist-rows .routine-row:not([hidden])"));
         const habits=pending().map(row=>{
           const id=row.dataset.id;
@@ -99,7 +103,11 @@
         ["Focus timer","timer minutes concentrate","#openFocus"],
         ["Add a task","new plan schedule reminder",".dp-capture input"],
         ["Edit checklist","habit routine list","#tile-checklist .hb-open"],
-        ["Stretch guide","baduanjin moves","#tile-stretch .practice-start"]
+        ["Stretch guide","baduanjin moves","#tile-stretch .practice-start"],
+        ["Today’s 15 minutes","french lesson psalm guided study","#fifteen .fifteen-btn"],
+        ["Light appearance","theme day",'#appearanceMenu [data-theme-choice="light"]'],
+        ["Dark appearance","theme night",'#appearanceMenu [data-theme-choice="dark"]'],
+        ["Follow device appearance","theme auto system",'#appearanceMenu [data-theme-choice="auto"]']
       ];
       const actions = commands.filter(([label,terms,selector])=>{
         const control=document.querySelector(selector);
@@ -107,7 +115,7 @@
           (selector!=="#tile-stretch .practice-start" || available(byId("tile-stretch"))) &&
           match(label+" "+terms);
       }).map(([label,,selector])=>({label,detail:"Action",action() {
-        if (selector!=="#openFocus") opts.today();
+        if (selector!=="#openFocus" && !selector.startsWith("#appearanceMenu")) opts.today();
         const control=document.querySelector(selector);
         if (!control) return;
         if (control.matches("input")) {
@@ -119,7 +127,7 @@
       if (!words.length || !links.length) group("Actions",actions);
       group(words.length?"Sections":"Quick access",links);
       if (words.length && links.length) group("Actions",actions);
-      if (words.length) group("Study",window.Learn?.findStudy?.(field.value)||[]);
+      if (words.length && !actionsOnly) group("Study",window.Learn?.findStudy?.(field.value)||[]);
       const count=list.querySelectorAll(".find-row").length;
       if (!count) {
         list.append(node("p","No matches. Try a task name, a subject or a section.","find-empty"));
@@ -155,6 +163,7 @@
     window.BriefFinder.refreshStudy=()=>{
       if(dialog.open && document.activeElement===field && field.value.trim())paint();
     };
+    if (!/Mac|iPhone|iPad/.test(navigator.platform)) open.querySelector("kbd").textContent="Ctrl K";
     open.hidden=false;
     open.onclick=launch;
     field.oninput=()=>{ pageSize=10; paint(); list.scrollTop=0; };
@@ -171,7 +180,11 @@
       field.value="";list.replaceChildren();status.textContent="";
     };
     document.addEventListener("keydown",e=>{
-      if (e.isComposing) return;
+      if (e.isComposing || e.defaultPrevented) return;
+      if (e.key==="/" && !e.altKey && !e.ctrlKey && !e.metaKey && !e.repeat && !dialog.open &&
+          !e.target.closest?.("input,textarea,select,[contenteditable],[role=textbox]") && !blocked()) {
+        e.preventDefault(); launch(); return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==="k" && !e.altKey && !e.shiftKey && !e.repeat) {
         if (blocked()) return;
         e.preventDefault();

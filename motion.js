@@ -56,8 +56,9 @@
     const line=document.querySelector(".tab-btn.active .nav-line");
     if (!line) return;
     const to=line.getBoundingClientRect();
-    if (!to.width || Math.abs(from.top-to.top)>5 || Math.abs(from.left-to.left)<1) return;
-    play(line,[{transform:move(from.left-to.left,0)+" scaleX("+from.width/to.width+")"},{transform:"none"}],210);
+    const dx=from.left-to.left, dy=from.top-to.top;
+    if (!to.width || (Math.abs(dx)<1 && Math.abs(dy)<1) || (Math.abs(dx)>5 && Math.abs(dy)>5)) return;
+    play(line,[{transform:move(dx,dy)+" scaleX("+from.width/to.width+")"},{transform:"none"}],190);
   }
 
   // Keys survive replacement of the My day rows. Checklist rows and dashboard tiles

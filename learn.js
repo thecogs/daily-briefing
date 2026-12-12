@@ -436,6 +436,7 @@
     if (l.course.id === FRENCH_ID) opts.setTaskDone("french", true);
     touch(l.course.id);
     refreshOutside();
+    if (opts.onLesson) opts.onLesson();
     return true;
   }
   // Under the button that couldn't save: why, and what to do.

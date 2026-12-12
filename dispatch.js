@@ -682,7 +682,7 @@
       const edit = button(r.title,"dp-title",()=>{
         if (editing) {notify("Save or cancel your edit first.");return;}
         editing = r.id; paintTasks(); list.querySelector("input")?.focus();
-      });
+      },true);
       edit.title = "Edit task, date or time of day"; content.append(edit);
       const meta = $("div","dp-meta");
       if (r.period) meta.append($("span","dp-period-name",periods[r.period]));
@@ -1152,7 +1152,7 @@
       if (!active()) return [];
       const groups=model.groups(agenda(),day);
       return ["today","later","done"].flatMap(k=>groups[k].filter(r=>match(r.title)).map(r=>({
-        label:r.title, detail:({today:"Today",later:"Later",done:"Done"})[k],
+        label:r.title, priority:k==="today" && r.star, detail:({today:"Today",later:"Later",done:"Done"})[k],
         jump() {
           if (!active()) return null;
           if (editing) { notify("Save or cancel your edit first."); return list.querySelector(".dp-editor"); }

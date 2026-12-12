@@ -185,8 +185,11 @@
         names.forEach(title => g.append(new Option(title,title)));
         select.append(g);
       }
-      group("My day", (window.DispatchDesk?.findTasks?.(()=>true) || []).filter(r=>r.detail==="Today").map(r=>r.label));
+      const today = (window.DispatchDesk?.findTasks?.(()=>true) || []).filter(r=>r.detail==="Today");
+      group("My day", today.map(r=>r.label));
       group("Checklist", [...document.querySelectorAll("#checklist-rows .routine-row:not([hidden]) .chk-text")].map(r=>r.textContent));
+      const first = today.find(r=>r.priority);
+      if (first) select.value = first.label;
     }
     function text(el, value) { if (el.textContent !== value) el.textContent = value; }
     function paint() {

@@ -121,7 +121,8 @@ test('App shell caches the new code, routes deep links, and retains its existing
   assert.match(html,/<script defer src="dispatch.js">/);
   assert.match(html,/id="view-dispatch"/);
   assert.match(html,/if \(p === "dispatch"\)/);
-  assert.match(html,/var TABS = \["today", "learn", "bible", "history"\]/);
+  assert.match(html,/var TABS = \["today", "dispatch", "learn", "bible", "history"\]/);
+  assert.match(html,/id="tabDispatch"/);
   assert.match(source('sw.js'),/var CORE = \[[^\]]*"dispatch\.js"/);
   assert.ok(!source('dispatch.js').includes('.innerHTML'));
 });
