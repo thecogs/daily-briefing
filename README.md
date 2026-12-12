@@ -60,7 +60,7 @@ Learn is a set of short courses. Each course is units of four 5-minute lessons a
 
 **Daily 5K** appears above the checklist on Cardio days. Enter one distance for today in kilometres and optionally a time (mm:ss or h:mm:ss) to see pace. Check the Cardio option to log a Run and the habit together. The seven rings show distance toward 5 km, with a check at or above 5 km. Removing a distance leaves the habit alone. A plain Run check never implies a distance.
 
-**History** opens to Week. Month lets you pick a date to see completed and outstanding habits. Trends shows four seven-day periods ending today, with the recorded days for each habit. Days without a record are gaps. Week lists every past day with the habits and lessons completed, counted against that day's list (tasks since removed still show, by name).
+**History** opens to Week. Runs shows 28 days of measured distances, days at or above 5 km and the fastest timed run of exactly 5 km in that period. Average pace divides all timed seconds by all timed kilometres. Month lets you pick a date to see completed and outstanding habits. Trends shows four seven-day periods ending today, with the recorded days for each habit. Days without a record are gaps. Week lists every past day with the habits and lessons completed, counted against that day's list (tasks since removed still show, by name).
 
 The interface follows the system light or dark theme, with an Auto / Light / Dark switch, and respects the reduced-motion, reduced-transparency and increased-contrast settings.
 

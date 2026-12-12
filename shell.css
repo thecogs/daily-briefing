@@ -1811,3 +1811,9 @@ body:has(.practice-sheet[open]) {overflow:hidden}
 @media(prefers-reduced-motion:no-preference) {
   #runForm:not([hidden]) {animation:brief-rise .16s var(--ease-out)}
 }
+.run-day:last-child .run-mark {outline:2px solid var(--accent);outline-offset:2px}
+.run-actions [data-run-cancel] {color:var(--ink);background:var(--folio-quiet)}
+.run-strip:has(#runForm:not([hidden])) .run-week {grid-column:2/-1}
+@media(max-width:54rem) {
+  .run-strip:has(#runForm:not([hidden])) :is(.run-heading,.run-week) {grid-column:1/-1}
+}

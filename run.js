@@ -23,7 +23,75 @@
   const distance = m => (m/1000).toLocaleString(undefined,{maximumFractionDigits:3})+" km";
   const pace = run => run.seconds ? clock(Math.max(1,Math.round(run.seconds*1000/run.meters)))+" /km" : "";
   const summary = run => [distance(run.meters),run.seconds && clock(run.seconds),pace(run)].filter(Boolean).join("  ·  ");
-  if (typeof module !== "undefined") module.exports = {read,parse,clock,pace,summary};
+  // Roll up only measured distances. An old Run check carries no timing or distance.
+  function measure(days) {
+    let runs=0, meters=0, timedMeters=0, seconds=0, goals=0, best=0;
+    for (const day of days) {
+      const entry=read(day?._run);
+      if (!entry) continue;
+      runs++;
+      meters+=entry.meters;
+      if (entry.meters>=5000) goals++;
+      if (entry.seconds) {
+        timedMeters+=entry.meters;
+        seconds+=entry.seconds;
+        if (entry.meters===5000 && (!best || best>entry.seconds)) best=entry.seconds;
+      }
+    }
+    return {runs,meters,goals,best,pace:timedMeters ? pace({seconds,meters:timedMeters}) : ""};
+  }
+  function history(panel,store,today,shift) {
+    const add=(parent,tag,cls,text)=>{
+      const el=document.createElement(tag);
+      el.className=cls;
+      el.textContent=text;
+      parent.append(el);
+      return el;
+    };
+    const dates=Array.from({length:28},(_,i)=>shift(today,i-27));
+    const range=keys=>measure(keys.map(k=>store[k]));
+    const short=k=>new Date(k+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"});
+    const all=range(dates);
+    const head=add(panel,"div","week-title","");
+    add(head,"strong","","Running");
+    add(head,"span","",short(dates[0])+" – "+short(today));
+    if (!all.runs) {
+      add(panel,"p","bh-note","No distances logged in the last 28 days. Record a run on a Cardio day to see distance, pace and days at 5 km here.");
+      const back=add(panel,"a","run-back","Open Today");
+      back.href="#";
+      return;
+    }
+    const stats=add(panel,"dl","run-stats","");
+    for(const [term,value] of [["In 28 days",distance(all.meters)],["Days at 5 km or more",String(all.goals)],["Timed pace",all.pace||"—"],["Fastest exact 5K",all.best?clock(all.best):"—"]]){
+      const block=add(stats,"div","","");
+      add(block,"dt","",term);add(block,"dd","",value);
+    }
+    const weeks=Array.from({length:4},(_,i)=>dates.slice(i*7,i*7+7));
+    const totals=weeks.map(week=>range(week).meters);
+    const chart=add(panel,"div","run-chart","");
+    weeks.forEach((week,i)=>{
+      const row=add(chart,"div","run-week-row","");
+      add(row,"span","",short(week[0])+" – "+short(week[6]));
+      const track=add(row,"div","run-track","");
+      track.setAttribute("aria-hidden","true");
+      add(track,"div","","").style.width=(100*totals[i]/Math.max(...totals))+"%";
+      add(row,"strong","",totals[i] ? distance(totals[i]) : "—");
+    });
+    add(panel,"p","bh-note","Pace uses total time divided by distance for timed runs only. A dash means there’s no measurement.");
+    const table=add(panel,"table","run-table","");
+    add(table,"caption","","Measured runs in the last 28 days");
+    const headings=table.createTHead().insertRow();
+    for(const title of ["Date","Distance","Time","Pace"]) add(headings,"th","",title).scope="col";
+    const body=table.createTBody();
+    for (const key of dates.reverse()) {
+      const run=read(store[key]?._run);
+      if (!run) continue;
+      const row=body.insertRow();
+      add(row,"th","",short(key)).scope="row";
+      for(const value of [distance(run.meters),run.seconds ? clock(run.seconds) : "—",pace(run)||"—"]) add(row,"td","",value);
+    }
+  }
+  if (typeof module !== "undefined") module.exports = {read,parse,clock,pace,summary,measure};
   if (!root) return;
   let host;
   function init(opts) {
@@ -62,7 +130,8 @@
         item.prepend(mark);days.append(item);
       }
       strip.querySelector("#runSummary").textContent=run ? summary(run) : count ? count+" of the last 7 days at 5 km or more" : "Log today’s distance, however far you went.";
-      open.textContent = !form.hidden ? "Close" : run ? "Edit run" : "Log run";
+      open.hidden=!form.hidden;
+      open.textContent = run ? "Edit run" : "Log run";
       open.setAttribute("aria-expanded",String(!form.hidden));
     };
     function close() {
@@ -75,7 +144,7 @@
       confirming=false;
       remove.textContent="Remove entry";
       const value=parse(km.value,duration.value);
-      message.textContent=value ? summary(value) : "Enter a distance in km and, if timed, minutes and seconds.";
+      message.textContent=value ? [(value.meters/1609.344).toLocaleString(undefined,{maximumFractionDigits:2})+" mi",pace(value)].filter(Boolean).join(" · ") : "Enter a distance in km and, if timed, minutes and seconds.";
     }
     open.onclick=()=>{
       if (!form.hidden) { close();return; }
@@ -98,7 +167,7 @@
     function commit(value) {
       opts.roll();
       if (openedDay!==opts.day() || !opts.enabled() || JSON.stringify(current())!==JSON.stringify(original)) {
-        message.textContent="The day or entry changed. Close and reopen the log before editing.";
+        message.textContent="The day or entry changed. Cancel and reopen the log before editing.";
         return;
       }
       if (!opts.save(value, !!value && cardio.checked && !cardio.parentElement.hidden)) {
@@ -124,5 +193,5 @@
     host={refresh,busy:()=>!form.hidden};
     refresh();
   }
-  root.BriefRun={init,read,summary,refresh:()=>host?.refresh(),busy:()=>host?.busy()};
+  root.BriefRun={init,read,summary,history,refresh:()=>host?.refresh(),busy:()=>host?.busy()};
 })(typeof window!=="undefined" ? window : null);

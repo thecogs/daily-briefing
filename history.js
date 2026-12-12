@@ -278,20 +278,23 @@
     const control = [...panel.querySelectorAll(".bh-controls button")].indexOf(active);
     if (!picker.childElementCount) {
       for (const name of ["Week", "Month", "Trends"]) button(picker, name, name);
+      if (window.BriefRun?.history) button(picker,"Running history","Runs");
     }
     const draw = () => {
       for (const b of picker.children) {
         b.setAttribute("aria-pressed", String(b.textContent === mode));
         b.onclick = () => { mode = b.textContent; draw(); };
       }
+      header.parentElement.dataset.period=mode;
       week.hidden = mode !== "Week";
       panel.hidden = mode === "Week";
       panel.replaceChildren();
-      list.hidden = mode === "Trends";
+      list.hidden = mode === "Trends" || mode === "Runs";
       list.querySelector(".bh-empty")?.remove();
       list.querySelector(".bh-open-list")?.remove();
       for (const entry of list.children) entry.hidden = mode === "Month" && entry.id !== "entry-" + selected;
       if (mode === "Trends") trends(panel, data, today);
+      if (mode === "Runs") window.BriefRun.history(panel,data.store,today,shift);
       if (mode !== "Month") return;
       calendar(panel, data, today, selected, (target, navIndex) => {
         selected = target > today ? today : target;

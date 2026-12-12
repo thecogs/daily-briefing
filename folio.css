@@ -323,7 +323,7 @@ body:not([data-tab="today"]) .folio-bar::before { box-shadow:0 1px var(--hairlin
 .week-ring svg {stroke-width:3.2;}
 .week-day:disabled {cursor:default;color:var(--ink-soft);opacity:.75}
 .week-day:disabled .week-ring {color:var(--ink-soft);font-weight:450}
-.week-day:disabled svg {stroke-dasharray:4 3;}
+.week-day:disabled svg {opacity:.7}
 .page .hist-day {background:none;border-radius:0;border:0;box-shadow:none;border-top:1px solid var(--hairline);padding:1.2rem .25rem;margin:0;}
 .page .hist-day-head {flex-wrap:wrap;align-items:baseline;gap:.45rem;}
 .page .hist-day-date {font:600 1.3rem/1.15 var(--display);letter-spacing:-.02em;}
