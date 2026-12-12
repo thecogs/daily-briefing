@@ -3,7 +3,7 @@
 [![Live](https://img.shields.io/badge/live-thecogs.github.io%2Fdaily--briefing-2ea44f)](https://thecogs.github.io/daily-briefing/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A personal daily-routine dashboard and learning center: a static site, no build step. Sign in with Google to sync your habits, streak, and history across every device.
+Plan your day, read the morning Dispatch and keep up with habits and lessons. Sign in with Google to sync across devices. The site is static and requires no build step.
 
 **Live:** https://thecogs.github.io/daily-briefing/
 
@@ -20,6 +20,10 @@ A personal daily-routine dashboard and learning center: a static site, no build 
 - [Content sources and licensing](#content-sources-and-licensing)
 
 ## What it does
+
+**My day** collects one-off tasks. Choose up to three priorities, change a due date, move a task to tomorrow or mark it done. Unfinished tasks stay visible. One-off tasks do not affect a habit streak.
+
+**The Dispatch** opens the latest private edition in the app. Read by section, follow sources, take the quiz and turn a story or run into a task. The [archive](https://thecogs.github.io/daily-briefing/#dispatch/archive) supports date lookup, search across loaded editions and local JSON preview. If an edition is late, the previous issue is labeled with its date. A separate [delivery guide](docs/DISPATCH.md) covers the personal Drive archive and Supabase receiver.
 
 Four tabs: **Today**, **Learn**, **Bible** and **History**, all in one page: lessons, the Bible reader, the word deck and the crossword open inside it, and the browser's Back button and deep links (`#learn/…`, `#bible/…`, `#deck`, `#story`, `#history`) work throughout. It installs as an app (see [Offline and installing](#offline-and-installing)) and opens offline once it has been visited.
 
@@ -88,6 +92,8 @@ This was originally built as a Claude Artifact, which sandboxes the page and blo
 The crossword is the one embed that works. Dictionary.com's own page refuses framing (`X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`), but the puzzle on it is an iframe from its puzzle partner Arkadium (`dictionary.arkadiumarena.com/arenaapi/game/stans-daily-crossword/html5`), which is served with `Content-Security-Policy: frame-ancestors *` and `X-Frame-Options: ALLOWALL`. The tile frames that player directly, only when you press Play (it opens with a video ad). The New York Times (`X-Frame-Options: DENY`, and the full daily puzzle needs a subscription) and Apple News (`X-Frame-Options: DENY`, and its puzzles exist only inside the Apple News app, with no web player) can't be embedded.
 
 ## Data and storage
+
+**One-off tasks** sync under the per-account `agenda` key in AppState. They use Eastern dates, as do Dispatch editions. Habit history follows the device clock. The private `dispatch_editions` table holds one structured issue per owner and date. The app fetches editions after sign-in and keeps them in memory. Original files stay in Google Drive. Opening an original passes the signed-in account as a hint to Google. The app has no Drive read or write permission.
 
 Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). Learning progress rides in the same `tasks` column under keys that start with `_` (`_learn` for finished lessons and scores, `_review` for cleared review questions, `_story` for the day's French story quiz), so it needed no schema change. `localStorage` holds each account's copy on the device (see [Authentication and sync](#authentication-and-sync)); it is what the app opens from offline, and the source for the one-time import into Supabase on an account's first sign-in.
 

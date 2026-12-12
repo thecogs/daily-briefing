@@ -1306,6 +1306,122 @@
 
   // ======================================================================================= AppState
   // env: { storage, win }
+  // One-off plans live across dates. A change to a single item never overwrites
+  // edits to other items. Order-independent ties make replays converge.
+  var Agenda = (function () {
+    var upper = Math.pow(2, 51);
+    var idRE = /^(?:p-[a-f0-9]{24}|d-\d{8}-[a-z0-9-]{1,52})$/;
+    function dateOK(d) {
+      if (typeof d !== "string" || !/^\d{4}-\d\d-\d\d$/.test(d)) return false;
+      var n = Date.parse(d + "T12:00:00Z");
+      return isFinite(n) && new Date(n).toISOString().slice(0, 10) === d;
+    }
+    function eastern(at) {
+      var m = {};
+      new Intl.DateTimeFormat("en-US", { timeZone:"America/New_York", year:"numeric", month:"2-digit", day:"2-digit" })
+        .formatToParts(new Date(at === undefined ? Date.now() : at)).forEach(function (p) { m[p.type] = p.value; });
+      return m.year + "-" + m.month + "-" + m.day;
+    }
+    function shift(d, n) {
+      return new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+    }
+    // Each field changed by the user gets its own clock. A duplicate import
+    // starts with zero clocks, so it cannot erase an edit from another device.
+    var fields = ["title", "day", "star", "done"];
+    function valid(v) {
+      if (!isObj(v) || !Number.isSafeInteger(v.t) || v.t < 1 || v.t > upper) return null;
+      if (v.removed === true) return { removed: true, t: v.t };
+      if (!dateOK(v.day) || typeof v.title !== "string" || !v.title.trim() || v.title.length > 180) return null;
+      var row = { title: v.title.trim(), day: v.day, done: dateOK(v.done) ? v.done : "",
+        star: v.star === true, issue: dateOK(v.issue) ? v.issue : "", t: v.t };
+      // Omit zero clocks. This also accepts a row from before per-field clocks.
+      ["titleAt", "dayAt", "starAt", "doneAt", "restoredAt"].forEach(function (k) {
+        if (Number.isSafeInteger(v[k]) && v[k] > 0 && v[k] <= v.t) row[k] = v[k];
+      });
+      if (row.done && !row.doneAt) row.doneAt = v.t;
+      if (row.star && !row.starAt) row.starAt = v.t;
+      return row;
+    }
+    function combine(a,b) {
+      if (!a) return b;
+      // Deletion ends this copy's lifetime, even if a stale offline tab edits
+      // it later. Only an explicit restore after seeing the deletion starts a
+      // new lifetime. The deletion record contains neither a title nor a date.
+      var ax = a.removed ? a.t : num(a.restoredAt), bx = b.removed ? b.t : num(b.restoredAt);
+      if (ax !== bx) return ax > bx ? a : b;
+      if (a.removed || b.removed) return a.removed ? a : b;
+      var row = { t: Math.max(a.t,b.t), issue: a.issue > b.issue ? a.issue : b.issue };
+      if (ax) row.restoredAt = ax;
+      fields.forEach(function (key) {
+        var k = key + "At", at = num(a[k]), bt = num(b[k]);
+        row[key] = newest(a[key], b[key], at, bt);
+        if (at || bt) row[k] = Math.max(at,bt);
+      });
+      return row;
+    }
+    function merge(a, b) {
+      var out = {};
+      [a,b].forEach(function (src) {
+        keysOf(src).forEach(function (k) {
+          if (!idRE.test(k)) return;
+          var v = valid(src[k]);
+          if (v) out[k] = combine(out[k],v);
+        });
+      });
+      return out;
+    }
+    // Simple actions can supply an expected timestamp. A rendered task can
+    // also supply the row, catching a stale edit even if a merge left t equal.
+    function edit(src, id, patch, expected, now) {
+      if (typeof id !== "string" || !idRE.test(id) || !isObj(patch)) return null;
+      var out = merge(src), old = out[id];
+      if (isObj(expected)) {
+        if (expected.focusOverflow) expected = Object.assign({}, expected, {star: true});
+        if (!old || expected.id !== id || !same(valid(expected),old)) return null;
+        expected = expected.t;
+      }
+      if ((old ? old.t : 0) !== expected || (old && old.removed && !patch.restore)) return null;
+      var stamp = Math.max(now, expected + 1);
+      if (!Number.isSafeInteger(stamp) || stamp < 1 || stamp > upper) return null;
+      var restoring = old && old.removed;
+      var row = !old || restoring ? { issue: patch.issue } : Object.assign({},old);
+      row.t = stamp;
+      if (patch.removed === true) row.removed = true;
+      if (restoring) row.restoredAt = stamp;
+      // Undo supplies the previous completion. Choosing "Add to today" on a
+      // removed story supplies only title/day/issue, intentionally reopening it.
+      fields.forEach(function (key) {
+        if (!has(patch,key)) return;
+        if (old && !restoring && patch[key] !== old[key]) row[key + "At"] = stamp;
+        row[key] = patch[key];
+      });
+      var v = valid(row);
+      if (!v) return null;
+      out[id] = v;
+      return out;
+    }
+    function groups(src, day) {
+      var cleaned = merge(src);
+      var rows = Object.keys(cleaned).map(function (id) { return Object.assign({ id: id }, cleaned[id]); })
+        .filter(function (v) { return !v.removed; });
+      var today = rows.filter(function (v) { return !v.done && v.day <= day; });
+      // Two disconnected devices can both fill the last focus slot. In the
+      // view only, show the three most recently starred choices, deterministically.
+      var focus = today.filter(function (r) { return r.star; })
+        .sort(function (a,b) { return b.starAt-a.starAt || a.id.localeCompare(b.id); }).slice(0,3);
+      today.forEach(function (r) {
+        if (r.star && focus.indexOf(r) === -1) { r.focusOverflow = true; r.star = false; }
+      });
+      return {
+        today: today.sort(function (a,b) { return Number(b.star)-Number(a.star) || a.day.localeCompare(b.day) || a.t-b.t; }),
+        later: rows.filter(function (v) { return !v.done && v.day > day; })
+          .sort(function (a,b) { return a.day.localeCompare(b.day) || a.t-b.t; }),
+        done: rows.filter(function (v) { return v.done; }).sort(function (a,b) { return b.t-a.t; })
+      };
+    }
+    return { merge: merge, edit: edit, groups: groups, eastern: eastern, shift: shift, dateOK: dateOK };
+  })();
+
   function createAppState(env) {
     var storage = env.storage, win = env.win || {};
     var acct = null, client = null, gen = 0, inflight = [];
@@ -1558,6 +1674,8 @@
     api.registerMerge("bible", mergeBible);
     api.registerMerge("srs", mergeSrs);
     api.registerMerge("habits", mergeHabits);
+    api.registerMerge("agenda", Agenda.merge);
+    api.agenda = Agenda;
     api.cleanHabits = cleanHabits;
     api.habits = Habits;
     api._merges = { bible: mergeBible, srs: mergeSrs, habits: mergeHabits };   // for tests

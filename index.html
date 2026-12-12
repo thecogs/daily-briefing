@@ -580,6 +580,7 @@
 
   <div class="dashboard" id="view-today">
     <div class="span-4 install-note glass" id="installNote" hidden></div>
+    <section class="span-4 dp-home" id="dayDesk" aria-label="Daily plan and Dispatch" hidden></section>
     <div class="span-4 fifteen" id="fifteen"></div>
     <div class="tile span-1 stat-tile" id="tile-progress">
       <div class="tile-label">Today</div>
@@ -627,6 +628,7 @@
 
   <div id="view-deck" class="deck-view" style="display:none;"></div>
 
+  <div id="view-dispatch" class="dp-reader" style="display:none;"></div>
   <div id="view-story" class="story-view" style="display:none;"></div>
 
   <div id="view-history" class="history-view" style="display:none;">
@@ -643,6 +645,7 @@
 <script defer src="bible.js"></script>
 <script defer src="mass.js"></script>
 <script defer src="deck.js"></script>
+<script defer src="dispatch.js"></script>
 <script>
 (function () {
   var IDX_KEY = "morning-ledger-idx-v7";
@@ -850,6 +853,7 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
+    "[data-dp-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
@@ -859,7 +863,7 @@
     '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button",   // word deck
     ".hb-dialog [data-hb]", ".hb-in-label", ".hb-in-emoji", ".hb-add button", "[data-hb-undo]"                 // the daily list
   ].join(",");
-  var WRITE_FORMS = ".ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add";
+  var WRITE_FORMS = ".ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
   var readOnly = false;
   (function () {
     var s = document.createElement("style");
@@ -976,7 +980,8 @@
 
   document.getElementById("googleSignInBtn").addEventListener("click", function () {
     if (!supa) return;
-    supa.auth.signInWithOAuth({ provider: "google", options: { redirectTo: CANONICAL_URL } });
+    // The browser may be signed in to a different Google account than the one used for the archive.
+    supa.auth.signInWithOAuth({ provider: "google", options: { redirectTo: CANONICAL_URL, queryParams: { prompt: "select_account" } } });
   });
   document.getElementById("signOutBtn").addEventListener("click", function () {
     if (!supa) return;
@@ -1064,6 +1069,7 @@
   function onAuth(event, session) {
     if (!session) {
       if (event === "SIGNED_OUT") {
+        if (window.DispatchDesk && DispatchDesk.clear) DispatchDesk.clear();
         authGen++;
         clearTimeout(bootTimer);
         currentUser = null;
@@ -1079,7 +1085,10 @@
       return;
     }
     // A different account than the one this page was started for: start over cleanly as that account.
-    if (booted && bootedAs && bootedAs !== session.user.id) { location.reload(); return; }
+    if (booted && bootedAs && bootedAs !== session.user.id) {
+      if (window.DispatchDesk && DispatchDesk.clear) DispatchDesk.clear();
+      location.reload(); return;
+    }
     var changed = !currentUser || currentUser.id !== session.user.id;
     currentUser = session.user;
     if (changed) {
@@ -1087,7 +1096,13 @@
       bootedAs = session.user.id;
       attachAccount(supa, session.user.id);
     }
-    if (booted) { if (changed) syncNow(true); return; }
+    if (booted) {
+      if (changed) {
+        syncNow(true);
+        whenModules(function () { if (window.DispatchDesk && DispatchDesk.refresh) DispatchDesk.refresh(); });
+      }
+      return;
+    }
     // Wait for the server copy, but only a few seconds: on a slow connection the app opens from this
     // device's copy and the server's changes are merged in when they arrive. Either way only if nobody signed
     // out in the meantime.
@@ -2538,7 +2553,7 @@
     document.getElementById("doneCount").textContent = done;
     document.getElementById("totalCount").textContent = c.total;
     document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - (c.total ? done / c.total : 0))).toFixed(2);
-    document.getElementById("navSub").textContent = c.total ? done + " of " + c.total + " priorities handled" : "Nothing on today’s list";
+    document.getElementById("navSub").textContent = c.total ? done + " of " + c.total + " habits complete" : "Nothing on today’s list";
     var allDone = c.total > 0 && done === c.total;
     document.getElementById("tile-progress").classList.toggle("all-done", allDone);
     if (allDone && wasAllDone === false) buzz([20, 80, 30]);   // same frame the ring turns green
@@ -2676,6 +2691,7 @@
   var views = {
     today: document.getElementById("view-today"), learn: document.getElementById("view-learn"),
     bible: document.getElementById("view-bible"), history: document.getElementById("view-history"),
+    dispatch: document.getElementById("view-dispatch"),
     deck: document.getElementById("view-deck"), story: document.getElementById("view-story")
   };
   var tabBtns = { today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
@@ -2685,6 +2701,7 @@
     var p = parts[0];
     if (p === "learn" || p === "bible" || p === "history") return { view: p, tab: p };
     if (p === "deck") return { view: "deck", tab: "today" };
+    if (p === "dispatch") return { view: "dispatch", tab: "today" };
     if (p === "story") return { view: "story", tab: "today" };
     return { view: "today", tab: "today" };
   }
@@ -2732,13 +2749,16 @@
         if (on) tabBtns[t].setAttribute("aria-current", "page"); else tabBtns[t].removeAttribute("aria-current");
       });
       tabbar.style.setProperty("--i", TABS.indexOf(r.tab));
-      document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" ? r.view : r.tab);
+      document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" || r.view === "dispatch" ? r.view : r.tab);
       if (r.view === "history") renderHistoryTab();
       if (prevView !== null) window.scrollTo(0, 0);
       if (r.view === "today" || r.view === "history") enterView(views[r.view]);
     }
     if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
     if ((entered || force) && r.view === "story") showStory();
+    if (r.view === "dispatch" || prevView === "dispatch") {
+      callModule(window.DispatchDesk, "show", [r.view === "dispatch" ? (parts[1] || "") : null]);
+    }
     if (window.Learn) Learn.show(r.view === "learn" ? parts.slice(1) : null);
     if (r.view === "bible") callModule(window.Bible, "show", [parts.slice(1)]);
     else if (prevView === "bible") callModule(window.Bible, "show", [null]);
@@ -2982,6 +3002,14 @@
   reconcileToday();
 
   whenModules(function () {
+    if (window.DispatchDesk) {
+      callModule(window.DispatchDesk, "init", [{
+        home: document.getElementById("dayDesk"), reader: views.dispatch,
+        state: window.AppState, account: bootedAs, today: goToday,
+        driveAccount: function () { return currentUser && currentUser.id === bootedAs ? currentUser.email : ""; },
+        client: function () { return currentUser && currentUser.id === bootedAs ? supa : null; }
+      }]);
+    } else views.dispatch.innerHTML = moduleMissing("The Dispatch");
     if (window.Bible) {
       callModule(window.Bible, "init", [{ view: views.bible, today: function () { ensureToday(); return key; }, setTaskDone: setTaskDone }]);
       var bibleSlot = document.getElementById("tile-bible");
