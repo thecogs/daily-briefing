@@ -1047,7 +1047,7 @@
       readingWatch?.disconnect();
       readerNav(model.dateOK(selection) ? selection : day);
       const panel=$("div","dp-paper dp-archive"), notice=$("p","dp-summary",message);
-      const title=$("h2","page-title",selection ? "Edition unavailable" : "The Dispatch");
+      const title=$("h2","page-title",selection==="preview" ? "Dispatch preview" : selection ? "Edition unavailable" : "The Dispatch");
       panel.append(title,notice); reader.append(panel); focusHeading(title);
       if (retry && !selection) {
         const shelf=$("section","dp-reading");
