@@ -16,7 +16,7 @@
  */
 "use strict";
 
-var VERSION = "2026-12-12.edition-7";
+var VERSION = "2026-12-12.edition-8";
 var BIBLE_VERSION = "1";
 // Cache names carry this app's scope, so clean-up can never touch another app's caches on the same origin
 // (GitHub Pages serves several project sites from one origin).
@@ -36,12 +36,44 @@ var CORE = [
 // time the app fetches it.
 var OPTIONAL = [
   "study-lamp.jpg", "harbor-day.jpg", "harbor-night.jpg", "walnut.jpg",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
-  "courses/index.json", "data/verses.json", "data/french-stories.json", "data/poems.json", "data/facts.json"
+  "icons/almanac.svg", "icons/almanac-192.png", "icons/almanac-512.png", "icons/almanac-touch.png",
+  "data/verses.json", "data/french-stories.json", "data/poems.json", "data/facts.json"
 ];
 
 function scoped(path) { return new URL(path, self.registration.scope).href; }
 function fresh(path) { return new Request(scoped(path), { cache: "reload" }); }
+
+// Download the index, the first book and Psalms once. Warm the Mass calendar
+// and only the books referenced by today's mapped readings, best effort.
+// The keys here are local content files. No profile or reading history enters a URL.
+async function prepareReadings(shell) {
+  const date=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"})
+    .formatToParts(new Date()).reduce((p,x)=>{p[x.type]=x.value;return p;},{});
+  const key=date.year+"-"+date.month+"-"+date.day;
+  const books=new Set(["index","genesis","psalms"]);
+  const calendar="data/mass/"+date.year+".json";
+  try {
+    const response=await fetch(fresh(calendar));
+    if (cacheable(response)) {
+      await shell.put(scoped(calendar),response.clone());
+      const item=(await response.json())[key];
+      const collect=group=>{
+        for (const reading of group?.readings||[]) {
+          for (const range of reading.dr||[]) {
+            if (/^[a-z0-9-]+$/.test(range.book)) books.add(range.book);
+          }
+        }
+      };
+      collect(item);
+      for(const group of item?.masses||[]) collect(group);
+    }
+  } catch (_) { /* The reader can fetch the calendar again online. */ }
+  const cache=await caches.open(BIBLE_CACHE);
+  await Promise.all([...books].map(async id=>{
+    const url="data/bible/"+id+".json";
+    if (!(await cache.match(scoped(url)))) await cache.add(fresh(url)).catch(()=>{});
+  }));
+}
 
 self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(SHELL_CACHE).then(function (cache) {
@@ -50,14 +82,18 @@ self.addEventListener("install", function (event) {
       var optional = OPTIONAL.map(function (p) { return cache.add(fresh(p)).catch(function () {}); });
       // Courses listed in courses/index.json, so Learn works offline from the first visit.
       var courses = fetch(fresh("courses/index.json"))
-        .then(function (r) { return r.ok ? r.json() : { courses: [] }; })
+        .then(async function (r) {
+          if (!cacheable(r)) return { courses: [] };
+          await cache.put(scoped("courses/index.json"),r.clone()).catch(function () {});
+          return r.json();
+        })
         .then(function (idx) {
           var ids = idx && Array.isArray(idx.courses) ? idx.courses : [];
           return Promise.all(ids.filter(function (id) { return /^[a-z0-9-]+$/.test(id); }).map(function (id) {
             return cache.add(fresh("courses/" + id + ".json")).catch(function () {});
           }));
         }).catch(function () {});
-      return Promise.all(optional.concat([courses]));
+      return Promise.all(optional.concat([courses,prepareReadings(cache).catch(function () {})]));
     });
   }).then(function () {
     return self.skipWaiting();
@@ -90,7 +126,8 @@ function cacheable(response) { return response && response.ok && response.status
 // and a cached copy exists; the network answer still refreshes the cache when it lands).
 function networkFirst(event, cacheKey) {
   var request = event.request;
-  return caches.open(SHELL_CACHE).then(function (cache) {
+  return caches.open(SHELL_CACHE).catch(function () { return null; }).then(function (cache) {
+    if (!cache) return fetch(request);
     var network = fetch(request).then(function (response) {
       if (cacheable(response)) {
         var copy = response.clone();
@@ -101,7 +138,7 @@ function networkFirst(event, cacheKey) {
     var cached = function () {
       return cache.match(cacheKey || request, { ignoreSearch: !!cacheKey }).then(function (hit) {
         return hit || (request.mode === "navigate" ? cache.match(scoped("./")).then(function (h) { return h || cache.match(scoped("index.html")); }) : undefined);
-      });
+      }).catch(function () { return undefined; });
     };
     return new Promise(function (resolve, reject) {
       var settled = false;
@@ -128,8 +165,9 @@ function networkFirst(event, cacheKey) {
 
 function cacheFirst(event) {
   var request = event.request;
-  return caches.open(BIBLE_CACHE).then(function (cache) {
-    return cache.match(request, { ignoreSearch: true }).then(function (hit) {
+  return caches.open(BIBLE_CACHE).catch(function () { return null; }).then(function (cache) {
+    if (!cache) return fetch(request);
+    return cache.match(request, { ignoreSearch: true }).catch(function () { return null; }).then(function (hit) {
       if (hit) return hit;
       return fetch(request).then(function (response) {
         if (cacheable(response)) {
@@ -158,4 +196,25 @@ self.addEventListener("fetch", function (event) {
   // Pages are stored under the scope URL so any deep link (#learn/..., #bible/...) opens offline.
   if (request.mode === "navigate") { event.respondWith(networkFirst(event, scoped(path === "" || path === "index.html" ? "./" : path))); return; }
   event.respondWith(networkFirst(event));
+});
+
+// Count the current release's public content only. An interrupted course
+// download should never make the account menu promise a full library.
+async function inventory(name,path,field,folder) {
+  const cache=await caches.open(name);
+  const index=await cache.match(scoped(path));
+  if (!index) return null;
+  const entries=(await index.json())[field];
+  if (!Array.isArray(entries)) return null;
+  const ids=entries.map(e=>field==="books" ? e?.id : e).filter(id=>typeof id==="string" && /^[a-z0-9-]+$/.test(id));
+  if (!ids.length) return null;
+  const saved=new Set((await cache.keys()).map(r=>r.url));
+  return [ids.filter(id=>saved.has(scoped(folder+id+".json"))).length,ids.length];
+}
+self.addEventListener("message", function (event) {
+  if (event.data!=="offline-library" || !event.ports[0]) return;
+  event.waitUntil(Promise.all([
+    inventory(SHELL_CACHE,"courses/index.json","courses","courses/"),
+    inventory(BIBLE_CACHE,"data/bible/index.json","books","data/bible/")
+  ]).then(counts=>event.ports[0].postMessage(counts)).catch(()=>event.ports[0].postMessage(null)));
 });

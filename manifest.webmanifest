@@ -7,13 +7,18 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f6efde",
-  "theme_color": "#f6efde",
+  "background_color": "#f4f5f2",
+  "theme_color": "#f4f5f2",
   "lang": "en",
   "categories": ["education", "lifestyle", "productivity"],
+  "shortcuts": [
+    { "name": "The Dispatch", "url": "./#dispatch" },
+    { "name": "Study session", "url": "./#learn/study" },
+    { "name": "French word deck", "url": "./#deck" },
+    { "name": "Bible", "url": "./#bible" }
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/almanac-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/almanac-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

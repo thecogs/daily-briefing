@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Daily Briefing</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#FCEBCB"/><stop offset=".56" stop-color="#F4BE7C"/><stop offset="1" stop-color="#D8875F"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".25" y2="1">
+      <stop stop-color="#30756D"/><stop offset="1" stop-color="#0A3039"/>
+    </linearGradient>
+    <path id="pine" d="M0 0l-9 29 5-2-10 23 6-1-11 26h38L8 49l6 1L4 27l5 2Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h512v512H0z"/>
+  <circle fill="#FFF9DF" cx="153" cy="140" r="80"/>
+  <path fill="#DC9167" d="M0 184l51-24 23 7 45-39 121 99 57-41 56 22 159-72v190H0Z"/>
+  <path fill="#64867C" d="M0 197l71 15 49-28 80 53 171-150 64 61 22-7 55 37v185H0Z"/>
+  <path fill="#FFF0CF" d="M287 161l84-74 64 61-31-11 12 24-40-32-24 30 4-26z"/>
+  <path fill="#345F60" d="M512 155l-39 37-32-11-66 64-38-5-55 39H0v-46l64-10 11-17 80 48 84 20 54-27 77-71 27 12 115-75Z"/>
+  <path fill="url(#water)" d="M0 239h512v273H0z"/>
+  <g fill="#143F43">
+    <path d="M0 168l63 45 35 39 75 33L0 295zm512 1-47 28-51 43-86 26 184 17z"/>
+    <use href="#pine" x="32" y="91" transform="scale(1.5)"/><use href="#pine" x="77" y="177"/>
+    <use href="#pine" x="103" y="225" transform="scale(.9)"/>
+    <use href="#pine" x="479" y="141"/><use href="#pine" x="446" y="157"/>
+  </g>
+  <path d="M254 311l-1-181h7v181z" fill="#143F43"/>
+  <path fill="#FAC177" d="M270 161Q327 204 357 310H270Z"/>
+  <path fill="#FFF4D9" d="M255 135L153 310h102Q231 240 255 135Z"/>
+  <path fill="#FFF4D9" d="M131 328h246l-39 38H168Z"/>
+  <path fill="#7AB7A2" d="M86 386l310-8-58 14-130 5zm143 35 132-13-24 10-84 11zM0 329l110 9-110 6zm512 16-110-8 110-6z"/>
+  <path fill="#FCCA88" d="M176 385l176-5-60 9-78 4zm68 22 77-5-49 11z"/>
+</svg>

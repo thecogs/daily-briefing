@@ -1890,3 +1890,9 @@ body:has(.practice-sheet[open]) {overflow:hidden}
   [data-design="almanac"] #pageRoot .front:has(.dp-overview,.dp-editor) :is(.dp-cover,#fifteen) {align-self:start}
 }
 .dp-week-entry[data-empty] .dp-scheduled {font-weight:430;color:var(--ink-soft)}
+
+#pageRoot #accountMenu .account-panel {max-height:calc(100dvh - 8rem);overflow:auto;overscroll-behavior:contain}
+#pageRoot .account-panel button {min-height:44px}
+.offline-library {font:540 .95rem/1.45 var(--font-ui);padding:.8rem;border-radius:.9rem;background:var(--inner);color:var(--ink)}
+.offline-library p {white-space:pre-line;margin:.35rem 0;font-size:.9rem;font-variant-numeric:tabular-nums}
+.offline-library small {color:var(--ink-soft);font:450 .84rem/1.45 var(--font-ui)}
