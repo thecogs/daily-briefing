@@ -480,7 +480,7 @@
   // Reads text aloud; pressing the same button again stops it. An array is read as one utterance per
   // part (long passages in one utterance can be cut off), and onPart(k) reports which part is playing
   // (-1 when it stops).
-  function sayText(text, lang, btn, onPart) {
+  function sayText(text, lang, btn, onPart, speed) {
     var ss = window.speechSynthesis;
     if (!ss) return;
     if (speaking && speaking.btn === btn) { stopSpeech(); return; }
@@ -500,7 +500,7 @@
       parts.forEach(function (t, k) {
         var u = new SpeechSynthesisUtterance(t);
         u.lang = lang;
-        u.rate = 0.92;
+        u.rate = [0.75, 0.92, 1].includes(speed) ? speed : 0.92;
         if (v) u.voice = v;
         u.onstart = function () { if (speaking === token && onPart) onPart(k); };
         u.onerror = finish;
@@ -1301,6 +1301,69 @@
     filter();
   }
 
+  // A short, tab-local queue. Session membership never implies a completion.
+  // Keep the chosen list stable as lessons finish, including after Back.
+  let study = null;
+  function studyPage(host) {
+    const p=progress(), rec=recent();
+    const states=courses.map(c=>({c, ...courseState(c,p,rec)}))
+      .filter(x=>x.next)
+      .sort((a,b)=>b.touched-a.touched);
+    function choose(minutes, subject) {
+      let available=minutes;
+      const lessons=[];
+      for (const x of states) {
+        if (subject && subject!==x.c.id) continue;
+        const queue=subject ? x.c.lessons.filter(l=>!p.lessons[x.c.id+"/"+l.id]) : [x.next];
+        for (const l of queue) {
+          if (l.minutes>available) break;
+          lessons.push(l);
+          available-=l.minutes;
+        }
+      }
+      study={minutes,subject,lessons};
+    }
+    if (!study) choose(15,"");
+    host.innerHTML=crumb("#learn","Learn")+'<div class="ln-page narrow study-page">'+
+      '<header><h2 class="page-title" tabindex="-1" data-focus>Study session</h2>'+
+      '<p class="ln-sub">Choose a subject or mix the next unfinished lesson from each course. Recently opened courses come first.</p></header>'+
+      '<div class="study-pickers"><div role="group" aria-label="Time available">'+
+      [5,10,15,30].map(n=>'<button type="button" data-budget="'+n+'">'+n+' min</button>').join("")+
+      '</div><select aria-label="Study subject"><option value="">Mix subjects</option>'+
+      courses.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.title)+'</option>').join("")+'</select></div>'+
+      '<div role="status" class="study-count"></div><div class="study-queue"></div>'+
+      '<div class="study-footer"><button type="button" class="ln-btn">Build a new session</button><span>Saved lessons sync. This list stays in this tab.</span></div></div>';
+    const subject=host.querySelector(".study-pickers select");
+    const buttons=host.querySelectorAll("[data-budget]");
+    const queue=host.querySelector(".study-queue");
+    const count=host.querySelector(".study-count");
+    function draw() {
+      subject.value=study.subject;
+      buttons.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.budget===study.minutes)));
+      const done=l=>!!p.lessons[l.course.id+"/"+l.id];
+      const total=study.lessons.reduce((n,l)=>n+l.minutes,0);
+      const remaining=study.lessons.filter(l=>!done(l));
+      count.textContent=total ? (remaining.length ? (study.lessons.length-remaining.length)+" of "+study.lessons.length+" finished" : "Session complete")+
+        " · "+total+" min planned" : "";
+      queue.innerHTML=study.lessons.map(l=>
+        '<a class="study-entry" href="'+lessonHref(l)+'"'+subjAttr(l.course)+'>'+cover(l.course)+
+        '<span><small>'+esc(l.course.title)+'</small><strong>'+fmt(l.title)+'</strong><span>'+
+        (done(l)?"✓ Finished · ":"")+l.minutes+' min</span></span>'+ICON.next+'</a>').join("");
+      if (!total) {
+        const options=states.filter(x=>!study.subject || study.subject===x.c.id);
+        const shortest=options.sort((a,b)=>a.next.minutes-b.next.minutes)[0]?.next;
+        queue.innerHTML='<div class="ln-empty glass">'+(shortest ?
+          'The next lesson needs '+shortest.minutes+' minutes. Try a longer session or <a href="#deck">review French words</a>.' :
+          'No unfinished lessons here. <a href="#learn">Browse the library</a>.')+'</div>';
+      }
+    }
+    const reset=minutes=>{choose(minutes,subject.value);draw();};
+    buttons.forEach(b=>b.onclick=()=>reset(+b.dataset.budget));
+    subject.onchange=()=>reset(study.minutes);
+    host.querySelector(".study-footer button").onclick=()=>reset(study.minutes);
+    draw();
+  }
+
   function homeHTML() {
     const p = progress(), rec = recent();
     const done = Object.keys(p.lessons).length, streak = learningStreak(p), pool = reviewPool(p).length;
@@ -1315,9 +1378,9 @@
     });
     let html = '<div class="ln-page ln-library"><header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>'+
       '<div class="cb-search"><input type="search" maxlength="80" placeholder="Search lessons…" aria-label="Search lessons"><div class="cb-results" hidden aria-live="polite"></div></div></header>' +
-      '<div class="cb-stats"><span><strong>'+done+'</strong> '+(done === 1 ? "lesson" : "lessons")+' finished</span>' +
+      '<div class="cb-stats">'+(done || p.answered ? '<span><strong>'+done+'</strong> '+(done === 1 ? "lesson" : "lessons")+' finished</span>' +
       '<span><strong>'+streak+'</strong> day streak</span><span>'+
-      (p.answered ? '<strong>'+Math.round(p.correct/p.answered*100)+'%</strong> accuracy' : '<strong>0</strong> quizzes taken')+'</span>'+
+      (p.answered ? '<strong>'+Math.round(p.correct/p.answered*100)+'%</strong> accuracy' : '<strong>0</strong> quizzes taken')+'</span>' : '')+'<a href="#learn/study" class="study-link">'+(study ? 'My study session' : 'Plan a study session')+'</a>'+
       '<button type="button" data-shelf>All courses ↓</button></div>';
 
     // Prefer the unfinished lesson the reader actually opened in this tab.
@@ -1415,6 +1478,7 @@
     var p = progress(), e = p.lessons[c.id + "/" + l.id], anthology = isAnthology(l);
     var prev = c.lessons[l.n - 2], next = c.lessons[l.n];
     var html = crumb(courseHref(c), c.title) + '<div class="ln-page narrow">';
+    if (study?.lessons.includes(l)) html += '<a class="study-link" href="#learn/study">‹ Study session · '+(study.lessons.indexOf(l)+1)+' of '+study.lessons.length+'</a>';
     html += '<article class="ln-reader glass-thick">' +
       '<div class="ln-eyebrow">Unit ' + l.unit.n + ' · Lesson ' + l.n + ' of ' + c.lessons.length + '</div>' +
       '<h2 class="ln-lesson-title" tabindex="-1" data-focus>' + fmt(l.title) + '</h2>' +
@@ -1686,6 +1750,7 @@
       '</ul>' +
       (missed.length ? '<p class="ln-result-note">' + ICON.review + plural(missed.length, "missed question is", "missed questions are") + ' waiting in Review.</p>' : "") +
       '<div class="ln-result-actions">' +
+      (study?.lessons.includes(l) ? '<a class="ln-btn lg" href="#learn/study">Back to study session</a>' : '') +
       (next ? '<a class="ln-btn primary lg" href="' + lessonHref(next) + '">Next lesson' + ICON.next + '</a>' : '<a class="ln-btn primary lg" href="#learn">All courses</a>') +
       '<a class="ln-btn lg" href="' + courseHref(c) + '">Back to course</a>' +
       (total ? '<button type="button" class="ln-btn lg" data-act="quiz">Retake quiz</button>' : "") +
@@ -1767,6 +1832,7 @@
       bindSearch(root);
       bindShelf(root);
     }
+    else if(route[0]==="study" && route.length===1) studyPage(root);
     else if(route[0]==="cases" && route.length===1) root.innerHTML=caseIndex();
     else if(route[0]==="cases" && route.length===2) runCase(root,route[1]);
     else if (route[0] === "review" && route.length === 1) { startReview(); after(fresh, false); return; }

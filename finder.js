@@ -25,6 +25,7 @@
       ["Crossword","Today","tile-crossword","puzzle games"],
       ["Learn","#learn","","library lessons courses"],
       ...(window.MarketStudy ? [["Markets","#learn/markets","","finance investing index funds bonds inflation"]] : []),
+      ["Study session","#learn/study","","5 10 15 30 minutes study plan course"],
       ["Casebook","#learn/cases","","systems field notes"],
       ["Bible","#bible","","scripture reading"],
       ["Dispatch archive","#dispatch/archive","","back issues"],

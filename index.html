@@ -2408,9 +2408,13 @@
     var html = '<div class="fs-eyebrow"><span>Story of the day</span>' + (s.when ? '<span>' + esc(s.when) + '</span>' : '') + '</div>' +
       '<h3 class="fs-title" lang="fr">' + fmt(s.title) + '</h3>';
     var listenAll = L ? L.listenHTML("Listen") : "";
-    if (listenAll) html += '<div class="fs-tools">' + listenAll + '</div>';
+    if (listenAll) html += '<div class="fs-tools">' + listenAll +
+      '<select class="fs-speed" aria-label="Playback speed for the next listen"><option value="0.75">Slow</option><option value="0.92" selected>Steady</option><option value="1">Normal</option></select>'+
+      '<button class="fs-hide" type="button" aria-pressed="false">Listen first</button></div>';
     html += '<div class="fs-body" lang="fr">' + s.paragraphs.map(function (p, i) {
-      return '<div class="fs-para" data-p="' + i + '"><p>' + fmt(p) + '</p>' + (L ? L.listenHTML("") : "") + '</div>';
+      return '<div class="fs-para" data-p="' + i + '"><div>' +
+        (listenAll ? '<button type="button" class="fs-reveal" lang="en" aria-expanded="false" hidden>Show paragraph '+(i+1)+'</button>' : '')+
+        '<p>' + fmt(p) + '</p></div>' + (listenAll ? L.listenHTML("") : "") + '</div>';
     }).join("") + '</div>';
     if (s.glossary.length) {
       html += '<details class="fs-fold"><summary>Glossary · ' + s.glossary.length + (s.glossary.length === 1 ? ' expression' : ' expressions') + '</summary>' +
@@ -2426,6 +2430,30 @@
     slot.innerHTML = html;
     if (storySlots.indexOf(slot) === -1) storySlots.push(slot);
 
+    // Listen without a transcript, then compare one paragraph at a time.
+    var mode = slot.querySelector(".fs-hide"), speed = slot.querySelector(".fs-speed");
+    if (mode) {
+      slot.querySelectorAll(".fs-para").forEach(function (para, i) {
+        var button=para.querySelector(".fs-reveal"), text=para.querySelector("p");
+        para.querySelector(".ln-listen").setAttribute("aria-label", "Listen to paragraph "+(i+1));
+        button.onclick=function () {
+          text.hidden=!text.hidden;
+          button.textContent=(text.hidden?"Show":"Hide")+" paragraph "+(i+1);
+          button.setAttribute("aria-expanded",String(!text.hidden));
+        };
+      });
+      mode.onclick=function () {
+        var hide=mode.getAttribute("aria-pressed")!=="true";
+        mode.setAttribute("aria-pressed",String(hide));
+        slot.querySelectorAll(".fs-para").forEach(function (para,i) {
+          var button=para.querySelector(".fs-reveal");
+          para.querySelector("p").hidden=hide;
+          button.hidden=!hide;
+          button.textContent="Show paragraph "+(i+1);
+          button.setAttribute("aria-expanded","false");
+        });
+      };
+    }
     // Listening: the whole story reads paragraph by paragraph and marks the one being read.
     function mark(k) {
       slot.querySelectorAll(".fs-para").forEach(function (p, i) { p.classList.toggle("is-reading", i === k); });
@@ -2438,8 +2466,8 @@
       var para = btn.closest(".fs-para");
       if (para) {
         var n = +para.getAttribute("data-p");
-        L.say(s.paragraphs[n], "fr-FR", btn, function (k) { mark(k === -1 ? -1 : n); });
-      } else L.say(s.paragraphs, "fr-FR", btn, mark);
+        L.say(s.paragraphs[n], "fr-FR", btn, function (k) { mark(k === -1 ? -1 : n); }, +speed.value);
+      } else L.say(s.paragraphs, "fr-FR", btn, mark, +speed.value);
     });
 
     var quizEl = slot.querySelector(".fs-quiz");

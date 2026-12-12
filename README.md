@@ -35,6 +35,10 @@ Five tabs keep **Today**, **Dispatch**, **Learn**, **Bible** and **History** on 
 
 **Today's 15 minutes**, the button at the top of Today, runs a short guided sequence with nothing to choose: today's French story and its quiz, then the next lesson in the course touched most recently, then the next unread psalm. A slim strip shows the step ("1 of 3 · Story") with Next, Skip and Exit; steps already done today are skipped, and finishing all three turns the button into "Done for today".
 
+**Study session** in Learn builds a 5, 10, 15 or 30 minute reading list from unfinished lessons. Mix subjects or stay in one course. The queue lasts for this tab and lesson results sync normally.
+
+**French listening** on Story lets you hide the transcript, listen at three speeds and reveal one paragraph at a time. The browser is asked for France French. Installed voices vary.
+
 **French** opens with a three-turn conversation. Listen, choose a reply, then continue through seven cities. Scores and stamps are for this session. The game leaves your daily habit untouched. Story, Words and Course keep the existing practice tools.
 
 **Now** limits the checklist to the current part of the day plus Anytime. It follows the device clock, switching at noon and 6 PM. Tap it again to show everything. The stretch guide uses each move’s repetition count and waits for you to advance. You can close it and resume in the same tab.

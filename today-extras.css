@@ -288,3 +288,13 @@ button.navsub:hover { text-decoration:underline; text-underline-offset:.22em; }
 @media (hover:hover) {
   #dayDesk .dp-suggestion:hover {box-shadow:inset 0 0 0 1px currentColor}
 }
+
+.fs-tools :is(.fs-hide,.fs-speed),.fs-reveal {
+  cursor:pointer;border:1px solid var(--hairline-strong);min-height:44px;border-radius:2rem;
+  color:var(--ink);background:var(--inner);font:570 .96rem/1.3 var(--font-ui);padding:.45rem .82rem;
+}
+.fs-tools .fs-speed {font-size:1rem}
+.fs-hide[aria-pressed=true] {background:var(--action);color:var(--action-ink)}
+.fs-reveal {border:none;background:transparent;color:var(--accent);padding-inline:.15rem}
+.fs-para .ln-listen.compact {width:44px;height:44px;margin-top:0}
+.fs-tools .ln-listen {min-height:44px}
