@@ -1454,6 +1454,771 @@ await testLocks("R5-7 Writer.setItem writes only while this tab holds the lease 
   assert.equal(storage.getItem("x"), "1");
 });
 
+// ================================================================== the editable daily list ("habits" and tasks._plan)
+await test("H1 habits: per item the newer change wins, and the merge is the same whichever side is local", () => {
+  const m = MERGE.habits;
+  const a = { items: { "c-walk1": { label: "Walk", emoji: "🚶", days: [1, 2], order: 15, t: 100 }, shower: { hidden: true, t: 50 } } };
+  const b = { items: { "c-walk1": { label: "Long walk", emoji: "🚶", days: [0, 6], order: 15, t: 200 }, shower: { hidden: false, t: 40 }, "c-read22": { label: "Read", t: 10 } } };
+  const r = m(a, b);
+  eq(r.items["c-walk1"].label, "Long walk"); eq(r.items["c-walk1"].days, [0, 6]);
+  eq(r.items.shower.hidden, true, "the newer hide wins over an older show");
+  eq(Object.keys(r.items), ["c-read22", "c-walk1", "shower"], "an item only one side has is kept");
+  eq(m(b, a), r, "commutative");
+});
+
+await test("H2 habits: a deletion beats an older edit and loses to a newer one; the tombstone keeps its name", () => {
+  const m = MERGE.habits;
+  const del = { items: { "c-walk1": { label: "Walk", emoji: "🚶", del: true, t: 300 } } };
+  const olderEdit = { items: { "c-walk1": { label: "Walk far", emoji: "🚶", t: 250 } } };
+  const newerEdit = { items: { "c-walk1": { label: "Walk again", emoji: "🚶", t: 350 } } };
+  const r1 = m(del, olderEdit).items["c-walk1"];
+  eq(r1.del, true); eq(r1.label, "Walk", "the tombstone still names it");
+  eq(m(olderEdit, del), m(del, olderEdit));
+  const r2 = m(del, newerEdit).items["c-walk1"];
+  eq(r2.del, undefined); eq(r2.label, "Walk again");
+  eq(m(newerEdit, del), m(del, newerEdit));
+});
+
+await test("H3 habits: equal stamps converge on the same item on both devices", () => {
+  const m = MERGE.habits;
+  const a = { items: { "c-walk1": { label: "Walk", order: 1, t: 500 }, pray: { label: "Morning prayer", t: 70 } } };
+  const b = { items: { "c-walk1": { label: "Stroll", order: 2, t: 500 }, pray: { hidden: true, t: 70 } } };
+  const ab = m(a, b), ba = m(b, a);
+  eq(ab, ba, "both orders give the same result");
+  eq(m(ab, a), ab); eq(m(b, ab), ab, "merging again changes nothing");
+});
+
+await test("H4 habits: invalid ids, labels, emoji, days and numbers are dropped", () => {
+  const m = MERGE.habits;
+  const bad = { items: {
+    "c-ok12": { label: "  Stretch hips  ", emoji: "🧘", days: [1, 1, 3, 7, -1, 2.5, "4", 0], order: Infinity, hidden: "yes", del: 1, t: "9" },
+    "c-UPPER": { label: "Bad id", t: 1 }, "c-ab": { label: "Too short", t: 1 }, "x-abcd": { label: "Wrong prefix", t: 1 },
+    "<img src=x>": { label: "Bad", t: 1 },
+    "c-nolabel": { emoji: "✅", t: 1 }, "c-blank1": { label: "   ", t: 1 }, "c-num1": { label: 42, t: 1 },
+    "c-long1": { label: "x".repeat(80), emoji: "🙂".repeat(20), t: 1 },
+    "make-bed": { del: true, days: "every", t: 2 },
+    "c-arr1": ["not", "an", "object"]
+  } };
+  const r = m(bad, {});
+  eq(Object.keys(r.items).sort(), ["c-long1", "c-ok12", "make-bed"]);
+  eq(r.items["c-ok12"], { label: "Stretch hips", emoji: "🧘", days: [0, 1, 3], t: 0 });
+  eq(r.items["c-long1"].label.length, 60); eq(r.items["c-long1"].emoji, undefined, "an over-long emoji is dropped");
+  eq(r.items["make-bed"], { t: 2 }, "a built-in can't be deleted, and bad days fall back to every day");
+});
+
+await test("H5 habits: reserved keys are refused at every level", () => {
+  const w = loadWindow(sharedStorage());
+  const evil = JSON.parse('{"items":{"__proto__":{"label":"x","t":9},"constructor":{"label":"y","t":9},"prototype":{"label":"z","t":9},"c-good1":{"label":"Good","t":5,"__proto__":{"polluted":1}}}}');
+  const r = w.AppState._merges.habits(evil, JSON.parse('{"__proto__":{"items":{"c-evil1":{"label":"E","t":1}}}}'));
+  eq(Object.keys(r.items), ["c-good1"]);
+  assert.equal(r.items["c-good1"].polluted, undefined);
+  assert.equal(({}).polluted, undefined); assert.equal(({}).label, undefined);
+  eq(w.AppState.cleanHabits(null), { items: {} }); eq(w.AppState.cleanHabits({ items: [1, 2] }), { items: {} });
+});
+
+await test("H6 habits: two devices editing the list at once both keep their changes through the server", async () => {
+  const srv = fakeServer();
+  const a = loadWindow(sharedStorage()).AppState, b = loadWindow(sharedStorage()).AppState;
+  await a.connect(srv.client, "u1");
+  a.set("habits", { items: { "c-walk1": { label: "Walk", days: [1, 3, 5], order: 15, t: 100 } } }); await a.flush();
+  await b.connect(srv.client, "u1");
+  srv.offline = true;
+  b.set("habits", { items: Object.assign(b.get("habits").items, { shower: { hidden: true, t: 300 } }) });   // phone, offline
+  srv.offline = false;
+  a.set("habits", { items: Object.assign(a.get("habits").items, { "c-walk1": { label: "Evening walk", days: [1, 3, 5], order: 15, t: 200 } }) });
+  await a.flush();
+  await b.sync(); await a.sync();
+  for (const S of [a, b]) {
+    const v = S.get("habits");
+    eq(v.items["c-walk1"].label, "Evening walk", "the laptop's rename survived");
+    eq(v.items.shower.hidden, true, "the phone's hide survived");
+  }
+});
+
+await test("H7 _plan merges entry by entry when two devices save the same day (entries are rev * 2 + on)", async () => {
+  const srv = fakeServer();
+  srv.put("u1", D3, { pray: true, _plan: { pray: 1, shower: 1 } });   // plain 1: on, built-in definition (rev 0)
+  const laptop = openApp(sharedStorage(), srv, "u1"), phone = openApp(sharedStorage(), srv, "u1");
+  await laptop.sync.pull(); await phone.sync.pull();
+  srv.offline = true;
+  await phone.edit(D3, (t) => { t["c-walk1"] = true; t._plan["c-walk1"] = 1; });   // added a task on the phone, offline
+  srv.offline = false;
+  await laptop.edit(D3, (t) => { t._plan.shower = 500 * 2; t._plan["c-yoga1"] = 1; });  // hid Shower (its item t = 500), added another
+  await laptop.sync.flush();
+  await phone.sync.pull(); await laptop.sync.pull();
+  const row = srv.get("u1", D3);
+  eq(row.tasks._plan, { pray: 1, shower: 1000, "c-walk1": 1, "c-yoga1": 1 });
+  eq(row.tasks["c-walk1"], true);
+  eq(phone.store[D3], row.tasks); eq(laptop.store[D3], row.tasks);
+});
+
+// The page's own rules for the list and the day's _plan (AppState.habits, used by index.html as is).
+const HB = loadWindow(sharedStorage()).AppState.habits;
+const D4 = "2026-12-04";
+const itemsOf = (S) => HB.clean(S.get("habits")).items;
+// What index.html does when the list or today's day changes elsewhere (reconcileToday), minus the writer check.
+const reconcile = (dev, day) => { if (HB.reconcileDay(itemsOf(dev.S), day, dev.store[day], dev.cardio[day])) dev.sync.persist(day); };
+const reconcile2 = reconcile;
+// A device with both stores on one page, as index.html has them.
+async function device(srv) {
+  const app = openApp(sharedStorage(), srv, "u1");
+  app.S = app.w.AppState;
+  await app.S.connect(srv.client, "u1");
+  await app.sync.pull();
+  return app;
+}
+
+await test("H8 a day with nothing on its list stays a zero-task day through first save, upload, reload and rollover", async () => {
+  const srv = fakeServer();
+  srv.put("u1", D2, { pray: true, shower: true });                  // a day from before the list was editable
+  const a = await device(srv);
+  const hidden = {};
+  HB.HABIT_IDS.forEach((id) => { hidden[id] = { hidden: true }; });
+  a.S.set("habits", { items: HB.edit({}, hidden, 1000) });
+  // First save of the day (a lesson), as persistDay does it: the _plan goes in with the save.
+  await a.edit(D3, (t) => { t._learn = { "fr/l1": { s: 1, t: 1, m: [], at: 1 } }; t._plan = HB.planMap(itemsOf(a.S), D3, t._plan); });
+  const plan = a.store[D3]._plan;
+  eq(Object.keys(plan).length, 14, "every habit is listed"); assert.ok(Object.values(plan).every((v) => v > 0 && v % 2 === 0), "all off, each with its definition's rev");
+  await a.sync.flush(); await a.S.flush();
+  eq(srv.get("u1", D3).tasks._plan, plan, "uploaded field by field, not lost as an empty map");
+  const b = await device(srv);                                       // another device, from the server
+  eq(b.store[D3]._plan, plan);
+  const reloaded = reopen(a, sharedStorage(), srv, "u1"); await reloaded.sync.pull();
+  eq(HB.planFor(itemsOf(b.S), D3, D3, b.store[D3]), [], "today: nothing on the list");
+  eq(HB.planFor({}, D3, D4, reloaded.store[D3]), [], "after midnight, even with the list back to its defaults: still nothing");
+  eq(HB.planFor({}, D2, D4, b.store[D2]), HB.HABIT_IDS, "a legacy day without _plan counts the 14 built-ins");
+  eq(HB.planFor({}, D2, D4, { pray: true, _plan: {} }), [], "an explicit empty _plan counts nothing");
+});
+
+for (const order of ["list first", "day first"]) {
+  await test("H9 a list edit made where today has no saved day reaches today's _plan, " + order, async () => {
+    const srv = fakeServer();
+    const a = await device(srv), b = await device(srv);
+    await a.edit(D3, (t) => { t.pray = true; t._plan = HB.planMap(itemsOf(a.S), D3, t._plan); });   // A saved today, 14 on the list
+    await a.sync.flush();
+    eq(srv.get("u1", D3).tasks._plan.shower % 2, 1);
+    // B has no record of today and hides Shower: only the list changes there.
+    b.S.set("habits", { items: HB.edit(itemsOf(b.S), { shower: { hidden: true } }, Date.now()) });
+    assert.equal(b.store[D3], undefined);
+    if (order === "list first") {
+      await b.S.flush(); await a.S.sync(); reconcile(a, D3); await a.sync.flush();   // A hears the list, then B the day
+      await b.sync.pull(); reconcile(b, D3); await b.sync.flush();
+    } else {
+      await b.sync.pull(); reconcile(b, D3); await b.sync.flush();                   // B hears the day first
+      await a.sync.pull(); reconcile(a, D3); await a.sync.flush();                   // A, list still stale, may answer back
+      await b.S.flush(); await a.S.sync(); reconcile(a, D3); await a.sync.flush();
+      await b.sync.pull(); reconcile(b, D3); await b.sync.flush();
+    }
+    await a.sync.pull(); await b.sync.pull();
+    for (const dev of [a, b]) {
+      eq(dev.store[D3]._plan.shower % 2, 0, "Shower is off today's saved list");
+      eq(HB.planFor(itemsOf(dev.S), D3, D4, dev.store[D3]).length, 13, "after midnight History counts 13");
+      assert.equal(HB.reconcileDay(itemsOf(dev.S), D3, JSON.parse(JSON.stringify(dev.store[D3]))), false, "settled: nothing more to write");
+    }
+    eq(srv.get("u1", D3).tasks._plan.shower % 2, 0);
+    eq(srv.get("u1", D3).tasks.pray, true);
+  });
+}
+
+await test("H10 at the limit, three devices' copies merge to the same list in every order, keeping tombstones and live tasks", () => {
+  const m = HB.merge, base = {};
+  for (let i = 0; i < HB.LIMIT - 20; i++) base["c-b" + String(i).padStart(4, "0")] = { label: "B" + i, t: 10 };
+  const a = { items: Object.assign({}, base, { "c-gone1": { label: "Gone", del: true, t: 50 } }) };       // deleted here
+  const b = { items: Object.assign({}, base, { "c-gone1": { label: "Gone", t: 5 } }) };                    // a stale copy
+  const c = { items: Object.assign({}, base) };
+  for (let i = 0; i < 25; i++) c.items["c-c" + String(i).padStart(4, "0")] = { label: "C" + i, t: 20 };   // over the limit together
+  const copies = { a, b, c }, results = new Set();
+  for (const [x, y, z] of [["a", "b", "c"], ["a", "c", "b"], ["b", "a", "c"], ["b", "c", "a"], ["c", "a", "b"], ["c", "b", "a"]]) {
+    results.add(JSON.stringify(m(m(copies[x], copies[y]), copies[z])));
+    results.add(JSON.stringify(m(copies[x], m(copies[y], copies[z]))));
+  }
+  eq(results.size, 1, "every order and grouping gives the same list");
+  const r = JSON.parse([...results][0]);
+  eq(r.items["c-gone1"].del, true, "the deletion is never undone by the stale copy");
+  eq(Object.keys(r.items).length, HB.LIMIT - 20 + 1 + 25, "nothing accepted is dropped");
+  eq(m(r, r), r, "idempotent");
+  assert.equal(HB.canAdd(r.items), false, "the app refuses to add more"); assert.equal(HB.canAdd(base), true);
+  // The hard bound against hostile data keeps the built-ins and the lowest ids, whatever the order.
+  const x = { items: { shower: { hidden: true, t: 1 } } }, y = { items: {} };
+  for (let i = 0; i < 700; i++) { x.items["c-x" + String(i).padStart(4, "0")] = { label: "x", t: 1 }; y.items["c-y" + String(i).padStart(4, "0")] = { label: "y", t: 1 }; }
+  const xy = m(x, y);
+  eq(Object.keys(xy.items).length, HB.HARD); assert.ok(xy.items.shower);
+  eq(m(y, x), xy); eq(m(m(x, y), y), xy); eq(m(x, m(y, x)), xy);
+});
+
+await test("H11 one move is exactly one place, even among tasks two devices appended at the same order", () => {
+  let items = { "c-aaaa": { label: "A", order: 14, t: 1 }, "c-bbbb": { label: "B", order: 14, t: 1 }, "c-cccc": { label: "C", order: 15, t: 1 } };
+  const ids = () => HB.list(items).map((h) => h.id).slice(14);
+  eq(ids(), ["c-aaaa", "c-bbbb", "c-cccc"]);
+  const step = (id, dir) => {
+    const list = HB.list(items), i = list.findIndex((h) => h.id === id), p = HB.move(list, i, dir);
+    items = HB.edit(items, p, 1000);
+    return Object.keys(p).sort();
+  };
+  const stamped = step("c-cccc", -1);
+  eq(ids(), ["c-aaaa", "c-cccc", "c-bbbb"], "one place up, not two");
+  eq(stamped, ["c-bbbb", "c-cccc"], "only the tied neighbour and the moved task change");
+  step("c-cccc", -1); eq(ids(), ["c-cccc", "c-aaaa", "c-bbbb"]);
+  step("c-aaaa", 1); eq(ids(), ["c-cccc", "c-bbbb", "c-aaaa"]);
+  eq(HB.list(items).slice(0, 14).map((h) => h.id), HB.HABIT_IDS, "the built-ins stay put");
+  // A task moved above a built-in sorts above it (the Checklist tile renders from this one list).
+  items = { "c-dddd": { label: "D", order: 20, t: 1 } };
+  for (let k = 0; k < 13; k++) step("c-dddd", -1);
+  eq(HB.list(items).map((h) => h.id).slice(0, 3), ["make-bed", "c-dddd", "shower"]);
+  assert.equal(HB.move(HB.list(items), 0, -1), null, "the first can't move up");
+});
+
+await test("H12 edits stamp only what they change, past the previous stamp even on a slow clock", () => {
+  const items = { "c-walk1": { label: "Walk", t: 5000 }, shower: { hidden: true, t: 7 } };
+  const next = HB.edit(items, { "c-walk1": { label: "Run", hidden: false } }, 1000);   // clock behind the stamp
+  eq(next["c-walk1"], { label: "Run", t: 5001 }); eq(next.shower, items.shower); eq(items["c-walk1"].label, "Walk", "input untouched");
+  eq(HB.edit(items, { "<bad>": { label: "x" } }, 1), items, "invalid ids are ignored");
+});
+
+await test("H13 today's _plan: first save lists everything, later saves keep what was on it, unknown ids keep their value", () => {
+  const items = { shower: { hidden: true, t: 2 }, "c-walk1": { label: "Walk", t: 3 }, "c-old1": { label: "Old", del: true, t: 4 } };
+  const first = HB.planMap(items, D3, undefined);
+  eq(first.shower, 2 * 2 + 0); eq(first.pray, 1); eq(first["c-walk1"], 3 * 2 + 1); eq(first["c-old1"], 4 * 2 + 0); eq(Object.keys(first).length, 16);
+  // A device with an older list (no Shower item, no c-old1) never undoes the entries from newer definitions.
+  const later = HB.planMap({ "c-walk1": { label: "Walk", t: 3 } }, D3, Object.assign({}, first, { "c-other9": 1 }));
+  eq(later.shower, 4, "the hide (rev 2) beats the built-in default (rev 0)"); eq(later["c-old1"], 8, "unknown here: unchanged"); eq(later["c-other9"], 1);
+  // A newer definition there replaces the entry.
+  eq(HB.planMap({ shower: { t: 9 } }, D3, first).shower, 9 * 2 + 1, "shown again by a newer edit");
+  const day = { pray: true, _plan: first };
+  assert.equal(HB.reconcileDay(items, D3, day), false, "already in line");
+  assert.equal(HB.reconcileDay(items, D3, {}), false, "nothing saved today: left for the first save");
+  const wd = new Date(D3 + "T00:00:00").getDay();
+  const offToday = { "c-walk1": { label: "Walk", days: [(wd + 1) % 7], t: 3 } };
+  eq(HB.planFor(offToday, D3, D3, null).includes("c-walk1"), false, "not one of today's days");
+  eq(HB.planMap(offToday, D3, undefined)["c-walk1"], 3 * 2);
+  eq(HB.planFor({}, D3, D4, { _plan: { pray: 1, shower: 0, book: 7, lift: 8, "c-x1234": 3, bad: 5, journal: -1, poem: 1.5 } }), ["pray", "book", "c-x1234"],
+    "a past day counts entries whose low bit is 1; plain 1 and 0 are on and off; invalid entries count for nothing");
+});
+
+for (const first of ["phone", "laptop"]) {
+  await test("H14 a late offline upload of an older plan never undoes a newer one (" + first + " uploads first)", async () => {
+    const srv = fakeServer();
+    const phone = await device(srv), laptop = await device(srv);
+    srv.offline = true;
+    // The phone, offline, ticks Book: its first save of today queues the whole plan, Shower on (rev 0).
+    await phone.edit(D3, (t) => { t.book = true; t._plan = HB.planMap(itemsOf(phone.S), D3, t._plan); });
+    eq(phone.store[D3]._plan.shower, 1);
+    // The laptop hides Shower and saves a 13-task day.
+    laptop.S.set("habits", { items: HB.edit(itemsOf(laptop.S), { shower: { hidden: true } }, Date.now()) });
+    await laptop.edit(D3, (t) => { t.pray = true; t._plan = HB.planMap(itemsOf(laptop.S), D3, t._plan); });
+    const newer = laptop.store[D3]._plan.shower;
+    assert.ok(newer > 1 && newer % 2 === 0);
+    srv.offline = false;
+    // After midnight (D3 is now yesterday: nothing reconciles it) the phone reconnects: the list, then its queued day.
+    if (first === "laptop") {
+      await laptop.S.flush(); await laptop.sync.flush();
+      await phone.S.sync(); await phone.sync.flush();
+    } else {
+      await phone.sync.flush();
+      await laptop.S.flush(); await laptop.sync.flush();
+      await phone.S.sync();
+    }
+    await phone.sync.pull(); await laptop.sync.pull();
+    const row = srv.get("u1", D3).tasks;
+    eq(row._plan.shower, newer, "the newer definition's entry stays");
+    eq(row.book, true); eq(row.pray, true);
+    for (const dev of [phone, laptop]) {
+      eq(dev.store[D3], row, "both devices hold the server's day");
+      eq(HB.planFor(itemsOf(dev.S), D3, D4, dev.store[D3]).length, 13, "History counts 13");
+      eq(dev.sync.dirtyDates(), [], "nothing left queued");
+    }
+  });
+}
+
+await test("H15 a day with only cardio saved counts as saved: a list edit gives it a plan", async () => {
+  const srv = fakeServer();
+  const a = await device(srv);
+  await a.edit(D3, (t, c) => { c.hike = true; });                        // tasks stays {}
+  eq(a.store[D3], {});
+  a.S.set("habits", { items: HB.edit(itemsOf(a.S), { shower: { hidden: true } }, Date.now()) });
+  assert.equal(HB.daySaved(a.store[D3], a.cardio[D3]), true);
+  reconcile2(a, D3);
+  await a.sync.flush();
+  eq(srv.get("u1", D3).tasks._plan.shower % 2, 0);
+  eq(HB.planFor(itemsOf(a.S), D3, D4, srv.get("u1", D3).tasks).length, 13, "after midnight: 13, not the 14 built-ins");
+  assert.equal(HB.daySaved({}, {}), false); assert.equal(HB.reconcileDay({}, D3, {}, {}), false, "an untouched day stays empty");
+});
+
+await test("H16 the 200-item limit: only an id that already is an item may be saved past it", () => {
+  const items = {};
+  for (let i = 0; i < HB.LIMIT - 1; i++) items["c-n" + String(i).padStart(4, "0")] = { label: "N", t: 1 };
+  assert.equal(HB.canAdd(items, "c-draft01"), true, "item 200 may be added");
+  items["c-other01"] = { label: "Filled elsewhere", t: 2 };              // another device filled slot 200
+  assert.equal(HB.canAdd(items, "c-draft01"), false, "a kept draft id that never became an item is refused");
+  assert.equal(HB.canAdd(items, "c-n0001"), true, "an existing item may still be saved");
+  assert.equal(HB.canAdd(items), false);
+});
+
+await test("H17 a move with orders at the edge of precision still moves exactly one place", () => {
+  const big = 9007199254740992;
+  // The full list as the page has it: the 14 built-ins, then three tasks tied at an order too large to step from.
+  const list = HB.list({}).concat(["c-aaaa", "c-bbbb", "c-cccc"].map((id) => ({ id, builtin: false, idx: 14, order: big, days: null, hidden: false })));
+  const p = HB.move(list, 15, 1);
+  assert.ok(p && Object.values(p).every((x) => isFinite(x.order) && Math.abs(x.order) <= 1e9), "renumbered within range");
+  let items = {};
+  list.forEach((h) => { items[h.id] = { label: h.id, order: big, t: 1 }; });
+  eq(HB.clean({ items }).items["c-aaaa"].order, undefined, "absurd orders are dropped by validation");
+  items = HB.edit({}, p, 10);
+  ["c-aaaa", "c-bbbb", "c-cccc"].forEach((id) => { items[id].label = id; });
+  eq(HB.list(items).map((h) => h.id).slice(-3), ["c-aaaa", "c-cccc", "c-bbbb"], "the middle one moved down one place");
+  const edge = [{ id: "c-zzzz", order: 1e9 }, { id: "c-yyyy", order: 1e9 }].map((h) => Object.assign({ builtin: false, idx: 14, days: null, hidden: false }, h));
+  const q = HB.move(edge, 0, 1);
+  assert.ok(Object.values(q).every((x) => Math.abs(x.order) <= 1e9));
+});
+
+// Shower's entry 400 = rev 200, off (the newer definition); 201 = rev 100, on (a stale copy).
+const planRow = (shower) => ({ pray: true, _plan: { pray: 1, shower } });
+const stored = (storage, uid, d) => JSON.parse(storage.getItem("mlg1:" + uid + ":d:" + d));
+
+await test("T1a a plain pull never lowers a _plan entry; the server is corrected; a clean pull queues nothing", async () => {
+  const srv = fakeServer(), storage = sharedStorage();
+  srv.put("u1", D2, planRow(400));
+  const a = openApp(storage, srv, "u1");
+  await a.sync.pull();
+  eq(a.sync.dirtyDates(), [], "a clean pull leaves the queue alone");
+  srv.put("u1", D2, planRow(201));                                     // a stale writer rolls the server back
+  await a.sync.pull();
+  eq(a.store[D2]._plan.shower, 400, "on screen"); eq(stored(storage, "u1", D2).t._plan.shower, 400, "in storage, which other tabs show");
+  eq(a.sync.dirtyDates(), [D2], "queued to correct the server");
+  await a.sync.flush(); await a.sync.pull();
+  eq(srv.get("u1", D2).tasks._plan.shower, 400, "the server ends at 400");
+  eq(a.sync.dirtyDates(), []);
+});
+
+await test("T1b acknowledging an unrelated tick never lowers a _plan entry; the server is corrected", async () => {
+  const srv = fakeServer(), storage = sharedStorage();
+  srv.put("u1", D2, planRow(400));
+  const a = openApp(storage, srv, "u1");
+  await a.sync.pull();
+  srv.put("u1", D2, planRow(201));
+  await a.edit(D2, (t) => { t.journal = true; });                      // an unrelated tick, uploaded and acknowledged
+  await a.sync.flush();
+  eq(a.store[D2]._plan.shower, 400); eq(stored(storage, "u1", D2).t._plan.shower, 400);
+  await a.sync.flush(); await a.sync.pull();
+  eq(srv.get("u1", D2).tasks._plan.shower, 400); eq(srv.get("u1", D2).tasks.journal, true);
+  eq(a.sync.dirtyDates(), []);
+});
+
+await test("T1c the old cache's larger _plan entry is kept over a smaller one already here, and sent", async () => {
+  const srv = fakeServer(), storage = sharedStorage();
+  srv.put("u1", D2, planRow(201));
+  const a = openApp(storage, srv, "u1");
+  await a.sync.pull();
+  eq(a.store[D2]._plan.shower, 201);
+  oldClient(storage, "u1", { [D2]: planRow(400) });
+  const b = reopen(a, storage, srv, "u1");
+  await tick(10);
+  eq(b.store[D2]._plan.shower, 400, "imported, not discarded");
+  await b.sync.flush(); await b.sync.pull();
+  eq(srv.get("u1", D2).tasks._plan.shower, 400);
+  eq(b.sync.dirtyDates(), []);
+});
+
+// What index.html's reconcileToday does (minus the writer check): settle same-revision clashes by stamping the
+// item again at rev + 1 (now 0), saving today's plan from it; otherwise bring the plan in line.
+function settle(dev, day) {
+  const items = itemsOf(dev.S), clash = HB.planConflicts(items, day, dev.store[day]);
+  if (clash.length) {
+    const same = {};
+    clash.forEach((id) => { same[id] = {}; });
+    dev.S.set("habits", { items: HB.edit(items, same, 0, dev.store[day]._plan) });
+    dev.store[day]._plan = HB.planMap(itemsOf(dev.S), day, dev.store[day]._plan);
+    dev.sync.persist(day);
+    return;
+  }
+  reconcile(dev, day);
+}
+
+await test("T2 two definitions stamped with the same revision settle on one: Today and History agree at 13", async () => {
+  const srv = fakeServer();
+  const a = await device(srv), b = await device(srv);
+  a.S.set("habits", { items: { shower: { hidden: true, t: 5101 } } });                    // hid it
+  b.S.set("habits", { items: { shower: { days: [0, 1, 2, 3, 4, 5, 6], t: 5101 } } });   // scheduled it, same t
+  await a.edit(D3, (t) => { t.pray = true; t._plan = HB.planMap(itemsOf(a.S), D3, t._plan); });
+  await b.edit(D3, (t) => { t.book = true; t._plan = HB.planMap(itemsOf(b.S), D3, t._plan); });
+  const syncAll = async () => {
+    await a.S.flush(); await b.S.flush(); await a.S.sync(); await b.S.sync();
+    await a.sync.flush(); await b.sync.flush(); await a.sync.pull(); await b.sync.pull();
+  };
+  await syncAll();
+  eq(itemsOf(a.S), itemsOf(b.S)); eq(itemsOf(a.S).shower.hidden, true, "the list merge picked the hide");
+  eq(a.store[D3]._plan.shower, 5101 * 2 + 1, "the plan merge picked on: the clash");
+  settle(a, D3); settle(b, D3);                                                          // both at once
+  await syncAll();
+  settle(a, D3); settle(b, D3); await syncAll();                                         // nothing more to do
+  eq(itemsOf(a.S), itemsOf(b.S), "identical items"); eq(itemsOf(a.S).shower, { hidden: true, t: 5102 });
+  for (const dev of [a, b]) {
+    eq(dev.store[D3]._plan.shower, 5102 * 2, "off, from the restamped definition");
+    eq(HB.planFor(itemsOf(dev.S), D3, D3, dev.store[D3]).length, 13, "Today: 13");
+    eq(HB.planFor(itemsOf(dev.S), D3, D4, dev.store[D3]).length, 13, "History after midnight: 13");
+    eq(HB.planConflicts(itemsOf(dev.S), D3, dev.store[D3]), []);
+    eq(dev.sync.dirtyDates(), []);
+  }
+});
+
+await test("T3 an edit on a slow clock still outranks the definition today's plan was made from", () => {
+  const day = { pray: true, _plan: HB.planMap({ shower: { days: [0, 1, 2, 3, 4, 5, 6], t: 5000 } }, D3, null) };
+  eq(day._plan.shower, 10001);                                       // the day arrived before its definition
+  const items = HB.edit({}, { shower: { hidden: true } }, 4500, day._plan);   // this device's clock says 4500
+  eq(items.shower.t, 5001, "stamped past the plan's rev");
+  const merged = HB.merge({ items }, { items: { shower: { days: [0, 1, 2, 3, 4, 5, 6], t: 5000 } } }).items;   // now the definition arrives
+  eq(merged.shower.hidden, true, "the hide survives");
+  assert.equal(HB.reconcileDay(merged, D3, day), true);
+  eq(day._plan.shower, 5001 * 2, "the plan entry ends off");
+  eq(HB.planFor(merged, D3, D4, day).includes("shower"), false);
+});
+
+await test("T4 spreading a tie near the order limit never produces an order validation drops", () => {
+  const near = 999999999.25, tied = ["c-aaaa", "c-bbbb", "c-cccc"];
+  let items = {};
+  tied.forEach((id) => { items[id] = { label: id, order: near, t: 1 }; });
+  const list = HB.list(items);
+  const p = HB.move(list, list.findIndex((h) => h.id === "c-aaaa"), 1);
+  assert.ok(Object.values(p).every((x) => isFinite(x.order) && Math.abs(x.order) <= 1e9), "every order is valid");
+  items = HB.clean({ items: HB.edit(items, p, 10) }).items;
+  eq(HB.list(items).map((h) => h.id).slice(-3), ["c-bbbb", "c-aaaa", "c-cccc"], "one place down, nothing else moved");
+});
+
+await test("T5 an edit to an item stamped at the 2^51 ceiling is refused, never stored as 0", () => {
+  const top = Math.pow(2, 51);
+  eq(HB.clean({ items: { "c-walk1": { label: "Walk", t: top } } }).items["c-walk1"].t, top, "the ceiling itself is valid");
+  eq(HB.edit({ "c-walk1": { label: "Walk", t: top } }, { "c-walk1": { label: "Run" } }, 1), null);
+  eq(HB.edit({}, { shower: { hidden: true } }, 1, { shower: top * 2 }), null, "a plan entry at the ceiling too");
+  assert.ok(HB.edit({ "c-walk1": { label: "Walk", t: top - 1 } }, { "c-walk1": { label: "Run" } }, 1), "one below still works");
+});
+
+await test("F1 the old cache's larger _plan entry wins even over the same entry already queued here", async () => {
+  const srv = fakeServer(), storage = sharedStorage();
+  const a = openApp(storage, srv, "u1");
+  srv.offline = true;
+  await a.edit(D2, (t) => { t.pray = true; t._plan = { pray: 1, shower: 201 }; });   // queued at 201, not yet sent
+  eq(a.sync.dirtyDates(), [D2]);
+  oldClient(storage, "u1", { [D2]: planRow(400) });
+  const b = reopen(a, storage, srv, "u1");
+  await tick(10);
+  eq(b.store[D2]._plan.shower, 400, "imported over the queued smaller entry");
+  srv.offline = false;
+  await b.sync.flush(); await b.sync.pull();
+  eq(srv.get("u1", D2).tasks._plan.shower, 400, "the server ends at 400"); eq(srv.get("u1", D2).tasks.pray, true);
+  eq(b.sync.dirtyDates(), []);
+  assert.equal(storage.getItem(LEGACY.storeKey), null, "the old cache is retired only after that");
+});
+
+// F2: an edit to an existing habit is decided at once (AppState.habits.checkEdit), as index.html's guardedSave does:
+// "stale" (online) refuses and changes nothing, "deleted" skips, "ok" saves the patch (with today's plan, as usual).
+function tryEdit(dev, day, patches, online = true, undo = false) {
+  const items = itemsOf(dev.S), plan = dev.store[day] && dev.store[day]._plan;
+  const verdicts = Object.keys(patches).map((id) => HB.checkEdit(items, id, plan, online, undo));
+  const verdict = verdicts.includes("stale") ? "stale" : verdicts.includes("deleted") ? "deleted" : "ok";
+  if (verdict !== "ok") return verdict;
+  dev.S.set("habits", { items: HB.edit(items, patches, Date.now(), plan) });
+  if (HB.daySaved(dev.store[day], dev.cardio[day])) { dev.store[day]._plan = HB.planMap(itemsOf(dev.S), day, dev.store[day]._plan); dev.sync.persist(day); }
+  return verdict;
+}
+// Laptop renames c-walk1 and changes its days, saving today (plan entry at that rev); returns { R, days }.
+async function laptopRenames(laptop) {
+  const wd = new Date(D3 + "T00:00:00").getDay(), days = [wd, (wd + 2) % 7].sort();
+  laptop.S.set("habits", { items: HB.edit(itemsOf(laptop.S), { "c-walk1": { label: "Evening walk", days } }, Date.now()) });
+  await laptop.edit(D3, (t) => { t.pray = true; t._plan = HB.planMap(itemsOf(laptop.S), D3, t._plan); });
+  await laptop.sync.flush(); await laptop.S.flush();
+  return { R: itemsOf(laptop.S)["c-walk1"].t, days };
+}
+async function twoDevicesWithWalk() {
+  const srv = fakeServer(), laptop = await device(srv), phone = await device(srv);
+  laptop.S.set("habits", { items: { "c-walk1": { label: "Walk", t: 100 } } });
+  await laptop.S.flush(); await phone.S.sync();
+  eq(itemsOf(phone.S)["c-walk1"].label, "Walk");
+  return { srv, laptop, phone };
+}
+async function hideKeepsRename(phone, laptop, days) {
+  eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }), "ok", "the list is here now");
+  await phone.S.flush(); await phone.sync.flush(); await laptop.S.sync();
+  for (const dev of [phone, laptop]) {
+    const it = itemsOf(dev.S)["c-walk1"];
+    eq([it.hidden, it.label, it.days], [true, "Evening walk", days], "hidden, with the laptop's name and days");
+  }
+}
+
+await test("G1 a stale device's hide is refused (nothing changes); repeated after the list arrives it keeps the other device's rename and days", async () => {
+  const { laptop, phone } = await twoDevicesWithWalk();
+  const { R, days } = await laptopRenames(laptop);
+  await phone.sync.pull();                                             // the day arrives, the list not yet
+  eq(Math.floor(phone.store[D3]._plan["c-walk1"] / 2), R);
+  const before = JSON.stringify(phone.S.get("habits"));
+  eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }), "stale");
+  eq(JSON.stringify(phone.S.get("habits")), before, "nothing stamped or stored");
+  await phone.S.sync();                                                // the background fetch lands
+  await hideKeepsRename(phone, laptop, days);
+});
+
+await test("G2 a list read already in flight when the other device saves: refused, nothing stamped, then the repeat keeps the rename", async () => {
+  const { srv, laptop, phone } = await twoDevicesWithWalk();
+  let reads = 0;
+  srv.hold = (kind) => kind === "select" && ++reads === 1;            // the phone's next list read is answered late
+  const inFlight = phone.S.sync();
+  await tick(5);
+  srv.hold = null;
+  const { days } = await laptopRenames(laptop);                       // the laptop saves meanwhile
+  await phone.sync.pull();                                             // the newer day plan reaches the phone
+  srv.release(); await inFlight;                                       // the old read lands: still the old list
+  eq(itemsOf(phone.S)["c-walk1"].label, "Walk");
+  const before = JSON.stringify(phone.S.get("habits"));
+  eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }), "stale", "refused against the newer plan");
+  eq(JSON.stringify(phone.S.get("habits")), before, "nothing stamped");
+  await phone.S.sync();
+  await hideKeepsRename(phone, laptop, days);
+});
+
+await test("G3 offline, a stale device's hide goes onto its local copy at once (newest change per habit wins)", async () => {
+  const { srv, laptop, phone } = await twoDevicesWithWalk();
+  const { R } = await laptopRenames(laptop);
+  await phone.sync.pull();
+  srv.offline = true;
+  eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }, false), "ok");
+  const mine = itemsOf(phone.S)["c-walk1"];
+  eq([mine.hidden, mine.label], [true, "Walk"]); assert.ok(mine.t > R, "stamped past the plan's rev");
+  eq(phone.store[D3]._plan["c-walk1"] % 2, 0, "today's plan: off");
+});
+
+await test("G4 an ordinary edit to a deleted task leaves the tombstone untouched; only undo restores it", () => {
+  const items = { "c-old1": { label: "Old name", del: true, t: 40 } };
+  eq(HB.checkEdit(items, "c-old1", null, true, false), "deleted");
+  eq(HB.checkEdit(items, "c-old1", null, false, false), "deleted", "offline too");
+  eq(HB.checkEdit(items, "c-old1", null, true, true), "ok", "undo may restore it");
+  eq(HB.checkEdit(items, "c-old1", { "c-old1": 99 * 2 }, true, true), "stale", "but not against a newer definition while online");
+  eq(HB.checkEdit({ "c-new1": { label: "N", t: 5 } }, "c-new1", null, true), "ok");
+  eq(HB.checkEdit({}, "c-fresh1", null, true), "ok", "a new id is never stale");
+});
+
+await test("U3 a change the device couldn't store can be dropped back to the stored copy, and nothing else", async () => {
+  const storage = sharedStorage();
+  const w = loadWindow(storage), S = w.AppState;
+  await S.connect(null, "u1");
+  S.set("habits", { items: { "c-walk1": { label: "Walk", del: true, t: 5 } } });
+  assert.equal(S.revert("habits"), false, "nothing unsaved: nothing to drop");
+  const heard = []; S.subscribe((k) => heard.push(k));
+  storage.fullAll = true;
+  S.set("habits", { items: { "c-walk1": { label: "Walk", t: 6 } } });   // the restore, refused by storage
+  assert.equal(S.isSaved(), false); eq(S.get("habits").items["c-walk1"].del, undefined);
+  assert.equal(S.revert("habits"), true);
+  eq(S.get("habits").items["c-walk1"], { label: "Walk", del: true, t: 5 }, "back to what is stored");
+  assert.equal(S.isSaved(), true); eq(heard, ["habits"], "subscribers repaint");
+  storage.fullAll = false;
+  S.saveNow();
+  eq(JSON.parse(storage.getItem("mlg1:u1:state")).entries.habits.v.items["c-walk1"].del, true, "the dropped change is never stored later");
+});
+
+await test("V1a while the list can't be read, repeated hides stay refused; once it arrives the hide keeps the rename and days", async () => {
+  const { srv, laptop, phone } = await twoDevicesWithWalk();
+  const { days } = await laptopRenames(laptop);
+  await phone.sync.pull();                                             // the newer day plan, not the list
+  const before = JSON.stringify(phone.S.get("habits"));
+  srv.offline = true;                                                  // reads fail, though the browser says online
+  for (let k = 0; k < 3; k++) {
+    eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }), "stale", "attempt " + (k + 1) + " refused");
+    assert.equal(await phone.S.sync(), false, "the read failed");
+  }
+  eq(JSON.stringify(phone.S.get("habits")), before, "nothing stamped");
+  srv.offline = false;
+  await phone.S.sync();                                                // a read that delivers the laptop's definition
+  await hideKeepsRename(phone, laptop, days);
+});
+
+await test("V1b a read that started before the other device's write lands late: the hide stays refused", async () => {
+  const { srv, laptop, phone } = await twoDevicesWithWalk();
+  let reads = 0;
+  srv.hold = (kind) => kind === "select" && ++reads === 1;
+  const late = phone.S.sync();
+  await tick(5);
+  srv.hold = null;
+  const { days } = await laptopRenames(laptop);
+  await phone.sync.pull();
+  srv.release(); assert.equal(await late, true, "the older read succeeds");
+  const before = JSON.stringify(phone.S.get("habits"));
+  eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }), "stale");
+  eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }), "stale", "still refused on a repeat");
+  eq(JSON.stringify(phone.S.get("habits")), before);
+  await phone.S.sync();
+  await hideKeepsRename(phone, laptop, days);
+});
+
+await test("HW1 a downloaded newer list the device can't store is dropped by revert; edits stay refused until a later sync delivers it again", async () => {
+  const { srv, laptop, phone } = await twoDevicesWithWalk();
+  const { days } = await laptopRenames(laptop);
+  // The phone's nearly full storage takes the day but refuses the (larger) list.
+  const ls = phone.w.localStorage, put = ls.setItem;
+  let listFull = true;
+  ls.setItem = (k, v) => { if (listFull && k === "mlg1:u1:state") { const e = new Error("QuotaExceededError"); e.name = "QuotaExceededError"; throw e; } return put(k, v); };
+  await phone.sync.pull();                                             // today's day, with the laptop's plan entry
+  await phone.S.sync();                                                // the laptop's list arrives, but isn't stored
+  eq(itemsOf(phone.S)["c-walk1"].label, "Evening walk"); assert.equal(phone.S.isSaved(), false);
+  assert.equal(phone.S.revert("habits"), true);                        // closing the sheet: back to what is stored
+  eq(itemsOf(phone.S)["c-walk1"].label, "Walk");
+  const before = JSON.stringify(phone.S.get("habits"));
+  eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }), "stale", "Hide refused: no exemption");
+  eq(tryEdit(phone, D3, { "c-walk1": { hidden: true } }), "stale", "and again");
+  eq(JSON.stringify(phone.S.get("habits")), before, "nothing stamped");
+  await laptop.S.sync();
+  eq(itemsOf(laptop.S)["c-walk1"].label, "Evening walk", "the laptop keeps its name");
+  eq(itemsOf(laptop.S)["c-walk1"].days, days, "and its weekdays");
+  listFull = false;                                                    // space again
+  await phone.S.sync();                                                // a later sync delivers the list again
+  eq(itemsOf(phone.S)["c-walk1"].label, "Evening walk"); assert.equal(phone.S.isSaved(), true, "stored now");
+  await hideKeepsRename(phone, laptop, days);
+});
+
+// ---- Personal agenda (independent of the recurring habit list) ----
+const agenda = loadWindow(sharedStorage()).AppState.agenda;
+const storyId = "d-20261201-s-evening";
+const baseTask = agenda.edit({}, storyId, {title:"One story", day:D1, issue:D1}, 0, 100);
+await test("A1 a late completion, reopen, and deferral keep their own dates across rollover", async () => {
+  eq(agenda.groups(baseTask,D2).today.map(r=>r.id),[storyId]);
+  const scheduled = agenda.edit(baseTask,storyId,{day:D3},100,99);
+  eq(scheduled[storyId].t,101); eq(agenda.groups(scheduled,D2).later.length,1);
+  const done = agenda.edit(scheduled,storyId,{done:D3},101,102);
+  eq(agenda.groups(done,D4).today.length,0); eq(agenda.groups(done,D4).done.length,1);
+  eq(agenda.groups(agenda.edit(done,storyId,{done:""},102,103),D4).today.length,1);
+});
+await test("A2 an edit to an old copy does not reopen a completed item, including a repeated Dispatch action",async()=>{
+  const a = agenda.edit(baseTask,storyId,{done:D1},100,200);
+  const b = agenda.edit(baseTask,storyId,{star:true},100,300);
+  const copy = agenda.edit({},storyId,{title:"Same story",day:D1},0,400);
+  const x = agenda.merge(a,b);
+  eq(x[storyId].done,D1); eq(x[storyId].star,true);
+  eq(agenda.merge(copy,x)[storyId].done,D1);
+  eq(agenda.merge(a,b),agenda.merge(b,a));
+  eq(agenda.merge(x,x),x); eq(agenda.merge(x,copy),agenda.merge(a,agenda.merge(b,copy)));
+  const reopen=agenda.edit(x,storyId,{done:""},300,310);
+  eq(agenda.merge(reopen,a)[storyId].done,"");
+});
+await test("A3 stale edits, reserved keys, malformed dates, overflow and empty titles are refused",async()=>{
+  eq(agenda.edit(baseTask,storyId,{title:"late"},99,150),null);
+  eq(agenda.edit(baseTask,storyId,{title:"   "},100,300),null);
+  eq(agenda.edit(baseTask,"constructor",{title:"Invalid",day:D2},0,300),null);
+  eq(agenda.edit(baseTask,storyId,{day:"2026-02-31"},100,300),null);
+  eq(agenda.merge(JSON.parse('{"__proto__":{},"constructor":{},"bogus":{"day":"2026-02-31"}}')),{});
+  eq(agenda.edit(baseTask,storyId,{star:true},100,2**51+1),null);
+  const removed=agenda.edit(baseTask,storyId,{removed:true},100,101);
+  eq(agenda.groups(agenda.merge(baseTask,removed),D2).today.length,0);
+  eq(agenda.edit(removed,storyId,{day:D2,title:"New"},101,102),null);
+});
+await test("A4 two devices sync independent plans, a completed task stays done and habits stay separate",async()=>{
+  const srv=fakeServer(), laptop=await device(srv);
+  laptop.S.set("agenda",baseTask); await laptop.S.flush();
+  const phone=await device(srv); eq(phone.S.get("agenda"),baseTask);
+  const at=agenda.edit(phone.S.get("agenda"),storyId,{done:D1},100,200);
+  const bt=agenda.edit(laptop.S.get("agenda"),storyId,{star:true},100,300);
+  phone.S.set("agenda",at);
+  laptop.S.set("agenda",agenda.edit(bt,"p-1234567890abcdef12345678",{day:D2,title:"One errand"},0,400));
+  await Promise.all([phone.S.sync(),laptop.S.sync()]);
+  await phone.S.sync(); await laptop.S.sync();
+  eq(phone.S.get("agenda"),laptop.S.get("agenda"));
+  eq(agenda.groups(phone.S.get("agenda"),D2).today.length,1);
+  eq(agenda.groups(laptop.S.get("agenda"),D2).done.length,1);
+  assert.equal(srv.get("u1",D1),undefined);assert.equal(laptop.S.get("habits"),undefined);
+  await laptop.S.connect(srv.client,"u2"); assert.equal(laptop.S.get("agenda"),undefined);
+});
+await test("A5 Eastern date follows both clock changes and year boundaries",async()=>{
+  eq(agenda.eastern("2026-06-12T03:55:00Z"),"2026-06-11");
+  eq(agenda.eastern("2026-12-12T04:59:59Z"),"2026-12-11");
+  eq(agenda.eastern("2026-12-12T05:00:00Z"),"2026-12-12");
+  eq(agenda.shift("2026-12-31",1),"2027-01-01");
+  eq(agenda.shift("2028-02-28",1),"2028-02-29");
+});
+await test("A6 focus stays at three after merging more starred items",async()=>{
+  let items={};
+  for(let i=1;i<=6;i++) items=agenda.edit(items,storyId+i,{day:D1,title:"Thing "+i,star:true},0,100+i);
+  eq(agenda.groups(items,D1).today.filter(r=>r.star).map(r=>r.title),["Thing 4","Thing 5","Thing 6"]);
+  eq(agenda.groups(items,D1).today.length,6);
+});
+
+await test("A7 an offline task edit cannot revive a removal, and restoring it starts a clean lifetime",async()=>{
+  const gone = agenda.edit(baseTask,storyId,{removed:true},100,110);
+  const older = agenda.edit(baseTask,storyId,{done:D1,star:true,title:"Old draft"},100,500);
+  eq(agenda.merge(gone,older),gone);
+  eq(agenda.merge(older,gone),gone);
+  eq(gone[storyId],{removed:true,t:110});
+  const back = agenda.edit(gone,storyId,{title:"Returned",day:D2,issue:D1,removed:false,restore:true},110,80);
+  eq(back[storyId].t,111);
+  eq(agenda.merge(older,back),back);
+  eq(agenda.groups(back,D2).today.length,1);
+  const staleAdd=agenda.edit({},storyId,{title:"Another copy",day:D3,issue:D1,restore:true,removed:false},0,600);
+  eq(agenda.merge(gone,staleAdd),gone);
+});
+await test("A8 undo restores a completed story, explicitly adding it again creates an open task",async()=>{
+  const done=agenda.edit(baseTask,storyId,{done:D1},100,110);
+  const gone=agenda.edit(done,storyId,{removed:true},110,120);
+  const undo=agenda.edit(gone,storyId,{...done[storyId],removed:false,restore:true},120,130);
+  const back=agenda.edit(gone,storyId,{title:"One story",issue:D1,day:D2,removed:false,restore:true},120,130);
+  eq(agenda.groups(undo,D2).done.length,1);
+  eq(agenda.groups(back,D2).today.length,1);
+  eq(back[storyId].done,"");
+  eq(agenda.merge(back,done),back);
+});
+await test("A9 simultaneous title, scheduling, focus and completion edits combine by field",async()=>{
+  const renamed=agenda.edit(baseTask,storyId,{title:"New headline",day:D1},100,120);
+  const scheduled=agenda.edit(baseTask,storyId,{title:"One story",day:D2},100,130);
+  const starred=agenda.edit(baseTask,storyId,{star:true},100,140);
+  const done=agenda.edit(baseTask,storyId,{done:D2},100,150);
+  const joined=agenda.merge(agenda.merge(renamed,scheduled),agenda.merge(starred,done));
+  const task=joined[storyId];
+  eq([task.title,task.day,task.star,task.done],["New headline",D2,true,D2]);
+  const repeat=agenda.edit({},storyId,{title:"Original copy",day:D3,issue:D1},0,300);
+  const newTask=agenda.merge(joined,repeat)[storyId];
+  eq([newTask.title,newTask.day,newTask.star,newTask.done],["New headline",D2,true,D2]);
+});
+await test("A10 the edit form detects an incoming change even if the row clock is unchanged",async()=>{
+  const marked=agenda.edit(baseTask,storyId,{star:true},100,200);
+  const shown=agenda.groups(marked,D1).today[0];
+  const renamed=agenda.edit(baseTask,storyId,{title:"Incoming title"},100,110);
+  const current=agenda.merge(marked,renamed);
+  eq(current[storyId].t,shown.t);
+  eq(agenda.edit(current,storyId,{title:"Outdated form"},shown,210),null);
+  const fresh=agenda.groups(current,D1).today[0];
+  eq(agenda.edit(current,storyId,{day:D3},fresh,210)[storyId].title,"Incoming title");
+  eq(agenda.edit(current,storyId,{day:D3},{...fresh,id:"d-20261201-s-other"},211),null);
+});
+await test("A11 merges converge for deletion, restore, reopen, equal timestamps and reordered edits",async()=>{
+  const gone=agenda.edit(baseTask,storyId,{removed:true},100,150);
+  const back=agenda.edit(gone,storyId,{title:"One story",issue:D1,day:D2,restore:true},150,160);
+  const done=agenda.edit(baseTask,storyId,{done:D1},100,140);
+  const copies=[baseTask,gone,back,done,agenda.edit(done,storyId,{done:""},140,145),
+    agenda.edit(baseTask,storyId,{title:"Other title"},100,140),
+    agenda.edit(baseTask,storyId,{title:"Equal edit",day:D3},100,140),
+    agenda.edit(back,storyId,{star:true},160,170)];
+  for(const a of copies) {
+    eq(agenda.merge(a,a),a);
+    for(const b of copies){
+      eq(agenda.merge(a,b),agenda.merge(b,a));
+      for(const c of copies) eq(agenda.merge(a,agenda.merge(b,c)),agenda.merge(agenda.merge(a,b),c));
+    }
+  }
+});
+await test("A12 extra starred tasks stay editable, and renaming one does not change recent focus",async()=>{
+  let rows={};
+  for(let i=1;i<=4;i++)rows=agenda.edit(rows,storyId+i,{title:"Task "+i,day:D1,star:true},0,100+i);
+  const hidden = agenda.groups(rows,D1).today.find(x=>!x.star);
+  const renamed = agenda.edit(rows,hidden.id,{title:"Still visible"},hidden,120);
+  eq(agenda.groups(renamed,D1).today.filter(x=>x.star).map(x=>x.title),["Task 2","Task 3","Task 4"]);
+  eq(agenda.groups(renamed,D1).today.filter(x=>!x.star).map(x=>x.title),["Still visible"]);
+});
+await test("A13 two devices converge after an offline completion races a deletion",async()=>{
+  const srv=fakeServer(), first=await device(srv);
+  first.S.set("agenda",baseTask);await first.S.flush();
+  const other=await device(srv);
+  first.S.set("agenda",agenda.edit(first.S.get("agenda"),storyId,{removed:true},100,200));
+  await first.S.flush();
+  other.S.set("agenda",agenda.edit(other.S.get("agenda"),storyId,{done:D2},100,300));
+  await other.S.flush();await first.S.sync();
+  eq(other.S.get("agenda"),first.S.get("agenda"));
+  eq(other.S.get("agenda")[storyId],{removed:true,t:200});
+});
+
 console.log(`\n${passed} passed, ${failed} failed` + (skipped ? `, ${skipped} skipped` : ""));
 // Retries the app schedules after a failed upload (with backoff) would otherwise keep the process alive.
 process.exit(failed ? 1 : 0);

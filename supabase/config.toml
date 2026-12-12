@@ -1,0 +1,3 @@
+# Merge only this stanza into the project's Supabase config.
+[functions.dispatch-inbox]
+verify_jwt = false # The function verifies its own independent credential before parsing client data.

@@ -580,6 +580,7 @@
 
   <div class="dashboard" id="view-today">
     <div class="span-4 install-note glass" id="installNote" hidden></div>
+    <section class="span-4 dp-home" id="dayDesk" aria-label="Daily plan and Dispatch" hidden></section>
     <div class="span-4 fifteen" id="fifteen"></div>
     <div class="tile span-1 stat-tile" id="tile-progress">
       <div class="tile-label">Today</div>
@@ -602,7 +603,7 @@
     <div class="tile span-4" id="tile-learn"></div>
     <div class="span-4 bible-continue" id="tile-bible" hidden></div>
 
-    <div class="section-eyebrow span-4">Physical performance</div>
+    <div class="section-eyebrow span-4" id="eyebrow-physical">Physical performance</div>
     <div class="tile span-2" id="tile-strength"></div>
     <div class="tile span-2" id="tile-cardio"></div>
     <div class="tile span-4" id="tile-stretch"></div>
@@ -627,6 +628,7 @@
 
   <div id="view-deck" class="deck-view" style="display:none;"></div>
 
+  <div id="view-dispatch" class="dp-reader" style="display:none;"></div>
   <div id="view-story" class="story-view" style="display:none;"></div>
 
   <div id="view-history" class="history-view" style="display:none;">
@@ -643,6 +645,7 @@
 <script defer src="bible.js"></script>
 <script defer src="mass.js"></script>
 <script defer src="deck.js"></script>
+<script defer src="dispatch.js"></script>
 <script>
 (function () {
   var IDX_KEY = "morning-ledger-idx-v7";
@@ -665,6 +668,15 @@
     "diet":     { emoji: "🥗", label: "Dial in my diet" },
     "creatine": { emoji: "💊", label: "Creatine" }
   };
+  // The editable daily list lives in AppState "habits" (shape and merge: mergeHabits in state.js). Custom habits
+  // have ids "c-" + 4 to 16 of [a-z0-9]; a built-in can be renamed, rescheduled, reordered or hidden, never deleted.
+  var CUSTOM_HABIT_RE = /^c-[a-z0-9]{4,16}$/;
+  var CHECKLIST_IDS = ["make-bed", "shower", "book", "journal", "diet", "creatine"];   // built-ins shown as Checklist rows
+  var DEFAULT_HABIT_EMOJI = "✅";
+  var EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
+  var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function isBuiltinHabit(id) { return typeof id === "string" && Object.prototype.hasOwnProperty.call(TASK_META, id); }
+  function isHabitId(id) { return isBuiltinHabit(id) || (typeof id === "string" && CUSTOM_HABIT_RE.test(id)); }
 
   // A new mini crossword every day: pick a 5-letter "spine" word (the down
   // clue), then independently pick a 3-letter across word for each of rows
@@ -841,15 +853,17 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
+    "[data-dp-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
     '[data-act="v-mark"]', '[data-act="unmark"]', '[data-act="toggle-read"]', '[data-act^="plan-"]', '[data-act="pray"]',
     '[data-act="size-down"]', '[data-act="size-up"]', '[data-act="nums"]', "[data-custom-plan] button",       // Bible
     '[data-dk="start"]', '[data-dk="grade"]', '[data-dk="giveup"]', '[data-dk="reveal"]', '[data-dk="suspend-current"]',
-    '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button"   // word deck
+    '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button",   // word deck
+    ".hb-dialog [data-hb]", ".hb-in-label", ".hb-in-emoji", ".hb-add button", "[data-hb-undo]"                 // the daily list
   ].join(",");
-  var WRITE_FORMS = ".ln-fill, .dk-type, .dk-add, [data-custom-plan]";
+  var WRITE_FORMS = ".ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
   var readOnly = false;
   (function () {
     var s = document.createElement("style");
@@ -861,16 +875,21 @@
     readOnly = !!(W && W.account() && !W.isWriter() && !(W.blocked && W.blocked()));   // blocked: a storage problem (header)
     document.body.classList.toggle("is-readonly", readOnly);
     document.getElementById("readOnlyBar").hidden = !readOnly;
+    var inSheet = document.querySelector(".hb-ro");      // the same note inside the "Edit list" sheet (a modal)
+    if (inSheet) inSheet.hidden = !readOnly;
   }
   var flashTimer = null;
   function flashReadOnly() {
-    var bar = document.getElementById("readOnlyBar");
-    if (!bar || bar.hidden) return;
-    bar.classList.remove("is-flash");
-    void bar.offsetWidth;
-    bar.classList.add("is-flash");
+    [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro")].forEach(function (bar) {
+      if (!bar || bar.hidden) return;
+      bar.classList.remove("is-flash");
+      void bar.offsetWidth;
+      bar.classList.add("is-flash");
+    });
     clearTimeout(flashTimer);
-    flashTimer = setTimeout(function () { bar.classList.remove("is-flash"); }, 1200);
+    flashTimer = setTimeout(function () {
+      [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro")].forEach(function (bar) { if (bar) bar.classList.remove("is-flash"); });
+    }, 1200);
   }
   ["click", "keydown", "submit"].forEach(function (type) {
     document.addEventListener(type, function (e) {
@@ -882,12 +901,13 @@
       flashReadOnly();
     }, true);
   });
-  document.getElementById("useHereBtn").addEventListener("click", function () {
-    var btn = this;
+  // "Use here": the bar's button, and the same button inside the "Edit list" sheet.
+  function useHere(btn) {
     if (!window.Writer) return;
     btn.disabled = true;
     Writer.takeOver().then(function () { btn.disabled = false; paintWriter(); });
-  });
+  }
+  document.getElementById("useHereBtn").addEventListener("click", function () { useHere(this); });
   if (window.Writer) Writer.onChange(function (on, why) {
     // Hidden (coming back decides again) or switching account (attachAccount repaints once that's settled).
     if (why === "away" || why === "account") return;
@@ -900,7 +920,10 @@
   // read-only tab is refused, and state.js puts the stored day back on screen), queued field by field, then
   // sent. A field leaves the queue only once the server has that value, so edits made offline are never lost.
   // If the device itself refuses the save (storage full or blocked), the header says so (onSaveError).
+  // beforePersist (set by startApp) writes today's list into the day (tasks._plan) as part of every save of today.
+  var beforePersist = null;
   function persistDay(dateKey) {
+    if (beforePersist) { try { beforePersist(dateKey); } catch (e) { console.error(e); } }
     var queued = daySync ? daySync.persist(dateKey) : false;
     paintStatus();
     if (fifteen) fifteen.paint();
@@ -911,9 +934,15 @@
   //  - "Saved on this device · sync pending" (quiet) while anything here is not yet confirmed by the server;
   //  - "Not synced: <reason>" (red) once uploads have failed several times in a row.
   var SYNC_REASONS = { offline: "offline", "signed-out": "signed out", refused: "refused by the server", "too-large": "too large to send", conflict: "kept changing elsewhere", storage: "device storage full", "read-only": "open in another tab" };
+  // onStoredAgain (set by startApp) runs once whenever this device goes from holding unstored changes to having
+  // everything stored, whichever path stored them.
+  var onStoredAgain = null, hadUnstored = false;
   function paintStatus() {
     var d = daySync ? daySync.status() : { pending: 0, unsaved: daySync ? 0 : 1, failing: 0 };
     var a = window.AppState && AppState.status ? AppState.status() : { pending: 0, unsaved: 0, failing: 0 };
+    var unstored = !!(d.unsaved || a.unsaved);
+    if (hadUnstored && !unstored && onStoredAgain) setTimeout(onStoredAgain, 0);
+    hadUnstored = unstored;
     var warn = document.getElementById("saveWarning"), sync = document.getElementById("syncStatus");
     if (warn) warn.hidden = !(d.unsaved || a.unsaved || (window.Writer && Writer.blocked && Writer.blocked()));
     if (!sync) return;
@@ -951,7 +980,8 @@
 
   document.getElementById("googleSignInBtn").addEventListener("click", function () {
     if (!supa) return;
-    supa.auth.signInWithOAuth({ provider: "google", options: { redirectTo: CANONICAL_URL } });
+    // The browser may be signed in to a different Google account than the one used for the archive.
+    supa.auth.signInWithOAuth({ provider: "google", options: { redirectTo: CANONICAL_URL, queryParams: { prompt: "select_account" } } });
   });
   document.getElementById("signOutBtn").addEventListener("click", function () {
     if (!supa) return;
@@ -1039,6 +1069,7 @@
   function onAuth(event, session) {
     if (!session) {
       if (event === "SIGNED_OUT") {
+        if (window.DispatchDesk && DispatchDesk.clear) DispatchDesk.clear();
         authGen++;
         clearTimeout(bootTimer);
         currentUser = null;
@@ -1054,7 +1085,10 @@
       return;
     }
     // A different account than the one this page was started for: start over cleanly as that account.
-    if (booted && bootedAs && bootedAs !== session.user.id) { location.reload(); return; }
+    if (booted && bootedAs && bootedAs !== session.user.id) {
+      if (window.DispatchDesk && DispatchDesk.clear) DispatchDesk.clear();
+      location.reload(); return;
+    }
     var changed = !currentUser || currentUser.id !== session.user.id;
     currentUser = session.user;
     if (changed) {
@@ -1062,7 +1096,13 @@
       bootedAs = session.user.id;
       attachAccount(supa, session.user.id);
     }
-    if (booted) { if (changed) syncNow(true); return; }
+    if (booted) {
+      if (changed) {
+        syncNow(true);
+        whenModules(function () { if (window.DispatchDesk && DispatchDesk.refresh) DispatchDesk.refresh(); });
+      }
+      return;
+    }
     // Wait for the server copy, but only a few seconds: on a slow connection the app opens from this
     // device's copy and the server's changes are merged in when they arrive. Either way only if nobody signed
     // out in the meantime.
@@ -1196,22 +1236,87 @@
   function register(id, unitEl) { registry[id] = { unit: unitEl }; }
   function updateCompletedVisibility() { completedTile.classList.toggle("show", doneListEl.children.length > 0); }
 
+  // ==================== the daily list: which habits count, and on which day ====================
+  // AppState "habits". The rules (validation, merge, list order, planFor, the day's _plan, edits, moves) live in
+  // state.js as AppState.habits, shared with tools/test-state.mjs; this is the page's side. Cached until it changes.
+  var H = window.AppState && AppState.habits ? AppState.habits : null;
+  var habitsCache = null;
+  function habitItems() {
+    if (!habitsCache) habitsCache = H ? H.clean(AppState.get("habits")).items : {};
+    return habitsCache;
+  }
+  function itemOf(id) { var items = habitItems(); return Object.prototype.hasOwnProperty.call(items, id) ? items[id] : null; }
+  // A habit's name and emoji: a built-in's (with any override), a custom habit's (deleted ones too, for History),
+  // or a neutral fallback for an id this device doesn't know.
+  function habitMeta(id) {
+    var it = isHabitId(id) ? itemOf(id) : null;
+    if (isBuiltinHabit(id)) return { label: (it && it.label) || TASK_META[id].label, emoji: (it && it.emoji) || TASK_META[id].emoji };
+    if (it) return { label: it.label, emoji: it.emoji || DEFAULT_HABIT_EMOJI };
+    return { label: "Removed task", emoji: "" };
+  }
+  // Every habit that can be on the list (all built-ins, and custom habits not deleted), in list order.
+  function habitList() {
+    return H ? H.list(habitItems()) : ALL_TASK_IDS.map(function (id, i) { return { id: id, builtin: true, idx: i, order: i, days: null, hidden: false }; });
+  }
+  // The habits that count on a day, in list order (AppState.habits.planFor): today, the live list for today's
+  // weekday; a past day, its _plan entries that are on (odd); a day from before the list was editable, the 14 built-ins.
+  // Every count in the app (ring, streak, the 14-day strip, History) goes through here.
+  function planFor(dateKey, dayState) { return H ? H.planFor(habitItems(), dateKey, key, dayState) : ALL_TASK_IDS.slice(); }
+  function countDay(dateKey, dayState) {
+    var s = dayState || {}, plan = planFor(dateKey, s);
+    return { plan: plan, total: plan.length, done: plan.filter(function (id) { return !!s[id]; }).length };
+  }
+  function plannedToday() { var on = Object.create(null); planFor(key, todayState).forEach(function (id) { on[id] = 1; }); return on; }
+  // Every save of today writes today's list into the day (tasks._plan, AppState.habits.planMap; each entry is
+  // rev * 2 + on, see state.js): never a past day.
+  beforePersist = function (d) {
+    if (!H || d !== key || !todayState) return;
+    if (AppState.isSaved && !AppState.isSaved()) return;                    // the list isn't stored: leave the plan
+    todayState._plan = H.planMap(habitItems(), key, todayState._plan);
+  };
+  // The list or today's saved day changed elsewhere: once both are here, today's _plan must match the list, or the
+  // day would count the old list after midnight. The writer tab saves the difference (a read-only tab follows the
+  // writer). Entries from the newer definition win wherever copies meet, so this settles and never ping-pongs.
+  function reconcileToday() {
+    if (!H || !window.Writer || !Writer.isWriter() || key !== todayKey()) return;
+    if (AppState.isSaved && !AppState.isSaved()) return;                      // only from a stored list
+    // Same revision, other on/off bit (two definitions stamped with the same t): stamp each again, unchanged, at
+    // rev + 1 through the normal save path, which also saves today's plan from it.
+    var clash = H.planConflicts(habitItems(), key, todayState);
+    if (clash.length) {
+      var same = {};
+      clash.forEach(function (id) { same[id] = {}; });
+      saveHabits(same, 0);
+      return;
+    }
+    if (H.reconcileDay(habitItems(), key, todayState, cardioToday)) persistDay(key);
+  }
+
+  function chipOf(id) {
+    for (var i = 0; i < doneListEl.children.length; i++) if (doneListEl.children[i].getAttribute("data-id") === id) return doneListEl.children[i];
+    return null;
+  }
+  function paintChip(chip, id) {
+    var meta = habitMeta(id);
+    chip.querySelector(".dc-emoji").textContent = meta.emoji;
+    chip.querySelector(".dc-text").textContent = meta.label;
+  }
   function addChip(id) {
-    var meta = TASK_META[id];
     var chip = document.createElement("div");
     chip.className = "done-chip";
     chip.setAttribute("data-id", id);
     chip.setAttribute("role", "button");
     chip.setAttribute("tabindex", "0");
     chip.title = "Mark not done";
-    chip.innerHTML = '<span class="dc-check">✓</span><span>' + meta.emoji + '</span><span class="dc-text">' + esc(meta.label) + '</span>';
+    chip.innerHTML = '<span class="dc-check">✓</span><span class="dc-emoji"></span><span class="dc-text"></span>';
+    paintChip(chip, id);
     chip.addEventListener("click", function () { toggleTask(id); });
     chip.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleTask(id); } });
     doneListEl.appendChild(chip);
     updateCompletedVisibility();
   }
   function removeChip(id) {
-    var chip = doneListEl.querySelector('.done-chip[data-id="' + id + '"]');
+    var chip = chipOf(id);
     if (chip) chip.remove();
     updateCompletedVisibility();
   }
@@ -1257,7 +1362,8 @@
     el.classList.add("unit-in");
   }
   function setCheckboxVisual(id, done) {
-    document.querySelectorAll('[data-checkbox-for="' + id + '"]').forEach(function (box) {
+    document.querySelectorAll("[data-checkbox-for]").forEach(function (box) {
+      if (box.getAttribute("data-checkbox-for") !== id) return;
       box.classList.toggle("done", done);
       var host = box.closest('[role="checkbox"]');
       if (host) host.setAttribute("aria-checked", done ? "true" : "false");
@@ -1293,10 +1399,20 @@
   // Only the on-screen change (the chip, the tile folding away, the ring), for a habit already saved.
   function showTaskDone(id, nowDone) {
     if (!!todayState[id] !== nowDone) return;
-    if (!!doneListEl.querySelector('.done-chip[data-id="' + id + '"]') === nowDone) return;
+    var reg = registry[id];
+    if (!plannedToday()[id]) {
+      // Not on today's list (hidden, or not one of today's days): the tick is kept but not counted and has no
+      // chip. Its row or tile stays folded or open to match, ready for when it is back on the list.
+      setCheckboxVisual(id, nowDone);
+      removeChip(id);
+      if (reg) { clearTimeout(reg.unit._unitTimer); reg.unit.classList.remove("unit-out", "unit-in"); reg.unit.style.display = nowDone ? "none" : ""; }
+      renderProgress();
+      renderHistory();
+      return;
+    }
+    if (!!chipOf(id) === nowDone) return;
     setCheckboxVisual(id, nowDone);
     if (nowDone) buzz(8);
-    var reg = registry[id];
     if (nowDone) {
       addChip(id);
       if (reg) collapseUnit(reg.unit);
@@ -1312,32 +1428,539 @@
     setTaskDone(id, !todayState[id]);
   }
   function checkboxHTML(id) {
-    return '<div class="chk-box' + (todayState[id] ? ' done' : '') + '" data-checkbox-for="' + id + '"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>';
+    return '<div class="chk-box' + (todayState[id] ? ' done' : '') + '" data-checkbox-for="' + escAttr(id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>';
   }
 
-  (function () {
-    var el = document.getElementById("tile-checklist");
-    var items = ["make-bed", "shower", "book", "journal", "diet", "creatine"];
-    var html = '<div class="tile-label">Checklist</div><div id="checklist-rows" class="group">';
-    items.forEach(function (id) {
-      var m = TASK_META[id];
-      html += '<div class="chk-row" data-id="' + id + '" role="checkbox" tabindex="0" aria-checked="' + !!todayState[id] + '">' +
-        checkboxHTML(id) + '<span class="chk-emoji">' + m.emoji + '</span><span class="chk-text">' + esc(m.label) + '</span></div>';
-    });
-    html += '</div>';
-    el.innerHTML = html;
-    items.forEach(function (id) {
-      var row = el.querySelector('.chk-row[data-id="' + id + '"]');
+  // ---- Checklist tile: the six built-in checklist habits and the custom habits, in list order ----
+  // Rendered again whenever the list changes (here or on another device); ticks live in the day, so nothing
+  // done is lost. A row off today's list is hidden (reflectToday), never removed from the list itself.
+  var checklistEl = document.getElementById("tile-checklist");
+  checklistEl.innerHTML = '<div class="hb-tile-head"><div class="tile-label" id="checklist-label">Checklist</div>' +
+    '<button type="button" class="hb-open btn-ghost glass-chip" aria-haspopup="dialog">Edit list</button></div>' +
+    '<div id="checklist-rows" class="group" role="group" aria-labelledby="checklist-label"></div>';
+  var checklistRows = checklistEl.querySelector("#checklist-rows");
+  function renderChecklist() {
+    var a = document.activeElement;
+    var focusId = a && a.parentNode === checklistRows ? a.getAttribute("data-id") : null;
+    Object.keys(registry).forEach(function (id) { if (registry[id].unit.parentNode === checklistRows) delete registry[id]; });
+    var list = habitList(), html = "";
+    // One sorted list: the six checklist built-ins and every custom habit, in the order the list gives them.
+    list.filter(function (h) { return !h.builtin || CHECKLIST_IDS.indexOf(h.id) !== -1; })
+      .forEach(function (h) {
+        var m = habitMeta(h.id);
+        html += '<div class="chk-row" data-id="' + escAttr(h.id) + '" role="checkbox" tabindex="0" aria-checked="' + !!todayState[h.id] + '">' +
+          checkboxHTML(h.id) + '<span class="chk-emoji" aria-hidden="true">' + esc(m.emoji) + '</span><span class="chk-text">' + esc(m.label) + '</span></div>';
+      });
+    checklistRows.innerHTML = html;
+    Array.prototype.forEach.call(checklistRows.children, function (row) {
+      var id = row.getAttribute("data-id");
       register(id, row);
-      row.addEventListener("click", function () { toggleTask(id); });
-      row.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleTask(id); } });
+      if (todayState[id]) row.style.display = "none";
+      if (id === focusId) { try { row.focus({ preventScroll: true }); } catch (e) {} }
     });
-  })();
+  }
+  function checklistRowOf(e) {
+    var row = e.target && e.target.closest ? e.target.closest(".chk-row") : null;
+    if (!row || row.parentNode !== checklistRows) return null;
+    var id = row.getAttribute("data-id");
+    return registry[id] && registry[id].unit === row ? id : null;
+  }
+  checklistRows.addEventListener("click", function (e) { var id = checklistRowOf(e); if (id) toggleTask(id); });
+  checklistRows.addEventListener("keydown", function (e) {
+    if (e.key !== " " && e.key !== "Enter") return;
+    var id = checklistRowOf(e);
+    if (id) { e.preventDefault(); toggleTask(id); }
+  });
+  renderChecklist();
 
   function contentHead(id) {
-    var m = TASK_META[id];
-    return '<div class="content-head" data-id="' + id + '" role="checkbox" tabindex="0" aria-checked="' + !!todayState[id] + '">' +
-      checkboxHTML(id) + '<span class="emoji">' + m.emoji + '</span><span class="title">' + m.label + '</span></div>';
+    var m = habitMeta(id);
+    return '<div class="content-head" data-id="' + escAttr(id) + '" role="checkbox" tabindex="0" aria-checked="' + !!todayState[id] + '">' +
+      checkboxHTML(id) + '<span class="emoji">' + esc(m.emoji) + '</span><span class="title">' + esc(m.label) + '</span></div>';
+  }
+  // A built-in renamed or given a new emoji (here or on another device): its tile's heading follows.
+  function refreshHeads() {
+    document.querySelectorAll("#view-today .content-head[data-id]").forEach(function (head) {
+      var id = head.getAttribute("data-id");
+      if (!isBuiltinHabit(id)) return;
+      var m = habitMeta(id), e = head.querySelector(".emoji"), t = head.querySelector(".title");
+      if (e && e.textContent !== m.emoji) e.textContent = m.emoji;
+      if (t && t.textContent !== m.label) t.textContent = m.label;
+    });
+  }
+
+  // ---- Saving the list ----
+  // Changes { id: patch } (AppState.habits.edit stamps each changed item at least one past its previous stamp, so a
+  // slow clock still wins with the newest change), saved with AppState.set. If today already has a saved day, its
+  // _plan is saved too (persistDay stamps it). Returns true only when both are stored on this device; otherwise
+  // it says why and returns false, and the caller keeps what the user typed for a retry. (A change the device
+  // couldn't store stays on screen and is kept in memory and retried by state.js, so a retry with the same id
+  // never makes a second copy.)
+  // now: the clock to stamp with (0 when settling a same-revision conflict, see reconcileToday).
+  function saveHabits(patches, now) {
+    if (!H || !AppState.set) return refused();
+    var ids = Object.keys(patches).filter(isHabitId);
+    if (!ids.length) return false;
+    ensureToday();
+    var clean = {};
+    ids.forEach(function (id) { clean[id] = patches[id]; });
+    var edited = H.edit(habitItems(), clean, now === undefined ? Date.now() : now, todayState._plan);
+    if (!edited) return refused();                                          // a stamp past the ceiling: never saved as 0
+    var saved = AppState.set("habits", { items: edited });
+    habitsCache = null;
+    if (saved === undefined) return refused();                               // refused: nothing changed
+    var stored = !AppState.isSaved || AppState.isSaved();
+    // Today's plan is written only once the list it comes from is stored, so it never advertises a revision that
+    // isn't on this device.
+    if (stored && H.daySaved(todayState, cardioToday) && (persistDay(key) === false || (daySync && daySync.status().unsaved))) stored = false;
+    // A change made here: the fields editing these habits now edit the new definition (what they show is kept).
+    ids.forEach(function (id) { snapField(id, "label"); snapField(id, "emoji"); });
+    if (stored) retireDrafts();
+    habitsChanged(true);
+    return stored ? true : refused();
+  }
+  function saveHabit(id, patch) { var p = {}; p[id] = patch; return saveHabits(p); }
+  // An edit to an existing habit, decided at once (AppState.habits.checkEdit), never by waiting. If today's saved
+  // plan was made from a newer definition than this device holds and the device is online, the edit is refused:
+  // nothing changes, what was typed stays in its field, and the list is fetched in the background; the sheet
+  // repaints when it arrives and the user repeats the edit against it. Offline it goes onto the local copy (the
+  // newest change per habit wins). A deleted habit takes no ordinary edit; only undo (restoring it) changes it.
+  function guardedSave(patches, undo) {
+    if (!H) return refused();
+    ensureToday();
+    var items = habitItems(), online = !(window.navigator && navigator.onLine === false), verdict = "ok";
+    Object.keys(patches).forEach(function (id) {
+      var v = H.checkEdit(items, id, todayState._plan, online, !!undo);
+      if (v === "stale" || (v === "deleted" && verdict === "ok")) verdict = v;
+    });
+    if (verdict === "stale") {
+      sheetStatus("This task was changed on another device. Getting the latest, try again in a moment.");
+      try { Promise.resolve(AppState.sync()).catch(function () {}); } catch (e) {}
+      return false;
+    }
+    if (verdict === "deleted") { sheetStatus("That task has been deleted, so nothing was changed. Undo brings it back."); return false; }
+    return saveHabits(patches);
+  }
+  // What was typed into a name or emoji field whose Enter was refused: kept on screen through repaints while the
+  // sheet stays open (it is gone on the next opening).
+  var fieldDrafts = Object.create(null);
+  function draftOf(id, field) { return fieldDrafts[id] && typeof fieldDrafts[id][field] === "string" ? fieldDrafts[id][field] : null; }
+  function setDraft(id, field, v) {
+    if (v === null) { if (fieldDrafts[id]) delete fieldDrafts[id][field]; return; }
+    (fieldDrafts[id] = fieldDrafts[id] || {})[field] = v;
+  }
+  // The definition a name or emoji field is editing: its item's t and stored value, taken when the field gains
+  // focus or its row is drawn with no edit in progress, and after Enter. A save on losing focus (including the blur
+  // that closing the sheet causes) happens only if the item is still that definition; see commitField.
+  var fieldSnaps = Object.create(null);
+  function storedField(id, field) { var it = itemOf(id); return field === "label" ? (it && it.label) || "" : (it && it.emoji) || DEFAULT_HABIT_EMOJI; }
+  function snapField(id, field) { var it = itemOf(id); (fieldSnaps[id] = fieldSnaps[id] || {})[field] = { t: it ? it.t : 0, value: storedField(id, field) }; }
+  function snapOf(id, field) { return fieldSnaps[id] && fieldSnaps[id][field] ? fieldSnaps[id][field] : null; }
+  // Is everything saved here stored on this device (the same durability check saveHabits makes)?
+  function storedNow() { return (!AppState.isSaved || AppState.isSaved()) && !(daySync && daySync.status().unsaved); }
+  // A change already made on screen but refused by this device's storage: try storing it again.
+  function retryPending() {
+    if (AppState.saveNow) AppState.saveNow();
+    if (H && H.daySaved(todayState, cardioToday)) persistDay(key);
+    if (!storedNow()) return refused();
+    retireDrafts();
+    return true;
+  }
+  // A refused draft whose text is now what is stored has nothing left to keep.
+  function retireDrafts() {
+    Object.keys(fieldDrafts).forEach(function (id) {
+      ["label", "emoji"].forEach(function (f) { if (draftOf(id, f) !== null && itemOf(id) && draftOf(id, f).trim() === storedField(id, f)) setDraft(id, f, null); });
+    });
+  }
+  // On opening and closing the sheet: a list change this device could not store is tried again, and if it still
+  // can't be stored it is dropped (AppState.revert), so the sheet shows what is on disk. A restore (Undo) dropped
+  // this way is remembered, so the sheet offers Undo for it again.
+  var lostRestores = [];
+  function settleUnsaved() {
+    if (!H || !AppState.isSaved || AppState.isSaved()) return;
+    if (AppState.saveNow) AppState.saveNow();
+    if (AppState.isSaved() || !AppState.revert) return;
+    var before = habitItems();
+    AppState.revert("habits");
+    habitsCache = null;
+    var after = habitItems();
+    Object.keys(after).forEach(function (id) {
+      if (after[id].del && before[id] && !before[id].del && lostRestores.indexOf(id) === -1) lostRestores.push(id);
+    });
+  }
+  function refused() {
+    flashReadOnly();
+    sheetStatus(readOnly ? "Not saved: Daily Briefing is open in another tab. Tap Use here, then try again."
+      : "Not saved on this device: its storage is full or blocked. The change is on screen; free some space, then try again.");
+    return false;
+  }
+  // The list changed (local: saved here; otherwise another device or tab changed it): repaint what shows it.
+  function habitsChanged(local) {
+    habitsCache = null;
+    renderChecklist();
+    refreshHeads();
+    reflectToday();
+    renderProgress();
+    renderHistory();
+    if (currentView === "history") renderHistoryTab();
+    if (sheet && sheet.open) {
+      if (local) renderSheet(); else renderSheetSoon();
+      var u = sheet.querySelector("[data-hb-undo]"), ui = u ? itemOf(u.getAttribute("data-hb-undo")) : null;
+      if (u && !(ui && ui.del) && storedNow()) { if (document.activeElement === u) { try { sheet.querySelector(".hb-x").focus(); } catch (e) {} } u.remove(); }
+    }
+    if (!local) setTimeout(reconcileToday, 0);
+  }
+  if (window.AppState && AppState.subscribe) AppState.subscribe(function (k) { if (k === "habits") habitsChanged(false); });
+  // A list this device couldn't store is stored now (a retry on opening or closing the sheet, retryPending, or any
+  // later save): today's plan catches up, since nothing was stamped from it while it was unstored.
+  onStoredAgain = function () { reconcileToday(); };
+  // Becoming the writer (start-up, "Use here", coming back): the list may have changed while this tab only read.
+  if (window.Writer) Writer.onChange(function (on) { if (on) setTimeout(reconcileToday, 0); });
+
+  // ---- "Edit list": a sheet over Today to add, rename, schedule, hide, reorder and delete habits ----
+  var sheet = null, addDays = EVERY_DAY.slice();
+  var openListBtn = checklistEl.querySelector(".hb-open");
+  var HB_ICON = {
+    up: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    down: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M5.5 11l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    close: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  function sameDays(a, b) { return a.length === b.length && a.every(function (d, i) { return d === b[i]; }); }
+  function daysText(days) {
+    if (!days || sameDays(days, EVERY_DAY)) return "Every day";
+    if (!days.length) return "No days";
+    if (sameDays(days, [1, 2, 3, 4, 5])) return "Weekdays";
+    if (sameDays(days, [0, 6])) return "Weekends";
+    return days.map(function (d) { return DAY_NAMES[d].slice(0, 3); }).join(", ");
+  }
+  function dayButtons(days, attr, name) {
+    var on = days || EVERY_DAY, html = "";
+    DAY_NAMES.forEach(function (n, d) {
+      html += '<button type="button" class="hb-day" ' + attr + ' data-d="' + d + '" aria-pressed="' + (on.indexOf(d) !== -1) + '" aria-label="' + n + '" title="' + n + '">' + n.charAt(0) + '</button>';
+    });
+    var q = attr === "data-hb=\"day\"" ? "data-hb" : "data-add-quick";
+    return html + '<span class="hb-quicks"><button type="button" class="hb-quick" ' + q + '="every" aria-label="Every day' + name + '">Every day</button>' +
+      '<button type="button" class="hb-quick" ' + q + '="weekdays" aria-label="Weekdays only' + name + '">Weekdays</button></span>';
+  }
+  function sheetEl() {
+    if (sheet) return sheet;
+    sheet = document.createElement("dialog");
+    sheet.className = "hb-dialog";
+    sheet.setAttribute("aria-labelledby", "hb-title");
+    sheet.innerHTML = '<div class="hb-in">' +
+      '<div class="hb-head"><h2 class="hb-title" id="hb-title">Your daily list</h2>' +
+      '<button type="button" class="hb-x" data-hb-close aria-label="Close">' + HB_ICON.close + '</button></div>' +
+      '<div class="hb-body">' +
+      '<p class="hb-intro">What counts on Today. Pick each task’s days, hide or reorder anything, and add your own. Built-in habits can be hidden but not deleted.</p>' +
+      '<div class="hb-ro" role="status"' + (readOnly ? '' : ' hidden') + '><span>Open in another tab, so changes can’t be saved here.</span><button type="button" class="btn-ghost glass-chip" data-hb-usehere>Use here</button></div>' +
+      '<p class="hb-status" role="status" aria-live="polite"></p>' +
+      '<ol class="hb-list" aria-label="Daily list"></ol>' +
+      '<form class="hb-add" novalidate aria-labelledby="hb-add-title">' +
+      '<h3 class="hb-add-title" id="hb-add-title">Add a task</h3>' +
+      '<div class="hb-add-fields">' +
+      '<label class="hb-field hb-field-emoji"><span>Emoji</span><input name="hbEmoji" maxlength="16" autocomplete="off" placeholder="' + DEFAULT_HABIT_EMOJI + '"></label>' +
+      '<label class="hb-field hb-field-label"><span>Task</span><input name="hbLabel" maxlength="60" autocomplete="off" required aria-describedby="hb-add-msg" enterkeyhint="done"></label>' +
+      '</div>' +
+      '<div class="hb-days" role="group" aria-label="Days for the new task"></div>' +
+      '<div class="hb-add-foot"><span class="hb-add-msg" id="hb-add-msg" role="alert"></span><button type="submit" class="btn primary">Add task</button></div>' +
+      '</form></div></div>';
+    document.body.appendChild(sheet);
+    paintAddDays();
+    sheet.addEventListener("click", onSheetClick);
+    sheet.addEventListener("change", function (e) { if (e.target.hasAttribute("data-hb-field")) commitField(e.target, false); });
+    sheet.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target.hasAttribute && e.target.hasAttribute("data-hb-field")) { e.preventDefault(); commitField(e.target, true); }
+    });
+    sheet.addEventListener("focusout", function (e) {
+      var f = e.target, row = f && f.hasAttribute && f.hasAttribute("data-hb-field") ? f.closest(".hb-row") : null;
+      if (!row) return;
+      var id = row.getAttribute("data-id"), field = f.getAttribute("data-hb-field");
+      if (draftOf(id, field) === null && itemOf(id)) refreshUntouched(f, id, field);
+    });
+    sheet.addEventListener("focusin", function (e) {
+      var f = e.target, row = f && f.hasAttribute && f.hasAttribute("data-hb-field") ? f.closest(".hb-row") : null;
+      if (row && draftOf(row.getAttribute("data-id"), f.getAttribute("data-hb-field")) === null) snapField(row.getAttribute("data-id"), f.getAttribute("data-hb-field"));
+    });
+    sheet.querySelector(".hb-add").addEventListener("submit", function (e) { e.preventDefault(); addHabit(e.currentTarget); });
+    sheet.addEventListener("close", function () {
+      settleUnsaved();
+      try { openListBtn.focus({ preventScroll: true }); } catch (e) {}
+    });
+    return sheet;
+  }
+  function openSheet() {
+    var dlg = sheetEl();
+    // Built fresh from storage on every opening: no field, value or draft survives from the last one.
+    fieldDrafts = Object.create(null); fieldSnaps = Object.create(null);
+    settleUnsaved();
+    dlg.querySelector(".hb-list").innerHTML = "";
+    renderSheet();
+    sheetStatus("");
+    var lost = lostRestores.filter(function (id) { var it = itemOf(id); return it && it.del; });
+    lostRestores = [];
+    if (lost.length) sheetStatus("“" + habitMeta(lost[lost.length - 1]).label + "” is still deleted: restoring it couldn’t be stored on this device.", lost[lost.length - 1]);
+    var ro = dlg.querySelector(".hb-ro");
+    if (ro) ro.hidden = !readOnly;
+    if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } }
+    try { dlg.querySelector(".hb-x").focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeSheet() { if (sheet && sheet.open) sheet.close(); }
+  openListBtn.addEventListener("click", openSheet);
+  function sheetStatus(text, undoId) {
+    var el = sheet && sheet.querySelector(".hb-status");
+    if (!el) return;
+    el.textContent = text;
+    if (undoId) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn-ghost glass-chip"; b.textContent = "Undo";
+      b.setAttribute("data-hb-undo", undoId);
+      el.appendChild(document.createTextNode(" "));
+      el.appendChild(b);
+    }
+  }
+  // A change from elsewhere repaints at once: rows are patched in place (renderSheet), so a field being typed in
+  // keeps its text, focus and caret, and its snapshot (so leaving it notices the change).
+  function renderSheetSoon() { renderSheet(); }
+  function renderSheet() {
+    if (!sheet) return;
+    var listEl = sheet.querySelector(".hb-list"), a = document.activeElement, focus = null;
+    if (a && listEl.contains(a) && a.closest(".hb-row")) {
+      focus = { id: a.closest(".hb-row").getAttribute("data-id"), hb: a.getAttribute("data-hb"), d: a.getAttribute("data-d"), f: a.getAttribute("data-hb-field") };
+    }
+    // Row by row: a row whose content is unchanged stays the same element (a click or the focus on it survives).
+    var list = habitList(), old = Object.create(null), tpl = document.createElement("template");
+    Array.prototype.forEach.call(listEl.children, function (r) { old[r.getAttribute("data-id")] = r; });
+    list.forEach(function (h, i) {
+      var html = rowHTML(h, i, list.length), node = old[h.id];
+      if (!node || node._hbSig !== html) {
+        tpl.innerHTML = html;
+        var fresh = tpl.content.firstChild;
+        // Updated in place whenever the row keeps its shape (it always does for the same habit), so its inputs stay
+        // the same elements: focus, the caret and anything typed survive a save made as focus moves between fields.
+        if (node && sameShape(node, fresh)) patchNode(node, fresh);
+        else { if (node) listEl.replaceChild(fresh, node); node = fresh; }
+        node._hbSig = html;
+      }
+      delete old[h.id];
+      if (listEl.children[i] !== node) listEl.insertBefore(node, listEl.children[i] || null);
+    });
+    Object.keys(old).forEach(function (id) { old[id].remove(); });
+    // Fields with no edit in progress (no refused draft, not focused) now edit the definition just drawn. A focused
+    // field keeps its snapshot, so a change that arrived while someone types in it is noticed when they leave it.
+    listEl.querySelectorAll("[data-hb-field]").forEach(function (f) {
+      var id = f.closest(".hb-row").getAttribute("data-id"), field = f.getAttribute("data-hb-field");
+      if (draftOf(id, field) !== null) return;
+      if (f !== document.activeElement) { snapField(id, field); return; }
+      refreshUntouched(f, id, field);       // focused but nothing typed: show the new value at once
+    });
+    if (!focus || (document.activeElement && listEl.contains(document.activeElement))) return;
+    var row = null;
+    Array.prototype.forEach.call(listEl.children, function (r) { if (r.getAttribute("data-id") === focus.id) row = r; });
+    if (!row) return;
+    var target = null;
+    row.querySelectorAll("button, input").forEach(function (el) {
+      if (target) return;
+      if (focus.f ? el.getAttribute("data-hb-field") === focus.f : el.getAttribute("data-hb") === focus.hb && el.getAttribute("data-d") === focus.d) target = el;
+    });
+    // Moved to the top or bottom: its arrow is now disabled, so the other arrow takes the focus.
+    if (target && target.disabled && (focus.hb === "up" || focus.hb === "down")) target = row.querySelector('[data-hb="' + (focus.hb === "up" ? "down" : "up") + '"]');
+    if (!target || target.disabled) target = row.querySelector("[data-hb]:not([disabled])");
+    try { if (target) target.focus({ preventScroll: false }); } catch (e) {}
+  }
+  // A field holding no typed change (its text is still its snapshot's) shows the stored value and edits it.
+  function refreshUntouched(f, id, field) {
+    var snap = snapOf(id, field);
+    if (!snap || f.value !== snap.value) return;
+    var v = storedField(id, field);
+    if (f.value !== v) {
+      f.value = v; f.defaultValue = v;
+      if (f === document.activeElement) { try { f.setSelectionRange(v.length, v.length); } catch (e) {} }
+    }
+    snapField(id, field);
+  }
+  function sameShape(a, b) {
+    if (a.nodeType !== b.nodeType) return false;
+    if (a.nodeType !== 1) return true;
+    if (a.tagName !== b.tagName || a.childNodes.length !== b.childNodes.length) return false;
+    for (var i = 0; i < a.childNodes.length; i++) if (!sameShape(a.childNodes[i], b.childNodes[i])) return false;
+    return true;
+  }
+  // Copy b's text and attributes onto a. An input takes the new value only when it is not focused and holds no
+  // typing of its own (value equal to its default); a value already equal to the new one just counts as clean.
+  function patchNode(a, b) {
+    if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    var isInput = a.tagName === "INPUT";
+    Array.prototype.slice.call(a.attributes).forEach(function (at) { if (!b.hasAttribute(at.name) && !(isInput && at.name === "value")) a.removeAttribute(at.name); });
+    Array.prototype.forEach.call(b.attributes, function (at) {
+      if (isInput && at.name === "value") return;
+      if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    });
+    if (isInput) {
+      var v = b.getAttribute("value") || "";
+      if (a.value === v) a.defaultValue = v;
+      else if (a !== document.activeElement && a.value === a.defaultValue) { a.defaultValue = v; a.value = v; }
+    }
+    for (var i = 0; i < a.childNodes.length; i++) patchNode(a.childNodes[i], b.childNodes[i]);
+  }
+  function rowHTML(h, i, n) {
+    var m = habitMeta(h.id), name = escAttr(m.label), id = escAttr(h.id), html = "";
+    html += '<li class="hb-row' + (h.hidden ? " is-hidden" : "") + '" data-id="' + id + '"><div class="hb-main">';
+    if (h.builtin) html += '<span class="hb-emoji" aria-hidden="true">' + esc(m.emoji) + '</span><span class="hb-name">' + esc(m.label) + '</span>';
+    else html += '<input class="hb-in-emoji" data-hb-field="emoji" value="' + escAttr(draftOf(h.id, "emoji") !== null ? draftOf(h.id, "emoji") : m.emoji) + '" maxlength="16" autocomplete="off" aria-label="Emoji for ' + name + '">' +
+      '<input class="hb-in-label" data-hb-field="label" value="' + escAttr(draftOf(h.id, "label") !== null ? draftOf(h.id, "label") : m.label) + '" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="Name of ' + name + '">';
+    html += '<span class="hb-when">' + (h.hidden ? "Hidden" : esc(daysText(h.days))) + '</span></div>' +
+      '<div class="hb-days" role="group" aria-label="Days for ' + name + '">' + dayButtons(h.days, 'data-hb="day"', " for " + name) + '</div>' +
+      '<div class="hb-acts">' +
+      '<button type="button" class="hb-icon" data-hb="up" aria-label="Move ' + name + ' up"' + (i === 0 ? " disabled" : "") + '>' + HB_ICON.up + '</button>' +
+      '<button type="button" class="hb-icon" data-hb="down" aria-label="Move ' + name + ' down"' + (i === n - 1 ? " disabled" : "") + '>' + HB_ICON.down + '</button>' +
+      '<button type="button" class="hb-act" data-hb="hide" aria-label="' + (h.hidden ? "Show " + name + " on Today" : "Hide " + name + " from Today") + '">' + (h.hidden ? "Show" : "Hide") + '</button>' +
+      (h.builtin ? "" : '<button type="button" class="hb-act is-danger" data-hb="delete" aria-label="Delete ' + name + '">Delete</button>') +
+      '</div></li>';
+    return html;
+  }
+  function paintAddDays() {
+    var box = sheet && sheet.querySelector(".hb-add .hb-days");
+    if (box) box.innerHTML = dayButtons(addDays, "data-add-day", " for the new task");
+  }
+  function habitById(id) { var list = habitList(); for (var i = 0; i < list.length; i++) if (list[i].id === id) return { h: list[i], i: i, list: list }; return null; }
+  function onSheetClick(e) {
+    if (e.target === sheet) { closeSheet(); return; }                  // the backdrop
+    var t = e.target && e.target.closest ? e.target.closest("button") : null;
+    if (!t || !sheet.contains(t)) return;
+    if (t.hasAttribute("data-hb-close")) { closeSheet(); return; }
+    if (t.hasAttribute("data-hb-usehere")) { useHere(t); return; }
+    if (t.hasAttribute("data-hb-undo")) {
+      var uid = t.getAttribute("data-hb-undo"), it = CUSTOM_HABIT_RE.test(uid) ? itemOf(uid) : null;
+      var restore = {};
+      restore[uid] = { del: false };
+      if (!it) return;
+      // Already restored on screen but not stored on this device (storage refused it): store it now.
+      var restored = !it.del ? (storedNow() ? null : retryPending()) : guardedSave(restore, true);
+      if (restored === null) return;
+      if (restored) {
+        sheetStatus("Restored “" + it.label + "”.");
+        // The Undo button is gone with the status text: the focus goes to the restored task's name.
+        Array.prototype.forEach.call(sheet.querySelectorAll(".hb-list .hb-row"), function (r) {
+          if (r.getAttribute("data-id") === uid) { var f = r.querySelector(".hb-in-label"); try { if (f) f.focus(); } catch (e3) {} }
+        });
+      } else {
+        // Refused: the message stays with an Undo button beside it (the only way back to this task), focused.
+        var why = sheet.querySelector(".hb-status").textContent;
+        sheetStatus(why, uid);
+        var again = sheet.querySelector("[data-hb-undo]");
+        try { if (again) again.focus(); } catch (e4) {}
+      }
+      return;
+    }
+    if (t.hasAttribute("data-add-day")) { toggleDay(addDays, +t.getAttribute("data-d")); paintAddDays(); focusSame(t, "data-add-day"); return; }
+    if (t.hasAttribute("data-add-quick")) { addDays = t.getAttribute("data-add-quick") === "weekdays" ? [1, 2, 3, 4, 5] : EVERY_DAY.slice(); paintAddDays(); focusSame(t, "data-add-quick"); return; }
+    var act = t.getAttribute("data-hb"), row = t.closest(".hb-row");
+    if (!act || !row) return;
+    var found = habitById(row.getAttribute("data-id"));
+    if (!found) return;
+    var h = found.h, label = habitMeta(h.id).label, one = function (patch) { var p = {}; p[h.id] = patch; return p; };
+    if (act === "day" || act === "every" || act === "weekdays") {
+      var days = (h.days || EVERY_DAY).slice();
+      if (act === "day") toggleDay(days, +t.getAttribute("data-d"));
+      else days = act === "weekdays" ? [1, 2, 3, 4, 5] : EVERY_DAY.slice();
+      if (guardedSave(one({ days: days }))) sheetStatus(label + ": " + daysText(days) + ".");
+    } else if (act === "up" || act === "down") {
+      var moves = H ? H.move(found.list, found.i, act === "up" ? -1 : 1) : null;
+      if (moves && guardedSave(moves)) sheetStatus("Moved “" + label + "” " + act + ".");
+    } else if (act === "hide") {
+      if (guardedSave(one({ hidden: !h.hidden }))) sheetStatus(h.hidden ? "“" + label + "” is back on the list." : "“" + label + "” is hidden. Show brings it back.");
+    } else if (act === "delete" && !h.builtin) {
+      if (guardedSave(one({ del: true }))) {
+        sheetStatus("Deleted “" + label + "”.", h.id);
+        var undo = sheet.querySelector("[data-hb-undo]");
+        try { if (undo) undo.focus(); } catch (e2) {}
+      }
+    }
+  }
+  function focusSame(t, attr) {
+    var v = t.getAttribute(attr), d = t.getAttribute("data-d");
+    sheet.querySelectorAll(".hb-add [" + attr + "]").forEach(function (b) { if (b.getAttribute(attr) === v && b.getAttribute("data-d") === d) b.focus(); });
+  }
+  function toggleDay(days, d) {
+    if (!(d >= 0 && d <= 6)) return;
+    var i = days.indexOf(d);
+    if (i === -1) days.push(d); else days.splice(i, 1);
+    days.sort(function (a, b) { return a - b; });
+  }
+  // deliberate: Enter, which always tries the save (through guardedSave), then takes a fresh snapshot. Otherwise the
+  // field lost focus (change, including when the sheet closes): it saves only if the item is still the definition
+  // the field was editing (snapField) and the text differs; if the definition changed underneath, the typed text is
+  // dropped and the stored value shown.
+  function commitField(input, deliberate) {
+    var row = input.closest(".hb-row"), id = row ? row.getAttribute("data-id") : null;
+    var field = input.getAttribute("data-hb-field"), typed = input.value;
+    if (!id || !CUSTOM_HABIT_RE.test(id) || !itemOf(id) || (field !== "label" && field !== "emoji")) return;
+    var it = itemOf(id), snap = snapOf(id, field);
+    if (!deliberate && (!snap || snap.t !== it.t)) {
+      setDraft(id, field, null);
+      input.value = storedField(id, field);
+      snapField(id, field);
+      sheetStatus("This task changed on another device. Your edit was not saved.");
+      return;
+    }
+    var v = typed.trim(), p = {};
+    function clear() { setDraft(id, field, null); }
+    function done() { snapField(id, field); }
+    if (field === "label") {
+      if (!v) { input.value = it.label || ""; clear(); done(); sheetStatus("A task needs a name, so the old one is kept."); return; }
+      v = v.slice(0, 60);
+      if (v === it.label) { clear(); if (!storedNow()) retryPending(); done(); return; }   // already so on screen: store it
+      p[id] = { label: v };
+    } else {
+      if (!v) v = DEFAULT_HABIT_EMOJI;
+      if (v.length > 16) { sheetStatus("That emoji is too long: use one emoji or a few characters."); return; }
+      if (v === (it.emoji || DEFAULT_HABIT_EMOJI)) { input.value = v; clear(); if (!storedNow()) retryPending(); done(); return; }
+      p[id] = { emoji: v };
+    }
+    clear();                                    // before the save repaints the row, so it shows what was saved
+    if (guardedSave(p)) sheetStatus(field === "label" ? "Renamed to “" + v + "”." : "Emoji changed for “" + it.label + "”.");
+    else setDraft(id, field, typed);            // refused: this text stays in the field, as the draft
+    done();
+  }
+  function newHabitId() {
+    var chars = "abcdefghijklmnopqrstuvwxyz0123456789", id;
+    do {
+      var r = new Uint8Array(8);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(r); else for (var k = 0; k < 8; k++) r[k] = Math.floor(Math.random() * 256);
+      id = "c-" + Array.prototype.map.call(r, function (n) { return chars.charAt(n % 36); }).join("");
+    } while (itemOf(id));
+    return id;
+  }
+  // The id of the task being added: kept until it is stored, so retrying an add that was only partly saved
+  // updates the same task instead of making a second one.
+  var draftId = null;
+  function addHabit(form) {
+    var labelIn = form.elements.namedItem("hbLabel"), emojiIn = form.elements.namedItem("hbEmoji"), msg = form.querySelector(".hb-add-msg");
+    var label = labelIn.value.trim().slice(0, 60), emoji = emojiIn.value.trim() || DEFAULT_HABIT_EMOJI;
+    msg.textContent = "";
+    labelIn.removeAttribute("aria-invalid");
+    if (!label) { msg.textContent = "Give the task a name."; labelIn.setAttribute("aria-invalid", "true"); labelIn.focus(); return; }
+    if (emoji.length > 16) { msg.textContent = "Use one emoji or a few characters."; emojiIn.focus(); return; }
+    if (H && !H.canAdd(habitItems(), draftId)) {                      // a kept draft id skips this only once it is an item
+      msg.textContent = "The list is full (" + H.LIMIT + " tasks, counting deleted ones kept for History), so no more can be added.";
+      return;
+    }
+    var existing = draftId ? itemOf(draftId) : null;
+    var top = habitList().reduce(function (m, h) { return h.id === draftId ? m : Math.max(m, h.order); }, ALL_TASK_IDS.length - 1);
+    draftId = draftId || newHabitId();
+    var patch = { label: label, emoji: emoji, days: addDays.slice(), del: false };
+    if (!existing || typeof existing.order !== "number") patch.order = Math.floor(top) + 1;
+    if (!saveHabit(draftId, patch)) {
+      msg.textContent = readOnly ? "Not added yet: tap Use here, then press Add task again."
+        : "Not saved on this device yet (storage full or blocked). Free some space, then press Add task again.";
+      return;
+    }
+    draftId = null;
+    labelIn.value = ""; emojiIn.value = "";
+    addDays = EVERY_DAY.slice(); paintAddDays();
+    sheetStatus("Added “" + label + "”.");
+    labelIn.focus();
   }
   function wireContentHead(tileEl, id) {
     var head = tileEl.querySelector(".content-head");
@@ -1917,26 +2540,21 @@
       .then(render);
   })();
 
-  // ---- initial pass: instantly hide anything already done today ----
-  ALL_TASK_IDS.forEach(function (id) {
-    if (todayState[id]) {
-      var reg = registry[id];
-      if (reg) reg.unit.style.display = "none";
-      addChip(id);
-    }
-  });
+  // ---- initial pass: instantly hide anything already done today, and anything not on today's list ----
+  reflectToday();
 
-  // ---- progress / streak / history ----
-  function allTasksDone(state) { return ALL_TASK_IDS.every(function (id) { return state[id]; }); }
+  // ---- progress / streak / history (counted with planFor: what was on each day's list) ----
+  // A day with nothing on its list is never "all done": it neither extends nor counts toward a streak.
+  function allTasksDone(dateKey, state) { var c = countDay(dateKey, state); return c.total > 0 && c.done === c.total; }
   var RING_C = 213.63;   // 2 * PI * r for the r=34 progress ring
   var wasAllDone = null;
   function renderProgress() {
-    var done = ALL_TASK_IDS.filter(function (id) { return todayState[id]; }).length;
+    var c = countDay(key, todayState), done = c.done;
     document.getElementById("doneCount").textContent = done;
-    document.getElementById("totalCount").textContent = ALL_TASK_IDS.length;
-    document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - done / ALL_TASK_IDS.length)).toFixed(2);
-    document.getElementById("navSub").textContent = done + " of " + ALL_TASK_IDS.length + " priorities handled";
-    var allDone = done === ALL_TASK_IDS.length;
+    document.getElementById("totalCount").textContent = c.total;
+    document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - (c.total ? done / c.total : 0))).toFixed(2);
+    document.getElementById("navSub").textContent = c.total ? done + " of " + c.total + " habits complete" : "Nothing on today’s list";
+    var allDone = c.total > 0 && done === c.total;
     document.getElementById("tile-progress").classList.toggle("all-done", allDone);
     if (allDone && wasAllDone === false) buzz([20, 80, 30]);   // same frame the ring turns green
     wasAllDone = allDone;
@@ -1944,11 +2562,11 @@
   function computeStreak() {
     var streak = 0;
     var d = new Date();
-    if (!allTasksDone(todayState)) d.setDate(d.getDate() - 1);
+    if (!allTasksDone(key, todayState)) d.setDate(d.getDate() - 1);
     while (true) {
       var k = todayKey(d);
       var dayState = store[k];
-      if (dayState && allTasksDone(dayState)) { streak++; d.setDate(d.getDate() - 1); }
+      if (dayState && allTasksDone(k, dayState)) { streak++; d.setDate(d.getDate() - 1); }
       else break;
     }
     return streak;
@@ -1960,12 +2578,12 @@
       var d = new Date(); d.setDate(d.getDate() - i);
       var k = todayKey(d);
       var dayState = store[k] || {};
-      var doneN = ALL_TASK_IDS.filter(function (id) { return dayState[id]; }).length;
-      var ratio = doneN === 0 ? "none" : doneN === ALL_TASK_IDS.length ? "full" : doneN >= ALL_TASK_IDS.length / 2 ? "mid" : "low";
+      var c = countDay(k, dayState), doneN = c.done;
+      var ratio = doneN === 0 ? "none" : doneN === c.total ? "full" : doneN >= c.total / 2 ? "mid" : "low";
       var div = document.createElement("div");
       div.className = "day" + (i === 0 ? " today" : "");
       div.setAttribute("data-ratio", ratio);
-      div.title = d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ": " + doneN + "/" + ALL_TASK_IDS.length;
+      div.title = d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ": " + doneN + "/" + c.total;
       el.appendChild(div);
     }
     var streak = computeStreak();
@@ -1985,19 +2603,28 @@
     var html = "";
     dates.forEach(function (k) {
       var dayState = store[k];
-      var doneIds = ALL_TASK_IDS.filter(function (id) { return dayState[id]; });
+      var c = countDay(k, dayState);
+      // Chips: every habit ticked that day, even one no longer on the list (named from the list, deleted habits
+      // included, or "Removed task"); the count is only what was on that day's list.
+      var doneIds = Object.keys(dayState).filter(function (id) {
+        return id.charAt(0) !== "_" && dayState[id] && typeof dayState[id] !== "object";
+      }).sort(function (a, b) {
+        var pa = c.plan.indexOf(a), pb = c.plan.indexOf(b), ia = ALL_TASK_IDS.indexOf(a), ib = ALL_TASK_IDS.indexOf(b);
+        pa = pa === -1 ? 1e6 : pa; pb = pb === -1 ? 1e6 : pb; ia = ia === -1 ? 1e6 : ia; ib = ib === -1 ? 1e6 : ib;
+        return pa - pb || ia - ib || (a < b ? -1 : a > b ? 1 : 0);
+      });
       var d = new Date(k + "T00:00:00");
       var label = d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
       html += '<div class="hist-day"><div class="hist-day-head"><span class="hist-day-date">' + label + '</span>' +
-        '<span class="hist-day-count">' + doneIds.length + '/' + ALL_TASK_IDS.length + '</span></div>';
+        '<span class="hist-day-count">' + c.done + '/' + c.total + '</span></div>';
       var lessonsHTML = window.Learn ? Learn.historyHTML(dayState) : "";
       if (doneIds.length === 0 && !lessonsHTML) {
         html += '<div class="hist-empty">Nothing completed.</div>';
       } else if (doneIds.length) {
         html += '<div class="hist-chips">';
         doneIds.forEach(function (id) {
-          var m = TASK_META[id];
-          html += '<span class="hist-chip">' + m.emoji + ' ' + esc(m.label) + '</span>';
+          var m = habitMeta(id);
+          html += '<span class="hist-chip">' + (m.emoji ? esc(m.emoji) + ' ' : '') + esc(m.label) + '</span>';
         });
         html += '</div>';
       }
@@ -2007,15 +2634,34 @@
   }
 
   // ---- Another device's changes arrived (DaySync merged them in place): repaint what shows them ----
+  // Also used when the list changes: what is on today's list shows (folded away once done, with its chip);
+  // anything else is hidden and has no chip, but keeps its tick.
   function reflectToday() {
-    ALL_TASK_IDS.forEach(function (id) {
-      var done = !!todayState[id];
-      var chip = doneListEl.querySelector('.done-chip[data-id="' + id + '"]');
-      var reg = registry[id];
+    var on = plannedToday(), seen = Object.create(null);
+    Object.keys(registry).concat(Object.keys(on)).forEach(function (id) {
+      if (seen[id]) return;
+      seen[id] = 1;
+      var done = !!todayState[id], reg = registry[id], chip = chipOf(id);
       setCheckboxVisual(id, done);
-      if (done && !chip) { addChip(id); if (reg) reg.unit.style.display = "none"; }
-      else if (!done && chip) { removeChip(id); if (reg) reg.unit.style.display = ""; }
+      if (reg) {
+        var u = reg.unit;
+        u.hidden = !on[id];
+        if (done !== (u.style.display === "none")) {
+          clearTimeout(u._unitTimer);
+          u.classList.remove("unit-out", "unit-in");
+          u.style.display = done ? "none" : "";
+        }
+      }
+      if (on[id] && done) { if (chip) paintChip(chip, id); else addChip(id); }
+      else if (chip) removeChip(id);
     });
+    Array.prototype.slice.call(doneListEl.children).forEach(function (c) {
+      var id = c.getAttribute("data-id");
+      if (!on[id] || !todayState[id]) c.remove();
+    });
+    updateCompletedVisibility();
+    var phys = document.getElementById("eyebrow-physical");
+    if (phys) phys.hidden = !(on.lift || on.cardio || on.stretch);
     document.querySelectorAll("#tile-cardio .cardio-opt").forEach(function (row) {
       var on = !!cardioToday[row.getAttribute("data-opt")];
       row.querySelector(".chk-box").classList.toggle("done", on);
@@ -2030,7 +2676,7 @@
     // Merges are in place, but a dropped date is deleted: keep today's held objects as the live copy.
     if (store[key] !== todayState) { refill(todayState, store[key]); store[key] = todayState; }
     if (cardioLog[key] !== cardioToday) { refill(cardioToday, cardioLog[key]); cardioLog[key] = cardioToday; }
-    if (dates.indexOf(key) !== -1) reflectToday();
+    if (dates.indexOf(key) !== -1) { reflectToday(); setTimeout(reconcileToday, 0); }   // after the sync step that merged it
     renderProgress();
     renderHistory();
     if (currentView === "history") renderHistoryTab();
@@ -2045,6 +2691,7 @@
   var views = {
     today: document.getElementById("view-today"), learn: document.getElementById("view-learn"),
     bible: document.getElementById("view-bible"), history: document.getElementById("view-history"),
+    dispatch: document.getElementById("view-dispatch"),
     deck: document.getElementById("view-deck"), story: document.getElementById("view-story")
   };
   var tabBtns = { today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
@@ -2054,6 +2701,7 @@
     var p = parts[0];
     if (p === "learn" || p === "bible" || p === "history") return { view: p, tab: p };
     if (p === "deck") return { view: "deck", tab: "today" };
+    if (p === "dispatch") return { view: "dispatch", tab: "today" };
     if (p === "story") return { view: "story", tab: "today" };
     return { view: "today", tab: "today" };
   }
@@ -2101,13 +2749,16 @@
         if (on) tabBtns[t].setAttribute("aria-current", "page"); else tabBtns[t].removeAttribute("aria-current");
       });
       tabbar.style.setProperty("--i", TABS.indexOf(r.tab));
-      document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" ? r.view : r.tab);
+      document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" || r.view === "dispatch" ? r.view : r.tab);
       if (r.view === "history") renderHistoryTab();
       if (prevView !== null) window.scrollTo(0, 0);
       if (r.view === "today" || r.view === "history") enterView(views[r.view]);
     }
     if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
     if ((entered || force) && r.view === "story") showStory();
+    if (r.view === "dispatch" || prevView === "dispatch") {
+      callModule(window.DispatchDesk, "show", [r.view === "dispatch" ? (parts[1] || "") : null]);
+    }
     if (window.Learn) Learn.show(r.view === "learn" ? parts.slice(1) : null);
     if (r.view === "bible") callModule(window.Bible, "show", [parts.slice(1)]);
     else if (prevView === "bible") callModule(window.Bible, "show", [null]);
@@ -2334,7 +2985,7 @@
     var a = document.activeElement;
     var busy = (currentView !== "today" && currentView !== "history") ||
       (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) ||
-      !!document.querySelector(".xw-sheet:not([hidden]), #tile-crossword.xw-playing");
+      !!document.querySelector(".xw-sheet:not([hidden]), #tile-crossword.xw-playing, .hb-dialog[open]");
     if (busy) return false;
     location.reload();
     return true;
@@ -2346,7 +2997,19 @@
   })();
   onNewDay = newDayCheck;
 
+  // Everything that listens for the list, the day and the writer lease is in place now. All three may have
+  // arrived before (a signed-in start-up waits for the first sync), so check today's _plan against the list once.
+  reconcileToday();
+
   whenModules(function () {
+    if (window.DispatchDesk) {
+      callModule(window.DispatchDesk, "init", [{
+        home: document.getElementById("dayDesk"), reader: views.dispatch,
+        state: window.AppState, account: bootedAs, today: goToday,
+        driveAccount: function () { return currentUser && currentUser.id === bootedAs ? currentUser.email : ""; },
+        client: function () { return currentUser && currentUser.id === bootedAs ? supa : null; }
+      }]);
+    } else views.dispatch.innerHTML = moduleMissing("The Dispatch");
     if (window.Bible) {
       callModule(window.Bible, "init", [{ view: views.bible, today: function () { ensureToday(); return key; }, setTaskDone: setTaskDone }]);
       var bibleSlot = document.getElementById("tile-bible");

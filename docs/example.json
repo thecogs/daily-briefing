@@ -1,0 +1,37 @@
+{
+  "issue_date": "2025-03-17",
+  "edition": 1,
+  "published_at": "2025-03-17T07:00:00-04:00",
+  "page_url": "",
+  "headline": "Practice a greeting",
+  "summary": "A fictional edition for checking the archive and the reader.",
+  "weather": "",
+  "run": "",
+  "sections": [
+    {
+      "id": "french",
+      "title": "French practice",
+      "items": [
+        {
+          "id": "morning-greeting",
+          "title": "Say good morning",
+          "body": "Bonjour is a greeting you can use during the day.",
+          "sources": []
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "How would you greet someone in the morning?",
+      "answer": "Bonjour."
+    }
+  ],
+  "drive_file_id": "EXAMPLE_ARCHIVE_ID_00000001",
+  "attachments": [
+    {
+      "label": "Practice recording",
+      "drive_file_id": "EXAMPLE_AUDIO_ID_00000002"
+    }
+  ]
+}
