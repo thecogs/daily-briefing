@@ -33,6 +33,8 @@ Five tabs keep **Today**, **Dispatch**, **Learn**, **Bible** and **History** on 
 
 **Navigation** adapts to the space available. Almanac has a sidebar at 1280 CSS pixels and above with study shortcuts, due words and the next lesson. The sidebar button restores top tabs. Smaller windows use top tabs, and phones use a bottom bar. Press ⌘K, Ctrl+K or / outside an editor to search. Start with > for commands only. Use the arrow keys and Return to choose a result.
 
+In **My day → Week**, compare open task counts across the seven visible dates. Today's count includes carried tasks. Tap a row to open the day. From the task editor, Today, Tomorrow and In a week set the draft date in Eastern time. Only Save moves the task.
+
 **Focus** starts a timer for an open session, a task due today or a remaining habit. It preselects the first starred task due today or carried over. Pause it, extend it in five-minute increments or close the sheet to keep the countdown in view while you read. Choose Immersive during a session for a full-window landscape. Surf, rain and brown noise are optional, generated on the device and muted by default. Closing or reloading the tab ends the session. The timer never marks anything complete. Search (⌘K or Ctrl+K) also opens Focus, task capture, checklist editing and the stretch guide.
 
 **Today's 15 minutes**, the button at the top of Today, runs a short guided sequence with nothing to choose: today's French story and its quiz, then the next lesson in the course touched most recently, then the next unread psalm. A slim strip shows the step ("1 of 3 · Story") with Next, Skip and Exit; steps already done today are skipped, and finishing all three turns the button into "Done for today".

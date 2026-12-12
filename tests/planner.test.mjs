@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 class Element {
-  constructor(tag) { this.tag=tag; this.value=""; this.dataset={}; this.childNodes=[]; }
+  constructor(tag) { this.tag=tag; this.value=""; this.dataset={}; this.style={}; this.childNodes=[]; }
   append(...nodes) { this.childNodes.push(...nodes); }
   replaceChildren(...nodes) { this.childNodes=nodes; }
   addEventListener(name,fn) { this['on'+name]=fn; }
@@ -45,7 +45,7 @@ test('A future date controls capture, keeps drafts, and filters the first segmen
   find('dp-week-step')[1].onclick();
   assert.equal(days[2].dataset.date,'2027-01-08');
   assert.equal(find('dp-title').length,0);
-  find('dp-filter')[1].onclick();
+  find('dp-filter').find(b=>b.textContent.startsWith('Later')).onclick();
   assert.equal(find('dp-title')[0].textContent,'Annual review');
   find('dp-week-reset')[0].onclick();
   assert.equal(find('dp-title').length,0);
@@ -151,4 +151,23 @@ test('An unsubmitted draft survives schedule keyboard navigation and a date chan
   assert.equal(input.value,'Read tomorrow');
   form.onsubmit({preventDefault(){}});
   assert.equal(hasDraft(),false);
+});
+
+test('Week counts carried tasks just once and selecting a date preserves a draft',async()=>{
+  const p=capture('2026-12-31');
+  p.type('Carried task');p.add();
+  p.type('French in 2 days');p.apply.onclick();p.add();
+  await p.next('2027-01-01');
+  p.type('Keep this draft');
+  p.find('dp-filter').find(b=>b.textContent==='Week').onclick();
+  const days=p.find('dp-week-entry');
+  assert.equal(days.length,7);
+  assert.match(p.find('dp-week-count')[0].textContent,/2 open tasks · 1 carried over/);
+  assert.match(days[0]['aria-label'],/1 open. Carried task/);
+  assert.match(days[1]['aria-label'],/1 open. French/);
+  assert.match(days[6]['aria-label'],/0 open/);
+  days[1].onclick();
+  assert.equal(p.find('dp-title')[0].textContent,'French');
+  assert.equal(p.input.value,'Keep this draft');
+  assert.equal(p.records().length,2);
 });

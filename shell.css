@@ -1852,3 +1852,41 @@ body:has(.practice-sheet[open]) {overflow:hidden}
   #pageRoot .dp-reading {grid-template-columns:1fr;gap:.6rem}
   #pageRoot .dp-reading :is(button,a) {gap:.32rem;padding:.85rem 1rem}
 }
+
+/* A week at a glance. Counts and names remain readable without the bars. */
+#dayDesk .dp-board .dp-filter[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--hairline-strong),var(--folio-lift);color:var(--accent);font-weight:690}
+#dayDesk .dp-board .dp-period {background-image:none;appearance:auto;-webkit-appearance:menulist;padding-inline:.25rem}
+#dayDesk .dp-board .dp-tabs {display:grid;grid-template-columns:1.15fr .9fr 1fr 1fr;align-items:stretch}
+#dayDesk .dp-board .dp-filter {white-space:normal;padding-inline:.2rem;min-width:0;line-height:1.28;overflow-wrap:anywhere}
+.dp-week-count {font:540 .9rem/1.45 var(--font-ui);color:var(--ink-soft);margin:.85rem .25rem}
+.dp-week-entry {display:grid;align-items:center;grid-template-columns:4.7rem minmax(0,1fr) 2.8rem;width:100%;
+  cursor:pointer;background:transparent;color:var(--ink);padding:.65rem .5rem;gap:.7rem;text-align:start;
+  border:0;border-top:1px solid var(--hairline);font:550 .98rem/1.35 var(--font-ui);min-height:56px;font-variant-numeric:tabular-nums}
+.dp-week-entry[aria-current] {background:var(--accent-wash);border-radius:.85rem;border-color:transparent}
+.dp-week-entry b {justify-self:end;color:var(--accent)}
+.dp-when {font-weight:640}
+.dp-when small {display:block;color:var(--ink-soft);font-weight:480}
+.dp-scheduled {display:grid;gap:.4rem;min-width:0}
+.dp-scheduled > :first-child {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dp-load,.dp-load span {display:block;height:.35rem;border-radius:.4rem;background:var(--track)}
+.dp-load span {background:var(--accent)}
+.dp-dates {display:flex;gap:1rem;flex-wrap:wrap;flex-basis:100%;grid-column:1/-1}
+.dp-dates .dp-link {min-height:44px}
+@media(max-width:38rem) {
+  #dayDesk .dp-board .dp-filter {font-size:.84rem}
+  .dp-week-entry {grid-template-columns:3.9rem minmax(0,1fr) 2rem}
+  .dp-dates {gap:.7rem}
+}
+@media(hover:hover) {.dp-week-entry:hover {border-radius:.85rem;background:var(--inner-2)}}
+#dayDesk .dp-board .dp-check {width:44px;height:44px;margin:0 0 0 -.5rem;border:0;background:transparent;isolation:isolate}
+#dayDesk .dp-check::after {inset:10px;z-index:-1;border:1.5px solid var(--ink-faint);border-radius:50%}
+#dayDesk .dp-finished .dp-check::after {background:var(--success-fill);border-color:var(--success-fill)}
+#dayDesk .dp-board .dp-editor {scroll-margin-block:5rem var(--chrome-bottom)}
+@media(hover:hover) {#dayDesk .dp-check:hover::after {border-color:var(--success);box-shadow:0 0 0 3px var(--success-wash)}}
+@media(min-width:54.01rem) {
+  [data-design="almanac"] body[data-tab="today"] #pageRoot .front:has(.dp-overview,.dp-editor) {
+    grid-template-rows:auto auto 1fr
+  }
+  [data-design="almanac"] #pageRoot .front:has(.dp-overview,.dp-editor) :is(.dp-cover,#fifteen) {align-self:start}
+}
+.dp-week-entry[data-empty] .dp-scheduled {font-weight:430;color:var(--ink-soft)}

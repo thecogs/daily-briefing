@@ -637,8 +637,9 @@
     const filters = $("div","dp-tabs"); filters.setAttribute("role","group"); filters.setAttribute("aria-label","Task list");
     const list = $("div","dp-list"), footer = $("div","dp-foot");
     const filterButtons = {};
-    for (const [key,label] of [["today","Today"],["later","Later"],["done","Done"]]) {
+    for (const [key,label] of [["today","Today"],["week","Week"],["later","Later"],["done","Done"]]) {
       const b = button(label,"dp-filter",()=>{ if (editing) {notify("Save or cancel your edit first.");return;} tab=key; expanded=5; paintTasks(); });
+      if (key==="week") b.dataset.overview="";
       filterButtons[key] = b; filters.append(b);
     }
     board.append(heading,week,form,hint,filters,list,footer);
@@ -654,7 +655,14 @@
       const period=timePicker(r.period,"Time of day");
       const schedule=$("div","dp-schedule");
       schedule.append(date,period);
-      f.append(field,schedule,save,button("Cancel","dp-link",()=>{ editing=null; paintTasks(); }),
+      const shortcuts=$("div","dp-dates");
+      for (const [offset,name] of [[0,"Today"],[1,"Tomorrow"],[7,"In a week"]]) {
+        shortcuts.append(button(name,"dp-link",()=>{
+          date.value=model.shift(today(),offset);
+          date.focus();
+        }));
+      }
+      f.append(field,schedule,shortcuts,save,button("Cancel","dp-link",()=>{ editing=null; paintTasks(); }),
         button("Remove","dp-link dp-remove",()=>remove(r),true));
       f.onsubmit = e=>{
         e.preventDefault();
@@ -681,7 +689,10 @@
       const content = $("div","dp-task");
       const edit = button(r.title,"dp-title",()=>{
         if (editing) {notify("Save or cancel your edit first.");return;}
-        editing = r.id; paintTasks(); list.querySelector("input")?.focus();
+        editing = r.id; paintTasks();
+        const form=list.querySelector(".dp-editor");
+        form?.querySelector("input")?.focus({preventScroll:true});
+        form?.scrollIntoView({block:"nearest"});
       },true);
       edit.title = "Edit task, date or time of day"; content.append(edit);
       const meta = $("div","dp-meta");
@@ -714,6 +725,47 @@
       return row;
     }
     let paintedTab=null;
+    // Use the seven dates already drawn by the Eastern-time picker. Carried
+    // work belongs to today once, and completed tasks remain in Done.
+    function paintOverview(all) {
+      const focused=document.activeElement?.closest(".dp-week-entry")?.dataset.date;
+      const byDate=new Map(dates.map(b=>[b.dataset.date,[]]));
+      if (byDate.has(day)) byDate.set(day,all.today);
+      for (const task of all.later) byDate.get(task.day)?.push(task);
+      const counts=Array.from(byDate.values(),rows=>rows.length);
+      const peak=Math.max(1,...counts), total=counts.reduce((sum,x)=>sum+x,0);
+      const carried=byDate.has(day) ? all.today.filter(t=>t.day<day).length : 0;
+      list.replaceChildren();footer.replaceChildren();
+      const plan=$("section","dp-overview");
+      plan.setAttribute("aria-label","Week overview");
+      const summary=$("p","dp-week-count",total+" open "+(total===1?"task":"tasks")+
+        (carried?" · "+carried+" carried over":"")+" · Eastern time");
+      plan.append(summary);
+      for (const [date,rows] of byDate) {
+        const b=button("","dp-week-entry",()=>{
+          selectDate(date,true);
+          if (!rows.length) input.focus();
+        });
+        const weekday=date===day ? "Today" : new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"});
+        const name=$("span","dp-when",weekday);
+        name.append($("small","",format(date)));
+        const titles=$("span","dp-scheduled");
+        const top=rows[0];
+        if (!top) b.dataset.empty="";
+        const label=top ? (top.star?"★ ":"")+top.title : "No tasks";
+        titles.append($("span","",label));
+        const track=$("span","dp-load"),bar=$("span");
+        bar.style.width=100*rows.length/peak+"%";track.append(bar);
+        track.setAttribute("aria-hidden","true");titles.append(track);
+        b.dataset.date=date;
+        if (date===planned) b.setAttribute("aria-current","true");
+        b.setAttribute("aria-label",format(date,true)+", "+rows.length+" open"+(top ? ". "+(top.star?"Priority, ":"")+top.title:"")+". Open day");
+        b.append(name,titles,$("b","",String(rows.length)));
+        plan.append(b);
+      }
+      list.append(plan);
+      if (focused) Array.from(plan.children).find(b=>b.dataset.date===focused)?.focus({preventScroll:true});
+    }
     function paintTasks(completed) {
       if (!active()) return;
       const all = model.groups(agenda(),day);
@@ -723,10 +775,16 @@
       count.textContent = planned===day && focused ? focused + " in focus" : "";
       for (const k of Object.keys(filterButtons)) {
         const item = filterButtons[k]; item.setAttribute("aria-pressed", String(tab===k));
+        if (k==="week") {item.setAttribute("aria-label","Week overview");continue;}
         const label = ({today:planned===day ? "Today" : format(planned),later:"Later",done:"Done"})[k];
         const total = (k==="today" ? selected : all[k]).length;
         item.textContent=label+(k==="today" && planned!==day ? " · " : "  ")+total;
         item.setAttribute("aria-label",label+" "+total+(total===1 ? " task" : " tasks"));
+      }
+      if (tab==="week") {
+        paintOverview(all);
+        paintedTab=tab;
+        return;
       }
       const rows = tab==="today" ? selected : all[tab], visible = rows.slice(0,expanded);
       const motion=window.BriefMotion;

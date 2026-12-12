@@ -104,6 +104,7 @@
       const commands = [
         ["Focus timer","timer minutes concentrate","#openFocus"],
         ["Add a task","new plan schedule reminder",".dp-capture input"],
+        ["Week overview","tasks agenda seven days","[data-overview]"],
         ["Log or edit today’s run","running distance cardio 5k pace","[data-open-run]"],
         ["Edit checklist","habit routine list","#tile-checklist .hb-open"],
         ["Stretch guide","baduanjin moves","#tile-stretch .practice-start"],
