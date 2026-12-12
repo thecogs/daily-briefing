@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const base='https://example.org/briefing/';
 function worker(options={}) {
   const events={};
-  const ctx={URL, Request, Intl, Date, Set, setTimeout, clearTimeout,
+  const ctx={URL, Request, Intl, Date, Set, AbortController, setTimeout, clearTimeout,
     self:{registration:{scope:base},location:new URL(base),addEventListener:(name,fn)=>events[name]=fn},
     ...options};
   vm.runInNewContext(readFileSync(new URL('../sw.js',import.meta.url),'utf8'),ctx);
@@ -49,4 +49,27 @@ test('A partial download reports the count of current entries in this scope only
   events.message({data:'offline-library',ports:[{postMessage:value=>counts=value}],waitUntil:p=>waiting=p});
   await waiting;
   assert.deepEqual(JSON.parse(JSON.stringify(counts)),[[1,2],[1,2]]);
+});
+
+test('A failed optional resource still permits installation, with only mapped books in scope',async()=>{
+  const saved=new Set();
+  const cache={
+    addAll:async requests=>requests.forEach(r=>saved.add(r.url)),
+    add:async req=>{if (req.url.endsWith('/walnut.jpg')) throw Error('Miss');saved.add(req.url);},
+    match:async path=>saved.has(path), put:async path=>saved.add(path)
+  };
+  const response=value=>({type:'basic',ok:true,status:200,clone(){return this;},json:async()=>value});
+  const {events,ctx}=worker({caches:{open:async()=>cache},fetch:async req=>
+    response(req.url.includes('/courses/') ? {courses:['biology','../escape']} : new Proxy({},{
+      get:()=>({readings:[{dr:[{book:'john'},{}]},{dr:null}],masses:[{readings:[{dr:[{book:'luke'}]}]}]})
+    }))
+  });
+  let installed=false,waiting;
+  ctx.self.skipWaiting=async()=>{installed=true;};
+  events.install({waitUntil:promise=>waiting=promise});
+  await waiting;
+  assert.equal(installed,true);
+  for(const name of ['courses/index.json','courses/biology.json','data/bible/psalms.json','data/bible/john.json','data/bible/luke.json']) assert.ok(saved.has(base+name),name);
+  assert.equal(saved.has(base+'data/bible/undefined.json'),false);
+  assert.ok([...saved].every(url=>url.startsWith(base)));
 });

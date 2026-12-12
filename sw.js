@@ -6,8 +6,8 @@
  * - App shell, code, styles and small JSON (courses, stories, facts, verses, Mass readings): network
  *   first, so a deploy shows up on the next load; the cached copy is used offline or when the network
  *   takes more than a few seconds.
- * - data/bible/*.json: cache first in its own cache (large and never changing), filled as chapters are
- *   opened or downloaded for offline.
+ * - data/bible/*.json: cache first in its own cache (large and never changing), prepared for a few
+ *   initial readings and filled as books are opened or downloaded for offline.
  * - Never touched: other origins (Supabase, PoetryDB, the crossword player), anything but GET, and
  *   sign-in callbacks (?code=, error=, access_token=), which go straight to the network.
  *
@@ -46,21 +46,21 @@ function fresh(path) { return new Request(scoped(path), { cache: "reload" }); }
 // Download the index, the first book and Psalms once. Warm the Mass calendar
 // and only the books referenced by today's mapped readings, best effort.
 // The keys here are local content files. No profile or reading history enters a URL.
-async function prepareReadings(shell) {
+async function prepareReadings(shell, optionalRequest) {
   const date=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"})
     .formatToParts(new Date()).reduce((p,x)=>{p[x.type]=x.value;return p;},{});
   const key=date.year+"-"+date.month+"-"+date.day;
   const books=new Set(["index","genesis","psalms"]);
   const calendar="data/mass/"+date.year+".json";
   try {
-    const response=await fetch(fresh(calendar));
+    const response=await fetch(optionalRequest(calendar));
     if (cacheable(response)) {
       await shell.put(scoped(calendar),response.clone());
       const item=(await response.json())[key];
       const collect=group=>{
         for (const reading of group?.readings||[]) {
           for (const range of reading.dr||[]) {
-            if (/^[a-z0-9-]+$/.test(range.book)) books.add(range.book);
+            if (typeof range?.book==="string" && /^[a-z0-9-]+$/.test(range.book)) books.add(range.book);
           }
         }
       };
@@ -71,7 +71,7 @@ async function prepareReadings(shell) {
   const cache=await caches.open(BIBLE_CACHE);
   await Promise.all([...books].map(async id=>{
     const url="data/bible/"+id+".json";
-    if (!(await cache.match(scoped(url)))) await cache.add(fresh(url)).catch(()=>{});
+    if (!(await cache.match(scoped(url)))) await cache.add(optionalRequest(url)).catch(()=>{});
   }));
 }
 
@@ -79,9 +79,14 @@ self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(SHELL_CACHE).then(function (cache) {
     // addAll is all or nothing: one missing core file rejects the install.
     return cache.addAll(CORE.map(fresh)).then(function () {
-      var optional = OPTIONAL.map(function (p) { return cache.add(fresh(p)).catch(function () {}); });
+      // Optional files share a deadline. A slow book must not hold up a
+      // complete replacement shell. Missed files can still load on demand.
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      const optionalRequest=path=>new Request(scoped(path),{cache:"reload",signal:controller.signal});
+      var optional = OPTIONAL.map(function (p) { return cache.add(optionalRequest(p)).catch(function () {}); });
       // Courses listed in courses/index.json, so Learn works offline from the first visit.
-      var courses = fetch(fresh("courses/index.json"))
+      var courses = fetch(optionalRequest("courses/index.json"))
         .then(async function (r) {
           if (!cacheable(r)) return { courses: [] };
           await cache.put(scoped("courses/index.json"),r.clone()).catch(function () {});
@@ -89,11 +94,11 @@ self.addEventListener("install", function (event) {
         })
         .then(function (idx) {
           var ids = idx && Array.isArray(idx.courses) ? idx.courses : [];
-          return Promise.all(ids.filter(function (id) { return /^[a-z0-9-]+$/.test(id); }).map(function (id) {
-            return cache.add(fresh("courses/" + id + ".json")).catch(function () {});
+          return Promise.all(ids.filter(function (id) { return typeof id==="string" && /^[a-z0-9-]+$/.test(id); }).map(function (id) {
+            return cache.add(optionalRequest("courses/" + id + ".json")).catch(function () {});
           }));
         }).catch(function () {});
-      return Promise.all(optional.concat([courses,prepareReadings(cache).catch(function () {})]));
+      return Promise.all(optional.concat([courses,prepareReadings(cache,optionalRequest).catch(function () {})])).finally(()=>clearTimeout(timer));
     });
   }).then(function () {
     return self.skipWaiting();
@@ -214,7 +219,7 @@ async function inventory(name,path,field,folder) {
 self.addEventListener("message", function (event) {
   if (event.data!=="offline-library" || !event.ports[0]) return;
   event.waitUntil(Promise.all([
-    inventory(SHELL_CACHE,"courses/index.json","courses","courses/"),
-    inventory(BIBLE_CACHE,"data/bible/index.json","books","data/bible/")
+    inventory(SHELL_CACHE,"courses/index.json","courses","courses/").catch(()=>null),
+    inventory(BIBLE_CACHE,"data/bible/index.json","books","data/bible/").catch(()=>null)
   ]).then(counts=>event.ports[0].postMessage(counts)).catch(()=>event.ports[0].postMessage(null)));
 });
