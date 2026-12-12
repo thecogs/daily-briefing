@@ -152,18 +152,14 @@
       rings.forEach(function (c) { c.style.strokeDashoffset = (RING_C * (1 - +c.getAttribute("data-ring"))).toFixed(2); });
       bars.forEach(function (b) { b.style.transform = "scaleX(" + b.getAttribute("data-bar") + ")"; });
     }
-    if (reduced()) apply();
+    if (reduced() || root === opts.todayTile) apply();
     else requestAnimationFrame(function () { requestAnimationFrame(apply); });
   }
-  // Glass surfaces arrive as material (blur, scale and opacity together), a few at a time.
   function materialize(root) {
-    var n = 0;
-    root.querySelectorAll(".glass, .glass-thick, .tile, .ln-hero, .glass-chip").forEach(function (el) {
-      el.classList.remove("materialize");
-      void el.offsetWidth;
-      el.style.animationDelay = Math.min(n++, 10) * 26 + "ms";
-      el.classList.add("materialize");
-    });
+    if (window.BriefMotion) window.BriefMotion.enter(root,
+      ".ln-page > header, .ln-page > .cb-offer, .ln-page > .cb-stats, .ln-page > .ln-top," +
+      ".ln-page > .ln-unit, .ln-reader > .ln-lesson-title, .ln-reader > .ln-hook," +
+      ".ln-page > .ln-empty, .cb-grid > .cb-card, .cb-split > section");
   }
 
   // ---------------------------------------------------------------- spring (Apple-style damping ratio + response)
@@ -173,6 +169,7 @@
     var x = from, v = velocity || 0, last = null, id = 0, stopped = false;
     function tick(now) {
       if (stopped) return;
+      if (reduced()) { onFrame(to); if (onDone) onDone(); return; }
       var dt = last === null ? 1 / 60 : Math.min(0.05, (now - last) / 1000);
       last = now;
       var steps = Math.max(1, Math.ceil(dt / 0.002)), h = dt / steps;
@@ -972,6 +969,7 @@
     traceButtons.forEach((button,i)=>button.onclick=()=>{
       traceButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
       get(".cb-trace p").textContent=traces[c.id][i][1];
+      if (window.BriefMotion) window.BriefMotion.enter(root,".cb-trace p");
     });
     let pick=null;
     const reveal=get("[data-reveal]"), saved=get(".cb-saved");
@@ -994,10 +992,12 @@
       get(".cb-after").hidden=false;
       if(plan.now===x.last)note.value=x.info.note;
       bring(result);
+      if (window.BriefMotion) window.BriefMotion.enter(root,".cb-response, .cb-trace");
     });
     reveal.onclick=()=>{
       reveal.hidden=true;get(".cb-model").hidden=false;
       bring(get(".cb-model"));
+      if (window.BriefMotion) window.BriefMotion.enter(root,".cb-model");
     };
     root.querySelectorAll("[data-case-save]").forEach(b=>b.onclick=()=>{
       if(pick===null || note.readOnly || !root.contains(b))return;
@@ -1213,7 +1213,7 @@
     }
     function setX(st, x) {
       st.x = x;
-      var w = stage.clientWidth || 1;
+      var w = st.width || 300;
       st.el.style.transform = Math.abs(x) > 0.01 ? "translate3d(" + x.toFixed(2) + "px,0,0)" : "";
       st.el.style.opacity = Math.abs(x) > 0.01 ? String(Math.max(0.3, 1 - Math.abs(x) / w * 0.8)) : "";
     }
@@ -1227,11 +1227,7 @@
       stage.appendChild(card);
       var st = current = { el: card, item: item, x: 0, anim: null, answered: false, leaving: false };
       wire(st);
-      if (entering && !reduced()) {
-        // The next card arrives from the right, the side the last one was thrown away from.
-        setX(st, (stage.clientWidth || 300) * 0.5);
-        st.anim = spring(st.x, 0, 0, 1, 0.42, function (x) { setX(st, x); }, function () { st.anim = null; });
-      } else card.classList.add(entering ? "ln-fade-in" : "materialize");
+      if (!reduced()) card.classList.add(entering ? "ln-fade-in" : "materialize");
       paintProgress();
       var target = keyboardMode ? card.querySelector(".ln-opt, .ln-input") : null;
       try { (target || card).focus({ preventScroll: true }); } catch (e) {}
@@ -1285,12 +1281,11 @@
       i++;
       var el = st.el;
       if (reduced()) { el.remove(); show(true); return; }
-      // The answered card is thrown left (keeping the finger's velocity) while the next one comes in.
       el.classList.add("is-leaving");
       el.setAttribute("aria-hidden", "true");
       el.inert = true;
-      var w = stage.clientWidth || 300;
-      spring(st.x, -w * 1.15, velocity || 0, 1, 0.34, function (x) { setX(st, x); }, function () { el.remove(); });
+      if (window.BriefMotion) window.BriefMotion.leaveCard(el,st.x,-1,velocity);
+      else el.remove();
       show(true);
     }
     function wire(st) {
@@ -1326,10 +1321,11 @@
     function attachSwipe(st) {
       var el = st.el, id = null, sx = 0, sy = 0, origin = 0, axis = null, hist = [], draggedAt = -1e9;
       el.addEventListener("pointerdown", function (e) {
-        if (e.pointerType === "mouse" || !e.isPrimary || st.leaving) return;
+        if (reduced() || e.pointerType === "mouse" || !e.isPrimary || st.leaving) return;
         if (e.target.closest && e.target.closest("input")) return;
         id = e.pointerId; sx = e.clientX; sy = e.clientY; axis = null; hist = [];
         if (st.anim) { st.anim.stop(); st.anim = null; }   // caught mid-flight: carry on from where it is
+        st.width = el.offsetWidth || 300;
         origin = st.x;
       });
       el.addEventListener("pointermove", function (e) {
@@ -1346,7 +1342,7 @@
           try { el.setPointerCapture(id); } catch (err) {}
           el.classList.add("is-dragging");
         }
-        var w = el.offsetWidth || 300, raw = origin + dx, x;
+        var w = st.width, raw = origin + dx, x;
         if (!st.answered) x = rubberband(raw, w * 0.5);
         else x = raw > 0 ? rubberband(raw, w) : raw;
         setX(st, x);
@@ -1361,15 +1357,16 @@
         return dt > 0 ? (last.x - first.x) / dt * 1000 : 0;
       }
       function settle(v) {
-        st.anim = spring(st.x, 0, v, 0.8, 0.36, function (x) { setX(st, x); }, function () { st.anim = null; });
+        if (reduced()) { setX(st,0); return; }
+        st.anim = spring(st.x, 0, v, .95, .26, function (x) { setX(st, x); }, function () { st.anim = null; });
       }
       function end(e, cancelled) {
         if (e.pointerId !== id) return;
         id = null;
-        if (!axis) return;
+        if (!axis) { if (st.x) settle(0); return; }
         el.classList.remove("is-dragging");
         draggedAt = performance.now();
-        var v = velocity(), w = el.offsetWidth || 300;
+        var v = velocity(), w = st.width;
         if (!cancelled && st.answered && st.x < 0 && st.x + project(v) < -w * 0.5) advance(st, v);
         else settle(v);
       }
@@ -1514,9 +1511,10 @@
   }
   function after(fresh, decorate) {
     var root = opts.view;
-    if (decorate) { animateFills(root); materialize(root); }
+    if (decorate) animateFills(root);
     if (fresh) {
       window.scrollTo(0, 0);
+      if (decorate) materialize(root);
       var f = root.querySelector("[data-focus]");
       if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
     }

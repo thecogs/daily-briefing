@@ -426,7 +426,7 @@
     function change(r,patch) {
       if (editing && editing!==r.id) { notify("Save or cancel your edit first."); return false; }
       const ok = saved(model.edit(agenda(),r.id,patch,r,Date.now()));
-      if (ok) { editing = null; paintTasks(); updateActions(); }
+      if (ok) { editing = null; paintTasks(patch.done ? r.id : null); updateActions(); }
       return ok;
     }
     function remove(r) {
@@ -512,6 +512,7 @@
     }
     function taskRow(r) {
       const row = $("div","dp-row" + (r.done ? " dp-finished" : ""));
+      row.dataset.motionKey=r.id;
       const complete = button(r.done ? "✓" : "","dp-check",()=>{
         if (change(r,{done:r.done ? "" : today(),star:false})) {
           const updated = {...agenda()[r.id],id:r.id};
@@ -553,7 +554,8 @@
       }
       return row;
     }
-    function paintTasks() {
+    let paintedTab=null;
+    function paintTasks(completed) {
       if (!active()) return;
       const all = model.groups(agenda(),day);
       const focused = all.today.filter(r=>r.star).length;
@@ -563,12 +565,18 @@
         item.textContent = ({today:"Today",later:"Later",done:"Done"})[k] + "  " + all[k].length;
       }
       const rows = all[tab], visible = rows.slice(0,expanded);
+      const motion=window.BriefMotion;
+      const previous=paintedTab;
+      const before=motion && previous===tab && motion.measure(list,".dp-row");
+      paintedTab=tab;
       list.replaceChildren(); footer.replaceChildren();
       if (!rows.length) list.append($("p","dp-empty",({today:"The day is clear. Add a task or pick something from the Dispatch.",later:"Nothing scheduled ahead.",done:"Completed tasks will appear here."})[tab]));
       for (const r of visible) list.append(r.id === editing ? editor(r) : taskRow(r));
       if (rows.length > expanded) footer.append(button("Show "+(rows.length-expanded)+" more","dp-link",()=>{if(editing){notify("Save or cancel your edit first.");return;}expanded=rows.length;paintTasks();}));
       footer.append($("span","dp-note",tab==="today" ? "★  Focus on up to three   ·   →  Tomorrow" : "Dates follow Eastern time"));
       if (rows.length && !editing) footer.append($("span","dp-note dp-edit-hint","Tap a task to edit its date or time of day."));
+      if (before) motion.settle(before,completed);
+      else if (motion && previous && previous!==tab) motion.enter(board,".dp-list");
     }
     function action(issue, key, label, task, cls = "dp-link") {
       const id = actionID(issue.issue_date,key);
@@ -856,6 +864,7 @@
       if (!opts.sampleDate) end.append(local ? previewControl() : link("Browse archive","#dispatch/archive"));
       dateForecast(sheet,e);
       sheet.append(end); reader.append(sheet); updateActions(); focusHeading(heading);
+      if (window.BriefMotion) window.BriefMotion.enter(sheet,".dp-lead,.dp-intro,.dp-window");
     }
     function missing(message,retry=true) {
       readerNav(model.dateOK(selection) ? selection : day);

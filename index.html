@@ -212,12 +212,12 @@
   .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
   .ring circle { fill: none; stroke-width: 9; }
   .ring-track { stroke: var(--track); }
-  .ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 800ms var(--spring), stroke 300ms ease; }
+  .ring-fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 310ms var(--ease-out), stroke 160ms ease; }
   .ring-label { position: relative; font-size: 1.25rem; font-weight: 750; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
   .ring-label small { font-size: 0.6em; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
   .stat-sub { font-size: 0.8125rem; color: var(--ink-soft); line-height: 1.35; }
   #tile-progress.all-done .ring-fill { stroke: var(--success-fill); }
-  #tile-progress.all-done .ring { animation: ring-pop 600ms var(--spring); }
+  #tile-progress.all-done .ring { animation: ring-pop 260ms ease-out; }
   .streak { display: flex; align-items: center; gap: 0.375rem; }
   .stat-num { font-size: 2.75rem; font-weight: 750; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
   .flame { font-size: 1.75rem; filter: grayscale(1); opacity: 0.45; transition: filter 400ms ease, opacity 400ms ease; }
@@ -235,7 +235,7 @@
     flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--ink-faint);
     display: grid; place-items: center; transition: background-color 160ms ease, border-color 160ms ease, transform 100ms ease-out;
   }
-  .chk-box svg { width: 0.875rem; height: 0.875rem; opacity: 0; transform: scale(0.4); transition: opacity 120ms ease, transform 420ms var(--spring); }
+  .chk-box svg { width: 0.875rem; height: 0.875rem; opacity: 0; transform: scale(0.4); transition: opacity 80ms ease, transform 155ms var(--ease-out); }
   .chk-box.done { background: var(--success-fill); border-color: var(--success-fill); }
   .chk-box.done svg { opacity: 1; transform: none; }
   .chk-row {
@@ -356,7 +356,7 @@
     display: flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: 0.375rem 0.75rem 0.375rem 0.625rem;
     border-radius: 999px; background: var(--inner); box-shadow: inset 0 0 0 1px var(--hairline); font-size: 0.875rem; cursor: pointer;
     -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
-    transition: transform 100ms ease-out, background-color 150ms ease; animation: chip-in 480ms var(--spring) backwards;
+    transition: transform 100ms ease-out, background-color 150ms ease; animation: chip-in 180ms var(--ease-out) backwards;
   }
   .done-chip:hover { background: var(--success-wash); }
   .done-chip:active { transform: scale(0.95); }
@@ -377,23 +377,11 @@
 
   /* ---------- sign-in ---------- */
   /* ---------- motion ---------- */
-  .materialize { animation: materialize 480ms var(--spring) backwards; }
-  .unit-out { opacity: 0; transform: scale(0.97); pointer-events: none; transition: opacity 180ms ease, transform 220ms var(--ease-out); }
-  .unit-in { animation: materialize 460ms var(--spring) backwards; }
-  @keyframes materialize { from { opacity: 0; transform: translateY(0.375rem) scale(0.965); filter: blur(8px); } }
-  @keyframes chip-in { from { opacity: 0; transform: scale(0.6); } }
-  @keyframes ring-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
-  @keyframes fade { from { opacity: 0; } }
-  html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
-    transition: background-color 450ms ease, color 450ms ease, border-color 450ms ease, box-shadow 450ms ease, fill 450ms ease, stroke 450ms ease, opacity 600ms ease !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .materialize, .unit-in, .done-chip { animation: fade 200ms ease backwards; }
-    #tile-progress.all-done .ring { animation: none; }
-    .ring-fill, .chk-box svg { transition: opacity 150ms ease; }
-    .unit-out { transform: none; }
-  }
+  .materialize { animation: materialize 175ms var(--ease-out) backwards; }
+  @keyframes materialize { from { opacity: .6; transform: translateY(4px); } }
+  @keyframes chip-in { from { opacity: .3; transform: translateY(3px); } }
+  @keyframes ring-pop { 40% { transform: scale(1.035); } }
+  @keyframes fade { from { opacity: .4; } }
   @media (prefers-reduced-transparency: reduce) {
     .tile, .glass, .glass-thick, .glass-chip, .hist-day { background: var(--solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   }
@@ -438,10 +426,10 @@
       <a class="brand" href="#" aria-label="Daily Briefing home"><svg class="quill" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M3 40c4-10 14-22 27-32C18 15 12 22 8 28 8 13 20 5 37 2c-1 6-3 11-6 15l-8 2 6 1a29 29 0 0 1-10 7l-4-.2 2.5 1.7-8 3.5-5 9z"/><path d="M7 39h25v1H7z"/></svg>Daily Briefing</a>
       <div class="tab-dock">
         <nav class="tabbar" aria-label="Sections" data-tabs="4">
-          <button class="tab-btn active" id="tabToday" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span></button>
-          <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span></button>
-          <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span></button>
-          <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span></button>
+          <button class="tab-btn active" id="tabToday" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span><i class="nav-line" aria-hidden="true"></i></button>
+          <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span><i class="nav-line" aria-hidden="true"></i></button>
+          <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span><i class="nav-line" aria-hidden="true"></i></button>
+          <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span><i class="nav-line" aria-hidden="true"></i></button>
         </nav>
       </div>
       <div class="mast-side">
@@ -531,6 +519,7 @@
 <div class="fifteen-strip glass-thick" id="fifteenStrip" role="region" aria-label="Today’s 15 minutes" hidden></div>
 <div class="shell-toast glass-thick" id="updateToast" role="status" hidden><span>Updated. Reload to use the new version.</span><button class="btn primary" type="button" id="updateReload">Reload</button></div>
 
+<script src="motion.js"></script>
 <script src="learn.js"></script>
 <!-- Feature modules. Each is optional: every call into them is guarded, so a missing file never breaks the page. -->
 <script defer src="bible.js"></script>
@@ -891,14 +880,30 @@
   var THEME_COLORS = { light: "#f6efde", dark: "#0b1914" };
   var systemAppearance = window.matchMedia("(prefers-color-scheme: dark)");
   var reduceMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var themeFadeTimer = null;
+  // Crossfade the visible page once, never the colors and shadows of every descendant.
+  var appearanceChange = null, appearanceRequest = 0;
   function applyTheme(mode, animate) {
-    var root = document.documentElement;
-    if (animate && !reduceMotionMQ.matches) {
-      root.classList.add("theme-fade");
-      clearTimeout(themeFadeTimer);
-      themeFadeTimer = setTimeout(function () { root.classList.remove("theme-fade"); }, 650);
+    var request = ++appearanceRequest;
+    if (appearanceChange) { appearanceChange.skipTransition(); appearanceChange = null; }
+    var next = mode === "auto" ? (systemAppearance.matches ? "dark" : "light") : mode;
+    if (animate && !reduceMotionMQ.matches && document.startViewTransition &&
+        document.documentElement.getAttribute("data-appearance") !== next) {
+      try {
+        var transition = document.startViewTransition(function () {
+          if (request === appearanceRequest) paintTheme(mode);
+        });
+        appearanceChange = transition;
+        transition.ready.catch(function () {});
+        transition.finished.then(function () {
+          if (transition === appearanceChange) appearanceChange = null;
+        }, function () { if (request === appearanceRequest) paintTheme(mode); });
+        return;
+      } catch (_) {}
     }
+    paintTheme(mode);
+  }
+  function paintTheme(mode) {
+    var root = document.documentElement;
     var forced = mode === "light" || mode === "dark";
     root.setAttribute("data-appearance", forced ? mode : (systemAppearance.matches ? "dark" : "light"));
     if (forced) root.setAttribute("data-theme", mode); else root.removeAttribute("data-theme");
@@ -1274,46 +1279,11 @@
     updateCompletedVisibility();
   }
 
-  // Layout changes animate with transforms only (FLIP): measure, change, then slide everything that
-  // moved from where it was. Measuring the live position first means a change mid-flight starts from
-  // what is on screen rather than jumping.
-  function flipLayout(mutate) {
-    if (reduceMotionMQ.matches) { mutate(); return; }
-    var els = Array.prototype.slice.call(document.querySelectorAll("#view-today > *"));
-    var before = els.map(function (e) { return e.getBoundingClientRect(); });
-    els.forEach(function (e) { e.style.transition = "none"; e.style.transform = ""; });
-    mutate();
-    var moved = [];
-    els.forEach(function (e, i) {
-      var a = before[i];
-      if (e.style.display === "none" || (!a.width && !a.height)) return;
-      var b = e.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
-      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) { e.style.transition = ""; return; }
-      e.style.transform = "translate(" + dx + "px," + dy + "px)";
-      moved.push(e);
-    });
-    void document.body.offsetWidth;
-    moved.forEach(function (e) { e.style.transition = "transform 560ms var(--spring)"; e.style.transform = ""; });
-    setTimeout(function () { moved.forEach(function (e) { if (!e.style.transform) e.style.transition = ""; }); }, 600);
-  }
-  // The chip appears at once; the unit fades in place, then the layout closes the gap.
-  function collapseUnit(el) {
-    clearTimeout(el._unitTimer);
-    el.classList.remove("unit-in");
-    if (reduceMotionMQ.matches || el.offsetParent === null) { el.classList.remove("unit-out"); el.style.display = "none"; return; }
-    el.classList.add("unit-out");
-    el._unitTimer = setTimeout(function () {
-      flipLayout(function () { el.style.display = "none"; el.classList.remove("unit-out"); });
-    }, 190);
-  }
-  function expandUnit(el) {
-    clearTimeout(el._unitTimer);
-    var wasHidden = el.style.display === "none";
-    el.classList.remove("unit-out");
-    if (!wasHidden) return;
-    flipLayout(function () { el.style.display = ""; });
-    el.classList.add("unit-in");
-  }
+  // The real DOM settles in one transaction. Visuals can be interrupted without
+  // racing a second tap, an undo, a sync or a change to the daily plan.
+  var motion = window.BriefMotion;
+  var layoutRows = "#checklist-rows .routine-part:not([hidden]) > h3," +
+    "#checklist-rows .routine-row:not([hidden]), #view-today > :not(#tile-checklist), .routine-empty:not([hidden])";
   function setCheckboxVisual(id, done) {
     document.querySelectorAll("[data-checkbox-for]").forEach(function (box) {
       if (box.getAttribute("data-checkbox-for") !== id) return;
@@ -1352,31 +1322,30 @@
   // Only the on-screen change (the chip, the tile folding away, the ring), for a habit already saved.
   function showTaskDone(id, nowDone) {
     if (!!todayState[id] !== nowDone) return;
+    var plan = plannedToday();
+    var before = motion && plan[id] && !!chipOf(id) !== nowDone &&
+      motion.measure(document.getElementById("view-today"),layoutRows);
     if (id === "crossword" && crossword) crossword.sync();
-    paintChecklist(plannedToday());
+    paintChecklist(plan);
     var reg = registry[id];
-    if (!plannedToday()[id]) {
+    if (!plan[id]) {
       // Not on today's list (hidden, or not one of today's days): the tick is kept but not counted and has no
       // chip. Its row or tile stays folded or open to match, ready for when it is back on the list.
       setCheckboxVisual(id, nowDone);
       removeChip(id);
-      if (reg) { clearTimeout(reg.unit._unitTimer); reg.unit.classList.remove("unit-out", "unit-in"); reg.unit.style.display = nowDone ? "none" : ""; }
+      if (reg) reg.unit.style.display = nowDone ? "none" : "";
       renderProgress();
       renderHistory();
       return;
     }
     if (!!chipOf(id) === nowDone) return;
     setCheckboxVisual(id, nowDone);
-    if (nowDone) buzz(8);
-    if (nowDone) {
-      addChip(id);
-      if (reg) collapseUnit(reg.unit);
-    } else {
-      removeChip(id);
-      if (reg) expandUnit(reg.unit);
-    }
+    if (nowDone) { buzz(8); addChip(id); }
+    else removeChip(id);
+    if (reg) reg.unit.style.display = nowDone ? "none" : "";
     renderProgress();
     renderHistory();
+    if (motion) motion.settle(before, nowDone ? shortRows[id] : null);
   }
   function toggleTask(id) {
     ensureToday();
@@ -2324,6 +2293,7 @@
         b.setAttribute("aria-pressed", String(b === target));
         document.getElementById(b.getAttribute("aria-controls")).hidden = b !== target;
       });
+      if (motion) motion.enter(tile,'[id^="practice-"]:not([hidden])');
     });
     // Preserve the reading, course and deck even if the optional game fails to load.
     function activatePractice() {
@@ -2651,7 +2621,7 @@
     document.getElementById("doneCount").textContent = done;
     document.getElementById("totalCount").textContent = c.total;
     document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - (c.total ? done / c.total : 0))).toFixed(2);
-    document.getElementById("habitMeter").style.width = (c.total ? Math.min(100, done * 100 / c.total) : 0) + "%";
+    document.getElementById("habitMeter").style.transform = "scaleX(" + (c.total ? Math.min(1,done/c.total) : 0) + ")";
     document.getElementById("navSub").textContent = c.total ? "Checklist · " + done + " of " + c.total + " done" : "Checklist · Nothing scheduled";
     var allDone = c.total > 0 && done === c.total;
     document.getElementById("tile-progress").classList.toggle("all-done", allDone);
@@ -2747,11 +2717,7 @@
       if (reg) {
         var u = reg.unit;
         u.hidden = !on[id];
-        if (done !== (u.style.display === "none")) {
-          clearTimeout(u._unitTimer);
-          u.classList.remove("unit-out", "unit-in");
-          u.style.display = done ? "none" : "";
-        }
+        if (done !== (u.style.display === "none")) u.style.display = done ? "none" : "";
       }
       if (on[id] && done) { if (chip) paintChip(chip, id); else addChip(id); }
       else if (chip) removeChip(id);
@@ -2819,18 +2785,6 @@
       try { return decodeURIComponent(p); } catch (e) { return p; }
     });
   }
-  function enterView(el) {
-    if (reduceMotionMQ.matches) return;
-    var items = el.querySelectorAll(":scope > .tile, :scope > .section-eyebrow, #historyList > .hist-day");
-    var n = 0;
-    items.forEach(function (item) {
-      if (item.style.display === "none" || n > 9) return;
-      item.classList.remove("materialize");
-      void item.offsetWidth;
-      item.style.animationDelay = (n++ * 28) + "ms";
-      item.classList.add("materialize");
-    });
-  }
   // force: render the current route again even if the hash hasn't changed (modules just loaded).
   function route(force) {
     if (!force && currentView && location.hash === routedHash) return;
@@ -2839,7 +2793,9 @@
     // Past midnight with a reload still owed: coming back to Today or History is the moment to take it.
     if (rolledOver && prevView && (r.view === "today" || r.view === "history")) { location.reload(); return; }
     var entered = r.view !== currentView;
+    var from = entered && motion && prevView && currentTab !== r.tab ? motion.mark() : null;
     if (entered) {
+      if (motion) motion.clear();
       currentView = r.view;
       currentTab = r.tab;
       Object.keys(views).forEach(function (v) { views[v].style.display = v === r.view ? "" : "none"; });
@@ -2852,7 +2808,6 @@
       if (crossword) crossword.sync();
       if (r.view === "history") renderHistoryTab();
       if (prevView !== null) window.scrollTo(0, 0);
-      if (r.view === "today" || r.view === "history") enterView(views[r.view]);
     }
     if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
     if ((entered || force) && r.view === "story") showStory();
@@ -2863,6 +2818,12 @@
     if (r.view === "bible") callModule(window.Bible, "show", [parts.slice(1)]);
     else if (prevView === "bible") callModule(window.Bible, "show", [null]);
     if (fifteen) fifteen.paint();
+    if (entered && motion && prevView) {
+      motion.navigate(from);
+      if (r.view === "today") motion.enter(document, ".front .mast-main, .front .dp-board, .front .dp-cover, .front #fifteen");
+      if (r.view === "history") motion.enter(views.history, "header, .hist-day");
+      if (r.view === "story") motion.enter(views.story, ".ln-crumb, .story-page");
+    }
   }
 
   // ---- #story: today's French story on its own page (same renderer as the French tile) ----

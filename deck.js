@@ -175,6 +175,7 @@
     var x = from, v = velocity || 0, last = null, id = 0, stopped = false;
     function tick(now) {
       if (stopped) return;
+      if (reduced()) { onFrame(to); if (onDone) onDone(); return; }
       var dt = last === null ? 1 / 60 : Math.min(0.05, (now - last) / 1000);
       last = now;
       var steps = Math.max(1, Math.ceil(dt / 0.002)), h = dt / steps;
@@ -1056,12 +1057,12 @@
     el.classList.add("is-leaving");
     el.setAttribute("aria-hidden", "true");
     el.inert = true;
-    var w = (stage() || el).clientWidth || 320;
-    spring(cur.x, dir * w * 1.2, v, 1, 0.34, function (x) { setX(cur, x); }, function () { el.remove(); });
+    if (window.BriefMotion) window.BriefMotion.leaveCard(el,cur.x,dir,v);
+    else el.remove();
   }
   function setX(cur, x) {
     cur.x = x;
-    var el = cur.el, w = el.offsetWidth || 320, f = Math.abs(x) / w;
+    var el = cur.el, w = cur.width, f = Math.abs(x) / w;
     el.style.transform = Math.abs(x) > 0.01 ? "translate3d(" + x.toFixed(2) + "px,0,0) rotate(" + (x / w * 3).toFixed(3) + "deg)" : "";
     el.style.opacity = Math.abs(x) > 0.01 ? String(Math.max(0.35, 1 - f * 0.7)) : "";
     var good = el.querySelector(".dk-swipe-mark.good"), again = el.querySelector(".dk-swipe-mark.again");
@@ -1074,10 +1075,11 @@
   function attachSwipe(cur) {
     var el = cur.el, id = null, sx = 0, sy = 0, origin = 0, axis = null, hist = [], draggedAt = -1e9;
     el.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "mouse" || !e.isPrimary || cur.leaving) return;
+      if (reduced() || e.pointerType === "mouse" || !e.isPrimary || cur.leaving) return;
       if (e.target.closest && e.target.closest("input, textarea")) return;
       id = e.pointerId; sx = e.clientX; sy = e.clientY; axis = null; hist = [];
       if (cur.anim) { cur.anim.stop(); cur.anim = null; }
+      cur.width = el.offsetWidth || 320;
       origin = cur.x;
     });
     el.addEventListener("pointermove", function (e) {
@@ -1090,7 +1092,7 @@
         try { el.setPointerCapture(id); } catch (err) {}
         el.classList.add("is-dragging");
       }
-      var w = el.offsetWidth || 320, raw = origin + dx;
+      var w = cur.width, raw = origin + dx;
       setX(cur, cur.answered ? raw : rubberband(raw, w * 0.5));
       hist.push({ x: e.clientX, t: performance.now() });
       if (hist.length > 8) hist.shift();
@@ -1103,15 +1105,16 @@
       return dt > 0 ? (last.x - first.x) / dt * 1000 : 0;
     }
     function settle(v) {
-      cur.anim = spring(cur.x, 0, v, 0.8, 0.36, function (x) { setX(cur, x); }, function () { cur.anim = null; });
+      if (reduced()) { setX(cur,0); return; }
+      cur.anim = spring(cur.x, 0, v, .95, .26, function (x) { setX(cur, x); }, function () { cur.anim = null; });
     }
     function end(e, cancelled) {
       if (e.pointerId !== id) return;
       id = null;
-      if (!axis) return;
+      if (!axis) { if (cur.x) settle(0); return; }
       el.classList.remove("is-dragging");
       draggedAt = performance.now();
-      var v = velocity(), w = el.offsetWidth || 320, p = cur.x + project(v);
+      var v = velocity(), w = cur.width, p = cur.x + project(v);
       if (!cancelled && cur.answered && Math.abs(cur.x) > 24 && Math.abs(p) > w * 0.4) grade(p > 0 ? 3 : 1, v);
       else settle(v);
     }

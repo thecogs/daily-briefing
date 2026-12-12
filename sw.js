@@ -16,7 +16,7 @@
  */
 "use strict";
 
-var VERSION = "2026-12-12.study-1";
+var VERSION = "2026-12-12.motion-1";
 var BIBLE_VERSION = "1";
 // Cache names carry this app's scope, so clean-up can never touch another app's caches on the same origin
 // (GitHub Pages serves several project sites from one origin).
@@ -28,7 +28,7 @@ var NETWORK_TIMEOUT = 4000;
 // The app shell: every file the page needs to start. All of them must cache, or this version doesn't
 // install at all and the previous one (with its complete cache) stays in charge.
 var CORE = [
-  "./", "index.html", "state.js", "dispatch.js", "french-play.js", "learn.js", "learn.css", "today-extras.css", "shell.css",
+  "./", "index.html", "state.js", "motion.js", "dispatch.js", "french-play.js", "learn.js", "learn.css", "today-extras.css", "shell.css",
   "vendor/supabase-js-2.117.2.js", "manifest.webmanifest",
   "bible.js", "bible.css", "mass.js", "mass.css", "deck.js", "deck.css"
 ];

@@ -1050,3 +1050,83 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 .fr-play .voy-stamp {max-width:100%;margin:.35rem auto;padding:.42rem .6rem;transform:rotate(-5deg);color:var(--accent);border:3px double currentColor;border-radius:.55rem;text-align:center;text-transform:uppercase;font:650 .65rem/1.25 var(--font-ui);letter-spacing:.1em}
 .fr-play .voy-place {display:block;font:600 .98rem/1.25 var(--display);border-block:1px solid currentColor;letter-spacing:.065em;margin:.22rem 0;padding:.16rem 0}
 .fr-play .voy-date {font:600 .7rem/1.3 var(--font-mono);letter-spacing:.08em}
+
+/* Keep the page still while controls respond. A tab has one moving rule.
+   On phones the same rule sits along the upper edge of the bottom bar. */
+.tab-btn { position:relative; transition:color 140ms ease,background-color 140ms ease; }
+.tab-btn.active { border-color:transparent; }
+.nav-line {
+  display:block; position:absolute; pointer-events:none; inset:auto 0 -2px; height:2px;
+  background:currentColor; transform-origin:left center; visibility:hidden;
+}
+.tab-btn.active .nav-line { visibility:visible; }
+@media(max-width:47.99rem){ .nav-line { inset:-2px 0 auto; } }
+#habitMeter { transform:scaleX(0); transform-origin:left; transition:transform 265ms var(--ease-out); }
+.motion-tick {
+  display:flex; align-items:center; gap:.68rem; max-width:100%; overflow:hidden;
+  position:absolute; z-index:9; pointer-events:none; user-select:none; color:var(--ink-soft);
+  font:400 1.1rem/1.25 var(--font-read);
+}
+.motion-tick b {
+  flex:none; display:grid; place-items:center; width:1.23rem; height:1.23rem;
+  background:var(--accent-fill); color:var(--on-accent); border-radius:.26rem;
+  font:700 .85rem/1 var(--font-ui);
+}
+.motion-tick span { text-decoration:line-through; text-decoration-color:var(--accent); }
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {
+  animation-duration:175ms; animation-timing-function:ease-out;
+}
+@keyframes brief-rise { from { opacity:.45; transform:translateY(4px); } }
+@keyframes brief-fade { from { opacity:.58; } }
+@keyframes brief-next { from { opacity:.25; translate:12px 0; } }
+@keyframes brief-sheet { from { opacity:.55; transform:translateY(16px); } }
+@keyframes brief-stamp {
+  0% { opacity:0; transform:rotate(-9deg) scale(1.13); }
+  62% { opacity:1; transform:rotate(-5deg) scale(.98); }
+  100% { opacity:1; transform:rotate(-5deg); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ln-bar > span, .bb-fill > span, .dk-progress .ln-bar > span { transition:transform 260ms var(--ease-out); }
+  .ln-ring-fill { transition:stroke-dashoffset 340ms var(--ease-out); }
+  .ln-qcard.ln-fade-in, .dk-card.dk-in { animation:brief-next 180ms var(--ease-out) backwards; }
+  .ln-qcard:is(.is-leaving,.is-dragging), .dk-card:is(.is-leaving,.is-dragging) { animation:none; }
+  .ln-result .ln-result-title { transition:opacity 165ms ease,transform 200ms var(--ease-out); }
+  .ln-result.is-in .ln-burst i { animation-duration:480ms; animation-delay:45ms; }
+  .ln-fb, .dk-back, .dk-grade, .bb-vbar { animation:brief-rise 155ms var(--ease-out) backwards; }
+  .dk-grade:nth-child(n) { animation-delay:0s; }
+  .ln-opt.is-picked.is-right, .ln-opt.is-picked.is-wrong, .ln-input.is-empty, .bb-jump.is-shake { animation:brief-fade 135ms ease-out; }
+  .ln-opt, .ln-opt-key { transition-duration:110ms; }
+  .hb-dialog[open], .bb-dialog[open] { animation:brief-sheet 205ms var(--ease-out); }
+  .hb-dialog[open]::backdrop,.bb-dialog[open]::backdrop { animation:brief-fade 150ms ease; }
+  .dp-feedback:not([hidden]) { animation:brief-fade 135ms ease-out; }
+  .dp-editor, .voy-meaning, .fr-play .voy-hint:not([hidden]), .fr-more[open] > :not(summary) { animation:brief-rise 150ms var(--ease-out); }
+  .fr-play .voy-stamp { animation:brief-stamp 265ms ease-out backwards; }
+  .fifteen-card.is-fresh .fifteen-mark { animation-duration:245ms; }
+  .dp-filter, .fr-paths button, .hb-period button, .modes button, .voy-choice,
+  .cb-flow button, .cb-options button, .dp-check, .dp-ico, .cb-ink, .routine-open, .dp-add, .voy-primary {
+    transition:color 110ms ease, background-color 110ms ease, border-color 110ms ease,
+      box-shadow 110ms ease, transform 105ms ease-out;
+  }
+  :is(.dp-check,.dp-ico,.routine-open,.modes button,.dp-add,.voy-primary,.cb-ink,.hb-act,.hb-day,.hb-period button):active {
+    transform:scale(.97); transition-duration:55ms;
+  }
+  :is(.ln-hero,.ln-card,.ln-trow,.fifteen-btn,.ln-opt,.voy-choice,.cb-options button,.cb-flow button):active {
+    transform:translateY(1px); transition-duration:55ms;
+  }
+}
+/* Reduce Motion includes native fades, modal backdrops and transitions added by modules. */
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after,dialog::backdrop { transition:none!important; animation:none!important; scroll-behavior:auto!important; }
+  button:active, a:active, .done-chip:active, .ln-card:active .ln-spine, .ln-lrow:active .ln-lrow-text,
+  .chk-row:active .chk-box, .content-head:active .chk-box { transform:none!important; }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration:0s; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .dp-menu[open] > :not(summary), .dp-question[open] > :not(summary),
+  .cb-card details[open] > :not(summary), .ln-sources[open] > :not(summary),
+  .account-menu[open] > .account-panel { animation:brief-rise 145ms var(--ease-out) backwards; }
+  .chk-row:active .chk-box, .content-head:active .chk-box { transform:scale(.93); }
+  .tab-btn,.dp-filter,.fr-paths button,.voy-choice,.chk-row,.dp-board button { touch-action:manipulation; }
+}
+

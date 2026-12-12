@@ -156,6 +156,8 @@
               return;
             }
             solved=true;
+            const motion=window.BriefMotion;
+            const before=motion && motion.measure(choices,".voy-choice:not([hidden])");
             if (!missed) score++;
             for(const other of [...choices.children]) if(other!==pick) other.hidden=true;
             pick.classList.add("right");
@@ -167,6 +169,10 @@
             });
             actions.append(advance);
             advance.focus({preventScroll:true});
+            if (motion) {
+              motion.settle(before);
+              motion.enter(panel,".voy-feedback");
+            }
           },true);
           pick.append(make("span","letter","ABC"[i]),make("span","reply",reply,true));
           choices.append(pick);
@@ -179,6 +185,7 @@
         destination.tabIndex=-1;
         destination.focus({preventScroll:true});
         if (panel.getBoundingClientRect().top<0) panel.scrollIntoView({block:"start"});
+        if (window.BriefMotion) window.BriefMotion.enter(panel,".voy-line,.voy-choices,.voy-review");
       }
     }
     function start(index){city=index;step=score=0;missed=false;show(true);}

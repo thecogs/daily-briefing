@@ -121,16 +121,6 @@
       requestAnimationFrame(function () { bars.forEach(function (b) { b.style.transition = ""; }); });
     } else requestAnimationFrame(function () { requestAnimationFrame(apply); });
   }
-  // Glass surfaces arrive as material, a few at a time (the .materialize animation lives in index.html).
-  function materialize(root) {
-    var n = 0;
-    root.querySelectorAll(".glass, .glass-thick, .tile, .bb-hero").forEach(function (el) {
-      el.classList.remove("materialize");
-      void el.offsetWidth;
-      el.style.animationDelay = Math.min(n++, 10) * 26 + "ms";
-      el.classList.add("materialize");
-    });
-  }
   function announce(msg) {
     var live = opts && opts.view && opts.view.querySelector("[data-live]");
     if (!live) return;
@@ -1540,9 +1530,9 @@
   function afterPage(fresh, decorate) {
     var root = opts.view;
     animateFills(root, !fresh);
-    if (decorate && fresh) materialize(root);
     if (fresh) {
       window.scrollTo(0, 0);
+      if (decorate && window.BriefMotion) window.BriefMotion.enter(root,".bb-page > :not([hidden], dialog, .bb-sr)");
       var f = root.querySelector("[data-focus]");
       if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
     }
