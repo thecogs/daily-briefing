@@ -71,7 +71,7 @@
   var SEP = "\u001f";
   // Maps inside a day's tasks that merge entry by entry rather than as a whole. _plan: { <habit id>: 1 or 0 },
   // which habits were on that day's list (see "habits" below).
-  var MAP_KEYS = { _cases: 1, _learn: 1, _fifteen: 1, _plan: 1 };
+  var MAP_KEYS = { _markets: 1, _cases: 1, _learn: 1, _fifteen: 1, _plan: 1 };
   // The built-in habits (index.html's ALL_TASK_IDS, same order), and the form of a custom habit's id.
   var HABIT_IDS = ["make-bed", "shower", "pray", "book", "journal", "poem", "french", "crossword", "fact", "stretch", "lift", "cardio", "diet", "creatine"];
   var CUSTOM_HABIT = /^c-[a-z0-9]{4,16}$/;
@@ -177,7 +177,7 @@
   // ------------------------------------------------------------------------------------------- day fields
   // A day is { t: tasks, c: cardio }. A field path is parts joined by SEP:
   //   t<k>                        a habit or other value in tasks (including an explicit false)
-  //   t<map><entry>               one entry of _learn, _fifteen or _plan
+  //   t<map><entry>               one entry of a task map in MAP_KEYS
   //   t_review<sub>#<json item>   one member of an array inside _review (cleared questions)
   //   c<option>                   one cardio option
   function docOf(rec) { return { t: sanitize(obj(rec && rec.t)), c: sanitize(obj(rec && rec.c)) }; }

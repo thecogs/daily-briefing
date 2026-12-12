@@ -397,6 +397,20 @@ await test("B2 a slow day pull for one account never lands in the next", async (
   eq(Object.keys(store).filter((k) => Object.keys(store[k] || {}).length), [], "bob's store has none of alice's rows");
 });
 
+await test("Market answers from two devices on the same day survive alongside an untimed run", async () => {
+  const srv = fakeServer();
+  const a = openApp(sharedStorage(), srv, "u1"), b = openApp(sharedStorage(), srv, "u1");
+  await a.sync.pull(); await b.sync.pull();
+  srv.offline = true;
+  await a.edit(D3, t => { t._markets = { bonds: true }; t._run = { meters: 5000, seconds: 0 }; });
+  await b.edit(D3, t => { t._markets = { curve: true }; });
+  srv.offline = false;
+  await a.sync.flush(); await b.sync.pull(); await a.sync.pull();
+  eq(a.store[D3]._markets, { bonds: true, curve: true });
+  eq(b.store[D3]._run, { meters: 5000, seconds: 0 });
+  eq(a.store[D3], b.store[D3]);
+});
+
 // ================================================================== BLOCKER 3: two devices, one day, field by field
 await test("B3 two devices editing the same day keep each other's changes (habits, unchecks, lessons, review, cardio)", async () => {
   const srv = fakeServer();

@@ -808,7 +808,11 @@
     renderToday();
     mounts.forEach(paintMount);
   }
-  function historyHTML(day) { return caseHistory(day)+lessonHistoryHTML(day); }
+  function historyHTML(day) {
+    const market=(window.MarketStudy?.readings||[]).filter(r=>day?._markets?.[r.id]===true);
+    const marks=market.length ? '<div class="ln-hist"><div class="ln-hist-label">Markets</div><div class="hist-chips">'+market.map(r=>'<a class="ln-hist-chip" href="#learn/markets/'+r.id+'">'+esc(r.title)+'</a>').join("")+'</div></div>' : "";
+    return caseHistory(day)+marks+lessonHistoryHTML(day);
+  }
   function lessonHistoryHTML(day) {
     var learn = learnOf(day);
     if (!learn) return "";
@@ -1221,7 +1225,8 @@
     const books=courses.filter(c=>includes(c.title)).map(c=>({label:c.title,detail:"Course",href:courseHref(c)}));
     const worked=cases.filter(c=>includes(c.topic+" "+c.title+" "+c.lead)).map(c=>({label:c.title,detail:"Casebook",href:caseLink(c)}));
     const reading=searchLessons(words).map(({l,c})=>({label:plain(l.title),detail:c.title+" · "+l.minutes+" min",href:lessonHref(l)}));
-    return books.concat(worked,reading);
+    const market=(window.MarketStudy?.readings||[]).filter(r=>includes(r.title+" "+r.source+" "+r.publisher)).map(r=>({label:r.title,detail:"Markets · "+r.publisher,href:"#learn/markets/"+r.id}));
+    return books.concat(worked,market,reading);
   }
   function bindSearch(root) {
     const field=root.querySelector(".cb-search input"), results=root.querySelector(".cb-results");
@@ -1335,6 +1340,10 @@
         '<span class="ln-hero-hook">Tell your agent what you’d like to learn next and a new course will appear here.</span></div>';
     }
     html += caseTeaser(false) + '</section>';
+    if (window.MarketStudy) {
+      const count=window.MarketStudy.done(allDays()).size;
+      html+='<a class="mk-teaser" href="#learn/markets"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5" /><path d="M16 14.639V21" /><path d="M20 10.656V21" /><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /><path d="M4 18.463V21" /><path d="M8 14.656V21" /></svg><span><strong>Markets</strong><span>From cash flow to the yield curve · SEC and St. Louis Fed</span></span><b>'+count+' / '+window.MarketStudy.readings.length+'</b>'+ICON.next+'</a>';
+    }
     html += pool
       ? '<a class="ln-today-review" href="#learn/review">' + ICON.review + '<span><strong>Review ' + plural(pool, "missed question", "missed questions") + '</strong> · Correct answers leave the pile.</span>' + ICON.next + '</a>'
       : '<p class="ln-today-review quiet">' + ICON.review + '<span>Nothing to review. Questions you miss in a quiz will appear here.</span></p>';
@@ -1753,6 +1762,10 @@
       root.innerHTML=homeHTML();
       bindSearch(root);
       bindShelf(root);
+    }
+    else if(route[0]==="markets" && route.length<=2 && window.MarketStudy) {
+      if(route[1] && !window.MarketStudy.readings.some(r=>r.id===route[1])) root.innerHTML=notFoundHTML("That reading");
+      else window.MarketStudy.show(root,route[1],opts);
     }
     else if(route[0]==="cases" && route.length===1) root.innerHTML=caseIndex();
     else if(route[0]==="cases" && route.length===2) runCase(root,route[1]);

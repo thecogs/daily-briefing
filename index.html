@@ -490,6 +490,7 @@
           <a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></svg>French story</a>
           <a href="#deck"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>Word deck<span id="sideDue" hidden></span></a>
           <a href="#learn/cases"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></svg>Casebook</a>
+          <a href="#learn/markets" id="marketShortcut" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5" /><path d="M16 14.639V21" /><path d="M20 10.656V21" /><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /><path d="M4 18.463V21" /><path d="M8 14.656V21" /></svg>Markets</a>
         </nav>
         <a id="sideLesson" hidden><small>Next lesson</small><strong></strong><span></span></a>
       </div>
@@ -651,6 +652,7 @@
 <script defer src="history.js"></script>
 <script defer src="practice.js"></script>
 <script defer src="run.js"></script>
+<script defer src="markets.js"></script>
 <script>
 (function () {
   var IDX_KEY = "morning-ledger-idx-v7";
@@ -864,7 +866,7 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
-    "[data-run-write]", "[data-case-save]", "[data-dp-write]",
+    "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
@@ -3125,7 +3127,7 @@
     routedHash = location.hash;
     var parts = hashParts(), r = routeOf(parts), prevView = currentView;
     document.querySelectorAll(".study-links a").forEach(function (link) {
-      if (link.hash === location.hash) link.setAttribute("aria-current", "page");
+      if (link.hash === location.hash || location.hash.startsWith(link.hash + "/")) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
     // Past midnight with a reload still owed: coming back to Today or History is the moment to take it.
@@ -3354,6 +3356,7 @@
     Learn.init({
       view: views.learn,
       todayTile: document.getElementById("tile-learn"),
+      unsaved: function () { return !daySync || !!daySync.status().unsaved; },
       getStore: function () { return store; },
       today: function () { ensureToday(); return key; },
       account: bootedAs,
@@ -3362,6 +3365,7 @@
       setTaskDone: setTaskDone,
       onLesson: refreshShortcuts,
       onReady: function () {
+        document.getElementById("marketShortcut").hidden = !window.MarketStudy;
         mountFrenchCourse();
         callModule(window.BriefFinder,"refreshStudy");
         refreshShortcuts();
