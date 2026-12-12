@@ -289,6 +289,9 @@ body.is-readonly .fifteen-strip { display: none; }
 .dp-cta {margin-top:auto}
 .dp-cover .dp-window { margin-bottom: .1rem; }
 .dp-warning {font-size:.87rem;padding:.48rem .7rem; color:var(--warm);background:var(--warm-wash);border-radius:var(--r-sm); margin:.1rem 0 .7rem}
+.dp-delivery:not([hidden]) { display:flex; align-items:center; gap:.25rem .75rem; line-height:1.4; font-family:var(--font-ui); }
+.dp-delivery span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.dp-delivery .dp-link { flex:none; max-width:100%; min-height:44px; text-underline-offset:.2em; text-decoration:underline; }
 .dp-reader {margin:0 auto; width:min(100%,50rem)}
 .dp-reader-nav {margin-bottom:.75rem}
 .dp-date input {font-size:.88rem;padding:.45rem .55rem}

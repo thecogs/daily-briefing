@@ -577,13 +577,55 @@
       const print = $("div","dp-print"); print.setAttribute("aria-hidden","true");
       return [top,title,print];
     }
+    // A person opening the app before delivery can still read the last issue.
+    // "Today" and "Tomorrow" in an older chart belong to its publication date.
+    function dateForecast(sheet, issue) {
+      if (issue.issue_date === day) return;
+      for (const cell of sheet.querySelectorAll(".wx-day")) {
+        const label=cell.querySelector(".wx-name");
+        if (!label || !/^(today|tomorrow)\.?$/i.test(label.textContent)) continue;
+        const date=model.shift(issue.issue_date,/^tomorrow/i.test(label.textContent) ? 1 : 0);
+        label.textContent=new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"});
+        cell.classList.remove("wx-today");
+      }
+    }
+    let readerStatus=null;
+    function editionStatus(strip,issue) {
+      const inReader=strip===readerStatus;
+      const newer=inReader && latest && latest.published_at!==issue.published_at;
+      strip.hidden=!newer && !issueError && issue.issue_date===day;
+      strip.replaceChildren();
+      if (strip.hidden) return;
+      if (newer) {
+        strip.append(button("A newer edition is ready. Read now →","dp-link dp-new",()=>show("")));
+        return;
+      }
+      const status=issueError ? "Couldn’t check for updates." : "Waiting for today’s edition.";
+      const message=$("span","","Showing "+format(issue.issue_date)+". "+status);
+      const check=button("Check now","dp-link",async()=>{
+        const route=archiveSeq;
+        check.disabled=true; check.textContent="Checking…";
+        await refresh();
+        if (!active() || route!==archiveSeq || loading) return;
+        // Follow an explicit request, but never replace the story during an automatic check.
+        if (inReader && latest && latest.published_at!==issue.published_at) show("");
+        else if (latest && !issueError && latest.issue_date!==day) notify("No new edition yet. We’ll keep checking.");
+      });
+      strip.append(message,check);
+    }
+    function statusStrip() {
+      const strip=$("div","dp-delivery dp-warning");
+      strip.setAttribute("role","status");
+      return strip;
+    }
     function paintCover() {
       const e = latest;
       cover.className = "dp-cover" + (e ? "" : " dp-compact");
       cover.replaceChildren(...mast(e));
       if (e) {
-        if (e.issue_date !== day) cover.append($("div","dp-warning","Previous edition · "+format(e.issue_date)+(issueError ? "" : ". Today’s issue hasn’t arrived.")));
-        if (issueError) cover.append($("div","dp-warning","Couldn’t check for updates."));
+        if (e.issue_date!==day || issueError) {
+          const strip=statusStrip(); editionStatus(strip,e); cover.append(strip);
+        }
         const headline = link(e.headline,"#dispatch","dp-headline");
         cover.append(headline);
         if (e.weather && e.issue_date === day) cover.append($("p","dp-conditions",e.weather));
@@ -593,7 +635,7 @@
           cover.append(run);
         }
         const row = $("div","dp-between dp-cta");
-        row.append(link("Read the edition  →","#dispatch","dp-primary"));
+        row.append(link(e.issue_date===day ? "Read the edition  →" : "Read "+format(e.issue_date)+"  →","#dispatch","dp-primary"));
         if (!opts.sampleDate) row.append(link("Archive","#dispatch/archive"));
         if (e.drive_file_id || e.page_url) row.append(link("Original ↗",original(e.drive_file_id) || e.page_url));
         cover.append(row); updateActions();
@@ -719,7 +761,9 @@
       }
       sheet.append(...mast(e));
       if (cached) sheet.append($("p","dp-warning","Showing the copy loaded earlier in this tab. Couldn’t check for updates."));
-      if (!local && e.issue_date !== day) sheet.append($("p","dp-warning","Archive · "+format(e.issue_date,true)));
+      if (selection==="" && !opts.sampleDate) {
+        readerStatus=statusStrip(); editionStatus(readerStatus,e); sheet.append(readerStatus);
+      } else if (!local && e.issue_date !== day) sheet.append($("p","dp-warning","Archive · "+format(e.issue_date,true)));
       const heading=$("h1","dp-lead",e.headline);
       sheet.append(heading,$("p","dp-intro",e.summary));
       const windowRow = $("div","dp-window");
@@ -784,6 +828,7 @@
       const end = $("div","dp-between dp-end");
       end.append(button("← My day","dp-link",opts.today));
       if (!opts.sampleDate) end.append(local ? previewControl() : link("Browse archive","#dispatch/archive"));
+      dateForecast(sheet,e);
       sheet.append(end); reader.append(sheet); updateActions(); focusHeading(heading);
     }
     function missing(message,retry=true) {
@@ -813,6 +858,10 @@
       mainController?.abort(); mainController = new AbortController();
       if (day !== today()) {
         day = today();
+        if (viewing) {
+          dateForecast(reader,viewing);
+          if (readerStatus) editionStatus(readerStatus,viewing);
+        }
         if (!editing) paintTasks();
         paintCover();
       }
@@ -828,18 +877,19 @@
       }
       loading=false; paintCover();
       if (selection === "") {
-        if (!latest) missing(issueError ? "Couldn’t reach the archive." : "The morning edition hasn’t arrived yet.");
-        else if (!viewing) { viewing=latest; renderIssue(latest); }
-        else if (viewing.published_at!==latest.published_at && !reader.querySelector(".dp-new")) {
-          reader.prepend(button("A newer edition is ready. Read now →","dp-link dp-new",()=>show("")));
+        if (!latest) {
+          viewing=readerStatus=null;
+          missing(issueError ? "Couldn’t reach the archive." : "The morning edition hasn’t arrived yet.");
         }
+        else if (!viewing) { viewing=latest; renderIssue(latest); }
+        else if (readerStatus) editionStatus(readerStatus,viewing);
       }
     }
     async function show(date) {
       if (!active()) return;
       const seq=++archiveSeq;
       ++fileSeq;
-      archiveController?.abort(); selection=date; viewing=null;
+      archiveController?.abort(); selection=date; viewing=null; readerStatus=null;
       if (date === null) {
         reader.replaceChildren();
         if (document.body.dataset.tab==="today") focusHeading(heading);
@@ -894,7 +944,7 @@
       archive=[]; preview=null; query=returnDate="";
       clearTimeout(toastTimer);unsubscribe(); window.removeEventListener("online",refresh);
       window.removeEventListener("focus",onFocus);document.removeEventListener("visibilitychange",onFocus);
-      feedback.remove(); home.replaceChildren(); home.hidden=true; reader.replaceChildren(); latest=viewing=null;
+      feedback.remove(); home.replaceChildren(); home.hidden=true; reader.replaceChildren(); latest=viewing=readerStatus=null;
     }};
   }
   let view;
