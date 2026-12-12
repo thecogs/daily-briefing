@@ -1448,3 +1448,143 @@ body:has(.practice-sheet[open]) {overflow:hidden}
   .is-immersive .focus-name {background:var(--focus-sky)}
   .practice-sheet.is-immersive::before {display:none}
 }
+
+/* Desktop Almanac. Keep the reading scale independent of the controls. */
+@media (min-width:54.01rem) {
+  :root[data-design="almanac"] {
+    --frame:clamp(1.25rem,3vw,3rem);
+    --gutter:clamp(.75rem,1vw,1rem);
+    --radius:1.1rem;
+    --control:2.25rem;
+    --chrome-top:4.5rem;
+  }
+  [data-design="almanac"] body {padding-top:max(.65rem,env(safe-area-inset-top))}
+  [data-design="almanac"] #pageRoot > header.folio-bar {padding:.35rem .7rem .35rem 1.05rem}
+  [data-design="almanac"] #pageRoot .brand {font-size:1.23rem;min-height:var(--control);gap:.38rem}
+  [data-design="almanac"] #pageRoot .brand .quill {width:1.22rem;height:1.42rem}
+  [data-design="almanac"] #pageRoot .folio-bar .tab-btn {min-height:var(--control);padding-inline:.9rem;font-size:.875rem}
+  [data-design="almanac"] #pageRoot .folio-bar .tab-btn svg {width:1.05rem;height:1.05rem}
+  [data-design="almanac"] #pageRoot .folio-bar :is(.bar-control,.account-menu summary) {
+    height:var(--control);width:var(--control);min-height:var(--control);
+  }
+  [data-design="almanac"] #pageRoot .folio-bar .focus-bar {min-height:var(--control)}
+  [data-design="almanac"] #pageRoot .page-title {font-size:clamp(1.85rem,2.55vw,2.2rem)}
+
+  /* The progress shortcut and activity buttons share a row, leaving the lake clear. */
+  [data-design="almanac"] #pageRoot .front .mast-main {
+    display:flex;align-items:center;flex-wrap:wrap;column-gap:1.4rem;row-gap:.3rem;
+    padding:1.05rem clamp(1.35rem,2.3vw,2rem);
+  }
+  [data-design="almanac"] #pageRoot .front .mast-main::before {
+    inset:0 0 0 auto;width:min(60%,34rem);background-position:right bottom;background-size:auto 100%;
+    mask-image:linear-gradient(95deg,transparent 5%,black 46%);
+    -webkit-mask-image:linear-gradient(95deg,transparent 5%,black 46%);
+  }
+  [data-design="almanac"] #pageRoot .folio-date {flex-basis:100%;min-height:1.35rem}
+  [data-design="almanac"] #pageRoot .front #greeting {
+    flex-basis:100%;max-width:none;padding-right:39%;margin:0 0 .42rem;
+    font-size:clamp(2rem,2.85vw,2.55rem);letter-spacing:-.045em;overflow-wrap:anywhere;
+  }
+  [data-design="almanac"] #pageRoot .mast-main #navSub {max-width:25%;min-height:var(--control);gap:.5rem}
+  [data-design="almanac"] #navSub .folio-dial {width:2.25rem}
+  [data-design="almanac"] #navSub #navCaption {font-size:.77rem}
+  [data-design="almanac"] #navSub #navNext {font-size:.94rem}
+  [data-design="almanac"] #pageRoot .front .daily-links {margin:0;gap:.42rem}
+  [data-design="almanac"] #pageRoot .front .daily-links button {
+    min-height:var(--control);padding-inline:.8rem;gap:.36rem;font-size:.85rem;
+  }
+
+  [data-design="almanac"] #pageRoot .front :is(.dp-board,.dp-cover),
+  [data-design="almanac"] #pageRoot .dashboard > .tile {padding:.9rem 1.2rem}
+  [data-design="almanac"] #pageRoot :is(.dp-board .dp-h,#checklist-label,.dashboard .section-eyebrow) {font-size:1.28rem}
+  [data-design="almanac"] #dayDesk :is(.dp-week-step,.dp-week-reset,.dp-title,.dp-filter,.dp-ico,.dp-capture input,.dp-period,.dp-add) {
+    min-height:var(--control);
+  }
+  [data-design="almanac"] #dayDesk :is(.dp-week-step,.dp-ico) {min-width:var(--control)}
+  [data-design="almanac"] #dayDesk .dp-week {margin-top:.1rem}
+  [data-design="almanac"] #dayDesk .dp-week-day {gap:.08rem;font-size:.91rem;padding:.15rem 0}
+  [data-design="almanac"] #dayDesk .dp-week-number {width:1.78rem}
+  [data-design="almanac"] #dayDesk .dp-capture {padding:.2rem;margin:.36rem 0;border-radius:.85rem}
+  [data-design="almanac"] #dayDesk .dp-capture input::placeholder,
+  [data-design="almanac"] #dayDesk .dp-capture :is(input,.dp-period) {font-size:.925rem}
+  [data-design="almanac"] #dayDesk .dp-capture .dp-add {width:var(--control);border-radius:.66rem}
+  [data-design="almanac"] #dayDesk .dp-tabs {margin:.5rem 0 .22rem;border-radius:.78rem;padding:.15rem}
+  [data-design="almanac"] #dayDesk .dp-filter {font-size:.83rem;border-radius:.66rem}
+  [data-design="almanac"] #dayDesk .dp-row {min-height:2.65rem;padding:.15rem 0}
+  [data-design="almanac"] #dayDesk .dp-title {font-size:.94rem}
+  [data-design="almanac"] #pageRoot .dp-board .dp-empty {padding:.6rem .25rem;font-size:.9rem}
+
+  /* Keep the entire cover actionable when an edition is available. */
+  [data-design="almanac"] #pageRoot .dp-cover .dp-press {
+    display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:.6rem;margin:.4rem 0 .55rem;
+  }
+  [data-design="almanac"] #pageRoot .dp-cover .dp-logo {font-size:clamp(1.56rem,2.32vw,2.14rem);text-align:left}
+  [data-design="almanac"] #pageRoot .dp-cover .dp-print {margin:0;max-width:13rem;justify-self:end}
+  [data-design="almanac"] #pageRoot .dp-cover .dp-overline {padding-bottom:.36rem}
+  [data-design="almanac"] #pageRoot .dp-cover .dp-overline > :first-child {font-size:.92rem}
+  [data-design="almanac"] #pageRoot .dp-cover :is(.dp-summary,.dp-conditions) {text-align:left;font-size:.92rem;margin:.2rem 0 .45rem}
+  [data-design="almanac"] #pageRoot .dp-cover .dp-headline {font-size:1.26rem}
+  [data-design="almanac"] #pageRoot .dp-cover .dp-window {padding:.12rem 0}
+  [data-design="almanac"] #pageRoot .dp-cover .dp-sources {justify-content:start}
+  [data-design="almanac"] #pageRoot .dp-cover .dp-cta {padding-top:.55rem;margin:0}
+  [data-design="almanac"] #pageRoot .dp-cover :is(.dp-link,.dp-primary) {min-height:var(--control)}
+  [data-design="almanac"] #pageRoot .front .fifteen-card {padding:.78rem 1.15rem}
+  [data-design="almanac"] #pageRoot .front .fifteen-mark {width:2.15rem;height:2.15rem}
+  [data-design="almanac"] #pageRoot .front .fifteen-text strong {font-size:1rem}
+
+  [data-design="almanac"] #tile-checklist :is(.hb-open,#routineNow,.routine-open,.chk-row) {min-height:var(--control)}
+  [data-design="almanac"] #tile-checklist :is(.hb-open,#routineNow) {padding-block:.3rem;font-size:.86rem}
+  [data-design="almanac"] #tile-checklist .routine-part h3 {padding:.4rem 0}
+  [data-design="almanac"] #tile-checklist .routine-row {min-height:2.5rem}
+  [data-design="almanac"] #tile-checklist .chk-row {padding-block:.32rem;gap:.58rem}
+  [data-design="almanac"] #tile-checklist .chk-text {font-size:.94rem}
+  [data-design="almanac"] #tile-checklist .chk-box {width:1.17rem;height:1.17rem}
+  [data-design="almanac"] #pageRoot .dashboard .content-head {min-height:var(--control)}
+  [data-design="almanac"] #pageRoot .content-head .title {font-size:1rem}
+}
+
+/* Match the home screen density on the overview pages only. Lesson and
+   chapter text and their reader preferences stay at the chosen size. */
+@media (min-width:54.01rem) {
+  [data-design="almanac"] #pageRoot :is(.ln-library,.bb-page:has(> .bb-top)) {gap:.68rem}
+  [data-design="almanac"] #pageRoot .ln-library .cb-search {align-self:start}
+  [data-design="almanac"] #pageRoot .ln-library .cb-search input {
+    min-height:max(2.5rem,var(--control));padding:.45rem .85rem .45rem 2.45rem;font-size:.94rem;border-radius:.8rem;
+  }
+  [data-design="almanac"] #pageRoot .ln-library .cb-search::before {top:calc(max(2.5rem,var(--control)) / 2 - .57rem);left:.85rem}
+  [data-design="almanac"] #pageRoot .ln-library .cb-search::after {top:calc(max(2.5rem,var(--control)) / 2 + .39rem);left:1.58rem}
+  [data-design="almanac"] #pageRoot .ln-library :is(.cb-stats button,.cb-links a,.ln-hero-cta,.ln-choices select,.ln-card-foot .ln-btn) {
+    min-height:var(--control);padding-block:.35rem;font-size:.88rem;
+  }
+  [data-design="almanac"] #pageRoot .ln-top :is(.ln-hero,.cb-offer) {padding:1.05rem 1.3rem;gap:1.35rem;border-radius:var(--radius)}
+  [data-design="almanac"] #pageRoot .ln-hero .ln-cover {max-width:8rem}
+  [data-design="almanac"] #pageRoot .ln-feature-text {gap:.4rem}
+  [data-design="almanac"] #pageRoot .ln-top :is(.ln-hero-title,.cb-offer h3) {font-size:clamp(1.44rem,1.95vw,1.75rem)}
+  [data-design="almanac"] #pageRoot .ln-top :is(.ln-hero-hook,.cb-offer p) {font-size:.96rem;line-height:1.38}
+  [data-design="almanac"] #pageRoot .ln-filters {margin-top:.18rem;padding-top:.62rem}
+  [data-design="almanac"] #pageRoot .ln-filters .ln-section {font-size:1.45rem}
+  [data-design="almanac"] #pageRoot .ln-catalogue {gap:1.35rem 1.65rem}
+  [data-design="almanac"] #pageRoot .ln-catalogue .ln-card {gap:.5rem}
+  [data-design="almanac"] #pageRoot .ln-card-main {gap:.94rem}
+  [data-design="almanac"] #pageRoot .ln-card-main .ln-cover {max-width:6.1rem}
+  [data-design="almanac"] #pageRoot .ln-card-title {font-size:1.16rem}
+  [data-design="almanac"] #pageRoot .ln-card-tag {font-size:.9rem;line-height:1.37}
+
+  [data-design="almanac"] #pageRoot .bb-top :is(.bb-hero,.tile) {padding:1rem 1.15rem;border-radius:var(--radius)}
+  [data-design="almanac"] #pageRoot .bb-top .bb-hero::after {height:1.8rem}
+  [data-design="almanac"] #pageRoot .bb-top .bb-hero-title {font-size:1.65rem}
+  [data-design="almanac"] #pageRoot .bb-top .bb-hero-actions {margin-top:auto}
+  [data-design="almanac"] #pageRoot .bb-books {grid-template-columns:repeat(auto-fill,minmax(10rem,1fr))}
+  [data-design="almanac"] #pageRoot .bh-picker button {min-height:var(--control);font-size:.86rem}
+  [data-design="almanac"] #pageRoot :is(#historyWeek,#historyPeriod) {padding:.88rem 1.15rem;margin-bottom:.9rem}
+}
+@media (min-width:65rem) {
+  [data-design="almanac"] #pageRoot .bb-top {grid-template-columns:minmax(0,1.42fr) minmax(0,1fr) minmax(0,1fr)}
+  [data-design="almanac"] #pageRoot .bb-side {display:contents}
+}
+@media (min-width:54.01rem) and (any-pointer:coarse) {
+  :root[data-design="almanac"] {--control:max(2.75rem,44px)}
+  [data-design="almanac"] #dayDesk .dp-capture input::placeholder,
+  [data-design="almanac"] #dayDesk .dp-capture :is(input,.dp-period),
+  [data-design="almanac"] #pageRoot .ln-library .cb-search input {font-size:max(1rem,16px)}
+}
