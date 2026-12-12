@@ -460,7 +460,7 @@
     <div class="mast-main">
       <div id="dateLine"></div>
       <h1 id="greeting">Good morning.</h1>
-      <div class="navsub" id="navSub"></div>
+      <button type="button" class="navsub" id="navSub" aria-controls="tile-checklist" title="Go to checklist"></button>
       <div class="habit-rule" aria-hidden="true"><span id="habitMeter"></span></div>
       <div class="daily-links">
         <a href="#dispatch" class="quick-edition">Read the Dispatch <span aria-hidden="true">→</span></a>
@@ -475,6 +475,11 @@
   </div>
   <div class="dashboard" id="view-today">
     <div class="span-4 install-note glass" id="installNote" hidden></div>
+    <div class="tile span-4" id="tile-checklist"></div>
+    <div class="tile span-4" id="tile-completed">
+      <div class="tile-label">Completed today</div>
+      <div class="done-list" id="doneList"></div>
+    </div>
     <div class="tile span-1 stat-tile" id="tile-progress">
       <div class="tile-label">Today</div>
       <div class="prog">
@@ -493,26 +498,19 @@
       <div class="history" id="history"></div>
     </div>
 
-    <div class="tile span-4" id="tile-learn"></div>
-    <div class="span-4 bible-continue" id="tile-bible" hidden></div>
-
     <div class="section-eyebrow span-4" id="eyebrow-physical">Physical performance</div>
+    <div class="tile span-4" id="tile-stretch"></div>
     <div class="tile span-2" id="tile-strength"></div>
     <div class="tile span-2" id="tile-cardio"></div>
-    <div class="tile span-4" id="tile-stretch"></div>
 
     <div class="section-eyebrow span-4">Mind &amp; spirit</div>
+    <div class="tile span-4" id="tile-learn"></div>
+    <div class="span-4 bible-continue" id="tile-bible" hidden></div>
     <div class="tile span-2" id="tile-poem" data-subj="plum"></div>
     <div class="tile span-2" id="tile-verse" data-subj="gold"></div>
     <div class="tile span-2" id="tile-french" data-subj="navy"></div>
     <div class="tile span-2" id="tile-fact"></div>
-    <div class="tile span-4" id="tile-checklist"></div>
     <div class="tile span-4" id="tile-crossword" tabindex="-1"></div>
-
-    <div class="tile span-4" id="tile-completed">
-      <div class="tile-label">Completed today</div>
-      <div class="done-list" id="doneList"></div>
-    </div>
   </div>
 
   <div id="view-learn" class="learn-view" style="display:none;"></div>
@@ -564,7 +562,13 @@
   // The editable daily list lives in AppState "habits" (shape and merge: mergeHabits in state.js). Custom habits
   // have ids "c-" + 4 to 16 of [a-z0-9]; a built-in can be renamed, rescheduled, reordered or hidden, never deleted.
   var CUSTOM_HABIT_RE = /^c-[a-z0-9]{4,16}$/;
-  var CHECKLIST_IDS = ["make-bed", "shower", "book", "journal", "diet", "creatine"];   // built-ins shown as Checklist rows
+  var ROUTINE = [
+    { name:"Morning", ids:["stretch", "make-bed", "shower", "pray", "creatine"], mark:'<svg viewBox="0 0 24 24"><path d="M3 17h18M6 20h12M6.5 14a5.5 5.5 0 0 1 11 0M12 2v3M3.5 6l2 2M20.5 6l-2 2M2 13h1.5M22 13h-1.5"/></svg>' },
+    { name:"Daytime", ids:["lift", "cardio", "french", "fact", "crossword"], mark:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2"/></svg>' },
+    { name:"Evening", ids:["diet", "poem", "book", "journal"], mark:'<svg viewBox="0 0 24 24"><path d="M20.5 14.7A9 9 0 0 1 9.3 3.5a9 9 0 1 0 11.2 11.2Z"/></svg>' },
+    { name:"Anytime", ids:[], mark:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>' }
+  ];
+  var routineOrder = ROUTINE.reduce(function (ids, p) { return ids.concat(p.ids); }, []);
   var DEFAULT_HABIT_EMOJI = "✅";
   var EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -1184,7 +1188,7 @@
   }
   // Every habit that can be on the list (all built-ins, and custom habits not deleted), in list order.
   function habitList() {
-    return H ? H.list(habitItems()) : ALL_TASK_IDS.map(function (id, i) { return { id: id, builtin: true, idx: i, order: i, days: null, hidden: false }; });
+    return H ? H.list(habitItems(), routineOrder) : routineOrder.map(function (id, i) { return { id: id, builtin: true, idx: i, order: i, days: null, hidden: false }; });
   }
   // The habits that count on a day, in list order (AppState.habits.planFor): today, the live list for today's
   // weekday; a past day, its _plan entries that are on (odd); a day from before the list was editable, the 14 built-ins.
@@ -1254,7 +1258,7 @@
   // what is on screen rather than jumping.
   function flipLayout(mutate) {
     if (reduceMotionMQ.matches) { mutate(); return; }
-    var els = Array.prototype.slice.call(document.querySelectorAll("#view-today > *, #checklist-rows > .chk-row"));
+    var els = Array.prototype.slice.call(document.querySelectorAll("#view-today > *"));
     var before = els.map(function (e) { return e.getBoundingClientRect(); });
     els.forEach(function (e) { e.style.transition = "none"; e.style.transform = ""; });
     mutate();
@@ -1326,8 +1330,9 @@
   }
   // Only the on-screen change (the chip, the tile folding away, the ring), for a habit already saved.
   function showTaskDone(id, nowDone) {
-    if (id === "crossword" && crossword) crossword.sync();
     if (!!todayState[id] !== nowDone) return;
+    if (id === "crossword" && crossword) crossword.sync();
+    paintChecklist(plannedToday());
     var reg = registry[id];
     if (!plannedToday()[id]) {
       // Not on today's list (hidden, or not one of today's days): the tick is kept but not counted and has no
@@ -1360,46 +1365,93 @@
     return '<div class="chk-box' + (todayState[id] ? ' done' : '') + '" data-checkbox-for="' + escAttr(id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>';
   }
 
-  // ---- Checklist tile: the six built-in checklist habits and the custom habits, in list order ----
-  // Rendered again whenever the list changes (here or on another device); ticks live in the day, so nothing
-  // done is lost. A row off today's list is hidden (reflectToday), never removed from the list itself.
+  // Today's checklist and the expanded activities share the same checkboxes and completion records.
+  // The checklist is a second view, never a second registration of an activity tile.
   var checklistEl = document.getElementById("tile-checklist");
-  checklistEl.innerHTML = '<div class="hb-tile-head"><div class="tile-label" id="checklist-label">Checklist</div>' +
+  checklistEl.innerHTML = '<div class="hb-tile-head"><h2 id="checklist-label">Checklist</h2>' +
     '<button type="button" class="hb-open btn-ghost glass-chip" aria-haspopup="dialog">Edit list</button></div>' +
-    '<div id="checklist-rows" class="group" role="group" aria-labelledby="checklist-label"></div>';
+    '<div id="checklist-rows" role="group" aria-labelledby="checklist-label"></div>' +
+    '<p class="routine-empty" hidden></p>';
   var checklistRows = checklistEl.querySelector("#checklist-rows");
+  var shortRows = Object.create(null);
+  var detailTiles = { stretch:"stretch", pray:"verse", lift:"strength", cardio:"cardio", french:"french", fact:"fact", poem:"poem", crossword:"crossword" };
   function renderChecklist() {
-    var a = document.activeElement;
-    var focusId = a && a.parentNode === checklistRows ? a.getAttribute("data-id") : null;
-    Object.keys(registry).forEach(function (id) { if (registry[id].unit.parentNode === checklistRows) delete registry[id]; });
-    var list = habitList(), html = "";
-    // One sorted list: the six checklist built-ins and every custom habit, in the order the list gives them.
-    list.filter(function (h) { return !h.builtin || CHECKLIST_IDS.indexOf(h.id) !== -1; })
-      .forEach(function (h) {
-        var m = habitMeta(h.id);
-        html += '<div class="chk-row" data-id="' + escAttr(h.id) + '" role="checkbox" tabindex="0" aria-checked="' + !!todayState[h.id] + '">' +
-          checkboxHTML(h.id) + '<span class="chk-emoji" aria-hidden="true">' + esc(m.emoji) + '</span><span class="chk-text">' + esc(m.label) + '</span></div>';
-      });
-    checklistRows.innerHTML = html;
-    Array.prototype.forEach.call(checklistRows.children, function (row) {
-      var id = row.getAttribute("data-id");
-      register(id, row);
-      if (todayState[id]) row.style.display = "none";
-      if (id === focusId) { try { row.focus({ preventScroll: true }); } catch (e) {} }
+    var active = document.activeElement, restore = checklistRows.contains(active) && active.closest("[data-id]");
+    var focusId = restore && restore.getAttribute("data-id"), isLink = restore && active.closest("button");
+    var sections = ROUTINE.map(function () { return ""; });
+    shortRows = Object.create(null);
+    habitList().forEach(function (h) {
+      var m = habitMeta(h.id), slot = 0, limit = ROUTINE[0].ids.length;
+      // A manually positioned item stays at the position chosen in Edit list.
+      while (slot < ROUTINE.length - 1 && h.order >= limit - .5) limit += ROUTINE[++slot].ids.length;
+      var dest = detailTiles[h.id];
+      sections[slot] += '<div class="routine-row" data-id="' + escAttr(h.id) + '">' +
+        '<div class="chk-row" role="checkbox" tabindex="0" aria-checked="' + !!todayState[h.id] + '">' +
+        checkboxHTML(h.id) + '<span class="chk-text">' + esc(m.label) + '</span></div>' +
+        (dest ? '<button type="button" class="routine-open" aria-controls="tile-' + dest + '" aria-label="Open ' + escAttr(m.label) + '" title="Open ' + escAttr(m.label) + '"><span aria-hidden="true">↗</span></button>' : '') + '</div>';
     });
+    checklistRows.innerHTML = sections.map(function (rows, i) {
+      if (!rows) return "";
+      return '<section class="routine-part"><h3><span class="routine-sun" aria-hidden="true">' + ROUTINE[i].mark + '</span>' +
+        ROUTINE[i].name + '</h3>' + rows + '</section>';
+    }).join("");
+    checklistRows.querySelectorAll(".routine-row").forEach(function (row) {
+      shortRows[row.getAttribute("data-id")] = row;
+    });
+    paintChecklist(plannedToday());
+    if (focusId && shortRows[focusId]) {
+      var focus = shortRows[focusId].querySelector(isLink ? "button" : ".chk-row");
+      if (focus) focus.focus({ preventScroll:true });
+    }
   }
-  function checklistRowOf(e) {
-    var row = e.target && e.target.closest ? e.target.closest(".chk-row") : null;
-    if (!row || row.parentNode !== checklistRows) return null;
+  function paintChecklist(on) {
+    if (!checklistRows) return;
+    var remaining = 0;
+    Object.keys(shortRows).forEach(function (id) {
+      var row = shortRows[id];
+      var done = !!todayState[id];
+      row.hidden = !on[id] || done;
+      row.querySelector(".chk-row").setAttribute("aria-checked", String(done));
+      row.querySelector(".chk-box").classList.toggle("done", done);
+      if (!row.hidden) remaining++;
+    });
+    checklistRows.querySelectorAll(".routine-part").forEach(function (part) {
+      part.hidden = !part.querySelector(".routine-row:not([hidden])");
+    });
+    var empty = checklistEl.querySelector(".routine-empty");
+    empty.hidden = remaining > 0;
+    if (!remaining) empty.textContent = Object.keys(on).length ? "All done for today." : "Nothing scheduled today.";
+  }
+  function visitActivity(target) {
+    if (!target || target.hidden) return;
+    target.tabIndex = -1;
+    target.focus({ preventScroll:true });
+    target.scrollIntoView({ block:"start", behavior:reduceMotionMQ.matches ? "auto" : "smooth" });
+  }
+  document.getElementById("navSub").addEventListener("click", function () { visitActivity(checklistEl); });
+  function onChecklist(e) {
+    var row = e.target.closest(".routine-row");
+    if (!row || row.hidden) return;
     var id = row.getAttribute("data-id");
-    return registry[id] && registry[id].unit === row ? id : null;
+    if (e.target.closest(".routine-open")) {
+      if (e.type !== "click") return;
+      if (id === "crossword") document.getElementById("jumpPuzzle").click();
+      else visitActivity(document.getElementById("tile-" + detailTiles[id]));
+      return;
+    }
+    if (!e.target.closest(".chk-row")) return;
+    if (e.type === "keydown") {
+      if (e.key !== " " && e.key !== "Enter") return;
+      e.preventDefault();
+      if (e.repeat) return;
+    }
+    var rows = Array.from(checklistRows.querySelectorAll(".routine-row:not([hidden])"));
+    var next = rows[rows.indexOf(row)+1] || rows[rows.indexOf(row)-1];
+    toggleTask(id);
+    if (row.hidden && e.type === "keydown") (next ? next.querySelector(".chk-row") : checklistEl.querySelector(".hb-open")).focus();
   }
-  checklistRows.addEventListener("click", function (e) { var id = checklistRowOf(e); if (id) toggleTask(id); });
-  checklistRows.addEventListener("keydown", function (e) {
-    if (e.key !== " " && e.key !== "Enter") return;
-    var id = checklistRowOf(e);
-    if (id) { e.preventDefault(); toggleTask(id); }
-  });
+  checklistRows.addEventListener("click", onChecklist);
+  checklistRows.addEventListener("keydown", onChecklist);
   renderChecklist();
 
   function contentHead(id) {
@@ -2540,7 +2592,7 @@
     document.getElementById("totalCount").textContent = c.total;
     document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - (c.total ? done / c.total : 0))).toFixed(2);
     document.getElementById("habitMeter").style.width = (c.total ? Math.min(100, done * 100 / c.total) : 0) + "%";
-    document.getElementById("navSub").textContent = c.total ? done + " of " + c.total + " habits complete" : "Nothing on today’s list";
+    document.getElementById("navSub").textContent = c.total ? "Checklist · " + done + " of " + c.total + " done" : "Checklist · Nothing scheduled";
     var allDone = c.total > 0 && done === c.total;
     document.getElementById("tile-progress").classList.toggle("all-done", allDone);
     if (allDone && wasAllDone === false) buzz([20, 80, 30]);   // same frame the ring turns green
@@ -2626,6 +2678,7 @@
   function reflectToday() {
     if (crossword) crossword.sync();
     var on = plannedToday(), seen = Object.create(null);
+    paintChecklist(on);
     Object.keys(registry).concat(Object.keys(on)).forEach(function (id) {
       if (seen[id]) return;
       seen[id] = 1;

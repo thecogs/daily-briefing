@@ -1138,12 +1138,15 @@
   }
   // Every habit that can be on the list (all built-ins, and custom habits not deleted), in list order:
   // [{ id, builtin, idx, order, days (null = every day), hidden }]. items: a cleaned "habits" value's items.
-  function habitList(items) {
+  // An optional presentation order lets Today and Edit list share a default without reordering historical plans.
+  function habitList(items, presentation) {
     items = obj(items);
     var out = [];
     HABIT_IDS.forEach(function (id, i) {
       var it = has(items, id) && isObj(items[id]) ? items[id] : {};
-      out.push({ id: id, builtin: true, idx: i, order: typeof it.order === "number" ? it.order : i, days: Array.isArray(it.days) ? it.days : null, hidden: !!it.hidden });
+      var rank = Array.isArray(presentation) ? presentation.indexOf(id) : i;
+      if (rank < 0) rank = i;
+      out.push({ id: id, builtin: true, idx: rank, order: typeof it.order === "number" ? it.order : rank, days: Array.isArray(it.days) ? it.days : null, hidden: !!it.hidden });
     });
     keysOf(items).forEach(function (id) {
       var it = items[id];

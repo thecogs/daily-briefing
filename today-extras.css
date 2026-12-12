@@ -85,9 +85,39 @@
   .daily-links { gap:0 .85rem; }
   .quick-crossword, .front:has(.dp-cover:not(.dp-compact)) .daily-links .quick-edition { font-size:.95rem; }
 }
-@media (min-width:44rem) {
-  #checklist-rows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
-  #checklist-rows > .chk-row { min-width:0; overflow-wrap:anywhere; box-shadow:inset 0 -1px var(--hairline); }
+/* A day reads across three columns on paper and from top to bottom on a phone. */
+button.navsub { display:inline-flex; flex-wrap:wrap; width:fit-content; gap:.35rem; align-items:center; padding:.2rem 0; text-align:left; background:none; border:0; cursor:pointer; }
+button.navsub::after { content:"↓"; color:var(--accent); }
+button.navsub:hover { text-decoration:underline; text-underline-offset:.22em; }
+#view-today > .tile { scroll-margin-top:1rem; }
+#checklist-label { font:500 1.8rem/1.1 var(--display); letter-spacing:-.025em; margin:0; }
+#checklist-rows { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); column-gap:clamp(.85rem,2.1vw,2rem); row-gap:1rem; }
+.routine-part { min-width:0; }
+.routine-part:last-child:nth-child(4) { grid-column:1/-1; }
+.routine-part h3 {
+  display:flex; align-items:center; gap:.48rem; margin:0; padding:.45rem 0 .6rem; border-bottom:1px solid var(--hairline-strong);
+  color:var(--accent); font:650 .75rem/1.35 var(--font-ui); letter-spacing:.12em; text-transform:uppercase;
+}
+.routine-sun { display:flex; align-items:center; }
+.routine-sun svg { width:1.2rem; height:1.2rem; stroke:currentColor; stroke-width:1.6; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.routine-row { display:flex; min-width:0; align-items:stretch; border-bottom:1px solid var(--hairline); }
+.routine-row .chk-row { flex:1; min-width:0; padding:.57rem .2rem .57rem 0; gap:.72rem; }
+.routine-row .chk-box { width:1.23rem; height:1.23rem; border-radius:.26rem; border-width:1.3px; }
+.routine-row .chk-text { font:400 1.125rem/1.2 var(--font-read); overflow-wrap:anywhere; }
+.routine-row .chk-row:hover { color:var(--accent); }
+.routine-open { padding:0; width:2.75rem; min-height:2.75rem; color:var(--accent); font:400 1.1rem/1 var(--font-ui); background:none; cursor:pointer; border:none; border-radius:var(--r-sm); }
+.routine-open:hover { background:var(--inner-2); }
+.routine-empty { color:var(--ink-soft); font:italic 1.05rem/1.45 var(--font-read); margin:0; }
+@media(min-width:54.01rem) {
+  #checklist-rows { grid-template-columns:repeat(auto-fit,minmax(min(28%,18rem),1fr)); }
+}
+@media(max-width:54rem) {
+  #checklist-rows { grid-template-columns:1fr; }
+  .routine-part h3 { padding-top:.2rem; }
+}
+@media(min-width:40rem) and (max-width:54rem) {
+  .routine-part { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.25rem; }
+  .routine-part h3 { grid-column:1/-1; }
 }
 
 /* One inline, responsive player. Expanding changes the size of its container in place. */

@@ -112,6 +112,279 @@
   function searchText(e) {
     return fold([e.headline,e.summary,...e.sections.flatMap(s=>[s.title,...s.items.flatMap(i=>[i.title,i.body])])].join("\n"));
   }
+  // Archived bodies are plain text. Consume only complete patterns, keeping unmatched lines
+  // intact. Body text cannot become markup, a link target, a style value or a network request.
+  const keyText = s => s.trim().replace(/\s+/g," ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').toLowerCase();
+  const dayLabel = /^(?:today|tomorrow|sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs(?:day)?)?|fri(?:day)?|sat(?:urday)?)\.?$/i;
+  function degrees(s) {
+    if (!s || !/^[-−+]?\d{1,3}(?:\.\d+)?\s*°(?:\s*[FC])?$/i.test(s)) return null;
+    const n=parseFloat(s.replace("−","-"));
+    return Number.isFinite(n) && n>=-150 && n<=160 ? n : null;
+  }
+  const pop=/^(?:(?:chance of )?(?:rain|precip(?:itation)?|showers|snow|ice|storms?|wintry mix|sleet|t[- ]?storms?)[: ]+\d{1,3}\s*%|\d{1,3}\s*%(?:\s+(?:rain|snow|showers|chance|storms?))?)$/i;
+  const cells = line=>line.replace(/^\||\|$/g,"").split("|").map(s=>s.trim());
+  const ruleRow = a=>a.every(t=>/^:?-{2,}:?$/.test(t));
+  function readWeek(lines) {
+    let i=0, normal=null, table=false;
+    const note=lines[0]?.match(/^(?:dashed(?: line)?\s*[:·=–—-]?\s*)?normal high\s*[:·=]?\s*([−+-]?\d{1,3}(?:\.\d+)?\s*°(?:\s*[FC])?)$/i);
+    if (note) { normal=degrees(note[1]); if (normal===null) return null; i++; }
+    const header=cells(lines[i] || "");
+    if (/^day$/i.test(header[0]) && /^high\b/i.test(header[1]) && /^(?:overnight )?low\b/i.test(header[2]) &&
+        /^(?:sky|weather|conditions?|forecast)$/i.test(header[3]) && (header.length===4 ||
+          (header.length===5 && /^(?:pop|rain|precipitation|chance)$/i.test(header[4])))) {
+      table=true;i++;
+      if (lines[i] && ruleRow(cells(lines[i]))) i++;
+    }
+    const days=[];
+    while (i<lines.length) {
+      const row=lines[i].includes("|") ? cells(lines[i]) : null;
+      if (!dayLabel.test(row ? row[0] : lines[i])) break;
+      if (days.length===8 || (table && !row) || (row && (row.length<4 || row.length>5))) return null;
+      const [day,hi,lo,sky,wet]=row || lines.slice(i,i+5);
+      if (!day || !hi || !lo || !sky || dayLabel.test(sky) || sky.includes("|") ||
+          sky.length>55 || days.some(d=>keyText(d.day)===keyText(day))) return null;
+      const high=degrees(hi), low=degrees(lo);
+      if (high===null || (low===null && !/^(?:[—–-]|n\/a)$/i.test(lo)) || (low!==null && low>high)) return null;
+      let chance=wet && (row || pop.test(wet)) ? wet : "";
+      if (chance && table && /^rain$/i.test(header[4]) && /^\d+%$/.test(chance)) chance="Rain "+chance;
+      if (chance.length>36) return null;
+      days.push({day,high,low,hi,lo,sky,chance});
+      i+=row ? 1 : chance ? 5 : 4;
+    }
+    return days.length>=2 ? {days,normal,count:i} : null;
+  }
+  function weatherIcon(sky) {
+    const holder=$("span","wx-icon");
+    holder.setAttribute("aria-hidden","true");
+    if (!document.createElementNS) return holder;
+    const svgTag=name=>document.createElementNS("http://www.w3.org/2000/svg",name);
+    const icon=svgTag("svg");
+    icon.setAttribute("viewBox","0 0 40 36");icon.setAttribute("focusable","false");
+    function path(d,cls) {
+      const shape=svgTag("path");
+      shape.setAttribute("d",d);shape.setAttribute("class",cls);icon.append(shape);
+    }
+    const wet=/rain|drizzle|shower|storm/i.test(sky), snow=/flurr|snow|sleet|ice|wintry/i.test(sky);
+    const sun=/sun|fair|clear|bright/i.test(sky) && !wet && !snow;
+    if (sun && !/part|mostly|cloud|haze/i.test(sky)) {
+      path("M28 18a8 8 0 1 1-16 0 8 8 0 1 1 16 0M20 2v4m0 24v4M4 18h4m24 0h4M8.7 6.7l2.8 2.8m17 17 2.8 2.8M8.7 29.3l2.8-2.8m17-17 2.8-2.8","wx-sun");
+    } else if (/fog|mist|haze/i.test(sky)) {
+      path("M7 12h16m4 0h7M3 18h8m4 0h22M7 24h15m4 0h7","wx-cloud");
+    } else if (wet || snow || sun || /cloud|overcast|grey|gray/i.test(sky)) {
+      if (sun) path("M8.5 20a7.5 7.5 0 1 1 12-8M13 2v3M1 14h3m.5-8.5L7 8m12-1 2.5-2.5","wx-sun");
+      path(sun?"M13 28a5.6 5.6 0 0 1 .6-11.2 9 9 0 0 1 17.1 1A5.2 5.2 0 0 1 31 28Z":"M10 22a6 6 0 0 1 .5-12 9.1 9.1 0 0 1 17.6 1A5.5 5.5 0 1 1 30 22Z","wx-cloud");
+      if (/storm/i.test(sky)) path("M21 20l-5 7h6l-4 7","wx-sun");
+      else if (snow) path("M12 27v1m8 2v1m8-4v1","wx-wet");
+      else if (wet) path("M14 26l-2 4m9-4-3 7m10-7-2 4","wx-wet");
+    } else if (/wind|breez|gust/i.test(sky)) {
+      path("M3 13h15a4 4 0 1 0-4-4M6 18h24a4 4 0 1 0-4-4M3 23h18a4 4 0 1 1-4 4","wx-cloud");
+    }
+    holder.append(icon); return holder;
+  }
+  function weekFigure({days,normal}) {
+    const figure=$("figure","dp-week"), legend=$("figcaption","wx-legend");
+    legend.append($("span","wx-key-high","High"),$("span","wx-key-low","Overnight low"));
+    if (normal!==null) legend.append($("span","wx-key-normal","Normal high "+normal+"°"));
+    const values=days.flatMap(d=>[d.high,d.low]).concat(normal).filter(Number.isFinite);
+    const min=Math.min(...values), span=Math.max(...values)-min;
+    const pct=v=>(span===0 ? 50 : 6+88*(v-min)/span).toFixed(3)+"%";
+    const plot=$("ul","wx-chart"+(normal===null?"":" wx-reference"));
+    plot.setAttribute("role","list");
+    plot.setAttribute("style","--days:"+days.length+(normal===null?"":";--normal:"+pct(normal)));
+    for (const d of days) {
+      const li=$("li","wx-day"+(/^today$/i.test(d.day)?" wx-today":""));
+      const lo=d.low===null?"—":d.lo;
+      const track=$("span","wx-track"+(d.low===null?" wx-point":""));
+      track.setAttribute("aria-hidden","true");
+      track.setAttribute("style","--hi:"+pct(d.high)+";--lo:"+pct(d.low ?? d.high));
+      track.append($("span","wx-range"));
+      const high=$("span","wx-high",d.hi),low=$("span","wx-low",lo);
+      high.setAttribute("aria-label","High "+d.hi);
+      low.setAttribute("aria-label",d.low===null?"Overnight low unavailable":"Overnight low "+d.lo);
+      li.append($("span","wx-name",d.day),weatherIcon(d.sky),high,track,low,$("span","wx-sky",d.sky));
+      if (d.chance) li.append($("span","wx-rain",d.chance));
+      plot.append(li);
+    }
+    figure.append(legend,plot);return figure;
+  }
+  function compareTable(rows,label) {
+    const frame=$("div","dp-table-frame"),table=$("table","dp-table");
+    table.setAttribute("aria-label",label);
+    const head=$("thead"), body=$("tbody");
+    rows.forEach((r,i)=>{
+      if (i===1 && ruleRow(r)) return;
+      const tr=$("tr");
+      r.forEach((t,j)=>{
+        const td=$(!i || !j ? "th":"td","",t);
+        if (!i || !j) td.setAttribute("scope",i?"row":"col");
+        tr.append(td);
+      });
+      (i?body:head).append(tr);
+    });
+    if (rows[0].length>3) {
+      frame.className+=" dp-wide";frame.tabIndex=0;frame.setAttribute("role","region");frame.setAttribute("aria-label",label);
+    }
+    table.append(head,body);frame.append(table);return frame;
+  }
+  function tableAt(lines,i) {
+    if (!lines[i]?.includes("|")) return null;
+    const rows=[], size=cells(lines[i]).length;
+    if (size<2 || size>12) return null;
+    for (let n=i;n<lines.length && lines[n].includes("|");n++) {
+      const next=cells(lines[n]);
+      if (next.length!==size) break;
+      rows.push(next);
+    }
+    return rows.length>(rows[1] && ruleRow(rows[1])?2:1) ? rows : null;
+  }
+  function numericStrip(entries) {
+    const strip=$("dl","dp-stats");
+    for(const [,value,detail] of entries){
+      const entry=$("div","");
+      entry.append($("dt","",detail), $("dd","",value));
+      strip.append(entry);
+    }
+    return strip;
+  }
+  function splitBar(label,segments) {
+    const parts=$("div","dp-series"), track=$("div","dp-scale");
+    track.setAttribute("aria-hidden","true");
+    for (const amount of segments) {
+      const span=$("span");
+      span.setAttribute("style","flex:"+amount);
+      track.append(span);
+    }
+    parts.append($("p","",label),track);
+    return parts;
+  }
+  const schedule=/^(?:before \d|after \d|\d{1,2}(?::\d{2})?\s*(?:am|pm)\s+(?:[–—-]|onward|to )|(?:best|alternative|tomorrow|backup|also good|first choice|second choice)\s*[·:])/i;
+  const shortTitle=/^(?:sources?|what it is and how it works|reference doses|when it earns its keep|what to watch for|key points|further reading|the evidence|quick check|takeaway|how it works)$/i;
+  const figureLabel=/^(Fig(?:ure)?\.?\s*\d+)\s*[:·–—-]\s*(.+)$/i;
+  const numStat=/^([−+-]?\d+(?:\.\d+)?(?:\s*h\s*\d+\s*m|\s*mph|°(?:F|C)?|%))\s+(.+)$/i;
+  function appendText(host,lines,title) {
+    for (let i=0;i<lines.length;) {
+      const t=lines[i], next=lines[i+1], rows=tableAt(lines,i);
+      if (rows) {host.append(compareTable(rows,title)); i+=rows.length; continue;}
+      if (t.length<95 && !t.includes("|") && next?.includes("|") && tableAt(lines,i+1)) {
+        host.append($("h4","dp-label",t)); i++;continue;
+      }
+      if (schedule.test(t) && t.length<75 && next && !schedule.test(next) && !next.includes("|")) {
+        const timeline=$("dl","dp-timeline");
+        while (schedule.test(lines[i]) && lines[i].length<75 && lines[i+1] && !schedule.test(lines[i+1]) && !lines[i+1].includes("|")) {
+          const entry=$("div");
+          entry.append($("dt","",lines[i]),$("dd","",lines[i+1]));timeline.append(entry);i+=2;
+        }
+        host.append(timeline);continue;
+      }
+      const mix=t.match(/^L\s*(\d{1,3})%\s+C\s*(\d{1,3})%\s+R\s*(\d{1,3})%\s*(.*)$/i);
+      const zone=t.match(/^(\d{2,3})\s+(\d{2,3})[–—-](\d{2,3})\s+·[^0-9]+(\d{2,3})\s+max$/i);
+      const numbered=t.match(/^(?:1[.)]\s+|[-•]\s+)(.+)$/);
+      if (mix && +mix[1]+ +mix[2]+ +mix[3]===100) {
+        host.append(splitBar(t,mix.slice(1,4).map(Number)));
+      } else if (zone && +zone[1]<+zone[2] && +zone[2]<+zone[3] && +zone[3]<+zone[4]) {
+        const bar=splitBar(t,[zone[2]-zone[1],zone[3]-zone[2],zone[4]-zone[3]]);
+        const labels=bar.querySelector("p");
+        const mid=t.slice(zone[1].length,t.lastIndexOf(zone[4])).trim();
+        labels.className="dp-scale-labels";
+        labels.replaceChildren($("span","",zone[1]),$("span","",mid),$("span","",t.slice(t.lastIndexOf(zone[4]))));
+        bar.className+=" dp-zone"; host.append(bar);
+      } else if (numbered && next && (/^1/.test(t)?/^2[.)]\s+/:/^[-•]\s+/).test(next)) {
+        const ordered=t.startsWith("1"), list=$(ordered?"ol":"ul","dp-list");
+        let n=1;
+        while (i<lines.length) {
+          const m=lines[i].match(ordered?/^(\d+)[.)]\s+(.+)$/:/^([-•])\s+(.+)$/);
+          if (!m || (ordered && +m[1]!==n)) break;
+          list.append($("li","",m[2]));n++;i++;
+        }
+        host.append(list);continue;
+      } else if (/^(?:uvx|npm|npx|pip|git|python3?)\s+[-\w]/.test(t)) {
+        const block=$("pre","dp-code");block.append($("code","",t));host.append(block);
+      } else if (shortTitle.test(t) && next) {
+        host.append($("h4","dp-label",t));
+      } else if (/^(?:\*[^*]|(?:fig(?:ure)?\.?\s*\d+|plate)\s*[·:–—-])/i.test(t)) {
+        host.append($("p","dp-caption",t));
+      } else {
+        const lead=t.match(/^((?:answer|pearl|at work|absolute effect|relative effect|why it matters|takeaway|the catch|bottom line|dashed|line):?\s+)(.+)$/i);
+        const p=$("p","dp-body");
+        if (lead) p.append($("strong","",lead[1]),document.createTextNode(lead[2]));
+        else p.textContent=t;
+        host.append(p);
+      }
+      i++;
+    }
+  }
+  function articleBody(story,item,section,issue,originalURL) {
+    const plainTitle = item.title.replace(/\s*\(chart in (?:the )?(?:pdf|original)\)\s*$/i,"").trim();
+    const fig=plainTitle.match(figureLabel);
+    const titleKey=keyText(plainTitle), sectionKey=keyText(section.title);
+    const isLead=titleKey===keyText(issue.headline);
+    const lines=item.body.split(/\r\n?|\n/).map(t=>t.trim()).filter(Boolean);
+    const matchAt=lines.slice(0,6).findIndex(t=>keyText(t)===titleKey);
+    const tags=matchAt>0 && lines.slice(0,matchAt).every(t=>t.length<92 && !t.includes("|")) ?
+      lines.splice(0,matchAt) : [];
+    const discard=new Set([titleKey,sectionKey,keyText(item.title)]);
+    if(isLead) discard.add(keyText(issue.summary));
+    for(let i=Math.min(9,lines.length-1);i>=0;i--) if (discard.has(keyText(lines[i]))) lines.splice(i,1);
+    if (lines[0] && (fig || titleKey===sectionKey)) {
+      const prefix=lines[0].slice(0,plainTitle.length);
+      if (keyText(prefix)===titleKey && /^\s/.test(lines[0].slice(prefix.length))) lines[0]=lines[0].slice(prefix.length).trim();
+    }
+    if (tags.length) story.append($("p","dp-kicker",tags.join(" · ")));
+    const week=readWeek(lines);
+    const sourceChart=fig && !week && (/chart in (?:the )?(?:pdf|original)/i.test(item.title) || lines.some(t=>/^swipe the chart/i.test(t)));
+    if (fig) story.append($("div","dp-fig-no",fig[1]));
+    if (/^Remark \d+$/i.test(item.title)) {
+      story.className+=" dp-remark";
+      const n=$("h3","",item.title.split(" ")[1].padStart(2,"0"));
+      n.setAttribute("aria-label",item.title);story.append(n);
+    } else if (!isLead && titleKey!==sectionKey) {
+      const title=fig ? fig[2] : item.title;
+      story.append($("h3","",week ? title.replace(/,\s*highs and overnight lows$/i,"") : title));
+    }
+    if (week) {
+      story.append(weekFigure(week));
+      lines.splice(0,week.count);
+      const rows=tableAt(lines,1);
+      if (rows && !lines[0].includes("|") && /^sources?$/i.test(lines[rows.length+1]) && lines[rows.length+2]) {
+        const comparison=$("div","dp-compare"), side=$("div"), note=$("div");
+        side.append($("h4","dp-label",lines[0]),compareTable(rows,lines[0]));
+        note.append($("h4","dp-label",lines[rows.length+1]),$("p","dp-body",lines[rows.length+2]));
+        comparison.append(side,note);story.append(comparison);lines.splice(0,rows.length+3);
+      }
+    } else if (sourceChart) {
+      const original=issue.page_url || originalURL;
+      if (original) story.append(link("View chart in original ↗",original,"dp-chart-link dp-link"));
+      for (let i=lines.length-1;i>=0;i--) if (/^swipe the chart (sideways|horizontally).{0,5}$/i.test(lines[i])) lines.splice(i,1);
+      if (lines[0] && /^observed\b/i.test(lines[0])) story.append($("p","dp-caption",lines.shift()));
+    }
+    if (isLead && degrees(lines[0])!==null && lines[1] && /(?:high|low|observed)/i.test(lines[1])) {
+      const spotlight=$("div","dp-current");
+      spotlight.append($("strong","",lines.shift()),$("span","",lines.shift()));
+      const stats=[];
+      while (lines[0] && stats.length<6) {
+        const m=lines[0].match(/^((?:normal (?:hi(?:gh)?\s*\/\s*lo(?:w)?|high|low)|vs\.? normal|record(?:, [a-z]+ \d+)?|today['’]s rank))\s+(.+)$/i);
+        if (!m) break;
+        stats.push([null,m[2],m[1]]);lines.shift();
+      }
+      const overview=$("div","dp-observation");overview.append(spotlight);
+      if (stats.length) overview.append(numericStrip(stats));
+      story.append(overview);
+    }
+    if (lines.length>=3 && lines.length<=9 && lines.every(t=>numStat.test(t) && !t.includes("|") && t.length<=110)) {
+      story.append(numericStrip(lines.map(t=>t.match(numStat))));return;
+    }
+    if (item.title.startsWith("Drug card: ") && lines[0]?.startsWith(item.title.replace(":","")+" ")) {
+      lines[0]=lines[0].slice(item.title.length).trim();
+    }
+    if (/^Remark \d+$/i.test(item.title) && lines.length===1 && item.sources.length) {
+      const suffix=" "+item.sources.map(s=>s.label).join(" · ");
+      if (lines[0].endsWith(suffix)) lines[0]=lines[0].slice(0,-suffix.length);
+    }
+    if (lines.some(t=>/^plate\s*·|^fig(?:ure)?\.?\s*\d+\s*·/i.test(t)) && (issue.page_url || originalURL))
+      story.append(link("View illustration in original ↗",issue.page_url || originalURL,"dp-chart-link dp-link"));
+    appendText(story,lines,item.title);
+  }
+
   async function readPreview(file,model) {
     if (!file || !/\.json$/i.test(file.name) || file.size > 256*1024) throw Error("Choose a JSON file up to 256 KB.");
     let value;
@@ -454,25 +727,46 @@
       if (e.run) windowRow.append($("span","","Run · "+e.run));
       if (!local && e.run && e.issue_date === day) windowRow.append(action(e,"run","+ Plan run","Run · "+e.run));
       if (windowRow.childNodes.length) sheet.append(windowRow);
-      const jumps = $("nav","dp-jumps"); jumps.setAttribute("aria-label","In this issue"); sheet.append(jumps);
+      const tools=$("div","dp-tools"), menu=$("details","dp-menu"), jumps=$("nav","dp-jumps");
+      jumps.setAttribute("aria-label","In this issue");
+      menu.append($("summary","","In this issue"),jumps);tools.append(menu);
+      function goTo(target) {
+        menu.open=false;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:"start"});
+      }
       function section(label) {
         const sec = $("section","dp-section"); sec.tabIndex=-1;
-        sec.append($("h2","dp-sub",label));
-        const jump = button(label,"dp-jump",()=>{sec.focus({preventScroll:true});sec.scrollIntoView({block:"start"});});
-        jumps.append(jump); sheet.append(sec); return sec;
+        const bar=$("div","dp-section-bar");
+        const up=button("Contents ↑","dp-link",()=>{
+          menu.open=true;
+          menu.querySelector("summary").focus({preventScroll:true});
+          tools.scrollIntoView({block:"start"});
+        });
+        bar.append($("h2","dp-sub",label),up);sec.append(bar);
+        jumps.append(button(label,"dp-jump",()=>goTo(sec)));sheet.append(sec);return sec;
       }
+      let forecast=null;
       if (e.drive_file_id || e.attachments?.length || e.page_url) {
-        const files=section("Originals and attachments"), links=$("div","dp-sources");
+        const files=$("details","dp-menu dp-files"),links=$("div","dp-sources");
+        files.append($("summary","","Originals and attachments"));
         if (e.drive_file_id) links.append(link("Original in Drive ↗",original(e.drive_file_id)));
         if (e.page_url) links.append(link("Grok Page ↗",e.page_url));
         for (const file of e.attachments || []) links.append(link(file.label+" ↗",original(file.drive_file_id)));
-        files.append(links);
+        files.append(links);tools.append(files);
+        menu.addEventListener("toggle",()=>{if(menu.open) files.open=false;});
+        files.addEventListener("toggle",()=>{if(files.open) menu.open=false;});
       }
+      sheet.append(tools);
       e.sections.forEach(s=>{
         const sec = section(s.title);
         for (const item of s.items) {
           const story = $("article","dp-story");
-          story.append($("h3","",item.title),$("p","dp-body",item.body));
+          articleBody(story,item,s,e,original(e.drive_file_id));
+          if (!forecast && story.querySelector(".dp-week")) {
+            forecast=story;story.tabIndex=-1;
+            tools.append(button("Week ahead ↓","dp-link dp-week-jump",()=>goTo(forecast)));
+          }
           const foot = $("div","dp-sources");
           for (const source of item.sources) foot.append(link(source.label+" ↗",source.url));
           if (s.id==="french") foot.append(link("Open French deck →","#deck"));
