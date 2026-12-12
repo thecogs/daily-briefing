@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daily Briefing</title>
-<meta name="description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, a daily crossword, and short courses, all in one page.">
+<meta name="description" content="Your morning Dispatch, daily tasks, habits, reading and short courses in one personal journal.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f1ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171311" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6efde" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1914" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Daily Briefing">
-<meta property="og:description" content="A personal daily-routine dashboard: habits, strength training, cardio, a poem, a verse, qigong, French practice, a daily crossword, and short courses, all in one page.">
+<meta property="og:description" content="Your morning Dispatch, daily tasks, habits, reading and short courses in one personal journal.">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -23,10 +23,13 @@
   (function () {
     var t = null;
     try { t = localStorage.getItem("morning-ledger-theme-v1"); } catch (e) {}
-    if (t !== "light" && t !== "dark") return;
+    var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var selected = t === "light" || t === "dark";
+    document.documentElement.setAttribute("data-appearance", selected ? t : (systemDark ? "dark" : "light"));
+    if (!selected) return;
     document.documentElement.setAttribute("data-theme", t);
     var metas = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", t === "dark" ? "#171311" : "#f5f1ea");
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", t === "dark" ? "#0b1914" : "#f6efde");
   })();
 </script>
 <!-- Pinned and served from this repo (vendor/README.md) so the app starts offline. If it fails to load, the app still opens from this device's copy. -->
@@ -37,37 +40,41 @@
   :root {
     color-scheme: light;
     --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-read: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+    --font-read: "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif;
+    --display: Baskerville, "Baskerville Old Face", "Iowan Old Style", Georgia, serif;
+    --news: "Bodoni 72", "Bodoni MT", "Times New Roman", serif;
     --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-    --r-sm: 0.625rem; --r-md: 0.875rem; --r-lg: 1.25rem; --r-xl: 1.625rem;
+    --r-sm: .35rem; --r-md: .55rem; --r-lg: .75rem; --r-xl: 1rem;
     --blur-chip: 16px; --blur: 26px; --blur-thick: 44px;
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --spring: var(--ease-out);
     --chrome-top: 1rem;
     --chrome-bottom: calc(6.75rem + env(safe-area-inset-bottom));
 
-    /* Warm paper, ink-brown text, one oxblood accent. Status colours are earthy (olive, ochre, rust) so none reads as the accent. */
-    --bg: #f5f1ea;
-    --ink: #211b17; --ink-soft: #645a52; --ink-faint: #8c8178;
-    --accent: #7d1d2c; --accent-fill: #7d1d2c; --accent-hover: #661724; --on-accent: #fffaf5; --accent-shadow: rgba(92,21,32,0.24);
-    --accent-wash: #efe6e0;
-    --warm: #87561a; --warm-wash: #f3e9d8;
-    --success: #476436; --success-fill: #5b7a45; --success-wash: #e7ebdc;
-    --bad: #a3401f; --bad-wash: #f5e6dc;
-    --on-status: #fffaf5;
-    --glass: rgba(255,252,247,0.62); --glass-thick: rgba(255,252,248,0.82); --glass-chip: rgba(255,252,247,0.72);
-    --glass-border: rgba(255,250,243,0.7); --glass-edge: rgba(255,255,255,0.85); --glass-line: rgba(60,38,24,0.08);
-    --solid: #fcf9f4; --contrast-border: #6a5f57;
-    --lens: #fffdf9; --lens-shadow: 0 1px 3px rgba(60,38,24,0.12), 0 0 0 0.5px rgba(60,38,24,0.08);
-    --inner: #fffdf9; --inner-2: #f4efe8; --hairline: rgba(60,38,24,0.1); --hairline-strong: rgba(60,38,24,0.2); --track: rgba(70,45,30,0.09);
-    --shadow-sm: 0 1px 2px rgba(60,38,24,0.05), 0 4px 14px -6px rgba(60,38,24,0.1);
-    --shadow-md: 0 1px 2px rgba(60,38,24,0.04), 0 12px 32px -14px rgba(60,38,24,0.14);
-    --shadow-lg: 0 2px 6px rgba(60,38,24,0.05), 0 28px 60px -22px rgba(60,38,24,0.22);
-    --edge-tint: rgba(245,241,234,0.6);
+    /* Paper, binding and foil. Assets are local. These colours also work without the images. */
+    --foil: #805315; --binding: #211c18; --cloth: #153329;
+    --book-gold: #f4d391; --book-ink: #fff2d8; --book-shadow: rgb(12 6 1 / .45); --book-edge: rgb(255 230 170 / .27);
+    --book-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' d='M0 0h160v160H0z' opacity='.125'/%3E%3C/svg%3E");
+    --edge-tint: rgb(30 21 11 / .37); --desk: #392315; --sheet: #f8f1df; --page-edge: #d7cbb2; --paper-shade: #ece2ca;
+    --crease: rgb(73 44 16 / .24); --curl: rgb(255 253 235 / .75); --leather: #151412; --thread: #39332e;
+    --shadow-book: 0 1rem 2rem rgb(15 7 1 / .56), 0 .25rem .6rem rgb(0 0 0 / .5);
+    --ribbon: #872333; --ribbon-dark: #4d0e17; --rule: rgb(84 104 124 / .28);
+    --bg: #f6efde; --ink: #211f1a; --ink-soft: #5f5547; --ink-faint: #766857;
+    --accent: #812437; --accent-fill: #782033; --accent-hover: #5c1725; --on-accent: #fffaf0; --accent-shadow: rgb(92 21 32 / .2);
+    --accent-wash: #eeded6; --action: var(--accent-fill); --action-ink: var(--on-accent); --action-hover: var(--accent-hover);
+    --warm: #865513; --warm-wash: #efe3cb; --success: #36573d; --success-fill: #476747; --success-wash: #e2e6d3;
+    --bad: #a33b20; --bad-wash: #f4dfd4; --on-status: #fffaf0;
+    --glass: #faf4e6; --glass-thick: #faf4e6; --glass-chip: #fbf6eb;
+    --glass-border: rgb(96 69 30 / .19); --glass-edge: rgb(255 255 255 / .53); --glass-line: transparent;
+    --solid: #fcf7eb; --contrast-border: #635744;
+    --lens: #fffdf6; --lens-shadow: 0 1px 3px var(--hairline);
+    --inner: #fffbf2; --inner-2: #efe7d5; --hairline: rgb(82 60 29 / .14); --hairline-strong: rgb(82 60 29 / .31); --track: rgb(82 60 29 / .13);
+    --shadow-sm: 0 1px 2px rgb(57 35 12 / .06);
+    --shadow-md: 0 2px 4px rgb(57 35 12 / .06);
+    --shadow-lg: 0 10px 38px -10px rgb(31 19 8 / .29);
     --tint-0: #efe5d8; --tint-1: #ece4dd; --tint-2: #e8e5d9; --tint-3: #ebe4de; --tint-4: #efe2dc; --tint-5: #efe8d6;
-    --hero-a: #852333; --hero-b: #5a1520; --hero-ink: #7d1d2c; --done-a: #4d6338; --done-b: #3a4d2b;
-    --hero-glow: rgba(255,226,200,0.16); --cta-bg: #fbf6ef;
-    --bd-light: 1; --bd-dark: 0;
+    --hero-a: #812537; --hero-b: #51151e; --hero-ink: #742030; --done-a: #415a35; --done-b: #35472c;
+    --hero-glow: rgb(255 226 200 / .16); --cta-bg: #fbf6ef;
 
     /* Subject colours ("Library"): one deep colour per subject, applied with data-subj="<name>" (see below).
        ink: text, fine rules, bars · fill: solid buttons · hover · hero/deep: the hero card gradient (deep is also its CTA text) · wash: chips, tracks, boxes. */
@@ -83,61 +90,25 @@
   @supports (transition-timing-function: linear(0, 1)) {
     :root { --spring: linear(0, 0.007 1.3%, 0.042 3.5%, 0.111 6.1%, 0.209 9.2%, 0.323 12.6%, 0.441 16.2%, 0.554 20.1%, 0.655 24.3%, 0.74 28.6%, 0.81 33.2%, 0.864 37.9%, 0.905 42.8%, 0.935 47.9%, 0.956 53.1%, 0.971 58.5%, 0.981 64%, 0.988 69.7%, 0.993 75.5%, 0.995 81.4%, 0.997 87.5%, 0.998 93.7%, 1); }
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg: #171311;
-      --ink: #f0e9e2; --ink-soft: #b3a79d; --ink-faint: #81766d;
-      --accent: #e4877c; --accent-fill: #922c37; --accent-hover: #a3333f; --on-accent: #fff7f2; --accent-shadow: rgba(0,0,0,0.45);
-      --accent-wash: #36201f;
-      --warm: #d3ad66; --warm-wash: #2e2517;
-      --success: #a6bf88; --success-fill: #67864b; --success-wash: #212a1b;
-      --bad: #eb9a5f; --bad-wash: #392216;
-      --on-status: #171311;
-      --glass: rgba(42,35,31,0.58); --glass-thick: rgba(36,30,27,0.82); --glass-chip: rgba(48,40,35,0.66);
-      --glass-border: rgba(255,238,220,0.07); --glass-edge: rgba(255,238,220,0.11); --glass-line: rgba(0,0,0,0.3);
-      --solid: #211b18; --contrast-border: #a89c92;
-      --lens: #3d332e; --lens-shadow: 0 1px 3px rgba(0,0,0,0.4);
-      --inner: #241e1b; --inner-2: #2e2723; --hairline: rgba(255,235,215,0.08); --hairline-strong: rgba(255,235,215,0.16); --track: rgba(255,235,215,0.1);
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -6px rgba(0,0,0,0.45);
-      --shadow-md: 0 1px 2px rgba(0,0,0,0.28), 0 14px 36px -14px rgba(0,0,0,0.55);
-      --shadow-lg: 0 2px 6px rgba(0,0,0,0.28), 0 30px 64px -22px rgba(0,0,0,0.65);
-      --edge-tint: rgba(23,19,17,0.55);
-      --tint-0: #3a2d24; --tint-1: #362a28; --tint-2: #33302a; --tint-3: #352c29; --tint-4: #3a2a28; --tint-5: #393025;
-      --hero-a: #7a2330; --hero-b: #4e141d; --hero-ink: #7d1d2c; --done-a: #4a5f35; --done-b: #374729;
-      --hero-glow: rgba(255,214,186,0.1); --cta-bg: #f5ede4;
-      --bd-light: 0; --bd-dark: 1;
-      --navy: #9ebee2; --navy-fill: #39567e; --navy-hover: #41628d; --navy-hero: #304b70; --navy-deep: #213654; --navy-wash: #1b2634;
-      --plum: #dba8cb; --plum-fill: #703f63; --plum-hover: #7e496f; --plum-hero: #66385a; --plum-deep: #4a233e; --plum-wash: #301f2b;
-      --gold: #e1bb6f; --gold-fill: #795215; --gold-hover: #865d1c; --gold-hero: #664203; --gold-deep: #4e3104; --gold-wash: #2f2512;
-      --forest: #95c9aa; --forest-fill: #366049; --forest-hover: #3e6c53; --forest-hero: #2d543f; --forest-deep: #1c3d2c; --forest-wash: #182a20;
-      --teal: #89ccca; --teal-fill: #226363; --teal-hover: #287070; --teal-hero: #165555; --teal-deep: #104040; --teal-wash: #122a2a;
-      --brick: #ea9b7c; --brick-fill: #903f29; --brick-hover: #9f4932; --brick-hero: #7a2f1b; --brick-deep: #5e2315; --brick-wash: #371f18;
-    }
-  }
-  :root[data-theme="dark"] {
+  :root[data-appearance="dark"] {
     color-scheme: dark;
-    --bg: #171311;
-    --ink: #f0e9e2; --ink-soft: #b3a79d; --ink-faint: #81766d;
-    --accent: #e4877c; --accent-fill: #922c37; --accent-hover: #a3333f; --on-accent: #fff7f2; --accent-shadow: rgba(0,0,0,0.45);
-    --accent-wash: #36201f;
-    --warm: #d3ad66; --warm-wash: #2e2517;
-    --success: #a6bf88; --success-fill: #67864b; --success-wash: #212a1b;
-    --bad: #eb9a5f; --bad-wash: #392216;
-    --on-status: #171311;
-    --glass: rgba(42,35,31,0.58); --glass-thick: rgba(36,30,27,0.82); --glass-chip: rgba(48,40,35,0.66);
-    --glass-border: rgba(255,238,220,0.07); --glass-edge: rgba(255,238,220,0.11); --glass-line: rgba(0,0,0,0.3);
-    --solid: #211b18; --contrast-border: #a89c92;
-    --lens: #3d332e; --lens-shadow: 0 1px 3px rgba(0,0,0,0.4);
-    --inner: #241e1b; --inner-2: #2e2723; --hairline: rgba(255,235,215,0.08); --hairline-strong: rgba(255,235,215,0.16); --track: rgba(255,235,215,0.1);
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3), 0 6px 16px -6px rgba(0,0,0,0.45);
-    --shadow-md: 0 1px 2px rgba(0,0,0,0.28), 0 14px 36px -14px rgba(0,0,0,0.55);
-    --shadow-lg: 0 2px 6px rgba(0,0,0,0.28), 0 30px 64px -22px rgba(0,0,0,0.65);
-    --edge-tint: rgba(23,19,17,0.55);
-    --tint-0: #3a2d24; --tint-1: #362a28; --tint-2: #33302a; --tint-3: #352c29; --tint-4: #3a2a28; --tint-5: #393025;
-    --hero-a: #7a2330; --hero-b: #4e141d; --hero-ink: #7d1d2c; --done-a: #4a5f35; --done-b: #374729;
-    --hero-glow: rgba(255,214,186,0.1); --cta-bg: #f5ede4;
-    --bd-light: 0; --bd-dark: 1;
+    --edge-tint: rgb(3 10 7 / .62); --foil: #e7c17e; --sheet: #0e201a; --bg: #0b1914; --rule: rgb(231 202 143 / .21);
+    --ink: #f8efd9; --ink-soft: #d0c6b2; --ink-faint: #ada693;
+    --accent: #ebc988; --accent-fill: #795725; --accent-hover: #89622c; --on-accent: #fff9e9; --accent-shadow: rgb(0 0 0 / .35);
+    --accent-wash: #3b3421; --action: #e5c383; --action-hover: #f4d8a1; --action-ink: #17241b;
+    --warm: #e7c17e; --warm-wash: #362f20; --success: #a4cfae; --success-fill: #3e6b4e; --success-wash: #1d3929;
+    --bad: #ffac8a; --bad-wash: #41261d; --on-status: #fff8ee;
+    --glass: #12271f; --glass-thick: #152c23; --glass-chip: #1a3229;
+    --glass-border: rgb(230 197 140 / .18); --glass-edge: rgb(255 235 193 / .03); --glass-line: transparent;
+    --solid: #13271f; --contrast-border: #cec3ac;
+    --lens: #324738; --lens-shadow: 0 1px 3px rgb(0 0 0 / .25);
+    --inner: #172f26; --inner-2: #203a2f; --hairline: rgb(239 212 168 / .14); --hairline-strong: rgb(233 197 134 / .32); --track: rgb(255 229 178 / .14);
+    --shadow-sm: 0 1px 3px rgb(0 0 0 / .14); --shadow-md: 0 2px 9px rgb(0 0 0 / .12); --shadow-lg: 0 1rem 3rem rgb(0 0 0 / .35);
+    --tint-0: #342e24; --tint-1: #262f26; --tint-2: #1f3028; --tint-3: #253329; --tint-4: #323326; --tint-5: #363320;
+    --hero-a: #254938; --hero-b: #112f22; --hero-ink: #1b3829; --done-a: #35563a; --done-b: #223c2a;
+    --hero-glow: rgb(255 212 141 / .09); --cta-bg: #f4e7c5;
+    --shade-start: #081912; --shade-mid: rgb(8 25 18 / .88); --shade-end: rgb(8 25 18 / .14);
+    --oxblood: #e8a090; --oxblood-fill: #8f3042; --oxblood-hover: #973749; --oxblood-hero: #762836; --oxblood-deep: #49101e; --oxblood-wash: #36201f;
     --navy: #9ebee2; --navy-fill: #39567e; --navy-hover: #41628d; --navy-hero: #304b70; --navy-deep: #213654; --navy-wash: #1b2634;
     --plum: #dba8cb; --plum-fill: #703f63; --plum-hover: #7e496f; --plum-hero: #66385a; --plum-deep: #4a233e; --plum-wash: #301f2b;
     --gold: #e1bb6f; --gold-fill: #795215; --gold-hover: #865d1c; --gold-hero: #664203; --gold-deep: #4e3104; --gold-wash: #2f2512;
@@ -188,28 +159,8 @@
   :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
   ::selection { background: var(--accent-wash); }
 
-  /* ---------- ambient backdrop: a quiet warm wash the glass picks up ---------- */
-  .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .bd { position: absolute; inset: -8%; transition: opacity 600ms ease; }
-  .bd-light {
-    opacity: var(--bd-light);
-    background:
-      radial-gradient(46rem 30rem at 12% -6%, rgba(236,206,170,0.42), transparent 70%),
-      radial-gradient(36rem 28rem at 96% 4%, rgba(196,140,124,0.14), transparent 70%),
-      radial-gradient(48rem 34rem at 70% 104%, rgba(222,204,176,0.34), transparent 70%),
-      #f5f1ea;
-  }
-  .bd-dark {
-    opacity: var(--bd-dark);
-    background:
-      radial-gradient(46rem 30rem at 12% -6%, rgba(120,52,44,0.22), transparent 70%),
-      radial-gradient(48rem 34rem at 80% 104%, rgba(96,70,44,0.18), transparent 70%),
-      #171311;
-  }
-
   /* ---------- materials ---------- */
   .tile, .glass, .glass-thick, .glass-chip, .hist-day {
-    -webkit-backdrop-filter: blur(var(--blur)) saturate(130%); backdrop-filter: blur(var(--blur)) saturate(130%);
     border: 1px solid var(--glass-border);
   }
   .tile, .glass, .hist-day {
@@ -227,14 +178,6 @@
   /* solid group inside glass: never translucent on translucent */
   .group { border-radius: var(--r-md); background: var(--inner); box-shadow: inset 0 0 0 1px var(--hairline); overflow: hidden; }
 
-  /* scroll-edge fades where floating chrome overlaps content */
-  .edge { position: fixed; left: 0; right: 0; z-index: 25; pointer-events: none; opacity: 0; transition: opacity 240ms ease;
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .edge-top { top: 0; height: 4.5rem; background: linear-gradient(to bottom, var(--edge-tint), transparent);
-    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent); mask-image: linear-gradient(to bottom, #000 35%, transparent); }
-  .edge-bottom { bottom: 0; height: calc(5.75rem + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--edge-tint), transparent);
-    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent); }
-
   /* ---------- layout ---------- */
   .page { max-width: 68rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
   .dashboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.875rem; }
@@ -243,60 +186,12 @@
   .span-4 { grid-column: span 4; }
   @media (max-width: 54rem) { .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } .span-4 { grid-column: span 2; } }
 
-  /* ---------- masthead ---------- */
-  .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.875rem 1.25rem; flex-wrap: wrap; padding: 0.5rem 0.25rem 0; }
-  .mast-main { min-width: 0; }
-  /* Off the Today tab the page has its own title, so the greeting steps aside. */
-  body:not([data-tab="today"]) .masthead h1, body:not([data-tab="today"]) .navsub { display: none; }
-  .eyebrow { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
-  .eyebrow .brand { color: var(--ink-soft); }
-  .masthead h1 { margin: 0.5rem 0 0; font-family: var(--font-read); font-size: clamp(2.375rem, 1.75rem + 2.6vw, 3.375rem); font-weight: 500; letter-spacing: -0.022em; line-height: 1.04; }
-  .navsub { margin-top: 0.4375rem; color: var(--ink-soft); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-  .mast-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.625rem; }
-  .account-row { display: flex; align-items: center; gap: 0.625rem; }
-  .account-email { font-size: 0.8125rem; color: var(--ink-soft); max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .btn-ghost {
     min-height: 2.25rem; padding: 0 0.875rem; color: var(--ink); font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer;
     transition: transform 100ms ease-out;
   }
   .btn-ghost:active { transform: scale(0.96); }
-  .seg { display: inline-flex; gap: 0.125rem; padding: 0.1875rem; }
-  .seg-btn {
-    min-height: 2rem; padding: 0 0.75rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft);
-    font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent;
-    transition: transform 100ms ease-out, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
-  }
-  .seg-btn:active { transform: scale(0.95); }
-  .seg-btn[aria-pressed="true"] { background: var(--lens); color: var(--ink); box-shadow: var(--lens-shadow); }
-  @media (max-width: 47.99rem) {
-    .mast-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; flex-wrap: wrap; }
-  }
-  @media (pointer: coarse) { .seg-btn, .btn-ghost { min-height: 2.75rem; } .seg-btn { padding: 0 0.875rem; } }
-
-  /* ---------- floating tab bar ---------- */
-  .tabbar {
-    --blur: 22px; position: sticky; top: max(0.75rem, env(safe-area-inset-top)); z-index: 40; align-self: center;
-    display: flex; gap: 0.25rem; padding: 0.3125rem; width: min(23rem, 100%);
-  }
-  .tab-lens {
-    position: absolute; top: 0.3125rem; bottom: 0.3125rem; left: 0.3125rem; width: calc((100% - 1.125rem) / 3);
-    border-radius: 999px; background: var(--lens); box-shadow: var(--lens-shadow);
-    transform: translateX(calc(var(--i, 0) * (100% + 0.25rem))); transition: transform 560ms var(--spring);
-  }
-  .tab-btn {
-    position: relative; flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
-    min-height: 2.75rem; padding: 0 0.625rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft);
-    font: inherit; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; -webkit-tap-highlight-color: transparent;
-    transition: color 200ms ease, transform 100ms ease-out;
-  }
-  .tab-btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
-  .tab-btn.active { color: var(--accent); }
-  .tab-btn:active { transform: scale(0.95); }
-  @media (max-width: 47.99rem) {
-    .tabbar { position: fixed; top: auto; bottom: calc(0.75rem + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(22rem, calc(100% - 2rem)); }
-    .edge-bottom { opacity: 1; }
-  }
-  @media (min-width: 48rem) { html.is-scrolled .edge-top { opacity: 1; } }
+  @media (pointer: coarse) { .btn-ghost { min-height: 2.75rem; } }
 
   /* ---------- tiles ---------- */
   .tile { padding: 1.125rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; transition: opacity 200ms ease; }
@@ -485,17 +380,6 @@
   .hist-empty { font-size: 0.875rem; color: var(--ink-soft); font-style: italic; }
 
   /* ---------- sign-in ---------- */
-  .auth-gate { position: fixed; inset: 0; z-index: 50; overflow-y: auto; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
-  .auth-card { width: 100%; max-width: 22.5rem; padding: 2.25rem 1.75rem 1.75rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-  .app-mark {
-    display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.125rem; margin-bottom: 0.5rem;
-    background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), var(--shadow-md);
-  }
-  .app-mark svg { width: 2.25rem; height: 2.25rem; }
-  .auth-card h1 { margin: 0.25rem 0 0; font-family: var(--font-read); font-size: 1.875rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
-  .auth-card p { margin: 0.25rem 0 1rem; font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.5; }
-  .auth-card button.btn.primary { width: 100%; min-height: 3rem; font-size: 1rem; }
-
   /* ---------- motion ---------- */
   .materialize { animation: materialize 480ms var(--spring) backwards; }
   .unit-out { opacity: 0; transform: scale(0.97); pointer-events: none; transition: opacity 180ms ease, transform 220ms var(--ease-out); }
@@ -511,13 +395,11 @@
   @media (prefers-reduced-motion: reduce) {
     .materialize, .unit-in, .done-chip { animation: fade 200ms ease backwards; }
     #tile-progress.all-done .ring { animation: none; }
-    .tab-lens { transition: none; }
     .ring-fill, .chk-box svg { transition: opacity 150ms ease; }
     .unit-out { transform: none; }
   }
   @media (prefers-reduced-transparency: reduce) {
     .tile, .glass, .glass-thick, .glass-chip, .hist-day { background: var(--solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-    .edge { display: none; }
   }
   @media (prefers-contrast: more) {
     .tile, .glass, .glass-thick, .glass-chip, .hist-day {
@@ -525,7 +407,6 @@
       border: 1px solid var(--contrast-border) !important;
     }
     .group, .qi-row, .done-chip, button.btn, .ln-opt, .ln-lessons, .ln-trow, .ln-terms, .ln-pairs, .ln-say, .ln-mount, .xw-cell input { box-shadow: inset 0 0 0 1px var(--contrast-border) !important; }
-    .edge { display: none; }
   }
 </style>
 <link rel="stylesheet" href="learn.css">
@@ -537,51 +418,61 @@
 </head>
 <body data-tab="today">
 
-<div class="backdrop" aria-hidden="true"><div class="bd bd-light"></div><div class="bd bd-dark"></div></div>
-<div class="edge edge-top" aria-hidden="true"></div>
-<div class="edge edge-bottom" aria-hidden="true"></div>
-
+<div class="backdrop" aria-hidden="true"></div>
 <div id="authGate" class="auth-gate">
-  <div class="auth-card glass-thick">
-    <div class="app-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.8 3.8 7.2-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div class="eyebrow">Daily Briefing</div>
-    <h1>Sign in to continue</h1>
-    <p>Your habits, streak, history and course progress sync across every device you sign into.</p>
+  <div class="auth-card">
+    <svg class="quill" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M3 40c4-10 14-22 27-32C18 15 12 22 8 28 8 13 20 5 37 2c-1 6-3 11-6 15l-8 2 6 1a29 29 0 0 1-10 7l-4-.2 2.5 1.7-8 3.5-5 9z"/><path d="M7 39h25v1H7z"/></svg>
+    <h1>Daily Briefing</h1>
+    <div class="gate-print" aria-hidden="true"></div>
+    <p>Sign in for your Dispatch, daily tasks, and reading list.</p>
     <button class="btn primary" id="googleSignInBtn" type="button">Sign in with Google</button>
-    <div class="note" id="authError" style="margin-top:0.75rem;"></div>
+    <div class="note" id="authError" role="alert"></div>
+    <div class="modes" role="group" aria-label="Appearance">
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.15 9.15 0 0 1 10 3a9.15 9.15 0 1 0 11 11Z"/></svg></button>
+        <button type="button" data-theme-choice="auto" aria-pressed="true" title="Follow device appearance">Auto</button>
+      </div>
   </div>
 </div>
-
 <div class="page" id="pageRoot" style="display:none;">
   <div class="readonly-bar glass-thick" id="readOnlyBar" role="status" hidden><span>Daily Briefing is open in another tab. This one is read-only.</span><button class="btn-ghost glass-chip" id="useHereBtn" type="button">Use here</button></div>
-  <header class="masthead">
+  <div class="front">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Daily Briefing home"><svg class="quill" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M3 40c4-10 14-22 27-32C18 15 12 22 8 28 8 13 20 5 37 2c-1 6-3 11-6 15l-8 2 6 1a29 29 0 0 1-10 7l-4-.2 2.5 1.7-8 3.5-5 9z"/><path d="M7 39h25v1H7z"/></svg>Daily Briefing</a>
+      <div class="tab-dock">
+        <nav class="tabbar" aria-label="Sections" data-tabs="4">
+          <button class="tab-btn active" id="tabToday" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span></button>
+          <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span></button>
+          <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span></button>
+          <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span></button>
+        </nav>
+      </div>
+      <div class="mast-side">
+        <div class="modes" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.15 9.15 0 0 1 10 3a9.15 9.15 0 1 0 11 11Z"/></svg></button>
+          <button type="button" data-theme-choice="auto" aria-pressed="true" title="Follow device appearance">Auto</button>
+        </div>
+        <details id="accountMenu" class="account-menu">
+          <summary aria-label="Account" title="Account"><span id="monogram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span></summary>
+          <div class="account-panel"><button class="btn-ghost glass-chip" id="installBtn" type="button" hidden>Install app</button><span class="account-email" id="accountEmail"></span><button class="btn-ghost glass-chip" id="signOutBtn" type="button">Sign out</button></div>
+        </details>
+      </div>
+      <div class="account-row"><span class="net-pill is-warn" id="saveWarning" role="alert" title="This device’s storage is full or blocked, so your latest change may not be kept. Free some space or leave private browsing." hidden>Not saved on this device</span><span class="net-pill is-quiet" id="syncStatus" role="status" hidden>Saved on this device · sync pending</span><span class="net-pill" id="netStatus" role="status" title="Changes are saved on this device and sync when you’re back online." hidden>Offline</span></div>
+    </header>
     <div class="mast-main">
-      <div class="eyebrow"><span class="brand">Daily Briefing</span><span id="dateLine"></span></div>
+      <div id="dateLine"></div>
       <h1 id="greeting">Good morning.</h1>
       <div class="navsub" id="navSub"></div>
+      <div class="habit-rule" aria-hidden="true"><span id="habitMeter"></span></div>
+      <a href="#dispatch" class="quick-edition">Read the Dispatch <span aria-hidden="true">→</span></a>
     </div>
-    <div class="mast-side">
-      <div class="seg glass-chip" role="group" aria-label="Appearance">
-        <button class="seg-btn" type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
-        <button class="seg-btn" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-        <button class="seg-btn" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-      </div>
-      <div class="account-row"><span class="net-pill is-warn" id="saveWarning" role="alert" title="This device’s storage is full or blocked, so your latest change may not be kept. Free some space or leave private browsing." hidden>Not saved on this device</span><span class="net-pill is-quiet" id="syncStatus" role="status" hidden>Saved on this device · sync pending</span><span class="net-pill" id="netStatus" role="status" title="Changes are saved on this device and sync when you’re back online." hidden>Offline</span><button class="btn-ghost glass-chip" id="installBtn" type="button" hidden>Install app</button><span class="account-email" id="accountEmail"></span><button class="btn-ghost glass-chip" id="signOutBtn" type="button">Sign out</button></div>
-    </div>
-  </header>
-
-  <nav class="tabbar glass-chip" aria-label="Sections" data-tabs="4">
-    <span class="tab-lens" aria-hidden="true"></span>
-    <button class="tab-btn active" id="tabToday" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span></button>
-    <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span></button>
-    <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span></button>
-    <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span></button>
-  </nav>
-
+    <section class="dp-home" id="dayDesk" aria-label="Daily plan and Dispatch" hidden></section>
+    <div class="fifteen" id="fifteen"></div>
+    <div class="elastic" aria-hidden="true"></div>
+  </div>
   <div class="dashboard" id="view-today">
     <div class="span-4 install-note glass" id="installNote" hidden></div>
-    <section class="span-4 dp-home" id="dayDesk" aria-label="Daily plan and Dispatch" hidden></section>
-    <div class="span-4 fifteen" id="fifteen"></div>
     <div class="tile span-1 stat-tile" id="tile-progress">
       <div class="tile-label">Today</div>
       <div class="prog">
@@ -592,7 +483,7 @@
     </div>
     <div class="tile span-1 stat-tile" id="tile-streak">
       <div class="tile-label">Streak</div>
-      <div class="streak"><span class="flame" aria-hidden="true">🔥</span><span class="stat-num" id="streakNum">0</span></div>
+      <div class="streak"><span class="flame" aria-hidden="true"><svg viewBox="0 0 24 28" width="24" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 2c.6 7-7 9-7 15a9 9 0 0 0 18 0c0-3-2-6-3-7 0 2-1 3-2 4 1-4-2-9-6-12Z"/><path d="M12 15c-.6 3-4 4-4 7a4 4 0 0 0 8 0c0-2-2-4-4-7Z"/></svg></span><span class="stat-num" id="streakNum">0</span></div>
       <div class="stat-sub">days complete</div>
     </div>
     <div class="tile span-2">
@@ -990,7 +881,8 @@
 
   // ==================== Appearance: Auto / Light / Dark ====================
   var THEME_KEY = "morning-ledger-theme-v1";
-  var THEME_COLORS = { light: "#f5f1ea", dark: "#171311" };
+  var THEME_COLORS = { light: "#f6efde", dark: "#0b1914" };
+  var systemAppearance = window.matchMedia("(prefers-color-scheme: dark)");
   var reduceMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   var themeFadeTimer = null;
   function applyTheme(mode, animate) {
@@ -1001,6 +893,7 @@
       themeFadeTimer = setTimeout(function () { root.classList.remove("theme-fade"); }, 650);
     }
     var forced = mode === "light" || mode === "dark";
+    root.setAttribute("data-appearance", forced ? mode : (systemAppearance.matches ? "dark" : "light"));
     if (forced) root.setAttribute("data-theme", mode); else root.removeAttribute("data-theme");
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
       var media = m.getAttribute("media") || "";
@@ -1014,6 +907,11 @@
     var mode = "auto";
     try { var saved = localStorage.getItem(THEME_KEY); if (saved === "light" || saved === "dark") mode = saved; } catch (e) {}
     applyTheme(mode, false);
+    function followSystem() {
+      if (!document.documentElement.hasAttribute("data-theme")) applyTheme("auto", true);
+    }
+    if (systemAppearance.addEventListener) systemAppearance.addEventListener("change", followSystem);
+    else if (systemAppearance.addListener) systemAppearance.addListener(followSystem);
     document.querySelectorAll("[data-theme-choice]").forEach(function (b) {
       b.addEventListener("click", function () {
         var choice = b.getAttribute("data-theme-choice");
@@ -1022,9 +920,37 @@
       });
     });
   })();
-  window.addEventListener("scroll", function () {
-    document.documentElement.classList.toggle("is-scrolled", window.scrollY > 8);
-  }, { passive: true });
+  // Keep the four sections within reach on the long Today page. The empty dock holds its place.
+  if ("IntersectionObserver" in window) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      document.documentElement.classList.toggle("past-header", !entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+    });
+    navObserver.observe(document.querySelector(".masthead"));
+  }
+  var accountMenu = document.getElementById("accountMenu");
+  document.addEventListener("click", function (e) {
+    if (!accountMenu.contains(e.target) || e.target.closest("#installBtn, #signOutBtn")) accountMenu.open = false;
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && accountMenu.open) {
+      accountMenu.open = false;
+      accountMenu.querySelector("summary").focus();
+    }
+  });
+  // A name is only displayed from the active sign-in, never inferred from a mailbox or cached.
+  function greet() {
+    var meta = (currentUser && currentUser.user_metadata) || {};
+    var names = typeof meta.full_name === "string" ? meta.full_name : meta.name;
+    var parts = typeof names === "string" ? names.trim().split(/\s+/) : [];
+    var first = (typeof meta.given_name === "string" && meta.given_name.trim()) || parts[0] || "";
+    var last = (typeof meta.family_name === "string" && meta.family_name.trim()) || (parts.length > 1 ? parts[parts.length - 1] : "");
+    if (first.length > 32 || first.includes("@")) first = "";
+    if (first) document.getElementById("monogram").textContent = (first.slice(0,1) + last.slice(0,1)).toLocaleUpperCase();
+    var hour = new Date().getHours();
+    var salutation = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    document.getElementById("greeting").textContent = salutation + (first ? ", " + first : "") + ".";
+  }
   function buzz(pattern) {
     try {
       var ua = navigator.userActivation;
@@ -1091,6 +1017,7 @@
     }
     var changed = !currentUser || currentUser.id !== session.user.id;
     currentUser = session.user;
+    greet();
     if (changed) {
       document.getElementById("accountEmail").textContent = session.user.email || "";
       bootedAs = session.user.id;
@@ -1224,8 +1151,7 @@
   }
   var frIdx = pickIndex("fr", FRENCH.length);
 
-  var hour = new Date().getHours();
-  document.getElementById("greeting").textContent = hour < 12 ? "Good morning." : hour < 18 ? "Good afternoon." : "Good evening.";
+  greet();
   document.getElementById("dateLine").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   // ==================== disappear-on-check registry ====================
@@ -2553,6 +2479,7 @@
     document.getElementById("doneCount").textContent = done;
     document.getElementById("totalCount").textContent = c.total;
     document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - (c.total ? done / c.total : 0))).toFixed(2);
+    document.getElementById("habitMeter").style.width = (c.total ? Math.min(100, done * 100 / c.total) : 0) + "%";
     document.getElementById("navSub").textContent = c.total ? done + " of " + c.total + " habits complete" : "Nothing on today’s list";
     var allDone = c.total > 0 && done === c.total;
     document.getElementById("tile-progress").classList.toggle("all-done", allDone);
@@ -2589,7 +2516,7 @@
     var streak = computeStreak();
     document.getElementById("streakNum").textContent = streak;
     document.getElementById("tile-streak").classList.toggle("is-hot", streak > 0);
-    document.getElementById("navSub").textContent += " · " + streak + "-day streak";
+    if (streak) document.getElementById("navSub").textContent += " · " + streak + "-day streak";
   }
 
   // ---- History tab ----
@@ -2695,7 +2622,6 @@
     deck: document.getElementById("view-deck"), story: document.getElementById("view-story")
   };
   var tabBtns = { today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
-  var tabbar = document.querySelector(".tabbar");
   var currentTab = null, currentView = null, routedHash = null;
   function routeOf(parts) {
     var p = parts[0];
@@ -2748,7 +2674,6 @@
         tabBtns[t].classList.toggle("active", on);
         if (on) tabBtns[t].setAttribute("aria-current", "page"); else tabBtns[t].removeAttribute("aria-current");
       });
-      tabbar.style.setProperty("--i", TABS.indexOf(r.tab));
       document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" || r.view === "dispatch" ? r.view : r.tab);
       if (r.view === "history") renderHistoryTab();
       if (prevView !== null) window.scrollTo(0, 0);

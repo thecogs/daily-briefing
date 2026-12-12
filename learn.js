@@ -79,10 +79,51 @@
   function lessonHref(l) { return "#learn/" + enc(l.course.id) + "/" + enc(l.id); }
   function kindLabel(l) { return l.kind === "deep" ? "Deep dive" : "Bite"; }
   function kindChip(l) { return '<span class="ln-chip ln-kind ' + l.kind + '">' + kindLabel(l) + '</span>'; }
-  function tint(c) { return "tint-" + (courses.indexOf(c) % 6 + 6) % 6; }
   // A course's optional "color" names one of the subject colours defined in index.html ([data-subj="..."]).
   var SUBJECT_COLORS = ["oxblood", "navy", "plum", "gold", "forest", "teal", "brick"];
   function subjAttr(c) { return c && c.color ? ' data-subj="' + c.color + '"' : ""; }
+
+  // Short spine titles and their engraved marks. A new course needs no new art:
+  // it gets its own title, its subject's cloth colour and a fountain pen nib.
+  var SPINES = {
+    "french-b1-b2": {
+      label: "French",
+      path: "M16 2Q10 10 13.5 16L15 21H17L18.5 16Q22 10 16 2ZM16 7V20 " +
+        "M13 21C11 9 1 10 2 17C2.4 20 5 20.5 6.5 19C4 16 8 14 11 21M19 21C21 9 31 10 30 17C29.6 20 27 20.5 25.5 19C28 16 24 14 21 21 " +
+        "M10.5 21H21.5V23H10.5ZM14 23Q14 27 16 30Q18 27 18 23M12 23Q12 26 9 26M20 23Q20 26 23 26"
+    },
+    "poetry-and-literature": {
+      label: "Literature",
+      path: "M16 8Q11 4 3 6V23Q11 21 16 25Q21 21 29 23V6Q21 4 16 8V25M1 9V26Q10 24 16 28Q22 24 31 26V9"
+    },
+    "scripture-study": {
+      label: "Scripture",
+      path: "M26 23H9A3 3 0 0 0 9 29H26M6 26V6Q6 3 9 3H26V23M10 3V23M18 7V19M14 11H22M25 23V29M12 26H22"
+    },
+    "history-and-big-ideas": {
+      label: "History",
+      path: "M8 10C3 12 1 3 7 3H25C31 3 29 12 24 10C21 9 22 5 25 6Q27 7 25 8M24 10H8C11 9 10 5 7 6Q5 7 7 8 " +
+        "M11 6H21M8 13H24M10 13V26M14 13V26M18 13V26M22 13V26M8 26H24M6 29H26"
+    },
+    "biology-how-life-works": {
+      label: "Biology",
+      path: "M8 2C8 16 24 16 24 30M24 2C24 16 8 16 8 30M9 5H23M11 9H21M14 13H18M14 19H18M11 23H21M9 27H23"
+    },
+    "medicine-how-the-body-works": {
+      label: "Medicine",
+      path: "M16 28C4 19 2 14 2 10C2 3 12 2 16 9C20 2 30 3 30 10C30 14 28 19 16 28ZM6 16H11L14 11L17 21L20 14L22 16H26"
+    }
+  };
+  function engraving(mark) {
+    var nib = "M16 2L24 17L20 24H12L8 17ZM16 2V13M16 13A2 2 0 1 0 16 17A2 2 0 1 0 16 13M11 27H21M12 30H20";
+    return '<svg class="ln-engraving" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+      (mark ? mark.path : nib) + '"/></svg>';
+  }
+  function spine(c) {
+    var mark = SPINES[c.id];
+    return '<span class="ln-spine" title="' + esc(c.title) + '">' + engraving(mark) +
+      '<span>' + esc(mark ? mark.label : c.title) + '</span></span>';
+  }
 
   var ICON = {
     back: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -534,7 +575,7 @@
   function renderToday() {
     var el = opts.todayTile;
     if (!el) return;
-    var head = '<div class="ln-today-head"><div class="tile-label">Continue learning</div><a class="ln-link" href="#learn">All courses' + ICON.next + '</a></div>';
+    var head = '<div class="ln-today-head"><h3>Continue learning</h3><a class="ln-link" href="#learn">All courses' + ICON.next + '</a></div>';
     if (status === "idle" || status === "loading") { el.innerHTML = head + '<p class="ln-today-note">Loading your courses…</p>'; return; }
     if (status === "failed" || !courses.length) {
       el.innerHTML = head + '<p class="ln-today-note">' + (status === "failed" ? "Courses couldn’t load just now. They’ll be back next time you open the app." : "No courses yet. Tell your agent what you’d like to learn and it will appear here.") + '</p>';
@@ -551,13 +592,13 @@
     else {
       html += '<div class="ln-trows">' + picks.map(function (x) {
         var l = x.st.next;
-        return '<a class="ln-trow"' + subjAttr(x.c) + ' href="' + lessonHref(l) + '">' +
-          '<span class="ln-badge ' + tint(x.c) + '" aria-hidden="true">' + esc(x.c.emoji) + '</span>' +
-          '<span class="ln-trow-text"><span class="ln-trow-course">' + esc(x.c.title) + '</span>' +
+        return '<a class="ln-trow"' + subjAttr(x.c) + ' href="' + lessonHref(l) + '">' + spine(x.c) +
+          (SPINES[x.c.id] ? '<span class="sr">' + esc(x.c.title) + '</span>' : "") +
+          '<span class="ln-trow-text">' +
           '<span class="ln-trow-title">' + fmt(l.title) + '</span>' +
-          '<span class="ln-trow-meta">' + kindLabel(l) + ' · ' + l.minutes + ' min · ' + x.st.done + ' of ' + x.st.total + ' done</span>' +
-          bar(x.st.done / x.st.total) + '</span>' +
-          '<span class="ln-trow-cta">' + (x.st.done ? "Continue" : "Start") + '</span></a>';
+          '<span class="ln-trow-details"><span class="ln-trow-meta">' + kindLabel(l) + ' · ' + l.minutes + ' min · ' + x.st.done + ' of ' + x.st.total + ' done</span>' +
+          '<span class="ln-trow-cta">' + (x.st.done ? "Continue" : "Start") + ICON.next + '</span></span>' +
+          bar(x.st.done / x.st.total) + '</span></a>';
       }).join("") + '</div>';
     }
     html += pool
@@ -625,7 +666,7 @@
 
     html += '<section class="ln-stats" aria-label="Your learning">' +
       '<div class="tile ln-stat"><div class="tile-label">Lessons</div><div class="ln-stat-num">' + done + '</div><div class="ln-stat-sub">' + (done === 1 ? "lesson finished" : "lessons finished") + '</div></div>' +
-      '<div class="tile ln-stat' + (streak ? " is-hot" : "") + '"><div class="tile-label">Streak</div><div class="ln-stat-num"><span class="ln-flame" aria-hidden="true">🔥</span>' + streak + '</div><div class="ln-stat-sub">' + (streak === 1 ? "day in a row" : "days in a row") + '</div></div>' +
+      '<div class="tile ln-stat' + (streak ? " is-hot" : "") + '"><div class="tile-label">Streak</div><div class="ln-stat-num"><svg class="ln-flame" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"><path d="M12 22C7 22 3 18 5 12Q6 9 10 6L11 10Q14 6 12 2C22 10 22 22 12 22ZM12 22Q7 20 12 14Q17 20 12 22Z"/></svg>' + streak + '</div><div class="ln-stat-sub">' + (streak === 1 ? "day in a row" : "days in a row") + '</div></div>' +
       '<div class="tile ln-stat"><div class="tile-label">Accuracy</div>' + ring(acc, p.answered ? Math.round(acc * 100) + '<small>%</small>' : "–", "sm") + '<div class="ln-stat-sub">' + (p.answered ? "of quiz answers" : "no quizzes yet") + '</div></div>' +
       '</section>';
 
@@ -637,7 +678,7 @@
     if (hero) {
       var l = hero.st.next;
       html += '<a class="ln-hero"' + subjAttr(hero.c) + ' href="' + lessonHref(l) + '">' +
-        '<span class="ln-hero-eyebrow">' + (touched ? "Continue" : "Start here") + ' · ' + esc(hero.c.emoji) + ' ' + esc(hero.c.title) + '</span>' +
+        '<span class="ln-hero-eyebrow">' + engraving(SPINES[hero.c.id]) + (touched ? "Continue" : "Start here") + ' · ' + esc(hero.c.title) + '</span>' +
         '<span class="ln-hero-title">' + fmt(l.title) + '</span>' +
         (l.hook ? '<span class="ln-hero-hook">' + fmt(l.hook) + '</span>' : "") +
         '<span class="ln-hero-meta">Lesson ' + l.n + ' of ' + hero.st.total + ' · ' + kindLabel(l) + ' · ' + l.minutes + ' min</span>' +
@@ -656,9 +697,10 @@
     html += '<h3 class="ln-section">All courses</h3><div class="ln-catalogue">';
     states.forEach(function (x) {
       var c = x.c, st = x.st, cta = st.next ? (st.done ? "Continue" : "Start") : "Review course";
-      html += '<article class="ln-card glass"' + subjAttr(c) + '>' +
-        '<a class="ln-card-main" href="' + courseHref(c) + '"><span class="ln-badge lg ' + tint(c) + '" aria-hidden="true">' + esc(c.emoji) + '</span>' +
-        '<span class="ln-card-text"><span class="ln-card-title">' + esc(c.title) + '</span>' + (c.tagline ? '<span class="ln-card-tag">' + fmt(c.tagline) + '</span>' : "") + '</span></a>' +
+      html += '<article class="ln-card"' + subjAttr(c) + '>' +
+        '<a class="ln-card-main" href="' + courseHref(c) + '">' + spine(c) +
+        (SPINES[c.id] ? '<span class="ln-card-title">' + esc(c.title) + '</span>' : "") +
+        (c.tagline ? '<span class="ln-card-tag">' + fmt(c.tagline) + '</span>' : "") + '</a>' +
         bar(st.done / st.total) +
         '<div class="ln-card-foot"><div class="ln-card-meta">' + (c.level ? '<span class="ln-chip">' + esc(c.level) + '</span>' : "") +
         '<span class="ln-card-count">' + st.done + ' of ' + st.total + ' lessons</span>' + (st.done === st.total ? '<span class="ln-chip ok">' + ICON.check + 'Complete</span>' : "") + '</div>' +
@@ -667,7 +709,7 @@
     });
     html += '</div>';
     if (!courses.length) html += '<div class="ln-empty glass"><p>No courses are available right now.</p></div>';
-    html += '<div class="ln-add glass"><span class="ln-add-icon" aria-hidden="true">✨</span><div><strong>Want to learn something else?</strong>' +
+    html += '<div class="ln-add glass">' + engraving() + '<div><strong>Want to learn something else?</strong>' +
       '<p>Tell your agent what you’d like to learn, and a new course will show up here.</p></div></div>';
     return html + '</div>';
   }
@@ -676,7 +718,7 @@
     var minutes = c.lessons.reduce(function (s, l) { return s + l.minutes; }, 0);
     var html = crumb("#learn", "All courses") + '<div class="ln-page narrow">';
     html += '<header class="ln-course-head glass-thick">' +
-      '<span class="ln-badge xl ' + tint(c) + '" aria-hidden="true">' + esc(c.emoji) + '</span>' +
+      engraving(SPINES[c.id]) +
       '<h2 class="ln-course-title" tabindex="-1" data-focus>' + esc(c.title) + '</h2>' +
       (c.tagline ? '<p class="ln-course-tag">' + fmt(c.tagline) + '</p>' : "") +
       '<div class="ln-chips">' + (c.level ? '<span class="ln-chip">' + esc(c.level) + '</span>' : "") +

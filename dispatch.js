@@ -174,8 +174,8 @@
     heading.append($("h2","dp-h","My day"),count);
     const form = $("form","dp-form dp-capture");
     const input = $("input"); input.type = "text"; input.maxLength = 180; input.autocomplete = "off";
-    input.setAttribute("aria-label","New task"); input.placeholder = "Add a task for today…";
-    const add = $("button","dp-add","+ Add"); add.type = "submit"; add.dataset.dpWrite = "";
+    input.setAttribute("aria-label","New task"); input.placeholder = "What needs doing?";
+    const add = $("button","dp-add","+ Add task"); add.type = "submit"; add.dataset.dpWrite = "";
     form.append(input,add);
     form.onsubmit = e=>{
       e.preventDefault(); updateDay();
@@ -297,11 +297,12 @@
     }
     function mast(issue) {
       const top = $("div","dp-overline dp-between");
-      top.append($("span","",issue ? "Edition  /  "+String(issue.edition).padStart(2,"0") : "Morning edition"),
+      top.append($("span","",issue ? "No. "+String(issue.edition).padStart(2,"0") : "Morning edition"),
                  $("span","",issue ? format(issue.issue_date) + " · " + (opts.sampleDate ? "Highlights" :
                    new Date(issue.published_at).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})+" ET") : format(day)));
       const title = $("h2","dp-logo","The "); title.append($("span","","Dispatch"));
-      return [top,title];
+      const print = $("div","dp-print"); print.setAttribute("aria-hidden","true");
+      return [top,title,print];
     }
     function paintCover() {
       const e = latest;

@@ -16,7 +16,7 @@
  */
 "use strict";
 
-var VERSION = "2026-12-11.dispatch-1";
+var VERSION = "2026-12-11.study-1";
 var BIBLE_VERSION = "1";
 // Cache names carry this app's scope, so clean-up can never touch another app's caches on the same origin
 // (GitHub Pages serves several project sites from one origin).
@@ -35,6 +35,7 @@ var CORE = [
 // Content worth having offline from the first visit, best effort: anything missed is cached the first
 // time the app fetches it.
 var OPTIONAL = [
+  "study-lamp.jpg", "valley-print.jpg", "walnut.jpg",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
   "courses/index.json", "data/verses.json", "data/french-stories.json", "data/poems.json", "data/facts.json"
 ];
