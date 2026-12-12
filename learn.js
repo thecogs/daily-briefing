@@ -1378,7 +1378,7 @@
     });
     let html = '<div class="ln-page ln-library"><header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>'+
       '<div class="cb-search"><input type="search" maxlength="80" placeholder="Search lessons…" aria-label="Search lessons"><div class="cb-results" hidden aria-live="polite"></div></div></header>' +
-      '<div class="cb-stats">'+(done || p.answered ? '<span><strong>'+done+'</strong> '+(done === 1 ? "lesson" : "lessons")+' finished</span>' +
+      '<div class="cb-stats">'+(done || p.answered || streak ? '<span><strong>'+done+'</strong> '+(done === 1 ? "lesson" : "lessons")+' finished</span>' +
       '<span><strong>'+streak+'</strong> day streak</span><span>'+
       (p.answered ? '<strong>'+Math.round(p.correct/p.answered*100)+'%</strong> accuracy' : '<strong>0</strong> quizzes taken')+'</span>' : '')+'<a href="#learn/study" class="study-link">'+(study ? 'My study session' : 'Plan a study session')+'</a>'+
       '<button type="button" data-shelf>All courses ↓</button></div>';
