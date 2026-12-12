@@ -464,8 +464,8 @@
     }
     const form = $("form","dp-form dp-capture");
     const input = $("input"); input.type = "text"; input.maxLength = 180; input.autocomplete = "off";
-    input.setAttribute("aria-label","New task"); input.placeholder = "What needs doing?";
-    const add = $("button","dp-add","+ Add task"); add.type = "submit"; add.dataset.dpWrite = "";
+    input.setAttribute("aria-label","New task"); input.placeholder = "Add a task…";
+    const add = $("button","dp-add","+ Add task"); add.type = "submit"; add.dataset.dpWrite = ""; add.setAttribute("aria-label","Add task"); add.title="Add task";
     const when=timePicker("","Time of day for new task");
     const captureActions=$("div","dp-capture-actions");
     captureActions.append(when,add);
@@ -573,8 +573,13 @@
       if (!rows.length) list.append($("p","dp-empty",({today:"The day is clear. Add a task or pick something from the Dispatch.",later:"Nothing scheduled ahead.",done:"Completed tasks will appear here."})[tab]));
       for (const r of visible) list.append(r.id === editing ? editor(r) : taskRow(r));
       if (rows.length > expanded) footer.append(button("Show "+(rows.length-expanded)+" more","dp-link",()=>{if(editing){notify("Save or cancel your edit first.");return;}expanded=rows.length;paintTasks();}));
-      footer.append($("span","dp-note",tab==="today" ? "★  Focus on up to three   ·   →  Tomorrow" : "Dates follow Eastern time"));
-      if (rows.length && !editing) footer.append($("span","dp-note dp-edit-hint","Tap a task to edit its date or time of day."));
+      if (rows.length && !editing) {
+        const tips=$("details","task-tips");
+        tips.append($("summary","","Task controls"),$("p","dp-note",tab==="today"
+          ? "Tap a task to edit it. Star up to three priorities. The arrow moves a task to tomorrow."
+          : "Tap a task to change its name, date or time of day. Dates follow Eastern time."));
+        footer.append(tips);
+      }
       if (before) motion.settle(before,completed);
       else if (motion && previous && previous!==tab) motion.enter(board,".dp-list");
     }
@@ -655,7 +660,10 @@
     function paintCover() {
       const e = latest;
       cover.className = "dp-cover" + (e ? "" : " dp-compact");
-      cover.replaceChildren(...mast(e));
+      const [stamp, title, engraving] = mast(e);
+      const plate = e ? link("", "#dispatch", "dp-press") : $("div","dp-press");
+      plate.append(title, engraving);
+      cover.replaceChildren(stamp, plate);
       if (e) {
         if (e.issue_date!==day || issueError) {
           const strip=statusStrip(); editionStatus(strip,e); cover.append(strip);
@@ -974,7 +982,23 @@
     window.addEventListener("online",refresh); window.addEventListener("focus",onFocus);
     document.addEventListener("visibilitychange",onFocus);
     paintTasks(); refresh();
-    return {show,refresh,clear() {
+    function findTasks(match) {
+      if (!active()) return [];
+      const groups=model.groups(agenda(),day);
+      return ["today","later","done"].flatMap(k=>groups[k].filter(r=>match(r.title)).map(r=>({
+        label:r.title, detail:({today:"Today",later:"Later",done:"Done"})[k],
+        jump() {
+          if (!active()) return null;
+          if (editing) { notify("Save or cancel your edit first."); return list.querySelector(".dp-editor"); }
+          const now=model.groups(agenda(),day);
+          const group=["today","later","done"].find(t=>now[t].some(item=>item.id===r.id));
+          if (!group) { notify("This task is no longer available.");return board; }
+          tab=group;revealTask(r.id);
+          return Array.from(list.children).find(item=>item.dataset.motionKey===r.id) || board;
+        }
+      })));
+    }
+    return {show,refresh,findTasks,clear() {
       destroyed=true; mainController?.abort(); archiveController?.abort(); clearInterval(pulse);
       archive=[]; preview=null; query=returnDate="";
       clearTimeout(toastTimer);unsubscribe(); window.removeEventListener("online",refresh);
@@ -985,6 +1009,7 @@
   let view;
   root.DispatchDesk = {
     init(opts) { view?.clear(); view = mount(opts); },
+    findTasks(match) { return view?.findTasks(match) || []; },
     show(date) { return view?.show(date); }, refresh() { return view?.refresh(); },
     clear() { view?.clear(); view=undefined; }
   };

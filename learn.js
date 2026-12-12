@@ -1026,6 +1026,23 @@
   }
   // Build the lesson search index lazily. Only authored course material is searched.
   let courseIndex=null;
+  function searchLessons(words) {
+      if(!courseIndex)courseIndex=courses.flatMap(c=>c.lessons.map(l=>({
+        l,c,title:norm(l.title),topic:norm(c.title+" "+l.unit.title+" "+l.hook),
+        body:norm(l.body.map(b=>[b.text,b.label,b.items?.flat().join(" ")].filter(Boolean).join(" ")).join(" ")+" "+l.takeaways.join(" "))
+      })));
+      return courseIndex.map(({l,c,title,topic,body})=>({l,c,score:words.reduce((n,w)=>n<0 ? -1 : title.includes(w)?n+6:topic.includes(w)?n+3:body.includes(w)?n+1:-1,0)}))
+        .filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  }
+  function findStudy(term) {
+    const words=norm(term).split(" ").filter(Boolean);
+    if (!words.length || status!=="ready") return [];
+    const includes=s=>words.every(w=>norm(s).includes(w));
+    const books=courses.filter(c=>includes(c.title)).map(c=>({label:c.title,detail:"Course",href:courseHref(c)}));
+    const worked=cases.filter(c=>includes(c.topic+" "+c.title+" "+c.lead)).map(c=>({label:c.title,detail:"Casebook",href:caseLink(c)}));
+    const reading=searchLessons(words).map(({l,c})=>({label:plain(l.title),detail:c.title+" · "+l.minutes+" min",href:lessonHref(l)}));
+    return books.concat(worked,reading);
+  }
   function bindSearch(root) {
     const field=root.querySelector(".cb-search input"), results=root.querySelector(".cb-results");
     if(!field)return;
@@ -1033,12 +1050,7 @@
       const words=norm(field.value).split(" ").filter(Boolean);
       results.hidden=!words.length;
       if(!words.length){results.replaceChildren();return;}
-      if(!courseIndex)courseIndex=courses.flatMap(c=>c.lessons.map(l=>({
-        l,c,title:norm(l.title),topic:norm(c.title+" "+l.unit.title+" "+l.hook),
-        body:norm(l.body.map(b=>[b.text,b.label,b.items?.flat().join(" ")].filter(Boolean).join(" ")).join(" ")+" "+l.takeaways.join(" "))
-      })));
-      const matches=courseIndex.map(({l,c,title,topic,body})=>({l,c,score:words.reduce((n,w)=>n<0 ? -1 : title.includes(w)?n+6:topic.includes(w)?n+3:body.includes(w)?n+1:-1,0)}))
-        .filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+      const matches=searchLessons(words);
       let count=0;
       function paint(){
         count+=8;
@@ -1541,6 +1553,7 @@
 
   // ---------------------------------------------------------------- public interface
   window.Learn = {
+    findStudy: findStudy,
     /*
      * options:
      *   view        element the Learn routes render into

@@ -1,0 +1,162 @@
+// Global search runs on the device. Neither the query nor the results go into a URL or storage.
+(function () {
+  "use strict";
+  const clean = v => String(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").toLowerCase().trim();
+  const byId = id => document.getElementById(id);
+  const node = (tag,text,cls) => {
+    const el=document.createElement(tag);
+    if (text) el.textContent=text;
+    if (cls) el.className=cls;
+    return el;
+  };
+  function init(opts) {
+    const open=byId("finderOpen"), dialog=byId("finder"), field=byId("finderField");
+    const list=byId("findResults"), status=byId("findStatus");
+    if (!open || !dialog || !dialog.showModal || !field || !list) return;
+    // The inline crossword uses an open, non-modal dialog even while it is idle.
+    const blocked=()=>!byId("pageRoot").getClientRects().length ||
+      !!document.querySelector("dialog[open]:not(.xw-frame):not(#finder),.xw-frame.is-expanded");
+    let pageSize=10;
+    const destinations=[
+      ["Checklist","Today","tile-checklist","habits routine"],
+      ["The Dispatch","#dispatch","","news morning weather forecast"],
+      ["My day","Today","dayDesk","tasks schedule to do"],
+      ["French conversation","Today","tile-french","français play words language"],
+      ["Crossword","Today","tile-crossword","puzzle games"],
+      ["Learn","#learn","","library lessons courses"],
+      ["Casebook","#learn/cases","","systems field notes"],
+      ["Bible","#bible","","scripture reading"],
+      ["Dispatch archive","#dispatch/archive","","back issues"],
+      ["History","#history","","progress week"],
+      ["French word deck","#deck","","cards vocabulary"],
+      ["French story","#story","","français reading"],
+      ["Today","#","","home"]
+    ];
+    function show(entry) {
+      dialog.close();
+      if (entry.href) {
+        if (entry.href==="#") {opts.today(); window.scrollTo(0,0);}
+        else if (location.hash!==entry.href) location.hash=entry.href;
+        else window.scrollTo(0,0);
+        return;
+      }
+      opts.today();
+      const target=entry.jump();
+      if (!target || !target.isConnected || !target.getClientRects().length) return;
+      opts.visit(target);
+      target.classList.add("found-target");
+      clearTimeout(target._findTimer);
+      target._findTimer=setTimeout(()=>target.classList.remove("found-target"),1700);
+    }
+    function available(el) {
+      return el && !el.hidden && el.style.display!=="none";
+    }
+    function paint(expandFrom=0) {
+      const words=clean(field.value).split(/\s+/).filter(Boolean);
+      const match=s=>words.every(w=>clean(s).includes(w));
+      list.replaceChildren();
+      let total=0, firstNew;
+      function group(heading,items) {
+        if (!items.length) return;
+        const section=node("section"), title=node("h3",heading);
+        section.append(title);
+        total+=items.length;
+        items.slice(0,pageSize).forEach((entry,i)=>{
+          const b=node("button",null,"find-row");
+          b.type="button";
+          b.append(node("span",entry.label),node("small",entry.detail));
+          b.onclick=()=>show(entry);
+          if (expandFrom && !firstNew && i===expandFrom) firstNew=b;
+          section.append(b);
+        });
+        list.append(section);
+      }
+      const links=destinations.filter(([name,,id,other])=>
+        (!id || available(byId(id))) && match(name+" "+other)
+      ).map(([label,route,id])=>({label,detail:id?"Today":"Open",href:id?null:route,
+        jump() {
+          if (id==="dayDesk") return document.querySelector(".dp-board");
+          const shortcut=id==="tile-crossword" ? byId("jumpPuzzle") : id==="tile-french" ? byId("jumpFrench") : null;
+          if (shortcut && !shortcut.hidden) { shortcut.click(); return null; }
+          return byId(id);
+        }}));
+      if (words.length) {
+        const pending=()=>Array.from(document.querySelectorAll("#checklist-rows .routine-row:not([hidden])"));
+        const habits=pending().map(row=>{
+          const id=row.dataset.id;
+          return {
+            label:row.querySelector(".chk-text").textContent,detail:"Checklist",
+            jump:()=>pending().find(el=>el.dataset.id===id) || byId("tile-checklist")
+          };
+        }).filter(item=>match(item.label));
+        group("My day",(window.DispatchDesk?.findTasks?.(match)||[]).concat(habits));
+      }
+      group(words.length?"Sections":"Quick access",links);
+      if (words.length) group("Study",window.Learn?.findStudy?.(field.value)||[]);
+      const count=list.querySelectorAll(".find-row").length;
+      if (!count) {
+        list.append(node("p","No matches. Try a task name, a subject or a section.","find-empty"));
+      } else if (count<total) {
+        const more=node("button","Show more","find-more"); more.type="button";
+        more.onclick=()=>{
+          const previous=pageSize;
+          pageSize+=20;
+          paint(previous);
+        };
+        list.append(more);
+      }
+      firstNew?.focus();
+      status.textContent=total+" result"+(total===1?"":"s");
+    }
+    // Safari can keep the layout viewport tall while the on-screen keyboard is up.
+    const viewport=window.visualViewport;
+    function fitKeyboard() {
+      if (dialog.open && viewport) dialog.style.setProperty("--search-height",viewport.height+"px");
+    }
+    function launch() {
+      if (dialog.open || blocked()) return;
+      byId("accountMenu").open=byId("appearanceMenu").open=false;
+      pageSize=15;
+      field.value="";
+      paint();
+      dialog.showModal();
+      fitKeyboard();
+      viewport?.addEventListener("resize",fitKeyboard);
+      list.scrollTop=0;
+      field.focus({preventScroll:true});
+    }
+    window.BriefFinder.refreshStudy=()=>{
+      if(dialog.open && document.activeElement===field && field.value.trim())paint();
+    };
+    open.hidden=false;
+    open.onclick=launch;
+    field.oninput=()=>{ pageSize=10; paint(); list.scrollTop=0; };
+    dialog.querySelector("form").onsubmit=e=>{ e.preventDefault(); list.querySelector(".find-row")?.click(); };
+    dialog.querySelector("button").onclick=()=>dialog.close();
+    dialog.addEventListener("click",e=>{
+      if (e.target!==dialog) return;
+      const r=dialog.getBoundingClientRect();
+      if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+    });
+    dialog.onclose=()=>{
+      if (dialog.open) return;
+      viewport?.removeEventListener("resize",fitKeyboard);
+      field.value="";list.replaceChildren();status.textContent="";
+    };
+    document.addEventListener("keydown",e=>{
+      if (e.isComposing) return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==="k" && !e.altKey && !e.shiftKey && !e.repeat) {
+        if (blocked()) return;
+        e.preventDefault();
+        if (dialog.open) dialog.close(); else launch();
+      }
+      if (!dialog.open || !["ArrowDown","ArrowUp"].includes(e.key)) return;
+      const choices=[field,...list.querySelectorAll("button")];
+      const i=Math.max(0,choices.indexOf(document.activeElement));
+      e.preventDefault();
+      choices[Math.max(0,Math.min(choices.length-1,i+(e.key==="ArrowUp"?-1:1)))].focus();
+    });
+    window.addEventListener("hashchange",()=>{ if (dialog.open) dialog.close(); });
+  }
+  window.BriefFinder={init};
+})();
