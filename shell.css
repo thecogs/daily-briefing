@@ -968,3 +968,85 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 @media(max-width:54rem) and (max-height:31rem) {
   .page { padding-left:max(.75rem,env(safe-area-inset-left)); padding-right:max(.75rem,env(safe-area-inset-right)); }
 }
+
+/* Time of day is independent of the weekday schedule. */
+.hb-row { grid-template-areas:"main acts" "period period" "days days"; }
+.hb-period { grid-area:period; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:3px; border-radius:var(--r-sm); background:var(--inner); gap:2px; }
+.hb-period button { color:var(--ink-soft); font:550 .85rem/1.15 var(--font-ui); min-height:44px; padding:.15rem; background:transparent; border:none; border-radius:calc(var(--r-sm) - 2px); cursor:pointer; }
+.hb-period button[aria-pressed=true] { background:var(--accent-fill); color:var(--on-accent); }
+.hb-period button:focus-visible { outline:2px solid var(--ink); outline-offset:1px; }
+@media(max-width:38rem) {
+ .hb-row { grid-template-columns:minmax(0,1fr); grid-template-areas:"main" "period" "days" "acts"; }
+ .hb-period button {font-size:.8rem;}
+}
+@media(max-width:23rem) { .hb-period {grid-template-columns:repeat(2,minmax(0,1fr));} }
+.routine-open.routine-play { width:auto; min-width:3.25rem; padding:.2rem; font:650 .86rem var(--font-ui); }
+.fr-paths { display:none; }
+.fr-paths.ready { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-bottom:1px solid var(--hairline); margin-bottom:.2rem; }
+.fr-paths button { background:none; border:0; color:var(--ink-soft); min-height:44px; padding:0; font:550 .9rem var(--font-ui); cursor:pointer; }
+.fr-paths button[aria-pressed="true"] { color:var(--accent); box-shadow:inset 0 -2px currentColor; }
+.fr-paths button:hover { background:var(--inner); }
+.fr-fallback { display:inline-block; color:var(--accent); padding:.8rem 0; }
+.fr-course:not([hidden]) + .fr-fallback,.fr-deck:not([hidden]) + .fr-fallback { display:none; }
+#practice-Story .fr-more { margin-top:.9rem; }
+@media(max-width:24rem) { .fr-paths button { font-size:.8rem; } }
+/* One-off tasks. Keep the native picker for VoiceOver and iOS keyboards. */
+.dp-board .dp-capture { flex-wrap:wrap; gap:.1rem .65rem; }
+.dp-board .dp-capture input { flex:1 1 10rem; }
+.dp-capture-actions, .dp-schedule {
+  display:flex; gap:.6rem; justify-content:space-between; align-items:center; max-width:100%;
+}
+.dp-capture-actions { margin-left:auto; }
+.dp-capture-actions .dp-add { min-height:44px; }
+.dp-schedule { flex:1 0 100%; flex-wrap:wrap; }
+.dp-schedule input[type=date] { min-width:0; max-width:100%; }
+.dp-period {
+  min-width:0; min-height:44px; max-width:100%; box-sizing:border-box;
+  font:500 1rem/1.3 var(--font-ui); letter-spacing:-.015em; color:var(--accent);
+  background-color:transparent; border:1px solid transparent; border-radius:.45rem; cursor:pointer;
+}
+.dp-schedule .dp-period { flex:1 0 7.4rem; background-color:var(--inner); border-color:var(--hairline); padding:.35rem; }
+.dp-period option { background:var(--sheet); color:var(--ink); }
+.dp-period:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.dp-period-name { color:var(--accent); font-weight:600; }
+.dp-edit-hint { flex-basis:100%; }
+.dp-board .dp-editor { gap:.5rem .8rem; }
+.dp-board .dp-editor .dp-link { min-height:44px; padding:0 .3rem; }
+.dp-board .dp-editor .dp-remove { margin-left:auto; }
+.dp-board .dp-period { appearance:none; -webkit-appearance:none; padding:.45rem 1.15rem .45rem .45rem; background-image:linear-gradient(45deg,transparent 50%,currentColor 50%), linear-gradient(135deg,currentColor 50%,transparent 50%); background-position:right .58rem center,right .32rem center; background-size:.28rem .28rem; background-repeat:no-repeat; }
+@media (max-width:25rem) { .dp-board .dp-editor {column-gap:.42rem;} }
+/* A small railway ticket for the day's French conversation. */
+.fr-play:empty,.fr-play [hidden],.fr-play .voy-row:empty,.fr-play .voy-feedback:empty {display:none}
+.fr-play {min-width:0; color:var(--ink); overflow-wrap:anywhere}
+.fr-play .voy-panel {padding:.9rem; background:var(--inner); border:1px solid var(--hairline-strong); border-radius:.5rem; scroll-margin-top:6rem}
+.fr-play .voy-top,.fr-play .voy-row {display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .85rem; justify-content:space-between}
+.fr-play .voy-top {font:650 .74rem/1.4 var(--font-ui); color:var(--ink-soft); padding-bottom:.6rem; border-bottom:1px dashed var(--hairline-strong); font-variant-numeric:tabular-nums}
+.fr-play .voy-city {color:var(--accent); text-transform:uppercase; letter-spacing:.12em}
+.fr-play .voy-city::before {display:inline-block;content:""; height:.78rem;width:1.18rem;vertical-align:-.06rem;margin-right:.58rem;background:linear-gradient(90deg,#274775 33.33%,#fff7e4 33.33% 66.67%,#b64343 66.67%); box-shadow:0 0 0 1px var(--hairline)}
+.fr-play .voy-title {margin:.8rem 0 .4rem; color:var(--ink); font:600 1.4rem/1.12 var(--display)}
+.fr-play .voy-line {margin:.55rem 0 0; font:italic 1.18rem/1.4 var(--font-read)}
+.fr-play .voy-goal,.fr-play .voy-feedback,.fr-play .voy-gloss {margin:.6rem 0; font:450 .92rem/1.5 var(--font-ui)}
+.fr-play .voy-gloss {color:var(--ink-soft);margin:0 0 .5rem}
+.fr-play .voy-goal {font-weight:600}
+.fr-play .voy-feedback {color:var(--ink-soft)}
+.fr-play .voy-yes {color:var(--accent)}
+.fr-play button {border:none; min-height:44px; max-width:100%; cursor:pointer; color:var(--accent); font:600 .88rem/1.3 var(--font-ui); background:transparent; padding:0;touch-action:manipulation}
+.fr-play button:focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+.fr-play .voy-choices {display:grid; gap:.45rem; grid-template-columns:minmax(0,1fr)}
+.fr-play .voy-choice {display:flex;gap:.65rem; align-items:center; text-align:left; color:var(--ink); width:100%; border:1px solid var(--hairline-strong);padding:.58rem .7rem;border-radius:.4rem; font:500 1.05rem/1.36 var(--font-read); background:var(--sheet)}
+.fr-play .voy-letter {color:var(--accent);font:650 .8rem var(--font-ui);flex:none}
+.fr-play .voy-choice:disabled {cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.fr-play .voy-choice.missed {color:var(--ink-soft);background:transparent;border-style:dashed}
+.fr-play .voy-choice.right,.fr-play .voy-choice:active:not(:disabled) {border-color:var(--accent);background:var(--accent-wash)}
+.fr-play .voy-primary {background:var(--accent-fill);color:var(--on-accent);padding:.6rem .9rem;border-radius:.4rem;margin-left:auto}
+@media (hover:hover) {
+  .fr-play button:not(.voy-choice):hover {text-decoration:underline; text-underline-offset:.18em}
+  .fr-play .voy-choice:hover:not(:disabled) {border-color:var(--accent)}
+}
+.fr-play .voy-meaning {display:block;font:italic .94rem/1.4 var(--font-read);margin-top:.14rem;color:var(--ink)}
+.fr-play .voy-announce {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fr-play .voy-finale {display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem;margin:.7rem 0 1rem}
+.fr-play .voy-review {flex:1 1 11rem;min-width:0}
+.fr-play .voy-stamp {max-width:100%;margin:.35rem auto;padding:.42rem .6rem;transform:rotate(-5deg);color:var(--accent);border:3px double currentColor;border-radius:.55rem;text-align:center;text-transform:uppercase;font:650 .65rem/1.25 var(--font-ui);letter-spacing:.1em}
+.fr-play .voy-place {display:block;font:600 .98rem/1.25 var(--display);border-block:1px solid currentColor;letter-spacing:.065em;margin:.22rem 0;padding:.16rem 0}
+.fr-play .voy-date {font:600 .7rem/1.3 var(--font-mono);letter-spacing:.08em}

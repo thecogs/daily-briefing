@@ -445,18 +445,39 @@
     const heading = $("div","dp-between");
     const count = $("span","dp-counter");
     heading.append($("h2","dp-h","My day"),count);
+    const periods={"":"Anytime",morning:"Morning",daytime:"Daytime",evening:"Evening"};
+    function timePicker(value,label) {
+      const select=$("select","dp-period");
+      select.setAttribute("aria-label",label);
+      select.title=label;
+      for (const [key,name] of Object.entries(periods)) {
+        const option=$("option","",name);
+        option.value=key;select.append(option);
+      }
+      select.value=value || "";
+      return select;
+    }
+    function revealTask(id) {
+      // A move into a later period may put this row below the first five.
+      expanded=Math.max(expanded,model.groups(agenda(),day)[tab].findIndex(r=>r.id===id)+1);
+      paintTasks();
+    }
     const form = $("form","dp-form dp-capture");
     const input = $("input"); input.type = "text"; input.maxLength = 180; input.autocomplete = "off";
     input.setAttribute("aria-label","New task"); input.placeholder = "What needs doing?";
     const add = $("button","dp-add","+ Add task"); add.type = "submit"; add.dataset.dpWrite = "";
-    form.append(input,add);
+    const when=timePicker("","Time of day for new task");
+    const captureActions=$("div","dp-capture-actions");
+    captureActions.append(when,add);
+    form.append(input,captureActions);
     form.onsubmit = e=>{
       e.preventDefault(); updateDay();
       if (editing) { notify("Save or cancel your edit first."); return; }
       const title = input.value.trim();
       if (!title) { input.focus(); return; }
-      if (!saved(model.edit(agenda(),randomID(),{title,day},0,Date.now()))) return;
-      tab = "today"; editing = null; input.value = ""; paintTasks(); input.focus();
+      const id=randomID();
+      if (!saved(model.edit(agenda(),id,{title,day,period:when.value},0,Date.now()))) return;
+      tab = "today"; editing = null; input.value = ""; when.value=""; revealTask(id); input.focus();
     };
     const filters = $("div","dp-tabs"); filters.setAttribute("aria-label","Task list");
     const list = $("div","dp-list"), footer = $("div","dp-foot");
@@ -475,13 +496,16 @@
       const date = $("input"); date.type = "date"; date.required = true; date.value = r.day;
       date.min = "1900-01-01"; date.max = "9999-12-31"; date.setAttribute("aria-label","Planned date, Eastern time");
       const save = $("button","dp-add","Save"); save.type = "submit"; save.dataset.dpWrite = "";
-      f.append(field,date,save,button("Cancel","dp-link",()=>{ editing=null; paintTasks(); }),
+      const period=timePicker(r.period,"Time of day");
+      const schedule=$("div","dp-schedule");
+      schedule.append(date,period);
+      f.append(field,schedule,save,button("Cancel","dp-link",()=>{ editing=null; paintTasks(); }),
         button("Remove","dp-link dp-remove",()=>remove(r),true));
       f.onsubmit = e=>{
         e.preventDefault();
         if (!field.value.trim() || !model.dateOK(date.value)) return;
-        if (change(r,{title:field.value.trim(),day:date.value})) {
-          tab = r.done ? "done" : date.value > today() ? "later" : "today"; paintTasks();
+        if (change(r,{title:field.value.trim(),day:date.value,period:period.value})) {
+          tab = r.done ? "done" : date.value > today() ? "later" : "today"; revealTask(r.id);
         }
       };
       return f;
@@ -500,8 +524,9 @@
         if (editing) {notify("Save or cancel your edit first.");return;}
         editing = r.id; paintTasks(); list.querySelector("input")?.focus();
       });
-      edit.title = "Edit task or change its date"; content.append(edit);
+      edit.title = "Edit task, date or time of day"; content.append(edit);
       const meta = $("div","dp-meta");
+      if (r.period) meta.append($("span","dp-period-name",periods[r.period]));
       if (r.done) meta.append($("span","",format(r.done)));
       else if (r.day < day) meta.append($("span","dp-carry","From "+format(r.day)));
       else if (r.day > day) meta.append($("span","",r.day === model.shift(day,1) ? "Tomorrow" : format(r.day)));
@@ -543,6 +568,7 @@
       for (const r of visible) list.append(r.id === editing ? editor(r) : taskRow(r));
       if (rows.length > expanded) footer.append(button("Show "+(rows.length-expanded)+" more","dp-link",()=>{if(editing){notify("Save or cancel your edit first.");return;}expanded=rows.length;paintTasks();}));
       footer.append($("span","dp-note",tab==="today" ? "★  Focus on up to three   ·   →  Tomorrow" : "Dates follow Eastern time"));
+      if (rows.length && !editing) footer.append($("span","dp-note dp-edit-hint","Tap a task to edit its date or time of day."));
     }
     function action(issue, key, label, task, cls = "dp-link") {
       const id = actionID(issue.issue_date,key);

@@ -537,6 +537,7 @@
 <script defer src="mass.js"></script>
 <script defer src="deck.js"></script>
 <script defer src="dispatch.js"></script>
+<script defer src="french-play.js"></script>
 <script>
 (function () {
   var IDX_KEY = "morning-ledger-idx-v7";
@@ -1187,8 +1188,28 @@
     return { label: "Removed task", emoji: "" };
   }
   // Every habit that can be on the list (all built-ins, and custom habits not deleted), in list order.
+  var periodKeys = ROUTINE.map(function (p) { return p.name.toLowerCase(); });
   function habitList() {
-    return H ? H.list(habitItems(), routineOrder) : routineOrder.map(function (id, i) { return { id: id, builtin: true, idx: i, order: i, days: null, hidden: false }; });
+    var items = habitItems();
+    var rows = H ? H.list(items, routineOrder) : routineOrder.map(function (id, i) { return { id:id, builtin:true, idx:i, order:i, days:null, hidden:false }; });
+    rows.forEach(function (h) {
+      var slot = periodKeys.indexOf(items[h.id] && items[h.id].period);
+      if (slot < 0) {
+        // Preserve the groups used by older lists, including manual positions.
+        slot = 0;
+        var limit = ROUTINE[0].ids.length;
+        while (slot < ROUTINE.length - 1 && h.order >= limit - .5) limit += ROUTINE[++slot].ids.length;
+      }
+      h.slot = slot;
+    });
+    return rows.sort(function (a,b) { return a.slot - b.slot; });
+  }
+  function periodButtons(slot, name, adding) {
+    return '<div class="hb-period" role="group" aria-label="Time of day for ' + name + '">' +
+      ROUTINE.map(function (p,i) {
+        return '<button type="button" ' + (adding ? 'data-add-period' : 'data-hb="period"') +
+          ' data-d="' + i + '" aria-pressed="' + (i === slot) + '">' + p.name + '</button>';
+      }).join("") + '</div>';
   }
   // The habits that count on a day, in list order (AppState.habits.planFor): today, the live list for today's
   // weekday; a past day, its _plan entries that are on (odd); a day from before the list was editable, the 14 built-ins.
@@ -1381,14 +1402,12 @@
     var sections = ROUTINE.map(function () { return ""; });
     shortRows = Object.create(null);
     habitList().forEach(function (h) {
-      var m = habitMeta(h.id), slot = 0, limit = ROUTINE[0].ids.length;
-      // A manually positioned item stays at the position chosen in Edit list.
-      while (slot < ROUTINE.length - 1 && h.order >= limit - .5) limit += ROUTINE[++slot].ids.length;
+      var m = habitMeta(h.id), slot = h.slot;
       var dest = detailTiles[h.id];
       sections[slot] += '<div class="routine-row" data-id="' + escAttr(h.id) + '">' +
         '<div class="chk-row" role="checkbox" tabindex="0" aria-checked="' + !!todayState[h.id] + '">' +
         checkboxHTML(h.id) + '<span class="chk-text">' + esc(m.label) + '</span></div>' +
-        (dest ? '<button type="button" class="routine-open" aria-controls="tile-' + dest + '" aria-label="Open ' + escAttr(m.label) + '" title="Open ' + escAttr(m.label) + '"><span aria-hidden="true">↗</span></button>' : '') + '</div>';
+        (dest ? '<button type="button" class="routine-open' + (h.id === "french" ? ' routine-play' : '') + '" aria-controls="tile-' + dest + '" aria-label="Open ' + escAttr(m.label) + '" title="Open ' + escAttr(m.label) + '"><span aria-hidden="true">' + (h.id === "french" ? "Play ↗" : "↗") + '</span></button>' : '') + '</div>';
     });
     checklistRows.innerHTML = sections.map(function (rows, i) {
       if (!rows) return "";
@@ -1632,7 +1651,7 @@
       '<div class="hb-head"><h2 class="hb-title" id="hb-title">Your daily list</h2>' +
       '<button type="button" class="hb-x" data-hb-close aria-label="Close">' + HB_ICON.close + '</button></div>' +
       '<div class="hb-body">' +
-      '<p class="hb-intro">What counts on Today. Pick each task’s days, hide or reorder anything, and add your own. Built-in habits can be hidden but not deleted.</p>' +
+      '<p class="hb-intro">Pick a time of day and repeat days for each habit. The arrows reorder habits within that time. Changes save automatically.</p>' +
       '<div class="hb-ro" role="status"' + (readOnly ? '' : ' hidden') + '><span>Open in another tab, so changes can’t be saved here.</span><button type="button" class="btn-ghost glass-chip" data-hb-usehere>Use here</button></div>' +
       '<p class="hb-status" role="status" aria-live="polite"></p>' +
       '<ol class="hb-list" aria-label="Daily list"></ol>' +
@@ -1642,6 +1661,7 @@
       '<label class="hb-field hb-field-emoji"><span>Emoji</span><input name="hbEmoji" maxlength="16" autocomplete="off" placeholder="' + DEFAULT_HABIT_EMOJI + '"></label>' +
       '<label class="hb-field hb-field-label"><span>Task</span><input name="hbLabel" maxlength="60" autocomplete="off" required aria-describedby="hb-add-msg" enterkeyhint="done"></label>' +
       '</div>' +
+      periodButtons(3, "the new task", true) +
       '<div class="hb-days" role="group" aria-label="Days for the new task"></div>' +
       '<div class="hb-add-foot"><span class="hb-add-msg" id="hb-add-msg" role="alert"></span><button type="submit" class="btn primary">Add task</button></div>' +
       '</form></div></div>';
@@ -1712,7 +1732,7 @@
     var list = habitList(), old = Object.create(null), tpl = document.createElement("template");
     Array.prototype.forEach.call(listEl.children, function (r) { old[r.getAttribute("data-id")] = r; });
     list.forEach(function (h, i) {
-      var html = rowHTML(h, i, list.length), node = old[h.id];
+      var html = rowHTML(h, !i || list[i-1].slot !== h.slot, i === list.length-1 || list[i+1].slot !== h.slot), node = old[h.id];
       if (!node || node._hbSig !== html) {
         tpl.innerHTML = html;
         var fresh = tpl.content.firstChild;
@@ -1784,17 +1804,18 @@
     }
     for (var i = 0; i < a.childNodes.length; i++) patchNode(a.childNodes[i], b.childNodes[i]);
   }
-  function rowHTML(h, i, n) {
+  function rowHTML(h, first, last) {
     var m = habitMeta(h.id), name = escAttr(m.label), id = escAttr(h.id), html = "";
     html += '<li class="hb-row' + (h.hidden ? " is-hidden" : "") + '" data-id="' + id + '"><div class="hb-main">';
     if (h.builtin) html += '<span class="hb-emoji" aria-hidden="true">' + esc(m.emoji) + '</span><span class="hb-name">' + esc(m.label) + '</span>';
     else html += '<input class="hb-in-emoji" data-hb-field="emoji" value="' + escAttr(draftOf(h.id, "emoji") !== null ? draftOf(h.id, "emoji") : m.emoji) + '" maxlength="16" autocomplete="off" aria-label="Emoji for ' + name + '">' +
       '<input class="hb-in-label" data-hb-field="label" value="' + escAttr(draftOf(h.id, "label") !== null ? draftOf(h.id, "label") : m.label) + '" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="Name of ' + name + '">';
     html += '<span class="hb-when">' + (h.hidden ? "Hidden" : esc(daysText(h.days))) + '</span></div>' +
+      periodButtons(h.slot, name, false) +
       '<div class="hb-days" role="group" aria-label="Days for ' + name + '">' + dayButtons(h.days, 'data-hb="day"', " for " + name) + '</div>' +
       '<div class="hb-acts">' +
-      '<button type="button" class="hb-icon" data-hb="up" aria-label="Move ' + name + ' up"' + (i === 0 ? " disabled" : "") + '>' + HB_ICON.up + '</button>' +
-      '<button type="button" class="hb-icon" data-hb="down" aria-label="Move ' + name + ' down"' + (i === n - 1 ? " disabled" : "") + '>' + HB_ICON.down + '</button>' +
+      '<button type="button" class="hb-icon" data-hb="up" aria-label="Move ' + name + ' up"' + (first ? " disabled" : "") + '>' + HB_ICON.up + '</button>' +
+      '<button type="button" class="hb-icon" data-hb="down" aria-label="Move ' + name + ' down"' + (last ? " disabled" : "") + '>' + HB_ICON.down + '</button>' +
       '<button type="button" class="hb-act" data-hb="hide" aria-label="' + (h.hidden ? "Show " + name + " on Today" : "Hide " + name + " from Today") + '">' + (h.hidden ? "Show" : "Hide") + '</button>' +
       (h.builtin ? "" : '<button type="button" class="hb-act is-danger" data-hb="delete" aria-label="Delete ' + name + '">Delete</button>') +
       '</div></li>';
@@ -1834,6 +1855,10 @@
       }
       return;
     }
+    if (t.hasAttribute("data-add-period")) {
+      sheet.querySelectorAll("[data-add-period]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === t)); });
+      return;
+    }
     if (t.hasAttribute("data-add-day")) { toggleDay(addDays, +t.getAttribute("data-d")); paintAddDays(); focusSame(t, "data-add-day"); return; }
     if (t.hasAttribute("data-add-quick")) { addDays = t.getAttribute("data-add-quick") === "weekdays" ? [1, 2, 3, 4, 5] : EVERY_DAY.slice(); paintAddDays(); focusSame(t, "data-add-quick"); return; }
     var act = t.getAttribute("data-hb"), row = t.closest(".hb-row");
@@ -1841,13 +1866,23 @@
     var found = habitById(row.getAttribute("data-id"));
     if (!found) return;
     var h = found.h, label = habitMeta(h.id).label, one = function (patch) { var p = {}; p[h.id] = patch; return p; };
-    if (act === "day" || act === "every" || act === "weekdays") {
+    if (act === "period") {
+      var slot = Number(t.getAttribute("data-d"));
+      if (!ROUTINE[slot] || slot === h.slot) return;
+      var tail = found.list.reduce(function (n,r) { return r.slot === slot ? Math.max(n,r.order) : n; }, -1);
+      if (guardedSave(one({ period:periodKeys[slot], order:Math.min(1e9,tail+1) }))) {
+        sheetStatus(label + " moved to " + ROUTINE[slot].name + ".");
+        if (row.isConnected) row.scrollIntoView({block:"nearest"});
+      }
+    } else if (act === "day" || act === "every" || act === "weekdays") {
       var days = (h.days || EVERY_DAY).slice();
       if (act === "day") toggleDay(days, +t.getAttribute("data-d"));
       else days = act === "weekdays" ? [1, 2, 3, 4, 5] : EVERY_DAY.slice();
       if (guardedSave(one({ days: days }))) sheetStatus(label + ": " + daysText(days) + ".");
     } else if (act === "up" || act === "down") {
-      var moves = H ? H.move(found.list, found.i, act === "up" ? -1 : 1) : null;
+      var peers = found.list.filter(function (r) { return r.slot === h.slot; });
+      var moves = H ? H.move(peers, peers.indexOf(h), act === "up" ? -1 : 1) : null;
+      if (moves) Object.keys(moves).forEach(function (id) { moves[id].period = periodKeys[h.slot]; });
       if (moves && guardedSave(moves)) sheetStatus("Moved “" + label + "” " + act + ".");
     } else if (act === "hide") {
       if (guardedSave(one({ hidden: !h.hidden }))) sheetStatus(h.hidden ? "“" + label + "” is back on the list." : "“" + label + "” is hidden. Show brings it back.");
@@ -1930,7 +1965,8 @@
     var existing = draftId ? itemOf(draftId) : null;
     var top = habitList().reduce(function (m, h) { return h.id === draftId ? m : Math.max(m, h.order); }, ALL_TASK_IDS.length - 1);
     draftId = draftId || newHabitId();
-    var patch = { label: label, emoji: emoji, days: addDays.slice(), del: false };
+    var part = form.querySelector('[data-add-period][aria-pressed="true"]');
+    var patch = { label: label, emoji: emoji, days: addDays.slice(), del: false, period: periodKeys[Number(part.getAttribute("data-d"))] };
     if (!existing || typeof existing.order !== "number") patch.order = Math.floor(top) + 1;
     if (!saveHabit(draftId, patch)) {
       msg.textContent = readOnly ? "Not added yet: tap Use here, then press Add task again."
@@ -1939,6 +1975,7 @@
     }
     draftId = null;
     labelIn.value = ""; emojiIn.value = "";
+    form.querySelectorAll("[data-add-period]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-d") === "3")); });
     addDays = EVERY_DAY.slice(); paintAddDays();
     sheetStatus("Added “" + label + "”.");
     labelIn.focus();
@@ -2256,7 +2293,15 @@
     var f = FRENCH[frIdx];
     var tile = document.getElementById("tile-french");
     var hasVoice = typeof window.speechSynthesis !== "undefined";
-    var html = contentHead("french") + '<div class="content-body"><div class="fr-deck" hidden></div><section class="fs" hidden aria-label="French story of the day"></section><div class="fr-course" hidden></div><div class="fr-daily">';
+    var html = contentHead("french") + '<div class="content-body">' +
+      '<div class="fr-paths" role="group" aria-label="French practice">' +
+      ["Play", "Story", "Words", "Course"].map(function (name, i) {
+        return '<button type="button" aria-controls="practice-' + name + '" aria-pressed="' + (i === 0) + '">' + name + '</button>';
+      }).join("") + '</div>' +
+      '<section id="practice-Play" class="fr-play" aria-label="French conversation"></section>' +
+      '<div id="practice-Words"><div class="fr-deck" hidden></div><a class="fr-fallback" href="#deck">Open word deck →</a></div>' +
+      '<div id="practice-Course"><div class="fr-course" hidden></div><a class="fr-fallback" href="#learn/french-b1-b2">Open French course →</a></div>' +
+      '<div id="practice-Story"><section class="fs" hidden aria-label="French story of the day"></section><div class="fr-daily">';
     html += '<div class="fr-title">' + esc(f.title) + '<span class="fr-level">' + esc(f.level) + '</span></div>';
     html += '<div class="fr-text">' + esc(f.fr) + '</div>';
     html += '<div class="fr-grammar">' + f.grammar + '</div>';
@@ -2268,13 +2313,29 @@
     f.vocab.forEach(function (v) {
       html += '<div class="fr-vocab-row"><span class="fr-word">' + esc(v[0]) + '</span><span class="fr-en">' + esc(v[1]) + '</span></div>';
     });
-    html += '</div></div></div>';
+    html += '</div></div></div></div>';
     tile.innerHTML = html;
     wireContentHead(tile, "french");
-
-    // Today's story (data/french-stories.json) leads the tile, then the French course's next lesson;
-    // once either has loaded, today's short read folds underneath. If neither loads, the tile stays
-    // exactly as above.
+    var paths = tile.querySelector(".fr-paths");
+    paths.addEventListener("click", function (event) {
+      var target = event.target.closest("button");
+      if (!target || target.getAttribute("aria-pressed") === "true") return;
+      paths.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === target));
+        document.getElementById(b.getAttribute("aria-controls")).hidden = b !== target;
+      });
+    });
+    // Preserve the reading, course and deck even if the optional game fails to load.
+    function activatePractice() {
+      if (!tile.querySelector(".fr-play").hasChildNodes()) return false;
+      tile.querySelectorAll('[id^="practice-"]').forEach(function (panel) { panel.hidden = panel.id !== "practice-Play"; });
+      paths.classList.add("ready");
+      return true;
+    }
+    if (!activatePractice()) {
+      var observePlay = new MutationObserver(function () { if (activatePractice()) observePlay.disconnect(); });
+      observePlay.observe(tile.querySelector(".fr-play"), {childList:true});
+    }
     function foldDaily() {
       var daily = tile.querySelector(".fr-daily");
       if (daily.parentNode.tagName === "DETAILS") return;
@@ -2288,7 +2349,6 @@
       var slot = tile.querySelector(".fr-course");
       if (!window.Learn || !Learn.mountNextLesson(slot, "french-b1-b2")) return;
       slot.hidden = false;
-      foldDaily();
     };
     mountFrenchStory(tile.querySelector(".fs"), foldDaily);
 

@@ -1108,6 +1108,7 @@
       out.days = Object.keys(seen).map(Number).sort(function (x, y) { return x - y; });
     }
     if (typeof e.order === "number" && isFinite(e.order) && Math.abs(e.order) <= 1e9) out.order = e.order;
+    if (["morning","daytime","evening","anytime"].indexOf(e.period) !== -1) out.period = e.period;
     if (e.hidden === true) out.hidden = true;
     if (e.del === true && !builtin) out.del = true;
     out.t = typeof e.t === "number" && e.t > 0 && e.t <= HABIT_T_MAX ? Math.floor(e.t) : 0;
@@ -1330,7 +1331,9 @@
     }
     // Each field changed by the user gets its own clock. A duplicate import
     // starts with zero clocks, so it cannot erase an edit from another device.
-    var fields = ["title", "day", "star", "done"];
+    var fields = ["title", "day", "star", "done", "period"];
+    // Anytime has no required field or clock on tasks from earlier releases.
+    var periods = ["morning", "daytime", "evening", ""];
     function valid(v) {
       if (!isObj(v) || !Number.isSafeInteger(v.t) || v.t < 1 || v.t > upper) return null;
       if (v.removed === true) return { removed: true, t: v.t };
@@ -1343,6 +1346,13 @@
       });
       if (row.done && !row.doneAt) row.doneAt = v.t;
       if (row.star && !row.starAt) row.starAt = v.t;
+      if (periods.indexOf(v.period) !== -1) {
+        var at = Number.isSafeInteger(v.periodAt) && v.periodAt > 0 && v.periodAt <= v.t ? v.periodAt : 0;
+        if (v.period || at) {
+          row.period = v.period;
+          row.periodAt = at || v.t;
+        }
+      }
       return row;
     }
     function combine(a,b) {
@@ -1357,6 +1367,7 @@
       if (ax) row.restoredAt = ax;
       fields.forEach(function (key) {
         var k = key + "At", at = num(a[k]), bt = num(b[k]);
+        if (key === "period" && !at && !bt) return;
         row[key] = newest(a[key], b[key], at, bt);
         if (at || bt) row[k] = Math.max(at,bt);
       });
@@ -1377,6 +1388,7 @@
     // also supply the row, catching a stale edit even if a merge left t equal.
     function edit(src, id, patch, expected, now) {
       if (typeof id !== "string" || !idRE.test(id) || !isObj(patch)) return null;
+      if (has(patch,"period") && periods.indexOf(patch.period) === -1) return null;
       var out = merge(src), old = out[id];
       if (isObj(expected)) {
         if (expected.focusOverflow) expected = Object.assign({}, expected, {star: true});
@@ -1395,13 +1407,16 @@
       // removed story supplies only title/day/issue, intentionally reopening it.
       fields.forEach(function (key) {
         if (!has(patch,key)) return;
-        if (old && !restoring && patch[key] !== old[key]) row[key + "At"] = stamp;
+        if (old && !restoring && patch[key] !== (key === "period" ? old.period || "" : old[key])) row[key + "At"] = stamp;
         row[key] = patch[key];
       });
       var v = valid(row);
       if (!v) return null;
       out[id] = v;
       return out;
+    }
+    function periodOrder(a,b) {
+      return periods.indexOf(a.period || "") - periods.indexOf(b.period || "");
     }
     function groups(src, day) {
       var cleaned = merge(src);
@@ -1416,9 +1431,9 @@
         if (r.star && focus.indexOf(r) === -1) { r.focusOverflow = true; r.star = false; }
       });
       return {
-        today: today.sort(function (a,b) { return Number(b.star)-Number(a.star) || a.day.localeCompare(b.day) || a.t-b.t; }),
+        today: today.sort(function (a,b) { return Number(b.star)-Number(a.star) || periodOrder(a,b) || a.day.localeCompare(b.day) || a.t-b.t || a.id.localeCompare(b.id); }),
         later: rows.filter(function (v) { return !v.done && v.day > day; })
-          .sort(function (a,b) { return a.day.localeCompare(b.day) || a.t-b.t; }),
+          .sort(function (a,b) { return a.day.localeCompare(b.day) || periodOrder(a,b) || a.t-b.t || a.id.localeCompare(b.id); }),
         done: rows.filter(function (v) { return v.done; }).sort(function (a,b) { return b.t-a.t; })
       };
     }
