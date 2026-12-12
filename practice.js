@@ -281,7 +281,7 @@
     start.className = "practice-start";
     start.setAttribute("aria-haspopup","dialog");
     start.textContent = "Guide me through the moves";
-    grid.before(start);
+    (grid.closest("details") || grid).before(start);
     const guide = document.createElement("dialog");
     guide.className = "practice-sheet";
     guide.setAttribute("aria-label","Stretch guide");

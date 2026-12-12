@@ -1817,3 +1817,38 @@ body:has(.practice-sheet[open]) {overflow:hidden}
 @media(max-width:54rem) {
   .run-strip:has(#runForm:not([hidden])) :is(.run-heading,.run-week) {grid-column:1/-1}
 }
+
+/* Reading shortcuts and compact movement reference. */
+#pageRoot .dp-reading {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.8rem 0}
+.dp-reading h3 {margin:0 0 .25rem;grid-column:1/-1;font:600 1.55rem var(--display);letter-spacing:-.028em}
+#pageRoot .dp-reading :is(button,a) {display:flex;flex-direction:column;gap:.55rem;align-items:flex-start;
+  border:1px solid var(--hairline);border-radius:1.15rem;background:var(--inner);text-align:left;cursor:pointer;
+  padding:1.12rem;min-width:0;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.dp-reading small {font:620 .9rem var(--font-ui);color:var(--accent)}
+.dp-reading strong {font:580 1.26rem/1.2 var(--display);text-wrap:pretty;letter-spacing:-.015em}
+#pageRoot .dp-compact .dp-sources a {color:var(--accent)}
+#pageRoot .dashboard .stat-tile {justify-content:center;gap:.65rem}
+#pageRoot .stat-tile .tile-label {margin:0}
+#pageRoot #tile-stretch .practice-start {align-self:flex-start;margin:.22rem 0}
+.stretch-library summary {cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:570}
+.stretch-library[open] > summary {margin-bottom:.5rem}
+#pageRoot #tile-checklist .routine-row .chk-text {font-weight:450}
+#pageRoot #tile-checklist .routine-open {position:relative}
+.routine-open::before {content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:var(--hairline-strong)}
+#pageRoot .routine-part.is-current .part-count {
+  font:620 .81rem/1.2 var(--font-ui);letter-spacing:0;text-transform:none;
+  background:var(--accent-wash);border-radius:1rem;color:var(--accent);padding:.28rem .55rem
+}
+#pageRoot .routine-row .chk-box {border-color:var(--ink-faint)}
+#pageRoot .routine-row .chk-row,#pageRoot .routine-row .routine-open {min-height:44px}
+#pageRoot #tile-checklist .hb-open {background:var(--inner);color:var(--ink)}
+#pageRoot .front .fifteen-dots {color:inherit}
+#pageRoot .fifteen-dots i:not(.is-now,.is-done) {opacity:.62}
+@media (hover:hover) {
+  #pageRoot .dp-reading :is(button,a):hover {border-color:var(--accent)}
+  .stretch-library summary:hover {text-decoration:underline;text-underline-offset:.22em}
+}
+@media(max-width:39rem) {
+  #pageRoot .dp-reading {grid-template-columns:1fr;gap:.6rem}
+  #pageRoot .dp-reading :is(button,a) {gap:.32rem;padding:.85rem 1rem}
+}

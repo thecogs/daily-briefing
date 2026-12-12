@@ -1042,7 +1042,24 @@
     function missing(message,retry=true) {
       readerNav(model.dateOK(selection) ? selection : day);
       const panel=$("div","dp-paper dp-archive"), notice=$("p","dp-summary",message);
-      panel.append(notice); reader.append(panel); focusHeading(notice);
+      const title=$("h2","page-title",selection ? "Edition unavailable" : "The Dispatch");
+      panel.append(title,notice); reader.append(panel); focusHeading(title);
+      if (retry && !selection) {
+        const shelf=$("section","dp-reading");
+        shelf.append($("h3","","While you wait"));
+        const entries=opts.readings?.() || [];
+        for (const item of entries) {
+          const b=button("","",item.action);
+          b.append($("small","",item.detail),$("strong","",item.label));
+          shelf.append(b);
+        }
+        for (const [href,label,detail] of [["#learn/study","Plan a study session","Learn"],["#bible","Open the Bible reader","Douay-Rheims"]]) {
+          const a=link("",href,"dp-reading-link");
+          a.append($("small","",detail),$("strong","",label));
+          shelf.append(a);
+        }
+        panel.append(shelf);
+      }
       if (!opts.sampleDate) {
         const row=$("div","dp-sources");
         if (retry) row.append(button("Retry","dp-link",()=>selection ? show(selection) : refresh()));

@@ -130,6 +130,7 @@
         } else control.click();
       }}));
       if (!words.length || !links.length) group("Actions",actions);
+      if (!actionsOnly) group("Today’s reading",(opts.readings?.()||[]).filter(item=>match(item.label+" "+item.detail)));
       group(words.length?"Sections":"Quick access",links);
       if (words.length && links.length) group("Actions",actions);
       if (words.length && !actionsOnly) group("Study",window.Learn?.findStudy?.(field.value)||[]);

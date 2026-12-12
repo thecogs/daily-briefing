@@ -488,3 +488,12 @@ a.bb-plancard:active { transform: scale(0.985); }
   .bb-book, .bb-dlg-book, .bb-cell, .bb-mrow, .bb-marklist, .bb-days, .bb-today, .bb-jump-input, .bb-vbar { box-shadow: inset 0 0 0 1px var(--contrast-border) !important; }
   .bb-n { text-decoration: underline; }
 }
+
+/* Reserve a real hit area beside the type. Keep verse text selectable. */
+#view-bible .bb-seg-btn {min-width:44px;min-height:44px}
+.bb-text .bb-v {position:relative;min-height:44px}
+.bb-text:not(.no-nums) .bb-v {padding-inline-start:calc(44px + .35rem)}
+.bb-text:not(.no-nums) .bb-n {display:grid;place-items:center;position:absolute;inset:0 auto auto 0;
+  width:44px;height:44px;line-height:1;padding:0;margin:0;font-size:.73em}
+.bb-n:focus-visible {outline-offset:-3px}
+@media (hover:hover) { .bb-text .bb-n:hover {background:var(--bb-wash)} }

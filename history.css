@@ -165,7 +165,7 @@
 }
 #history .bh-bars .day[data-ratio="full"] { background:var(--success); }
 #history .bh-bars .day[data-ratio="none"] { background:var(--track); }
-#history .bh-bars .day.bh-unrecorded { background:none; border-bottom:2px dashed var(--hairline-strong); border-radius:0; }
+#history .bh-bars .day.bh-unrecorded { background:var(--hairline-strong); min-height:3px; opacity:.76 }
 .bh-bars button[aria-current] { background:var(--accent-wash); color:var(--accent); font-weight:700; }
 .bh-bars button:is(:hover,:focus-visible) { background:var(--folio-quiet); color:var(--accent); }
 .bh-preview {

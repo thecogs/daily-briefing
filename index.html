@@ -1596,7 +1596,7 @@
       var rows = part.querySelectorAll(".routine-row:not([hidden])");
       part.hidden = !rows.length || (scoped && +part.dataset.period !== current && +part.dataset.period !== 3);
       part.classList.toggle("is-current", +part.dataset.period === current);
-      part.querySelector(".part-count").textContent = rows.length + " left";
+      part.querySelector(".part-count").textContent = (+part.dataset.period === current ? "Now · " : "") + rows.length + " left";
       if (!part.hidden) shown += rows.length;
     });
     nowFilter.textContent = scoped ? "Now · " + shown + " of " + remaining : "Now";
@@ -1613,6 +1613,28 @@
     empty.hidden = shown > 0;
     if (!shown && remaining) empty.textContent = "All clear for now. Turn off Now to see the rest of your day.";
     if (!remaining) empty.textContent = Object.keys(on).length ? "All done for today." : "Nothing scheduled today.";
+  }
+  // Only offer live tiles. Their text stays in the source tile, including the
+  // fetched Scripture translation. Opening a reading never checks its habit.
+  function readingsToday() {
+    var items=[];
+    [["poem",".poem-title","Poem"],["verse",".mass-title","Mass readings"],
+     ["verse",".verse-ref","Verse of the day"],["french",".fs-title","French story"]].forEach(function (row) {
+      var tile=document.getElementById("tile-"+row[0]);
+      if (!tile || tile.hidden || tile.style.display==="none") return;
+      var label=tile.querySelector(row[1])?.textContent.trim();
+      if (!label) return;
+      items.push({label:label,detail:row[2],action:function () {
+        if (row[0]==="french") { location.hash="story"; return; }
+        goToday();
+        if (row[1]===".verse-ref") {
+          var fold=tile.querySelector(".verse-fold");
+          if (fold) fold.open=true;
+          visitActivity(tile.querySelector(".verse-wrap"));
+        } else visitActivity(tile);
+      }});
+    });
+    return items;
   }
   function visitActivity(target) {
     if (!target || target.hidden) return;
@@ -2341,12 +2363,12 @@
     var tile = document.getElementById("tile-stretch");
     var html = contentHead("stretch") + '<div class="content-body">';
     html += '<div class="cd-desc">Baduanjin, the "Eight Pieces of Brocade" — a standing qigong set practiced for over a thousand years. Move slowly, breathe through the nose, and keep the knees soft throughout. About 10 minutes end to end.</div>';
-    html += '<div class="stretch-grid">';
+    html += '<details class="stretch-library"><summary>View all eight moves</summary><div class="stretch-grid">';
     QIGONG_MOVES.forEach(function (m, i) {
       html += '<div class="qi-row"><div class="qi-head"><span class="qi-num">' + (i + 1) + '</span><span>' + esc(m[0]) + '</span><span class="dur">' + esc(m[1]) + '</span></div>' +
         '<div class="qi-cue">' + esc(m[2]) + '</div></div>';
     });
-    html += '</div></div>';
+    html += '</div></details></div>';
     tile.innerHTML = html;
     wireContentHead(tile, "stretch");
   })();
@@ -3442,7 +3464,7 @@
   whenModules(function () {
     if (window.DispatchDesk) {
       callModule(window.DispatchDesk, "init", [{
-        home: document.getElementById("dayDesk"), reader: views.dispatch,
+        home: document.getElementById("dayDesk"), reader: views.dispatch, readings: readingsToday,
         state: window.AppState, account: bootedAs, today: goToday,
         driveAccount: function () { return currentUser && currentUser.id === bootedAs ? currentUser.email : ""; },
         client: function () { return currentUser && currentUser.id === bootedAs ? supa : null; }
@@ -3473,7 +3495,7 @@
         return !daySync.status().unsaved;
       }
     }]);
-    if (window.BriefFinder) callModule(window.BriefFinder,"init",[{today:goToday,visit:visitActivity}]);
+    if (window.BriefFinder) callModule(window.BriefFinder,"init",[{today:goToday,visit:visitActivity,readings:readingsToday}]);
     refreshShortcuts();
     if (currentView) route(true);
     else if (fifteen) fifteen.paint();
