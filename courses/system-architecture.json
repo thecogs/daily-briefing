@@ -1,0 +1,2190 @@
+{
+  "id": "system-architecture",
+  "title": "System Architecture",
+  "emoji": "🏗️",
+  "color": "oxblood",
+  "tagline": "Trace a tap, design an offline workflow and lead an incident review.",
+  "description": "Follow a morning paper from draft to tablet, keep field reports intact through a lost connection and deliver schedule changes across applications. Each unit ends with a fictional design review where you have to decide what users can trust.",
+  "level": "Foundations to applied design",
+  "units": [
+    {
+      "id": "u1",
+      "title": "From tap to publication",
+      "summary": "Trace a request, assign ownership and decide what a reader can trust when part of the system fails.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "What happens after the tap?",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A second phone opens the same article instantly. Was the server fast, or did anyone even ask it?",
+          "body": [
+            {
+              "type": "p",
+              "text": "You are on a train. The tunnel swallows the signal halfway through a page turn. A familiar masthead appears, followed by an empty rectangle. You have just discovered a boundary in the design of your newspaper."
+            },
+            {
+              "type": "p",
+              "text": "The browser already had enough instructions to draw the page. The article was somewhere else. Pulling those two facts apart gives you a useful way to read an unfamiliar system."
+            },
+            {
+              "type": "h",
+              "text": "Follow one request"
+            },
+            {
+              "type": "p",
+              "text": "Start with the action a person takes. Here, a reader taps an article. The browser runs a small program, the **client**, which looks for a copy on the device. A usable copy ends the trip early. Otherwise the client sends a request to a server, a program that can answer on behalf of many readers."
+            },
+            {
+              "type": "p",
+              "text": "The server identifies the requested article, checks that this reader can see it and asks a database for the published version. The database returns a record. The server turns it into a response, the browser decodes the response, and a rendering engine fits the text to the screen."
+            },
+            {
+              "type": "p",
+              "text": "You can now ask five different questions about the empty rectangle. Did the tap reach its handler? Did the client request the article? Did the server find a published record? Did the response reach the device? Could the browser display what it received?"
+            },
+            {
+              "type": "callout",
+              "label": "Try a counterexample",
+              "text": "The publisher confirms that the article exists. Which questions remain open? Almost all of them. Even a correct database row tells you little about the trip home."
+            },
+            {
+              "type": "h",
+              "text": "Draw the other trip"
+            },
+            {
+              "type": "p",
+              "text": "Someone also had to put that article in the database. Trace publication on a second sheet. That path begins with an editor, passes through validation and ends with a committed record. It can succeed while a reader’s journey fails. Keep both drawings. They make a much better starting point for a design review than a list of software brands."
+            }
+          ],
+          "takeaways": [
+            "A request path follows one user action through the components needed to produce its result.",
+            "Publishing and reading can fail independently.",
+            "A local copy can remove a network trip entirely."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "An app opens in a tunnel but shows no articles. What has the opening screen proved?",
+              "options": [
+                "The publisher has a working database.",
+                "Enough of the interface was available to draw the screen.",
+                "The device has a live session."
+              ],
+              "answer": 1,
+              "explain": "A cached shell can display even when content, connectivity and account status are all unresolved."
+            },
+            {
+              "type": "mcq",
+              "q": "A story appears on a laptop but comes up blank on a tablet. Which observation most narrows the search?",
+              "options": [
+                "Count the rows in the entire database.",
+                "Measure how long the editor spent writing it.",
+                "Check whether the tablet received a usable article response."
+              ],
+              "answer": 2,
+              "explain": "A usable response moves the investigation toward rendering. A missing one moves it upstream."
+            },
+            {
+              "type": "mcq",
+              "q": "Which action belongs on the publication diagram?",
+              "options": [
+                "Making a reviewed article available to readers",
+                "Fitting the text to a smaller display",
+                "Selecting the reader’s saved type size"
+              ],
+              "answer": 0,
+              "explain": "Publication changes which content is available. The other choices concern presentation of a retrieved copy."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "Where to draw the line",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A change to a weekend opening time breaks three reports. What should have been kept together?",
+          "body": [
+            {
+              "type": "p",
+              "text": "A small museum opens at ten on Saturdays. Visitors see the hours on a website. Staff use them to plan shifts. A weekly report compares attendance with open hours. One autumn the museum starts opening at nine. The website changes in minutes. The report keeps blaming an apparently impossible rush of visitors before opening."
+            },
+            {
+              "type": "p",
+              "text": "Three teams had encoded the same rule. The interesting design question is who can answer whether the museum was open at a particular moment, including last season."
+            },
+            {
+              "type": "h",
+              "text": "Hide the moving part"
+            },
+            {
+              "type": "p",
+              "text": "Give one module responsibility for the calendar. A **module** is a piece of software with a defined job and a limited set of ways other code can use it. Its public operation might accept a venue and a date and return a list of opening intervals in local time. Inside, it could use weekly templates, holiday exceptions and temporary closures."
+            },
+            {
+              "type": "p",
+              "text": "The website and the report both ask for intervals. Neither needs to know how an exhibition opening overrides the Monday closure. This is **information hiding**. You choose a decision likely to change and keep knowledge of it within a boundary."
+            },
+            {
+              "type": "p",
+              "text": "A return value of open or closed right now would be too narrow for a historical report. A raw table of every override would be too broad. Every consumer would have to learn which override wins. Choose the smallest answer that still supports the real questions."
+            },
+            {
+              "type": "callout",
+              "label": "Design review",
+              "text": "The gift shop keeps different hours from the galleries. Ask which part of the calendar’s contract must now change. A venue alone no longer identifies the schedule."
+            },
+            {
+              "type": "h",
+              "text": "Pay for separation deliberately"
+            },
+            {
+              "type": "p",
+              "text": "The first calendar can be a function inside the existing application. Moving it to a separate service introduces network delays and a new way for the website to fail. That price may be worthwhile when independently deployed applications need one continuously updated calendar. Write down which benefit justifies that move."
+            }
+          ],
+          "takeaways": [
+            "A useful module owns a decision that would otherwise be repeated.",
+            "The public interface should express the questions its consumers need to ask.",
+            "A module can live inside one application."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which calendar interface best supports a historical attendance report?",
+              "options": [
+                "A live open or closed flag",
+                "A file of unprocessed holiday exceptions",
+                "Opening intervals for a given venue and date"
+              ],
+              "answer": 2,
+              "explain": "Intervals carry enough history and duration while keeping exception rules inside the calendar."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does copying a holiday rule into a report create a maintenance risk?",
+              "options": [
+                "The two implementations can disagree after a change.",
+                "The report must now call a remote service.",
+                "The rule cannot be tested in isolation."
+              ],
+              "answer": 0,
+              "explain": "Every independent implementation needs the same correction. Missing one produces inconsistent answers."
+            },
+            {
+              "type": "mcq",
+              "q": "A team wants separate code owners but a single deployment. What fits?",
+              "options": [
+                "A remote process for every function",
+                "Modules with explicit interfaces in one application",
+                "One shared editable spreadsheet per team"
+              ],
+              "answer": 1,
+              "explain": "Ownership can follow module boundaries without forcing separate deployment or network calls."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "Which copy gets the last word?",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "The roster says seven staff are on duty. The dashboard says eight. Decide who can settle the argument.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A shift supervisor corrects a mistaken check-in. The roster immediately shows seven people on duty. A lobby display still says eight. The export sent to yesterday’s archive lists six. Which number is wrong?"
+            },
+            {
+              "type": "p",
+              "text": "Before counting, ask what each number claims. Yesterday’s archive describes an earlier interval. The lobby display might be a copy built a minute before the correction. The roster might include scheduled absences that the display deliberately ignores. You need a definition and a clock before you have a disagreement."
+            },
+            {
+              "type": "h",
+              "text": "Find the authority"
+            },
+            {
+              "type": "p",
+              "text": "For this example, define attendance as a valid check-in with no subsequent check-out, after approved corrections. The timekeeping system accepts check-ins and corrections. Give it authority over those facts. The scheduling system owns the plan. A person can be scheduled without appearing, or arrive as an approved substitute. Both systems have legitimate answers to different questions."
+            },
+            {
+              "type": "p",
+              "text": "A dashboard can keep a **projection**, a prepared view derived from other records. Instead of scanning every event on each page load, a worker maintains the count. Every projection needs a way to describe how far it has caught up. A displayed refresh time can deceive if it merely records when a browser reloaded an old count."
+            },
+            {
+              "type": "callout",
+              "label": "Follow the correction",
+              "text": "Suppose a correction entered at noon changes a shift that began at nine. Record both the time the correction became known and the time it affects. These answer different audit questions."
+            },
+            {
+              "type": "h",
+              "text": "Can you rebuild it?"
+            },
+            {
+              "type": "p",
+              "text": "Imagine losing the count while preserving every authoritative check-in and correction. If you can recompute the same value for a specified cutoff, you have evidence the dashboard is derived. If someone has manually adjusted it with no corresponding record elsewhere, those adjustments have become a second source of facts. Decide where to record them before promising a rebuild."
+            }
+          ],
+          "takeaways": [
+            "Authority belongs to a specific fact and definition.",
+            "A projection is a derived view that can lag its inputs.",
+            "A trustworthy freshness indicator describes the data actually included."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which timestamp best describes a dashboard’s completeness?",
+              "options": [
+                "The cutoff through which all source changes have been processed",
+                "The time a reader last opened the screen",
+                "The time the dashboard application was installed"
+              ],
+              "answer": 0,
+              "explain": "A processing cutoff connects the visible result to its source. A page can reload unchanged data repeatedly."
+            },
+            {
+              "type": "mcq",
+              "q": "A manager can edit the dashboard total directly. What threatens a rebuild?",
+              "options": [
+                "The total is shown on two screens.",
+                "The adjustment has no other durable record.",
+                "The source includes historical data."
+              ],
+              "answer": 1,
+              "explain": "A rebuild from upstream events would lose any adjustment held only in the derived display."
+            },
+            {
+              "type": "mcq",
+              "q": "Which system should settle who was originally expected to attend?",
+              "options": [
+                "A summary of current check-ins",
+                "A headcount captured at closing",
+                "The approved schedule for that shift"
+              ],
+              "answer": 2,
+              "explain": "Expected attendance is a planning fact. Actual presence answers a different question."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "A promise for a bad morning",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A green success banner appears just before the device goes offline. What exactly has been saved?",
+          "body": [
+            {
+              "type": "p",
+              "text": "A field coordinator taps Save on a train. A green tick appears. At the office the entry is missing. The person who built the screen explains that the tick means the phone accepted the tap. The coordinator reasonably assumed a colleague could now see the entry."
+            },
+            {
+              "type": "p",
+              "text": "The disagreement is a design defect. You can fix it before choosing a database by defining what the system promises at each visible step."
+            },
+            {
+              "type": "h",
+              "text": "Write the states a person can act on"
+            },
+            {
+              "type": "p",
+              "text": "**Saved on this device** might mean the edit and a pending upload have reached persistent local storage. Closing and reopening the app should recover them under normal storage conditions. It says nothing about another device. Clearing the device’s data can still destroy the only copy."
+            },
+            {
+              "type": "p",
+              "text": "**Received by the server** might mean a central record has committed. A colleague reading a delayed copy could still miss it. **Published** might mean the record is available through the normal reading path. If you need that stronger promise, define which readers and what delay are acceptable."
+            },
+            {
+              "type": "h",
+              "text": "Give uncertainty a name"
+            },
+            {
+              "type": "p",
+              "text": "A request can reach the server, commit there and lose its reply on the return journey. The client sees a timeout. It cannot distinguish this case from a request that never arrived by looking at the timeout alone. A display that says failed and invites a second submission may create a duplicate."
+            },
+            {
+              "type": "callout",
+              "label": "Write the missing screen",
+              "text": "Draft a message for that timeout. Try “Checking whether your update arrived. You can keep working.” This promise requires a background check and a durable way to identify the original update."
+            },
+            {
+              "type": "p",
+              "text": "Now test the wording. Disconnect immediately after each meaningful step and reopen the app. If the recovered state contradicts the last message, either move the message later or strengthen the mechanism behind it. A failure case has become a precise acceptance test."
+            }
+          ],
+          "takeaways": [
+            "A confirmation should describe a specific completed step.",
+            "A timeout leaves the remote outcome uncertain.",
+            "Failure tests can check what the interface promised."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A server stores an edit but its reply disappears. What can the client infer from a timeout?",
+              "options": [
+                "The server rejected the edit.",
+                "The edit is available everywhere.",
+                "The remote outcome remains unknown."
+              ],
+              "answer": 2,
+              "explain": "Both a lost request and a lost reply can produce the same timeout."
+            },
+            {
+              "type": "mcq",
+              "q": "When can an app reasonably say “Saved on this device”?",
+              "options": [
+                "After persistent local storage confirms the write",
+                "Once the user releases the button",
+                "When a request enters a memory buffer"
+              ],
+              "answer": 0,
+              "explain": "A persistent write can survive an ordinary restart. A tap or memory buffer alone cannot provide that promise."
+            },
+            {
+              "type": "mcq",
+              "q": "A team promises that colleagues see updates within a minute. Which test directly checks that?",
+              "options": [
+                "Measure how quickly the save animation ends.",
+                "Read from another colleague’s normal view after submitting a change.",
+                "Check whether the local device stores a copy."
+              ],
+              "answer": 1,
+              "explain": "The promise concerns the whole path to the second reader, including any delayed copies."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "The edition that never arrived",
+          "kind": "deep",
+          "minutes": 16,
+          "hook": "Design a newspaper that tells the truth at breakfast, even if its publisher is late.",
+          "body": [
+            {
+              "type": "p",
+              "text": "At seven on Saturday morning, a reader opens a tablet and sees a beautifully typeset forecast. The first column says Today. It belongs to Friday. The publishing job is still gathering Saturday’s stories. Every server involved has answered correctly."
+            },
+            {
+              "type": "p",
+              "text": "You have inherited this fictional newspaper. Your assignment is to preserve the pleasure of reading yesterday’s issue without presenting old information as current. A midweek correction must also reach readers without pulling the page out from under someone halfway through a long essay."
+            },
+            {
+              "type": "h",
+              "text": "Start with a promise you can test"
+            },
+            {
+              "type": "p",
+              "text": "Write down the outcome in a sentence. A reader opening the paper sees the newest complete edition they are entitled to read for the publication date or earlier, with a clear indication of whether it is current. When no such edition exists, the app explains that there is nothing to read yet."
+            },
+            {
+              "type": "p",
+              "text": "This sentence contains decisions about audience, date, completeness and ordering. Each can fail separately. A page with a current date and an old forecast can still be misleading. A complete issue belonging to a different reader is never a valid fallback."
+            },
+            {
+              "type": "callout",
+              "label": "Pause here",
+              "text": "A reader travels west and opens the app while the publisher has already crossed midnight. Whose date defines a new edition? Make a choice before continuing."
+            },
+            {
+              "type": "p",
+              "text": "Choose one publication calendar. In this exercise the newsroom uses Eastern time throughout the year. Compute the date using that named time zone, including its seasonal changes. The reader can see their own local time alongside the publication date, but changing the tablet clock’s display zone should not cause two editions to trade places."
+            },
+            {
+              "type": "h",
+              "text": "Make the publication boundary visible"
+            },
+            {
+              "type": "p",
+              "text": "The newsroom first assembles an unpublished draft. It collects sections, checks that required material is present and verifies the shape of the data. Suppose the draft includes a chart with seven highs and only six overnight lows. The editor can explicitly mark the last low unavailable. Silently shifting the six lows along by a day would fabricate a forecast. A complete edition can contain an honest absence."
+            },
+            {
+              "type": "p",
+              "text": "Once checks pass, store the draft as an immutable revision. Give it an edition date, a revision number and a publication time. A small record naming the currently published revision for that reader and date serves as a pointer. Readers follow the pointer to a complete revision. A draft that fails halfway through has no published pointer."
+            },
+            {
+              "type": "p",
+              "text": "There is a catch. If the new pointer becomes visible before the revision can be read, the paper disappears for a moment. In a single transactional database, the revision and pointer can become visible together. If large assets live separately, store and verify the assets first, then publish the reference. Keep old assets available while readers may still be using old references."
+            },
+            {
+              "type": "h",
+              "text": "Draw two routes"
+            },
+            {
+              "type": "p",
+              "text": "Trace the normal route first. The tablet asks for the latest available issue through Saturday. A service limits the search to the signed-in reader, selects the greatest eligible date and follows its published pointer. It returns the edition and its revision identity. The page presents the date before the headline. The forecast can use Today because its publication date matches the newsroom calendar."
+            },
+            {
+              "type": "p",
+              "text": "Now replay the same request before Saturday’s edition exists. Friday is the newest eligible issue. The app identifies Friday’s date and offers a fresh check. Inside the chart, resolve relative words against the original publication date. Friday’s Today becomes Friday. Friday’s Tomorrow becomes Saturday. Keep the original article intact, since rewriting every relative phrase in a quotation could change its meaning."
+            },
+            {
+              "type": "p",
+              "text": "A third route is easy to overlook. Suppose the service cannot be reached at all. Here the tablet can only describe what it knows locally. If it has a permitted saved copy, it can show the issue date and report that it could not check for updates. It has no evidence that Saturday’s edition has yet to arrive. A first-time reader with no local copy needs a clear way to retry."
+            },
+            {
+              "type": "h",
+              "text": "The race between two replies"
+            },
+            {
+              "type": "p",
+              "text": "At twelve minutes past seven the automatic check leaves the device. A moment later the reader requests another check. The second request returns Saturday’s edition first. The slower response arrives with Friday’s issue. Code that simply paints each response on arrival can turn the calendar backward."
+            },
+            {
+              "type": "p",
+              "text": "Give each latest-issue request a local sequence number. A response is eligible to update that screen only if it still belongs to the active reader, the same view and the newest request. Cancelling an earlier request can save resources. Checking eligibility still matters because cancellation can race with a completed response."
+            },
+            {
+              "type": "p",
+              "text": "A sequence number orders requests from this device. A revision number orders publications from the newsroom. You need both ideas. The newest request can hit a delayed copy of the database. For the same account and latest-issue view, compare the incoming publication identity with the one already displayed. A deliberate withdrawal needs a separate explicit rule so that an outdated client cannot keep showing withdrawn material."
+            },
+            {
+              "type": "h",
+              "text": "Respect a reader’s place"
+            },
+            {
+              "type": "p",
+              "text": "A reader is halfway through Friday’s essay when the fresh issue appears. Update the cover immediately and offer a small invitation to open Saturday. Preserve the open article and its scroll position until the reader chooses. A deliberate visit to the archive has a still stronger meaning. Its requested date must survive a background refresh."
+            },
+            {
+              "type": "p",
+              "text": "An editor then publishes a corrected Saturday forecast. The date alone is unchanged, so a date-only comparison misses the correction. Compare the revision as well. The same invitation can serve both events."
+            },
+            {
+              "type": "callout",
+              "label": "Review the design",
+              "text": "Explain why the system needs an edition date, a revision number and a request sequence. Remove each in turn and describe a distinct mistake that becomes possible."
+            },
+            {
+              "type": "h",
+              "text": "Leave an acceptance test behind"
+            },
+            {
+              "type": "p",
+              "text": "Make a fixture containing Friday, an unfinished Saturday and a corrected Saturday. Open once before delivery, once during publication and once after correction. Delay the first reply until the last one has painted. Repeat while reading an archive article. Change accounts before a pending request returns and verify that no previous reader’s issue appears."
+            },
+            {
+              "type": "p",
+              "text": "The strongest test asks what a person actually sees. Inspect the chart labels, the time of the last successful check and the identity of the article that remains open. A green server log can coexist with a page that tells a reader to carry yesterday’s umbrella."
+            }
+          ],
+          "takeaways": [
+            "Publication dates, revision identities and request sequences solve different ordering problems.",
+            "A delayed edition and an unreachable publisher deserve different messages.",
+            "A reader’s explicit archive choice should survive automatic refresh."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "The newsroom has finished half of Saturday’s sections. What should a latest-issue request return?",
+              "options": [
+                "The unfinished Saturday draft",
+                "The last complete published issue with its date",
+                "A blank Saturday issue carrying Friday’s weather"
+              ],
+              "answer": 1,
+              "explain": "A published pointer protects readers from drafts while leaving the last complete issue usable."
+            },
+            {
+              "type": "mcq",
+              "q": "What prevents a late Friday response from replacing an already displayed Saturday issue?",
+              "options": [
+                "Sorting stories by headline",
+                "Extending the request timeout",
+                "Checking request eligibility and publication identity"
+              ],
+              "answer": 2,
+              "explain": "A delayed reply can arrive after a newer one, and even a new request can read stale data."
+            },
+            {
+              "type": "mcq",
+              "q": "A correction arrives on the same publication date. What distinguishes it?",
+              "options": [
+                "The revision number",
+                "The reader’s local calendar",
+                "The number of open articles"
+              ],
+              "answer": 0,
+              "explain": "A revision identifies successive versions within an edition."
+            },
+            {
+              "type": "mcq",
+              "q": "Which statement is justified after an offline check fails?",
+              "options": [
+                "Saturday has not been published.",
+                "The app could not check whether a newer issue exists.",
+                "The newsroom has withdrawn the last edition."
+              ],
+              "answer": 1,
+              "explain": "A failed connection supplies no evidence about the newsroom’s current state."
+            },
+            {
+              "type": "mcq",
+              "q": "A reader deliberately opens Thursday’s archive. What should an automatic Saturday update do?",
+              "options": [
+                "Replace Thursday’s article immediately.",
+                "Move the reader to Friday first.",
+                "Refresh the latest cover while keeping Thursday open."
+              ],
+              "answer": 2,
+              "explain": "An explicit request for a specific issue has different semantics from a request for the latest."
+            },
+            {
+              "type": "mcq",
+              "q": "An asset upload fails before a revision becomes public. What protects the previous issue?",
+              "options": [
+                "Keeping the old pointer until required assets are ready",
+                "Updating every pointer before uploading",
+                "Reusing the old image address for an unfinished image"
+              ],
+              "answer": 0,
+              "explain": "The publication boundary should only move once readers can retrieve what it references."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Records that survive the real world",
+      "summary": "Choose stable identities and preserve people’s work across simultaneous edits, interruptions and disconnected devices.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "The contractor who disappeared",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A contractor changes its name and suddenly has no outstanding jobs.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A maintenance company changes its trading name. The scheduling screen shows a new contractor with zero assignments. A separate export is full of jobs for a company that apparently no longer exists. Matching names worked perfectly until someone changed one."
+            },
+            {
+              "type": "h",
+              "text": "Find the thing that persists"
+            },
+            {
+              "type": "p",
+              "text": "A record needs a way to say which real thing it represents. A **primary key** is the identifier a database uses to distinguish one row from every other row in a table. A job can carry the contractor’s identifier as a **foreign key**, a reference that the database can require to match an existing contractor."
+            },
+            {
+              "type": "p",
+              "text": "This gives you two independent operations. An address correction changes a property of the same contractor. Reassigning a job changes which contractor the job points to. Both actions can leave an audit record. Neither requires editing a hundred copies of a name."
+            },
+            {
+              "type": "h",
+              "text": "When two systems disagree"
+            },
+            {
+              "type": "p",
+              "text": "A supplier portal and a scheduling application may both assign contractor number 17. Those numbers only have meaning inside their own systems. A mapping table can connect the pair of source system and source identifier to one internal contractor. A human may have to resolve ambiguous matches before the mapping is trustworthy."
+            },
+            {
+              "type": "p",
+              "text": "An internal identifier also does little by itself to stop duplicate registrations. Two rows can have distinct keys and describe the same organization. If a partner guarantees one permanent registration number per contractor, enforce uniqueness within that partner’s scope. Where the guarantee fails, design a review process."
+            },
+            {
+              "type": "callout",
+              "label": "Sketch a split",
+              "text": "One contractor becomes two companies on Monday. Old jobs must keep their historical meaning. Draw the original record, the two successors and the date from which new jobs can use each successor. Which existing jobs require a real reassignment decision?"
+            }
+          ],
+          "takeaways": [
+            "Stable identifiers let names change without severing references.",
+            "An external identifier needs a clearly defined scope.",
+            "Two distinct row identifiers can still describe the same real entity."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Two suppliers both send a location numbered 22. What is a safe starting key for import?",
+              "options": [
+                "The number 22 alone",
+                "The location’s current display name",
+                "The supplier identifier together with 22"
+              ],
+              "answer": 2,
+              "explain": "Each supplier assigns numbers within its own scope. Combining the two values preserves that scope."
+            },
+            {
+              "type": "mcq",
+              "q": "A store changes its name. What should happen to existing jobs that reference its stable key?",
+              "options": [
+                "They should retain the same store reference.",
+                "Each needs a new job identifier.",
+                "They must point to a new store record."
+              ],
+              "answer": 0,
+              "explain": "A renamed store remains the same entity, so the reference can stay in place."
+            },
+            {
+              "type": "mcq",
+              "q": "Two rows have unique primary keys but describe the same vendor. What would help prevent recurrence?",
+              "options": [
+                "Make the keys longer.",
+                "Enforce a verified business uniqueness rule where one exists.",
+                "Sort vendors alphabetically."
+              ],
+              "answer": 1,
+              "explain": "A database can detect repeated business identifiers only when the relevant rule is represented."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "The impossible work order",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A repair is both cancelled and complete. How did the form let this happen?",
+          "body": [
+            {
+              "type": "p",
+              "text": "A dispatcher cancels a leaking tap repair. A technician later checks a box labelled complete. The report now counts the same visit as both a cancellation and a successful repair. Every individual checkbox contains a perfectly valid value."
+            },
+            {
+              "type": "p",
+              "text": "Three independent yes-or-no fields allow eight combinations. A small operation may recognize only four legitimate conditions. Designing the form before deciding which combinations make sense leaves the remaining possibilities open to accident."
+            },
+            {
+              "type": "h",
+              "text": "Give each change a verb"
+            },
+            {
+              "type": "p",
+              "text": "Choose the states requested, assigned, completed and cancelled for this example. A dispatcher can assign a requested job. A technician can complete an assigned job. A dispatcher can cancel either a requested or an assigned job. The last two states are final under this particular policy."
+            },
+            {
+              "type": "p",
+              "text": "Those rules form a **state machine**. A transition has a starting state, an action, a destination and sometimes a condition. If completion requires a visit record, the presence of that record is a condition. The rule must be checked where the update is accepted because a form can stay open long after its information has gone stale."
+            },
+            {
+              "type": "h",
+              "text": "Separate independent dimensions"
+            },
+            {
+              "type": "p",
+              "text": "A completed repair might remain unpaid. Payment status follows another sequence with its own rules, so keep it separate. Packing both dimensions into a label like completed-and-awaiting-invoice multiplies the number of states quickly and obscures which action changed what."
+            },
+            {
+              "type": "callout",
+              "label": "Change the policy",
+              "text": "A supervisor discovers that yesterday’s cancellation was a clerical mistake. Should reopening restore the old assignment, require a new one or create a linked replacement? Each choice has different consequences for the technician’s calendar. Pick one and record the original cancellation as part of the history."
+            },
+            {
+              "type": "p",
+              "text": "A diagram earns its keep when someone can point to a missing arrow and describe the business decision it represents."
+            }
+          ],
+          "takeaways": [
+            "A state machine defines which changes are legal from each starting state.",
+            "Conditions must be checked against current information when accepting the change.",
+            "Independent processes can have separate state models."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A technician submits a valid old form after cancellation. Where should the illegal change be stopped?",
+              "options": [
+                "Only when the form first opens",
+                "At the authority accepting the update",
+                "When the weekly report is generated"
+              ],
+              "answer": 1,
+              "explain": "Only the authority can check current state at the point of acceptance across all clients."
+            },
+            {
+              "type": "mcq",
+              "q": "Which fact is most likely an independent dimension of a repair?",
+              "options": [
+                "Whether it is currently assigned",
+                "Whether it was cancelled",
+                "Whether the invoice has been paid"
+              ],
+              "answer": 2,
+              "explain": "Payment can evolve independently of the repair’s operational state."
+            },
+            {
+              "type": "mcq",
+              "q": "Completion requires a visit record. What role does that requirement play?",
+              "options": [
+                "A condition on the completion transition",
+                "A second name for the requested state",
+                "A replacement for the job identifier"
+              ],
+              "answer": 0,
+              "explain": "The visit record determines whether the transition is allowed from an otherwise eligible state."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "The last seat on the shuttle",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Two perfectly reasonable requests can together make a promise you cannot keep.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A shuttle has one empty seat. Two coordinators load the same availability screen. Each selects a different passenger, reads one remaining seat and confirms a booking. Each screen now reports zero remaining. Two passengers are heading for one seat."
+            },
+            {
+              "type": "p",
+              "text": "Start with a sentence that must remain true after every accepted change. Confirmed reservations must never exceed capacity. This is an **invariant**. It gives you a much sharper test than asking whether the booking form works."
+            },
+            {
+              "type": "h",
+              "text": "Make one decision"
+            },
+            {
+              "type": "p",
+              "text": "A database transaction groups operations into a unit that either commits or rolls back. Use a shared departure record with a remaining-seat count. In one transaction, reduce the count by one only if it is still positive. Require that exactly one record changed before inserting a reservation. If the insert fails, roll back the decrement."
+            },
+            {
+              "type": "p",
+              "text": "The database must serialize competing changes to that departure record and evaluate the condition against the current value, or reject one conflicting transaction for a retry. Under those rules the losing request can discover that it has no seat. Have every booking path use the same mechanism."
+            },
+            {
+              "type": "h",
+              "text": "A subtle trap"
+            },
+            {
+              "type": "p",
+              "text": "Simply putting the two original reads and writes into transactions may still permit both coordinators to act on obsolete information. **Isolation** describes how concurrent transactions interact. Different databases and settings provide different guarantees. Check the behavior your design actually depends on."
+            },
+            {
+              "type": "callout",
+              "label": "Test the race",
+              "text": "Arrange for two test clients to see the final seat before either confirms. Release them together. After both finish, inspect the reservations as well as the counter. A correct counter alone could conceal a second reservation."
+            },
+            {
+              "type": "p",
+              "text": "Now imagine cancellation. Restoring capacity twice for one cancellation creates a phantom seat. Require the reservation to change from confirmed to cancelled exactly once before increasing capacity in the same transaction."
+            }
+          ],
+          "takeaways": [
+            "An invariant describes a condition every accepted update must preserve.",
+            "Atomic changes and isolation against competing operations address different failure modes.",
+            "All operations that change capacity must respect the same rule."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "The seat decrement succeeds but reservation creation fails. What preserves capacity?",
+              "options": [
+                "Roll back both operations together.",
+                "Retry only the decrement.",
+                "Publish the new count and log the error."
+              ],
+              "answer": 0,
+              "explain": "A failed reservation should leave capacity unchanged. Grouping both operations lets the database undo the decrement."
+            },
+            {
+              "type": "mcq",
+              "q": "Both clients show zero seats left. What else must the test inspect?",
+              "options": [
+                "The order of the passengers’ names",
+                "The number of confirmed reservations against capacity",
+                "The colour of the confirmation banner"
+              ],
+              "answer": 1,
+              "explain": "Two clients can each write a plausible counter while creating too many reservations."
+            },
+            {
+              "type": "mcq",
+              "q": "Which cancellation rule prevents a duplicate request from releasing another seat?",
+              "options": [
+                "Count every cancellation message.",
+                "Refresh the dashboard first.",
+                "Increase capacity only when an active reservation actually becomes cancelled."
+              ],
+              "answer": 2,
+              "explain": "A repeated request then finds no eligible transition and releases no additional capacity."
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "The edit you never saw",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "An office correction disappears when a tablet reconnects. Give the second writer a chance to notice.",
+          "body": [
+            {
+              "type": "p",
+              "text": "At nine a coordinator opens work order 82. Its instructions say to use the side entrance. At ten the office changes them to the loading dock. At eleven the coordinator adds a note about parking and submits the entire form. The side entrance quietly returns."
+            },
+            {
+              "type": "p",
+              "text": "The coordinator never intended to change the entrance. The server received a complete record and treated every field as an instruction. That distinction between what somebody saw and what they changed is the heart of the problem."
+            },
+            {
+              "type": "h",
+              "text": "Carry the version home"
+            },
+            {
+              "type": "p",
+              "text": "When the coordinator reads the order, return revision 14 alongside it. The office correction creates revision 15. The coordinator sends a request to apply a particular change only if the current revision is still 14. The server checks that condition and updates the record together. With revision 15 already present, the request fails safely."
+            },
+            {
+              "type": "p",
+              "text": "This is **optimistic concurrency control**. Readers can work independently. A conflict is discovered when a writer tries to commit against an assumption that has expired. Keep the person’s draft available while fetching the newer version."
+            },
+            {
+              "type": "h",
+              "text": "Merge with care"
+            },
+            {
+              "type": "p",
+              "text": "A patch containing only the parking note avoids replacing the entrance. It might even be safe to apply automatically if the note is independent. Yet a parking note that says leave the van by the side entrance clearly depends on the entrance correction. Fields can be different while their meanings are entangled."
+            },
+            {
+              "type": "callout",
+              "label": "Try three columns",
+              "text": "Write the original instructions, the latest server instructions and the coordinator’s draft side by side. Highlight what each writer changed. Which differences can a program safely combine, and which need the coordinator’s judgment?"
+            },
+            {
+              "type": "p",
+              "text": "A device timestamp alone cannot answer this question. Even a perfectly accurate clock records when somebody pressed Save. It tells you little about what they knew at that moment."
+            }
+          ],
+          "takeaways": [
+            "A conditional write makes the version a writer saw part of the update.",
+            "A patch records intent more precisely than resending a whole form.",
+            "Different fields can carry dependent meanings."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did the old entrance return?",
+              "options": [
+                "The office used the wrong identifier.",
+                "The server stored too many revisions.",
+                "The later submission replaced fields the writer had never edited."
+              ],
+              "answer": 2,
+              "explain": "A stale full record can overwrite a valid intervening correction."
+            },
+            {
+              "type": "mcq",
+              "q": "A writer submits revision 14 against revision 15. What protects the draft?",
+              "options": [
+                "Keep the proposed edit and present the newer record for comparison.",
+                "Refresh the page and discard all fields.",
+                "Increment the revision locally until accepted."
+              ],
+              "answer": 0,
+              "explain": "A rejected condition protects the shared record. The client still needs a separate plan for the unsaved draft."
+            },
+            {
+              "type": "mcq",
+              "q": "When is an automatic field-level merge most defensible?",
+              "options": [
+                "When one device has a faster clock",
+                "When the underlying changes are independent under the business rules",
+                "When both devices have identical screen sizes"
+              ],
+              "answer": 1,
+              "explain": "Independence is a property of meaning and constraints. Separate field names alone do not establish it."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "The shift below street level",
+          "kind": "deep",
+          "minutes": 16,
+          "hook": "Two crews spend a shift without reception. Design the reunion of their records.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A maintenance company sends two crews into a basement with no reliable signal. At the start of the shift each crew downloads the same list of inspections. The office can reassign work throughout the day. Technicians need to record observations immediately, and a supervisor needs to know which inspections are officially complete."
+            },
+            {
+              "type": "p",
+              "text": "At nine the first technician reports a jammed door on job 42. At ten the office cancels the job because the building manager has opened a replacement request. At eleven the second crew records a successful inspection against the original job. At noon both tablets reconnect."
+            },
+            {
+              "type": "p",
+              "text": "Before designing a sync engine, decide what you would tell the supervisor. Throwing away either observation would lose useful evidence. Treating the second observation as permission to reverse the cancellation would hand an offline device authority it never had."
+            },
+            {
+              "type": "h",
+              "text": "Divide the facts by who can create them"
+            },
+            {
+              "type": "p",
+              "text": "An observation says that a particular technician reported something at a particular time. A job decision says that the organization accepts a change to the job’s official status. An observation can remain valuable even when the related decision is refused."
+            },
+            {
+              "type": "p",
+              "text": "Store observations separately, each with an identifier created on the recording device. Retain its job reference, author, device-reported observation time and text. The server can add a receipt time when it accepts the observation. Keep both times because the device clock may be wrong and a long offline interval is expected."
+            },
+            {
+              "type": "p",
+              "text": "Represent completion as a request linked to the observations that support it. Include the job revision the crew saw. The central service can accept completion only from a valid current state, with the required evidence and an acceptable assignment. That policy gives the crew a way to finish recording work without promising the supervisor an unsupported result."
+            },
+            {
+              "type": "callout",
+              "label": "First design decision",
+              "text": "Which actions may be final offline? In this example a technician can finish composing an observation locally. Only the shared authority can finalize a contested change to the official job."
+            },
+            {
+              "type": "h",
+              "text": "Give the tablet a recovery plan"
+            },
+            {
+              "type": "p",
+              "text": "A technician taps Save. Store the observation and an entry describing the pending upload in the same local transaction. If the device stops halfway through, either both records survive or neither does. The visual acknowledgement follows that transaction. An application that keeps the upload list only in memory may preserve a beautiful collection of notes that nobody ever sends."
+            },
+            {
+              "type": "p",
+              "text": "The upload entry has a stable operation identifier, a payload and a local state. Pending means the tablet owes the server a request. Acknowledged means the server has returned a durable result for that operation. Needs review means a person must resolve a disagreement. Include a way to recover an interrupted sending state after an app restart."
+            },
+            {
+              "type": "p",
+              "text": "Consider a crash after the server stores the observation but before the tablet records the acknowledgement. On restart the tablet submits the same operation identifier. The service recognizes the earlier result, checks that the request means the same thing and returns that result again. One recorded observation survives two network trips."
+            },
+            {
+              "type": "h",
+              "text": "Work the difficult case by hand"
+            },
+            {
+              "type": "p",
+              "text": "Suppose both tablets started with job revision 7. Cancellation moved the central job to revision 8. The first tablet uploads its jammed-door observation. The server accepts it as historical evidence on the cancelled job and returns a receipt."
+            },
+            {
+              "type": "p",
+              "text": "The second tablet uploads the successful observation. The server accepts that evidence too. Its completion request still refers to revision 7. The authority compares the expected revision with revision 8, sees the cancellation and returns a specific conflict. The tablet keeps the observation visible and marks the completion request for review."
+            },
+            {
+              "type": "p",
+              "text": "A supervisor now has two observations, one cancellation and a link to the replacement. They may decide that the successful inspection belongs with the replacement. Preserve the original record and add an explicit link recording the supervisor’s decision. Quietly relabelling the observation would destroy the ability to explain what the crew originally saw."
+            },
+            {
+              "type": "callout",
+              "label": "Order the messages",
+              "text": "What if completion arrives before its supporting observation? A service can report that the prerequisite is missing and allow another attempt once the observation is acknowledged. A missing prerequisite needs a different response from a final cancellation."
+            },
+            {
+              "type": "h",
+              "text": "Bring changes back down"
+            },
+            {
+              "type": "p",
+              "text": "Uploading the tablet’s edits is only half the journey. A tablet reconnecting after lunch must learn about cancellations, corrections and new assignments. One option is a server-maintained sequence of committed changes. A device retains a cursor indicating how far through that sequence it has applied changes."
+            },
+            {
+              "type": "p",
+              "text": "Fetch a page after the cursor. Apply it locally and advance the cursor together. A crash before the local transaction commits will lead to a repeated page, so make each change safe to apply again. If the device advanced the cursor first, a crash could leave it permanently unaware of a cancellation."
+            },
+            {
+              "type": "p",
+              "text": "The sequence has to reflect a safe committed order. An identifier allocated before a transaction commits can be misleading. One slow transaction might obtain number 40 and commit after number 41. A consumer that advances to 41 before 40 becomes visible may skip the late change. Choose a change feed with a documented safe cursor or a protocol that closes that gap."
+            },
+            {
+              "type": "h",
+              "text": "Remember absences"
+            },
+            {
+              "type": "p",
+              "text": "If a job disappears physically from a table, a tablet asking for changed rows might never learn that it went away. A deletion marker, often called a **tombstone**, lets the client learn that an item was removed. Retain enough history for the supported offline interval. For devices returning after that interval, provide a fresh snapshot and reconcile pending work separately."
+            },
+            {
+              "type": "h",
+              "text": "Test an actual journey"
+            },
+            {
+              "type": "p",
+              "text": "Start with two clean test tablets. Download a shift, remove connectivity and record overlapping work. Cancel one job centrally. Restart one tablet before upload and the other after server acceptance but before local acknowledgement. Return the changes in reversed order. Repeat the last page of the change feed."
+            },
+            {
+              "type": "p",
+              "text": "Ask the supervisor to account for each observation. There should be two distinct reports, an intact cancellation and a visible decision awaiting review. Every tablet should agree about the official state after synchronization. Each person should still be able to explain which work they performed."
+            },
+            {
+              "type": "p",
+              "text": "The central design question was which facts could coexist. Once you answered it, the storage and transport mechanisms had specific promises to keep."
+            }
+          ],
+          "takeaways": [
+            "Evidence can remain valid even when a proposed state change is rejected.",
+            "Save local work and its pending upload together.",
+            "A device must apply a batch of changes before it claims to have processed that batch.",
+            "A returning device needs a recovery path when its change history has expired."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why keep an inspection observation separate from a completion request?",
+              "options": [
+                "The report may remain useful after a cancellation prevents completion.",
+                "It guarantees the technician’s clock is accurate.",
+                "It removes the need to identify the job."
+              ],
+              "answer": 0,
+              "explain": "The report captures evidence, while completion expresses an organizational decision subject to current rules."
+            },
+            {
+              "type": "mcq",
+              "q": "The connection fails after the server stores a note. How should the tablet submit it again?",
+              "options": [
+                "Generate a new operation identifier.",
+                "Reuse the existing operation identifier and unchanged request.",
+                "Delete the note and ask the crew to retype it."
+              ],
+              "answer": 1,
+              "explain": "The receiving service can recognize the same operation and return its prior result."
+            },
+            {
+              "type": "mcq",
+              "q": "What can go wrong if a tablet advances its cursor before storing the page?",
+              "options": [
+                "It will necessarily upload every note twice.",
+                "Every device must wait for the tablet.",
+                "A crash may make it skip changes permanently."
+              ],
+              "answer": 2,
+              "explain": "The cursor would claim that an unapplied batch had already been processed."
+            },
+            {
+              "type": "mcq",
+              "q": "Why can a number allocated before commit be an unsafe cursor?",
+              "options": [
+                "A lower number can become visible after a higher one.",
+                "Numbers cannot identify individual transactions.",
+                "Clients cannot store numeric values persistently."
+              ],
+              "answer": 0,
+              "explain": "A reader advancing past a missing lower number may never return to it."
+            },
+            {
+              "type": "mcq",
+              "q": "A device returns after the deletion history has expired. What is the safest recovery here?",
+              "options": [
+                "Assume its local jobs still exist.",
+                "Rebuild from a fresh snapshot while preserving pending local work for reconciliation.",
+                "Discard every local record before checking for drafts."
+              ],
+              "answer": 1,
+              "explain": "An incremental feed can no longer account for all changes. Pending human work remains valuable."
+            },
+            {
+              "type": "mcq",
+              "q": "A completion request arrives before its required observation. What distinguishes this from a cancelled job?",
+              "options": [
+                "The request always has a newer revision.",
+                "The timestamp determines which one wins.",
+                "The missing evidence might arrive later and make the request eligible."
+              ],
+              "answer": 2,
+              "explain": "A temporary dependency gap can resolve through synchronization. Cancellation requires a separate business decision."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "When applications have to agree",
+      "summary": "Design interfaces that can survive retries, delayed messages and a partner changing its software.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "The meaning of an empty field",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A scheduling update accidentally erases half a directory.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A regional scheduler starts sending staff updates to a directory. Everything works until the first shift transfer. The scheduler sends the person’s new site and leaves out their phone number. The directory treats the missing number as an instruction to erase it."
+            },
+            {
+              "type": "p",
+              "text": "Both teams agreed to exchange a record. They disagreed about what a record means. One sent only changed fields. The other expected a complete replacement."
+            },
+            {
+              "type": "h",
+              "text": "Make absence explicit"
+            },
+            {
+              "type": "p",
+              "text": "An **application programming interface**, or API, defines how programs ask each other to do things. A useful contract covers both the structure of the request and the effect the receiver promises. For a partial update, you might agree that an omitted field stays unchanged, an explicit null clears a value where allowed, and a supplied string replaces the previous value."
+            },
+            {
+              "type": "p",
+              "text": "An empty string deserves its own decision. A directory might reject a blank phone number and require a deliberate clear operation. These meanings are conventions for this particular interface. Another interface can choose different ones."
+            },
+            {
+              "type": "h",
+              "text": "Test both sides"
+            },
+            {
+              "type": "p",
+              "text": "Create a fictional employee with a phone number. Send a site-only change and read the employee back. Check the new site and the unchanged number. Then send a deliberate clear and verify the number is absent. A test that merely checks a successful response would have missed the original error."
+            },
+            {
+              "type": "callout",
+              "label": "A contract in miniature",
+              "text": "Add the field “effective date.” Does a transfer apply immediately, at midnight in the receiving location, or at the start of a shift? A format such as year, month and day settles none of those questions."
+            },
+            {
+              "type": "p",
+              "text": "Keep a few examples like these alongside the interface. Run them whenever either party changes its program. The most useful examples exercise cases where two reasonable people could have inferred different meanings from the same message."
+            }
+          ],
+          "takeaways": [
+            "An API contract covers effects as well as field shapes.",
+            "Omitted, empty and explicitly cleared values can have distinct meanings.",
+            "A contract test should verify the resulting state."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A sender omits a phone number because it has not changed. What must the receiver know?",
+              "options": [
+                "The sender’s programming language",
+                "Whether the request updates selected fields or replaces the record",
+                "The total number of employees"
+              ],
+              "answer": 1,
+              "explain": "The same missing field can mean preserve or clear under different contracts."
+            },
+            {
+              "type": "mcq",
+              "q": "Which test would catch the accidental deletion?",
+              "options": [
+                "Check only that the transfer returned success.",
+                "Verify the request was well formed.",
+                "Read the changed site and unchanged phone number back."
+              ],
+              "answer": 2,
+              "explain": "The defect concerns a side effect on an unrelated field. Only checking the intended change would miss it."
+            },
+            {
+              "type": "mcq",
+              "q": "Both teams agree to send a calendar date. What still needs agreement?",
+              "options": [
+                "The business event and time zone that make the change effective",
+                "The font used to display the date",
+                "The order in which spreadsheet columns appear"
+              ],
+              "answer": 0,
+              "explain": "A calendar representation cannot determine which local boundary activates the transfer."
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "The van that came twice",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A single request for a pickup brings two drivers to the same door.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A dispatcher books a van. The booking service creates the reservation, but a network interruption swallows the reply. The dispatcher tries again. The service creates a second reservation. Both drivers arrive at noon and both have valid confirmation numbers."
+            },
+            {
+              "type": "p",
+              "text": "What would let the booking service distinguish a retry from a customer genuinely ordering a second van for the same address?"
+            },
+            {
+              "type": "h",
+              "text": "Identify the intention"
+            },
+            {
+              "type": "p",
+              "text": "Assign an identifier when the dispatcher first decides to request a van. Keep it with the request across interruptions. A retry carries the original identifier. A second deliberate booking gets a fresh one even if its contents are identical."
+            },
+            {
+              "type": "p",
+              "text": "A service can make the operation **idempotent** so that repeating the request has the same intended effect as performing it once. Within the relevant customer and operation scope, record the key, a representation of the request and the result. For a local booking, commit the reservation and its deduplication record together. A uniqueness constraint can arbitrate simultaneous attempts."
+            },
+            {
+              "type": "h",
+              "text": "Guard the edge cases"
+            },
+            {
+              "type": "p",
+              "text": "If the same key arrives with a different destination, report a conflict. Returning the old confirmation would falsely suggest that the new destination had been accepted. If the first attempt is still processing, a second caller may need to wait or check status."
+            },
+            {
+              "type": "p",
+              "text": "Records kept for one day cannot protect a retry submitted after a week. Match retention to the retry window, or provide a durable way to look up the business operation before retrying."
+            },
+            {
+              "type": "callout",
+              "label": "Test the boundary",
+              "text": "The booking service also sends a message to a separate driver network. A local transaction cannot force that network to honour the same key. Ask how the network recognizes repeated requests or lets you reconcile an uncertain result."
+            },
+            {
+              "type": "p",
+              "text": "The useful unit of uniqueness is a person’s decision. Two identical messages can mean two real bookings, and two different transport attempts can describe one decision."
+            }
+          ],
+          "takeaways": [
+            "A retry should retain the identity of the original intent.",
+            "The receiver must enforce the promised effect under concurrent requests.",
+            "A deduplication guarantee has a scope and a lifetime."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A dispatcher legitimately wants two identical vans. What distinguishes the bookings?",
+              "options": [
+                "A different operation key for each intentional order",
+                "A longer pause between identical messages",
+                "A different destination for the second driver"
+              ],
+              "answer": 0,
+              "explain": "Independent intentions need distinct identities even when their payloads match."
+            },
+            {
+              "type": "mcq",
+              "q": "The same key arrives with changed quantities. What should this contract do?",
+              "options": [
+                "Silently reuse the old result.",
+                "Report that the request conflicts with the existing key.",
+                "Always create another booking."
+              ],
+              "answer": 1,
+              "explain": "The new quantity changes the meaning of the operation. Both silent reuse and duplicate creation misrepresent that intent."
+            },
+            {
+              "type": "mcq",
+              "q": "A service forgets keys after a day. What should happen before replaying a week-old uncertain booking?",
+              "options": [
+                "Assume the original attempt failed.",
+                "Assume the booking is still in memory.",
+                "Reconcile against a lasting booking record or the partner’s status service."
+              ],
+              "answer": 2,
+              "explain": "A forgotten key no longer provides reliable duplicate protection."
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "Why the queue keeps growing",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Uploads are accepted instantly. The reports are getting later by the minute.",
+          "body": [
+            {
+              "type": "p",
+              "text": "An events team uploads photographs at the end of each performance. The website accepts files in seconds and promises a contact sheet shortly. At the busiest show the last photographer waits an hour. The upload dashboard is entirely green."
+            },
+            {
+              "type": "p",
+              "text": "A **queue** holds work until a worker can perform it. It lets the upload service finish its immediate job while another program creates thumbnails. This shifts waiting to a place where a person can get on with other things. It also creates a second clock worth watching."
+            },
+            {
+              "type": "h",
+              "text": "Do the arithmetic"
+            },
+            {
+              "type": "p",
+              "text": "Suppose 30 jobs arrive each minute for ten minutes. Together the workers finish 20 each minute. Starting empty and assuming steady rates, the queue accumulates ten jobs a minute, ending with 100 pending. Once arrivals slow to 15 a minute, five slots each minute are available to clear the backlog. Recovery takes another 20 minutes."
+            },
+            {
+              "type": "p",
+              "text": "If arrivals instead settle at 20 a minute, the backlog persists. A team measuring only whether new demand fits current capacity might never notice how long earlier work has been waiting."
+            },
+            {
+              "type": "h",
+              "text": "Count the right things"
+            },
+            {
+              "type": "p",
+              "text": "Queue length is useful when jobs are similar. A single feature-length video may consume more time than hundreds of photographs. Track the age of the oldest eligible job, completion rates and an estimate of the work remaining. Separate jobs waiting intentionally for a scheduled time from jobs that should already be running."
+            },
+            {
+              "type": "callout",
+              "label": "Change one assumption",
+              "text": "A supplier limits thumbnail creation to 20 jobs a minute for the whole account. Predict what happens if you double the number of workers. More attempts can increase contention without changing the supplier’s ceiling."
+            },
+            {
+              "type": "p",
+              "text": "When capacity is limited, control admission, reduce unnecessary work or offer a slower delivery promise. The right choice depends on which consequence the customer can tolerate."
+            }
+          ],
+          "takeaways": [
+            "A queue absorbs bursts while work waits for capacity.",
+            "A backlog shrinks only when effective completion capacity exceeds incoming work.",
+            "Age and workload can reveal delays that a simple count hides."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A queue holds 60 jobs. Workers complete 18 per minute while 12 arrive. How long to drain at steady rates?",
+              "options": [
+                "About three minutes",
+                "Five minutes",
+                "Ten minutes"
+              ],
+              "answer": 2,
+              "explain": "Each minute frees six places for the backlog, so 60 divided by six gives ten minutes."
+            },
+            {
+              "type": "mcq",
+              "q": "Uploads are fast but reports are late. Which measure most directly tests the hidden wait?",
+              "options": [
+                "Age of the oldest eligible queued report",
+                "Average upload file name length",
+                "Time taken to draw the upload form"
+              ],
+              "answer": 0,
+              "explain": "A report can spend most of its lifetime waiting after the upload succeeds."
+            },
+            {
+              "type": "mcq",
+              "q": "Why might more workers fail to improve throughput?",
+              "options": [
+                "Every queue loses jobs when workers join.",
+                "All workers share a fixed downstream limit.",
+                "A worker always handles only one job per hour."
+              ],
+              "answer": 1,
+              "explain": "The shared limit caps effective throughput even when local capacity grows."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "The gap between two saves",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A transfer is approved in one application and never appears in the other.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A supervisor approves a transfer. The application saves the new assignment and then sends an update to the directory. In the fraction of a second between those operations the process stops. The assignment survives. The directory receives nothing."
+            },
+            {
+              "type": "p",
+              "text": "Reversing the order seems tempting. Send the message first, then save the assignment. Now imagine the directory accepts the message and the assignment fails. You have built the mirror image of the problem."
+            },
+            {
+              "type": "h",
+              "text": "Store the obligation"
+            },
+            {
+              "type": "p",
+              "text": "When an application owns a transactional database, it can store the approved assignment and a second record describing the message it owes the directory. Commit them together. A separate worker reads pending records, sends each update and records the outcome. This arrangement is called a **transactional outbox**."
+            },
+            {
+              "type": "p",
+              "text": "The worker can stop at any point. Before sending, the pending record remains. After sending but before recording success, it may send the message again. Give the message a stable identifier and arrange for the receiver to recognize duplicates. The outbox solves a local missing-message problem. Its delivery behavior still permits repeats."
+            },
+            {
+              "type": "h",
+              "text": "Think beyond duplicates"
+            },
+            {
+              "type": "p",
+              "text": "Suppose two transfers happen quickly. The second message reaches the directory first. Deduplication accepts both because they represent distinct changes. A later arrival can still undo newer information."
+            },
+            {
+              "type": "p",
+              "text": "If each event contains a complete assignment snapshot and a strictly increasing revision for that employee, the directory can keep the highest revision. A stream of incremental adjustments is different. Skipping a missed adjustment can lose part of the result. You may need ordered processing or a fresh snapshot."
+            },
+            {
+              "type": "callout",
+              "label": "Operational check",
+              "text": "List every pending message older than your agreement with the directory. A durable obligation only becomes useful when someone can see a stuck delivery and knows how to resolve it."
+            }
+          ],
+          "takeaways": [
+            "An outbox commits a business change and its delivery obligation together.",
+            "A sending worker may repeat a message after a crash.",
+            "Duplicate detection and ordering protect against different errors."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why send from an outbox?",
+              "options": [
+                "To guarantee every partner is always online",
+                "To preserve the obligation to deliver when a local change commits",
+                "To make all events arrive in order"
+              ],
+              "answer": 1,
+              "explain": "A committed outbox row survives a process failure between local persistence and external delivery."
+            },
+            {
+              "type": "mcq",
+              "q": "A worker crashes after the partner accepts its message. What must the receiver anticipate?",
+              "options": [
+                "The same message can arrive again.",
+                "The local assignment will automatically roll back.",
+                "The next message must be a cancellation."
+              ],
+              "answer": 0,
+              "explain": "The worker may have no durable proof of the acceptance and can repeat the attempt."
+            },
+            {
+              "type": "mcq",
+              "q": "When can an older update safely be skipped here?",
+              "options": [
+                "When every event adds a separate quantity",
+                "When the older message has a shorter payload",
+                "When a newer authoritative snapshot fully supersedes it"
+              ],
+              "answer": 2,
+              "explain": "A full snapshot carries the resulting state. A later increment may still depend on earlier increments."
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "The handoff at midnight",
+          "kind": "deep",
+          "minutes": 16,
+          "hook": "Link a roster, a work board and a partner portal without promising an impossible instant of agreement.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine a chain of small theatres. A regional office approves tomorrow’s assignments each evening. A local work board shows each crew its venue. A partner portal prepares a printed roster for a courier. One change should reach both destinations. An earlier incident left the board correct and sent a courier to a closed theatre."
+            },
+            {
+              "type": "p",
+              "text": "You have one week to design a pilot. The office wants a green tick beside each transfer. The partner can accept a submission, return a tracking number and finish processing later. Sometimes the portal receives a message and loses the reply. The courier prints the list at a fixed local cutoff."
+            },
+            {
+              "type": "h",
+              "text": "Choose what the tick means"
+            },
+            {
+              "type": "p",
+              "text": "Start with the courier. A successful message at one minute past the cutoff cannot repair the sheet already in a driver’s hand. Separate approval, work board application, partner acceptance and inclusion in the printed roster. These are four different claims and may require four different pieces of evidence."
+            },
+            {
+              "type": "p",
+              "text": "For a manageable pilot, suppose the partner exposes the final roster through a read interface but offers no proof that the courier picked up the sheet. Your strongest automated claim can be that the expected assignment appeared in the specified roster version. Delivery to a driver remains a human handoff."
+            },
+            {
+              "type": "callout",
+              "label": "Draw the boundary",
+              "text": "Write a status message the office can trust while the work board is current and the partner is still processing. Keep the two destinations visible. A single aggregate colour can hide which team needs to act."
+            },
+            {
+              "type": "h",
+              "text": "Define the unit of change"
+            },
+            {
+              "type": "p",
+              "text": "An employee may work a morning shift at one theatre and an evening shift at another. An employee identifier alone would cause the second assignment to overwrite the first. Give each shift assignment a stable identifier that survives a change of venue. Record the employee, the shift interval, the venue and a revision specific to that assignment."
+            },
+            {
+              "type": "p",
+              "text": "The partner assigns its own venue identifiers. Keep an explicit mapping from internal venue to partner venue and record the mapping version used when preparing a submission. If the mapping is missing, place the transfer in review. Guessing by similar theatre names would make the wrong result look authoritative."
+            },
+            {
+              "type": "p",
+              "text": "Agree on the meaning of cancellation, replacement and an empty field. Include examples where the employee has two shifts, a venue changes name and a cancellation arrives after a prior publication. Write expected outcomes that the partner can verify independently."
+            },
+            {
+              "type": "h",
+              "text": "Make approval durable"
+            },
+            {
+              "type": "p",
+              "text": "Inside one database transaction, store the approved revision and its two pending delivery records. Each destination gets a separate record because success at one says nothing about the other. Each record carries the assignment identity, revision, destination and a stable operation key. The message should be recoverable exactly as intended even if someone edits the assignment again."
+            },
+            {
+              "type": "p",
+              "text": "Consider an approval that changes the venue from East Theatre to West Theatre at revision 12. A second approval changes it to North Theatre at revision 13. If the worker constructs the revision 12 message by reading only the current assignment, it may accidentally send North under the identity of the East-to-West change. Store the immutable snapshot or a reference to that exact revision."
+            },
+            {
+              "type": "h",
+              "text": "Decide how each receiver handles trouble"
+            },
+            {
+              "type": "p",
+              "text": "The work board is under your control. It accepts full assignment snapshots, compares the revision for that assignment and records the accepted operation atomically with its change. A duplicate receives the existing result. An older revision cannot replace a newer one. Keep cancellation markers long enough to prevent a delayed assignment from restoring a cancelled shift."
+            },
+            {
+              "type": "p",
+              "text": "The partner has different capabilities. Suppose it can look up a submission by your operation key and rejects duplicate submissions under that key for the supported retry interval. On a timeout, check its status. If the partner confirms completion, store that outcome. If it reports processing, wait. If its lookup can lag, an initial missing result does not prove that the original request failed."
+            },
+            {
+              "type": "p",
+              "text": "Now change the assumption. The partner has neither duplicate protection nor reliable lookup. In an uncertain case, repeated attempts can create multiple courier requests. Surface the ambiguity to an operator with the relevant identifiers and the time remaining before cutoff. No amount of local bookkeeping gives the partner a capability it lacks."
+            },
+            {
+              "type": "callout",
+              "label": "Pressure test",
+              "text": "A second revision arrives while the first is uncertain. If the partner cannot compare revisions, sending both in parallel could leave the earlier venue on the final sheet. Decide whether to serialize deliveries for this assignment, escalate or explicitly supersede the old submission through a supported partner operation."
+            },
+            {
+              "type": "h",
+              "text": "Budget for a hard deadline"
+            },
+            {
+              "type": "p",
+              "text": "In this fictional pilot 120 changes await submission. The partner can accept ten each minute. Even with no failures, submission takes at least twelve minutes at that rate. If ten additional changes arrive every minute, there is no spare capacity to reduce the backlog."
+            },
+            {
+              "type": "p",
+              "text": "Calculate the time to the venue’s cutoff using its own calendar. Reserve time for processing and reconciliation after submission. Where the partner supports replacing an unpublished snapshot, you may combine superseded revisions for the same assignment. Keep the approval history. Combining is unsafe when each intermediate event carries an independent obligation."
+            },
+            {
+              "type": "h",
+              "text": "Reconcile the result"
+            },
+            {
+              "type": "p",
+              "text": "Read back the partner’s final roster. Compare the expected set of assignment identifiers and their current venue and time against the observed set. Count missing entries, unexpected entries and entries present with different details. Equal totals alone would allow one missing assignment to hide behind one unwanted assignment."
+            },
+            {
+              "type": "p",
+              "text": "Record which roster version you checked and when. A late correction after printing needs an explicit follow-up with the courier. The software can place that task in a visible queue and name the person responsible. It cannot infer that someone has acted."
+            },
+            {
+              "type": "h",
+              "text": "Run the pilot with a difficult example"
+            },
+            {
+              "type": "p",
+              "text": "Choose one venue and a small group of fictional assignments. Approve two changes to the same assignment. Stop a delivery worker just after the partner accepts a request. Deliver an older board update after the newer one. Remove one venue mapping. Let the partner’s status lookup lag behind acceptance."
+            },
+            {
+              "type": "p",
+              "text": "At the end, ask an operator to account for every outstanding discrepancy without reading raw logs. Can they tell a missing mapping from an uncertain submission? Can they see which venue faces the earliest cutoff? Can they distinguish corrected data from a corrected sheet in someone’s hand?"
+            },
+            {
+              "type": "p",
+              "text": "When those answers are visible, you have a defensible operational design. The green tick can finally carry a precise meaning."
+            }
+          ],
+          "takeaways": [
+            "A multi-destination workflow needs separate evidence for each promised outcome.",
+            "An immutable revision prevents later edits from changing the meaning of an earlier message.",
+            "An uncertain external action requires a recovery strategy suited to the receiver.",
+            "Reconciliation compares identities and values as well as totals."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why is the employee identifier alone insufficient here?",
+              "options": [
+                "A person’s name can change.",
+                "A person can hold two distinct shifts on the same day.",
+                "The partner always uses a different time zone."
+              ],
+              "answer": 1,
+              "explain": "Each assignment needs its own identity so a separate shift can coexist."
+            },
+            {
+              "type": "mcq",
+              "q": "A worker is sending revision 12 after revision 13 exists. What should it read if revision 12 still requires delivery?",
+              "options": [
+                "The immutable revision 12 snapshot",
+                "Whatever is currently on the screen",
+                "The most recent venue in alphabetical order"
+              ],
+              "answer": 0,
+              "explain": "The operation identity and its payload must describe the same decision."
+            },
+            {
+              "type": "mcq",
+              "q": "A partner has no duplicate protection or reliable lookup. Its reply disappears. What is a defensible response?",
+              "options": [
+                "Immediately submit until one reply arrives.",
+                "Treat every timeout as a definitive rejection.",
+                "Flag the uncertainty for reconciliation before creating another external action."
+              ],
+              "answer": 2,
+              "explain": "An accepted request with a lost response is indistinguishable locally from an undelivered request."
+            },
+            {
+              "type": "mcq",
+              "q": "Ten changes arrive each minute and the partner handles ten. What happens to an existing backlog under steady conditions?",
+              "options": [
+                "It clears after one minute.",
+                "It persists because there is no spare capacity.",
+                "It doubles every minute."
+              ],
+              "answer": 1,
+              "explain": "All available throughput is needed for incoming work."
+            },
+            {
+              "type": "mcq",
+              "q": "Expected and actual rosters both list 40 entries. What should you check next?",
+              "options": [
+                "Compare assignment identities, venues and times.",
+                "Accept the matching counts as complete evidence.",
+                "Sort each by the length of the theatre name."
+              ],
+              "answer": 0,
+              "explain": "One unexpected entry can conceal a missing entry, and an existing entry can name the wrong venue."
+            },
+            {
+              "type": "mcq",
+              "q": "The partner confirms processing after the courier printed the sheet. What remains unresolved?",
+              "options": [
+                "Whether the office can approve assignments",
+                "Whether the partner accepted the message",
+                "Whether the courier received the actual correction"
+              ],
+              "answer": 2,
+              "explain": "A changed electronic record does not update a printed copy already in use."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Operating what you build",
+      "summary": "Trace a slow request, locate a capacity limit, roll out a change and defend a recovery plan.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "The slowest guest at breakfast",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Three quick services can make one surprisingly slow screen.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A briefing page needs a headline, a weather forecast and a list of tasks. In a simplified trace they take 300, 450 and 200 milliseconds respectively. The screen takes another 100 milliseconds to render. A designer wants the first useful view in less than half a second. Where would you start?"
+            },
+            {
+              "type": "h",
+              "text": "Find the path that controls the finish"
+            },
+            {
+              "type": "p",
+              "text": "If the browser asks for each item only after the previous one arrives, the work takes 1,050 milliseconds including rendering. If all three requests are independent, start them together. Under the same timing assumptions the last response arrives at 450 milliseconds. Rendering brings the total to 550."
+            },
+            {
+              "type": "p",
+              "text": "The **critical path** is the longest chain of dependent work that determines completion. On the parallel page the forecast controls the finish. Making the task list twice as fast changes nothing about the time to the complete screen."
+            },
+            {
+              "type": "h",
+              "text": "Ask what useful means"
+            },
+            {
+              "type": "p",
+              "text": "Suppose the reader’s first action is almost always opening the checklist. Let it render independently. If its own rendering takes 100 milliseconds, it can be usable after 300 milliseconds even though the weather arrives later. Reserve enough space for late content so a button does not slide under the reader’s finger."
+            },
+            {
+              "type": "callout",
+              "label": "Change the dependency",
+              "text": "If the forecast needs a location that arrives with the task list, the two calls now form a chain. Add their durations before comparing them with the independent headline request."
+            },
+            {
+              "type": "p",
+              "text": "Parallel calls also compete for resources. A shared connection pool can make them slower than the isolated timings suggest. Record the actual start and finish of each step under realistic load. The diagram predicts which experiment to run. The measurements tell you whether the prediction survived."
+            }
+          ],
+          "takeaways": [
+            "Independent work can overlap while dependent work must wait.",
+            "The critical path determines the finish time for a chosen outcome.",
+            "Time to first useful action can differ from time to a complete page."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Independent requests take 100, 250 and 400 milliseconds in parallel. Rendering after all results takes 50 more. What is the total under these assumptions?",
+              "options": [
+                "800 milliseconds",
+                "450 milliseconds",
+                "300 milliseconds"
+              ],
+              "answer": 1,
+              "explain": "The last response arrives after 400 milliseconds. The final rendering step adds another 50."
+            },
+            {
+              "type": "mcq",
+              "q": "A report waits for a 400 millisecond forecast and an independent 100 millisecond headline. Which change directly reduces the current critical path?",
+              "options": [
+                "Reduce forecast time by 100 milliseconds.",
+                "Reduce headline time by 50 milliseconds.",
+                "Start measuring after the headline arrives."
+              ],
+              "answer": 0,
+              "explain": "The forecast determines the last arrival. The headline already finishes earlier."
+            },
+            {
+              "type": "mcq",
+              "q": "An address must be obtained before a travel estimate can be calculated. How do their durations enter the diagram?",
+              "options": [
+                "Use only the shorter duration.",
+                "Take the longer duration alone.",
+                "Add them along the same dependency chain."
+              ],
+              "answer": 2,
+              "explain": "The travel calculation must wait for the address before it starts."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "The limit behind the limit",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Doubling the web servers leaves the morning rush exactly as slow.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A reporting tool has four web workers. Each can prepare ten reports a minute when working in isolation. Together they produce only twelve. An engineer adds four more workers. The queue grows just as quickly as before."
+            },
+            {
+              "type": "p",
+              "text": "Each report needs one export from a shared data source. That source can produce twelve exports a minute for the entire application. The local workers are spending most of their time waiting for someone else."
+            },
+            {
+              "type": "h",
+              "text": "Put every stage in the same units"
+            },
+            {
+              "type": "p",
+              "text": "The workers have a nominal capacity of 40 reports a minute. The source permits twelve. A document formatter can assemble 25. Assuming one visit to each stage and no other constraints, the smallest capacity gives an upper bound of twelve finished reports a minute. This limiting stage is a **bottleneck**."
+            },
+            {
+              "type": "p",
+              "text": "Now examine what a report actually consumes. Suppose an expanded report requires three separate exports. At twelve exports a minute, the source can support only four expanded reports a minute if it handles nothing else. The units matter as much as the headline number."
+            },
+            {
+              "type": "h",
+              "text": "Change the demand"
+            },
+            {
+              "type": "p",
+              "text": "Several managers request the same approved daily summary. Preparing that summary once and serving appropriate copies can reduce demand at the source. Check whether the recipients are entitled to the same information and whether a shared cutoff meets their needs. A report tailored to one location may be unsuitable for another."
+            },
+            {
+              "type": "callout",
+              "label": "Budget the next release",
+              "text": "Suppose a batch contains six simple reports and two expanded reports. Count the exports required. Six plus two groups of three uses twelve exports. At the stated limit that is a minute of source capacity before any extra attempts."
+            },
+            {
+              "type": "p",
+              "text": "After an improvement, measure again. Once the source can handle 30 reports a minute, the formatter’s ceiling of 25 becomes the next constraint. Yesterday’s excellent optimization can become tomorrow’s irrelevant one."
+            }
+          ],
+          "takeaways": [
+            "Compare capacities in units of completed user work.",
+            "The slowest shared constraint sets an upper bound on throughput.",
+            "Reducing repeated demand can outperform adding workers."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A partner permits 24 calls per minute. Each report needs four calls. What is the maximum sustained report rate from that allowance alone?",
+              "options": [
+                "Six per minute",
+                "Twenty-four per minute",
+                "Ninety-six per minute"
+              ],
+              "answer": 0,
+              "explain": "Divide the available calls by the calls required per finished report."
+            },
+            {
+              "type": "mcq",
+              "q": "Why could doubling web workers leave completions unchanged?",
+              "options": [
+                "The additional workers always receive different jobs.",
+                "The queue now sorts more slowly by definition.",
+                "Every worker waits on the same saturated upstream service."
+              ],
+              "answer": 2,
+              "explain": "More local capacity cannot raise a fixed shared ceiling."
+            },
+            {
+              "type": "mcq",
+              "q": "Which comparison supports reusing a prepared report?",
+              "options": [
+                "The two readers signed in at the same time.",
+                "The data scope, access rules and acceptable cutoff agree.",
+                "The reports use the same typeface."
+              ],
+              "answer": 1,
+              "explain": "A shared result must still satisfy each reader’s data and freshness requirements."
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "Averages that hide a queue",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Most people receive the report in a second. One office waits a minute.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine 100 report requests. Ninety finish in one second. Ten take 61 seconds. The average is seven seconds. A manager looking only at the average might imagine everyone is waiting roughly seven seconds, although nobody in this example does."
+            },
+            {
+              "type": "h",
+              "text": "Look at the distribution"
+            },
+            {
+              "type": "p",
+              "text": "Sort the durations from fastest to slowest. Under the nearest-rank convention, the 95th percentile of these 100 observations is the duration in position 95. Here it is 61 seconds. The median is one second. A percentile becomes useful when you can say whose experience it describes, over what interval and with how many observations."
+            },
+            {
+              "type": "p",
+              "text": "Suppose the ten long requests all came from one office. A global median hides the problem. Breaking duration down by region, report type or software version may expose a group with a consistently poor experience. Compare similar work before blaming a region. It may be the only office requesting annual exports."
+            },
+            {
+              "type": "h",
+              "text": "Follow a single slow request"
+            },
+            {
+              "type": "p",
+              "text": "A **metric** summarizes many events. A **log** records a particular event. A **trace** connects steps in one journey, often across several programs. Give a request an opaque identifier that lets the team connect its steps without putting the contents of a report into diagnostic records."
+            },
+            {
+              "type": "p",
+              "text": "For one slow request, the trace might show a second of processing and a minute waiting for an export slot. That observation suggests a capacity problem. It does not yet explain why this office repeatedly joins the slow queue."
+            },
+            {
+              "type": "callout",
+              "label": "Count the missing people",
+              "text": "If ten people abandon a report before it completes, a chart built only from completed requests leaves them out. Track attempts, failures and abandonment alongside the successful durations. A faster chart can otherwise accompany a worsening service."
+            }
+          ],
+          "takeaways": [
+            "Averages can conceal groups with radically different experiences.",
+            "A trace connects the steps of one request while metrics summarize a population.",
+            "Excluding abandoned attempts can distort apparent performance."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In 100 sorted requests, the first 94 take one second and the last six take 20 seconds. What is the nearest-rank 95th percentile?",
+              "options": [
+                "One second",
+                "Twenty seconds",
+                "Six seconds"
+              ],
+              "answer": 1,
+              "explain": "The 95th observation falls in the slower group."
+            },
+            {
+              "type": "mcq",
+              "q": "Which evidence best locates the delay inside one report request?",
+              "options": [
+                "The monthly company-wide average",
+                "The number of users registered last year",
+                "A trace showing waits and processing steps for that request"
+              ],
+              "answer": 2,
+              "explain": "A trace connects elapsed time to stages in a particular journey."
+            },
+            {
+              "type": "mcq",
+              "q": "Completed requests get faster while more people quit before completion. What should you inspect?",
+              "options": [
+                "The share of all attempts that finish successfully within the target",
+                "Only the fastest completed requests",
+                "Only the number of application servers"
+              ],
+              "answer": 0,
+              "explain": "Counting every attempt keeps abandoned and failed journeys visible."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Changing the bridge in use",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A tablet goes offline on Monday and returns two software versions later.",
+          "body": [
+            {
+              "type": "p",
+              "text": "An inspection app represents a site with one text field. The next version separates building and floor. The team releases the new server and updates the office computers. A technician returns from a remote assignment with a week of unsent edits in the old format."
+            },
+            {
+              "type": "p",
+              "text": "The release finished on the deployment dashboard. In the field, two versions are still actively writing data."
+            },
+            {
+              "type": "h",
+              "text": "Expand what the system accepts"
+            },
+            {
+              "type": "p",
+              "text": "An **expand and contract** migration makes the compatible change first. Add support for the new fields while retaining a way to accept the old representation. Decide how a request identifies its format. Define how a legacy edit interacts with a newer record that already has a precise floor."
+            },
+            {
+              "type": "p",
+              "text": "A string such as West Annex may name only the building. Clearing the existing floor would invent an intention the old device could never express. Preserve it where that is valid. If the building changes and the old floor no longer makes sense, require clarification."
+            },
+            {
+              "type": "h",
+              "text": "Move existing records"
+            },
+            {
+              "type": "p",
+              "text": "A **backfill** populates new fields for records created earlier. Process a manageable batch, compare the result with the original and make reruns safe. A record edited after the batch was read needs a version check before the migration writes over it."
+            },
+            {
+              "type": "p",
+              "text": "Roll out the new reader to a small representative group. Compare outcomes with the previous version and set a threshold for pausing. If rollback is needed, an older reader still needs a representation it understands."
+            },
+            {
+              "type": "callout",
+              "label": "Before removing anything",
+              "text": "List every writer, including scheduled imports and devices that can remain disconnected. An empty hour in the old-format logs says little about a tablet that returns once a week."
+            },
+            {
+              "type": "p",
+              "text": "Only retire the old format after the supported return window and a plan for exceptions. Removing an old field can be much harder to reverse than switching a screen back."
+            }
+          ],
+          "takeaways": [
+            "A compatible migration allows old and new versions to coexist.",
+            "A backfill must account for edits that happen while it runs.",
+            "Rollback depends on whether the previous program can still read the resulting data."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "An old device omits a new floor field. What should guide the receiver?",
+              "options": [
+                "The agreed meaning of an old-format edit and the validity of the existing floor",
+                "The alphabetical order of building names",
+                "The length of the request"
+              ],
+              "answer": 0,
+              "explain": "The absence of a field an older device never knew does not establish an intent to clear it."
+            },
+            {
+              "type": "mcq",
+              "q": "A record changes while a backfill is calculating its replacement. What protects the newer edit?",
+              "options": [
+                "Running bigger batches",
+                "Checking the source revision before writing the result",
+                "Starting the backfill later in the day"
+              ],
+              "answer": 1,
+              "explain": "A revision check can detect a stale calculation regardless of batch size."
+            },
+            {
+              "type": "mcq",
+              "q": "Why might a one-hour absence of legacy requests be weak retirement evidence?",
+              "options": [
+                "Modern clients always send two formats.",
+                "A migration cannot be observed through logs.",
+                "Some supported devices can stay offline much longer."
+              ],
+              "answer": 2,
+              "explain": "The observation window must reflect real client return patterns."
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "The Monday incident review",
+          "kind": "deep",
+          "minutes": 16,
+          "hook": "A report is fast, green and wrong. Decide what to stop, what to preserve and how to earn a second launch.",
+          "body": [
+            {
+              "type": "p",
+              "text": "At eight on Monday morning a fictional operations team releases a new regional report. Its cover shows the current time. The first page opens in under a second. At a coastal branch a supervisor notices that three sites are missing. In another region a dispatcher sees yesterday’s assignments. The service dashboard reports almost universal success."
+            },
+            {
+              "type": "p",
+              "text": "You are chairing the first design review after the incident. Your task is to decide which promises failed, what evidence would distinguish competing explanations and how the team can release a correction without losing work. Treat the numbers below as exercise assumptions."
+            },
+            {
+              "type": "h",
+              "text": "Write down the outcome before the theory"
+            },
+            {
+              "type": "p",
+              "text": "The regional report is supposed to contain one entry for every active site in a manager’s authorized region at the agreed cutoff. Each entry should use assignments committed through that cutoff. A reader must be able to tell how fresh the data is. If any required source cannot be checked, the report should identify the gap or show a dated previous report under the agreed fallback policy."
+            },
+            {
+              "type": "p",
+              "text": "A fast successful response measures only part of that promise. A report with missing sites can travel perfectly over the network. Start by separating availability, speed, coverage and freshness. Each needs a different measurement."
+            },
+            {
+              "type": "callout",
+              "label": "Make a prediction",
+              "text": "Assume a report contains 100 rows and the official site list also contains 100. Give an example where coverage still fails. Then describe the comparison that would reveal it."
+            },
+            {
+              "type": "p",
+              "text": "A duplicate row for one site can replace a missing row for another. An outdated site can replace a newly opened one. Compare distinct site identifiers against the authoritative set at the same cutoff, and check multiplicity. Confirm that the two sets refer to the same region and access scope."
+            },
+            {
+              "type": "h",
+              "text": "Contain the effect"
+            },
+            {
+              "type": "p",
+              "text": "Suppose a known-good previous report exists for each region. Make its date and source cutoff visible and temporarily stop calling unchecked reports current. If a previous report is unsuitable for an operational decision, make that limitation explicit. Give the office a way to consult the authoritative assignment system while the report is unreliable."
+            },
+            {
+              "type": "p",
+              "text": "The report is a derived view. If assignment entry is healthy, stopping all assignment edits would create a second problem. Keep that independent path open while investigating. Preserve the inputs, versions, report identities and relevant diagnostic records needed to reproduce the result."
+            },
+            {
+              "type": "h",
+              "text": "Follow one missing site"
+            },
+            {
+              "type": "p",
+              "text": "Trace a specific site from the official register through the export, import, prepared report and visible row. At each stage record the site identifier, the relevant version and whether it is present. The earliest stage where a valid site vanishes is a much smaller search area than the entire reporting system."
+            },
+            {
+              "type": "p",
+              "text": "In this exercise the site appears in the source and the export. It is absent from the imported records. The importer’s log reports a skipped record with an unfamiliar status. On Friday the register introduced a new status for a seasonal reopening. The importer treated every unknown status as inactive."
+            },
+            {
+              "type": "p",
+              "text": "The issue is now a contract question. Ask the register owner which statuses qualify at the cutoff. A future unknown status should generate a visible exception and a decision about report completeness. Silently choosing active would be a different unsupported assumption."
+            },
+            {
+              "type": "h",
+              "text": "Follow one stale assignment"
+            },
+            {
+              "type": "p",
+              "text": "The stale region shows the correct sites. Its assignment export has not advanced since Sunday, although the report has been generated repeatedly. A green generation event recorded when a worker finished composing a page. The displayed time came from that event."
+            },
+            {
+              "type": "p",
+              "text": "A report assembled from several sources needs a statement about each source’s progress. If every source supplies a trustworthy completeness cutoff, the earliest of those cutoffs bounds how far the combined report can claim complete coverage. That bound alone does not guarantee a coherent historical snapshot. One source may already include later changes. To promise an exact point in time, read compatible versions as of that point or use a coordinated snapshot."
+            },
+            {
+              "type": "callout",
+              "label": "Explain it to a supervisor",
+              "text": "A directory is complete through eight and assignments through seven. What can you say about a report generated at nine? It was assembled at nine. You cannot promise that all eight o’clock assignment changes are present."
+            },
+            {
+              "type": "h",
+              "text": "Calculate the recovery window"
+            },
+            {
+              "type": "p",
+              "text": "There are 360 pending assignment updates. The importer can commit 30 per minute while 18 new changes arrive each minute. Under these steady conditions the backlog shrinks by twelve per minute. Reaching an empty queue takes 30 minutes. The first corrected report is due in 20."
+            },
+            {
+              "type": "p",
+              "text": "An engineer proposes more workers. The importer’s traces show that workers spend most of their time waiting for a source that allows only 30 updates a minute across the whole account. Extra workers cannot raise that ceiling. At the stated arrival rate, clearing 360 in 20 minutes requires a total rate of 36 per minute. The proposal needs another six units of actual capacity each minute."
+            },
+            {
+              "type": "p",
+              "text": "One option is a supported bulk snapshot that bypasses the per-update workload. Verify that the snapshot contains all required changes, has a reliable cutoff and can be combined with later updates without a gap. If no safe option exists, revise the delivery estimate. A realistic delay with a dated fallback is a better operational promise than an unsupported recovery deadline."
+            },
+            {
+              "type": "h",
+              "text": "Design the next launch"
+            },
+            {
+              "type": "p",
+              "text": "Build a candidate report alongside the existing version. Run both on the same inputs without publishing the candidate. Compare site sets, duplicate counts, assignment revisions and the source cutoffs printed on the page. This is a **shadow run**. It lets the team inspect the proposed result before readers depend on it."
+            },
+            {
+              "type": "p",
+              "text": "Choose a small initial release group that includes a newly reopened site, an ordinary region and a region with late imports. Specify stop conditions in advance. An unexplained missing site, a source cutoff presented incorrectly or a disagreement with the authoritative assignment record should halt expansion in this exercise."
+            },
+            {
+              "type": "p",
+              "text": "Test rollback by reading the previous report using the versions that will actually be available after release. Keep the candidate’s derived data separate until the comparison succeeds. Restoring code cannot recover an overwritten input that nobody kept."
+            },
+            {
+              "type": "h",
+              "text": "Close the review"
+            },
+            {
+              "type": "p",
+              "text": "Write a short decision record. Describe the promise, the two independent causes, the rejected alternatives, the selected recovery plan and the evidence required for wider release. Give each follow-up a named role and a test that demonstrates closure."
+            },
+            {
+              "type": "p",
+              "text": "For the status change, add a contract example involving an unfamiliar value. For freshness, test a successful report build against a deliberately stalled source. For capacity, repeat a representative burst and measure recovery under continued arrivals."
+            },
+            {
+              "type": "p",
+              "text": "The final question is one you can take to any system. If every component reports success tomorrow morning, what evidence would still allow you to discover that the user received the wrong answer?"
+            }
+          ],
+          "takeaways": [
+            "A useful reliability measure reflects the result a person needs.",
+            "Trace missing data and stale data independently until evidence connects them.",
+            "A combined freshness boundary does not by itself guarantee a coherent snapshot.",
+            "A shadow run can reveal incorrect results before a wider release."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A report has the expected number of rows. Which check best detects a duplicate hiding a missing site?",
+              "options": [
+                "Inspect the generation time.",
+                "Compare the expected identifiers and the count for each identifier.",
+                "Measure average page speed."
+              ],
+              "answer": 1,
+              "explain": "Matching totals can conceal a substitution. Identity and multiplicity expose it."
+            },
+            {
+              "type": "mcq",
+              "q": "An importer treats every unfamiliar status as inactive. What is the immediate design problem?",
+              "options": [
+                "An unagreed interpretation silently changes coverage.",
+                "The report uses too few background workers.",
+                "The export cannot contain any familiar statuses."
+              ],
+              "answer": 0,
+              "explain": "The importer made a business decision that the interface had never established."
+            },
+            {
+              "type": "mcq",
+              "q": "All sources are complete through seven but one contains later edits. What is still needed to promise an exact seven o’clock snapshot?",
+              "options": [
+                "A faster page renderer",
+                "A new report generation timestamp",
+                "Versions consistent with the requested point in time"
+              ],
+              "answer": 2,
+              "explain": "Completeness through a cutoff does not exclude later edits from the result."
+            },
+            {
+              "type": "mcq",
+              "q": "A backlog of 100 must clear in ten minutes while five new jobs arrive each minute. What total rate is needed at steady state?",
+              "options": [
+                "Ten per minute",
+                "Fifteen per minute",
+                "Five per minute"
+              ],
+              "answer": 1,
+              "explain": "Ten completions per minute must retire the backlog and five more must absorb arrivals."
+            },
+            {
+              "type": "mcq",
+              "q": "Which action best isolates a reporting problem while preserving the operation?",
+              "options": [
+                "Pause publication of unchecked reports while keeping healthy assignment entry available.",
+                "Stop all work at every site.",
+                "Mark each generated report current until the queue clears."
+              ],
+              "answer": 0,
+              "explain": "A derived report can be contained separately when the authoritative write path remains healthy."
+            },
+            {
+              "type": "mcq",
+              "q": "What distinguishes a shadow run from a small live rollout?",
+              "options": [
+                "It uses fewer rows by definition.",
+                "It requires no comparison with known results.",
+                "It calculates a candidate result without exposing users to it."
+              ],
+              "answer": 2,
+              "explain": "A small live rollout lets a limited group depend on the new result. A shadow run keeps it out of their decision path."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

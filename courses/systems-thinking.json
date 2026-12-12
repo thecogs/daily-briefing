@@ -1,0 +1,2014 @@
+{
+  "id": "systems-thinking",
+  "title": "Systems Thinking",
+  "emoji": "🧭",
+  "color": "forest",
+  "tagline": "Trace the hidden cost of a quick fix, then design a better one.",
+  "description": "Run a desk, a bakery and a small automation pilot on paper. Learn to predict where work piles up, when a quick correction overshoots and how to tell whether a change made life better.",
+  "level": "Practical · Intermediate",
+  "units": [
+    {
+      "id": "u1",
+      "title": "Where does the work go?",
+      "summary": "Follow a request from the first sign of trouble until the person who raised it can get on with their day.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "The desk with no queue",
+          "hook": "A new form empties the inbox. Why are more people calling?",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine that a building manager has finally fixed a maintenance backlog. The old email address now sends back a link. Every request must come through a form with a photograph, a room number and a description. The inbox stays empty. The front desk starts taking calls from people who have no idea what number to enter for a staircase."
+            },
+            {
+              "type": "p",
+              "text": "The manager has drawn a **system boundary** around the part of the job the software can see. Inside that line, the change looks magnificent. Outside it, residents and reception staff are doing some of the sorting that used to happen inside. Some broken lights may never enter the record at all."
+            },
+            {
+              "type": "h",
+              "text": "Choose the question first"
+            },
+            {
+              "type": "p",
+              "text": "If you want to know how many clerks you need to review submitted forms, starting the clock at submission makes sense. If you want to know how long a staircase stays dark, that same choice erases the entire wait before submission. You might need a walk through the building to find faults that nobody manages to report."
+            },
+            {
+              "type": "p",
+              "text": "A useful boundary includes the places where your decision can plausibly send extra work. You can stop tracing when another step is unlikely to change the decision. Otherwise even a light bulb leads you all the way to the power station."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Take the last chore you automated. Write down who starts the process, who can tell when it has succeeded and who gets the first phone call when it fails. Circle any person whose time is absent from the report."
+            },
+            {
+              "type": "p",
+              "text": "Now suppose calls go up but repairs also happen sooner. The new system might still be worth keeping. Put the extra minutes at reception beside the hours saved in dark hallways. You can now have a real argument about the trade."
+            }
+          ],
+          "takeaways": [
+            "The right boundary depends on the decision you need to make.",
+            "A smaller queue can mean that work moved beyond the measurement point."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A restaurant replaces phone bookings with an app. Which evidence best reveals demand lost before a booking is submitted?",
+              "options": [
+                "Measure how quickly the app confirms successful bookings.",
+                "Count cancellations after confirmation.",
+                "Observe a sample of people trying to book, including those who give up."
+              ],
+              "answer": 2,
+              "explain": "A sample drawn before submission can include the people who never receive a booking number."
+            },
+            {
+              "type": "mcq",
+              "q": "A team wants to staff the desk that checks completed forms. Where is a sensible starting point for measuring incoming work?",
+              "options": [
+                "When a resident notices a problem",
+                "When forms reach the desk",
+                "When a repair is finished"
+              ],
+              "answer": 1,
+              "explain": "The desk receives work at submission. A broader question about service quality would need a wider boundary."
+            },
+            {
+              "type": "mcq",
+              "q": "An automation saves an hour in payroll but sends staff elsewhere to correct rejected entries. What belongs in the comparison?",
+              "options": [
+                "Only payroll time because that is where the software runs",
+                "Only correction time because that is the new work",
+                "The combined change in labor across both groups"
+              ],
+              "answer": 2,
+              "explain": "Both the saving and the displaced effort affect the total cost of the change."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "The arithmetic of unfinished business",
+          "hook": "You clear more tickets every day. The pile keeps growing.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "Suppose a team starts Monday with 80 unresolved requests. It receives 32 and resolves 25. On Tuesday it receives 36 and resolves 29. On Wednesday it receives 40 and resolves 33. The team is getting through more work every day. Before reading on, write down how many requests remain on Wednesday evening."
+            },
+            {
+              "type": "p",
+              "text": "The answers at closing time are 87, 94 and 101. Each day adds seven more requests to the pile. A glance at a rising chart of completions can leave you feeling optimistic about a growing problem."
+            },
+            {
+              "type": "p",
+              "text": "The pile is a **stock**, a quantity you can count at an instant. Arrivals and resolutions are **flows**, quantities per unit of time. Turn off every computer at midnight. You still have a stock of unresolved work even though the computers are processing nothing."
+            },
+            {
+              "type": "h",
+              "text": "Keep one set of units"
+            },
+            {
+              "type": "p",
+              "text": "The closing stock equals the opening stock plus everything that entered during the interval minus everything that left. A rate of 12 requests per hour over three hours contributes 36 requests if the rate holds throughout. Adding 12 directly to the pile silently assumes an hour."
+            },
+            {
+              "type": "p",
+              "text": "A reopened request must be accounted for too. If it had already left the unresolved pile, reopening brings it back in. Reassigning it between two people inside the same team leaves the team total unchanged."
+            },
+            {
+              "type": "callout",
+              "label": "At your own desk",
+              "text": "Count unread books on a shelf. Over one month, count acquisitions and books finished or given away unread. Predict the closing number, then count it independently. Investigate any difference before deciding you read too slowly."
+            },
+            {
+              "type": "p",
+              "text": "If arrivals settle at 40 and resolutions rise to 40, the pile stops growing. To shrink it you need a period when outflow exceeds inflow. Matching the incoming rate preserves every unit of backlog you already had."
+            }
+          ],
+          "takeaways": [
+            "A stock records the accumulated difference between inflows and outflows.",
+            "Equal inflow and outflow hold the existing stock steady."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A library starts with 54 books on loan, lends 12 and receives 18 back. How many are on loan at closing?",
+              "options": [
+                "48",
+                "60",
+                "36"
+              ],
+              "answer": 0,
+              "explain": "Loans increase the stock and returns decrease it. The closing count is 54 plus 12 minus 18."
+            },
+            {
+              "type": "mcq",
+              "q": "A queue has 120 jobs. Arrivals and completions are both 20 per hour for six hours. What happens to the queue size?",
+              "options": [
+                "It remains 120.",
+                "It empties after six hours.",
+                "It doubles."
+              ],
+              "answer": 0,
+              "explain": "The completed jobs are replaced at exactly the same rate. Individual jobs can still move through the queue."
+            },
+            {
+              "type": "mcq",
+              "q": "A warehouse transfers a crate from one aisle to another. Which stock changes?",
+              "options": [
+                "The total number of crates in the warehouse",
+                "The number of crates in each affected aisle",
+                "The number of crates shipped to customers"
+              ],
+              "answer": 1,
+              "explain": "The crate crosses aisle boundaries but stays inside the warehouse."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "The oldest envelope",
+          "hook": "A faster average can hide the people who have waited longest.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "A clerk has nine requests from this morning and one from last month. The nine are simple address changes. The old one needs a signature from another department. The clerk clears the nine before lunch. The daily report says that completed requests took an average of two hours."
+            },
+            {
+              "type": "p",
+              "text": "Where is the person who waited a month in that calculation? Nowhere. The report measures only completed cases. A difficult case can wait even longer without making the reported average worse. If the clerk finally closes it tomorrow, tomorrow’s average may jump precisely because somebody solved the hardest problem."
+            },
+            {
+              "type": "h",
+              "text": "Look at two clocks"
+            },
+            {
+              "type": "p",
+              "text": "**Completion time** runs from arrival to resolution. **Age** runs from arrival to the present for a case still open. Both measure elapsed time, but they answer different questions. If you follow a group of requests that arrived together, known as a cohort, record how many are still unresolved when observation ends. Those waits have a known lower bound even though their eventual length is unknown."
+            },
+            {
+              "type": "p",
+              "text": "For a small desk, line up the open cases from oldest to newest. Show the oldest age, the number over a meaningful threshold and the reason each is waiting. One abandoned test record can distort the oldest age, so inspect it before changing policy."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Open your personal task list. Find the oldest item you still intend to do. Write the next physical action that would move it forward. If you cannot name one, identify the missing decision or dependency."
+            },
+            {
+              "type": "p",
+              "text": "A weekly review of the five oldest requests can expose a missing signature rule that a hundred successful address changes would never reveal. Keep the completion report too. The two clocks let you distinguish faster routine work from neglect of the hard cases."
+            }
+          ],
+          "takeaways": [
+            "Completed work and open work describe different populations.",
+            "The age of an open case is a lower bound on its eventual wait."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A service clears several six-month disputes on Tuesday. Why might the reported completion time jump?",
+              "options": [
+                "All new requests must have slowed down.",
+                "Open disputes became older because they were closed.",
+                "Long waits entered the completed sample for the first time."
+              ],
+              "answer": 2,
+              "explain": "The cases carried months of waiting into Tuesday’s results even if Tuesday’s new arrivals received excellent service."
+            },
+            {
+              "type": "mcq",
+              "q": "Which report best detects old unresolved applications hidden by quick approvals?",
+              "options": [
+                "The median duration of approvals this week",
+                "Open applications grouped by age and blocking reason",
+                "The number of forms submitted today"
+              ],
+              "answer": 1,
+              "explain": "Age bands include people still waiting, and reasons suggest where to investigate."
+            },
+            {
+              "type": "mcq",
+              "q": "Of 100 requests filed together, 80 close within a week and 20 remain open at day 14. What do you know?",
+              "options": [
+                "At least 20 have waited 14 days.",
+                "The average final wait is seven days.",
+                "Every unresolved case will close on day 15."
+              ],
+              "answer": 0,
+              "explain": "The open cases have already reached day 14. Their final durations remain unknown."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "How long does work stay here?",
+          "hook": "Count the chairs in a busy café and estimate how long people stay.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "Picture a café with an average of 30 seated customers over a long stretch of steady trade. On average, 60 customers finish each hour. With no stopwatch at any individual table, you can estimate a mean seated visit of half an hour."
+            },
+            {
+              "type": "p",
+              "text": "Think in **customer-hours**. Over ten hours, an average of 30 occupied seats represents 300 customer-hours. Roughly 600 people leave in that time. Dividing 300 customer-hours by 600 customers gives half an hour per customer."
+            },
+            {
+              "type": "h",
+              "text": "The accounting behind the shortcut"
+            },
+            {
+              "type": "p",
+              "text": "You could obtain that same total by summing the time each customer spent in a seat during the observation window. Someone already sitting at the start contributes only the part of the visit you saw. Someone still there at closing also contributes a partial visit. With stable trade over a sufficiently long interval and finite average stays, those edge effects become small relative to the total."
+            },
+            {
+              "type": "p",
+              "text": "This relationship is often written **L = λW**. L is average work present, λ is the long-run throughput in items per time and W is average time spent inside the chosen boundary. You can apply it to a whole process or just its waiting line. Use the same people and boundary in every term."
+            },
+            {
+              "type": "callout",
+              "label": "Make a prediction",
+              "text": "A stable review board averages 18 open proposals and completes six per week. Estimate the mean time from entry to completion. Then ask what would have to be true for a two-week target at unchanged throughput."
+            },
+            {
+              "type": "p",
+              "text": "The implied stay is three weeks. At six completions per week, two weeks would correspond to 12 proposals present on average. Hiding six cards in a second board changes the count you can see. It leaves each author’s wait untouched."
+            }
+          ],
+          "takeaways": [
+            "Average work present equals long-run throughput times average time inside a consistent boundary.",
+            "The relationship describes averages and cannot promise an individual deadline."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A stable workshop averages 24 bicycles on site and returns eight a day. What is the average stay?",
+              "options": [
+                "One third of a day",
+                "Three days",
+                "Eight days"
+              ],
+              "answer": 1,
+              "explain": "Divide bicycles by bicycles per day. The bicycle units cancel, leaving three days."
+            },
+            {
+              "type": "mcq",
+              "q": "Your count includes only people waiting outside a shop. Which time matches that boundary?",
+              "options": [
+                "Time from arrival to payment",
+                "Time spent browsing inside",
+                "Time spent waiting outside"
+              ],
+              "answer": 2,
+              "explain": "A person leaves the measured stock upon entering the shop. The matching clock stops there too."
+            },
+            {
+              "type": "mcq",
+              "q": "An office receives a sudden flood of requests at noon. What makes a single snapshot divided by yesterday’s output unreliable?",
+              "options": [
+                "The count and rate describe different conditions.",
+                "The method requires every request to be identical.",
+                "The method requires first-come, first-served processing."
+              ],
+              "answer": 0,
+              "explain": "A transient peak and an old rate need not represent long-run averages from a consistent period."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "The Friday rescue",
+          "hook": "Build a recovery plan when the backlog, the queue and the dashboard disagree.",
+          "kind": "deep",
+          "minutes": 16,
+          "body": [
+            {
+              "type": "p",
+              "text": "You are spending a week running a small office that approves event bookings. A community hall wants to offer its empty dates to other groups while applicants are waiting for decisions. The office has promised an answer to every current applicant by Friday. You have five working days. The team can make 30 final decisions a day, and the office expects 24 new applications each day. There are 90 applications on the board on Monday morning."
+            },
+            {
+              "type": "p",
+              "text": "A colleague points out that 90 divided by 30 is three days. Someone else says the backlog will take three weeks to clear. Before you read on, decide whether they can both be right."
+            },
+            {
+              "type": "h",
+              "text": "Two promises hiding in one number"
+            },
+            {
+              "type": "p",
+              "text": "If the office deals with the oldest cases first and all 90 can be decided immediately, three days of output cover the original group. New arrivals accumulate behind them. At close on Wednesday the board still holds 72 applications, all of them new. The office can keep the promise to people already waiting without getting anywhere near an empty board."
+            },
+            {
+              "type": "p",
+              "text": "The second estimate concerns the entire queue. The desk has only six decisions a day left over after matching new arrivals. At that rate it takes 15 working days to drain 90 applications. This estimate assumes the capacity and demand persist, that all the waiting work can use the available capacity, and that no completed cases return. It also assumes we count at the end of each day and have enough eligible work at the right times."
+            },
+            {
+              "type": "callout",
+              "label": "Stop and calculate",
+              "text": "Write down the expected total on the board at close on Friday. How many extra decisions over the week would the office need to finish Friday with only 30 cases open?"
+            },
+            {
+              "type": "p",
+              "text": "The office starts with 90, takes in 120 and decides 150. That leaves 60. Finishing at 30 requires another 30 decisions in the week. Distributing them evenly means six extra decisions a day. This is a capacity estimate. It says nothing yet about whether the extra decisions are possible."
+            },
+            {
+              "type": "h",
+              "text": "Walk the board"
+            },
+            {
+              "type": "p",
+              "text": "You open the oldest files. Thirty of the original 90 are awaiting a document from an outside organizer. Twenty of those 30 have been waiting more than ten working days. The other 60 original cases can be decided today if staff have time. Assume for now that all arrivals this week come complete."
+            },
+            {
+              "type": "p",
+              "text": "A reviewer can move the 30 incomplete applications to a separate list. Doing that makes the visible board smaller in a minute. How many decisions have applicants received? Zero. Draw two boxes on paper. Put 60 in the ready box and 30 in the waiting-for-documents box. Let new applications enter the appropriate box. A returned document moves a case from waiting to ready. A final decision takes it out of the office altogether."
+            },
+            {
+              "type": "p",
+              "text": "There is a useful check on any proposed diagram. Add the changes in both boxes together. The transfer for a returned document must disappear from the sum because it leaves one box and enters the other. If the total falls each time a document returns, you have accidentally counted a transfer as a resolution."
+            },
+            {
+              "type": "h",
+              "text": "Test a difficult week"
+            },
+            {
+              "type": "p",
+              "text": "Suppose none of the missing documents arrives. The ready queue has 60 original cases and 120 new ones available across the week. The desk can make 150 decisions, so the ready queue can end at 30 while another 30 remain blocked. The total of 60 matches the arithmetic. Yet a third of the original applicants are still waiting. The apparently sound recovery forecast concealed a broken promise."
+            },
+            {
+              "type": "p",
+              "text": "Now suppose all 30 documents arrive on Friday just after the last decision of the day. The office still has 60 open cases. Every case is now ready. The stock of unresolved work is identical in both stories, but the action on Monday differs sharply. In the first story somebody must contact organizers. In the second, a reviewer can get straight to work."
+            },
+            {
+              "type": "h",
+              "text": "A better use of the first hour"
+            },
+            {
+              "type": "p",
+              "text": "Assign one person to call the organizers behind the oldest cases. A call takes time away from decisions. Suppose the calls cost six decisions on Monday and release 12 cases by Tuesday. Those twelve have moved between boxes. The desk now has capacity for 144 final decisions across the week, so it expects 66 open cases on Friday if it uses all that capacity."
+            },
+            {
+              "type": "p",
+              "text": "That is six more open cases than before. It can still be the better plan. If released cases receive priority, twelve additional members of the original group get a decision. Compare the options against the promise you actually made. A lower total backlog and a smaller number of overdue original cases are different objectives."
+            },
+            {
+              "type": "callout",
+              "label": "Write the decision",
+              "text": "Choose which promise takes priority. Give the hall a number for Friday, identify the assumption most likely to fail and name the person who will find out by Tuesday."
+            },
+            {
+              "type": "h",
+              "text": "Design a report that can disagree with you"
+            },
+            {
+              "type": "p",
+              "text": "Start each day with counts of ready and blocked applications. Record new arrivals, returns of documents and final decisions separately. Reconcile the closing total against the opening total. If two records turn out to describe the same booking, record the correction explicitly. Otherwise a data cleanup will masquerade as an exceptionally productive hour."
+            },
+            {
+              "type": "p",
+              "text": "Alongside the totals, keep a list of the original 90 and show how many have received a final answer. Count overdue cases by blocking reason. If the desk starts deciding easy applications first, that change will appear as a widening gap between overall throughput and progress for the oldest group."
+            },
+            {
+              "type": "p",
+              "text": "One more objection deserves attention. The desk may release dates for applicants who cannot meet a deadline. A cancellation can legitimately remove an application from the active stock. Give cancellations their own exit count. An office that clears every request by canceling it has achieved an empty board at a cost the hall probably never intended."
+            },
+            {
+              "type": "h",
+              "text": "What you can carry home"
+            },
+            {
+              "type": "p",
+              "text": "Try this with a list of unfinished personal projects. Sort it once by what can move today and once by the age of the commitment. Pick one blocked project and send the request that would release it. Give yourself credit for the transfer while keeping the project open. That small distinction is the difference between an honest forecast and a list that only looks shorter."
+            }
+          ],
+          "takeaways": [
+            "The time to finish an original group can differ sharply from the time to drain a growing queue.",
+            "Internal transfers cancel when you total the whole system.",
+            "Separate blocked cases, real completions and cancellations before choosing a recovery policy."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A desk has 50 ready jobs, receives eight daily and finishes ten. With oldest first, how long until the original jobs are done?",
+              "options": [
+                "Twenty-five working days",
+                "Five working days",
+                "Just over six working days"
+              ],
+              "answer": 1,
+              "explain": "Ten decisions per day cover the original fifty in five days, while new work waits behind them."
+            },
+            {
+              "type": "mcq",
+              "q": "At the same desk, how long until the entire queue drains if rates hold?",
+              "options": [
+                "Five working days",
+                "Ten working days",
+                "Twenty-five working days"
+              ],
+              "answer": 2,
+              "explain": "Only two daily completions remain after replacing the eight new arrivals. Fifty divided by two is twenty-five."
+            },
+            {
+              "type": "mcq",
+              "q": "A missing form arrives for a blocked application. What changes immediately?",
+              "options": [
+                "Ready rises by one and blocked falls by one.",
+                "The total open count falls by one.",
+                "The closed count rises by one."
+              ],
+              "answer": 0,
+              "explain": "The application is still unresolved. A transfer changes its location in the system."
+            },
+            {
+              "type": "mcq",
+              "q": "Why might a team sacrifice several decisions to contact outside organizers?",
+              "options": [
+                "Each call counts as a completed booking.",
+                "It can release old cases that otherwise remain blocked.",
+                "Calls automatically reduce incoming demand."
+              ],
+              "answer": 1,
+              "explain": "When the commitment concerns the oldest group, releasing blocked work can matter more than maximizing total decisions."
+            },
+            {
+              "type": "mcq",
+              "q": "Which pair best tests whether staff are skipping difficult old cases?",
+              "options": [
+                "Overall completions and unresolved cases from the original group",
+                "Incoming volume and new form submissions",
+                "Ready count and desk opening hours"
+              ],
+              "answer": 0,
+              "explain": "A widening gap can reveal good aggregate output alongside a neglected group. Inspect the remaining cases to establish why."
+            },
+            {
+              "type": "mcq",
+              "q": "An office cuts open cases in half by withdrawing expired requests. How should it report that change?",
+              "options": [
+                "Count withdrawals as approved cases.",
+                "Leave withdrawals in the active stock indefinitely.",
+                "Show withdrawals separately from ordinary decisions."
+              ],
+              "answer": 2,
+              "explain": "A withdrawal is a real exit, but the service outcome differs from a decision on the merits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "When the system pushes back",
+      "summary": "Learn why a decision that helps this morning can create a bigger problem tomorrow.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "Who keeps sending the reminders?",
+          "hook": "An automatic reminder can make its own job harder.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine a shared inbox where every unanswered message generates a reminder after two days. Each reminder lands in that same inbox as a separate message. Staff must open it to learn that it refers to an existing request. Nobody has set out to generate busywork. Yet the slower the desk becomes, the more reminders it receives."
+            },
+            {
+              "type": "p",
+              "text": "Start with a small increase in wait time. More requests reach their second birthday in days. More reminders arrive. Staff spend more minutes opening duplicates. Fewer minutes remain for the underlying requests, so the wait grows further. The effect has traveled back to its starting point. That makes it a **feedback loop**."
+            },
+            {
+              "type": "h",
+              "text": "Follow one disturbance"
+            },
+            {
+              "type": "p",
+              "text": "A loop that amplifies an initial change is *reinforcing*. It can amplify a decline too. Reducing the wait can prevent reminders, freeing up time to bring the wait down again. A loop that acts against an initial change is *balancing*. A desk that assigns an extra reviewer when waits grow has a balancing mechanism, provided the extra reviewer actually increases output."
+            },
+            {
+              "type": "p",
+              "text": "Both mechanisms can operate at once. Which dominates depends on details. With most requests answered in an hour, very few cross the reminder threshold. With half the desk away on holiday, the same rule may flood the inbox. A loop diagram identifies a mechanism to test. It cannot tell you its strength from the arrows alone."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Choose an alert you usually dismiss. Trace what generates it, how much attention it takes and whether that lost attention can make the triggering condition more likely. Look for a log that could show the relationship is weak."
+            }
+          ],
+          "takeaways": [
+            "Feedback exists when the consequences of a change affect the cause again.",
+            "Reinforcing loops amplify changes while balancing loops oppose them."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Longer lines bring more clerks to a counter and the extra clerks shorten the line. What kind of loop is this?",
+              "options": [
+                "Reinforcing",
+                "Balancing",
+                "A one-way effect with no return path"
+              ],
+              "answer": 1,
+              "explain": "The response counteracts the initial increase in line length."
+            },
+            {
+              "type": "mcq",
+              "q": "A club loses members, so fewer events run, making more members leave. Which mechanism fits?",
+              "options": [
+                "Balancing adjustment",
+                "A fixed limit on membership",
+                "Reinforcing decline"
+              ],
+              "answer": 2,
+              "explain": "A fall in membership produces a further fall through the loss of events. Reinforcement can work downward."
+            },
+            {
+              "type": "mcq",
+              "q": "What would most weaken the claim that reminders consume the desk’s capacity?",
+              "options": [
+                "Reminders arrive precisely two days after submission.",
+                "Reminders are grouped automatically and require almost no staff time.",
+                "Staff dislike the wording of reminders."
+              ],
+              "answer": 1,
+              "explain": "The proposed path depends on reminders taking time away from resolving requests."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "The second turn of the tap",
+          "hook": "A reasonable correction becomes excessive when its effect is still on the way.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "A shower is cold. You turn the hot tap a little. Two seconds later the water is still cold, so you turn it again. When the first change finally reaches the shower head, two more turns are already traveling through the pipe. You reach for the cold tap."
+            },
+            {
+              "type": "p",
+              "text": "A **delay** separates action from visible effect. The water you are measuring belongs to an earlier tap position. Repeatedly applying a correction to that same old measurement creates a risk of overshooting the target. The correction can point in the right direction every time you make it and still produce a wild ride."
+            },
+            {
+              "type": "h",
+              "text": "Count commitments in transit"
+            },
+            {
+              "type": "p",
+              "text": "Suppose a branch wants ten trained volunteers and has six. Training takes two weeks. Each Monday the branch recruits enough people to fill the observed gap. On the first Monday it recruits four. On the second, nobody has graduated yet, so it recruits another four. If everyone finishes and nobody leaves, the branch ends up with fourteen."
+            },
+            {
+              "type": "p",
+              "text": "Put trainees in a separate stock and the decision changes. Six trained plus four expected graduates already cover the target. A more realistic plan allows for people who may leave training, without treating everybody in the pipeline as absent."
+            },
+            {
+              "type": "p",
+              "text": "Three clocks deserve separate entries in your notebook. How long before the action takes effect? How long until the measurement reflects it? How often can you make the next correction? A weekly report can add a second delay after the underlying work is complete."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Before following up on a request, identify the last action taken, the earliest reasonable evidence of its effect and what you would do if you knew the action was already working."
+            }
+          ],
+          "takeaways": [
+            "An observation may describe a system before your last decision took effect.",
+            "Count outstanding commitments when choosing the size of the next correction."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A shop wants 40 mugs, has 18 and has 15 confirmed in transit. With no sales expected before arrival, how many more should it order?",
+              "options": [
+                "7",
+                "22",
+                "15"
+              ],
+              "answer": 0,
+              "explain": "The expected total is already 33. A further seven fills the gap without ordering the same shortage twice."
+            },
+            {
+              "type": "mcq",
+              "q": "A shift change takes effect immediately, but the dashboard updates each Friday. Which delay matters?",
+              "options": [
+                "Training delay",
+                "Measurement delay",
+                "A delay in implementing the change"
+              ],
+              "answer": 1,
+              "explain": "The work has already changed. Evidence available to the decision maker is lagging."
+            },
+            {
+              "type": "mcq",
+              "q": "What could make a balancing rule oscillate more strongly when results arrive slowly?",
+              "options": [
+                "Counting commitments already in transit",
+                "Reducing the size of each correction",
+                "Making larger corrections more frequently from the same reading"
+              ],
+              "answer": 2,
+              "explain": "Repeated large actions can accumulate before the first result becomes visible, driving the system past the target."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "One more guest",
+          "hook": "Why the thirteenth invitation can cost more than the first twelve combined.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "You can seat twelve people comfortably around a dining table. The thirteenth guest means borrowing a second table, moving the sofa and finding more chairs. The fourteenth guest costs almost nothing beyond another plate. If you estimated the effort of every guest from the average effort of the first twelve, your plan would fail at precisely the awkward moment."
+            },
+            {
+              "type": "p",
+              "text": "The effect of an additional unit depends on where you start. That is a **nonlinear** response. A **threshold** is a point where behavior changes sharply. The table has one obvious threshold. A busy service can have several, each hidden behind a seemingly ordinary number."
+            },
+            {
+              "type": "h",
+              "text": "Look on both sides"
+            },
+            {
+              "type": "p",
+              "text": "Imagine a delivery van that carries 20 parcels of the same size. A route takes one hour whether the van carries five parcels or twenty. With a single van, 19 parcels take one trip, 20 take one and 21 take two. The cost of the next parcel depends on how much room is left. Count trips rather than multiplying every parcel by an average number of minutes."
+            },
+            {
+              "type": "p",
+              "text": "Some thresholds are rules you chose. A second approval may become mandatory at a particular order value. Others reflect physical limits. A battery can store only so much energy. Distinguishing the two tells you whether changing a policy could move the threshold."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Pick a weekly errand. Predict the effort at half the volume, the usual volume and twice the volume. Find the first quantity that forces another trip or a different tool. Test a case just below and just above it."
+            },
+            {
+              "type": "p",
+              "text": "A smooth average across months can hide a sharp jump within each day. The useful planning question is often how frequently you cross the line and what happens on those particular days."
+            }
+          ],
+          "takeaways": [
+            "The marginal effect of one more item can depend on the current load.",
+            "Test both sides of a suspected threshold before extrapolating an average."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A printer needs one setup per 50 invitations. Which change adds a setup?",
+              "options": [
+                "From 100 to 101",
+                "From 91 to 100",
+                "From 101 to 130"
+              ],
+              "answer": 0,
+              "explain": "Two setups cover 100 invitations. The next invitation needs a third setup."
+            },
+            {
+              "type": "mcq",
+              "q": "A contract requires a second signature above a specified amount. How should you investigate the extra wait?",
+              "options": [
+                "Average all requests from the year together.",
+                "Compare similar requests immediately above and below the cutoff.",
+                "Extrapolate from the smallest ten requests."
+              ],
+              "answer": 1,
+              "explain": "Nearby cases can reveal a jump at the rule, though related differences in the requests still deserve investigation."
+            },
+            {
+              "type": "mcq",
+              "q": "What evidence most strongly suggests a nonlinear response to load?",
+              "options": [
+                "Twice the jobs always take twice the time.",
+                "Each job adds the same fixed duration.",
+                "Adding five jobs costs one minute at low load and twenty minutes at high load under otherwise comparable conditions."
+              ],
+              "answer": 2,
+              "explain": "An equal increment produces different effects at different starting points."
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "The club that runs out of neighbours",
+          "hook": "A growth curve can slow down while every member remains equally persuasive.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "A neighborhood book club has ten members. Each month, every member invites one person. Suppose one in five invitations to a nonmember succeeds. With a huge pool of potential readers and no departures, ten members would bring in about two more. Twelve would bring in about 2.4 in expectation. Fractions here describe an average over many possible months."
+            },
+            {
+              "type": "p",
+              "text": "The people who join become recruiters. The amount added each month grows with the stock of members. That is **compounding**, a reinforcing loop in which growth itself creates capacity for more growth."
+            },
+            {
+              "type": "h",
+              "text": "Now close the neighbourhood"
+            },
+            {
+              "type": "p",
+              "text": "Suppose there are only 100 potential readers, including members. For a simple model, each member draws a different name from the whole pool at random each month. Invitations to existing members achieve nothing. At ten members, roughly nine in ten invitations reach a nonmember. At eighty members, only one in five does."
+            },
+            {
+              "type": "p",
+              "text": "Expected new members now equal current members times the chance of reaching a nonmember times the chance of persuading one. At 50 members that gives five new readers a month. At 80 it gives 3.2. At 100 it gives zero. The same persuasion rate can coexist with sharply slowing recruitment."
+            },
+            {
+              "type": "p",
+              "text": "Departures would add another outflow. If five members leave every month at a size where five join, the headcount can look motionless while the people in the room keep changing."
+            },
+            {
+              "type": "callout",
+              "label": "Transfer the idea",
+              "text": "Imagine rolling a new tool out by peer recommendation. Count eligible colleagues who have yet to try it. Divide successful first uses by invitations to that remaining group. Compare this with the raw number of new users each week."
+            }
+          ],
+          "takeaways": [
+            "Compound growth occurs when additions increase the capacity to generate further additions.",
+            "A shrinking pool of potential adopters can slow growth even with unchanged persuasion."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A tool gains exactly ten new users each week regardless of its user base. What does that suggest about this inflow?",
+              "options": [
+                "It is constant over the observed range.",
+                "It is proportional to the number of users.",
+                "It accelerates as the pool shrinks."
+              ],
+              "answer": 0,
+              "explain": "Adding the same absolute number each week is compatible with a fixed inflow. Proportional growth would change as the base changed."
+            },
+            {
+              "type": "mcq",
+              "q": "Why can recruitment slow in a nearly full club?",
+              "options": [
+                "Each invitation must have become less persuasive.",
+                "More invitations reach existing members.",
+                "Departures must have increased."
+              ],
+              "answer": 1,
+              "explain": "A dwindling eligible population can reduce new joins even if the response of an eligible person stays constant."
+            },
+            {
+              "type": "mcq",
+              "q": "A club stays at 60 members for a year. What other count would help distinguish loyalty from rapid replacement?",
+              "options": [
+                "Departures during the year",
+                "The headcount on the last day",
+                "The room’s maximum capacity"
+              ],
+              "answer": 0,
+              "explain": "A stable stock can conceal large equal flows. Departures reveal how much replacement the club needed."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "The wildly popular loaf",
+          "hook": "Can a modest increase in bread sales explain a miller’s enormous order?",
+          "kind": "deep",
+          "minutes": 16,
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine a neighborhood bakery that sells ten boxes of its signature loaf every day. One Monday, local offices begin ordering lunches. Sales rise to twelve boxes a day and stay there. A week later, the mill supplying the bakery is asked why it is preparing for a bread craze. Its latest order suggests demand has more than doubled."
+            },
+            {
+              "type": "p",
+              "text": "Work backward before blaming the forecast. Between a sandwich and a mill sit several decision makers. Each can observe a different quantity. A customer buys a loaf. A baker buys flour. A wholesaler buys from the mill. A purchase at one stage can include both what customers consumed and what the buyer wants to put on a shelf for later."
+            },
+            {
+              "type": "h",
+              "text": "Give everything a common unit"
+            },
+            {
+              "type": "p",
+              "text": "Measure flour in the amount needed for one box of bread. Assume no spoilage and a fixed recipe. The bakery wants enough flour on hand to cover three days of sales. Before Monday it begins each day with 30 units. It uses ten, places an order for ten and receives the delivery before the next morning."
+            },
+            {
+              "type": "p",
+              "text": "Suppose the baker treats Monday’s sales as the best forecast of daily demand. By closing time 18 units remain. The new target is 36. The baker orders 18 units for delivery on Tuesday morning. Customers bought two extra boxes, but the bakery ordered eight extra units. Six of those eight are a one-time addition to the desired stock."
+            },
+            {
+              "type": "callout",
+              "label": "Make your forecast",
+              "text": "Assume the delivery arrives in full before Tuesday’s opening and sales stay at twelve. How much flour does the baker order at the end of Tuesday? Write down the opening balance and the closing balance before ordering."
+            },
+            {
+              "type": "p",
+              "text": "The bakery opens with 36, uses twelve and has 24 left. Ordering twelve restores the desired 36. Monday’s order of 18 overstated ongoing consumption even though it was exactly the right amount to fill the new shelf target."
+            },
+            {
+              "type": "h",
+              "text": "Move back one stage"
+            },
+            {
+              "type": "p",
+              "text": "The wholesaler serves just this bakery in our paper model. It starts Monday with 30 units, has the same three-day target and ships all 18 units requested by the baker. It now has twelve left. Its only signal of demand is the bakery’s latest order, so it revises expected daily shipments to 18. Three days at that rate would require 54 units. The wholesaler places an order for 42 with the mill."
+            },
+            {
+              "type": "p",
+              "text": "Compare the three signals. End customers went from ten to twelve. The bakery went from ten to 18. The wholesaler went from ten to 42. Each business used the same apparently prudent rule and each fulfilled every order. No shortages, panic buying or mistakes in arithmetic were required."
+            },
+            {
+              "type": "p",
+              "text": "This is a simple mechanism for the **bullwhip effect**, in which fluctuations in orders become larger farther upstream. One spike is an illustration. To establish amplification in actual data, compare variability at each stage over many periods using the same time buckets and equivalent units. Check whether a different product mix or an irregular ordering calendar explains the pattern."
+            },
+            {
+              "type": "h",
+              "text": "The silence after the rush"
+            },
+            {
+              "type": "p",
+              "text": "Suppose the wholesaler receives all 42 units by Tuesday morning. It starts Tuesday with 54 and ships twelve. Its new target, based on Tuesday’s order, is now 36. It has 42 left and cannot place a negative order. The mill hears nothing. Customer demand is still twelve."
+            },
+            {
+              "type": "p",
+              "text": "On Wednesday the wholesaler starts with 42 and ships twelve. It has 30 units left, so it orders six. On Thursday it opens with 36 and ships twelve. It orders twelve. The sequence observed at the mill is 42, zero, six, twelve. The bakery’s customers have bought exactly twelve boxes each day."
+            },
+            {
+              "type": "callout",
+              "label": "Draw three lines",
+              "text": "On paper mark four days across the page. Plot sales, bakery orders and wholesale orders on the same vertical scale. Cover the first two lines. What story would you tell about the neighborhood from the third line alone?"
+            },
+            {
+              "type": "h",
+              "text": "Change one assumption"
+            },
+            {
+              "type": "p",
+              "text": "Keep Monday’s actual shipment of 18. Give the wholesaler access to the bakery’s sales and a clear explanation that six units are for stocking the shelf. The wholesaler now estimates sustained demand at twelve and sets a target of 36. It has twelve left after shipping. The new order to the mill is 24 instead of 42. Some amplification remains because both firms are building inventory."
+            },
+            {
+              "type": "p",
+              "text": "Another option is to rebuild each shelf gradually. With a target increase of six, the bakery might add two units a day for three days, ordering fourteen each day if consumption stays at twelve. That gives the supplier a gentler transition. The bakery spends several days with less reserve than it wanted. A decision to smooth orders is also a decision about who carries the risk of a surprise."
+            },
+            {
+              "type": "h",
+              "text": "Make the journey take longer"
+            },
+            {
+              "type": "p",
+              "text": "Now deliveries take four days. If the buyer keeps ordering the full gap between physical stock and target, tomorrow’s calculation ignores what is already on the road. Count the inventory position instead. Add on-hand stock and confirmed outstanding orders, then subtract promised quantities still owed. A suitable target must now account for expected demand while waiting for replenishment and the desired reserve."
+            },
+            {
+              "type": "p",
+              "text": "Late shipments, supplier limits and unreliable promises change that calculation. Mark uncertain deliveries separately, record expected arrival dates and test what happens if a shipment slips. A confirmed truck due next week cannot cover a shortfall this afternoon."
+            },
+            {
+              "type": "h",
+              "text": "Take it out of the bakery"
+            },
+            {
+              "type": "p",
+              "text": "Consider a weekly report of staffing requests. A manager asks for eight temporary workers. Two cover permanently higher demand and six clear an old queue. If recruiting treats all eight as ongoing demand, it may make long commitments that become unnecessary once the backlog clears."
+            },
+            {
+              "type": "p",
+              "text": "The useful handoff contains three pieces of information. State what customers are consuming, how much of the request corrects an existing gap and how much is already committed. Then ask the receiving team to forecast next week’s request before it sees your answer. Where the forecasts disagree, you have found a decision rule worth examining."
+            }
+          ],
+          "takeaways": [
+            "An order can combine ongoing consumption with a one-time change in desired inventory.",
+            "Upstream planners can amplify a temporary change when they treat every order as fresh demand.",
+            "Faster information and slower stock correction address different parts of the mechanism."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A shop normally sells ten units daily and raises a two-day stock target when sales reach thirteen. It starts with twenty and sells thirteen. How many does it order to reach the new target?",
+              "options": [
+                "13",
+                "26",
+                "19"
+              ],
+              "answer": 2,
+              "explain": "Seven remain and the new target is 26. The order replaces thirteen sold and adds six to the shelf."
+            },
+            {
+              "type": "mcq",
+              "q": "Which information best separates sustained demand from shelf building?",
+              "options": [
+                "The supplier’s total invoice alone",
+                "The size of the largest delivery truck",
+                "Sales to customers and the planned change in inventory"
+              ],
+              "answer": 2,
+              "explain": "Both replacement and stock building appear in an order. The extra information separates their contributions."
+            },
+            {
+              "type": "mcq",
+              "q": "A supplier receives no order the day after a huge one. Which explanation fits steady consumer demand?",
+              "options": [
+                "Customers must have stopped buying.",
+                "The buyer is drawing down excess stock.",
+                "The buyer’s previous order must have been canceled."
+              ],
+              "answer": 1,
+              "explain": "Stock left from a large delivery can satisfy continuing sales without another immediate purchase."
+            },
+            {
+              "type": "mcq",
+              "q": "A branch has 14 units on hand, 11 confirmed on order and four owed to clients. What is its inventory position?",
+              "options": [
+                "25",
+                "29",
+                "21"
+              ],
+              "answer": 2,
+              "explain": "Add the eleven inbound units to fourteen, then subtract the four already owed."
+            },
+            {
+              "type": "mcq",
+              "q": "What trade is involved in spreading a reserve increase over several days?",
+              "options": [
+                "Orders fluctuate less while the buyer waits longer for the full reserve.",
+                "The desired reserve disappears permanently.",
+                "The buyer gets the full reserve sooner."
+              ],
+              "answer": 0,
+              "explain": "A smaller daily adjustment smooths the order stream but delays reaching the target."
+            },
+            {
+              "type": "mcq",
+              "q": "How would you test whether order variation actually amplifies upstream?",
+              "options": [
+                "Compare order and sales variability over many matching periods in equivalent units.",
+                "Compare a month of sales with one day of shipments.",
+                "Find one unusually large wholesale order."
+              ],
+              "answer": 0,
+              "explain": "Equivalent periods and units make the signals comparable. A single large order may represent routine batching."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Find the real constraint",
+      "summary": "Decide where an extra hour, a smaller batch or a little slack will actually improve the result.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "The fastest scanner in the building",
+          "hook": "A beautifully automated first step can fill a room with unfinished work.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "An archive has three stations. A clerk can scan 60 files an hour. A second clerk can check 24. A third can publish 40. There is always more material to scan, and every file must pass through all three stations exactly once. A vendor offers to double scanning speed. How many more files could the archive consistently publish each hour?"
+            },
+            {
+              "type": "p",
+              "text": "At most 24 files per hour can make the full journey in either arrangement. The checking station sets the tightest upper bound on sustained output. Call this the **bottleneck**. Faster scanning can create a larger pile before checking without adding a single published file."
+            },
+            {
+              "type": "h",
+              "text": "Follow the scarce minute"
+            },
+            {
+              "type": "p",
+              "text": "Suppose the checker spends ten of every 60 minutes searching for filenames. The other 50 minutes produce 24 checks. If a scanning clerk can prepare those names perfectly and the time per check stays fixed, the checker could handle about 29 per hour. That is a plausible reason to buy better scanning software. The value comes from freeing time at the constrained station."
+            },
+            {
+              "type": "p",
+              "text": "A constraint can move. Raise checking capacity to 45 files per hour and publication becomes the tightest limit at 40. If requests fall to fifteen an hour, demand itself limits sustained output. A pile seen once may simply be the remains of a large delivery."
+            },
+            {
+              "type": "callout",
+              "label": "Field exercise",
+              "text": "Trace one document through your own process. Write the number of finished documents each stage could support per day. Account for repeat visits. If every document needs two signatures from the same reviewer, 40 signatures buy only 20 completed documents."
+            },
+            {
+              "type": "p",
+              "text": "Do this calculation before pricing a tool. Ask which minutes it frees, who can use those minutes and how a customer would notice."
+            }
+          ],
+          "takeaways": [
+            "A required stage with the least effective capacity sets an upper bound on sustained throughput.",
+            "An improvement elsewhere can still help when it frees time at the constraint."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Three sequential stages can process 14, 22 and 18 items per hour. Demand is ample. Which upgrade raises the capacity ceiling?",
+              "options": [
+                "Raise the second stage to 30.",
+                "Raise the last stage to 24.",
+                "Raise the first stage to 17."
+              ],
+              "answer": 2,
+              "explain": "Every item needs the first stage, which initially limits the whole line to fourteen per hour."
+            },
+            {
+              "type": "mcq",
+              "q": "A reviewer can perform 90 checks daily. Each case requires three checks from that reviewer. How many finished cases can those checks support?",
+              "options": [
+                "30",
+                "90",
+                "270"
+              ],
+              "answer": 0,
+              "explain": "Divide available checks by checks required per finished case."
+            },
+            {
+              "type": "mcq",
+              "q": "Why might faster intake still help a review-limited team?",
+              "options": [
+                "It gives reviewers a larger pile of identical work.",
+                "It prepares cleaner files that need fewer review minutes.",
+                "It raises the published intake count."
+              ],
+              "answer": 1,
+              "explain": "If each case consumes less scarce review time, the same reviewer can finish more cases."
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "The price of a full calendar",
+          "hook": "Two identical days have the same workload and remarkably different waits.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "You run a repair counter. Each job takes ten minutes. Six customers arrive during the first hour. If they arrive exactly ten minutes apart starting at opening, nobody waits. If all six arrive together at opening, their waits are zero, ten, twenty, thirty, forty and fifty minutes. Average wait is 25 minutes. The worker performs the same hour of labor in both cases."
+            },
+            {
+              "type": "p",
+              "text": "The difference is **variability**, the uneven spacing of arrivals or the uneven time required to serve them. A worker cannot store an idle minute at nine and spend it twice at ten. Spare capacity helps when it arrives after a burst and can clear the remaining queue."
+            },
+            {
+              "type": "h",
+              "text": "A small disturbance"
+            },
+            {
+              "type": "p",
+              "text": "Take a counter that normally handles six jobs an hour and receives five. A surprise delivery adds four jobs to the queue. With a net clearance rate of one job an hour, that extra work takes about four hours to absorb if normal demand continues evenly. At an arrival rate of four, the same disturbance takes about two hours."
+            },
+            {
+              "type": "p",
+              "text": "**Utilization** is the fraction of available capacity demanded over a period in this example. At six arrivals per hour, nominal utilization reaches 100 percent. An extra batch can persist all afternoon because ordinary arrivals claim every new slot. At that load, a perfect schedule is fragile."
+            },
+            {
+              "type": "callout",
+              "label": "Test your week",
+              "text": "Put a 45-minute surprise on Tuesday’s calendar. Find the first uncommitted 45 minutes after it that can absorb displaced work. If the answer is Saturday, your Tuesday plan depends on weekend capacity."
+            },
+            {
+              "type": "p",
+              "text": "The best amount of spare time depends on what a wait costs, how variable the work is and whether someone else can help when demand spikes."
+            }
+          ],
+          "takeaways": [
+            "The same average workload can produce very different waits.",
+            "Recovery speed depends on capacity left after ordinary demand is served."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Four customers arrive together at an empty counter. Each job takes six minutes. What is their mean wait before service?",
+              "options": [
+                "Six minutes",
+                "Fifteen minutes",
+                "Nine minutes"
+              ],
+              "answer": 2,
+              "explain": "The four waits are zero, six, twelve and eighteen minutes. Their sum is 36 minutes."
+            },
+            {
+              "type": "mcq",
+              "q": "A desk can handle twelve cases per hour and normally gets ten. How long to absorb six extra cases at steady rates?",
+              "options": [
+                "Three hours",
+                "Half an hour",
+                "Six hours"
+              ],
+              "answer": 0,
+              "explain": "Normal arrivals leave two places an hour for extra work. Six places take three hours."
+            },
+            {
+              "type": "mcq",
+              "q": "Which change could reduce waiting even if total labor and demand stay the same?",
+              "options": [
+                "Move all appointments to opening time.",
+                "Spread appointments more evenly across available slots.",
+                "Eliminate every gap between variable-length bookings."
+              ],
+              "answer": 1,
+              "explain": "Matching arrival times more closely to available service reduces the size of bursts."
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "The last signature before lunch",
+          "hook": "A task taking thirty seconds can spend almost a day waiting for its turn.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "A colleague signs travel requests every afternoon at four. Your request arrives at 4:01 p.m. on Monday. It takes thirty seconds to sign on Tuesday. The form is beautifully designed. Improving the signature step by another ten seconds will scarcely affect your experience."
+            },
+            {
+              "type": "p",
+              "text": "The colleague processes requests in a **batch**, a group handled together. Batching can be sensible. Opening records, reviewing policy and returning to another task all take time. Grouping requests lets several share the cost of setting up. The price is waiting for the next group."
+            },
+            {
+              "type": "h",
+              "text": "Put the two costs beside each other"
+            },
+            {
+              "type": "p",
+              "text": "Imagine a continuous service where requests arrive evenly across each hour. A clerk starts a batch on the hour and accepts everything that arrived before that cutoff. The mean wait until a batch starts is about 30 minutes. A request just after the cutoff waits nearly an hour. One just before it waits almost no time."
+            },
+            {
+              "type": "p",
+              "text": "Starting a batch every fifteen minutes brings that average down to roughly seven and a half minutes. But if each setup consumes three minutes, the clerk now spends twelve minutes an hour setting up instead of three. Leave enough time for actual processing or you can turn a short batching delay into a growing backlog."
+            },
+            {
+              "type": "callout",
+              "label": "Run the experiment",
+              "text": "Choose an inbox you check in groups. Estimate the time it takes to get oriented after opening it. Then compare the waiting saved by one additional check with the work you would interrupt to do it."
+            },
+            {
+              "type": "p",
+              "text": "If arrivals cluster just before the cutoff, the half-interval estimate will be too high. If they cluster just after it, the estimate will be too low. A handful of timestamps can make this a much better calculation."
+            }
+          ],
+          "takeaways": [
+            "Batching spreads setup costs across items while introducing a wait for the next batch.",
+            "Half the interval estimates mean wait to the next cutoff only for arrivals spread evenly through it."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A report runs every four hours around the clock. Submissions are evenly spread. What is the mean wait to the next run?",
+              "options": [
+                "Two hours",
+                "Four hours",
+                "One hour"
+              ],
+              "answer": 0,
+              "explain": "Waiting ranges evenly from almost zero to nearly four hours. The midpoint is two."
+            },
+            {
+              "type": "mcq",
+              "q": "Each run requires five minutes of setup. What changes when a service goes from one to four runs an hour?",
+              "options": [
+                "Setup consumes five additional minutes an hour.",
+                "Setup time per hour stays unchanged.",
+                "Setup consumes fifteen additional minutes an hour."
+              ],
+              "answer": 2,
+              "explain": "Four setups cost twenty minutes in total, compared with five previously."
+            },
+            {
+              "type": "mcq",
+              "q": "A partner sends nearly all files just after your hourly cutoff. Which change targets the actual delay with little extra setup?",
+              "options": [
+                "Shorten the processing step by a few seconds.",
+                "Collect files less frequently.",
+                "Shift the cutoff to just after the partner’s delivery."
+              ],
+              "answer": 2,
+              "explain": "Coordinating the timing lets the partner’s files catch the existing batch without adding runs."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "The empty seat that earns its keep",
+          "hook": "Sometimes the best place to put a reserve is immediately before the slowest step.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "A small theater prints tickets at one desk and checks them at the door. The printer can issue 100 tickets an hour while the door can check 80. The printer occasionally pauses for six minutes to change paper. If every guest must stand at the printer until the door is ready, each pause leaves the door with nothing to check."
+            },
+            {
+              "type": "p",
+              "text": "Allow a small group of ticketed guests to wait between the two stations. At 80 checks an hour, eight waiting guests can keep the door occupied for six minutes. That waiting group is a **buffer**, a reserve that lets adjacent stages continue working through a brief mismatch."
+            },
+            {
+              "type": "h",
+              "text": "A reserve needs time to refill"
+            },
+            {
+              "type": "p",
+              "text": "After the printer restarts, it can prepare twenty more tickets per hour than the door consumes. Replacing eight tickets’ worth of reserve takes 24 minutes at those rates, assuming enough demand. Another pause ten minutes later could exhaust the partly replenished buffer."
+            },
+            {
+              "type": "p",
+              "text": "The same principle works with information. A writer keeps a short list of fully researched topics so a delayed interview need not stop the next issue. If research usually finishes only as quickly as writing consumes topics, the reserve cannot recover after an interruption without extra effort."
+            },
+            {
+              "type": "callout",
+              "label": "Choose a buffer",
+              "text": "Pick a project that often waits for another person. Find a small piece of finished preparation you can keep available. Decide how much delay it should cover and what signal tells you to replenish it."
+            },
+            {
+              "type": "p",
+              "text": "Buffers cost something. People waiting at a door give up time and take up space. Prepared stories can go stale. Sometimes a spare printer or a better schedule is cheaper than carrying a reserve. Compare the alternatives against the interruption you actually observe."
+            }
+          ],
+          "takeaways": [
+            "A buffer protects the next stage only until the reserve is exhausted.",
+            "Replenishment depends on the difference between production and consumption rates."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A machine uses three prepared parts a minute. How many ready parts cover a four-minute supply pause?",
+              "options": [
+                "7",
+                "12",
+                "4"
+              ],
+              "answer": 1,
+              "explain": "Consumption during the pause is three parts per minute times four minutes."
+            },
+            {
+              "type": "mcq",
+              "q": "A reserve is down ten units. Production is eight per hour and use is six. When will the reserve recover if rates hold?",
+              "options": [
+                "One hour and fifteen minutes",
+                "Ten hours",
+                "Five hours"
+              ],
+              "answer": 2,
+              "explain": "Only two units per hour remain available to replenish the reserve."
+            },
+            {
+              "type": "mcq",
+              "q": "Which reserve would best protect a proofreader from brief interruptions in drafting?",
+              "options": [
+                "A small queue of finished drafts ready for proofreading",
+                "A large list of possible article topics",
+                "An archive of already published articles"
+              ],
+              "answer": 0,
+              "explain": "The proofreader needs work that can be used immediately. Ideas still require drafting."
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "The ten o’clock deadline",
+          "hook": "Redesign a morning publication when every department insists it is already efficient.",
+          "kind": "deep",
+          "minutes": 16,
+          "body": [
+            {
+              "type": "p",
+              "text": "A small publisher sends a daily briefing to a network of shops. Each edition contains twelve local updates. The editor promises delivery by ten every morning. Writers say drafts are ready in plenty of time. The production team has bought a faster publishing tool. The email still goes out late."
+            },
+            {
+              "type": "p",
+              "text": "Take charge of tomorrow’s schedule. Everyone starts at eight. Treat minutes as exact for the first calculation. This deliberately tidy version will let you identify what needs to be measured when a real day refuses to cooperate."
+            },
+            {
+              "type": "h",
+              "text": "Three desks and a clock"
+            },
+            {
+              "type": "p",
+              "text": "One writer prepares each update in five minutes. One editor checks each update in eight minutes. One producer formats each update in three minutes. A person can work on only one update at once. Each update must pass through the three desks in that order. Different people can work at the same time. The email goes out immediately after all twelve updates are formatted."
+            },
+            {
+              "type": "p",
+              "text": "The current practice is to send a complete set of twelve drafts to the editor, who sends a complete set to production. Writing takes 60 minutes. Checking takes 96. Formatting takes 36. The last update is ready 192 minutes after opening, at 11:12. Halving formatting time would save eighteen minutes. The edition would still miss ten by 54 minutes."
+            },
+            {
+              "type": "callout",
+              "label": "Your decision",
+              "text": "You have a choice of changing the handoff rule or hiring a second writer. Put the two options on separate sheets. Predict which gets you closer to ten without changing what appears in the email."
+            },
+            {
+              "type": "h",
+              "text": "Separate the internal and external batches"
+            },
+            {
+              "type": "p",
+              "text": "Readers want one complete edition. That says nothing about how many drafts the editor needs to receive at a time. Suppose the writer hands over each draft immediately. The editor starts the first check at 8:05 and finishes at 8:13. The second draft arrived at 8:10. The editor can start it immediately. From then on drafts arrive every five minutes while the editor takes eight to clear each one."
+            },
+            {
+              "type": "p",
+              "text": "After the first five minutes, the editor has 96 minutes of uninterrupted checking. The last check ends at 9:41. The producer needs three more minutes and can keep up with every earlier handoff. The complete edition is ready at 9:44. The same 192 minutes of labor now fit into 104 minutes of elapsed time because work overlaps across the desks."
+            },
+            {
+              "type": "p",
+              "text": "For comparison, hiring a second equally fast writer under the old batch rule cuts drafting to 30 minutes under an ideal split. Checking and formatting still require 132 minutes after that. The briefing is ready at 10:42. The extra person helps, yet the rule change alone helps more."
+            },
+            {
+              "type": "h",
+              "text": "The editor raises an objection"
+            },
+            {
+              "type": "p",
+              "text": "Every separate handoff requires the editor to open a record, switch context and acknowledge receipt. Suppose that adds two minutes per handoff, outside the eight minutes of checking per item. Sending twelve separate drafts now costs 24 extra minutes at the slowest station. The editor finishes at 10:05 and the producer finishes at 10:08."
+            },
+            {
+              "type": "p",
+              "text": "Try sending two drafts at a time. The first pair arrives at 8:10. The editor needs two minutes of setup and sixteen minutes of checking per pair. Six pairs take 108 minutes, with no shortage of work after the first pair. The last check ends at 9:58. If the editor passes each checked item straight to production, the last three minutes take the finish to 10:01."
+            },
+            {
+              "type": "callout",
+              "label": "Check the boundary",
+              "text": "Why did we add only three minutes of production at the end? What would happen if production had to receive the final pair together? Write down both finish times before continuing."
+            },
+            {
+              "type": "p",
+              "text": "Receiving both at once would require six minutes after the final check, giving 10:04. The editor’s handoff rule matters independently of the writer’s. Small differences in an apparently trivial description can change whether a deadline is feasible."
+            },
+            {
+              "type": "h",
+              "text": "Spend your automation budget"
+            },
+            {
+              "type": "p",
+              "text": "A proposal arrives to create a single shared work list that opens once each morning. Suppose the editor can start that setup at eight, spend two minutes on it and then process individual items without further setup time. If the editor is ready when the first draft arrives, the predicted finish returns to 9:44. The gain comes from removing repeated work where it constrains the schedule."
+            },
+            {
+              "type": "p",
+              "text": "Compare that with a faster writing assistant. If it cuts writing to three minutes per update under the same shared-list arrangement, the first item arrives two minutes earlier. The editor still needs 96 minutes. Production still needs three after the last check. You have saved two minutes on the deadline even though you have freed 24 minutes of the writer’s day. Decide what the writer could usefully do with that extra time."
+            },
+            {
+              "type": "h",
+              "text": "Break the neat model"
+            },
+            {
+              "type": "p",
+              "text": "A real update sometimes comes back for correction. Suppose two updates each require six extra minutes of editor time and the corrected drafts are always available without further waiting. The 9:44 finish moves to 9:56. If the very last update needs a ten-minute phone call before its correction can start, there may be no other work left to cover the wait. The deadline can slip again."
+            },
+            {
+              "type": "p",
+              "text": "A missing interview near the start of the morning is different. If plenty of other drafts are ready, the editor may work around the delay. Record idle time at the editor’s desk and the reason for it. A long list of incomplete ideas can coexist with a shortage of usable drafts."
+            },
+            {
+              "type": "h",
+              "text": "Run a fair trial"
+            },
+            {
+              "type": "p",
+              "text": "For a week, keep the same publication deadline and quality standard. Record first draft time, editor setup minutes, time spent waiting for usable drafts, extra checks and final send time. In the same log, mark unusually difficult editions and any time spent preparing the next morning’s work the night before."
+            },
+            {
+              "type": "p",
+              "text": "Compare similar mornings under each rule. Count how often the email makes ten and how often a correction has to go out later. A faster send that requires a second email to fix errors transfers effort to readers. Also track evening preparation. A morning deadline quietly purchased with an earlier start is a different bargain."
+            },
+            {
+              "type": "p",
+              "text": "Write down the condition that would make you abandon the shared list. For example, if the editor misses urgent corrections because individual handoffs disappear into an unmarked stream, restore an explicit alert for changed material. That is a targeted repair of the mechanism you changed. You can keep the gain from eliminating routine setup without pretending that every update deserves the same treatment."
+            }
+          ],
+          "takeaways": [
+            "Internal work can flow one item at a time even when readers receive a single batch.",
+            "Elapsed time depends on overlap, setup and the final handoff as well as total labor.",
+            "The value of saving a minute depends on where that minute falls in the schedule."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Three stations take four, seven and two minutes per item. Four items move individually with no setup. How long until the last one finishes?",
+              "options": [
+                "34 minutes",
+                "52 minutes",
+                "28 minutes"
+              ],
+              "answer": 0,
+              "explain": "The first item takes thirteen minutes. Each of the other three adds seven minutes because the middle station sets the pace."
+            },
+            {
+              "type": "mcq",
+              "q": "Why can the editor keep working once five-minute drafts start arriving for eight-minute checks?",
+              "options": [
+                "The producer can check drafts while formatting.",
+                "The next draft arrives before the current check finishes.",
+                "The writer has already finished every draft."
+              ],
+              "answer": 1,
+              "explain": "The writer supplies work more rapidly than the editor consumes it, given these fixed times."
+            },
+            {
+              "type": "mcq",
+              "q": "Each handoff costs two minutes of editor setup. How much setup is saved by moving from twelve individual handoffs to six pairs?",
+              "options": [
+                "Six minutes",
+                "Twenty-four minutes",
+                "Twelve minutes"
+              ],
+              "answer": 2,
+              "explain": "There are six fewer handoffs at two minutes apiece. Later arrival of the first pair can offset part of that saving."
+            },
+            {
+              "type": "mcq",
+              "q": "Why might an interview delay at the end of the morning be especially costly?",
+              "options": [
+                "The writer’s average drafting time must rise permanently.",
+                "The editor may have no alternative work left to cover the delay.",
+                "The producer needs every earlier item formatted again."
+              ],
+              "answer": 1,
+              "explain": "Earlier in the process other ready work can occupy the editor. A missing final item can directly delay release."
+            },
+            {
+              "type": "mcq",
+              "q": "Which proposal could free considerable labor yet barely move the deadline on an editor-limited line?",
+              "options": [
+                "Speed up a writer who already supplies work faster than the editor can check it.",
+                "Remove repeated setup from the busy editor.",
+                "Eliminate a long mandatory wait after the last check."
+              ],
+              "answer": 0,
+              "explain": "The faster writer may advance the first draft only slightly while the editor’s total work stays fixed."
+            },
+            {
+              "type": "mcq",
+              "q": "Which measurement would reveal that earlier delivery came at a cost to readers?",
+              "options": [
+                "The number of documents in the shared list",
+                "Corrections sent after publication",
+                "The number of minutes saved opening files"
+              ],
+              "answer": 1,
+              "explain": "Follow-up corrections expose errors readers may have acted on. Internal efficiency measures miss that cost."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Design a change you can defend",
+      "summary": "Predict how people will adapt, choose a comparison and decide when to stop an experiment.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "The shortest call in town",
+          "hook": "Your service staff hit the target. Customers start calling twice.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "A repair service offers a prize for the shortest average phone call. One agent learns to ask callers to find their serial number and ring back. Another stays on the line while the caller looks for the number. Both eventually arrange the same repair. Who wins the prize?"
+            },
+            {
+              "type": "p",
+              "text": "Suppose the first agent spends two minutes on the first call and four on the second. The other spends five minutes on a single call. The first agent averages three minutes a call and uses six minutes per repair. The second averages five minutes a call and uses five minutes per repair. The apparent winner consumes more staff time and asks the customer to make another call."
+            },
+            {
+              "type": "h",
+              "text": "When the measure changes behavior"
+            },
+            {
+              "type": "p",
+              "text": "A **proxy** is a quantity used to represent something harder to observe. Short calls can provide useful evidence about efficiency when the way calls are handled stays roughly constant. Once rewards depend on the number, people have a reason to change the relationship between the number and the outcome."
+            },
+            {
+              "type": "p",
+              "text": "That can happen without deceit. An agent may sincerely believe that asking people to call back is the fairest way to keep the line moving. Look for choices the measure makes attractive before drawing conclusions about intent."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Take a target you use for yourself, such as books finished. Invent a way to improve the number while learning less. Then choose one observation that would expose the trick, such as explaining a difficult idea from memory a week later."
+            },
+            {
+              "type": "p",
+              "text": "No single replacement number is immune. Count total effort per resolved problem, inspect repeat contacts and sample unresolved cases. Look at all three before deciding which practice deserves a reward."
+            }
+          ],
+          "takeaways": [
+            "A proxy can lose its usefulness when people change how they achieve it.",
+            "Measure the full customer problem across repeat contacts."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A team is rewarded for closing tickets. Which change could improve the score while worsening service?",
+              "options": [
+                "Resolving the cause of a recurring fault",
+                "Closing a ticket after each reply and creating a new one for the next contact",
+                "Combining duplicate reports under a single case"
+              ],
+              "answer": 1,
+              "explain": "Splitting one unresolved problem into many closed records raises the count without necessarily helping the customer."
+            },
+            {
+              "type": "mcq",
+              "q": "An agent handles three two-minute calls to solve one problem. A colleague handles one five-minute call for an equivalent problem. Which uses less staff time?",
+              "options": [
+                "The colleague handling one call",
+                "The agent handling three calls",
+                "Both use the same time"
+              ],
+              "answer": 0,
+              "explain": "Three short calls cost six minutes in total. Per-call averages conceal the extra contact."
+            },
+            {
+              "type": "mcq",
+              "q": "Why examine unresolved cases alongside effort per resolved case?",
+              "options": [
+                "Unresolved cases always take less time.",
+                "Every unresolved case must be a duplicate.",
+                "The desk could improve the ratio by avoiding difficult cases."
+              ],
+              "answer": 2,
+              "explain": "A ratio based only on successes can reward excluding the cases most in need of attention."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "When a saving comes back as demand",
+          "hook": "You make reports ten times easier to order. How much time will you save?",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "Suppose a weekly report takes 30 minutes to prepare. Four teams request one each, so the job occupies two hours. You build a tool that produces a report in three minutes. At the original volume, four reports would now take twelve minutes. You pencil in a saving of 108 minutes."
+            },
+            {
+              "type": "p",
+              "text": "A month later, every team asks for ten variations. Forty reports take 120 minutes. The entire expected time saving has vanished, even before you count the minutes people spend reading them."
+            },
+            {
+              "type": "h",
+              "text": "Ask what became cheaper"
+            },
+            {
+              "type": "p",
+              "text": "The cost of asking for one more comparison has fallen. People may request work they previously considered too expensive. This response is a **rebound effect** when increased use offsets part or all of an efficiency gain. The size of the response is an empirical question. A report with a fixed legal schedule may see almost none."
+            },
+            {
+              "type": "p",
+              "text": "There is an important distinction between time saved and value created. Forty comparisons may expose a problem the original four would miss. If the tool helps people make a better decision for the same time cost, it can still be worthwhile. If every version reaches the same crowded inbox, the real constraint may now be attention."
+            },
+            {
+              "type": "callout",
+              "label": "Predict the break-even point",
+              "text": "Take a task you might automate. Divide current total minutes by the new minutes per item. That gives the volume at which the original labor budget is exhausted, assuming no fixed overhead. Subtract maintenance time from the budget first if it applies."
+            },
+            {
+              "type": "p",
+              "text": "Ask requesters to identify the decision a new report will change. Where several teams ask the same question, a shared view might be worth more than another increase in generation speed."
+            }
+          ],
+          "takeaways": [
+            "Efficiency per item and total resource use can move in opposite directions.",
+            "Include induced demand and maintenance when estimating the value of an automation."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A process used to take 90 minutes a week. A new tool needs 15 minutes of maintenance and three minutes per output. How many outputs fit the old budget?",
+              "options": [
+                "30",
+                "35",
+                "25"
+              ],
+              "answer": 2,
+              "explain": "Maintenance leaves 75 minutes, enough for 25 outputs at three minutes each."
+            },
+            {
+              "type": "mcq",
+              "q": "A cheaper service generates twice as many requests. What can you conclude about its value?",
+              "options": [
+                "It has failed because demand increased.",
+                "You need to know what the extra requests accomplish and what they cost.",
+                "It has succeeded because more people use it."
+              ],
+              "answer": 1,
+              "explain": "Additional use can represent valuable new work or waste. Volume alone cannot distinguish them."
+            },
+            {
+              "type": "mcq",
+              "q": "When would you expect less rebound in report volume?",
+              "options": [
+                "A dashboard lets every reader request unlimited variations instantly.",
+                "Previously rationed requests become free and immediate.",
+                "A recipient accepts exactly one fixed report each month."
+              ],
+              "answer": 2,
+              "explain": "A binding limit on accepted reports restricts the response to lower production cost."
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "The branch that was going to improve anyway",
+          "hook": "You give a tool to the worst-performing branch and get spectacular results.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "On Friday you choose the slowest of ten branches for a trial. The following week its response time improves by almost half. The manager would like to roll out the tool everywhere. Before signing off, ask why this branch came last in the first place."
+            },
+            {
+              "type": "p",
+              "text": "Imagine ten branches with identical long-run performance. One happens to have two people away and a surprise delivery on the same day. Choosing the worst week selects a branch that probably had unusually bad luck. Next week the same combination may disappear. Even with no intervention, an extreme result can be followed by a more ordinary one."
+            },
+            {
+              "type": "p",
+              "text": "This tendency is called **regression toward the mean**. It arises here because the exceptional week contains temporary variation that does not carry forward fully. A persistently understaffed branch could remain slow. The effect gives you a reason to seek a comparison, not a guarantee that every bad week will improve."
+            },
+            {
+              "type": "h",
+              "text": "Find the missing outcome"
+            },
+            {
+              "type": "p",
+              "text": "The **counterfactual** is what would have happened to the same branch at the same time without the change. You cannot observe both histories. You can improve your estimate by identifying several eligible branches before the trial, assigning the start order by chance and comparing early starters with those still waiting."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Sketch four weeks of performance for two imaginary branches. Give both an exceptional delay in week two. Introduce a tool at only one in week three. Draw a recovery at both. How much of the first branch’s recovery still looks unique?"
+            },
+            {
+              "type": "p",
+              "text": "Shared staff can complicate the comparison. If a tool frees a person to help a waiting branch, the effect reaches both groups. Record transfers and consider testing whole teams that share resources."
+            }
+          ],
+          "takeaways": [
+            "Selecting an extreme case can make an ordinary recovery look like an intervention effect.",
+            "A comparison group helps estimate the outcome that would have occurred without the change."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why might the branch with the worst single week improve without help?",
+              "options": [
+                "Selection favored a branch with an unusually unfavorable temporary shock.",
+                "A ranking requires the worst branch to improve next week.",
+                "All branches eventually become equally efficient."
+              ],
+              "answer": 0,
+              "explain": "A temporary shock may fade. The selection process makes those shocks especially likely in the chosen branch."
+            },
+            {
+              "type": "mcq",
+              "q": "A treated team improves by twelve minutes. A comparable untreated team improves by nine. What incremental improvement does a simple comparison of changes suggest?",
+              "options": [
+                "Three minutes",
+                "Twelve minutes",
+                "Twenty-one minutes"
+              ],
+              "answer": 0,
+              "explain": "Subtract the nine-minute common improvement from twelve. Treating the difference as causal requires a credible assumption about how the teams would otherwise have evolved."
+            },
+            {
+              "type": "mcq",
+              "q": "How can a successful tool make a trial underestimate its effect?",
+              "options": [
+                "The comparison group continues its usual work independently.",
+                "Treated staff help the comparison group with the time they save.",
+                "The tool records individual completion times accurately."
+              ],
+              "answer": 1,
+              "explain": "Benefits leaking into the comparison group narrow the measured difference between groups."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Decide when to turn it off",
+          "hook": "A successful pilot can become impossible to judge if you move the finish line.",
+          "kind": "bite",
+          "minutes": 6,
+          "body": [
+            {
+              "type": "p",
+              "text": "You give a new scheduling assistant to a single team. On Monday it saves half an hour. On Tuesday it sends two people to the same site. On Wednesday it makes a perfect schedule in seconds. The person who built it wants another week. The dispatcher wants the old sheet back."
+            },
+            {
+              "type": "p",
+              "text": "Which outcome did you agree would count as success? If the answer keeps changing with the latest result, almost any story can win. Before starting, write a **decision rule** linking observable results to a specific next action."
+            },
+            {
+              "type": "h",
+              "text": "Three different jobs"
+            },
+            {
+              "type": "p",
+              "text": "The main outcome measures what you want to improve. Here it might be total planning minutes for a full week of assignments, including manual corrections. A **guardrail** tracks harm you refuse to trade away, such as uncovered shifts. A process measure checks whether the proposed mechanism operated. For example, count how often the assistant received an accurate availability list."
+            },
+            {
+              "type": "p",
+              "text": "Begin in shadow mode. Let the assistant propose a schedule while a person prepares the official one independently. Compare the two against actual requirements. This can reveal impossible assignments without creating real confusion. It cannot establish how quickly a dispatcher will handle a live exception, because nobody has had to do that yet."
+            },
+            {
+              "type": "callout",
+              "label": "Write your exit rule",
+              "text": "Name a person who can return the team to its old procedure. Give them a specific trigger, a way to recover changes made during the trial and a time by which the team should know which schedule is authoritative."
+            },
+            {
+              "type": "p",
+              "text": "A tiny pilot may reveal a serious failure. A clean week offers weaker reassurance about rare events. Expand gradually, retain a way back and keep looking for failures that the first team was unlikely to encounter."
+            }
+          ],
+          "takeaways": [
+            "Choose the main outcome, unacceptable harms and decision rule before seeing the results.",
+            "A shadow trial can test proposed outputs without proving that live operations will improve."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which guardrail belongs beside minutes saved preparing a delivery roster?",
+              "options": [
+                "Number of rows in the exported roster",
+                "Seconds spent generating the first draft",
+                "Required stops left unassigned"
+              ],
+              "answer": 2,
+              "explain": "Missed stops represent a service failure that speed alone can hide."
+            },
+            {
+              "type": "mcq",
+              "q": "A shadow test produces flawless proposed schedules. What still needs testing?",
+              "options": [
+                "Whether the assistant can ever generate a valid schedule",
+                "How operators handle exceptions when using the schedule for real",
+                "Whether the recorded test schedules had visible conflicts"
+              ],
+              "answer": 1,
+              "explain": "A trial without operational consequences cannot fully reproduce live behavior or recovery."
+            },
+            {
+              "type": "mcq",
+              "q": "What makes a rollback plan credible?",
+              "options": [
+                "A named owner can restore the prior process and reconcile changes made during the trial.",
+                "The previous version of the app still exists somewhere.",
+                "The team agrees to discuss rollback if complaints arrive."
+              ],
+              "answer": 0,
+              "explain": "Recovery requires authority, current information and an executable procedure."
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "Should the machine get the job?",
+          "hook": "Make the decision on a pilot that saves hours on paper and leaves people working late.",
+          "kind": "deep",
+          "minutes": 16,
+          "body": [
+            {
+              "type": "p",
+              "text": "A network of community theaters processes reimbursement forms for visiting performers. The administrator at each theater checks the receipts and sends a packet to a central desk. A new assistant reads the packets, prepares a draft entry and flags anything it cannot interpret. The proposal is to use it at every theater next month."
+            },
+            {
+              "type": "p",
+              "text": "You have been asked for a recommendation. A demonstration shows a clean packet turning into an entry in seconds. At one pilot site, staff say Friday afternoons are worse than ever. The director believes both observations. Your task is to work out how they can be true at the same time."
+            },
+            {
+              "type": "h",
+              "text": "The promise"
+            },
+            {
+              "type": "p",
+              "text": "Start with the person waiting for reimbursement. They care about the time between submitting a complete claim and receiving a correct decision. The theater also cares about the work required to reach that decision. Measure those separately. A system that saves labor at the cost of a longer wait might be acceptable under some circumstances. It should never pass unnoticed."
+            },
+            {
+              "type": "p",
+              "text": "Use a fictional week of 100 claims. Under the old procedure, each takes six minutes at the theater and four minutes at the central desk. Assume all claims are eventually resolved. The network spends 600 local minutes and 400 central minutes, a total of 1,000 minutes. For this exercise, count minutes equally across teams. A cost comparison could apply different rates later."
+            },
+            {
+              "type": "p",
+              "text": "Under the new procedure each claim takes two minutes locally. At the central desk, clean drafts need two minutes of checking. Flagged drafts take eighteen minutes each in total, including review and correction. A specialist spends another 60 minutes each week maintaining the tool. For now, assume no other work changes."
+            },
+            {
+              "type": "callout",
+              "label": "Take a position",
+              "text": "At a flag rate of one quarter, predict whether total labor falls and whether the central desk has more work. Write down your answer before doing the arithmetic."
+            },
+            {
+              "type": "h",
+              "text": "Two valid answers"
+            },
+            {
+              "type": "p",
+              "text": "Local labor falls to 200 minutes. At the center, 75 clean drafts need 150 minutes. The 25 flagged drafts need 450. The center now needs 600 minutes. Add specialist time and the total is 860. The network saves 140 minutes while the central desk gains 200 minutes of work. The specialist is a separate resource in this example."
+            },
+            {
+              "type": "p",
+              "text": "Suppose the desk has only 500 minutes available for these claims each week after its other duties. The old workload fit. The new workload exceeds capacity by 100 minutes. If the mix stays constant and nothing else changes, unfinished work grows by 100 minutes every week. In four weeks the desk acquires 400 minutes of extra work. Which claims are left undone depends on the order of service."
+            },
+            {
+              "type": "p",
+              "text": "Reported completion time can still look wonderful. If reviewers clear the clean drafts first, many people get a quick answer while difficult claims accumulate. Count open claims by age, record the oldest flag and check whether performers with unfamiliar receipt formats wait longer. A group with few claims can disappear in the overall average."
+            },
+            {
+              "type": "h",
+              "text": "Find both break-even points"
+            },
+            {
+              "type": "p",
+              "text": "Call the number of flagged claims out of a hundred F. If all drafts were clean, central review would take 200 minutes. Each flag replaces two minutes with eighteen, adding sixteen minutes. Central workload is therefore 200 + 16F. The network total is 460 + 16F after adding the 200 local minutes and 60 specialist minutes."
+            },
+            {
+              "type": "p",
+              "text": "At 33 flags, total labor is 988 minutes. At 34, it is 1,004. The network still saves time with 33 flags. The desk has a much tighter limit. At eighteen flags it needs 488 minutes. At nineteen it needs 504. Even eighteen leaves only twelve minutes for surprises. The point where a proposal saves labor and the point where it can operate with available staff are different."
+            },
+            {
+              "type": "callout",
+              "label": "Stress the model",
+              "text": "Suppose a busy week brings 120 claims and fifteen percent are flagged. Work out whether the center can cope. Keep its weekly budget at 500 minutes and use the same per-claim times."
+            },
+            {
+              "type": "p",
+              "text": "There are eighteen flags. The clean baseline is now 240 minutes for 120 claims. Add another 288 minutes for the flags and the center needs 528. A favorable percentage can mask an absolute workload that no longer fits."
+            },
+            {
+              "type": "h",
+              "text": "Choose an intervention"
+            },
+            {
+              "type": "p",
+              "text": "One proposal is to lower the sensitivity of the flagging rule. That would send fewer drafts for lengthy review. It could also let inaccurate claims through. To evaluate the change, have a qualified reviewer independently inspect a sample of apparently clean claims. Record corrections discovered after the decision. Studying only flagged claims leaves you blind to mistakes the tool never noticed."
+            },
+            {
+              "type": "p",
+              "text": "Another proposal is to show local staff which fields cause repeated flags and let them correct missing information before submission. Suppose this adds one minute to every local claim and cuts flags from 25 to ten per hundred. The center would need 360 minutes. Local work would need 300. With maintenance at 60, total labor would be 720 minutes. Those figures are a prediction worth testing. They are not an observed result."
+            },
+            {
+              "type": "p",
+              "text": "A third option is to move some central review capacity to a different day. That might relieve a Friday surge if weekly capacity is sufficient. Shifting the same 500 minutes around cannot absorb a persistent 600-minute weekly requirement. Match the proposed remedy to the timescale of the shortage."
+            },
+            {
+              "type": "h",
+              "text": "Plan a trial that can teach you something"
+            },
+            {
+              "type": "p",
+              "text": "Select comparable theaters before looking at the latest bad week. Randomize which theaters adopt the local correction step first if operations allow. Use consistent definitions for complete claims and correct decisions. Record changes in claim volume, staffing and event schedules. A festival can change all three at once."
+            },
+            {
+              "type": "p",
+              "text": "The central desk serves both groups. If early adopters reduce its queue, the waiting theaters also benefit. Compare flag rates and local handling time by group, but treat the common desk’s waiting time as a shared outcome. A simple difference between groups may miss much of the common improvement. For stronger evidence on waiting, you would need independent desks or another design that can account for their shared queue."
+            },
+            {
+              "type": "h",
+              "text": "Deliver the answer"
+            },
+            {
+              "type": "p",
+              "text": "A defensible recommendation is to postpone the full rollout and test local correction on a limited scale. Set a workload budget below the desk’s maximum to allow for variation. Specify what evidence of incorrect decisions would stop the trial. Give one person responsibility for switching back to manual review and accounting for every claim in flight."
+            },
+            {
+              "type": "p",
+              "text": "Now write your own recommendation in four sentences. State whose outcome matters, identify the constraint, give a number that would change your decision and say what you will inspect after the first week. Read it as the person waiting for a decision. If the only good news is that someone else pressed fewer buttons, try again."
+            }
+          ],
+          "takeaways": [
+            "Total labor can fall while demand on a scarce resource rises beyond capacity.",
+            "Test both the volume of exceptions and the harm hidden among apparently clean outputs.",
+            "A shared queue can carry the benefits of a pilot into its own comparison group."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A process saves 400 local minutes but adds 200 central minutes and 60 maintenance minutes. What is the network saving?",
+              "options": [
+                "200 minutes",
+                "140 minutes",
+                "260 minutes"
+              ],
+              "answer": 1,
+              "explain": "Subtract both additional costs from the local saving. The location of the work still matters for feasibility."
+            },
+            {
+              "type": "mcq",
+              "q": "A clean case takes two minutes and a flagged case eighteen in total. How much extra work does converting one clean case into a flag create?",
+              "options": [
+                "Eighteen minutes",
+                "Twenty minutes",
+                "Sixteen minutes"
+              ],
+              "answer": 2,
+              "explain": "The flag replaces the ordinary two-minute check, so the increment is eighteen minus two."
+            },
+            {
+              "type": "mcq",
+              "q": "A desk has 500 minutes. It receives 100 claims taking two minutes each plus sixteen extra minutes per flag. What is the largest whole number of flags that fits?",
+              "options": [
+                "18",
+                "19",
+                "31"
+              ],
+              "answer": 0,
+              "explain": "The ordinary checks leave 300 minutes. Eighteen flags use 288 extra minutes, while nineteen require 304."
+            },
+            {
+              "type": "mcq",
+              "q": "A tool flags fewer cases after a settings change. Which check would expose mistakes slipping through?",
+              "options": [
+                "Review the same flagged cases more quickly.",
+                "Independently inspect a sample of unflagged cases.",
+                "Compare the count of flags with the previous week alone."
+              ],
+              "answer": 1,
+              "explain": "The concern is an incorrect decision among cases now treated as clean. The sample must include that population."
+            },
+            {
+              "type": "mcq",
+              "q": "Why might moving review hours from Monday to Friday fail to cure a growing queue?",
+              "options": [
+                "The daily distribution of work never matters.",
+                "Moving hours always creates additional claims.",
+                "Total weekly demand still exceeds weekly capacity."
+              ],
+              "answer": 2,
+              "explain": "Rescheduling can absorb a temporary peak. A recurring weekly deficit remains even after the hours move."
+            },
+            {
+              "type": "mcq",
+              "q": "Two pilot groups share a central queue. Why might both groups’ waiting times improve when only one changes its process?",
+              "options": [
+                "Fewer exceptions in the first group free capacity for everyone.",
+                "The second group must have adopted the same tool.",
+                "The new tool necessarily shortens every individual review."
+              ],
+              "answer": 0,
+              "explain": "Both groups compete for the same limited resource. Reducing load from one gives the other quicker access."
+            },
+            {
+              "type": "mcq",
+              "q": "What would most strengthen a proposed limited rollout?",
+              "options": [
+                "A target for time saved on clean drafts alone",
+                "A workload limit, an accuracy check and a tested path back to manual handling",
+                "A promise to examine exceptions once every theater has switched"
+              ],
+              "answer": 1,
+              "explain": "These conditions address the central constraint, hidden errors and recovery while exposure is still limited."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

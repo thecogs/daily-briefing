@@ -1,0 +1,2203 @@
+{
+  "id": "greek-mythology",
+  "title": "Greek Mythology",
+  "emoji": "🏺",
+  "color": "plum",
+  "tagline": "A stolen daughter, a dangerous gift, a city on trial. Who pays for order?",
+  "description": "Reopen familiar myths as disputes over power, loyalty and justice. Follow the consequences through four investigations, test rival explanations and decide how much the ancient evidence can bear.",
+  "level": "Advanced",
+  "units": [
+    {
+      "id": "u1",
+      "title": "The price of Olympus",
+      "summary": "Trace the bargains that keep Zeus in power and the goddess who can bring them to a halt.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "The stone in the blanket",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "If Cronus can see the future, how does he lose the throne to a baby?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Cronus has excellent intelligence. Earth and Heaven, his parents, have told him that a son will overthrow him. He has the authority to act on their warning. Each time Rhea gives birth, he swallows the child. Five children disappear. By the time Zeus is due, the king has good reason to believe his method works."
+            },
+            {
+              "type": "p",
+              "text": "Pause before the sixth birth. Who has learned the most from the first five?"
+            },
+            {
+              "type": "h",
+              "text": "The other person in the room"
+            },
+            {
+              "type": "p",
+              "text": "Rhea knows exactly what her husband will do. In grief she approaches her parents, the very pair who gave him his warning. They arrange for the birth in Crete. Earth receives Zeus. Cronus receives a large stone wrapped in baby clothes."
+            },
+            {
+              "type": "p",
+              "text": "Draw the family with a line for each piece of information. The same two grandparents appear at both ends of the plot. They tell Cronus what threatens him and help Rhea bring that threat to maturity. A family tree alone would miss their second job as advisers to rival parties."
+            },
+            {
+              "type": "p",
+              "text": "The king’s advantage depends on a small, unexamined assumption. Someone will keep bringing him the right bundle. Each successful repetition gives the person he most injures another reason to break that arrangement."
+            },
+            {
+              "type": "h",
+              "text": "Where the stone ends up"
+            },
+            {
+              "type": "p",
+              "text": "When Cronus finally disgorges his children, the stone comes up first, the last thing to go down. Zeus sets it up at Pytho, beneath Mount Parnassus, for mortals to marvel at. Imagine visiting that spot after hearing the story. What would you see in a perfectly ordinary rock?"
+            },
+            {
+              "type": "p",
+              "text": "Hesiod has given the new ruler a monument to his predecessor’s mistake. The story can tell us what a visitor might be invited to remember there. Identifying an actual stone as the object Cronus swallowed would require an entirely different kind of evidence."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Hesiod, *Theogony* 453–506. Follow the order of births, then reverse it at the stone."
+            }
+          ],
+          "takeaways": [
+            "Repeated success teaches a ruler’s opponents what to expect.",
+            "A story can give an object political meaning without authenticating its origin."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does a diagram of messages add to the family tree?",
+              "options": [
+                "Zeus is the youngest child.",
+                "The same advisers aid both sides.",
+                "Rhea and Cronus share parents."
+              ],
+              "answer": 1,
+              "explain": "Ancestry shows kinship. Following the advice reveals how the grandparents influence both plans."
+            },
+            {
+              "type": "mcq",
+              "q": "What would most directly undermine Rhea’s substitution?",
+              "options": [
+                "A stronger warning about the future",
+                "Cronus demanding delivery sooner",
+                "Cronus inspecting each bundle"
+              ],
+              "answer": 2,
+              "explain": "His certainty about the future already drives the danger. The substitution exploits his assumption about what he receives."
+            },
+            {
+              "type": "mcq",
+              "q": "A guide points to a rock at Pytho. What can Hesiod support?",
+              "options": [
+                "A tradition linking the site to Zeus’s accession",
+                "An unbroken record of the rock’s custody",
+                "A date for the installation of this rock"
+              ],
+              "answer": 0,
+              "explain": "The poem supplies a location and an interpretation. The history of a particular object needs independent evidence."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "Why Styx signed up first",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "What would persuade a river goddess to back a challenger who has yet to win?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine trying to recruit two gods. One already holds an honored post and has everything to lose in a change of regime. The other has spent years watching the best positions go to somebody else. Try writing a promise both would welcome."
+            },
+            {
+              "type": "p",
+              "text": "Hesiod gives Zeus precisely this problem in his contest with the Titans. His announcement protects existing honors for gods who join him. Anyone left without a proper share under Cronus will receive one. The promise sounds generous until you try fitting both groups around a table with ten seats."
+            },
+            {
+              "type": "h",
+              "text": "Look for a new kind of seat"
+            },
+            {
+              "type": "p",
+              "text": "Styx comes first with her children, following her father Ocean’s advice. Their names double as a list of assets a king might want at hand. They include Victory, Strength, Force and Rivalry. Hesiod gives them a permanent place with Zeus."
+            },
+            {
+              "type": "p",
+              "text": "Styx receives a different distinction. Her water will serve as the great oath of the gods. In a story about a promise made before victory, the first ally becomes part of the way divine promises will carry weight afterward. That symmetry is worth looking for whenever a myth hands out offices."
+            },
+            {
+              "type": "h",
+              "text": "What a latecomer sees"
+            },
+            {
+              "type": "p",
+              "text": "Read the episode twice. First, take the view of a cautious god waiting to see what happens to the first volunteer. Styx’s reward is encouraging. Now imagine standing beside Zeus after victory, trying to decide which claims count as legitimate. The first reward gives you very little guidance for the next hundred cases."
+            },
+            {
+              "type": "p",
+              "text": "Near the end of the poem the gods urge Zeus to rule, and he divides honors among them. Hesiod supplies an endorsement and a distribution. We never see an audit of every promise. The first ally makes a compelling example precisely because we can follow her individual bargain all the way through."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Hesiod, *Theogony* 383–403 and 881–885. Compare the recruiting speech with the account of victory."
+            }
+          ],
+          "takeaways": [
+            "A coalition can promise continuity to insiders and opportunity to outsiders.",
+            "The first ally’s reward tells us more about her bargain than about the fairness of the whole settlement."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which change would most alarm an established ally?",
+              "options": [
+                "Creating an honor for Styx",
+                "Inviting previously excluded gods",
+                "Reopening every office after victory"
+              ],
+              "answer": 2,
+              "explain": "The guarantee that current supporters keep their standing is the established ally’s reason to join."
+            },
+            {
+              "type": "mcq",
+              "q": "What makes Styx’s own reward particularly apt?",
+              "options": [
+                "An early commitment earns a role in binding future commitments.",
+                "Her children inherit the offices she vacates.",
+                "Ocean becomes the final judge of every dispute."
+              ],
+              "answer": 0,
+              "explain": "Her water gives force to divine oaths, tying the recruitment promise to the later order."
+            },
+            {
+              "type": "mcq",
+              "q": "What would best test whether Zeus kept every promise?",
+              "options": [
+                "A longer account of the Titans’ defeat",
+                "A comparison of individual claims and awards",
+                "More names of gods who acclaimed Zeus"
+              ],
+              "answer": 1,
+              "explain": "Acclamation can coexist with individual disappointments. You need evidence on both sides of each bargain."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "The adviser inside the king",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Zeus escaped a father who swallowed his children, then swallowed his pregnant wife.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine the family portrait commissioned after Zeus wins. The gods have invited him to rule. Honors have been assigned. His first wife is Metis, whose name evokes practical intelligence and cunning. An excellent pairing, until Earth and Heaven return with another forecast about succession."
+            },
+            {
+              "type": "p",
+              "text": "Read the forecast as two separate predictions. First comes Athena, a daughter whose strength and understanding will match her father’s. Later, Metis is destined to bear a son who will rule gods and mortals. Collapse those children into a single threat and the ending becomes very hard to explain."
+            },
+            {
+              "type": "h",
+              "text": "Which prediction survives?"
+            },
+            {
+              "type": "p",
+              "text": "While Metis is carrying Athena, Zeus deceives her and swallows her. Later he gives birth to Athena himself, from his head. Her arrival fulfills the first part. The future king never appears in this account."
+            },
+            {
+              "type": "p",
+              "text": "Now compare Cronus. He waited for each birth and tried to keep a whole generation out of circulation. Zeus intervenes earlier, taking control over who can give birth. He also gains something Hesiod is careful to mention. Metis can advise him from within about good and evil."
+            },
+            {
+              "type": "h",
+              "text": "The politics of a family portrait"
+            },
+            {
+              "type": "p",
+              "text": "Picture a second portrait with Athena beside her father. Where would you put the intelligence that helped secure his throne? A viewer could admire the wise king and miss the adviser whose independent place beside him has disappeared."
+            },
+            {
+              "type": "p",
+              "text": "One reading sees a ruler who has finally learned how to keep wisdom close. Another sees the loss of a woman’s power to shape the succession. Both can account for the detail about continuing counsel. They disagree about whose prospects should count in deciding whether this is a happy ending."
+            },
+            {
+              "type": "p",
+              "text": "Carry that disagreement into the next story. When a myth explains how an arrangement became permanent, look for the person who lost the ability to change it."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Hesiod, *Theogony* 881–900 and 924–929. Keep the two predicted children separate."
+            }
+          ],
+          "takeaways": [
+            "Athena’s birth fulfills one prediction while the expected son never arrives.",
+            "Metis continues to contribute wisdom after losing her independent position."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which prediction would Athena’s birth from Zeus fulfill?",
+              "options": [
+                "The replacement of Zeus as king",
+                "The arrival of a daughter who matches him",
+                "The return of Metis as a separate ruler"
+              ],
+              "answer": 1,
+              "explain": "The forecast distinguishes the daughter’s capacities from the son’s future office."
+            },
+            {
+              "type": "mcq",
+              "q": "What detail challenges a claim that Zeus simply destroys wisdom?",
+              "options": [
+                "Metis continues to advise him.",
+                "Earth advises both generations.",
+                "Athena has unusual strength."
+              ],
+              "answer": 0,
+              "explain": "The poem explicitly gives Metis a continuing role within Zeus."
+            },
+            {
+              "type": "mcq",
+              "q": "A portrait omits Metis. Which interpretation would the omission favor?",
+              "options": [
+                "Metis appears to govern openly alongside him.",
+                "The son appears to inherit his mother’s office.",
+                "The king appears to possess wisdom entirely on his own."
+              ],
+              "answer": 2,
+              "explain": "Removing the adviser from view makes it easier to credit the visible ruler with her contribution."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "Dinner with Prometheus",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Why would a god who sees through a trick still pick the bones?",
+          "body": [
+            {
+              "type": "p",
+              "text": "At Mecone, gods and mortals are sorting out their relationship over an ox. Prometheus has divided it into two portions. Before deciding who deserves what, imagine making a drawing of the meal from directly above. Then draw it again in cross section."
+            },
+            {
+              "type": "p",
+              "text": "The first picture shows a stomach and a glossy layer of fat. The second reveals meat and rich innards beneath the unappealing stomach, bare bones beneath the attractive fat. Prometheus has made an argument about value with the way he arranges dinner."
+            },
+            {
+              "type": "h",
+              "text": "The snag in the familiar story"
+            },
+            {
+              "type": "p",
+              "text": "If you remember Prometheus fooling Zeus, look carefully at who knows what before the choice. Hesiod tells us Zeus recognizes the trick. Zeus takes the fat-covered share anyway and grows angry at the bones. The narrator has made a simple explanation by ignorance unusually expensive. To defend it you have to explain away an explicit statement."
+            },
+            {
+              "type": "p",
+              "text": "Try two alternatives. Zeus may be accepting an occasion to punish mortals. Hesiod says he is already contemplating trouble for them. Or the story may be trying to preserve both a traditional trick and a king whose intelligence cannot be beaten. The latter is a hypothesis about storytelling. We have no access here to a poet’s private deliberations."
+            },
+            {
+              "type": "h",
+              "text": "A meal with a long tail"
+            },
+            {
+              "type": "p",
+              "text": "Hesiod connects the division to the bones humans burn for the immortals. Zeus withholds fire, and Prometheus steals it back. Look what has happened to the apparent prize. The people with the edible share can lose access to the very thing that makes a cooked meal possible."
+            },
+            {
+              "type": "p",
+              "text": "That is a useful test for any division of resources. After counting what each party receives, ask who controls the conditions under which the other party can enjoy it. A generous portion may be worth remarkably little by itself."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Hesiod, *Theogony* 535–570. Mark the moment the narrator reports what Zeus knows."
+            }
+          ],
+          "takeaways": [
+            "The narrator gives Zeus foreknowledge of the deception.",
+            "Control of a complementary resource can change the value of a prize."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What is the strongest objection to reading Zeus as an innocent dupe?",
+              "options": [
+                "The narrator reports recognition before the choice.",
+                "The portions differ in their appearance.",
+                "Prometheus later restores fire."
+              ],
+              "answer": 0,
+              "explain": "Only the first detail directly establishes the chooser’s knowledge at the crucial moment."
+            },
+            {
+              "type": "mcq",
+              "q": "Which hypothetical bargain most resembles the outcome?",
+              "options": [
+                "Two groups receive identical baskets of fruit.",
+                "One group gets grain while another controls the mill.",
+                "A judge orders a second drawing of lots."
+              ],
+              "answer": 1,
+              "explain": "A second resource under separate control determines how useful the first award will be."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the account establish about sacrifice?",
+              "options": [
+                "Every sanctuary divided animals identically.",
+                "The first sacrifice can be dated precisely.",
+                "Hesiod offers an origin for a practice."
+              ],
+              "answer": 2,
+              "explain": "An origin story explains a custom. Actual variation across places requires other evidence."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "The year nothing grew",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "Demeter has turned down every gift on Olympus, and the last seed in the ground still refuses to sprout.",
+          "body": [
+            {
+              "type": "p",
+              "text": "You have been asked to settle a dispute between immortals. One party has stopped the grain from growing. Another has the missing daughter in his kingdom. A third has enough authority to dispatch envoys to both sides and a particularly good reason to keep quiet about how the trouble started."
+            },
+            {
+              "type": "p",
+              "text": "Write down the first offer you would send. Keep it until the harvest comes back. The *Homeric Hymn to Demeter* lets us watch several intelligent attempts at a settlement fail, and each failure tells us something about what kind of dispute this is."
+            },
+            {
+              "type": "h",
+              "text": "Start with the witnesses"
+            },
+            {
+              "type": "p",
+              "text": "Persephone reaches for a narcissus as she gathers flowers. The ground opens and Hades carries her away against her will. The audience has already learned something her mother has yet to discover. Zeus, Persephone’s father, authorized the match. Earth has helped prepare the lure."
+            },
+            {
+              "type": "p",
+              "text": "Hearing a daughter cry out gives Demeter evidence of distress. It leaves the distribution of responsibility wide open. For nine days she searches. Hecate heard a voice but did not see the abductor. Together they approach Helios, the sun, whose extraordinary field of vision makes him the witness to find."
+            },
+            {
+              "type": "p",
+              "text": "Helios supplies two things that deserve separate entries in your notes. He identifies the father’s part in the decision. He also thinks Hades makes a very respectable husband, given his family and the kingdom he received when the brothers divided power. You can accept the witness’s account of events and reject his judgment about what should satisfy a mother."
+            },
+            {
+              "type": "p",
+              "text": "Imagine taking his advice as the basis of your first offer. You could improve the terms of the marriage considerably and still leave the two women completely separated. What evidence have you collected that either woman would accept that?"
+            },
+            {
+              "type": "h",
+              "text": "A second mother at Eleusis"
+            },
+            {
+              "type": "p",
+              "text": "Demeter withdraws from the company of the gods. In the appearance of an old woman she comes to Eleusis and joins a household as nurse to a baby, Demophoon. His mother Metaneira sees an extraordinary change in him. He is flourishing without the ordinary diet of a child."
+            },
+            {
+              "type": "p",
+              "text": "At night the goddess conceals him in fire, part of a secret attempt to make him immortal. Metaneira sees the terrifying scene and cries out. The process breaks off. Demeter reveals herself and says the boy has lost the possibility of escaping death."
+            },
+            {
+              "type": "p",
+              "text": "Retell those events with a strict rule. You may only use information Metaneira had when she cried out. The promise of immortality drops out of your account. A mother sees her child in danger at the hands of someone whose identity she has good reason to misunderstand."
+            },
+            {
+              "type": "p",
+              "text": "The parallel has teeth. Demeter knows exactly what it means to have someone with greater power decide your child’s future in secret. At Eleusis she occupies that position herself. The outcomes differ, and the parallel need not imply equal blame. It does make it harder to treat superior knowledge as automatic permission."
+            },
+            {
+              "type": "h",
+              "text": "An empty temple and an empty field"
+            },
+            {
+              "type": "p",
+              "text": "At the goddess’s direction the people build her a temple. She takes her place there, still grieving. Then comes the terrible year. Humans work the soil and scatter seed. Demeter keeps it hidden. If building a sanctuary were sufficient compensation, the sequence would be very different."
+            },
+            {
+              "type": "p",
+              "text": "Follow one missing grain through two accounts. In the household account, the family loses food and eventually its chance to survive. In the divine account, the gods face the loss of the people who bring sacrifices. The immortals have an interest in a functioning human world. The hymn makes the exposure of both groups explicit."
+            },
+            {
+              "type": "p",
+              "text": "Zeus sends Iris to call Demeter back. Other gods bring offers of gifts and honors. She refuses. Remember the strategy that worked so well with Styx. A new distinction can be a persuasive reason to join a coalition. Here the person making the offer helped cause the separation. He can do something more directly relevant than improving Demeter’s rank."
+            },
+            {
+              "type": "h",
+              "text": "The price of a seed"
+            },
+            {
+              "type": "p",
+              "text": "Zeus dispatches Hermes to Hades to bring Persephone back. For the first time an envoy goes to the person holding the daughter. Hades agrees to her departure and gives her a pomegranate seed. The narrator connects the stealth of the act with his desire to keep her from remaining permanently with her mother."
+            },
+            {
+              "type": "p",
+              "text": "At the reunion Demeter asks whether her daughter ate anything below. Consider how different this question sounds after a year in which eating has become nearly impossible above ground. A minute quantity of food now matters as much as a whole harvest."
+            },
+            {
+              "type": "p",
+              "text": "Persephone tells her mother that Hades compelled her to taste the seed against her will. The narrator has emphasized secrecy. The daughter emphasizes coercion. Those details can coexist. A picture of Persephone freely choosing her new home on the strength of an appetite for fruit would need to confront her own testimony."
+            },
+            {
+              "type": "p",
+              "text": "Rhea brings the terms from Zeus. Persephone will spend a third of the year below and two thirds with her mother and the other immortals. Demeter makes the crops grow again. Check your original offer. Did it change who could be with whom, or did it merely improve the rewards of absence?"
+            },
+            {
+              "type": "h",
+              "text": "What stays in Eleusis"
+            },
+            {
+              "type": "p",
+              "text": "Demeter also teaches rites to local leaders. The hymn insists on their secrecy. It names recipients and speaks of the advantages of initiation while drawing a boundary around what a listener can know. A storyteller can make an audience very curious about a sanctuary precisely by stopping at its door."
+            },
+            {
+              "type": "p",
+              "text": "Try curating one object for that doorway. The Metropolitan Museum displays ten Roman marble fragments set into a cast reproducing a relief from Eleusis. Two goddesses flank a boy tentatively identified as Triptolemos, one of the figures associated with Demeter’s teaching. The restored composition gives the viewer a powerful sense of a whole scene. The surviving ancient pieces and the material filling the gaps have different histories."
+            },
+            {
+              "type": "p",
+              "text": "Write a label that keeps that distinction visible. Give the boy his tentative name. Resist the temptation to treat a later image as a photograph of a secret ceremony. Then give the hymn the same courtesy. It offers a precise division of a year, a settlement among gods and a claim about a place. Assigning every month to a modern season would add a calendar of your own."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "*Homeric Hymn to Demeter* 1–90, 91–304, 305–433 and 441–495. Compare the Metropolitan Museum of Art, *Ten marble fragments of the Great Eleusinian Relief*, collection object 248899."
+            }
+          ],
+          "takeaways": [
+            "Helios’s testimony about responsibility can be separated from his defense of the marriage.",
+            "The famine exposes a shared dependence on human survival.",
+            "The settlement changes access to Persephone while leaving the circumstances of her abduction morally unsettled."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What can a reader accept from Helios while rejecting his advice?",
+              "options": [
+                "Hades’s rank should settle the grievance.",
+                "Demeter ought to stop grieving.",
+                "Zeus authorized the match."
+              ],
+              "answer": 2,
+              "explain": "The first is a report of responsibility. The other two are judgments about the proper response."
+            },
+            {
+              "type": "mcq",
+              "q": "Why limit the account to what Metaneira knew?",
+              "options": [
+                "To establish how immortality works",
+                "To assess her response without hindsight",
+                "To prove Demeter intended harm"
+              ],
+              "answer": 1,
+              "explain": "The goddess’s explanation comes after the interruption. The mother acts without it."
+            },
+            {
+              "type": "mcq",
+              "q": "Which event weakens a theory that Demeter mainly wants a local shrine?",
+              "options": [
+                "The famine follows construction of the temple.",
+                "She asks the people to build a temple.",
+                "She leaves the company of the gods."
+              ],
+              "answer": 0,
+              "explain": "Receiving the shrine leaves the central grievance unresolved."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is Hermes’s mission different from the offers of honors?",
+              "options": [
+                "It can directly end the separation.",
+                "It makes Zeus an impartial witness.",
+                "It promises a larger temple at Eleusis."
+              ],
+              "answer": 0,
+              "explain": "Hermes goes to the person able to release Persephone."
+            },
+            {
+              "type": "mcq",
+              "q": "What should a curator do with the two reports of the seed?",
+              "options": [
+                "Infer consent from the small portion.",
+                "Discard the daughter’s words as redundant.",
+                "Explain both secrecy and compulsion."
+              ],
+              "answer": 2,
+              "explain": "Each account supplies information the other leaves less explicit. A tiny amount says nothing about consent."
+            },
+            {
+              "type": "mcq",
+              "q": "Which museum label is most defensible?",
+              "options": [
+                "An intact original recording a complete initiation",
+                "Roman fragments in a cast, possibly showing Triptolemos",
+                "The ritual for a specific winter month"
+              ],
+              "answer": 1,
+              "explain": "The cautious label preserves the material history and uncertainty about the boy’s identity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The stranger at the door",
+      "summary": "Follow a guest from the threshold into the web of obligations that can pull an entire city into danger.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "A chair away from the noise",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A young man’s first act of authority is to decide where a stranger sits.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Walk into Odysseus’s house with a stranger. A crowd is eating at the absent king’s expense. The young man who might reasonably expect to inherit the place is sitting among them, wishing his father would come back and scatter them. Who would you approach to ask for a meal?"
+            },
+            {
+              "type": "p",
+              "text": "The stranger has a considerable advantage over us. She is Athena in the appearance of Mentes, an old connection of the family. But Telemachus, the son of Odysseus, has yet to learn even the name she means to give him."
+            },
+            {
+              "type": "h",
+              "text": "Watch the order of service"
+            },
+            {
+              "type": "p",
+              "text": "Telemachus spots the visitor waiting at the threshold and feels ashamed that anyone should stand there so long. He offers a welcome, leads the guest inside and chooses a seat well away from the suitors courting his mother. Water, food and drink arrive. Only after the guest has eaten does he ask about origins and business."
+            },
+            {
+              "type": "p",
+              "text": "The seating plan does two jobs. It protects a visitor from a rowdy dinner and lets Telemachus ask privately about his father. A small act of hospitality creates a channel for news that other people in the room might have good reasons to dislike."
+            },
+            {
+              "type": "h",
+              "text": "When hospitality becomes a relationship"
+            },
+            {
+              "type": "p",
+              "text": "The Greek word *xenia* can describe guest-friendship, a bond that may connect households over generations. Here an unknown arrival receives basic care before claiming a connection with the family. There is a difference between feeding a traveler tonight and recognizing a durable obligation between two houses."
+            },
+            {
+              "type": "p",
+              "text": "Look back across the room. The suitors have food, wine and seats too. A photograph of a generous table would tell you very little about the health of this household. You would want to know who can invite a guest, who can end a visit and whose stores are running low."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Odyssey* 1.96–212. Track when Telemachus learns the name Mentes."
+            }
+          ],
+          "takeaways": [
+            "The welcome precedes the claim of inherited friendship.",
+            "Choosing a seat lets Telemachus create privacy in a house he barely controls."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What would change if Telemachus demanded a family connection before serving food?",
+              "options": [
+                "Care would depend on proof of a prior bond.",
+                "The conversation would become more private.",
+                "The suitors would automatically become hosts."
+              ],
+              "answer": 0,
+              "explain": "He currently offers food before he knows the claimed identity."
+            },
+            {
+              "type": "mcq",
+              "q": "What evidence best shows Telemachus pursuing his own purpose as host?",
+              "options": [
+                "He has enough wine to serve the crowd.",
+                "He places the stranger where they can discuss his father.",
+                "The goddess knows his family already."
+              ],
+              "answer": 1,
+              "explain": "The placement creates a chance to ask about Odysseus away from the suitors."
+            },
+            {
+              "type": "mcq",
+              "q": "Two guests receive identical meals. What would help distinguish welcome from exploitation?",
+              "options": [
+                "Which meal includes more courses",
+                "Which guest has traveled farther",
+                "Who has the authority to end each stay"
+              ],
+              "answer": 2,
+              "explain": "The distribution of control over the visit matters even if the meals look alike."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "The cost of signing your work",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Odysseus escapes under a false name and then risks everything to correct the record.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Stand in the cave before the owner comes home. There are racks of cheese and pens full of livestock. The crew wants to take supplies and leave. Odysseus wants to see the owner and find out what guest gift he might receive. Years later, telling this story to another set of hosts, he admits his men had the better idea."
+            },
+            {
+              "type": "p",
+              "text": "That admission deserves a moment. Taking a stranger’s property would make an awkward example of impeccable guest behavior. The safer course and the most defensible course may be two different things."
+            },
+            {
+              "type": "h",
+              "text": "A rule without an enforcer"
+            },
+            {
+              "type": "p",
+              "text": "The owner, Polyphemus, is a Cyclops. Odysseus appeals to Zeus as protector of strangers. Polyphemus dismisses the authority of Zeus and devours members of the crew. The appeal has revealed how little the men know about whose rules apply in this place."
+            },
+            {
+              "type": "p",
+              "text": "Odysseus gives his name as Nobody. Later, when the other Cyclopes hear the distressed Polyphemus blaming Nobody, the report sounds like a denial that anyone is attacking him. The neighbors leave. The disguise works because two audiences give the same word different meanings."
+            },
+            {
+              "type": "h",
+              "text": "The second audience for a name"
+            },
+            {
+              "type": "p",
+              "text": "Once away from the cave, Odysseus ignores his men’s pleas for quiet and announces his identity, including his father and home. Now the deed has an author. It also has an address. Polyphemus can direct a remarkably specific prayer to his father Poseidon about that man’s return."
+            },
+            {
+              "type": "p",
+              "text": "Try defending the announcement. A hero who remains Nobody has a problem collecting personal glory, what the Greeks call *kleos*. Now make the case as a crew member. You have a share in the dangers of the voyage and a much smaller claim on the fame. Whose decision should this have been?"
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Odyssey* 9.216–278, 364–414 and 473–536. Compare the crew’s two attempts to advise their captain."
+            }
+          ],
+          "takeaways": [
+            "The name Nobody works because the listeners interpret it differently.",
+            "Claiming credit distributes reputation and risk unevenly."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why does the name Nobody work among the neighbors?",
+              "options": [
+                "They interpret a name as the absence of an attacker.",
+                "They already recognize Odysseus by reputation.",
+                "They accept Zeus’s authority over the cave."
+              ],
+              "answer": 0,
+              "explain": "Polyphemus thinks he has identified someone. The listeners hear that nobody is responsible."
+            },
+            {
+              "type": "mcq",
+              "q": "Which cost does the captain’s public claim impose on others?",
+              "options": [
+                "Each companion forfeits an established guest bond.",
+                "The crew must surrender its own family names.",
+                "His companions share the danger of a targeted curse."
+              ],
+              "answer": 2,
+              "explain": "The prayer concerns a journey the men still have to make together."
+            },
+            {
+              "type": "mcq",
+              "q": "What complicates treating the crew as perfect guests?",
+              "options": [
+                "They prefer to avoid danger.",
+                "They propose taking supplies before the owner returns.",
+                "They question the captain’s later boast."
+              ],
+              "answer": 1,
+              "explain": "Their practical judgment about leaving can be sound while the proposed taking remains questionable."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "A debt older than either man",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Two enemies discover that their grandfathers have already decided how they should meet.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In the middle of a battle at Troy, Diomedes asks an opponent about his ancestry. Glaucus begins by comparing generations of people to leaves, one crop falling as another grows. He then delivers a remarkably long account of his family. Why spend so much time naming people after stressing how quickly they disappear?"
+            },
+            {
+              "type": "p",
+              "text": "The answer arrives when the listener recognizes one of the names. Glaucus descends from Bellerophon. Diomedes remembers that his own grandfather Oeneus once entertained Bellerophon for twenty days. The two older men exchanged gifts. One of those objects, a cup, was still at home when Diomedes left."
+            },
+            {
+              "type": "h",
+              "text": "A second map of the battlefield"
+            },
+            {
+              "type": "p",
+              "text": "Draw a map organized by armies. These two belong on opposite sides. Draw another organized by households that owe one another hospitality. The same men are connected by a relationship that predates their births."
+            },
+            {
+              "type": "p",
+              "text": "Diomedes proposes that each will be the other’s host if he visits the other’s country. They agree to avoid fighting one another and exchange armor so that others can recognize their inherited bond. Their exemption is strikingly narrow. Both expect to find plenty of other opponents."
+            },
+            {
+              "type": "h",
+              "text": "Who got the better bargain?"
+            },
+            {
+              "type": "p",
+              "text": "The narrator interrupts with an appraisal. Glaucus gives gold worth a hundred oxen in return for bronze worth nine. The poet lays the lapse in judgment at Zeus’s door. A reader eager to celebrate friendship as priceless has to account for that rather pointed arithmetic."
+            },
+            {
+              "type": "p",
+              "text": "Keep two accounts open. The men have publicly renewed a valuable relationship, and one has paid far more in the immediate exchange. If the two objects had been worth exactly the same, the bond could still have been renewed. What would disappear is the uncomfortable invitation to laugh at one of its beneficiaries."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Iliad* 6.119–236. Compare the surviving cup with the new exchange."
+            }
+          ],
+          "takeaways": [
+            "Genealogy reveals obligations absent from a map of opposing armies.",
+            "A mutually valued relationship can involve an unequal exchange."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why does naming Bellerophon change the encounter?",
+              "options": [
+                "Diomedes recognizes an inherited guest bond.",
+                "Glaucus establishes a claim to command both armies.",
+                "The men discover they share a grandfather."
+              ],
+              "answer": 0,
+              "explain": "The grandfathers were hosts and guests. Their descendants inherit the connection."
+            },
+            {
+              "type": "mcq",
+              "q": "What would equal appraisals remove from the scene?",
+              "options": [
+                "The earlier visit to Oeneus",
+                "The narrator’s numerical evidence of a poor bargain",
+                "The possibility of public recognition"
+              ],
+              "answer": 1,
+              "explain": "Equal prices would remove the striking discrepancy while leaving the relationship intact."
+            },
+            {
+              "type": "mcq",
+              "q": "Which conclusion best fits the agreement’s scope?",
+              "options": [
+                "A private obligation creates a limited exception.",
+                "Guest-friendship brings the war to an end.",
+                "Both men change political allegiance."
+              ],
+              "answer": 0,
+              "explain": "Each makes an exception for one opponent while continuing to belong to his own side."
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "The last ferry home",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "The finest hosts in the Odyssey deliver a sleeping passenger and face a public disaster.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Odysseus reaches Ithaca asleep. After years of trouble at sea he misses the moment a traveler might most want to remember. His Phaeacian hosts set him ashore with his gifts and turn for home. Imagine ending the story there. A stranger was fed, heard and safely delivered."
+            },
+            {
+              "type": "p",
+              "text": "Now stay on the ship."
+            },
+            {
+              "type": "h",
+              "text": "Who pays for a completed voyage?"
+            },
+            {
+              "type": "p",
+              "text": "Poseidon complains to Zeus that the Phaeacians have diminished his standing. They have carried home a man whose return he meant to make difficult, and the passenger has accumulated handsome gifts. From the viewpoint of a generous host that is an excellent result. For the god of the sea it is a public challenge."
+            },
+            {
+              "type": "p",
+              "text": "As the ship approaches its own harbor, Poseidon turns it to stone. People watching from land ask one another what has happened. The cost of the final leg falls on a community the passenger has already left behind."
+            },
+            {
+              "type": "h",
+              "text": "A prediction becomes a policy"
+            },
+            {
+              "type": "p",
+              "text": "King Alcinous remembers his father’s warning about the danger of escorting travelers. The prediction included a returning ship and the prospect of a mountain enclosing the city. He proposes ending the escorts and sacrificing twelve bulls to Poseidon in hope of averting further harm."
+            },
+            {
+              "type": "p",
+              "text": "Be exact about the evidence. The watching crowd sees the ship stop. The king supplies an explanation from inherited memory. The people prepare to appease the god. The threatened mountain and the transformed ship occupy different places in the record."
+            },
+            {
+              "type": "p",
+              "text": "Go back to the earlier moment when Alcinous mentioned the prophecy while entertaining his guest. The warning was already available. What changes is the public evidence for taking it seriously. Try drafting a defense of the next traveler’s claim to a ride in front of the families gathered at that harbor."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Odyssey* 8.550–571 and 13.70–187. Separate warning, observed event and proposed response."
+            }
+          ],
+          "takeaways": [
+            "A successful delivery for the guest can be a disaster for the hosts.",
+            "The king interprets a public event through an older warning."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Whose perspective most changes the assessment of the voyage?",
+              "options": [
+                "The sleeping passenger arriving safely",
+                "A guest counting the gifts on shore",
+                "The community waiting for the returning ship"
+              ],
+              "answer": 2,
+              "explain": "Only the first perspective captures the cost after delivery."
+            },
+            {
+              "type": "mcq",
+              "q": "Why compare the warning in Book 8 with the harbor scene?",
+              "options": [
+                "To confirm the mountain had already appeared",
+                "To show the danger was known before the event",
+                "To show Alcinous invented the warning afterward"
+              ],
+              "answer": 1,
+              "explain": "The earlier telling rules out a wholly new prediction after the ship stops."
+            },
+            {
+              "type": "mcq",
+              "q": "Which headline stays closest to the reported outcome?",
+              "options": [
+                "Ship turned to stone, king proposes ending escorts",
+                "City enclosed by mountain, travelers trapped",
+                "Sacrifice guarantees protection for future voyages"
+              ],
+              "answer": 0,
+              "explain": "The fate of the ship is narrated. A threatened further punishment and the success of the response remain open."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "Who can declare a man home?",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "A wife asks for a bed to be moved, a father wants proof, and a town must decide whether to forget.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Suppose you have just walked into a house crowded with people telling you that the spouse you last saw twenty years ago is upstairs. Your son believes it. An elderly woman you trust insists she has recognized an old scar. A stranger has accomplished something extraordinary with a possession that once belonged to your spouse."
+            },
+            {
+              "type": "p",
+              "text": "What would you ask that person in private? Write a question before you read on. Then imagine a clever impostor who has spent a week questioning the household. Does your question still work?"
+            },
+            {
+              "type": "h",
+              "text": "A son who has seen enough"
+            },
+            {
+              "type": "p",
+              "text": "In Ithaca the suitors are dead. Odysseus has revealed himself to allies inside the house. His nurse Eurycleia hurries to Penelope with the news. Penelope has spent years living among men with an interest in making her believe her husband will never return. Now she has to decide how much weight to give an urgent report that he has."
+            },
+            {
+              "type": "p",
+              "text": "Telemachus watches his mother hesitate and finds her response painfully cold. From his seat the hardest thing is over. He has stood beside his father amid terrible danger. He has acquired confidence in the stranger under circumstances his mother has never shared."
+            },
+            {
+              "type": "p",
+              "text": "The temptation here is to award points for loyalty. Try a different exercise. List the experiences on which each person bases a judgment. Anyone who has already recognized Odysseus can see Penelope’s hesitation as a fresh injury to a man who has suffered enough. Anyone who shares her uncertainty can see the danger of taking an impostor to bed."
+            },
+            {
+              "type": "h",
+              "text": "A request with a false premise"
+            },
+            {
+              "type": "p",
+              "text": "Penelope gives an instruction concerning their marriage bed. Eurycleia should make it ready outside the chamber. At last the patient traveler loses his composure. Moving that bed would mean someone had drastically altered the house he built."
+            },
+            {
+              "type": "p",
+              "text": "He describes the living olive tree around which he constructed the room. He shaped the rooted trunk into a bedpost and built the rest of the bed from there. The bed belongs to the ground beneath it. To carry it out as ordinary furniture would require severing the part that anchors it."
+            },
+            {
+              "type": "p",
+              "text": "Consider two ways of testing a stranger. Ask what kind of wood the bed contains and you have supplied both the object and the category of answer. Order the bed moved and the stranger must first notice that the request itself is strange. He then volunteers a history of work, materials and decisions. Penelope gets much more than a species of tree."
+            },
+            {
+              "type": "p",
+              "text": "She also gets an emotional reaction. The prospect that someone has changed what he made is painful to him. A gifted liar might perform indignation. The account of construction and the response to a possible change reinforce each other."
+            },
+            {
+              "type": "h",
+              "text": "One more person knew"
+            },
+            {
+              "type": "p",
+              "text": "Penelope names an exception to the couple’s private knowledge. A servant called Actoris had access to the chamber. That little qualification makes the scene more interesting. We cannot calculate the probability that a secret has leaked. We can say that the number of people with access matters to the strength of the test."
+            },
+            {
+              "type": "p",
+              "text": "Now review your opening question. Did you ask for a piece of information that could have circulated freely? Did you ask the stranger to explain something you had once made together? How many other people would know the answer, and would the person listening know what to do with the details?"
+            },
+            {
+              "type": "h",
+              "text": "The orchard has a different memory"
+            },
+            {
+              "type": "p",
+              "text": "In Book 24 Odysseus visits his father Laertes. Here the returning son initially tells a false story. He watches his father grieve before declaring himself. The man who has just endured a test of identity has found it possible to prolong someone else’s uncertainty."
+            },
+            {
+              "type": "p",
+              "text": "Laertes asks for a sign. Odysseus offers the scar and then recalls the trees his father once gave him when they walked the orchard together. He can count the pears, apples and figs. He remembers the promised rows of vines. Imagine the difference between recognizing a mark left on someone’s body and hearing an adult remember what you carefully named for him as a child."
+            },
+            {
+              "type": "p",
+              "text": "The orchard and the bed both make family history part of the landscape. They work for different audiences. A stranger in the town assembly could listen to the numbers and have no way to check them. Laertes can supply the other half of the memory."
+            },
+            {
+              "type": "h",
+              "text": "The case the bed cannot settle"
+            },
+            {
+              "type": "p",
+              "text": "News of the dead reaches their relatives. In the assembly Eupeithes, father of the suitor Antinous, presses for vengeance. Medon reports divine help for Odysseus. Halitherses reminds the people that earlier warnings about their sons’ conduct went unheeded. The audience splits. Some leave. Others go with Eupeithes."
+            },
+            {
+              "type": "p",
+              "text": "Give Eupeithes the strongest possible proof about the olive tree. Would it answer his grievance? He can accept that the killer is the rightful master of the house and still insist on a debt to his dead son. Here the evidence that settled one dispute has almost no power over the next."
+            },
+            {
+              "type": "p",
+              "text": "Zeus proposes that Odysseus keep ruling and the deaths of sons and brothers be put into oblivion. Peace and prosperity can return. Even then another father dies. Laertes kills Eupeithes before Athena halts the fighting and binds the sides in a settlement."
+            },
+            {
+              "type": "h",
+              "text": "Choose your last page"
+            },
+            {
+              "type": "p",
+              "text": "Imagine ending the epic with the couple reunited. You gain a beautifully private ending and leave a town full of bereaved households just outside the bedroom door. Continue to the orchard and you restore a second generation of family history. Continue to the assembly and the cost of restoring one house finally takes the floor."
+            },
+            {
+              "type": "p",
+              "text": "There is a sting in the final arrangement. The poem has asked us to admire the survival of intimate memories through twenty years. Its public settlement now depends on a proposal to loosen memory’s hold on the next generation. Try defending that proposal first to Laertes and then to a parent whose son never came home from the feast. Which memories does each household get to keep?"
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Odyssey* 23.1–240 and 24.205–548. For Eurycleia’s earlier recognition, see 19.386–475."
+            }
+          ],
+          "takeaways": [
+            "A false premise invites a witness to supply details without being prompted.",
+            "Evidence works differently for listeners with different shared memories.",
+            "Establishing identity leaves claims for vengeance unresolved."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What advantage does the moving order have over asking for the wood?",
+              "options": [
+                "The order tells him which tree to name.",
+                "The order excludes any possible leak.",
+                "The stranger must detect the problem and explain it."
+              ],
+              "answer": 2,
+              "explain": "The premise itself invites a knowledgeable person to object and provide details."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does Actoris matter to an assessment of the test?",
+              "options": [
+                "She limits claims that only the couple could know.",
+                "She confirms the bed was recently moved.",
+                "She gives the orchard inventory to Laertes."
+              ],
+              "answer": 0,
+              "explain": "Access by another person weakens an absolute claim of exclusivity without proving disclosure."
+            },
+            {
+              "type": "mcq",
+              "q": "What helps explain the son’s impatience?",
+              "options": [
+                "He knows the bed’s construction better than Penelope.",
+                "He has shared experiences with his father that Penelope lacks.",
+                "He witnessed the original planting of the olive tree."
+              ],
+              "answer": 1,
+              "explain": "His confidence comes partly from events outside his mother’s experience."
+            },
+            {
+              "type": "mcq",
+              "q": "Why would the orchard list carry less weight in the assembly?",
+              "options": [
+                "Trees cannot survive long absences.",
+                "The list identifies a different household.",
+                "Most listeners lack the father’s independent memory."
+              ],
+              "answer": 2,
+              "explain": "Laertes can check the childhood account against his own experience."
+            },
+            {
+              "type": "mcq",
+              "q": "Suppose Eupeithes accepts the bed evidence. What claim survives?",
+              "options": [
+                "A need to identify the builder",
+                "A dispute over the species of tree",
+                "A duty to avenge his son"
+              ],
+              "answer": 2,
+              "explain": "Knowing who killed his son leaves the demand for retaliation open."
+            },
+            {
+              "type": "mcq",
+              "q": "What tension becomes visible by reading through Book 24?",
+              "options": [
+                "Private recognition and political agreement occur together.",
+                "Private recognition needs memory while public peace calls for forgetting.",
+                "The orchard disproves the account of the bed."
+              ],
+              "answer": 1,
+              "explain": "The family recovers through remembered details. Zeus proposes loosening the public hold of recent losses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Who commands at Troy?",
+      "summary": "Weigh the claims of a commander against the loyalties that hold his coalition together.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "The prize already spent",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "An army can afford a ransom and still be unable to compensate its commander.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A father comes to the Greek camp at Troy prepared to pay for his daughter’s return. He is Chryses, a priest of Apollo. The army welcomes the proposal. Agamemnon, who holds Chryseis captive, sends her father away. When Apollo answers the priest’s appeal with a plague, the whole camp bears the cost of one man’s refusal."
+            },
+            {
+              "type": "p",
+              "text": "At the assembly that follows, Agamemnon agrees to give her up but demands an immediate replacement. Stop there. If the Greeks have acquired so much wealth during the campaign, why should this be difficult?"
+            },
+            {
+              "type": "h",
+              "text": "The empty common store"
+            },
+            {
+              "type": "p",
+              "text": "Achilles points out that the spoils have already been distributed. To make a new payment today would mean taking something back from a recipient. He proposes a larger reward later, if Troy falls. Agamemnon wants something visible now."
+            },
+            {
+              "type": "p",
+              "text": "Two terms help explain the urgency. *Timē* is honor or standing. A *geras* is a prize that publicly displays it. When a king loses his prize while everyone else keeps theirs, the arrangement can look like a verdict on his importance. A future award depends on a victory no one can guarantee."
+            },
+            {
+              "type": "p",
+              "text": "Agamemnon takes Briseis, the captive woman awarded to Achilles. He demonstrates his superior authority and gives every other recipient reason to wonder how secure an award really is. Achilles withdraws from fighting."
+            },
+            {
+              "type": "h",
+              "text": "Read the exchange a second time"
+            },
+            {
+              "type": "p",
+              "text": "Replace each occurrence of the word prize in your account with a woman’s name. One woman can now return to her father. The other is taken from one captor to another against her will. A description in terms of honor explains the dispute between the commanders. It also reproduces their blind spot if it leaves the human consequences out of sight."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Iliad* 1.8–32, 93–187 and 318–348. Compare the army’s first reaction with the later assembly."
+            }
+          ],
+          "takeaways": [
+            "Previously distributed wealth leaves no easy source of immediate compensation.",
+            "A prize displays standing to an audience, while the captive has interests of her own."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why is the offer of future wealth a poor substitute for Agamemnon?",
+              "options": [
+                "Troy has already surrendered its wealth.",
+                "It leaves a visible gap in his standing today.",
+                "The army has forbidden future distributions."
+              ],
+              "answer": 1,
+              "explain": "Compensation after a contingent victory cannot immediately restore the public display."
+            },
+            {
+              "type": "mcq",
+              "q": "What signal might other recipients take from the seizure?",
+              "options": [
+                "An award may be revoked by the commander.",
+                "All shares are permanently guaranteed.",
+                "The common store still has ample reserves."
+              ],
+              "answer": 0,
+              "explain": "Taking an assigned share exposes the limits of an earlier distribution."
+            },
+            {
+              "type": "mcq",
+              "q": "Whose interests vanish most easily in a ledger of prizes?",
+              "options": [
+                "The commander demanding replacement",
+                "The warrior losing his award",
+                "The women moved between households"
+              ],
+              "answer": 2,
+              "explain": "The ledger records what the men gain or lose and can obscure the women’s lack of choice."
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "How many ships make a king?",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A historian looks at a heroic expedition and asks who provided the transport.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine excavating the remains of a modest town. Someone claims its king once assembled an enormous overseas expedition. Would the size of the ruins be enough to dismiss the story?"
+            },
+            {
+              "type": "p",
+              "text": "Thucydides, writing about the war between Athens and Sparta, pauses early in his history to examine Agamemnon’s command at Troy. He knows readers might find the remains of Mycenae disappointing. He asks them to imagine two contemporary cities after centuries of decay."
+            },
+            {
+              "type": "h",
+              "text": "The misleading skyline"
+            },
+            {
+              "type": "p",
+              "text": "Sparta has power spread across a relatively dispersed settlement. Athens has impressive buildings. Judging by visible remains alone, a later observer might greatly underestimate one and exaggerate the other. The comparison shows why a small site might mislead. It cannot by itself tell you how large Agamemnon’s force was."
+            },
+            {
+              "type": "p",
+              "text": "Thucydides then reads Homer for a different sort of trace. In the catalogue of Greek contingents, Agamemnon provides ships for the inland Arcadians. A king supplying transport to people beyond his own local following has a way to make their participation possible. He may also have a way to make refusal difficult."
+            },
+            {
+              "type": "h",
+              "text": "What can a borrowed ship prove?"
+            },
+            {
+              "type": "p",
+              "text": "One traditional explanation emphasizes the oath taken by Helen’s former suitors. Thucydides gives more weight to Agamemnon’s resources and the fear his power could inspire. A ship supplied to someone else fits his explanation beautifully. It could also be evidence of generosity within a willing alliance."
+            },
+            {
+              "type": "p",
+              "text": "Try grading the claims separately. The catalogue attributes ships to Agamemnon. The historian infers a capacity to organize others. The private motive of each participant remains further away. Every step takes us farther from what we can directly observe in a poem, and closer to the historical question that made us open it."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Thucydides, *History of the Peloponnesian War* 1.9–11. Compare Homer, *Iliad* 2.603–614 on the Arcadians."
+            }
+          ],
+          "takeaways": [
+            "A city’s surviving monuments can misrepresent its power.",
+            "Control of transport suggests leverage without proving each participant’s motive."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does the Sparta comparison establish?",
+              "options": [
+                "Visible remains can understate political power.",
+                "Mycenae and Sparta had equal populations.",
+                "Homer’s fleet totals must be exact."
+              ],
+              "answer": 0,
+              "explain": "The analogy identifies a risk in the method. It supplies no independent fleet count."
+            },
+            {
+              "type": "mcq",
+              "q": "What alternative can explain Agamemnon supplying ships?",
+              "options": [
+                "Voluntary cooperation among allies",
+                "A lack of access to any ships",
+                "An expedition conducted entirely overland"
+              ],
+              "answer": 0,
+              "explain": "The same transfer of resources could support willing partners or dependence."
+            },
+            {
+              "type": "mcq",
+              "q": "Which claim is nearest to the evidence in the catalogue?",
+              "options": [
+                "Fear motivated every Arcadian.",
+                "The poem credits Agamemnon with transport for others.",
+                "The fleet’s historical size has been verified."
+              ],
+              "answer": 1,
+              "explain": "Attributing a claim to the poem requires fewer assumptions than reconstructing events and motives."
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "The sentence the envoy drops",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Odysseus carries a dazzling offer to Achilles and quietly leaves off the ending.",
+          "body": [
+            {
+              "type": "p",
+              "text": "The Greek army is in deep trouble. Agamemnon has a proposal for the man he drove out of the fighting. Read it as if you had to deliver it to Achilles personally. Which part would you leave until last?"
+            },
+            {
+              "type": "p",
+              "text": "There is an extraordinary inventory. Gold, horses and other valuables are on offer. Briseis will be returned with an oath about Agamemnon’s conduct toward her. If Troy falls there will be more spoils. Back home there is the prospect of marriage into the king’s family and authority over seven towns."
+            },
+            {
+              "type": "h",
+              "text": "Two speeches side by side"
+            },
+            {
+              "type": "p",
+              "text": "Now put a finger on the end of Agamemnon’s speech. He expects Achilles to yield because he is the greater king and the older man. That is precisely the ranking the original quarrel made painful."
+            },
+            {
+              "type": "p",
+              "text": "When Odysseus repeats the offer to Achilles, much of the inventory survives in remarkable detail. The demand for submission drops out. In its place the envoy can appeal to the suffering Greeks and the honor Achilles might gain by helping them."
+            },
+            {
+              "type": "p",
+              "text": "Try the delivery both ways. The shorter version gives Achilles room to accept for the sake of comrades. It also leaves a dangerous question about what the king will think acceptance means. We can observe the omission with confidence. Calling it an intentional deception requires a further judgment about the speaker."
+            },
+            {
+              "type": "h",
+              "text": "A limit on the price"
+            },
+            {
+              "type": "p",
+              "text": "Achilles answers with an asset the inventory cannot replace. A person can acquire livestock again. Once life is gone, it cannot be recovered. His mother has told him of two possible futures, lasting fame at Troy with an early death or a long life at home without that fame."
+            },
+            {
+              "type": "p",
+              "text": "Before adding another town to the offer, decide which of those futures your payment could buy back."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Iliad* 9.115–161, 260–306 and 307–429. Read the last lines of each offer together."
+            }
+          ],
+          "takeaways": [
+            "An envoy can preserve a material offer while changing its social meaning.",
+            "Achilles puts a nonrenewable life beside replaceable wealth."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What risk follows from omitting the demand to yield?",
+              "options": [
+                "Achilles cannot learn the number of towns.",
+                "The parties may interpret acceptance differently.",
+                "The promise of Briseis disappears."
+              ],
+              "answer": 1,
+              "explain": "The king can see submission where Achilles might see help for comrades."
+            },
+            {
+              "type": "mcq",
+              "q": "What would a recording of both speeches establish most securely?",
+              "options": [
+                "Odysseus secretly wants the mission to fail.",
+                "Agamemnon has withdrawn his claim to rank.",
+                "The demand is absent from the second version."
+              ],
+              "answer": 2,
+              "explain": "The difference is observable. Motive and authorization require additional evidence."
+            },
+            {
+              "type": "mcq",
+              "q": "Which change would most directly address Achilles’ argument about mortality?",
+              "options": [
+                "A credible way to preserve his chance of a long life",
+                "An eighth town after the war",
+                "Another horse of proven value"
+              ],
+              "answer": 0,
+              "explain": "Extra wealth leaves the irreversible loss at the center of his reply untouched."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "Where Patroclus should have stopped",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "A friend lends his reputation for an afternoon and tries to set a boundary on success.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Patroclus comes to Achilles in tears. The Greeks are suffering, their leading men are wounded, and the danger has reached the ships. If Achilles will stay out of the fight, perhaps the sight of what he usually wears will be enough to give exhausted men some relief."
+            },
+            {
+              "type": "p",
+              "text": "Achilles agrees that Patroclus may go in his place with his companions. Listen closely to the instructions. Save the ships and come back. Even if Zeus gives Patroclus extraordinary success, he should leave the rest alone."
+            },
+            {
+              "type": "h",
+              "text": "Two reasons for the same limit"
+            },
+            {
+              "type": "p",
+              "text": "Achilles wants his friend safe. He also wants his own honor restored. If another man can win everything without him, the Greeks will have less reason to make amends. A single boundary serves both friendship and bargaining power."
+            },
+            {
+              "type": "p",
+              "text": "That overlap makes this a difficult judgment. A skeptical reader can point to the concern about credit. A sympathetic reader can point to the danger Achilles anticipates from divine intervention. You would have to discard evidence to make either motive the only one."
+            },
+            {
+              "type": "h",
+              "text": "What success changes"
+            },
+            {
+              "type": "p",
+              "text": "The immediate danger recedes. Patroclus keeps going toward Troy. The narrator looks back on the moment and imagines the life he could have saved by observing the instruction. The poem also brings Zeus’s greater purpose and Apollo’s intervention into the account."
+            },
+            {
+              "type": "p",
+              "text": "Imagine asking a witness when the mission ended. A sailor might say when his ship was safe. A man pressing ahead with friends might see the next success as a reason to keep going. The order had anticipated precisely that temptation."
+            },
+            {
+              "type": "p",
+              "text": "Retell the story once with the gods left out and once with the instructions left out. The first version loses the poem’s account of powers beyond a man’s control. The second loses the force of a missed opportunity to turn back."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Iliad* 16.1–100 and 684–711. Compare Achilles’ warning with the narrator’s backward glance."
+            }
+          ],
+          "takeaways": [
+            "A limit on delegated authority can protect both a friend and a bargaining position.",
+            "The poem treats a missed choice and divine pressure as parts of the same disaster."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What marks success under the original terms?",
+              "options": [
+                "Troy falls without Achilles.",
+                "The Greeks no longer need Achilles.",
+                "The ships are relieved and Patroclus returns."
+              ],
+              "answer": 2,
+              "explain": "The instruction includes withdrawal, even after unexpected success."
+            },
+            {
+              "type": "mcq",
+              "q": "Which evidence complicates a purely selfish reading of Achilles?",
+              "options": [
+                "He wants his honor restored.",
+                "He anticipates danger to his friend from a god.",
+                "He wants recognition from the Greeks."
+              ],
+              "answer": 1,
+              "explain": "The warning registers a real danger alongside concern about standing."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the narrator’s imagined alternative preserve?",
+              "options": [
+                "The importance of a possible choice to return",
+                "The certainty of survival under every choice",
+                "The irrelevance of Achilles’ instructions"
+              ],
+              "answer": 0,
+              "explain": "The backward glance makes obedience meaningful even in a story with divine intervention."
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "The night Priam came to dinner",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "Two enemies manage a meal and eleven days of mourning while the war around them remains intact.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Take a sheet of paper and draw two columns. Put Chryses at the top of one and Priam at the top of the other. Both are elderly fathers who carry valuables into the Greek camp and ask a powerful man to release a child. One comes to recover a living daughter. The other would be grateful to take home a body."
+            },
+            {
+              "type": "p",
+              "text": "The first encounter opens the *Iliad* and helps start a disaster. The second brings the poem toward its close. Imagine you have to explain the difference in outcome to someone who thinks the whole matter comes down to the price offered. Which details would you want that person to see?"
+            },
+            {
+              "type": "h",
+              "text": "Before anyone enters the tent"
+            },
+            {
+              "type": "p",
+              "text": "Hector has killed Patroclus. Achilles has killed Hector and continues to dishonor his body. His grief for his companion returns with each day. The gods preserve Hector’s body from the damage a mortal observer would expect. On Olympus a debate develops over how far the treatment of the dead man can continue."
+            },
+            {
+              "type": "p",
+              "text": "One possibility is simply to have the body stolen away. Zeus prefers an arrangement that will preserve a place for Achilles in the exchange. He summons Thetis, the mother of Achilles, to carry word that her son should accept ransom and release the dead. Achilles agrees before Priam ever appears."
+            },
+            {
+              "type": "p",
+              "text": "Meanwhile Iris goes to Troy with instructions for Priam. He is to take gifts and travel to the ships with an elderly herald. His wife Hecuba has excellent grounds for fearing what the man who killed their son will do to a defenseless father. The audience knows about the parallel embassy to Achilles. She has no comparable view behind the scenes."
+            },
+            {
+              "type": "p",
+              "text": "Put a mark in your second column. The recipient has already consented in principle. Any account that credits a later speech with changing a flat refusal into acceptance will need revision."
+            },
+            {
+              "type": "h",
+              "text": "How to get a hearing"
+            },
+            {
+              "type": "p",
+              "text": "The journey itself depends on Hermes, who meets the travelers in disguise and conducts them through the camp. Imagine a king with a room full of treasure and no access to the person who can honor his request. The gifts would be doing about as much good as they did in the storeroom."
+            },
+            {
+              "type": "p",
+              "text": "Inside, Priam approaches Achilles as a suppliant. He takes the extraordinary step of kissing the hands responsible for the deaths of his sons. The narrator reaches for a startling comparison. Think of the astonishment that greets a man who has killed someone and fled to another household for protection. Here the visitor is the bereaved father and the man receiving him is the killer."
+            },
+            {
+              "type": "p",
+              "text": "Spend a moment placing the roles in that comparison. A person in need of protection may carry a terrible history into a house. For a moment the boundary between the dangerous person and the vulnerable one is difficult to draw."
+            },
+            {
+              "type": "h",
+              "text": "Two fathers, two directions of grief"
+            },
+            {
+              "type": "p",
+              "text": "Priam asks Achilles to remember his own elderly father Peleus. Peleus can still be glad that his son is alive. Priam has come to beg that son for the return of Hector. The comparison invites fellow feeling while preserving the very difference that makes the request so painful."
+            },
+            {
+              "type": "p",
+              "text": "Both men weep. Priam mourns Hector. Achilles thinks of Peleus and then of Patroclus. Try directing the scene without a narrator. From the doorway an observer might see two men sharing a single grief. The poem lets us hear the different names that belong to the tears."
+            },
+            {
+              "type": "p",
+              "text": "What has the speech accomplished if the decision to return Hector was already made? At minimum the stranger is now present as somebody whose suffering Achilles can imagine through the people he loves. That matters for what happens after the exchange has been authorized."
+            },
+            {
+              "type": "h",
+              "text": "An agreement can still come apart"
+            },
+            {
+              "type": "p",
+              "text": "Priam urges speed. Achilles bristles and warns him against provoking a fresh outburst. This is a remarkably precarious moment for a scene so often remembered for compassion. The grieving host knows his own temper well enough to arrange around it."
+            },
+            {
+              "type": "p",
+              "text": "He has attendants wash and prepare Hector away from Priam’s view. The poem supplies the danger. A father who sees the body might give way to anger. Achilles might answer in kind and violate the command he has accepted. A little privacy protects both men from a sequence each has reason to fear."
+            },
+            {
+              "type": "p",
+              "text": "The ransom contains clothing, gold and other valuables. Some garments are left available for the body. Notice how a transfer of wealth becomes part of the work of making a dead son presentable to his family. A list of prices alone would lose that detail."
+            },
+            {
+              "type": "h",
+              "text": "There is still dinner"
+            },
+            {
+              "type": "p",
+              "text": "Achilles urges Priam to eat and invokes Niobe, who eventually thought of food even after losing her children. The example gives a grieving father permission to attend briefly to an ordinary need. The men eat and look at each other with wonder. One admires the other’s appearance, the other his presence and speech."
+            },
+            {
+              "type": "p",
+              "text": "Now comes a practical question a successful ransom leaves unanswered. How long will the Trojans need to bury Hector? Priam describes the fear of fetching wood from a distance. He asks for nine days to mourn, burial and a feast on the tenth, a mound on the eleventh. On the twelfth the fighting can resume if it must."
+            },
+            {
+              "type": "p",
+              "text": "Achilles agrees to hold back the fighting. Add a line to your second column for time. Troy receives a body and the opportunity to perform the acts that make its return meaningful."
+            },
+            {
+              "type": "h",
+              "text": "An image that changes the accounting"
+            },
+            {
+              "type": "p",
+              "text": "A later sarcophagus from Ephesus described in the British Museum’s *Troy* exhibition guide shows Hector being weighed against gold. It is a wonderful image for the theory that value can be settled by a price. Homer gives us an inventory and a negotiated interval. Importing the scales into his tent would make the accounts look more alike than they are."
+            },
+            {
+              "type": "p",
+              "text": "Back in Troy the women speak. Helen remembers Hector’s kindness when others in his family spoke against her. The man weighed in the later image has a value that comes into focus through a small act of protection in a hostile household."
+            },
+            {
+              "type": "p",
+              "text": "Close the ledger. The Greeks and Trojans have agreed on enough to bury a man. The remarkable achievement of this night is also its limit. If you were asked to extend the arrangement into a permanent peace, whose authority and whose grievances would still be missing from the room?"
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Homer, *Iliad* 1.8–32 and 24.1–804, especially 24.468–676. Compare the British Museum, *Troy*, large print exhibition guide, p. 55, on the sarcophagus from Ephesus."
+            }
+          ],
+          "takeaways": [
+            "Achilles accepts the principle of ransom before Priam arrives.",
+            "Privacy, food and a timetable help the men carry out a fragile agreement.",
+            "A later image can illuminate a different version of a story."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What most directly challenges a claim that Priam’s speech alone won initial consent?",
+              "options": [
+                "Achilles has already agreed to Thetis’s message.",
+                "Hermes escorts Priam into camp.",
+                "Priam brings a large ransom."
+              ],
+              "answer": 0,
+              "explain": "The assent precedes the meeting, though the appeal still shapes how the men treat one another."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does the narrator name the people each man mourns?",
+              "options": [
+                "Both men mourn Hector in the same way.",
+                "Shared tears can coexist with distinct losses.",
+                "Priam has forgotten his own family."
+              ],
+              "answer": 1,
+              "explain": "The scene draws them together while maintaining the difference between their memories."
+            },
+            {
+              "type": "mcq",
+              "q": "Why prepare Hector out of sight?",
+              "options": [
+                "To make Priam increase the ransom",
+                "To hide the identity of the person being returned",
+                "To prevent a reaction that might undo the agreement"
+              ],
+              "answer": 2,
+              "explain": "Achilles anticipates a chain of anger that could endanger both the guest and the agreement."
+            },
+            {
+              "type": "mcq",
+              "q": "What practical constraint explains the request for time?",
+              "options": [
+                "Gathering wood outside the city is dangerous.",
+                "The ransom has yet to leave Troy.",
+                "Thetis has forbidden funeral observances."
+              ],
+              "answer": 0,
+              "explain": "Priam needs safe time for the work of burial, including gathering wood."
+            },
+            {
+              "type": "mcq",
+              "q": "Which claim can the sarcophagus support?",
+              "options": [
+                "Homer specifies an exact body weight in gold.",
+                "The two accounts are independent eyewitness records.",
+                "A later artist pictured a weighing against gold."
+              ],
+              "answer": 2,
+              "explain": "The image attests a way of representing the ransom. Homer’s inventory does different work."
+            },
+            {
+              "type": "mcq",
+              "q": "What would a treaty ending the war require beyond this meeting?",
+              "options": [
+                "Another meal between the same men",
+                "A more exact inventory of clothing",
+                "Agreement from parties beyond the two households"
+              ],
+              "answer": 2,
+              "explain": "A local pause leaves the broader coalition and its aims unsettled."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Athens puts the past to work",
+      "summary": "Test how a city uses inherited stories to justify courts, territory and belonging.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "The debt with two creditors",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Orestes can obey a god or spare his mother, and either choice leaves someone entitled to pursue him.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Set up a family court with a single rule. Anyone whose close relative has been killed must take responsibility for vengeance. It sounds like an excellent way to make sure a powerful murderer faces consequences. Now put the murderer inside the family."
+            },
+            {
+              "type": "p",
+              "text": "In Aeschylus’s *Libation Bearers*, Orestes has come home to avenge his father Agamemnon. His mother Clytemnestra is responsible for the death. The god Apollo has commanded vengeance and attached terrible consequences to failure. Orestes has reasons to act even if we leave his own grief aside."
+            },
+            {
+              "type": "h",
+              "text": "The moment of hesitation"
+            },
+            {
+              "type": "p",
+              "text": "At the decisive moment Clytemnestra appeals to the intimacy of nursing her son. For a moment the adult standing in front of her is also a baby who would have died without her care. Orestes stops to ask his companion Pylades what to do."
+            },
+            {
+              "type": "p",
+              "text": "Pylades gives an extraordinarily brief intervention. Remember the oracle and the oaths. If you must make an enemy, consider the danger of choosing the gods. The advice settles the next action. It leaves the mother’s claim intact."
+            },
+            {
+              "type": "p",
+              "text": "Clytemnestra warns of the avenging powers she can set against her son. Orestes can point to the corresponding danger from his father if he fails. After he kills her, he sees the terrifying pursuers the chorus cannot see."
+            },
+            {
+              "type": "h",
+              "text": "Change one rule"
+            },
+            {
+              "type": "p",
+              "text": "Imagine giving the son permission to decline the duty whenever the accused is also a parent. That would spare him this choice. It might also make a killing inside a marriage unusually difficult to answer."
+            },
+            {
+              "type": "p",
+              "text": "What else would have to change? Someone outside the immediate family would need authority to hear a complaint, weigh competing claims and declare when the obligation had been discharged. The next play will try exactly that experiment."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Aeschylus, *Libation Bearers* 269–305, 896–930 and 1048–1064. Follow each threat back to the obligation it enforces."
+            }
+          ],
+          "takeaways": [
+            "A family duty can place its enforcer under a second duty he cannot fulfill.",
+            "Pylades gives a reason to act without extinguishing the opposing claim."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why does exempting children of the accused create a new problem?",
+              "options": [
+                "It makes the oracle easier to enforce.",
+                "It can leave a family killing without an avenger.",
+                "It removes every conflict between spouses."
+              ],
+              "answer": 1,
+              "explain": "The exemption protects the son while leaving the question of who can act for the victim."
+            },
+            {
+              "type": "mcq",
+              "q": "How does Clytemnestra’s appeal change the scene?",
+              "options": [
+                "It makes the son confront an earlier dependence.",
+                "It disproves the death of Agamemnon.",
+                "It withdraws Apollo’s command."
+              ],
+              "answer": 0,
+              "explain": "Nursing recalls a real bond that the obligation to avenge his father cannot erase."
+            },
+            {
+              "type": "mcq",
+              "q": "What shows the limits of Pylades’ advice?",
+              "options": [
+                "Orestes never makes a decision.",
+                "The mother’s pursuers appear after obedience.",
+                "Apollo denies issuing an oracle."
+              ],
+              "answer": 1,
+              "explain": "Choosing which demand to obey leaves consequences under the other."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "An acquittal by a hair",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "What does a court actually settle when its votes come out equal?",
+          "body": [
+            {
+              "type": "p",
+              "text": "The Furies have followed Orestes to Athens. Their job is to pursue a son who killed his mother. Apollo backs the accused. If you are Athena, how do you get a decision that can survive the departure of everyone currently in the room?"
+            },
+            {
+              "type": "p",
+              "text": "In Aeschylus’s *Eumenides*, Athena establishes a court for homicide on the Areopagus, a hill in Athens. She gives the judges instructions meant to outlast the present case. A particular household’s disaster becomes an occasion to explain why a civic institution should endure."
+            },
+            {
+              "type": "h",
+              "text": "Who counts as kin?"
+            },
+            {
+              "type": "p",
+              "text": "The Furies face an obvious challenge. Why pursue Orestes for his mother’s death when Clytemnestra killed his father? Their answer draws a boundary around blood kinship. Husband and wife do not share the bond they claim authority to defend."
+            },
+            {
+              "type": "p",
+              "text": "Apollo attacks the boundary from another direction. He advances an argument that the mother merely nurtures what the father generates. Athena’s own birth without a mother supplies his example. Recall Hesiod’s pregnant Metis. The power of Apollo’s example depends heavily on which account of Athena’s beginnings you bring into court."
+            },
+            {
+              "type": "p",
+              "text": "Treat the speech as an advocate’s interested claim about parenthood. Accepting it would demote the very relationship on which the prosecution rests."
+            },
+            {
+              "type": "h",
+              "text": "A rule for disagreement"
+            },
+            {
+              "type": "p",
+              "text": "Athena declares her support for Orestes and specifies the outcome if the votes are equal. The count comes out equal. Orestes goes free."
+            },
+            {
+              "type": "p",
+              "text": "Separate three questions. Who leaves the court a free person? Did all the judges accept Apollo’s account of parenthood? Will the losing side recognize the decision? The first has a clear answer. The second cannot be read out of a divided count. The third will take a substantial part of the remaining play to resolve."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Aeschylus, *Eumenides* 566–777. Compare Apollo’s account with Hesiod, *Theogony* 886–900."
+            }
+          ],
+          "takeaways": [
+            "Different definitions of kinship change the reach of an obligation.",
+            "A tie rule produces a verdict without establishing agreement on the reasons."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why bring Metis into the trial as a reader?",
+              "options": [
+                "She casts the decisive vote.",
+                "She leads the prosecution herself.",
+                "Her pregnancy complicates Apollo’s chosen example."
+              ],
+              "answer": 2,
+              "explain": "Hesiod supplies a maternal history that Apollo’s argument leaves out."
+            },
+            {
+              "type": "mcq",
+              "q": "How do the Furies explain their selectivity?",
+              "options": [
+                "Their jurisdiction follows blood kinship.",
+                "They regard every death in a family as lawful.",
+                "They accept Apollo’s theory of parenthood."
+              ],
+              "answer": 0,
+              "explain": "They distinguish the marital relationship from the blood relationship between mother and son."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the equal count establish?",
+              "options": [
+                "Every judge accepts the defense’s reasoning.",
+                "The announced rule permits Orestes to leave.",
+                "The Furies have accepted the court’s authority."
+              ],
+              "answer": 1,
+              "explain": "A decision rule can settle the case while disagreement persists."
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "What the losers can still do",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "The defendant walks free, and Athens suddenly has more to fear than he does.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine lowering the curtain when Orestes leaves. A court has issued a verdict. The defendant can go home. For an audience that came to find out what happened to one family, this might seem an economical ending."
+            },
+            {
+              "type": "p",
+              "text": "Stay in Athens. The Furies believe a younger generation of gods has stripped them of honor. They threaten the land with ruin. The citizens whose court has just heard the case could find themselves paying for a quarrel over divine standing."
+            },
+            {
+              "type": "h",
+              "text": "An offer with a location"
+            },
+            {
+              "type": "p",
+              "text": "Athena spends a remarkable amount of time talking to the angry goddesses. She offers a place in the city, enduring honors and a role in the community’s fortunes. They ask what they will receive and what power they will have. The exchange gives the injured parties room to move without declaring their earlier claims absurd."
+            },
+            {
+              "type": "p",
+              "text": "Look at the blessings that emerge. Fertile ground, thriving animals and human flourishing are among the goods the goddesses can favor. They also speak against the destructive spread of bloodshed among citizens. Powers once directed at a family’s unpaid debt now have a stake in a city’s common future."
+            },
+            {
+              "type": "p",
+              "text": "The final procession makes the change visible. Residents can see where the goddesses belong. A private assurance from Athena would have given a much smaller audience reason to expect that the arrangement will last."
+            },
+            {
+              "type": "h",
+              "text": "Compare two offers of honor"
+            },
+            {
+              "type": "p",
+              "text": "Styx took a chance on Zeus and gained a role in divine oaths. The Furies accept a place after losing a case. In each story an enduring office makes room for dangerous power. Now remember Demeter. Offers of honor failed while her daughter was away."
+            },
+            {
+              "type": "p",
+              "text": "Before offering someone a prestigious place, try to name the injury. A role in public life might answer a loss of standing. It would be a poor substitute for a missing child."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Aeschylus, *Eumenides* 778–1047. Compare Hesiod, *Theogony* 383–403 and the *Homeric Hymn to Demeter* 314–333."
+            }
+          ],
+          "takeaways": [
+            "An acquittal and a civic settlement require different kinds of work.",
+            "Public honors address an injury to standing when the injured party values the offered role."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why would ending at the verdict distort the outcome?",
+              "options": [
+                "Orestes has yet to hear the result.",
+                "Apollo has yet to present evidence.",
+                "The city still faces the anger of the losing side."
+              ],
+              "answer": 2,
+              "explain": "The threat shifts from the accused to the wider community."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the procession add to the bargain?",
+              "options": [
+                "A public demonstration of the goddesses’ new place",
+                "A second count of the court’s votes",
+                "A reversal of the acquittal"
+              ],
+              "answer": 0,
+              "explain": "Visibility gives the city a shared experience of the settlement."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did an offer of honors work differently with Demeter?",
+              "options": [
+                "She sought a larger jury.",
+                "Her central grievance was separation from her daughter.",
+                "She had already lost a homicide trial."
+              ],
+              "answer": 1,
+              "explain": "Honors addressed standing while leaving the separation in place."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "One city, many front doors",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "If Theseus brought everyone together in Athens, why were so many Athenians still living in the countryside?",
+          "body": [
+            {
+              "type": "p",
+              "text": "An invading army is expected. Families must leave their homes in the countryside of Attica and move inside Athens. They bring household belongings and struggle with the thought of leaving familiar places behind. Some of these people have long understood themselves as Athenians. Why should going into their own city feel like exile?"
+            },
+            {
+              "type": "p",
+              "text": "Thucydides pauses over this difficulty when describing the opening of the Peloponnesian War. To explain the depth of rural attachment he reaches back to Theseus, the hero many readers remember for escaping a labyrinth."
+            },
+            {
+              "type": "h",
+              "text": "Move the council first"
+            },
+            {
+              "type": "p",
+              "text": "Before Theseus, in the historian’s account, communities in Attica had their own councils and magistrates. They generally managed their own business. Theseus concentrated authority in a single council and civic center. Families could continue working their own land while belonging to the larger political community."
+            },
+            {
+              "type": "p",
+              "text": "The term *synoecism* describes the joining of communities into one political unit. The image of people coming to live together can be misleading if we imagine every household packing a cart on the same day."
+            },
+            {
+              "type": "p",
+              "text": "Draw two maps. On the first, mark where a farmer sleeps, tends a grove and visits ancestral sacred places. On the second, mark where decisions binding the whole region are made. The second map can change dramatically while the first remains familiar."
+            },
+            {
+              "type": "h",
+              "text": "Whose history is this?"
+            },
+            {
+              "type": "p",
+              "text": "Thucydides also points to a festival commemorating union. A festival helps explain how a community remembers its origins. It does not furnish a dated transcript of a meeting held by a hero."
+            },
+            {
+              "type": "p",
+              "text": "Read the wartime move again. Its pain becomes intelligible precisely because the political union had allowed local lives to continue. The emergency demands a physical concentration that the old political arrangement could largely leave alone."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Thucydides, *History of the Peloponnesian War* 2.14–16. Separate the historian’s own war from his account of the distant past."
+            }
+          ],
+          "takeaways": [
+            "Political integration can coexist with dispersed homes and strong local ties.",
+            "A festival preserves a claim about the past without independently dating its origin."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which discovery would fit this account of union?",
+              "options": [
+                "Rural occupation continues alongside a common council.",
+                "Every settlement is abandoned on the same day.",
+                "Each village keeps final authority over the whole region."
+              ],
+              "answer": 0,
+              "explain": "The account centralizes public decisions while allowing households to remain on their land."
+            },
+            {
+              "type": "mcq",
+              "q": "Why introduce Theseus during a wartime evacuation?",
+              "options": [
+                "To identify the invading general",
+                "To explain why rural attachments remained so strong",
+                "To date the original construction of every house"
+              ],
+              "answer": 1,
+              "explain": "The older arrangement helps the historian explain a much later hardship."
+            },
+            {
+              "type": "mcq",
+              "q": "What could a festival demonstrate most directly?",
+              "options": [
+                "Theseus personally selected its date.",
+                "All residents approved the original decision.",
+                "The community commemorated political union."
+              ],
+              "answer": 2,
+              "explain": "Commemoration is evidence about collective memory, with more work needed to establish the event itself."
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "The bones Athens wanted",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "An eagle scratches the ground on an island, and a city finds the ancestor it needs.",
+          "body": [
+            {
+              "type": "p",
+              "text": "You have one room in a museum, a case for a painted jar and enough wall space for three short labels. The exhibition is called *Theseus Comes Home*. A donor would like the first label to say that Athens recovered the authentic bones of its founder on the island of Scyros."
+            },
+            {
+              "type": "p",
+              "text": "Before you accept the wording, divide the claim into pieces. Someone acquired control of an island. Someone identified a burial. Remains traveled to Athens. A community received them as belonging to Theseus. The man in the grave really was the hero who unified Attica. Which of those statements would be hardest to defend?"
+            },
+            {
+              "type": "h",
+              "text": "The city before the bones"
+            },
+            {
+              "type": "p",
+              "text": "Begin with the political story. Thucydides describes Theseus gathering the decision making of Attica into a common center. The story explains how many local communities could form one political body. It also gives that body a debt to a single figure. Every district can remember a different local history and still owe something to Theseus."
+            },
+            {
+              "type": "p",
+              "text": "Plutarch, writing many centuries after the events he describes, offers a more elaborate portrait in his *Life of Theseus*. His hero goes around making a case for union. Ordinary people respond readily. Powerful people need persuasion. Among the attractions he holds out is a political order in which he will limit his own role. Some yield out of fear of his strength."
+            },
+            {
+              "type": "p",
+              "text": "A unanimous vote for cooperation would make a cleaner foundation story. Plutarch leaves us enough friction to ask which households stand to lose authority when a local council disappears. The most prestigious person in a village may have a much less impressive place in a larger assembly."
+            },
+            {
+              "type": "p",
+              "text": "For your first label, describe the precise agreement between the accounts. Both associate Theseus with a common political center. Plutarch supplies a negotiation with a particular distribution of interests. Placing his extra details in the mouth of Thucydides would turn two accounts into one without telling your visitors."
+            },
+            {
+              "type": "h",
+              "text": "The island changes hands"
+            },
+            {
+              "type": "p",
+              "text": "Turn to a very short passage in the first book of Thucydides. In a sequence of Athenian operations after the Persian Wars he records the capture of Scyros, the enslavement of its Dolopian inhabitants and settlement by Athenians. There is a great deal of human suffering compressed into that small notice."
+            },
+            {
+              "type": "p",
+              "text": "Now read Plutarch’s account of the recovery. An oracle has directed the Athenians to bring home the bones of Theseus and give them an honored resting place. Access to the island presents a difficulty. Once Cimon has taken Scyros, the search becomes possible."
+            },
+            {
+              "type": "p",
+              "text": "Put the accounts side by side. One explains what happened to the people who had lived there. The other explains what the victors understood themselves to be bringing home. The political change connects the two stories. Control of the land determines who can dig, who can remove what is found and who gets to name the dead in public."
+            },
+            {
+              "type": "p",
+              "text": "A visitor asks whether Athens conquered the island solely to obtain the bones. Resist the temptation to convert a necessary opportunity into a complete motive. The capture makes the recovery possible in Plutarch’s account. That leaves open the reasons different Athenians had for wanting control of the island."
+            },
+            {
+              "type": "h",
+              "text": "An eagle as an expert witness"
+            },
+            {
+              "type": "p",
+              "text": "Plutarch reports a tradition about an eagle striking the ground and tearing at it with its claws. Cimon takes the activity as a sign and digs there. A burial of remarkable size comes to light. The find fits expectations about a hero."
+            },
+            {
+              "type": "p",
+              "text": "Think like someone watching the excavation. The oracle has supplied a target. The bird has supplied a place. An unusual burial has supplied a candidate. All three can help explain why the searchers feel confident. Which one would allow you to distinguish Theseus from another unusually large person buried on the same island?"
+            },
+            {
+              "type": "p",
+              "text": "Imagine a second grave with the same striking features a few hundred yards away. The confidence of the original party might have been sincere, and your confidence in its identification might still go down. A feature can be impressive while doing very little to separate competing explanations."
+            },
+            {
+              "type": "p",
+              "text": "Athens receives the remains with celebration as though Theseus himself had returned. Here the procession becomes especially valuable evidence for a different question. A crowd can confer public recognition on a burial even when it cannot settle the identity of the bones. In Plutarch’s telling, the welcome is part of what makes the homecoming real for the city."
+            },
+            {
+              "type": "h",
+              "text": "Who can use a hero?"
+            },
+            {
+              "type": "p",
+              "text": "The resting place has a practical significance in the biography. Plutarch describes it as a refuge for enslaved people and others afraid of the powerful. He connects that use to the hero’s reputation for helping those in trouble."
+            },
+            {
+              "type": "p",
+              "text": "Place that claim next to the fate of the Dolopians in Thucydides. A city can celebrate a protector of vulnerable people through a recovery made possible by the subjection of another community. Each account makes a different group visible. Your second label needs enough room for both groups."
+            },
+            {
+              "type": "p",
+              "text": "Try reading the proposed exhibition title as a person whose family lost its home on Scyros. Whose direction of travel counts as coming home? That question belongs beside the description of the procession."
+            },
+            {
+              "type": "h",
+              "text": "The jar in the case"
+            },
+            {
+              "type": "p",
+              "text": "Plutarch associates Theseus with the Panathenaia, the festival of all the Athenians. For your final label examine a Panathenaic prize amphora signed by Nikias as potter, now at the Metropolitan Museum of Art. Such jars held valuable olive oil awarded to victors. Athena appears on the vessel and an inscription identifies the prize as coming from Athens."
+            },
+            {
+              "type": "p",
+              "text": "The jar offers something the accounts of the grave cannot. Visitors can examine a surviving object through which the city attached its name and its goddess to an award. They can see how a victor could carry a piece of Athenian public identity away from the contest."
+            },
+            {
+              "type": "p",
+              "text": "An attractive mistake would be to make this jar prove that Theseus established the festival. The inscription attributes a prize to Athens. The claim about the founder comes from another source. Let the two stand close enough for comparison and far enough apart for a visitor to spot the difference."
+            },
+            {
+              "type": "h",
+              "text": "Your final edit"
+            },
+            {
+              "type": "p",
+              "text": "Go back to the donor’s sentence. A defensible label might say that Plutarch describes Athenians welcoming remains from Scyros as those of Theseus. Then give the visitor the strongest reason to care even if the identification remains uncertain. In this account a disputed grave becomes a public place where someone in danger can seek help."
+            },
+            {
+              "type": "p",
+              "text": "Remember the stone Cronus swallowed. We began with a ruler who gave a rock a public address. We end with a city giving a grave a public function. In each case the hardest claim to verify about the object is only the beginning of what there is to learn from it."
+            },
+            {
+              "type": "callout",
+              "label": "Check the evidence",
+              "text": "Thucydides, *History of the Peloponnesian War* 1.98 and 2.15–16. Plutarch, *Theseus* 24 and 36. Metropolitan Museum of Art, *Terracotta Panathenaic prize amphora*, Nikias, collection object 255627."
+            }
+          ],
+          "takeaways": [
+            "A community’s recognition of a burial and the identity of its occupant are separate questions.",
+            "Athens’s recovery story gains a different meaning when read beside the fate of the islanders.",
+            "An artifact can demonstrate a civic practice while leaving its legendary founder uncertain."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which label preserves the difference between the accounts of union?",
+              "options": [
+                "Both link union to Theseus, and Plutarch describes bargaining.",
+                "Both supply identical speeches and votes.",
+                "Only Plutarch mentions a shared civic center."
+              ],
+              "answer": 0,
+              "explain": "The overlap concerns political union. The detailed distribution of support belongs to Plutarch’s account."
+            },
+            {
+              "type": "mcq",
+              "q": "What does taking Scyros establish in the recovery story?",
+              "options": [
+                "The bones are independently authenticated.",
+                "The search is the sole reason for conquest.",
+                "The searchers gain access to the land."
+              ],
+              "answer": 2,
+              "explain": "An enabling condition tells us less than a full explanation of motives."
+            },
+            {
+              "type": "mcq",
+              "q": "Why imagine a second unusually large burial?",
+              "options": [
+                "To establish that Cimon knowingly lied",
+                "To test whether size uniquely identifies the occupant",
+                "To date the first burial by comparison"
+              ],
+              "answer": 1,
+              "explain": "A second candidate could weaken identification even if the original interpretation was sincere."
+            },
+            {
+              "type": "mcq",
+              "q": "What question does the procession help answer?",
+              "options": [
+                "Which biological family did the bones belong to?",
+                "How did the community publicly recognize the remains?",
+                "When exactly did Theseus live?"
+              ],
+              "answer": 1,
+              "explain": "The public welcome is evidence for the role assigned to the remains in the account."
+            },
+            {
+              "type": "mcq",
+              "q": "Which pairing puts the strongest pressure on a simple rescue story?",
+              "options": [
+                "The sanctuary’s protection and the islanders’ enslavement",
+                "The jar’s shape and the potter’s name",
+                "The bird’s movement and the size of the burial"
+              ],
+              "answer": 0,
+              "explain": "The first pairing reveals opposing consequences for vulnerable people in two communities."
+            },
+            {
+              "type": "mcq",
+              "q": "What claim can the prize jar most directly support?",
+              "options": [
+                "Theseus personally designed the first contest.",
+                "The prize came from a grave on Scyros.",
+                "Athens marked an award with civic imagery and an inscription."
+              ],
+              "answer": 2,
+              "explain": "The surviving imagery and words establish a public association with Athens. The foundation story requires other evidence."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
