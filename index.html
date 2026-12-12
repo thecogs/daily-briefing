@@ -22,14 +22,18 @@
   // Apply a saved Light/Dark choice before first paint so there is no flash. "Auto" follows the system.
   (function () {
     var t = null;
+    var design = "almanac";
+    try { if (localStorage.getItem("daily-briefing-design") === "desk") design = "desk"; } catch (e) {}
+    document.documentElement.dataset.design = design;
+    try { if (localStorage.getItem("daily-briefing-scene") === "fuji") document.documentElement.dataset.scene = "fuji"; } catch (_) {}
     try { t = localStorage.getItem("morning-ledger-theme-v1"); } catch (e) {}
     var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     var selected = t === "light" || t === "dark";
     document.documentElement.setAttribute("data-appearance", selected ? t : (systemDark ? "dark" : "light"));
-    if (!selected) return;
-    document.documentElement.setAttribute("data-theme", t);
+    if (selected) document.documentElement.setAttribute("data-theme", t);
     var metas = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", t === "dark" ? "#0b1914" : "#f6efde");
+    var colors = design === "desk" ? ["#f6efde","#0b1914"] : ["#f4f5f2","#10191f"];
+    for (var i = 0; i < metas.length; i++) metas[i].content = colors[(selected ? t === "dark" : metas[i].media.includes("dark")) ? 1 : 0];
   })();
 </script>
 <!-- Pinned and served from this repo (vendor/README.md) so the app starts offline. If it fails to load, the app still opens from this device's copy. -->
@@ -118,6 +122,53 @@
   }
   @media (min-width: 48rem) { :root { --chrome-top: 5.25rem; --chrome-bottom: 3.5rem; } }
 
+  /* The illustrated landscape uses the same semantic roles as the reading desk. */
+  :root[data-design="almanac"] {
+    --bg:#f4f5f2; --sheet:var(--bg); --ink:#142f32; --ink-soft:#516365; --ink-faint:#596a6a;
+    --accent:#116454; --accent-fill:#126456; --accent-hover:#09473f; --accent-wash:#dceee7;
+    --on-accent:#fff; --accent-shadow:rgb(15 69 59 / .16); --solid:#fff; --lens:var(--solid);
+    --glass:var(--solid); --glass-thick:var(--solid); --glass-chip:var(--solid);
+    --inner:#f3f6f5; --inner-2:#e6ecea; --glass-border:rgb(26 53 55 / .13);
+    --hairline:rgb(20 54 54 / .115); --hairline-strong:rgb(20 54 54 / .25); --track:rgb(28 74 68 / .15);
+    --hero-a:#18665b; --hero-b:#123d40; --hero-ink:#163e39; --cta-bg:#f7fffc;
+    --oxblood:#812437; --oxblood-fill:#782033; --oxblood-hover:#5c1725; --oxblood-hero:#812537; --oxblood-deep:#51151e; --oxblood-wash:#eeded6;
+    --sky:#ffefd6; --landscape:url("alpine.svg"); --sky-ink:#123b3a;
+    --card-depth:0 2px 4px rgb(18 59 50 / .025),0 6px 22px -12px rgb(18 59 50 / .12);
+    --nav-depth:0 4px 24px -7px rgb(32 53 42 / .21);
+    --display:ui-serif,"New York",Georgia,serif;
+  }
+  :root[data-design="almanac"][data-appearance="dark"] {
+    --bg:#10191f; --sheet:var(--bg); --ink:#f2f4f2; --ink-soft:#b6c6cc; --ink-faint:#a6b6be;
+    --accent:#ffd595; --accent-fill:#795725; --accent-hover:#89622c; --accent-wash:#433928;
+    --action:#ffda9c; --action-ink:#273131; --action-hover:#ffe5bc; --on-accent:#fff9e9;
+    --solid:#1a272f; --inner:#22333c; --inner-2:#2c4048; --lens:#35464d;
+    --hairline:rgb(204 235 240 / .13); --hairline-strong:rgb(204 235 240 / .26); --track:rgb(204 235 240 / .16);
+    --glass-border:var(--hairline); --sky:#162c42; --landscape:url("alpine.svg#night"); --sky-ink:#fff2da;
+    --card-depth:0 4px 16px rgb(0 0 0 / .12); --nav-depth:var(--shadow-lg);
+    --hero-a:#254c51; --hero-b:#193336; --hero-ink:#173035;
+    --oxblood:#e8a090; --oxblood-fill:#8f3042; --oxblood-hover:#973749; --oxblood-hero:#762836; --oxblood-deep:#49101e; --oxblood-wash:#36201f;
+  }
+  :root {
+    --alps:url("alpine.svg"); --fuji:url("fuji.svg"); --panorama:var(--alps);
+    --focus-sky:#8ac4ca; --focus-ink:#123b3a;
+  }
+  :root[data-appearance="dark"] {
+    --alps:url("alpine.svg#night"); --fuji:url("fuji.svg#night");
+    --focus-sky:#10223e; --focus-ink:#fff2da;
+  }
+  :root[data-scene="fuji"] {
+    --panorama:var(--fuji); --focus-sky:#fac5b4; --focus-ink:#412640;
+  }
+  :root[data-scene="fuji"][data-appearance="dark"] {--focus-sky:#231f43; --focus-ink:#ffeced}
+  :root[data-design="almanac"][data-scene="fuji"] {
+    --sky:#ffebea; --sky-ink:var(--focus-ink); --landscape:var(--panorama);
+    --accent:#873853; --action:#873853; --action-hover:#66243e; --accent-wash:#f7e1e8;
+    --hero-a:#8c3953; --hero-b:#552945;
+  }
+  :root[data-design="almanac"][data-scene="fuji"][data-appearance="dark"] {
+    --sky:#2d223e; --accent:#ffb2c8; --action:#ffb2c8; --action-hover:#ffd7df; --accent-wash:#492b42;
+    --hero-a:#743857; --hero-b:#49283d;
+  }
   /* ---------- subject colour ----------
      Put data-subj="navy" (oxblood, navy, plum, gold, forest, teal or brick) on any container and everything inside it that uses
      the accent takes that subject's colour: --accent, --accent-fill, --accent-wash and the hero tokens are rebound there, and
@@ -400,6 +451,7 @@
 <link rel="stylesheet" href="deck.css">
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="folio.css">
+<link rel="stylesheet" href="history.css">
 </head>
 <body data-tab="today">
 
@@ -443,6 +495,16 @@
           <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.15 9.15 0 0 1 10 3a9.15 9.15 0 1 0 11 11Z"/></svg></button>
           <button type="button" data-theme-choice="auto" aria-pressed="true" title="Follow device appearance">Auto</button>
         </div>
+            <strong>Style</strong>
+            <div class="modes" role="group" aria-label="Style">
+              <button type="button" data-design-choice="almanac">Almanac</button>
+              <button type="button" data-design-choice="desk">Desk</button>
+            </div>
+            <strong id="sceneTitle">Landscape</strong>
+            <div class="scene-picker" role="group" aria-label="Landscape">
+              <button type="button" data-scene-choice="alps">Alps</button>
+              <button type="button" data-scene-choice="fuji">Fuji</button>
+            </div>
           </div>
         </details>
         <details id="accountMenu" class="account-menu">
@@ -465,6 +527,7 @@
         <span class="next-copy"><span id="navCaption">Checklist</span><strong id="navNext"></strong></span><svg class="ink-icon chev" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg>
       </button>
       <div class="daily-links">
+        <button type="button" id="openFocus" hidden aria-haspopup="dialog"><svg class="ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8.2"/><path d="M10 2h4m-2 0v3m6.4 2.8 1.7-1.7M12 14l3-4"/></svg>Focus</button>
         <a href="#dispatch" class="quick-edition">Dispatch</a>
         <button type="button" id="jumpFrench" hidden aria-controls="tile-french"><svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M18 15.5a3.5 3.5 0 0 0 3.5-3.5V7A3.5 3.5 0 0 0 18 3.5H6A3.5 3.5 0 0 0 2.5 7v5A3.5 3.5 0 0 0 6 15.5h1V21l6-5.5H18ZM7 8h10M7 11.5h6"/></svg>French</button>
         <button type="button" class="quick-crossword" id="jumpPuzzle" hidden aria-controls="tile-crossword">
@@ -552,6 +615,8 @@
 <script defer src="dispatch.js"></script>
 <script defer src="french-play.js"></script>
 <script defer src="finder.js"></script>
+<script defer src="history.js"></script>
+<script defer src="practice.js"></script>
 <script>
 (function () {
   var IDX_KEY = "morning-ledger-idx-v7";
@@ -897,12 +962,13 @@
   });
   document.getElementById("signOutBtn").addEventListener("click", function () {
     if (!supa) return;
+    window.BriefPractice?.reset?.();
     supa.auth.signOut().then(function () { location.reload(); });
   });
 
   // ==================== Appearance: Auto / Light / Dark ====================
   var THEME_KEY = "morning-ledger-theme-v1";
-  var THEME_COLORS = { light: "#f6efde", dark: "#0b1914" };
+  var DESIGN_COLORS = { desk: {light:"#f6efde", dark:"#0b1914"}, almanac: {light:"#f4f5f2", dark:"#10191f"} };
   var systemAppearance = window.matchMedia("(prefers-color-scheme: dark)");
   var reduceMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Crossfade the visible page once, never the colors and shadows of every descendant.
@@ -932,6 +998,14 @@
     var forced = mode === "light" || mode === "dark";
     root.setAttribute("data-appearance", forced ? mode : (systemAppearance.matches ? "dark" : "light"));
     if (forced) root.setAttribute("data-theme", mode); else root.removeAttribute("data-theme");
+    document.getElementById("sceneTitle").textContent = root.dataset.design === "desk" ? "Focus landscape" : "Landscape";
+    document.querySelectorAll("[data-scene-choice]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.sceneChoice === (root.dataset.scene || "alps")));
+    });
+    var THEME_COLORS = DESIGN_COLORS[root.dataset.design];
+    document.querySelectorAll("[data-design-choice]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.designChoice === root.dataset.design));
+    });
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
       var media = m.getAttribute("media") || "";
       m.setAttribute("content", forced ? THEME_COLORS[mode] : THEME_COLORS[media.indexOf("dark") !== -1 ? "dark" : "light"]);
@@ -944,6 +1018,22 @@
     var mode = "auto";
     try { var saved = localStorage.getItem(THEME_KEY); if (saved === "light" || saved === "dark") mode = saved; } catch (e) {}
     applyTheme(mode, false);
+    document.querySelectorAll("[data-design-choice]").forEach(function (b) {
+      b.onclick = function () {
+        var style = b.dataset.designChoice;
+        document.documentElement.dataset.design = style;
+        try { localStorage.setItem("daily-briefing-design",style); } catch (_) {}
+        applyTheme(document.documentElement.dataset.theme || "auto",false);
+      };
+    });
+    document.querySelectorAll("[data-scene-choice]").forEach(function (b) {
+      b.onclick = function () {
+        var scene = b.dataset.sceneChoice;
+        document.documentElement.dataset.scene = scene;
+        try { localStorage.setItem("daily-briefing-scene",scene); } catch (_) {}
+        applyTheme(document.documentElement.dataset.theme || "auto",false);
+      };
+    });
     function followSystem() {
       if (!document.documentElement.hasAttribute("data-theme")) applyTheme("auto", true);
     }
@@ -961,7 +1051,7 @@
   var appearanceMenu = document.getElementById("appearanceMenu");
   document.addEventListener("click",function(e) {
     if (!appearanceMenu.contains(e.target)) appearanceMenu.open=false;
-    else if (e.target.closest("[data-theme-choice]")) {
+    else if (e.target.closest("[data-theme-choice],[data-design-choice],[data-scene-choice]")) {
       appearanceMenu.open=false;
       appearanceMenu.querySelector("summary").focus({preventScroll:true});
     }
@@ -984,6 +1074,7 @@
   });
   // A name is only displayed from the active sign-in, never inferred from a mailbox or cached.
   function greet() {
+    document.getElementById("dateLine").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
     var meta = (currentUser && currentUser.user_metadata) || {};
     var names = typeof meta.full_name === "string" ? meta.full_name : meta.name;
     var parts = typeof names === "string" ? names.trim().split(/\s+/) : [];
@@ -1024,6 +1115,7 @@
   function showGate(message) {
     var search = document.getElementById("finder");
     if (search && search.open) search.close();
+    window.BriefPractice?.reset?.();
     document.getElementById("pageRoot").style.display = "none";
     document.getElementById("authGate").style.display = "flex";
     document.getElementById("authError").textContent = message || "";
@@ -1040,6 +1132,10 @@
   // the old session and must not open the app afterwards.
   var authGen = 0, bootTimer = null;
   function onAuth(event, session) {
+    if (event === "SIGNED_OUT" || (session && bootedAs && bootedAs !== session.user.id)) {
+      window.BriefPractice?.reset?.();
+      window.Learn?.stopSpeech?.();
+    }
     if (!session) {
       if (event === "SIGNED_OUT") {
         if (window.DispatchDesk && DispatchDesk.clear) DispatchDesk.clear();
@@ -1200,7 +1296,6 @@
   var frIdx = pickIndex("fr", FRENCH.length);
 
   greet();
-  document.getElementById("dateLine").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   // ==================== disappear-on-check registry ====================
   var registry = {};
@@ -1341,6 +1436,7 @@
     todayState = store[key];
     cardioToday = cardioLog[key];
     rolledOver = true;
+    greet();
     reflectToday();
     renderProgress();
     renderHistory();
@@ -1395,10 +1491,30 @@
   // The checklist is a second view, never a second registration of an activity tile.
   var checklistEl = document.getElementById("tile-checklist");
   checklistEl.innerHTML = '<div class="hb-tile-head"><h2 id="checklist-label">Checklist</h2>' +
+    '<button type="button" id="routineNow" aria-pressed="false" title="Show this time of day and anytime habits">Now</button>' +
     '<button type="button" class="hb-open btn-ghost glass-chip" aria-haspopup="dialog">Edit list</button></div>' +
     '<div id="checklist-rows" role="group" aria-labelledby="checklist-label"></div>' +
     '<p class="routine-empty" hidden></p>';
   var checklistRows = checklistEl.querySelector("#checklist-rows");
+  var nowFilter = document.getElementById("routineNow");
+  nowFilter.onclick = function () {
+    nowFilter.setAttribute("aria-pressed", String(nowFilter.getAttribute("aria-pressed") !== "true"));
+    paintChecklist(plannedToday());
+  };
+  // Match the local day used by habits and the greeting. Task dates stay on Eastern time.
+  function activePeriod() {
+    var hour = new Date().getHours();
+    return hour < 12 ? 0 : hour < 18 ? 1 : 2;
+  }
+  var observedPeriod = activePeriod();
+  function updatePeriod() {
+    if (document.hidden || observedPeriod === activePeriod()) return;
+    observedPeriod = activePeriod();
+    greet();
+    paintChecklist(plannedToday());
+  }
+  setInterval(updatePeriod,60000);
+  document.addEventListener("visibilitychange",updatePeriod);
   var shortRows = Object.create(null);
   var detailTiles = { stretch:"stretch", pray:"verse", lift:"strength", cardio:"cardio", french:"french", fact:"fact", poem:"poem", crossword:"crossword" };
   function renderChecklist() {
@@ -1416,7 +1532,7 @@
     });
     checklistRows.innerHTML = sections.map(function (rows, i) {
       if (!rows) return "";
-      return '<section class="routine-part"><h3><span class="routine-sun" aria-hidden="true">' + ROUTINE[i].mark + '</span>' +
+      return '<section class="routine-part" data-period="' + i + '"><h3><span class="routine-sun" aria-hidden="true">' + ROUTINE[i].mark + '</span>' +
         ROUTINE[i].name + '</h3>' + rows + '</section>';
     }).join("");
     checklistRows.querySelectorAll(".routine-row").forEach(function (row) {
@@ -1439,24 +1555,35 @@
       row.querySelector(".chk-box").classList.toggle("done", done);
       if (!row.hidden) remaining++;
     });
+    var scoped = nowFilter.getAttribute("aria-pressed") === "true", current = activePeriod(), shown = 0;
     checklistRows.querySelectorAll(".routine-part").forEach(function (part) {
-      part.hidden = !part.querySelector(".routine-row:not([hidden])");
+      var rows = part.querySelectorAll(".routine-row:not([hidden])");
+      part.hidden = !rows.length || (scoped && +part.dataset.period !== current && +part.dataset.period !== 3);
+      if (!part.hidden) shown += rows.length;
     });
+    nowFilter.textContent = scoped ? "Now · " + shown + " of " + remaining : "Now";
+    nowFilter.setAttribute("aria-label",scoped ? "Now, " + shown + " of " + remaining + ". Show all habits" :
+      "Now. Show " + ROUTINE[current].name + " and Anytime habits");
     var pending = checklistRows.querySelector(".routine-row:not([hidden]) .chk-text");
     document.getElementById("navNext").textContent = pending ? pending.textContent :
       Object.keys(on).length ? "All done for today" : "No habits scheduled";
     document.getElementById("jumpFrench").hidden = !on.french || !!todayState.french;
     var empty = checklistEl.querySelector(".routine-empty");
-    empty.hidden = remaining > 0;
+    empty.hidden = shown > 0;
+    if (!shown && remaining) empty.textContent = "All clear for now. Turn off Now to see the rest of your day.";
     if (!remaining) empty.textContent = Object.keys(on).length ? "All done for today." : "Nothing scheduled today.";
   }
   function visitActivity(target) {
     if (!target || target.hidden) return;
+    if (target.closest(".routine-part[hidden]") && nowFilter.getAttribute("aria-pressed") === "true") nowFilter.click();
     target.tabIndex = -1;
     target.focus({ preventScroll:true });
     target.scrollIntoView({ block:"start", behavior:reduceMotionMQ.matches ? "auto" : "smooth" });
   }
-  document.getElementById("navSub").addEventListener("click", function () { visitActivity(checklistEl); });
+  document.getElementById("navSub").addEventListener("click", function () {
+    if (nowFilter.getAttribute("aria-pressed") === "true") nowFilter.click();
+    visitActivity(checklistEl);
+  });
   document.getElementById("jumpFrench").addEventListener("click", function () {
     var french = document.getElementById("tile-french");
     var play = french.querySelector('.fr-paths.ready [aria-controls="practice-Play"]');
@@ -1480,7 +1607,7 @@
       e.preventDefault();
       if (e.repeat) return;
     }
-    var rows = Array.from(checklistRows.querySelectorAll(".routine-row:not([hidden])"));
+    var rows = Array.from(checklistRows.querySelectorAll(".routine-part:not([hidden]) .routine-row:not([hidden])"));
     var next = rows[rows.indexOf(row)+1] || rows[rows.indexOf(row)-1];
     toggleTask(id);
     if (row.hidden && e.type === "keydown") (next ? next.querySelector(".chk-row") : checklistEl.querySelector(".hb-open")).focus();
@@ -2707,7 +2834,10 @@
   }
   function renderHistory() {
     var el = document.getElementById("history");
+    var focused = el.contains(document.activeElement) && document.activeElement.dataset.date;
     el.innerHTML = "";
+    el.classList.remove("bh-ready");
+    var days = [];
     for (var i = 13; i >= 0; i--) {
       var d = new Date(); d.setDate(d.getDate() - i);
       var k = todayKey(d);
@@ -2717,9 +2847,19 @@
       var div = document.createElement("div");
       div.className = "day" + (i === 0 ? " today" : "");
       div.setAttribute("data-ratio", ratio);
-      div.title = d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ": " + doneN + "/" + c.total;
+      var recorded = recordedDay(k);
+      div.title = d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) +
+        (recorded ? ": " + doneN + "/" + c.total : ", no record");
+      days.push({ key:k, counts:recorded ? c : null });
       el.appendChild(div);
     }
+    whenModules(function () {
+      if (el.lastElementChild !== div) return; // A later repaint already replaced these bars.
+      callModule(window.BriefHistory, "chart", [el, days, focused, function () {
+        location.hash = "#history";
+        route();
+      }]);
+    });
     var streak = computeStreak();
     document.getElementById("streakNum").textContent = streak;
     document.getElementById("tile-streak").classList.toggle("is-hot", streak > 0);
@@ -2727,15 +2867,19 @@
   }
 
   // ---- History tab ----
+  // The shell also creates an empty in-memory record when a new day opens.
+  function recordedDay(stamp) {
+    return isDayKey(stamp) && !!store[stamp] && (!H || H.daySaved(store[stamp], cardioLog[stamp]));
+  }
   function renderHistoryTab() {
     var el = document.getElementById("historyList");
-    var dates = Object.keys(store).filter(isDayKey).sort().reverse();
+    var dates = Object.keys(store).filter(recordedDay).sort().reverse();
     var week = document.getElementById("historyWeek");
     var bars = "", totalDone = 0;
     for (var i=6; i>=0; --i) {
       var date = new Date();
       date.setDate(date.getDate()-i);
-      var stamp=todayKey(date), tracked=!!store[stamp], counts=countDay(stamp,store[stamp]);
+      var stamp=todayKey(date), tracked=recordedDay(stamp), counts=countDay(stamp,store[stamp]);
       totalDone+=counts.done;
       var fraction=tracked && counts.total ? Math.min(1,counts.done/counts.total) : 0;
       var title=date.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}) +
@@ -2751,8 +2895,12 @@
       var b=e.target.closest("button[data-date]");
       if (b && !b.disabled) visitActivity(document.getElementById("entry-"+b.dataset.date));
     };
+    function showCalendar() {
+      callModule(window.BriefHistory, "render", [{store, todayKey, countDay, habitMeta, recordedDay}]);
+    }
     if (dates.length === 0) {
       el.innerHTML = '<div class="hist-empty">Nothing recorded yet.</div>';
+      showCalendar();
       return;
     }
     var html = "";
@@ -2786,6 +2934,7 @@
       html += lessonsHTML + '</div>';
     });
     el.innerHTML = html;
+    showCalendar();
   }
 
   // ---- Another device's changes arrived (DaySync merged them in place): repaint what shows them ----
@@ -2877,7 +3026,7 @@
     routedHash = location.hash;
     var parts = hashParts(), r = routeOf(parts), prevView = currentView;
     // Past midnight with a reload still owed: coming back to Today or History is the moment to take it.
-    if (rolledOver && prevView && (r.view === "today" || r.view === "history")) { location.reload(); return; }
+    if (rolledOver && prevView && (r.view === "today" || r.view === "history") && !sessionInProgress()) { location.reload(); return; }
     var entered = r.view !== currentView;
     var from = entered && motion && prevView && currentTab !== r.tab ? motion.mark() : null;
     if (entered) {
@@ -2892,9 +3041,9 @@
       });
       document.body.setAttribute("data-tab", r.view === "deck" || r.view === "story" || r.view === "dispatch" ? r.view : r.tab);
       if (crossword) crossword.sync();
-      if (r.view === "history") renderHistoryTab();
       if (prevView !== null) window.scrollTo(0, 0);
     }
+    if ((entered || force) && r.view === "history") renderHistoryTab();
     if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
     if ((entered || force) && r.view === "story") showStory();
     if (r.view === "dispatch" || prevView === "dispatch") {
@@ -3128,10 +3277,13 @@
   // ---- Midnight: move to the new day at once (ensureToday), then reload for the new day's picks (poem,
   // verse, story, fact, Mass readings) when that interrupts nothing: on Today or History, nothing being
   // typed, no active puzzle. Otherwise the reload waits for the next visit to Today or History (route above).
+  function sessionInProgress() {
+    return window.BriefPractice?.busy?.() || window.DispatchDesk?.hasDraft?.();
+  }
   function newDayCheck() {
     if (!ensureToday() && !rolledOver) return false;
     var a = document.activeElement;
-    var busy = (currentView !== "today" && currentView !== "history") ||
+    var busy = sessionInProgress() || (currentView !== "today" && currentView !== "history") ||
       (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) ||
       (crossword && crossword.busy()) || !!document.querySelector(".hb-dialog[open], #finder[open]");
     if (busy) return false;
@@ -3168,6 +3320,7 @@
       var deckSlot = document.querySelector("#tile-french .fr-deck");
       if (deckSlot && typeof Deck.mountTile === "function") { callModule(window.Deck, "mountTile", [deckSlot]); deckSlot.hidden = false; }
     } else views.deck.innerHTML = moduleMissing("The word deck");
+    callModule(window.BriefPractice,"init",[{moves:QIGONG_MOVES}]);
     if (window.BriefFinder) callModule(window.BriefFinder,"init",[{today:goToday,visit:visitActivity}]);
     if (currentView) route(true);
     else if (fifteen) fifteen.paint();

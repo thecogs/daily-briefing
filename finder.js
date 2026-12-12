@@ -34,6 +34,7 @@
     ];
     function show(entry) {
       dialog.close();
+      if (entry.action) { entry.action(); return; }
       if (entry.href) {
         if (entry.href==="#") {opts.today(); window.scrollTo(0,0);}
         else if (location.hash!==entry.href) location.hash=entry.href;
@@ -42,7 +43,8 @@
       }
       opts.today();
       const target=entry.jump();
-      if (!target || !target.isConnected || !target.getClientRects().length) return;
+      if (!target || !target.isConnected) return;
+      if (!target.getClientRects().length && !target.closest(".routine-part[hidden]")) return;
       opts.visit(target);
       target.classList.add("found-target");
       clearTimeout(target._findTimer);
@@ -91,7 +93,32 @@
         }).filter(item=>match(item.label));
         group("My day",(window.DispatchDesk?.findTasks?.(match)||[]).concat(habits));
       }
+      // Hand off to the existing controls. The palette never writes, submits a draft
+      // or starts a timed session on its own.
+      const commands = [
+        ["Focus timer","timer minutes concentrate","#openFocus"],
+        ["Add a task","new plan schedule reminder",".dp-capture input"],
+        ["Edit checklist","habit routine list","#tile-checklist .hb-open"],
+        ["Stretch guide","baduanjin moves","#tile-stretch .practice-start"]
+      ];
+      const actions = commands.filter(([label,terms,selector])=>{
+        const control=document.querySelector(selector);
+        return control && !control.hidden && !control.closest("[hidden]") &&
+          (selector!=="#tile-stretch .practice-start" || available(byId("tile-stretch"))) &&
+          match(label+" "+terms);
+      }).map(([label,,selector])=>({label,detail:"Action",action() {
+        if (selector!=="#openFocus") opts.today();
+        const control=document.querySelector(selector);
+        if (!control) return;
+        if (control.matches("input")) {
+          const target=document.querySelector(".dp-editor input") || control;
+          target.focus({preventScroll:true});
+          target.scrollIntoView({block:"center"});
+        } else control.click();
+      }}));
+      if (!words.length || !links.length) group("Actions",actions);
       group(words.length?"Sections":"Quick access",links);
+      if (words.length && links.length) group("Actions",actions);
       if (words.length) group("Study",window.Learn?.findStudy?.(field.value)||[]);
       const count=list.querySelectorAll(".find-row").length;
       if (!count) {

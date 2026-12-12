@@ -6,7 +6,7 @@
  *   Learn.show(parts | null)         on every route change: the path after "#learn/" as an array, or null when leaving
  *   Learn.mountNextLesson(el, id)    paint a course's next lesson into el (kept fresh); false if that course isn't loaded
  *   Learn.historyHTML(dayTasks)      the lessons finished on one day, as HTML for the History tab ("" if none)
- *   Learn.suggestNext()              { href, title, course } of the lesson Learn leads with, or null
+ *   Learn.suggestNext()              { href, title, course } for Today's short routine, or null
  *   Learn.hasLesson(course, lesson)  whether the loaded catalogue has it (null while loading)
  *   Learn.refresh()                  repaint the Today tile and mounts (after remote progress arrives)
  *   Learn.fmt / listenHTML / say / stopSpeech / quiz   shared pieces for Today's French story (see the bottom)
@@ -32,6 +32,7 @@
   var byId = {};
   var route = null;          // path parts while the Learn tab is showing, null otherwise
   var routeKey = null;
+  var lastReading = null;  // In this session only. The stored history remains course-level.
   var view = { mode: "read" };
   var mounts = [];
   var sayList = [];
@@ -128,6 +129,31 @@
       '<span>' + esc(mark ? mark.label : c.title) + '</span></span>';
   }
 
+  // The same brass stamps as Today's spines, set in a different rosette for
+  // each volume. All the lettering is live text, including on new courses.
+  function cover(c) {
+    const mark = SPINES[c.id];
+    const motifs = {
+      "french-b1-b2": [8, "M0 -22Q-19 -31 0 -46Q19 -31 0 -22M0 -26V-41"],
+      "system-architecture": [12, "M-13 -19V-34H13V-19M-8 -34V-39H8V-34M0 -39V-45"],
+      "systems-thinking": [6, "M0 -22C42 -23 14 -61 -13 -34S-10 -18 0 -22Z"],
+      "greek-mythology": [24, "M0 -22L-4 -36H4L0 -22M0 -38V-45"],
+      "poetry-and-literature": [10, "M0 -22C-21 -33 0 -48 12 -42C-1 -41 8 -29 0 -22Z"],
+      "scripture-study": [32, "M0 -23V-46M-2 -24L-3 -37"],
+      "history-and-big-ideas": [4, "M-17 -17Q-28 -42 0 -42T17 -17M-13 -19Q-24 -38 0 -38T13 -19"],
+      "biology-how-life-works": [16, "M0 -22Q-14 -38 0 -44Q14 -38 0 -22"],
+      "medicine-how-the-body-works": [12, "M-6 -23C-22 -45 16 -50 6 -23M0 -30V-46"]
+    };
+    const [n, path] = motifs[c.id] || [16, "M0 -22V-42"];
+    const petals = Array.from({length:n}, (_,i) =>
+      '<path transform="rotate(' + i*360/n + ')" d="' + path + '"/>').join("");
+    return '<span class="ln-cover" aria-hidden="true"><span class="ln-binding">' +
+      '<span class="ln-stamp"><svg viewBox="-50 -50 100 100" stroke="currentColor" stroke-width=".65" fill="none">' +
+      '<circle r="47" stroke-dasharray="1 2"/><circle r="22"/><circle r="20"/>' + petals + '</svg>' +
+      engraving(mark) + '</span><span class="ln-volume' + (mark && mark.label.length > 10 ? ' small' : '') + '">' +
+      esc(mark ? mark.label : c.title) + '</span></span></span>';
+  }
+
   var ICON = {
     back: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     next: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -200,7 +226,8 @@
       case "terms": case "pairs":
         pairs = Array.isArray(b.items) ? b.items.filter(function (p) { return Array.isArray(p) && str(p[0]) && str(p[1]); }) : [];
         if (!pairs.length) return null;
-        return { type: b.type, items: pairs, lang: b.type === "pairs" && str(b.lang) && LANG_RE.test(b.lang) ? b.lang : "" };
+        return { type: b.type, items: pairs, lang: str(b.lang) && LANG_RE.test(b.lang) ? b.lang : "",
+          secondLang: str(b.secondLang) && LANG_RE.test(b.secondLang) ? b.secondLang : "" };
       case "say":
         return str(b.text) ? { type: "say", text: b.text, lang: str(b.lang) && LANG_RE.test(b.lang) ? b.lang : "", translation: str(b.translation) ? b.translation : "" } : null;
       default: return null;
@@ -428,11 +455,12 @@
   }
 
   // ---------------------------------------------------------------- speech
-  function voiceFor(lang) {
+  function voiceFor(lang, localOnly) {
     try {
       var voices = window.speechSynthesis.getVoices() || [], low = lang.toLowerCase(), base = low.split("-")[0];
+      if (localOnly) voices = voices.filter(v => v.localService === true);
       return voices.filter(function (v) { return String(v.lang).toLowerCase().replace("_", "-") === low; })[0] ||
-        voices.filter(function (v) { return String(v.lang).toLowerCase().indexOf(base) === 0; })[0] || null;
+        voices.filter(function (v) { return String(v.lang).toLowerCase().split(/[-_]/)[0] === base; })[0] || null;
     } catch (e) { return null; }
   }
   function setSpeaking(btn, on) {
@@ -483,8 +511,158 @@
   function stopSpeech() {
     var was = speaking;
     speaking = null;
+    if (was && was.stop) was.stop();
     if (was) { setSpeaking(was.btn, false); if (was.onPart) was.onPart(-1); }
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    try {
+      const ss = window.speechSynthesis;
+      if (ss) {
+        ss.cancel();
+        // Some browsers keep the entire queue paused after canceling.
+        if (was && was.stop && ss.paused) ss.resume();
+      }
+    } catch (e) {}
+  }
+  // Only visible reading content goes into narration. Quiz questions, hidden
+  // translations, interactive cases and controls never enter this list.
+  function readingParts(root) {
+    const parts = [];
+    const content = ".ln-lesson-title,.ln-hook,.ln-p,.ln-h,.ln-list li,.ln-prose p,.ln-vl,.ln-cite," +
+      ".ln-callout-label,.ln-callout p,.ln-term dt,.ln-term dd,.ln-pair-orig,.ln-pair-tr,.ln-say-text,.ln-takeaways li";
+    root.querySelectorAll(content).forEach(node => {
+      if (node.closest("[hidden],.is-omit")) return;
+      // Keep utterances short, preferring sentence breaks to a mid-sentence cut.
+      let text = node.innerText.trim();
+      while (text) {
+        let end = text.length;
+        if (end > 190) {
+          const head = text.slice(0,190);
+          end = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "));
+          if (end < 0) end = head.lastIndexOf(" ");
+          end = end < 0 ? 190 : end+1;
+        }
+        parts.push({node, text:text.slice(0,end).trim(), lang:node.closest("[lang]")?.lang || "en-US"});
+        text = text.slice(end).trim();
+      }
+    });
+    return parts;
+  }
+
+  function bindNarration(root) {
+    const player = root.querySelector(".ln-audio");
+    const ss = window.speechSynthesis;
+    if (!ss || !window.SpeechSynthesisUtterance) {
+      player.textContent = "Lesson audio isn’t available in this browser.";
+      return;
+    }
+    const parts = readingParts(root);
+    if (!parts.length) { player.hidden = true; return; }
+    const play = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3Q5 1 7 2L18 9Q19 10 18 11L7 18Q5 19 5 17Z"/></svg>';
+    const pause = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>';
+    player.innerHTML = '<div class="ln-transport"><button type="button" class="ln-play"></button>' +
+      '<button type="button" aria-label="Previous passage" data-back>' + ICON.back + '</button>' +
+      '<button type="button" aria-label="Next passage" data-forward>' + ICON.next + '</button>' +
+      '<select aria-label="Listening speed">' + [.75,1,1.25,1.5,2].map(n =>
+        '<option value="' + n + '"' + (n === 1 ? ' selected' : '') + '>' + n + '×</option>').join("") +
+      '</select></div><div class="ln-position"><span role="status"></span><span class="ln-part"></span></div>' +
+      '<input type="range" min="1" max="' + parts.length + '" aria-label="Passage">';
+    const toggle = player.querySelector(".ln-play"), back = player.querySelector("[data-back]"),
+      forward = player.querySelector("[data-forward]"), rate = player.querySelector("select"),
+      slider = player.querySelector("input"), status = player.querySelector("[role=status]"),
+      count = player.querySelector(".ln-part");
+    let index = 0, current = null, highlighted = null, timer, done = false, paused = false;
+    const session = { stop() {
+      clearTimeout(timer);
+      current = null;
+      paused = false;
+      paint();
+    }};
+    function paint(message) {
+      const active = speaking === session;
+      const label = active && !paused ? "Pause" : paused ? "Resume" : done ? "Replay" : "Listen";
+      toggle.innerHTML = (active && !paused ? pause : play) + label;
+      toggle.setAttribute("aria-label", label + " lesson");
+      player.classList.toggle("is-active",active);
+      slider.value = index+1;
+      count.textContent = (index+1) + " of " + parts.length;
+      slider.setAttribute("aria-valuetext","Passage " + count.textContent);
+      back.disabled = !index;
+      forward.disabled = index === parts.length-1;
+      const note = message || (done ? "Listening complete" : paused ? "Paused" : "On this device");
+      if (status.textContent !== note) status.textContent = note;
+      if (highlighted) highlighted.classList.remove("ln-narrating");
+      highlighted = active ? parts[index].node : null;
+      if (highlighted) highlighted.classList.add("ln-narrating");
+    }
+    function fail(message) {
+      stopSpeech();
+      paint(message || "Audio stopped. Try Listen again.");
+    }
+    function watch(u, delay) {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (current === u && !paused) fail(); }, delay);
+    }
+    function read() {
+      const part = parts[index], voice = voiceFor(part.lang,true);
+      if (!voice) { fail("No local voice for " + part.lang + ". Install one, then retry."); return; }
+      try {
+        const u = current = new SpeechSynthesisUtterance(part.text);
+        u.voice = voice;
+        if (u.voice?.localService !== true) { fail("Choose a local voice on your device, then retry."); return; }
+        u.lang = voice.lang;
+        u.rate = Number(rate.value);
+        // Canceled utterances may send a late end or error event.
+        u.onstart = () => { if (current === u) watch(u,60000); };
+        u.onerror = () => { if (current === u) fail(); };
+        u.onend = () => {
+          if (current !== u) return;
+          clearTimeout(timer);
+          current = null;
+          if (index === parts.length-1) {
+            done = true;
+            speaking = null;
+            paused = false;
+            paint();
+          } else {
+            index++;
+            if (!paused) read(); else paint();
+          }
+        };
+        paint();
+        watch(u,10000);
+        ss.speak(u);
+      } catch (e) { fail(); }
+    }
+    function start() {
+      stopSpeech();
+      speaking = session;
+      if (done) index = 0;
+      done = false;
+      try {
+        if (ss.paused) ss.resume();
+        read();
+      } catch (e) { fail(); }
+    }
+    function seek(to) {
+      const playing = speaking === session && !paused;
+      if (speaking === session) stopSpeech();
+      index = to;
+      done = false;
+      if (playing) start(); else paint();
+    }
+    toggle.onclick = () => {
+      if (speaking !== session || !current) { start(); return; }
+      try {
+        paused = !paused;
+        if (paused) { clearTimeout(timer); ss.pause(); }
+        else { watch(current,60000); ss.resume(); }
+        paint();
+      } catch (e) { fail(); }
+    };
+    back.onclick = () => seek(index-1);
+    forward.onclick = () => seek(index+1);
+    slider.onchange = () => seek(Number(slider.value)-1);
+    rate.onchange = () => { if (speaking === session) seek(index); };
+    paint();
   }
   function listenBtn(text, lang, compact) {
     if (!lang || !window.speechSynthesis) return "";
@@ -548,6 +726,7 @@
   function blocksHTML(blocks) {
     return blocks.map(function (b) {
       var lang = b.lang ? ' lang="' + esc(b.lang) + '"' : "";
+      var secondLang = b.secondLang ? ' lang="' + esc(b.secondLang) + '"' : "";
       switch (b.type) {
         case "p": return '<p class="ln-p">' + fmt(b.text) + '</p>';
         case "h": return '<h3 class="ln-h">' + fmt(b.text) + '</h3>';
@@ -557,10 +736,10 @@
           var tone = calloutTone(b.label);
           return '<aside class="ln-callout ' + tone.cls + '"><div class="ln-callout-label"><span aria-hidden="true">' + tone.icon + '</span>' + fmt(b.label) + '</div><p>' + fmt(b.text) + '</p></aside>';
         case "terms":
-          return '<dl class="ln-terms">' + b.items.map(function (p) { return '<div class="ln-term"><dt>' + fmt(p[0]) + '</dt><dd>' + fmt(p[1]) + '</dd></div>'; }).join("") + '</dl>';
+          return '<dl class="ln-terms">' + b.items.map(function (p) { return '<div class="ln-term"><dt' + lang + '>' + fmt(p[0]) + '</dt><dd' + secondLang + '>' + fmt(p[1]) + '</dd></div>'; }).join("") + '</dl>';
         case "pairs":
           return '<div class="ln-pairs">' + b.items.map(function (p) {
-            return '<div class="ln-pair"><div class="ln-pair-text"><div class="ln-pair-orig"' + lang + '>' + fmt(p[0]) + '</div><div class="ln-pair-tr">' + fmt(p[1]) + '</div></div>' + listenBtn(p[0], b.lang, true) + '</div>';
+            return '<div class="ln-pair"><div class="ln-pair-text"><div class="ln-pair-orig"' + lang + '>' + fmt(p[0]) + '</div><div class="ln-pair-tr"' + secondLang + '>' + fmt(p[1]) + '</div></div>' + listenBtn(p[0], b.lang, true) + '</div>';
           }).join("") + '</div>';
         case "say":
           var id = "ln-tr-" + (++uid);
@@ -1064,55 +1243,118 @@
     };
   }
 
-  function homeHTML() {
-    var p = progress(), rec = recent();
-    var done = Object.keys(p.lessons).length, streak = learningStreak(p);
-    var acc = p.answered ? p.correct / p.answered : 0;
-    var pool = reviewPool(p).length;
-    var states = courses.map(function (c) { return { c: c, st: courseState(c, p, rec) }; });
-    var html = '<div class="ln-page"><header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>'+
-      '<div class="cb-search"><input type="search" maxlength="80" placeholder="Search lessons…" aria-label="Search lessons"><div class="cb-results" hidden aria-live="polite"></div></div></header>'+
-      caseTeaser(false)+'<div class="cb-stats"><span>'+plural(done,"lesson","lessons")+' finished</span><span>'+streak+' day streak</span><span>'+(p.answered?Math.round(acc*100)+'% accuracy':'No quizzes yet')+'</span><button type="button" data-shelf>All courses ↓</button></div>';
+  function shelfFilters(states) {
+    return '<div class="ln-filters"><h3 class="ln-section" tabindex="-1">Library <span role="status"></span></h3>' +
+      '<div class="ln-choices"><select aria-label="Course progress" data-progress>' +
+      '<option value="">All courses</option><option value="started">In progress</option>' +
+      '<option value="new">Not started</option><option value="complete">Finished</option></select>' +
+      '<select aria-label="Time for the next lesson" data-duration><option value="">Any length</option>' +
+      '<option value="5">Up to 5 min</option><option value="6">Up to 6 min</option>' +
+      '<option value="8">Up to 8 min</option>' +
+      (states.some(x => x.st.next?.kind === "deep") ? '<option value="deep">Deep dives</option>' : '') +
+      '</select></div></div>';
+  }
 
-    // Continue: the most recently touched unfinished course, else the first one not yet started.
-    var open = states.filter(function (x) { return x.st.next; });
-    var touched = open.filter(function (x) { return x.st.touched; }).sort(function (a, b) { return b.st.touched - a.st.touched; })[0];
-    var hero = touched || open.find(x=>x.c.id==="system-architecture") || open[0];
-    html += '<section class="ln-top">';
+  function bindShelf(root) {
+    const heading = root.querySelector(".ln-section");
+    const progress = root.querySelector("[data-progress]");
+    const duration = root.querySelector("[data-duration]");
+    const empty = root.querySelector(".ln-no-match");
+    const cards = root.querySelectorAll(".ln-catalogue .ln-card");
+    root.querySelector("[data-shelf]").onclick = () => {
+      if (cards.length) {
+        progress.value = duration.value = "";
+        filter();
+      }
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:"start"});
+    };
+    if (!cards.length) {
+      root.querySelector(".ln-choices").hidden = true;
+      return;
+    }
+    function filter() {
+      // Match the lesson that the card actually opens, without searching
+      // ahead for a shorter one.
+      let count = 0;
+      cards.forEach(card => {
+        const {stage, minutes, kind} = card.dataset;
+        const fits = !duration.value || (duration.value === "deep" ? kind === "deep" : Number(minutes) <= Number(duration.value));
+        card.hidden = !(fits && (!progress.value || stage === progress.value));
+        if (!card.hidden) count++;
+      });
+      heading.querySelector("[role=status]").textContent = plural(count,"course","courses");
+      empty.hidden = !!count;
+    }
+    progress.onchange = duration.onchange = filter;
+    empty.querySelector("button").onclick = () => {
+      progress.value = duration.value = "";
+      filter();
+      progress.focus();
+    };
+    filter();
+  }
+
+  function homeHTML() {
+    const p = progress(), rec = recent();
+    const done = Object.keys(p.lessons).length, streak = learningStreak(p), pool = reviewPool(p).length;
+    // Keep each card's time, progress filter and action in agreement with
+    // the featured lesson, even when the reader browsed out of order.
+    const states = courses.map(c => {
+      const st = courseState(c, p, rec);
+      const resume = c === lastReading?.course && !p.lessons[c.id + "/" + lastReading.id];
+      if (resume) st.next = lastReading;
+      const stage = !st.next ? "complete" : st.done || st.touched || resume ? "started" : "new";
+      return {c, st, stage, resume};
+    });
+    let html = '<div class="ln-page ln-library"><header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>'+
+      '<div class="cb-search"><input type="search" maxlength="80" placeholder="Search lessons…" aria-label="Search lessons"><div class="cb-results" hidden aria-live="polite"></div></div></header>' +
+      '<div class="cb-stats"><span><strong>'+done+'</strong> '+(done === 1 ? "lesson" : "lessons")+' finished</span>' +
+      '<span><strong>'+streak+'</strong> day streak</span><span>'+
+      (p.answered ? '<strong>'+Math.round(p.correct/p.answered*100)+'%</strong> accuracy' : '<strong>0</strong> quizzes taken')+'</span>'+
+      '<button type="button" data-shelf>All courses ↓</button></div>';
+
+    // Prefer the unfinished lesson the reader actually opened in this tab.
+    // After a completion, use the next outstanding lesson in course order.
+    const open = states.filter(x=>x.st.next);
+    const touched = open.filter(x=>x.st.touched).sort((a,b)=>b.st.touched-a.st.touched)[0];
+    const hero = open.find(x=>x.resume) || touched || open.find(x=>x.c.id==="system-architecture") || open[0];
+    html += '<section class="ln-top" aria-label="Up next">';
     if (hero) {
-      var l = hero.st.next;
-      html += '<a class="ln-hero"' + subjAttr(hero.c) + ' href="' + lessonHref(l) + '">' +
-        '<span class="ln-hero-eyebrow">' + engraving(SPINES[hero.c.id]) + (touched ? "Continue" : "Start here") + ' · ' + esc(hero.c.title) + '</span>' +
+      const l = hero.st.next;
+      html += '<a class="ln-hero"' + subjAttr(hero.c) + ' href="' + lessonHref(l) + '">' + cover(hero.c) +
+        '<span class="ln-feature-text"><span class="ln-hero-eyebrow">' + esc(hero.c.title) + '</span>' +
         '<span class="ln-hero-title">' + fmt(l.title) + '</span>' +
         (l.hook ? '<span class="ln-hero-hook">' + fmt(l.hook) + '</span>' : "") +
         '<span class="ln-hero-meta">Lesson ' + l.n + ' of ' + hero.st.total + ' · ' + kindLabel(l) + ' · ' + l.minutes + ' min</span>' +
         bar(hero.st.done / hero.st.total) +
-        '<span class="ln-hero-cta">' + (touched ? "Continue lesson" : "Start lesson") + ICON.next + '</span></a>';
-    } else {
+        '<span class="ln-hero-cta">' + (hero.resume ? "Resume lesson" : hero.stage === "started" ? "Continue learning" : "Start lesson") + ICON.next + '</span></span></a>';
+    } else if (states.length) {
       html += '<div class="ln-hero is-done"><span class="ln-hero-eyebrow">All caught up</span><span class="ln-hero-title">Every lesson, finished.</span>' +
         '<span class="ln-hero-hook">Tell your agent what you’d like to learn next and a new course will appear here.</span></div>';
     }
-    html += '<div class="tile ln-review-card"><div class="tile-label">Review</div>' +
-      (pool
-        ? '<div class="ln-review-num">' + pool + '</div><p>' + (pool === 1 ? "question you missed is" : "questions you missed are") + ' waiting. Get one right and it leaves the pile.</p><a class="ln-btn primary" href="#learn/review">' + ICON.review + 'Start review</a>'
-        : '<div class="ln-review-num is-zero">0</div><p>Nothing waiting. Questions you miss in a quiz come back here for another go.</p>') +
-      '</div></section>';
-
-    html += '<h3 class="ln-section">All courses</h3><div class="ln-catalogue">';
-    states.forEach(function (x) {
-      var c = x.c, st = x.st, cta = st.next ? (st.done ? "Continue" : "Start") : "Review course";
-      html += '<article class="ln-card"' + subjAttr(c) + '>' +
-        '<a class="ln-card-main" href="' + courseHref(c) + '">' + spine(c) +
-        (SPINES[c.id] ? '<span class="ln-card-title">' + esc(c.title) + '</span>' : "") +
-        (c.tagline ? '<span class="ln-card-tag">' + fmt(c.tagline) + '</span>' : "") + '</a>' +
+    html += caseTeaser(false) + '</section>';
+    html += pool
+      ? '<a class="ln-today-review" href="#learn/review">' + ICON.review + '<span><strong>Review ' + plural(pool, "missed question", "missed questions") + '</strong> · Correct answers leave the pile.</span>' + ICON.next + '</a>'
+      : '<p class="ln-today-review quiet">' + ICON.review + '<span>Nothing to review. Questions you miss in a quiz will appear here.</span></p>';
+    html += shelfFilters(states) + '<div class="ln-catalogue">';
+    states.forEach(({c,st,stage,resume}) => {
+      const cta = resume ? "Resume" : { started:"Continue", new:"Start", complete:"Review course" }[stage];
+      html += '<article class="ln-card"' + subjAttr(c) + ' data-stage="' + stage + '"' +
+        (st.next ? ' data-minutes="' + st.next.minutes + '" data-kind="' + st.next.kind + '"' : "") + '>' +
+        '<a class="ln-card-main" href="' + courseHref(c) + '">' + cover(c) +
+        '<span class="ln-card-text"><span class="ln-card-title">' + esc(c.title) + '</span>' +
+        (c.tagline ? '<span class="ln-card-tag">' + fmt(c.tagline) + '</span>' : "") +
+        (c.level ? '<span class="ln-level">' + esc(c.level) + '</span>' : "") + '</span></a>' +
         bar(st.done / st.total) +
-        '<div class="ln-card-foot"><div class="ln-card-meta">' + (c.level ? '<span class="ln-chip">' + esc(c.level) + '</span>' : "") +
-        '<span class="ln-card-count">' + st.done + ' of ' + st.total + ' lessons</span>' + (st.done === st.total ? '<span class="ln-chip ok">' + ICON.check + 'Complete</span>' : "") + '</div>' +
+        '<div class="ln-card-foot"><div class="ln-card-meta"><span class="ln-card-count">' + st.done + ' of ' + st.total + ' lessons</span>' +
+        (st.next ? '<span class="ln-next-time">Next · ' + st.next.minutes + ' min</span>' : '<span class="ln-chip ok">' + ICON.check + 'Complete</span>') + '</div>' +
         '<a class="ln-btn' + (st.next ? " primary" : "") + '" href="' + (st.next ? lessonHref(st.next) : courseHref(c)) + '" aria-label="' + esc(cta + ": " + c.title) + '">' + cta + '</a></div>' +
         '</article>';
     });
     html += '</div>';
-    if (!courses.length) html += '<div class="ln-empty glass"><p>No courses are available right now.</p></div>';
+    html += courses.length ? '<div class="ln-empty ln-no-match" hidden><p>No courses match these filters. Length applies to the next unfinished lesson.</p><button class="ln-btn" type="button">Clear filters</button></div>' :
+      '<div class="ln-empty glass"><p>No courses are available right now.</p></div>';
     return html + '</div>';
   }
   function courseHTML(c) {
@@ -1169,6 +1411,7 @@
       (l.hook ? '<p class="ln-hook">' + fmt(l.hook) + '</p>' : "") +
       '<div class="ln-chips">' + kindChip(l) + '<span class="ln-chip">' + l.minutes + ' min</span>' +
       (e ? '<span class="ln-chip ok">' + ICON.check + 'Done · best ' + e.best + '/' + e.t + '</span>' : "") + '</div>' +
+      '<div class="ln-audio" role="group" aria-label="Listen to this lesson"></div>' +
       '<div class="ln-body' + (anthology ? " anthology" : "") + '">' + blocksHTML(l.body) + '</div>';
     if (l.takeaways.length) {
       html += '<section class="ln-takeaways' + (anthology ? " verbatim" : "") + '"><h3>Takeaways</h3><ul>' + l.takeaways.map(function (t) {
@@ -1410,6 +1653,7 @@
     return f === 1 ? "Flawless." : f >= 0.75 ? "Nicely done." : f >= 0.5 ? "Good going." : "Worth another look.";
   }
   function finishLesson(c, l, results) {
+    stopSpeech();
     var score = results.filter(function (r) { return r.ok; }).length, total = results.length;
     var missed = results.filter(function (r) { return !r.ok; }).map(function (r) { return r.item.q.i; });
     if (!recordLesson(l, score, total, missed)) return false;
@@ -1507,7 +1751,7 @@
     else if (!route.length) {
       root.innerHTML=homeHTML();
       bindSearch(root);
-      root.querySelector("[data-shelf]").onclick=()=>root.querySelector(".ln-section").scrollIntoView({block:"center"});
+      bindShelf(root);
     }
     else if(route[0]==="cases" && route.length===1) root.innerHTML=caseIndex();
     else if(route[0]==="cases" && route.length===2) runCase(root,route[1]);
@@ -1517,7 +1761,7 @@
       if (!cl.c) root.innerHTML = notFoundHTML("That course");
       else if (route.length === 1) root.innerHTML = courseHTML(cl.c);
       else if (!cl.l) root.innerHTML = notFoundHTML("That lesson");
-      else { root.innerHTML = lessonHTML(cl.c, cl.l); touch(cl.c.id); }
+      else { root.innerHTML = lessonHTML(cl.c, cl.l); bindNarration(root); lastReading = cl.l; touch(cl.c.id); }
     }
     after(fresh, true);
   }
@@ -1568,6 +1812,9 @@
      */
     init: function (o) {
       opts = o;
+      lastReading = null;
+      window.addEventListener("pagehide",stopSpeech);
+      document.getElementById("signOutBtn")?.addEventListener("click",stopSpeech);
       opts.view.addEventListener("click", onClick);
       renderToday();
       load();
@@ -1589,7 +1836,8 @@
       return true;
     },
     historyHTML: function (day) { return opts ? historyHTML(day) : ""; },
-    // The lesson the Learn page leads with: the next one in the course touched most recently, else the
+    // Today's routine keeps course order even when the library has a specific lesson open. Use the
+    // next lesson in the course touched most recently, else the
     // first course not finished. { href, title, course } or null (courses not loaded, or all done).
     suggestNext: function () {
       if (!opts || status !== "ready") return null;
