@@ -2072,6 +2072,153 @@ await test("HW1 a downloaded newer list the device can't store is dropped by rev
   await hideKeepsRename(phone, laptop, days);
 });
 
+// ---- Personal agenda (independent of the recurring habit list) ----
+const agenda = loadWindow(sharedStorage()).AppState.agenda;
+const storyId = "d-20261201-s-evening";
+const baseTask = agenda.edit({}, storyId, {title:"One story", day:D1, issue:D1}, 0, 100);
+await test("A1 a late completion, reopen, and deferral keep their own dates across rollover", async () => {
+  eq(agenda.groups(baseTask,D2).today.map(r=>r.id),[storyId]);
+  const scheduled = agenda.edit(baseTask,storyId,{day:D3},100,99);
+  eq(scheduled[storyId].t,101); eq(agenda.groups(scheduled,D2).later.length,1);
+  const done = agenda.edit(scheduled,storyId,{done:D3},101,102);
+  eq(agenda.groups(done,D4).today.length,0); eq(agenda.groups(done,D4).done.length,1);
+  eq(agenda.groups(agenda.edit(done,storyId,{done:""},102,103),D4).today.length,1);
+});
+await test("A2 an edit to an old copy does not reopen a completed item, including a repeated Dispatch action",async()=>{
+  const a = agenda.edit(baseTask,storyId,{done:D1},100,200);
+  const b = agenda.edit(baseTask,storyId,{star:true},100,300);
+  const copy = agenda.edit({},storyId,{title:"Same story",day:D1},0,400);
+  const x = agenda.merge(a,b);
+  eq(x[storyId].done,D1); eq(x[storyId].star,true);
+  eq(agenda.merge(copy,x)[storyId].done,D1);
+  eq(agenda.merge(a,b),agenda.merge(b,a));
+  eq(agenda.merge(x,x),x); eq(agenda.merge(x,copy),agenda.merge(a,agenda.merge(b,copy)));
+  const reopen=agenda.edit(x,storyId,{done:""},300,310);
+  eq(agenda.merge(reopen,a)[storyId].done,"");
+});
+await test("A3 stale edits, reserved keys, malformed dates, overflow and empty titles are refused",async()=>{
+  eq(agenda.edit(baseTask,storyId,{title:"late"},99,150),null);
+  eq(agenda.edit(baseTask,storyId,{title:"   "},100,300),null);
+  eq(agenda.edit(baseTask,"constructor",{title:"Invalid",day:D2},0,300),null);
+  eq(agenda.edit(baseTask,storyId,{day:"2026-02-31"},100,300),null);
+  eq(agenda.merge(JSON.parse('{"__proto__":{},"constructor":{},"bogus":{"day":"2026-02-31"}}')),{});
+  eq(agenda.edit(baseTask,storyId,{star:true},100,2**51+1),null);
+  const removed=agenda.edit(baseTask,storyId,{removed:true},100,101);
+  eq(agenda.groups(agenda.merge(baseTask,removed),D2).today.length,0);
+  eq(agenda.edit(removed,storyId,{day:D2,title:"New"},101,102),null);
+});
+await test("A4 two devices sync independent plans, a completed task stays done and habits stay separate",async()=>{
+  const srv=fakeServer(), laptop=await device(srv);
+  laptop.S.set("agenda",baseTask); await laptop.S.flush();
+  const phone=await device(srv); eq(phone.S.get("agenda"),baseTask);
+  const at=agenda.edit(phone.S.get("agenda"),storyId,{done:D1},100,200);
+  const bt=agenda.edit(laptop.S.get("agenda"),storyId,{star:true},100,300);
+  phone.S.set("agenda",at);
+  laptop.S.set("agenda",agenda.edit(bt,"p-1234567890abcdef12345678",{day:D2,title:"One errand"},0,400));
+  await Promise.all([phone.S.sync(),laptop.S.sync()]);
+  await phone.S.sync(); await laptop.S.sync();
+  eq(phone.S.get("agenda"),laptop.S.get("agenda"));
+  eq(agenda.groups(phone.S.get("agenda"),D2).today.length,1);
+  eq(agenda.groups(laptop.S.get("agenda"),D2).done.length,1);
+  assert.equal(srv.get("u1",D1),undefined);assert.equal(laptop.S.get("habits"),undefined);
+  await laptop.S.connect(srv.client,"u2"); assert.equal(laptop.S.get("agenda"),undefined);
+});
+await test("A5 Eastern date follows both clock changes and year boundaries",async()=>{
+  eq(agenda.eastern("2026-06-12T03:55:00Z"),"2026-06-11");
+  eq(agenda.eastern("2026-12-12T04:59:59Z"),"2026-12-11");
+  eq(agenda.eastern("2026-12-12T05:00:00Z"),"2026-12-12");
+  eq(agenda.shift("2026-12-31",1),"2027-01-01");
+  eq(agenda.shift("2028-02-28",1),"2028-02-29");
+});
+await test("A6 focus stays at three after merging more starred items",async()=>{
+  let items={};
+  for(let i=1;i<=6;i++) items=agenda.edit(items,storyId+i,{day:D1,title:"Thing "+i,star:true},0,100+i);
+  eq(agenda.groups(items,D1).today.filter(r=>r.star).map(r=>r.title),["Thing 4","Thing 5","Thing 6"]);
+  eq(agenda.groups(items,D1).today.length,6);
+});
+
+await test("A7 an offline task edit cannot revive a removal, and restoring it starts a clean lifetime",async()=>{
+  const gone = agenda.edit(baseTask,storyId,{removed:true},100,110);
+  const older = agenda.edit(baseTask,storyId,{done:D1,star:true,title:"Old draft"},100,500);
+  eq(agenda.merge(gone,older),gone);
+  eq(agenda.merge(older,gone),gone);
+  eq(gone[storyId],{removed:true,t:110});
+  const back = agenda.edit(gone,storyId,{title:"Returned",day:D2,issue:D1,removed:false,restore:true},110,80);
+  eq(back[storyId].t,111);
+  eq(agenda.merge(older,back),back);
+  eq(agenda.groups(back,D2).today.length,1);
+  const staleAdd=agenda.edit({},storyId,{title:"Another copy",day:D3,issue:D1,restore:true,removed:false},0,600);
+  eq(agenda.merge(gone,staleAdd),gone);
+});
+await test("A8 undo restores a completed story, explicitly adding it again creates an open task",async()=>{
+  const done=agenda.edit(baseTask,storyId,{done:D1},100,110);
+  const gone=agenda.edit(done,storyId,{removed:true},110,120);
+  const undo=agenda.edit(gone,storyId,{...done[storyId],removed:false,restore:true},120,130);
+  const back=agenda.edit(gone,storyId,{title:"One story",issue:D1,day:D2,removed:false,restore:true},120,130);
+  eq(agenda.groups(undo,D2).done.length,1);
+  eq(agenda.groups(back,D2).today.length,1);
+  eq(back[storyId].done,"");
+  eq(agenda.merge(back,done),back);
+});
+await test("A9 simultaneous title, scheduling, focus and completion edits combine by field",async()=>{
+  const renamed=agenda.edit(baseTask,storyId,{title:"New headline",day:D1},100,120);
+  const scheduled=agenda.edit(baseTask,storyId,{title:"One story",day:D2},100,130);
+  const starred=agenda.edit(baseTask,storyId,{star:true},100,140);
+  const done=agenda.edit(baseTask,storyId,{done:D2},100,150);
+  const joined=agenda.merge(agenda.merge(renamed,scheduled),agenda.merge(starred,done));
+  const task=joined[storyId];
+  eq([task.title,task.day,task.star,task.done],["New headline",D2,true,D2]);
+  const repeat=agenda.edit({},storyId,{title:"Original copy",day:D3,issue:D1},0,300);
+  const newTask=agenda.merge(joined,repeat)[storyId];
+  eq([newTask.title,newTask.day,newTask.star,newTask.done],["New headline",D2,true,D2]);
+});
+await test("A10 the edit form detects an incoming change even if the row clock is unchanged",async()=>{
+  const marked=agenda.edit(baseTask,storyId,{star:true},100,200);
+  const shown=agenda.groups(marked,D1).today[0];
+  const renamed=agenda.edit(baseTask,storyId,{title:"Incoming title"},100,110);
+  const current=agenda.merge(marked,renamed);
+  eq(current[storyId].t,shown.t);
+  eq(agenda.edit(current,storyId,{title:"Outdated form"},shown,210),null);
+  const fresh=agenda.groups(current,D1).today[0];
+  eq(agenda.edit(current,storyId,{day:D3},fresh,210)[storyId].title,"Incoming title");
+  eq(agenda.edit(current,storyId,{day:D3},{...fresh,id:"d-20261201-s-other"},211),null);
+});
+await test("A11 merges converge for deletion, restore, reopen, equal timestamps and reordered edits",async()=>{
+  const gone=agenda.edit(baseTask,storyId,{removed:true},100,150);
+  const back=agenda.edit(gone,storyId,{title:"One story",issue:D1,day:D2,restore:true},150,160);
+  const done=agenda.edit(baseTask,storyId,{done:D1},100,140);
+  const copies=[baseTask,gone,back,done,agenda.edit(done,storyId,{done:""},140,145),
+    agenda.edit(baseTask,storyId,{title:"Other title"},100,140),
+    agenda.edit(baseTask,storyId,{title:"Equal edit",day:D3},100,140),
+    agenda.edit(back,storyId,{star:true},160,170)];
+  for(const a of copies) {
+    eq(agenda.merge(a,a),a);
+    for(const b of copies){
+      eq(agenda.merge(a,b),agenda.merge(b,a));
+      for(const c of copies) eq(agenda.merge(a,agenda.merge(b,c)),agenda.merge(agenda.merge(a,b),c));
+    }
+  }
+});
+await test("A12 extra starred tasks stay editable, and renaming one does not change recent focus",async()=>{
+  let rows={};
+  for(let i=1;i<=4;i++)rows=agenda.edit(rows,storyId+i,{title:"Task "+i,day:D1,star:true},0,100+i);
+  const hidden = agenda.groups(rows,D1).today.find(x=>!x.star);
+  const renamed = agenda.edit(rows,hidden.id,{title:"Still visible"},hidden,120);
+  eq(agenda.groups(renamed,D1).today.filter(x=>x.star).map(x=>x.title),["Task 2","Task 3","Task 4"]);
+  eq(agenda.groups(renamed,D1).today.filter(x=>!x.star).map(x=>x.title),["Still visible"]);
+});
+await test("A13 two devices converge after an offline completion races a deletion",async()=>{
+  const srv=fakeServer(), first=await device(srv);
+  first.S.set("agenda",baseTask);await first.S.flush();
+  const other=await device(srv);
+  first.S.set("agenda",agenda.edit(first.S.get("agenda"),storyId,{removed:true},100,200));
+  await first.S.flush();
+  other.S.set("agenda",agenda.edit(other.S.get("agenda"),storyId,{done:D2},100,300));
+  await other.S.flush();await first.S.sync();
+  eq(other.S.get("agenda"),first.S.get("agenda"));
+  eq(other.S.get("agenda")[storyId],{removed:true,t:200});
+});
+
 console.log(`\n${passed} passed, ${failed} failed` + (skipped ? `, ${skipped} skipped` : ""));
 // Retries the app schedules after a failed upload (with backoff) would otherwise keep the process alive.
 process.exit(failed ? 1 : 0);
