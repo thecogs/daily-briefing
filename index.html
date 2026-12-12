@@ -25,7 +25,10 @@
     var design = "almanac";
     try { if (localStorage.getItem("daily-briefing-design") === "desk") design = "desk"; } catch (e) {}
     document.documentElement.dataset.design = design;
-    try { if (localStorage.getItem("daily-briefing-navigation") === "top") document.documentElement.dataset.navigation = "top"; } catch (_) {}
+    var nav;
+    try { nav=localStorage.getItem("daily-briefing-navigation"); } catch (_) {}
+    if (nav==="top" || nav==="side") document.documentElement.dataset.navigation=nav;
+    else if (!matchMedia("(min-width:80rem)").matches) document.documentElement.dataset.navigation="top";
     try { if (localStorage.getItem("daily-briefing-scene") === "fuji") document.documentElement.dataset.scene = "fuji"; } catch (_) {}
     try { t = localStorage.getItem("morning-ledger-theme-v1"); } catch (e) {}
     var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -487,6 +490,7 @@
           <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span><i class="nav-line" aria-hidden="true"></i></button>
         </nav>
         <nav class="study-links" aria-label="Study shortcuts">
+          <strong class="study-heading">Study</strong>
           <a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></svg>French story</a>
           <a href="#deck"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>Word deck<span id="sideDue" hidden></span></a>
           <a href="#learn/cases"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></svg>Casebook</a>
@@ -495,7 +499,7 @@
         <a id="sideLesson" hidden><small>Next lesson</small><strong></strong><span></span></a>
       </div>
       <div class="mast-side">
-        <button class="bar-control find-open" type="button" id="finderOpen" aria-label="Search Daily Briefing" title="Search Daily Briefing (⌘ K)" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k" hidden><svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+        <button class="bar-control find-open" type="button" id="finderOpen" aria-label="Search Daily Briefing" title="Search Daily Briefing (⌘ K)" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k /" hidden><svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
         <details class="look" id="appearanceMenu">
           <summary class="bar-control" aria-label="Appearance" title="Appearance"><svg class="ink-icon sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.3M12 20v2.2M1.8 12H4m16 0h2.2M4.8 4.8l1.6 1.6m11.2 11.2 1.6 1.6m0-14.4-1.6 1.6M6.4 17.6l-1.6 1.6"/></svg><svg class="ink-icon moon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M21 14A9.1 9.1 0 1 1 10 3a7.7 7.7 0 0 0 11 11Z"/></svg><svg class="ink-icon half" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></summary>
           <div class="look-panel">
@@ -542,7 +546,6 @@
       </button>
       <div class="daily-links">
         <button type="button" id="openFocus" hidden aria-haspopup="dialog"><svg class="ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8.2"/><path d="M10 2h4m-2 0v3m6.4 2.8 1.7-1.7M12 14l3-4"/></svg>Focus</button>
-
         <button type="button" id="jumpFrench" hidden aria-controls="tile-french"><svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M18 15.5a3.5 3.5 0 0 0 3.5-3.5V7A3.5 3.5 0 0 0 18 3.5H6A3.5 3.5 0 0 0 2.5 7v5A3.5 3.5 0 0 0 6 15.5h1V21l6-5.5H18ZM7 8h10M7 11.5h6"/></svg>French</button>
         <button type="button" class="quick-crossword" id="jumpPuzzle" hidden aria-controls="tile-crossword">
           <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="none" stroke="currentColor" d="M1.5 1.5h15v15h-15zM6.5 1.5v15m5 0v-15m-10 5h15m0 5h-15"/><path fill="currentColor" d="M12 2h4v4h-4zM7 7h4v4H7zM2 12h4v4H2z"/></svg>Crossword
@@ -639,7 +642,7 @@
     <button class="bar-control" type="button" aria-label="Cancel search">Cancel</button>
   </form>
   <div id="findResults"></div>
-  <div class="find-help"><kbd>↑ ↓</kbd> Select <kbd>Return</kbd> Open <kbd>Esc</kbd> Close <kbd>&gt;</kbd> Actions</div><span class="sr" id="findStatus" role="status"></span>
+  <div class="find-help"><kbd>↑ ↓</kbd> Select <kbd id="openKey">Return</kbd> Open <kbd>Esc</kbd> Close <kbd>&gt;</kbd> Actions</div><span class="sr" id="findStatus" role="status"></span>
 </dialog>
 <div class="fifteen-strip glass-thick" id="fifteenStrip" role="region" aria-label="Today’s 15 minutes" hidden></div>
 <div class="shell-toast glass-thick" id="updateToast" role="status" hidden><span>Updated. Reload to use the new version.</span><button class="btn primary" type="button" id="updateReload">Reload</button></div>
@@ -3186,6 +3189,14 @@
     badge.textContent = due > 0 ? due + " due" : "";
   }
   var sidebarSwitch = document.getElementById("sidebarSwitch");
+  var wideNavigation=matchMedia("(min-width:80rem)");
+  var fixedNavigation=false;
+  try { fixedNavigation=["top","side"].includes(localStorage.getItem("daily-briefing-navigation")); } catch (_) {}
+  wideNavigation.addEventListener("change",function () {
+    if (fixedNavigation) return;
+    document.documentElement.dataset.navigation=wideNavigation.matches?"side":"top";
+    reflectSidebar();
+  });
   function reflectSidebar() {
     var shown = document.documentElement.dataset.navigation !== "top";
     sidebarSwitch.setAttribute("aria-pressed", String(shown));
@@ -3193,6 +3204,7 @@
     sidebarSwitch.setAttribute("aria-label", sidebarSwitch.title);
   }
   sidebarSwitch.onclick = function () {
+    fixedNavigation=true;
     var html = document.documentElement;
     html.dataset.navigation = html.dataset.navigation === "top" ? "side" : "top";
     try { localStorage.setItem("daily-briefing-navigation", html.dataset.navigation); } catch (_) {}

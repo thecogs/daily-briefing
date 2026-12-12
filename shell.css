@@ -628,7 +628,6 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 [data-appearance="dark"] .auth-card { background: var(--sheet); margin-left: max(4vw, (100vw - 80rem) / 2); box-shadow: var(--shadow-lg); }
 [data-appearance="dark"] .gate-print { display: none; }
 
-.quick-edition { display: none; }
 @media (min-width: 48rem) {
   .past-header body[data-tab="today"] .front .tabbar {
     z-index: 39; position: fixed; top: max(.6rem, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
@@ -654,11 +653,6 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
   [data-appearance="dark"] .front .mast-main { background-size: auto, auto, auto 104%; }
 }
 @media (max-width: 54rem) {
-  .front:has(.dp-cover:not(.dp-compact)) .quick-edition {
-    display: inline-flex; align-items: center; gap: .4rem; padding: .7rem 0 .35rem; min-height: 2.6rem;
-    color: var(--accent); text-decoration: none; font: 600 1.05rem/1.2 var(--display);
-  }
-  .quick-edition:hover { text-decoration: underline; }
   .dp-cover .dp-cta { margin-top: 0; }
   :root { --frame: 1.75rem; --margin: clamp(1.5rem, 5.25vw, 3rem); }
   [data-appearance="light"] body[data-tab="today"] .front,
@@ -1155,7 +1149,7 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 [data-design="almanac"] #pageRoot .brand .quill {color:var(--accent);height:1.65rem}
 [data-design="almanac"] #pageRoot .folio-bar :is(.bar-control,.tab-btn) {color:var(--ink-soft)}
 [data-design="almanac"] #pageRoot .folio-bar .account-menu summary {
-  background:var(--accent-wash);color:var(--accent);border:0;box-shadow:none;font:640 .93rem var(--font-ui)
+  background:var(--inner);color:var(--ink-soft);border:0;box-shadow:none;font:640 .93rem var(--font-ui)
 }
 [data-design="almanac"] #pageRoot .folio-bar details[open] summary {background:var(--action);color:var(--action-ink)}
 [data-design="almanac"] #pageRoot .folio-bar :focus-visible {outline-color:var(--accent)}
@@ -1604,17 +1598,19 @@ body:has(.practice-sheet[open]) {overflow:hidden}
     grid-area:2/1/3/-1;justify-self:center;margin:.25rem 0 0
   }
 }
-@media (min-width:80rem) {
+@media (min-width:64rem) {
   [data-design="almanac"] #sidebarSwitch {
     display:grid;place-items:center;cursor:pointer;width:44px;height:44px;border:none;border-radius:.75rem;
     background:none;color:var(--ink-soft);justify-self:end;
   }
   #sidebarSwitch svg {width:1.25rem;height:1.25rem}
   [data-design="almanac"][data-navigation="top"] #pageRoot > header.folio-bar {
-    grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)
   }
-  [data-design="almanac"][data-navigation="top"] #pageRoot #sidebarSwitch {grid-column:1;grid-row:1}
-  [data-design="almanac"][data-navigation="top"] #pageRoot .mast-side {grid-column:4}
+  [data-design="almanac"][data-navigation="top"] #pageRoot #sidebarSwitch {grid-area:1/1;justify-self:start}
+  [data-design="almanac"][data-navigation="top"] #pageRoot .brand {grid-area:1/1;margin-inline-start:3.1rem}
+  [data-design="almanac"][data-navigation="top"] #pageRoot .mast-side {grid-column:3}
+  [data-design="almanac"][data-navigation="top"] #pageRoot .folio-bar .tab-dock {grid-area:1/2}
   [data-design="almanac"][data-navigation="top"] #pageRoot .account-row:has(.focus-bar:not([hidden])) {
     grid-area:2/1/3/-1;justify-self:center;margin:.25rem 0 0
   }
@@ -1712,20 +1708,21 @@ body:has(.practice-sheet[open]) {overflow:hidden}
 [data-design="almanac"] #pageRoot .routine-part.is-current h3 {color:var(--accent)}
 [data-design="almanac"] #pageRoot .routine-part:not(.is-current) h3 {color:var(--ink-soft)}
 [data-design="almanac"] #pageRoot .routine-part h3 .part-count {
-  margin-left:auto;font:500 .8rem/1.3 var(--font-ui);color:var(--ink-soft);font-variant-numeric:tabular-nums
+  margin-left:auto;padding-block:.28rem;font:500 .8rem/1.3 var(--font-ui);color:var(--ink-soft);font-variant-numeric:tabular-nums
 }
 @media (min-width:54.01rem) {
   [data-design="almanac"] #pageRoot .front .mast-main {
-    padding:clamp(1.12rem,1.55vw,1.7rem) clamp(1.4rem,2.45vw,2.6rem);column-gap:1.6rem;
-    border-radius:1.55rem;min-height:clamp(11.4rem,13.4vw,14rem);align-content:center
+    padding:clamp(.87rem,1.1vw,1.2rem) clamp(1.4rem,2.45vw,2.6rem);column-gap:1.6rem;
+    border-radius:1.55rem;min-height:clamp(9.3rem,10.55vw,11.6rem);align-content:center
   }
   [data-design="almanac"] #pageRoot .front .mast-main::before {
-    width:min(77%,clamp(44rem,52vw,54rem));background-position:right bottom;
+    /* Anchor the fade to the artwork's edge, even when its height limits its width. */
+    width:auto;height:100%;aspect-ratio:1260/320;max-width:77%;background-position:right bottom;
     -webkit-mask-image:linear-gradient(95deg,transparent 7%,black 60%);
     mask-image:linear-gradient(95deg,transparent 7%,black 60%)
   }
   [data-design="almanac"] #pageRoot .front #greeting {
-    font-size:clamp(2.42rem,3.45vw,3.5rem);line-height:1.13;margin:.02rem 0 .65rem;letter-spacing:-.046em;
+    font-size:clamp(2rem,2.94vw,3rem);line-height:1.13;margin:.02rem 0 .5rem;letter-spacing:-.046em;
   }
   [data-design="almanac"] #pageRoot .front #navSub {max-width:37%;gap:.6rem}
   [data-design="almanac"] #pageRoot .front .daily-links button {min-height:44px;padding-inline:1rem;font-size:.91rem}
@@ -1835,8 +1832,8 @@ body:has(.practice-sheet[open]) {overflow:hidden}
 #pageRoot #tile-checklist .routine-row .chk-text {font-weight:450}
 #pageRoot #tile-checklist .routine-open {position:relative}
 .routine-open::before {content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:var(--hairline-strong)}
-#pageRoot .routine-part.is-current .part-count {
-  font:620 .81rem/1.2 var(--font-ui);letter-spacing:0;text-transform:none;
+#pageRoot .routine-part.is-current h3 .part-count {
+  font:620 .8rem/1.3 var(--font-ui);letter-spacing:0;text-transform:none;
   background:var(--accent-wash);border-radius:1rem;color:var(--accent);padding:.28rem .55rem
 }
 #pageRoot .routine-row .chk-box {border-color:var(--ink-faint)}
@@ -1896,3 +1893,47 @@ body:has(.practice-sheet[open]) {overflow:hidden}
 .offline-library {font:540 .95rem/1.45 var(--font-ui);padding:.8rem;border-radius:.9rem;background:var(--inner);color:var(--ink)}
 .offline-library p {white-space:pre-line;margin:.35rem 0;font-size:.9rem;font-variant-numeric:tabular-nums}
 .offline-library small {color:var(--ink-soft);font:450 .84rem/1.45 var(--font-ui)}
+
+/* The sidebar can also be pinned on a portrait iPad. Keep its content
+   above the fold when space allows and preserve scrolling on short screens. */
+.study-heading {font:630 .83rem/1.35 var(--font-ui);color:var(--ink-soft);padding:0 .8rem .35rem}
+@media(min-width:64rem) and (max-width:79.99rem) {
+  [data-design="almanac"][data-navigation="top"] #pageRoot .folio-bar .brand {font-size:1.16rem;gap:.3rem}
+  [data-design="almanac"][data-navigation="top"] #pageRoot .folio-bar .tab-btn {padding-inline:.48rem;gap:.28rem;font-size:.89rem}
+  [data-design="almanac"][data-navigation="top"] #pageRoot .folio-bar .tab-btn svg {width:1.07rem;height:1.07rem}
+  :root[data-design="almanac"][data-navigation="side"] {--rail:13.75rem;--rail-gap:1rem;--frame:1rem}
+  [data-design="almanac"][data-navigation="side"] #pageRoot .folio-bar .brand {font-size:1.07rem;gap:.35rem}
+  [data-design="almanac"][data-navigation="side"] #pageRoot .front .daily-links button {padding-inline:.8rem}
+  [data-design="almanac"][data-navigation="side"] #pageRoot .front :is(.dp-board,.dp-cover) {padding:1rem}
+  [data-design="almanac"][data-navigation="side"] #pageRoot .front .dp-board .dp-h {font-size:1.2rem}
+  [data-design="almanac"][data-navigation="side"] #pageRoot .front .dp-board .dp-filter {font-size:.85rem}
+  [data-design="almanac"][data-navigation="side"] .ln-library .ln-catalogue {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:64rem) {
+  [data-design="almanac"]:not([data-navigation="top"]) #sideLesson {margin-top:1rem}
+  [data-design="almanac"]:not([data-navigation="top"]) .study-links {padding-bottom:.28rem}
+  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot .folio-bar .account-panel {width:min(18rem,calc(var(--rail) - 1.6rem))}
+}
+@media(max-width:47.99rem) {
+  .page .folio-bar .tab-dock::before {height:calc(6.2rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 72%)}
+  #pageRoot .folio-bar .tab-btn[aria-current=page] svg [stroke-width] {stroke-width:2.3}
+  [data-design="almanac"] #pageRoot .front .daily-links {margin-top:2.55rem}
+}
+.hb-dialog :is(.hb-x,.hb-icon,.hb-day,.hb-quick,.hb-act,.hb-field input,.hb-in-label,.hb-in-emoji,.btn) {min-height:44px;min-width:44px}
+.hb-dialog :is(.hb-x,.hb-icon,.hb-day) {width:44px;height:44px}
+.hb-dialog .hb-days {gap:clamp(2px,.58vw,5px)}
+.hb-dialog .hb-body {padding-bottom:max(1.35rem,env(safe-area-inset-bottom))}
+.hb-dialog .hb-day {font:590 .98rem var(--font-ui)}
+.hb-dialog .hb-day[aria-pressed=true] {font-weight:700}
+@media(max-width:26rem) {
+  .hb-dialog .hb-row,.hb-dialog .hb-add {padding-inline:.6rem}
+  .hb-dialog .hb-body {padding-inline:.78rem}
+  .hb-dialog .hb-days {justify-content:space-between;gap:1px}
+  .hb-dialog .hb-quicks {flex-basis:100%;margin:0;gap:.55rem}
+}
+@media(max-width:23.2rem) {
+  .hb-dialog .hb-days {display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:3px}
+  .hb-dialog .hb-quicks {grid-column:1/-1;justify-self:start}
+}
+
+#pageRoot .dp-reader :is(.dp-menu summary,.dp-question summary) {min-height:44px;min-width:44px;align-content:center}

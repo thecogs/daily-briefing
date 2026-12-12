@@ -83,7 +83,7 @@
 }
 @media (max-width:23rem) {
   .daily-links { gap:0 .85rem; }
-  .quick-crossword, .front:has(.dp-cover:not(.dp-compact)) .daily-links .quick-edition { font-size:.95rem; }
+  .quick-crossword { font-size:.95rem; }
 }
 /* A day reads across three columns on paper and from top to bottom on a phone. */
 button.navsub { display:inline-flex; flex-wrap:wrap; width:fit-content; gap:.35rem; align-items:center; padding:.2rem 0; text-align:left; background:none; border:0; cursor:pointer; }

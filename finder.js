@@ -170,11 +170,23 @@
     window.BriefFinder.refreshStudy=()=>{
       if(dialog.open && document.activeElement===field && field.value.trim())paint();
     };
-    if (!/Mac|iPhone|iPad/.test(navigator.platform)) open.querySelector("kbd").textContent="Ctrl K";
+    const apple=/Mac|iPhone|iPad/.test(navigator.platform);
+    const shortcut=apple ? "⌘ K" : "Ctrl K";
+    open.querySelector("kbd").textContent=shortcut;
+    open.title="Search Daily Briefing ("+shortcut+" or /)";
+    const openKey=byId("openKey");
+    if (openKey) openKey.textContent=apple ? "Return" : "Enter";
     open.hidden=false;
     open.onclick=launch;
+    let composing=false;
+    field.addEventListener("compositionstart",()=>{composing=true;});
+    field.addEventListener("compositionend",()=>{composing=false;});
     field.oninput=()=>{ pageSize=10; paint(); list.scrollTop=0; };
-    dialog.querySelector("form").onsubmit=e=>{ e.preventDefault(); list.querySelector(".find-row")?.click(); };
+    dialog.querySelector("form").onsubmit=e=>{
+      e.preventDefault();
+      if (composing) return;
+      list.querySelector(".find-row")?.click();
+    };
     dialog.querySelector("button").onclick=()=>dialog.close();
     dialog.addEventListener("click",e=>{
       if (e.target!==dialog) return;
@@ -183,6 +195,7 @@
     });
     dialog.onclose=()=>{
       if (dialog.open) return;
+      composing=false;
       viewport?.removeEventListener("resize",fitKeyboard);
       field.value="";list.replaceChildren();status.textContent="";
     };

@@ -31,7 +31,7 @@ Plan your day, read the morning Dispatch and keep up with habits and lessons. Si
 
 Five tabs keep **Today**, **Dispatch**, **Learn**, **Bible** and **History** on one page. Lessons, the Bible reader, the word deck and the crossword open inside it, and the browser's Back button and deep links (`#learn/…`, `#bible/…`, `#deck`, `#story`, `#history`) work throughout. It installs as an app (see [Offline and installing](#offline-and-installing)) and opens offline once it has been visited.
 
-**Navigation** adapts to the space available. Almanac has a sidebar at 1280 CSS pixels and above with study shortcuts, due words and the next lesson. The sidebar button restores top tabs. Smaller windows use top tabs, and phones use a bottom bar. Press ⌘K, Ctrl+K or / outside an editor to search. Start with > for commands only. Use the arrow keys and Return to choose a result.
+**Navigation** adapts to the space available. Almanac has a sidebar at 1280 CSS pixels and above with study shortcuts, due words and the next lesson. The sidebar button switches between layouts from 1024 pixels up. Your choice stays on that device. Smaller windows use top tabs, and phones use a bottom bar. Press ⌘K, Ctrl+K or / outside an editor to search. Start with > for commands only. Use the arrow keys and Return to choose a result.
 
 In **My day → Week**, compare open task counts across the seven visible dates. Today's count includes carried tasks. Tap a row to open the day. From the task editor, Today, Tomorrow and In a week set the draft date in Eastern time. Only Save moves the task.
 
