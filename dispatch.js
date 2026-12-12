@@ -958,6 +958,7 @@
       else await load(true);
     }
     function renderIssue(e,local=false,cached=false) {
+      readingWatch?.disconnect();
       readerNav(local ? "" : e.issue_date);
       const sheet = $("article","dp-paper");
       if (local) {
@@ -1039,7 +1040,11 @@
       sheet.append(end); reader.append(sheet); updateActions(); focusHeading(heading);
       if (window.BriefMotion) window.BriefMotion.enter(sheet,".dp-lead,.dp-intro,.dp-window");
     }
+    // A cold deep link can open the reader before the poem, verse and
+    // French data arrive. Refresh just the shortcuts, never the open issue.
+    let readingWatch;
     function missing(message,retry=true) {
+      readingWatch?.disconnect();
       readerNav(model.dateOK(selection) ? selection : day);
       const panel=$("div","dp-paper dp-archive"), notice=$("p","dp-summary",message);
       const title=$("h2","page-title",selection ? "Edition unavailable" : "The Dispatch");
@@ -1047,11 +1052,31 @@
       if (retry && !selection) {
         const shelf=$("section","dp-reading");
         shelf.append($("h3","","While you wait"));
-        const entries=opts.readings?.() || [];
-        for (const item of entries) {
-          const b=button("","",item.action);
-          b.append($("small","",item.detail),$("strong","",item.label));
-          shelf.append(b);
+        const shortcuts=new Map();
+        const refreshLinks=()=>{
+          const entries=opts.readings?.() || [];
+          for (const [key,b] of shortcuts) {
+            if (entries.some(item=>item.detail===key)) continue;
+            b.remove();shortcuts.delete(key);
+          }
+          for (const item of entries) {
+            let b=shortcuts.get(item.detail);
+            if (!b) {
+              b=button("","",item.action);
+              b.append($("small","",item.detail),$("strong"));
+              shelf.insertBefore(b,shelf.querySelector("a"));
+              shortcuts.set(item.detail,b);
+            }
+            if (b.lastChild.textContent!==item.label) b.lastChild.textContent=item.label;
+          }
+        };
+        refreshLinks();
+        if (window.MutationObserver) {
+          readingWatch=new MutationObserver(refreshLinks);
+          for (const id of ["tile-poem","tile-verse","tile-french"]) {
+            const tile=document.getElementById(id);
+            if (tile) readingWatch.observe(tile,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","style"]});
+          }
         }
         for (const [href,label,detail] of [["#learn/study","Plan a study session","Learn"],["#bible","Open the Bible reader","Douay-Rheims"]]) {
           const a=link("",href,"dp-reading-link");
@@ -1113,6 +1138,7 @@
     }
     async function show(date) {
       if (!active()) return;
+      readingWatch?.disconnect();
       const seq=++archiveSeq;
       ++fileSeq;
       archiveController?.abort(); selection=date; viewing=null; readerStatus=null;
@@ -1183,6 +1209,7 @@
       })));
     }
     return {show,refresh,findTasks,hasDraft:()=>!!editing || !!input.value.trim(),clear() {
+      readingWatch?.disconnect();
       destroyed=true; mainController?.abort(); archiveController?.abort(); clearInterval(pulse);
       archive=[]; preview=null; query=returnDate="";
       clearTimeout(toastTimer);unsubscribe(); window.removeEventListener("online",refresh);
