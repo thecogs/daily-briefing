@@ -102,6 +102,7 @@
       const commands = [
         ["Focus timer","timer minutes concentrate","#openFocus"],
         ["Add a task","new plan schedule reminder",".dp-capture input"],
+        ["Log or edit today’s run","running distance cardio 5k pace","[data-open-run]"],
         ["Edit checklist","habit routine list","#tile-checklist .hb-open"],
         ["Stretch guide","baduanjin moves","#tile-stretch .practice-start"],
         ["Today’s 15 minutes","french lesson psalm guided study","#fifteen .fifteen-btn"],
@@ -118,7 +119,9 @@
         if (selector!=="#openFocus" && !selector.startsWith("#appearanceMenu")) opts.today();
         const control=document.querySelector(selector);
         if (!control) return;
-        if (control.matches("input")) {
+        if (control.matches("[data-open-run]") && control.getAttribute("aria-expanded")==="true") {
+          document.querySelector("#runForm input")?.focus();
+        } else if (control.matches("input")) {
           const target=document.querySelector(".dp-editor input") || control;
           target.focus({preventScroll:true});
           target.scrollIntoView({block:"center"});

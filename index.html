@@ -550,6 +550,29 @@
   </div>
   <div class="dashboard" id="view-today">
     <div class="span-4 install-note glass" id="installNote" hidden></div>
+    <section class="span-4 run-strip" id="runStrip" aria-label="Daily 5K" hidden>
+      <div class="run-heading">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none">
+          <path d="M19 10h26a16 16 0 0 1 0 32H19a16 16 0 0 1 0-32Z" transform="rotate(-37 32 26) translate(-4 7)" stroke="currentColor" stroke-width="2"/>
+          <path d="M19 15h26a11 11 0 0 1 0 22H19a11 11 0 0 1 0-22Z" transform="rotate(-37 32 26) translate(-4 7)" stroke="currentColor" stroke-width="2"/>
+          <path d="M21 29l18-13m-1 25-14 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div><h2>Daily 5K</h2><p id="runSummary"></p></div>
+      </div>
+      <div class="run-week" aria-label="Last seven days"></div>
+      <button class="run-open" type="button" data-open-run aria-expanded="false" aria-controls="runForm">Log run</button>
+      <form id="runForm" hidden>
+        <label>Distance in km<input name="km" type="text" inputmode="decimal" maxlength="7" autocomplete="off" required></label>
+        <label>Time, optional<input name="duration" type="text" placeholder="mm:ss or h:mm:ss" maxlength="8" autocomplete="off"></label>
+        <p class="run-preview" role="status"></p>
+        <label class="run-check"><input name="cardio" type="checkbox">Also mark Cardio done</label>
+        <div class="run-actions">
+          <button type="submit" data-run-write>Save run</button>
+          <button type="button" data-run-cancel>Cancel</button>
+          <button type="button" data-run-remove data-run-write>Remove entry</button>
+        </div>
+      </form>
+    </section>
     <div class="tile span-4" id="tile-checklist"></div>
     <div class="tile span-4" id="tile-completed">
       <div class="tile-label">Completed today</div>
@@ -627,6 +650,7 @@
 <script defer src="finder.js"></script>
 <script defer src="history.js"></script>
 <script defer src="practice.js"></script>
+<script defer src="run.js"></script>
 <script>
 (function () {
   var IDX_KEY = "morning-ledger-idx-v7";
@@ -840,7 +864,7 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
-    "[data-case-save]", "[data-dp-write]",
+    "[data-run-write]", "[data-case-save]", "[data-dp-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
@@ -850,7 +874,7 @@
     '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button",   // word deck
     ".hb-dialog [data-hb]", ".hb-in-label", ".hb-in-emoji", ".hb-add button", "[data-hb-undo]"                 // the daily list
   ].join(",");
-  var WRITE_FORMS = ".ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
+  var WRITE_FORMS = "#runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
   var readOnly = false;
   (function () {
     var s = document.createElement("style");
@@ -2200,10 +2224,11 @@
         ensureToday();
         var opt = row.dataset.opt;
         cardioToday[opt] = !cardioToday[opt];
-        persistDay(key);
+        todayState.cardio = anyChecked();
+        if (!persistDay(key)) return;
         row.querySelector(".chk-box").classList.toggle("done", cardioToday[opt]);
         row.setAttribute("aria-checked", !!cardioToday[opt]);
-        setTaskDone("cardio", anyChecked());
+        showTaskDone("cardio", todayState.cardio);
       }
       row.addEventListener("click", flip);
       row.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } });
@@ -2824,6 +2849,7 @@
   var RING_C = 213.63;   // 2 * PI * r for the r=34 progress ring
   var wasAllDone = null;
   function renderProgress() {
+    callModule(window.BriefRun,"refresh");
     var c = countDay(key, todayState), done = c.done;
     document.getElementById("doneCount").textContent = done;
     document.getElementById("totalCount").textContent = c.total;
@@ -3332,7 +3358,7 @@
   // verse, story, fact, Mass readings) when that interrupts nothing: on Today or History, nothing being
   // typed, no active puzzle. Otherwise the reload waits for the next visit to Today or History (route above).
   function sessionInProgress() {
-    return window.BriefPractice?.busy?.() || window.DispatchDesk?.hasDraft?.();
+    return window.BriefPractice?.busy?.() || window.BriefRun?.busy?.() || window.DispatchDesk?.hasDraft?.();
   }
   function newDayCheck() {
     if (!ensureToday() && !rolledOver) return false;
@@ -3375,6 +3401,20 @@
       if (deckSlot && typeof Deck.mountTile === "function") { callModule(window.Deck, "mountTile", [deckSlot]); deckSlot.hidden = false; }
     } else views.deck.innerHTML = moduleMissing("The word deck");
     callModule(window.BriefPractice,"init",[{moves:QIGONG_MOVES}]);
+    callModule(window.BriefRun,"init",[{
+      day: function () { return key; }, key: todayKey, store: store, roll: ensureToday,
+      current: function () { return todayState; },
+      enabled: function () { return !!plannedToday().cardio; },
+      save: function (value, tick) {
+        if (!daySync || !window.Writer?.isWriter()) return false;
+        todayState._run = value;
+        if (tick) { cardioToday.run = true; todayState.cardio = true; }
+        if (!persistDay(key)) return false;
+        if (tick) { reflectToday(); renderProgress(); }
+        renderHistory();
+        return !daySync.status().unsaved;
+      }
+    }]);
     if (window.BriefFinder) callModule(window.BriefFinder,"init",[{today:goToday,visit:visitActivity}]);
     refreshShortcuts();
     if (currentView) route(true);
