@@ -325,7 +325,7 @@
       .catch(function () { courses = []; byId = {}; status = "failed"; })
       .then(function () {
         refreshOutside();
-        if (route) render(false);
+        if (route && !(route[0]==="markets" && opts.view.querySelector(".mk-page"))) render(false);
         if (opts.onReady) { try { opts.onReady(); } catch (e) { console.error(e); } }
       });
   }
@@ -1757,15 +1757,15 @@
     // A course, its lessons, quiz and result take the course's subject colour (crumb included).
     var subj = status === "ready" && route.length && byId[route[0]] ? byId[route[0]].color : "";
     if (subj) root.setAttribute("data-subj", subj); else root.removeAttribute("data-subj");
-    if (status !== "ready") root.innerHTML = statusHTML();
+    if(route[0]==="markets" && route.length<=2 && window.MarketStudy) {
+      if(route[1] && !window.MarketStudy.readings.some(r=>r.id===route[1])) root.innerHTML=notFoundHTML("That reading");
+      else window.MarketStudy.show(root,route[1],opts);
+    }
+    else if (status !== "ready") root.innerHTML = statusHTML();
     else if (!route.length) {
       root.innerHTML=homeHTML();
       bindSearch(root);
       bindShelf(root);
-    }
-    else if(route[0]==="markets" && route.length<=2 && window.MarketStudy) {
-      if(route[1] && !window.MarketStudy.readings.some(r=>r.id===route[1])) root.innerHTML=notFoundHTML("That reading");
-      else window.MarketStudy.show(root,route[1],opts);
     }
     else if(route[0]==="cases" && route.length===1) root.innerHTML=caseIndex();
     else if(route[0]==="cases" && route.length===2) runCase(root,route[1]);

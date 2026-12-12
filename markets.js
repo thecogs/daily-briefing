@@ -156,7 +156,10 @@
     });
     save.onclick=()=>{
       if (!root.Writer?.isWriter()) {
-        note.textContent="Choose Use here, then save again.";return;
+        note.textContent=root.Writer?.blocked?.() || !root.Writer
+          ? "Progress not saved. Allow device storage and try again."
+          : "Choose Use here, then save again.";
+        return;
       }
       const k=opts.today(),store=opts.getStore(),day=store[k] || (store[k]={});
       const saved=day._markets;
