@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 320" width="1260" height="320" id="night">
+  <title>Spring on the shore of Lake Kawaguchi</title>
+  <style>
+    svg {--sky:#fac5b4;--mist:#fff1dd;--sun:#ef7762;--stone:#79728c;--shade:#565876;--snow:#ffefeb;--ice:#dacbd5;
+      --hill:#b28393;--orchard:#97637b;--lake:#b091a5;--ink:#3c3453;--deep:#292642;--gate:#b7443e;--petal:#ea8297;--bud:#ffbcc3}
+    svg:target {--sky:#231f43;--mist:#bd7c98;--sun:#ffe8c1;--stone:#595079;--shade:#423d6e;--snow:#e5c2d1;--ice:#ad91af;
+      --hill:#714e71;--orchard:#553960;--lake:#5c4e79;--ink:#302747;--deep:#171731;--gate:#b85153;--petal:#a74a79;--bud:#e98ca2}
+    svg:not(:target) .stars {display:none}
+  </style>
+  <defs>
+    <linearGradient id="air" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--mist)"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="var(--mist)"/><stop offset="1" stop-color="var(--lake)"/></linearGradient>
+    <path id="flower" fill="var(--bud)" d="M0 0Q-14-16-4-19l4 2 4-2q9 3-4 19Q14-13 18-6l-2 4 2 3Q18 8 0 0 17 8 11 15H7l-1 3Q-2 20 0 0q0 20-8 18l-1-4h-4Q-17 7 0 0q-17 8-19 0l2-3-2-4Q-13-13 0 0"/>
+    <g id="sprig">
+      <path fill="var(--petal)" d="M-38 3Q-41-11-28-8q-1-15 18-11 12-19 21 0 21-12 19 9 23 4 7 18 0 13-21 7Q3 27-9 15q-17 9-19-4z"/>
+      <use href="#flower" transform="translate(-24 -6) scale(.74)"/><use href="#flower" transform="translate(1 11) rotate(23) scale(.65)"/>
+      <use href="#flower" transform="translate(20 -10) rotate(-22) scale(.77)"/>
+      <path stroke="var(--snow)" stroke-width="4" stroke-linecap="round" d="M-24-6h.1M1 11h.1M20-10h.1M18 15h.1M-20 13h.1"/>
+    </g>
+    <g id="bough"><use href="#sprig"/><use href="#sprig" transform="translate(49 15) scale(.7)"/><use href="#sprig" transform="translate(36 -16) scale(.8)"/></g>
+    <pattern id="glints" width="179" height="21" patternUnits="userSpaceOnUse">
+      <path stroke="var(--snow)" opacity=".5" stroke-width="1.5" d="M2 2h28m23 12h81m-50-7h15m36-3h36m-29 14h9M3 16h27"/>
+    </pattern>
+  </defs>
+  <path fill="url(#air)" d="M0 0h1260v220H0z"/>
+  <path class="stars" fill="none" stroke="var(--snow)" stroke-width="2" stroke-linecap="round" d="M704 26h.1m-21 12h.1m58 4h.1m30 26h.1m39-53h.1m47 32h.1m66-29h.1m73 14h.1m39 21h.1m-165-27h.1m-200 74h.1"/>
+  <circle fill="var(--sun)" cx="822" cy="78" r="44"/>
+  <path opacity=".61" fill="var(--mist)" d="M503 87q180 4 251-8l62 3-23 5 41 2-64 3zm94 40 235-12-11 7 49 3zm335-73 68-6 44 5 104-1-40 5z"/>
+  <path fill="var(--stone)" d="M610 193Q813 156 925 64l12 1 8-4 13 2 16-2q117 91 286 108v49H600z"/>
+  <path fill="var(--shade)" d="M953 66l-18 68 31-32 34 59 10-17 81 52h169v-27Q1091 152 974 61z"/>
+  <path fill="var(--snow)" d="M815 135Q881 102 925 64l12 1 8-4 13 2 16-2q49 40 116 69l-60-16 8 11-39-23 2 9-25-21-4 10-14-22-17 30 2-20-29 39 12-34-26 22 3-11-54 31 25-21z"/>
+  <path fill="var(--ice)" d="M958 78l4-10 13 5 55 41 8 11-39-23 2 9-25-21-4 10z"/>
+  <path fill="var(--hill)" d="M0 130h621l48 8 62 29 44 4 90 23 94 4 65-28 58-10 118-49 60 42v74H0z"/>
+  <path fill="var(--orchard)" d="M0 120h591l132 53 28 1 55 21 65 8h126l63-18 60-1 140-52v93H0z"/>
+  <path fill="url(#water)" d="M0 206h1260v114H0z"/>
+  <path fill="var(--sun)" opacity=".66" d="M788 206h78l-51 6 41 5-34 3 52 4-60 4 31 3-48 3 66 6-73 1 71 6-64 8 37 2-49 9 78 6-75 1 36 9-55-11 30-9-16-4 27-12-42-10 32-10-17-9 22-4z"/>
+  <path fill="url(#glints)" d="M0 206h1260v114H0z"/>
+  <path fill="var(--ink)" d="M0 151h615l109 47 86 15-100 3 14 5-114 4H0zm1260 12-54 19-61 35-63 9 178 4z"/>
+  <g fill="var(--gate)">
+    <path d="M956 238l10-95h10l-8 95zm80 0-8-95h10l10 95zm-92-71h116v7H944zm1-25h114v9H945zm52 6h10v22h-10z"/>
+    <path fill="var(--deep)" d="M927 130q74 12 150 0l-15 13H941zm28 109 2-12h13l-1 12zm81-12h13l1 12h-14zm58-9h.1"/>
+    <path opacity=".42" d="M954 241h16l-4 4 9 3-13 2 9 8-9 11-3-10 3-7-7-6zm80 0h18l-8 5 6 6-8 9 9 9-14 7 4-18-7-11zm-86 44 86-1 16-3 8 5-41 5-75-3zm-6 16h109l-23 6h-77z"/>
+  </g>
+  <path fill="var(--deep)" d="M1260 320H908l118-26 96-9-45-5 85-29 38-5 28-74-16-73-60-26-48 18-49-5 49-2 24-14-54-20-66 1 38-8-39-30 67 30 73 20 41 8-30-42-72-29h24l69 21 50 51zM0 259l569-33 63 31 87 26 74 4-40 10 100 23H0z"/>
+  <use href="#bough" transform="translate(998 12) scale(.8)"/><use href="#bough" transform="translate(1090 25) scale(1.3)"/>
+  <use href="#bough" transform="translate(1051 52) scale(.54)"/><use href="#bough" transform="translate(1147 1) scale(1.3)"/>
+  <use href="#bough" transform="translate(1198 36)"/><use href="#bough" transform="translate(1210 98) scale(.9)"/>
+  <use href="#bough" transform="translate(1114 76) scale(.72)"/><use href="#bough" transform="translate(1067 91) scale(.43)"/>
+  <use href="#bough" transform="translate(1139 278) scale(1.3)"/><use href="#bough" transform="translate(1213 251) scale(1.2)"/>
+  <use href="#bough" transform="translate(679 296) scale(.9)"/><use href="#bough" transform="translate(780 321) scale(.8)"/>
+  <path fill="var(--bud)" d="M1100 139q14-3 9 5l-2 2q-6 1-7-7m-41-22q4-12 11-3l-3 3zm122 62q9-10 10-3t-10 3m-332 85q7-5 16 0zM915 30q8-6 10-1l-4 3z"/>
+</svg>

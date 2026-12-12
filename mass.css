@@ -34,6 +34,7 @@ details.mass-r > .mass-sum:hover .mass-ref { color: var(--mass-ink); }
 details.mass-r > .mass-sum:focus-visible { outline: 2px solid var(--mass-ink); outline-offset: 2px; border-radius: var(--r-sm); }
 
 .mass-kind {
+  max-width:100%; overflow-wrap:anywhere;
   flex: 0 0 auto; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft);
 }
 .mass-ref {
