@@ -162,3 +162,7 @@ git push
 ## License
 
 Code in this repo is MIT-licensed (see [LICENSE](LICENSE)). The public-domain poems, Scripture and quoted texts in `index.html`, `data/` and `courses/` are not under copyright.
+
+### Learn and the casebook
+
+Search the downloaded lesson collection in Learn. The eight interactive cases at `#learn/cases` use illustrative models with explicit assumptions. Only the final self-assessment saves an entry. Each date holds one entry per case in `tasks._cases[caseId]` with the choice, optional field note and recall interval. Revisit schedules tomorrow. Got it advances to 3, 7 and then 21 days. A case counts for the learning streak and leaves quiz scores and habits alone. The oldest due case takes priority over unexplored cases.

@@ -71,7 +71,7 @@
   var SEP = "\u001f";
   // Maps inside a day's tasks that merge entry by entry rather than as a whole. _plan: { <habit id>: 1 or 0 },
   // which habits were on that day's list (see "habits" below).
-  var MAP_KEYS = { _learn: 1, _fifteen: 1, _plan: 1 };
+  var MAP_KEYS = { _cases: 1, _learn: 1, _fifteen: 1, _plan: 1 };
   // The built-in habits (index.html's ALL_TASK_IDS, same order), and the form of a custom habit's id.
   var HABIT_IDS = ["make-bed", "shower", "pray", "book", "journal", "poem", "french", "crossword", "fact", "stretch", "lift", "cardio", "diet", "creatine"];
   var CUSTOM_HABIT = /^c-[a-z0-9]{4,16}$/;

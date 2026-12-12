@@ -86,6 +86,9 @@
   // Short spine titles and their engraved marks. A new course needs no new art:
   // it gets its own title, its subject's cloth colour and a fountain pen nib.
   var SPINES = {
+    "system-architecture": {label:"Architecture",path:"M10 3H22V11H10ZM16 11V17M6 22V17H26V22M2 22H10V29H2ZM22 22H30V29H22ZM13 7H19M16 17V25M14 25H18"},
+    "systems-thinking": {label:"Systems",path:"M3 15A13 13 0 0 1 26 8L26 3M26 8H20M29 17A13 13 0 0 1 6 24L6 29M6 24H12M11 16A5 5 0 1 1 21 16A5 5 0 1 1 11 16Z"},
+    "greek-mythology": {label:"Mythology",path:"M2 10L16 2L30 10ZM4 13H28M6 13V25M10 13V25M14 13V25M18 13V25M22 13V25M26 13V25M4 26H28M2 29H30"},
     "french-b1-b2": {
       label: "French",
       path: "M16 2Q10 10 13.5 16L15 21H17L18.5 16Q22 10 16 2ZM16 7V20 " +
@@ -271,6 +274,7 @@
     return c.lessons.length ? c : null;
   }
   function load() {
+    courseIndex=null;
     status = "loading";
     return fetch(INDEX_URL, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("index " + r.status); return r.json(); })
@@ -319,6 +323,7 @@
     var lessons = {}, qstate = {}, active = {}, answered = 0, correct = 0;
     days.forEach(function (k) {
       var day = s[k] || {}, l = learnOf(day);
+      if(day._cases && cases.some(c=>caseEntry(day,c))) active[k]=true;
       if (l) Object.keys(l).forEach(function (id) {
         var r = l[id];
         if (!validRec(r)) return;
@@ -587,7 +592,7 @@
     var fresh = states.filter(function (x) { return x.st.done === 0; });
     var picks = going.concat(fresh).slice(0, 3);
     var pool = reviewPool(p).length;
-    var html = head;
+    var html = head + caseTeaser(true);
     if (!picks.length) html += '<p class="ln-today-note">You’ve finished every lesson in every course. Tell your agent what you’d like to learn next.</p>';
     else {
       html += '<div class="ln-trows">' + picks.map(function (x) {
@@ -626,7 +631,8 @@
     renderToday();
     mounts.forEach(paintMount);
   }
-  function historyHTML(day) {
+  function historyHTML(day) { return caseHistory(day)+lessonHistoryHTML(day); }
+  function lessonHistoryHTML(day) {
     var learn = learnOf(day);
     if (!learn) return "";
     var ids = Object.keys(learn).filter(function (id) { return validRec(learn[id]); })
@@ -655,25 +661,411 @@
     return '<div class="ln-page"><header class="ln-head"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2><p class="ln-sub">Loading your courses…</p></header>' +
       '<div class="ln-skeleton"><div class="glass"></div><div class="glass"></div><div class="glass"></div></div></div>';
   }
+  // The casebook is a set of small, deterministic thought experiments.
+  // All quantities are illustrative. Every assumption is visible before the learner moves the dial.
+  const cases = [
+    {
+      id:"receipts", title:"One tap, two receipts", topic:"Reliable delivery", course:"system-architecture", lesson:"u3-l2",
+      lead:"A café’s tablet loses its connection just after an order is accepted. The waiter taps again. Two tickets reach the kitchen.",
+      question:"What should identify the order when the tablet tries again?",
+      choices:[
+        ["The table number and total","Two friends might order identical coffees separately. Matching the contents could erase a legitimate second sale."],
+        ["A unique order ID kept across attempts","Yes. Reserve a key for this intent before sending. The receiver can recognize a retry and return the first result."],
+        ["A new request ID on every tap","Useful for tracing attempts, but both attempts still look like new orders to the kitchen."]],
+      right:1, dial:"Orders with a lost reply", min:0,max:50,start:12,unit:"of 100",
+      rules:"100 different orders are accepted. Each lost reply causes exactly one retry. Each accepted order creates one kitchen ticket.",
+      measure:"Kitchen tickets", labels:["New ID each time","One ID per order"], limit:150,
+      compute:n=>[100+n,100],
+      explain:"The missing reply leaves the sender unsure whether the work happened. Give each order a stable key. Store the key and the order together under a uniqueness rule. If a retry finds that key, return the original result. If a printer is a separate service, the handoff to it needs protection too.",
+      prompt:"A second coffee may be intentional. Explain how you distinguish that from a retry.",
+      mechanism:"A second intentional coffee gets its own order ID. A retry keeps the first one, even if the tablet has restarted.",
+      transfer:"A ‘Publish’ button creates a daily edition. What must be shared by the scheduled run and a manual retry?",
+      answer:"Give both attempts the same publication identity, such as publication and issue date. Keep a revision separate for a deliberate correction. Let the database enforce one current edition."
+    },
+    {
+      id:"gates", title:"The queue after the concert", topic:"Bottlenecks", course:"systems-thinking",lesson:"u3-l1",
+      lead:"A garage opens another exit gate after a sold-out show. Drivers pass the gate faster. The last car still gets home just as late.",
+      question:"Which observation would best explain the result?",
+      choices:[
+        ["The street can take fewer cars than the original gates release","Exactly. Opening another gate can move the line onto the ramp without increasing departures from the whole site."],
+        ["Average gate time fell","A faster gate tells you about one step. You still need the rate at the property boundary."],
+        ["More people paid before walking to their cars","That could speed up the gate. It leaves the downstream constraint unmeasured."]],
+      right:0,dial:"Open gates",min:1,max:6,start:3,unit:"gates",
+      rules:"There is always a line. Each gate can release 6 cars per minute. The street accepts 14 per minute. Ignore temporary storage and turning delays.",
+      measure:"Cars per minute",labels:["Gate capacity","Site departures"],limit:36,compute:n=>[6*n, Math.min(6*n,14)],
+      explain:"Follow a car past the last step you control. With two gates the site can release 12 cars a minute. The third adds only two actual departures a minute. A fourth adds none. The line may shift location while total throughput stays flat.",
+      prompt:"Why can drivers report a shorter wait at the gate while the trip out takes just as long?",
+      mechanism:"The gate queue shrank because cars moved into the street queue. Once the street is full, departures stay at 14 per minute.",
+      transfer:"An automation drafts 60 reports an hour. A reviewer signs 12. Where would you measure the effect of a faster draft generator?",
+      answer:"Count signed reports and track the age of unsigned work. More drafts alone grow the queue. Improve review capacity or remove unnecessary review work while monitoring quality."
+    },
+    {
+      id:"archives", title:"The report that grew 100 arms", topic:"API design",course:"system-architecture",lesson:"u3-l1",
+      lead:"A report loads a list, then fetches each row’s details one by one. The demo with five rows felt instant. A monthly export now crawls.",
+      question:"Which change cuts network round trips while keeping every detail?",
+      choices:[
+        ["Start every detail request in parallel","This may cut elapsed time, but you still send a request per row and could overwhelm the service."],
+        ["Render an empty table immediately","This improves perceived responsiveness. It does not reduce how many calls the report needs."],
+        ["Request groups of row IDs in one call","Yes. A bounded batch amortizes the cost of a round trip. The response must still match each detail to the correct row."]],
+      right:2,dial:"Details per batch",min:1,max:50,start:10,unit:"rows",
+      rules:"One request lists 100 rows. A second endpoint accepts up to 50 IDs per request. Count calls only. Payload size and processing time are outside this model.",
+      measure:"Total requests",labels:["One row at a time","With batching"],limit:101,compute:n=>[101,1+Math.ceil(100/n)],
+      explain:"The original pattern makes one request for the list and another for each item. This is called N+1. Batching changes the unit of work. A final partial batch still costs a call. Permissions, maximum payload and partial failures should be part of the batch contract.",
+      prompt:"Explain why batching by 30 still needs five calls including the list.",
+      mechanism:"At 30 per batch you need four batches of 30, 30, 30 and 10, plus the original list request.",
+      transfer:"A reading app loads 40 book covers. Could a single metadata call make the cover images free?",
+      answer:"No. Metadata can list the image locations in one response. The image bytes still need to arrive unless cached. Measure requests and bytes separately."
+    },
+    {
+      id:"maple",title:"The syrup that never sold out",topic:"Feedback delay",course:"systems-thinking",lesson:"u2-l2",
+      lead:"A shop wants 100 bottles on hand. It has 60 and orders the difference every morning. The first delivery takes several days. Then the stockroom fills.",
+      question:"What information is the buyer missing?",
+      choices:[
+        ["The quantity ordered but still in transit","Right. A decision based on the shelf alone corrects the same shortage again every day."],
+        ["The exact number of shelves","Shelf capacity can limit storage, but the repeated orders would still happen."],
+        ["Last winter’s average price","Price might change the target. It cannot explain why the same shortage triggers multiple identical orders."]],
+      right:0,dial:"Ordering mornings before first arrival",min:1,max:7,start:3,unit:"days",
+      rules:"Start with 60 bottles. No sales or cancellations. Each morning, order enough to reach 100. Compare final stock once all outstanding orders arrive.",
+      measure:"Bottles after delivery",labels:["Count shelf only","Include in transit"],limit:340,compute:n=>[60+n*40,100],
+      explain:"The shelf is a stock. An order is a commitment that changes a future stock. Each morning the buyer sees 60 and sends another order for 40. Counting confirmed inbound units immediately closes that information gap, even though the delivery delay remains.",
+      prompt:"How can a perfectly accurate inventory reading produce a terrible order?",
+      mechanism:"The shelf count is right but incomplete. It leaves out the bottles already ordered, so the same shortfall triggers another order.",
+      transfer:"Two people follow up on the same support ticket while a reply is awaiting approval. What is the equivalent of inventory in transit?",
+      answer:"The pending reply and its owner. Make outstanding commitments visible, add an expiry or escalation rule and distinguish a draft from a delivered answer."
+    },
+    {
+      id:"signal",title:"The file that arrived late",topic:"Concurrent edits",course:"system-architecture",lesson:"u2-l4",
+      lead:"A supervisor changes a site assignment. An offline tablet later uploads the previous assignment along with a new comment. The change vanishes.",
+      question:"How can you prevent a silent overwrite and keep the comment available?",
+      choices:[
+        ["Accept whichever device reports the latest clock time","Clocks may disagree. Even an accurate timestamp tells you when the edit was made, not what information the author saw."],
+        ["Reject all offline edits","That avoids this conflict by losing legitimate work. A draft can be preserved until its assumptions are checked."],
+        ["Send the version the editor saw and retain conflicting drafts","Yes. An atomic version check spots a newer record. The user can reapply the comment to that version."]],
+      right:2,dial:"Offline edits based on an old version",min:0,max:20,start:6,unit:"of 20",
+      rules:"20 different records receive edits. For each stale one, an assignment has changed since download. Compare blind whole-record replacement against an atomic version check that queues conflicts.",
+      measure:"Silent overwrites",labels:["Blind replacement","Version check"],limit:20,compute:n=>[n,0],
+      explain:"A conditional update includes the version read earlier. If it no longer matches, the write affects no rows. Keep the draft and reconcile. A version check turns hidden loss into visible work. A separate comment record often avoids a conflict entirely.",
+      prompt:"What happens to the six drafts when the version check refuses six writes?",
+      mechanism:"With six stale edits, six drafts wait for reconciliation. The current assignments survive and the comments are still available.",
+      transfer:"One device edits a task’s title and another changes its time of day. What can safely merge?",
+      answer:"Independent title and schedule changes can merge if they have separate change histories. Two different edits to the title need a deliberate conflict rule."
+    },
+    {
+      id:"hydra",title:"The Hydra in the workflow",topic:"Reinforcing loops",course:"systems-thinking",lesson:"u2-l1",
+      lead:"An intake rule creates two follow-ups. Each follow-up qualifies as a fresh intake. By lunch almost every task on the board came from the rule itself.",
+      question:"How do you stop the multiplication while keeping the first two follow-ups?",
+      choices:[
+        ["Process the queue twice as fast","The same rule will create two tasks per qualifying task. More speed can accelerate the growth."],
+        ["Restrict the rule to original requests","Yes. Label the origin so generated children cannot trigger this particular rule. Each true intake still gets its two follow-ups."],
+        ["Give each task a unique ID","These are distinct children. A duplicate check on individual IDs will miss the loop."]],
+      right:1,dial:"Generations after the first request",min:1,max:8,start:4,unit:"rounds",
+      rules:"One original request. Each eligible task creates exactly two new tasks once. Count all tasks ever created, including the original. In the guarded version only the original qualifies.",
+      measure:"Total tasks created",labels:["Any task qualifies","Original requests only"],limit:511,compute:n=>[2**(n+1)-1,3],
+      explain:"The first rounds create 1, 2, 4 and 8 tasks. That is 15 in all. The feedback path is a rule that treats its own output as eligible input. Rate limits buy time. Changing eligibility breaks the loop at its source.",
+      prompt:"Explain why deduplication alone cannot tame this Hydra.",
+      mechanism:"Each child has a new identity. A perfect duplicate check would accept every child. Eligibility has to depend on its origin.",
+      transfer:"A notification service opens a ticket for every failed send. Every ticket sends a notification. Where can you break the cycle?",
+      answer:"Route failures from that notification channel to a separate incident log or digest. Keep them visible without feeding them back through the failing path."
+    },
+    {
+      id:"edition",title:"The morning paper is blank",topic:"Failure boundaries",course:"system-architecture",lesson:"u1-l4",
+      lead:"The paper is ready. The crossword supplier is slow. Readers see neither, because one screen waits for every dependency to finish.",
+      question:"What gets the news on screen fastest without pretending the puzzle is ready?",
+      choices:[
+        ["Render the paper as soon as it arrives and load the puzzle separately","Right. Separate the independent sections and give the puzzle a visible loading or retry state."],
+        ["Request the puzzle first","Now the slow dependency sits in front of everything else."],
+        ["Start both together and wait for both","Parallelism helps, but the slower response still decides when the first story appears."]],
+      right:0,dial:"Puzzle response time",min:1,max:12,start:7,unit:"seconds",
+      rules:"The news always takes 2 seconds. Both requests start at the same instant. Ignore rendering costs. Measure time to the first readable story.",
+      measure:"Seconds to read",labels:["Wait for both","Independent sections"],limit:12,compute:n=>[Math.max(2,n),2],
+      explain:"A dependency belongs on a critical path only when the result requires it. Splitting independent panels lets each make progress. A loading state is honest. A cached edition also needs a visible date so readers know what they have.",
+      prompt:"Why does making both requests at once still leave the reader waiting seven seconds?",
+      mechanism:"Parallel requests still meet at a shared finish line. With a seven-second puzzle and two-second news, that last five seconds buys the reader nothing.",
+      transfer:"A report has a total and a breakdown that must reconcile. Is showing each as soon as it arrives always safe?",
+      answer:"Only if the versions are compatible or clearly labeled. When readers must reconcile them, show a consistent snapshot or wait for matching versions."
+    },
+    {
+      id:"metric",title:"The vanishing backlog",topic:"Incentives",course:"systems-thinking",lesson:"u4-l1",
+      lead:"A team closes every case by Friday. Customers keep calling on Monday. The dashboard congratulates everyone.",
+      question:"Which change would expose the gap between a closed ticket and a solved problem?",
+      choices:[
+        ["Count the number of replies per person","That measures activity. A difficult handoff can generate more replies than a complete resolution."],
+        ["Shorten the deadline again","A tighter deadline makes an early close more attractive without checking whether the problem was solved."],
+        ["Follow the original group of tickets for seven days","Exactly. Link repeat contacts to the same underlying issue, even if a new ticket number is created."]],
+      right:2,dial:"Issues reopened within a week",min:0,max:50,start:18,unit:"of 100",
+      rules:"100 original issues are marked closed on Friday. Each repeat contact represents one distinct unresolved issue. In this example every unresolved issue generates a repeat contact.",
+      measure:"Issues counted",labels:["Marked closed","Stayed closed"],limit:100,compute:n=>[100,100-n],
+      explain:"The count at Friday’s cutoff rewards a status change. A follow-up window reveals rework. In real operations, silence is imperfect evidence. Customers may give up. Sample a few outcomes directly before attaching rewards to the new measure.",
+      prompt:"Why could both dashboards be accurate while telling different stories?",
+      mechanism:"One dashboard counts the act of closing. The other observes what happened afterwards. A ticket can close on Friday and reopen on Monday.",
+      transfer:"A study app measures success by lessons opened. Propose a better measure and one way it could mislead.",
+      answer:"Try a new application question a week later. Track who returns to answer it as well as who succeeds. Strong scores among a shrinking group may hide declining participation."
+    }
+  ];
+  // Each trace follows one instance through the system. The dial above changes the scale.
+  const traces = {
+    receipts:[
+      ["Tablet","Before sending, the tablet records order 47 locally. A deliberate second order would get 48."],
+      ["Database","Order 47 commits. The reply is lost on the way back. A timeout describes the tablet’s uncertainty."],
+      ["Retry","The tablet resends 47. A uniqueness rule finds the first order. Sending 48 here would create a second sale."],
+      ["Kitchen","The printer also needs to recognize ticket 47. Protecting the database alone leaves this last handoff exposed."]
+    ],
+    gates:[
+      ["Garage","Imagine a minute with a steady line of cars and room between the gates and the street."],
+      ["Gates","Three gates can move 18 cars in that minute. Four can move 24."],
+      ["Street","Only 14 can leave. At four gates, up to ten extra cars pile up in the space between in that first minute."],
+      ["Spillback","That space fills. Now the gates must slow down too. Count the cars that make it onto the street."]
+    ],
+    archives:[
+      ["List","One request returns 100 IDs. The screen still needs a detail for each one."],
+      ["Group","With a limit of 30, split the IDs into four groups. Keep an ID alongside each result so order does not matter."],
+      ["Fetch","Four requests fetch the details. If one group fails, retry just that group, respecting any version requirements."],
+      ["Display","Join details back to the original list by ID. Distinguish a missing detail from a real zero."]
+    ],
+    maple:[
+      ["Shelf","Monday opens with 60 bottles. The shop orders 40. None arrive that day."],
+      ["Transit","Tuesday still shows 60 on the shelf. The supplier has already confirmed the first 40."],
+      ["Decision","Using the shelf alone produces another order. Counting confirmed stock in transit gives 60 + 40 = 100."],
+      ["Arrival","With two orders the final count is 140. With one it is 100. A cancellation would need to reopen the gap."]
+    ],
+    signal:[
+      ["Download","The tablet reads assignment A at version 8. A worker adds a comment offline."],
+      ["Office","A supervisor changes the assignment to B. The shared record is now version 9."],
+      ["Sync","The tablet offers its update only if the record is still at version 8. The check fails and the local draft stays intact."],
+      ["Resolve","Show the current assignment alongside the comment. If the comment still applies, attach it without replacing B."]
+    ],
+    hydra:[
+      ["Intake","Request A starts a rule. It creates tasks B and C."],
+      ["Trigger","The rule watches every new task. B and C both satisfy it, even though neither is an original request."],
+      ["Loop","B creates D and E. C creates F and G. Each task is unique. Each creation feeds the same trigger."],
+      ["Break","Mark B and C as follow-ups at creation. Only original requests may start the rule. A still gets both tasks."]
+    ],
+    edition:[
+      ["Start","At zero seconds the screen requests the news and the puzzle in parallel."],
+      ["News","At two seconds the news is ready. An independent news panel can show the edition with its date."],
+      ["Barrier","A shared loading screen still waits for the puzzle. Nothing in the news depends on that result."],
+      ["Puzzle","At seven seconds the puzzle appears. A separate failure state would also let the news survive a puzzle outage."]
+    ],
+    metric:[
+      ["Friday","One hundred tickets are marked closed. Freeze this group so the denominator stays the same."],
+      ["Monday","Eighteen customers return about those same issues. Count each original issue once."],
+      ["Check","At the end of the week, 82 of the original 100 have stayed closed. New issues belong to another group."],
+      ["Audit","Look at a sample of the 82. Some customers may have given up. A quiet inbox alone cannot establish resolution."]
+    ]
+  };
+  function traceHTML(c) {
+    const steps=traces[c.id];
+    return '<section class="cb-trace"><div class="cb-label">Trace one example · tap a step</div>'+
+      '<div class="cb-flow">'+steps.map(([name],i)=>'<button type="button" data-trace="'+i+'" aria-pressed="'+(i===0)+'"><small>0'+(i+1)+'</small>'+esc(name)+'</button>').join("")+
+      '</div><p aria-live="polite">'+esc(steps[0][1])+'</p></section>';
+  }
+
+  // Case progress has its own namespace. A case never impersonates a course quiz or a habit.
+  function caseDate(key, delta) {
+    return new Date(Date.parse(key+"T12:00:00Z")+delta*86400000).toISOString().slice(0,10);
+  }
+  function shortDate(key) {
+    return new Date(key+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+  }
+  function caseEntry(day,c) {
+    const r=day && day._cases && day._cases[c.id];
+    if (!r || !Number.isInteger(r.pick) || !c.choices[r.pick] || ![1,3,7,21].includes(r.gap)) return null;
+    return {pick:r.pick,gap:r.gap,note:typeof r.note==="string"?r.note.slice(0,420):""};
+  }
+  function casePlan() {
+    const now=opts.today(), days=allDays();
+    const keys=Object.keys(days).filter(k=>DAY_RE.test(k) && k!=="1970-01-01" && k<=now && days[k]?._cases && Number.isFinite(Date.parse(k+"T12:00:00Z"))).sort().reverse();
+    const list=cases.map((c,i)=>{
+      const past=keys.filter(k=>caseEntry(days[k],c));
+      const last=past[0], info=caseEntry(days[last],c);
+      const due=info ? caseDate(last,info.gap):"";
+      const previous=past.find(k=>k<now);
+      const before=previous && caseEntry(days[previous],c);
+      const gap=before ? (before.gap===1 ? 3 : before.gap===3 ? 7 : 21) : 3;
+      return {c,i,info,last,due,gap,past,ready:!!due && due<=now};
+    });
+    const pending=list.filter(x=>x.ready).sort((a,b)=>a.due.localeCompare(b.due));
+    const pick=pending[0] || list.find(x=>!x.info) || list.slice().sort((a,b)=>a.due.localeCompare(b.due))[0];
+    return {list,pick,now,finished:list.filter(x=>x.info).length,due:pending.length};
+  }
+  function caseLink(c) { return "#learn/cases/"+c.id; }
+  function caseNo(i) {return String(i+1).padStart(2,"0");}
+  function caseBadge(x) { return x.ready?"Recall due":x.info?"Review "+shortDate(x.due):"New case"; }
+  function caseTeaser(small) {
+    const plan=casePlan(),x=plan.pick,c=x.c;
+    if(plan.finished===cases.length && !plan.due)
+      return '<a class="cb-quick" href="#learn/cases"><span>Casebook</span><strong>All eight explored · next recall '+shortDate(x.due)+'</strong>'+ICON.next+'</a>';
+    if(small) return '<a class="cb-quick" href="'+caseLink(c)+'"><span>'+ (x.ready?"Recall":"Case "+caseNo(x.i))+'</span><strong>'+esc(c.title)+'</strong>'+ICON.next+'</a>';
+    return '<section class="cb-offer"><div><div class="cb-label">'+(x.ready?"Recall due":"Case "+caseNo(x.i))+' · '+esc(c.topic)+'</div>'+
+      '<h3>'+esc(c.title)+'</h3><p>'+esc(c.lead)+'</p><div class="cb-links"><a class="cb-ink" href="'+caseLink(c)+'">'+(x.ready?"Try from memory":"Make a decision")+' →</a>'+
+      '<a href="#learn/cases">Casebook · '+plan.finished+'/'+cases.length+'</a></div></div>'+
+      '<div class="cb-plate" aria-hidden="true">'+casePlate()+'</div></section>';
+  }
+  // An original line engraving of a pair of meshing wheels for the casebook cover.
+  function casePlate() {
+    function gear(x,y,r,n,turn) {
+      let d="";
+      for (let t=0;t<n;t++) for (const [u,scale] of [[0,.91],[.17,.91],[.25,1.07],[.61,1.07],[.69,.91]]) {
+        const a=2*Math.PI*(t+u)/n;
+        d+=(d?"L":"M")+(scale*r*Math.cos(a)).toFixed(1)+" "+(scale*r*Math.sin(a)).toFixed(1);
+      }
+      function circle(rad,attr=""){return '<circle r="'+rad+'" '+attr+'/>';}
+      let spokes="";
+      for (let k=0;k<6;k++) spokes+='<path transform="rotate('+k*60+')" d="M-3 -'+(.22*r)+'L-2 -'+(.76*r)+' M3 -'+(.22*r)+'L2 -'+(.76*r)+'"/>';
+      return '<g transform="translate('+x+' '+y+') rotate('+turn+')"><path d="'+d+'Z"/>'+circle(.82*r)+circle(.76*r)+circle(.21*r)+circle(.11*r)+circle(.95*r,'stroke-dasharray="1 3" opacity=".6"')+spokes+'</g>';
+    }
+    return '<svg viewBox="0 0 300 194" fill="none" stroke="currentColor" stroke-width="1.25"><g opacity=".55" stroke-width=".8"><path d="M13 97H287M102 8V184M224 18V175M11 13H27M19 5V21M275 181H291M283 173V189"/><circle cx="102" cy="97" r="87" stroke-dasharray="4 4"/><circle cx="224" cy="97" r="60" stroke-dasharray="3 3"/></g>'+gear(102,97,73,24,1)+gear(224,97,49,16,2)+'<path d="M27 68Q43 24 85 18L78 15M85 18l-5 6M239 149Q271 140 278 110l-6 5M278 110l3 7"/></svg>';
+  }
+  function caseIndex() {
+    const plan=casePlan(),days=allDays();
+    return crumb("#learn","Learn")+'<main class="ln-page cb-index"><header><div class="cb-label">Applied systems · '+plan.finished+' of '+cases.length+' explored</div><h2 class="page-title" data-focus tabindex="-1">The casebook</h2>'+
+      '<p class="ln-sub">Make a call, test it, then explain what caused the result. Your next recall date follows your own assessment.</p></header>'+
+      '<div class="cb-grid">'+plan.list.map(x=>{
+        const c=x.c;
+        const notes=x.past.filter(date=>caseEntry(days[date],c).note);
+        return '<article class="cb-card"><a href="'+caseLink(c)+'"><span class="cb-label">'+caseNo(x.i)+' · '+esc(c.topic)+'</span><h3>'+esc(c.title)+'</h3>'+
+          '<span class="cb-tag">'+caseBadge(x)+' →</span></a>'+
+          (notes.length?'<details><summary>'+plural(notes.length,"field note","field notes")+'</summary>'+notes.map(k=>'<p><b>'+esc(k)+'</b> '+esc(caseEntry(days[k],c).note)+'</p>').join("")+'</details>':"")+'</article>';
+      }).join("")+'</div></main>';
+  }
+  function caseHistory(day) {
+    const saved=cases.filter(c=>caseEntry(day,c));
+    return saved.length ? '<div class="ln-hist"><div class="ln-hist-label">Casebook</div><div class="hist-chips">'+saved.map(c=>'<a class="ln-hist-chip" href="'+caseLink(c)+'">'+esc(c.title)+'</a>').join("")+'</div></div>':"";
+  }
+  function runCase(root,key) {
+    const plan=casePlan(), x=plan.list.find(x=>x.c.id===key);
+    if(!x){root.innerHTML=notFoundHTML("That case");return;}
+    const c=x.c, lesson=lessonFromKey(c.course+"/"+c.lesson);
+    root.innerHTML=crumb("#learn/cases","Casebook")+'<article class="ln-page cb-run"><header><div class="cb-label">Case '+caseNo(x.i)+' · '+esc(c.topic)+'</div><h2 class="page-title" data-focus tabindex="-1">'+esc(c.title)+'</h2>'+
+      '<p class="cb-lead">'+esc(c.lead)+'</p></header><div class="cb-split">'+
+      '<section class="cb-question"><h3>'+esc(c.question)+'</h3><div class="cb-options">'+c.choices.map((a,i)=>'<button type="button" data-pick="'+i+'"><span>'+String.fromCharCode(65+i)+'</span>'+esc(a[0])+'</button>').join("")+'</div>'+
+      '<div class="cb-response" role="status"></div></section>'+
+      '<section class="cb-lab"><div class="cb-label">Working model · '+esc(c.measure)+'</div><div class="cb-bars">'+c.labels.map((label,i)=>'<div><div class="cb-row"><span>'+esc(label)+'</span><strong></strong></div><div class="cb-track"><i></i></div></div>').join("")+'</div>'+
+      '<label class="cb-row" for="case-dial">'+esc(c.dial)+' <output for="case-dial"></output></label>'+
+      '<input type="range" id="case-dial" min="'+c.min+'" max="'+c.max+'" value="'+c.start+'">'+
+      '<p>'+esc(c.rules)+'</p><button type="button" class="cb-reset">Reset model</button></section></div>'+
+      '<section class="cb-after" hidden>'+traceHTML(c)+'<h3>What happened</h3><p>'+esc(c.explain)+'</p>'+
+      '<div class="cb-teach"><div class="cb-label">Explain it back</div><h3>'+esc(c.prompt)+'</h3><p><strong>Now apply it. </strong>'+esc(c.transfer)+'</p>'+
+      '<label for="case-note">Your field note · optional</label><textarea id="case-note" maxlength="420" rows="3" placeholder="Say it aloud or write a few lines here."></textarea>'+
+      '<button type="button" class="cb-ink" data-reveal>Compare with the model answer →</button>'+
+      '<div class="cb-model" hidden><div class="cb-label">Model answer</div><p>'+esc(c.mechanism)+'</p><p>'+esc(c.answer)+'</p>'+
+      (x.info?.note?'<details><summary>Your last note · '+shortDate(x.last)+'</summary><p>'+esc(x.info.note)+'</p></details>':"")+
+      '<p class="cb-small">Save this attempt and your note to your signed-in casebook. One entry per case per day. Saving again replaces today’s entry.</p>'+
+      '<div class="cb-links"><button type="button" data-case-save="1">Revisit tomorrow</button><button type="button" class="cb-ink" data-case-save="'+x.gap+'">Got it · review in '+x.gap+' days</button></div></div>'+
+      '<div role="status" class="cb-saved"></div></div></section>'+
+      '<footer class="cb-links">'+(lesson?'<a href="'+lessonHref(lesson)+'">Read the lesson · '+esc(lesson.title)+' →</a>':"")+'<a href="#learn/cases">All cases</a></footer></article>';
+    const get=sel=>root.querySelector(sel), dial=get("#case-dial"), note=get("#case-note");
+    const bars=[...root.querySelectorAll(".cb-bars > div")];
+    function plot(){
+      const n=Number(dial.value);
+      get(".cb-lab output").textContent=n+" "+(n===1 ? c.unit.replace(/s$/,""):c.unit);
+      dial.setAttribute("aria-valuetext",get(".cb-lab output").textContent);
+      c.compute(n).forEach((v,i)=>{
+        bars[i].querySelector("strong").textContent=v;
+        bars[i].querySelector("i").style.width=(100*v/c.limit)+"%";
+      });
+    }
+    dial.oninput=plot;
+    get(".cb-reset").onclick=()=>{dial.value=c.start;plot();};
+    plot();
+    const traceButtons=root.querySelectorAll("[data-trace]");
+    traceButtons.forEach((button,i)=>button.onclick=()=>{
+      traceButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+      get(".cb-trace p").textContent=traces[c.id][i][1];
+    });
+    let pick=null;
+    const reveal=get("[data-reveal]"), saved=get(".cb-saved");
+    function bring(node) {
+      node.tabIndex=-1;node.focus({preventScroll:true});
+      node.scrollIntoView({block:"nearest",behavior:reduced()?"auto":"smooth"});
+    }
+    root.querySelectorAll("[data-pick]").forEach((b,i)=>b.onclick=()=>{
+      if(pick!==null) return;
+      pick=i;
+      root.querySelectorAll("[data-pick]").forEach((k,j)=>{
+        k.disabled=true;
+        if(j===c.right) k.classList.add("cb-right");
+        if(i===j) k.classList.add("cb-picked");
+        if(j===c.right) k.querySelector("span").textContent="✓";
+        else if(i===j) k.querySelector("span").textContent="×";
+      });
+      const result=get(".cb-response");
+      result.textContent=c.choices[i][1]+(i===c.right?"":" The better choice is "+String.fromCharCode(65+c.right)+".");
+      get(".cb-after").hidden=false;
+      if(plan.now===x.last)note.value=x.info.note;
+      bring(result);
+    });
+    reveal.onclick=()=>{
+      reveal.hidden=true;get(".cb-model").hidden=false;
+      bring(get(".cb-model"));
+    };
+    root.querySelectorAll("[data-case-save]").forEach(b=>b.onclick=()=>{
+      if(pick===null || note.readOnly || !root.contains(b))return;
+      if(window.Writer && !window.Writer.isWriter()){refusedNote(get(".cb-teach"));return;}
+      const t=todayRecord(), gap=Number(b.dataset.caseSave);
+      if(![1,3,7,21].includes(gap))return;
+      if(!t.day._cases || typeof t.day._cases!=="object" || Array.isArray(t.day._cases)) t.day._cases={};
+      const current=caseEntry(t.day,c);
+      if(current && (t.key!==x.last || current.note!==x.info?.note || current.pick!==x.info?.pick || current.gap!==x.info?.gap)){
+        saved.textContent="This case changed elsewhere. Copy your draft and reopen the case to compare.";return;
+      }
+      const record={pick,gap,note:note.value.trim().slice(0,420)};
+      t.day._cases[c.id]=record;
+      if(opts.persist(t.key)===false){
+        saved.textContent="Couldn’t save yet. Keep this open and try again when storage is available.";
+        if(t.day._cases?.[c.id]===record){x.last=t.key;x.info=record;}
+        return;
+      }
+      note.readOnly=true;
+      get(".cb-model .cb-links").hidden=true;
+      refreshOutside();
+      const updated=casePlan(), next=updated.finished===cases.length && !updated.due ? x : updated.pick;
+      saved.innerHTML="Saved · Review "+shortDate(caseDate(t.key,gap))+'<br><a href="'+(next.c===c?"#learn/cases":caseLink(next.c))+'">'+(next.c===c?"Open casebook":"Next · "+esc(next.c.title))+' →</a>';
+      bring(saved);
+    });
+  }
+  // Build the lesson search index lazily. Only authored course material is searched.
+  let courseIndex=null;
+  function bindSearch(root) {
+    const field=root.querySelector(".cb-search input"), results=root.querySelector(".cb-results");
+    if(!field)return;
+    field.oninput=()=>{
+      const words=norm(field.value).split(" ").filter(Boolean);
+      results.hidden=!words.length;
+      if(!words.length){results.replaceChildren();return;}
+      if(!courseIndex)courseIndex=courses.flatMap(c=>c.lessons.map(l=>({
+        l,c,title:norm(l.title),topic:norm(c.title+" "+l.unit.title+" "+l.hook),
+        body:norm(l.body.map(b=>[b.text,b.label,b.items?.flat().join(" ")].filter(Boolean).join(" ")).join(" ")+" "+l.takeaways.join(" "))
+      })));
+      const matches=courseIndex.map(({l,c,title,topic,body})=>({l,c,score:words.reduce((n,w)=>n<0 ? -1 : title.includes(w)?n+6:topic.includes(w)?n+3:body.includes(w)?n+1:-1,0)}))
+        .filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+      let count=0;
+      function paint(){
+        count+=8;
+        results.innerHTML='<div class="cb-label">'+(matches.length?plural(matches.length,"lesson","lessons"):"No lessons found. Try a shorter term.")+'</div>'+
+          matches.slice(0,count).map(({l,c})=>'<a href="'+lessonHref(l)+'"><span>'+fmt(l.title)+'</span><small>'+esc(c.title)+' · '+l.minutes+' min</small></a>').join("")+
+          (count<matches.length?'<button class="ln-btn" type="button">More results</button>':"");
+        const more=results.querySelector("button");
+        if(more)more.onclick=paint;
+      }
+      paint();
+    };
+  }
+
   function homeHTML() {
     var p = progress(), rec = recent();
     var done = Object.keys(p.lessons).length, streak = learningStreak(p);
     var acc = p.answered ? p.correct / p.answered : 0;
     var pool = reviewPool(p).length;
     var states = courses.map(function (c) { return { c: c, st: courseState(c, p, rec) }; });
-    var html = '<div class="ln-page"><header class="ln-head"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>' +
-      '<p class="ln-sub">Short courses that make you a little sharper every day.</p></header>';
-
-    html += '<section class="ln-stats" aria-label="Your learning">' +
-      '<div class="tile ln-stat"><div class="tile-label">Lessons</div><div class="ln-stat-num">' + done + '</div><div class="ln-stat-sub">' + (done === 1 ? "lesson finished" : "lessons finished") + '</div></div>' +
-      '<div class="tile ln-stat' + (streak ? " is-hot" : "") + '"><div class="tile-label">Streak</div><div class="ln-stat-num"><svg class="ln-flame" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"><path d="M12 22C7 22 3 18 5 12Q6 9 10 6L11 10Q14 6 12 2C22 10 22 22 12 22ZM12 22Q7 20 12 14Q17 20 12 22Z"/></svg>' + streak + '</div><div class="ln-stat-sub">' + (streak === 1 ? "day in a row" : "days in a row") + '</div></div>' +
-      '<div class="tile ln-stat"><div class="tile-label">Accuracy</div>' + ring(acc, p.answered ? Math.round(acc * 100) + '<small>%</small>' : "–", "sm") + '<div class="ln-stat-sub">' + (p.answered ? "of quiz answers" : "no quizzes yet") + '</div></div>' +
-      '</section>';
+    var html = '<div class="ln-page"><header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>'+
+      '<div class="cb-search"><input type="search" maxlength="80" placeholder="Search lessons…" aria-label="Search lessons"><div class="cb-results" hidden aria-live="polite"></div></div></header>'+
+      caseTeaser(false)+'<div class="cb-stats"><span>'+plural(done,"lesson","lessons")+' finished</span><span>'+streak+' day streak</span><span>'+(p.answered?Math.round(acc*100)+'% accuracy':'No quizzes yet')+'</span><button type="button" data-shelf>All courses ↓</button></div>';
 
     // Continue: the most recently touched unfinished course, else the first one not yet started.
     var open = states.filter(function (x) { return x.st.next; });
     var touched = open.filter(function (x) { return x.st.touched; }).sort(function (a, b) { return b.st.touched - a.st.touched; })[0];
-    var hero = touched || open[0];
+    var hero = touched || open.find(x=>x.c.id==="system-architecture") || open[0];
     html += '<section class="ln-top">';
     if (hero) {
       var l = hero.st.next;
@@ -709,8 +1101,6 @@
     });
     html += '</div>';
     if (!courses.length) html += '<div class="ln-empty glass"><p>No courses are available right now.</p></div>';
-    html += '<div class="ln-add glass">' + engraving() + '<div><strong>Want to learn something else?</strong>' +
-      '<p>Tell your agent what you’d like to learn, and a new course will show up here.</p></div></div>';
     return html + '</div>';
   }
   function courseHTML(c) {
@@ -773,6 +1163,8 @@
         return '<li>' + ICON.check + '<span>' + fmtLines(t) + '</span></li>';
       }).join("") + '</ul></section>';
     }
+    const worked=cases.find(x=>x.course===c.id && x.lesson===l.id);
+    if(worked) html+='<a class="cb-quick" href="'+caseLink(worked)+'"><span>Try the case</span><strong>'+esc(worked.title)+'</strong>'+ICON.next+'</a>';
     html += l.quiz.length
       ? '<section class="ln-cta"><div class="ln-cta-text"><strong>' + (e ? "Have another go?" : "Ready for the quiz?") + '</strong><span>' + plural(l.quiz.length, "question", "questions") + ', one at a time. Misses wait for you in Review.</span></div>' +
         '<button type="button" class="ln-btn primary lg" data-act="quiz">' + (e ? "Retake quiz" : "Start quiz") + '</button></section>'
@@ -1103,7 +1495,13 @@
     var subj = status === "ready" && route.length && byId[route[0]] ? byId[route[0]].color : "";
     if (subj) root.setAttribute("data-subj", subj); else root.removeAttribute("data-subj");
     if (status !== "ready") root.innerHTML = statusHTML();
-    else if (!route.length) root.innerHTML = homeHTML();
+    else if (!route.length) {
+      root.innerHTML=homeHTML();
+      bindSearch(root);
+      root.querySelector("[data-shelf]").onclick=()=>root.querySelector(".ln-section").scrollIntoView({block:"center"});
+    }
+    else if(route[0]==="cases" && route.length===1) root.innerHTML=caseIndex();
+    else if(route[0]==="cases" && route.length===2) runCase(root,route[1]);
     else if (route[0] === "review" && route.length === 1) { startReview(); after(fresh, false); return; }
     else {
       var cl = currentCourseLesson();
