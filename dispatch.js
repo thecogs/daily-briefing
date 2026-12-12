@@ -458,7 +458,7 @@
     const reset = button("Today","dp-week-reset",()=>selectDate(today(),true));
     function pageButton(step,label) {
       const b=button("","dp-week-step",()=>{
-        selectDate(model.shift(planned,step));
+        selectDate(model.shift(planned,step),false,true);
         if (b.disabled) dates.find(item=>item.dataset.date===planned).focus();
       });
       b.title=label; b.setAttribute("aria-label",label);
@@ -468,12 +468,13 @@
     const nextWeek = pageButton(7,"Next week");
     nav.append(reset,range,previousWeek,nextWeek);
     heading.append($("h2","dp-h","My day"),count,nav);
-    function selectDate(date, focus=false) {
+    function selectDate(date, focus=false, keepWeek=false) {
       if (editing) { notify("Save or cancel your edit first."); return; }
       updateDay();
       if (!model.dateOK(date)) return;
       planned=date < day ? day : date;
-      tab="today"; expanded=5; paintTasks();
+      if (!keepWeek || tab!=="week") tab="today";
+      expanded=5; paintTasks();
       if (focus) dates.find(item=>item.dataset.date===planned).focus();
     }
     // Keep these buttons mounted across changes to preserve keyboard focus.
@@ -488,7 +489,7 @@
       const delta={ArrowLeft:-1,ArrowRight:1,PageUp:-7,PageDown:7}[e.key];
       if (!delta && e.key!=="Home" && e.key!=="End") return;
       e.preventDefault();
-      selectDate(delta ? model.shift(e.target.dataset.date,delta) : dates[e.key==="Home"?0:6].dataset.date,true);
+      selectDate(delta ? model.shift(e.target.dataset.date,delta) : dates[e.key==="Home"?0:6].dataset.date,true,Math.abs(delta)===7);
     };
     function paintWeek(all) {
       // Both keys are Eastern calendar dates. Work in whole UTC days so the
@@ -659,7 +660,7 @@
       for (const [offset,name] of [[0,"Today"],[1,"Tomorrow"],[7,"In a week"]]) {
         shortcuts.append(button(name,"dp-link",()=>{
           date.value=model.shift(today(),offset);
-          date.focus();
+          save.focus();
         }));
       }
       f.append(field,schedule,shortcuts,save,button("Cancel","dp-link",()=>{ editing=null; paintTasks(); }),
@@ -744,7 +745,7 @@
       for (const [date,rows] of byDate) {
         const b=button("","dp-week-entry",()=>{
           selectDate(date,true);
-          if (!rows.length) input.focus();
+          if (!editing && planned===date && !dayRows(model.groups(agenda(),day)).length) input.focus();
         });
         const weekday=date===day ? "Today" : new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"});
         const name=$("span","dp-when",weekday);
@@ -752,14 +753,15 @@
         const titles=$("span","dp-scheduled");
         const top=rows[0];
         if (!top) b.dataset.empty="";
-        const label=top ? (top.star?"★ ":"")+top.title : "No tasks";
+        const priority=date===day && top?.star;
+        const label=top ? (priority?"★ ":"")+top.title : "No tasks";
         titles.append($("span","",label));
         const track=$("span","dp-load"),bar=$("span");
         bar.style.width=100*rows.length/peak+"%";track.append(bar);
         track.setAttribute("aria-hidden","true");titles.append(track);
         b.dataset.date=date;
         if (date===planned) b.setAttribute("aria-current","true");
-        b.setAttribute("aria-label",format(date,true)+", "+rows.length+" open"+(top ? ". "+(top.star?"Priority, ":"")+top.title:"")+". Open day");
+        b.setAttribute("aria-label",format(date,true)+", "+rows.length+" open"+(top ? ". "+(priority?"Priority, ":"")+top.title:"")+". Open day");
         b.append(name,titles,$("b","",String(rows.length)));
         plan.append(b);
       }

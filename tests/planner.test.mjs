@@ -166,7 +166,10 @@ test('Week counts carried tasks just once and selecting a date preserves a draft
   assert.match(days[0]['aria-label'],/1 open. Carried task/);
   assert.match(days[1]['aria-label'],/1 open. French/);
   assert.match(days[6]['aria-label'],/0 open/);
-  days[1].onclick();
+  p.find('dp-week-step')[1].onclick();
+  assert.equal(p.find('dp-week-entry')[0].dataset.date,'2027-01-08');
+  p.find('dp-week-step')[0].onclick();
+  p.find('dp-week-entry')[1].onclick();
   assert.equal(p.find('dp-title')[0].textContent,'French');
   assert.equal(p.input.value,'Keep this draft');
   assert.equal(p.records().length,2);
