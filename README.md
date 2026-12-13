@@ -43,9 +43,9 @@ In **My day → Week**, compare open task counts across the seven visible dates.
 
 **Study session** in Learn builds a 5, 10, 15 or 30 minute reading list from unfinished lessons. Mix subjects or stay in one course. The queue lasts for this tab and lesson results sync normally.
 
-**French listening** on Story lets you hide the transcript, listen at three speeds and reveal one paragraph at a time. The browser is asked for France French. Installed voices vary.
+**French listening** on Story lets you hide the transcript, listen at three speeds and reveal one paragraph at a time. Story, Words, the course and the conversation prefer a Canadian French voice (`fr-CA`), then a France French voice (`fr-FR`). The available voices and their pronunciation depend on the device. Full lesson narration uses only installed voices.
 
-**French** opens with a three-turn conversation. Listen, choose a reply, then continue through seven cities. Scores and stamps are for this session. The game leaves your daily habit untouched. Story, Words and Course keep the existing practice tools.
+**French** opens with a three-turn conversation. Listen, choose a reply and travel through seven stops in Québec, from Montréal to the Cantons-de-l’Est. Scores and stamps are for this session. The game leaves your daily habit untouched. Story, Words and Course keep the existing practice tools.
 
 **Now** limits the checklist to the current part of the day plus Anytime. It follows the device clock, switching at noon and 6 PM. Tap it again to show everything. The stretch guide uses each move’s repetition count and waits for you to advance. You can close it and resume in the same tab.
 
@@ -86,6 +86,12 @@ Two kinds of course:
 - **Human-text-only courses** (poetry and literature, Scripture): every reading is quoted word for word from a named author in a public-domain edition, checked by script against the fetched source. Only the titles and quiz questions are written for the project. Scripture is always the Douay-Rheims Bible (Challoner revision).
 
 The daily verses are built the same way: `data/verse-refs.txt` is a curated list of references, and `tools/build-verses.mjs` copies the text for each out of the Douay-Rheims in `data/bible/` (built from Project Gutenberg ebook 1581) into `data/verses.json`.
+
+### Québec French
+
+The first four units keep their existing lesson and vocabulary IDs. Québec usage notes accompany the grammar. The fifth unit, **Hearing Québec**, covers pronunciation, informal questions, borrowed words, sacres and register. The 40-story listening library includes ten new Canadian stories with glossary, quizzes and source links. Search by title to listen again. Only the daily pick offers the habit quiz.
+
+The language references include the OQLF on [affrication](https://vitrinelinguistique.oqlf.gouv.qc.ca/24467/la-prononciation/phenomenes-phonetiques/laffrication), [tu and vous](https://vitrinelinguistique.oqlf.gouv.qc.ca/25140/la-redaction-et-la-communication/protocole-et-activites-publiques/contextes-demploi-du-vouvoiement-et-du-tutoiement), [borrowings](https://vitrinelinguistique.oqlf.gouv.qc.ca/25443/les-emprunts-a-langlais/questions-frequentes-sur-lemprunt-linguistique) and [chocolatine](https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/25399166/chocolatine). The Université de Sherbrooke explains [the question particle -tu](https://fdlq.recherche.usherbrooke.ca/zonedecouverte/tu-maimes-tu-explications-particule-interrogative-tu.html). See also Usito on [char](https://usito.usherbrooke.ca/d%C3%A9finitions/char), [sacres](https://usito.usherbrooke.ca/articles/th%C3%A9matiques/vincent_1) and [joual](https://usito.usherbrooke.ca/articles/th%C3%A9matiques/laur_1), and the [Théâtre du Rideau Vert production archive](https://rideauvert.qc.ca/piece/les-belles-soeurs-0/).
 
 ### Markets
 

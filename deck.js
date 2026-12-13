@@ -737,17 +737,18 @@
     var card = byId[key.slice(2)];
     if (!card) return;
     var text = key.charAt(0) === "c" && card.ctx ? card.ctx.text.replace(/^… | …$/g, "") : spoken(card.fr);
-    if (window.Learn && typeof window.Learn.say === "function") { window.Learn.say(text, "fr-FR", btn); return; }
+    if (window.Learn && typeof window.Learn.say === "function") { window.Learn.say(text, "fr-CA", btn); return; }
     var ss = window.speechSynthesis, was = fbSpeaking;
     if (!ss) return;
     stopSpeech();
     if (was === btn) return;
     try {
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = "fr-FR";
+      u.lang = "fr-CA";
       u.rate = 0.92;
-      var v = (ss.getVoices() || []).filter(function (x) { return /^fr/i.test(String(x.lang)); })[0];
-      if (v) u.voice = v;
+      const voices = ss.getVoices() || [];
+      const v = voices.find(x=>/^fr[-_]CA$/i.test(x.lang)) || voices.find(x=>/^fr[-_]FR$/i.test(x.lang));
+      if (v) { u.voice = v; u.lang = v.lang; }
       fbSpeaking = btn;
       btn.classList.add("is-speaking");
       btn.setAttribute("aria-pressed", "true");

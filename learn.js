@@ -460,8 +460,12 @@
     try {
       var voices = window.speechSynthesis.getVoices() || [], low = lang.toLowerCase(), base = low.split("-")[0];
       if (localOnly) voices = voices.filter(v => v.localService === true);
-      return voices.filter(function (v) { return String(v.lang).toLowerCase().replace("_", "-") === low; })[0] ||
-        voices.filter(function (v) { return String(v.lang).toLowerCase().split(/[-_]/)[0] === base; })[0] || null;
+      const locale=v=>String(v.lang).toLowerCase().replace("_","-");
+      for (const tag of base==="fr" ? ["fr-ca","fr-fr"] : [low]) {
+        const exact=voices.filter(v=>locale(v)===tag);
+        if (exact.length) return exact.find(v=>v.localService) || exact[0];
+      }
+      return voices.find(v=>locale(v).split("-")[0]===base) || null;
     } catch (e) { return null; }
   }
   function setSpeaking(btn, on) {
@@ -499,7 +503,7 @@
       setSpeaking(btn, true);
       parts.forEach(function (t, k) {
         var u = new SpeechSynthesisUtterance(t);
-        u.lang = lang;
+        u.lang = v ? v.lang : /^fr(?:-|$)/i.test(lang) ? "fr-CA" : lang;
         u.rate = [0.75, 0.92, 1].includes(speed) ? speed : 0.92;
         if (v) u.voice = v;
         u.onstart = function () { if (speaking === token && onPart) onPart(k); };
@@ -1947,6 +1951,7 @@
     },
     // Learn.say(text | [parts], lang, btn, onPart?)   toggle reading aloud from that button
     say: sayText,
+    voiceFor,
     stopSpeech: stopSpeech,
     // Learn.quiz(host, questions, { onDone(score, total, missed) })   run a quiz in the course
     // question format inside host with the lesson quiz runner; false if no question is usable

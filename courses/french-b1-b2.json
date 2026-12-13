@@ -4,7 +4,7 @@
   "emoji": "🥐",
   "color": "navy",
   "tagline": "Tame the subjunctive, tell a great story and sound truly natural in French.",
-  "description": "Four units that take a solid B1 to a confident B2: the subjunctive without fear, storytelling with every past tense, arguing with nuance and hypotheses, and the pronouns, register and idioms of real speech. Every lesson teaches through short original French passages you can listen to, with English explanations and a quiz.",
+  "description": "Five units that take a solid B1 to a confident B2: the subjunctive without fear, storytelling with every past tense, arguing with nuance and hypotheses, the pronouns, register and idioms of real speech, and a closing unit on hearing Québec French. Every lesson teaches through short original French passages you can listen to, with English explanations and a quiz.",
   "level": "Intermediate",
   "units": [
     {
@@ -526,6 +526,11 @@
             {
               "type": "p",
               "text": "Every shared flat in France eventually produces one: a note stuck to the fridge, polite on the surface and seething underneath. It happens to be the perfect habitat for the subjunctive, because a note like this is nothing but wishes, demands, doubts and grudging concessions. Read it, listen to it, then we'll take it apart."
+            },
+            {
+              "type": "callout",
+              "label": "In Québec",
+              "text": "The same note could just as easily hang in a Montréal flat. There, flats are listed by room count: a *4 ½* (*quatre et demie*) has a kitchen, a living room and two bedrooms, and the half is always the bathroom. Flatmates are *colocataires* on both sides of the Atlantic, and the subjunctive in Mathis's note is the same too."
             },
             {
               "type": "say",
@@ -1875,6 +1880,11 @@
               "translation": "Few debates divide France as cheerfully as this one. In most of the country, people ask for a pain au chocolat; in the south-west they demand a chocolatine, and woe betide anyone who uses the wrong word at the bakery.\n\nAdmittedly, the question may seem trivial: it is, after all, the same pastry. Yet the debate deserves a closer look, if only for what it reveals. On the one hand, it shows how closely words are tied to a region's identity. On the other, it reminds us that French is not a frozen language: it lives, it varies, and it is open to debate.\n\nSupporters of pain au chocolat point out that their term is the most widespread in France. Chocolatine's champions reply that a word doesn't need a majority to be legitimate, and that Quebec says chocolatine too. As for where the two words come from, everyone has a theory, and none is universally accepted.\n\nIf we wanted to settle it, we could hold a referendum. But even supposing one side won, the other would no doubt carry on saying what it has always said. Although the question looks unsolvable, it has at least one merit: it reminds us that a language belongs to those who speak it.\n\nWhatever the case, everyone agrees on what matters: warm, it's even better."
             },
             {
+              "type": "callout",
+              "label": "In Québec",
+              "text": "The column's aside about Québec holds up. The Office québécois de la langue française (OQLF) calls *chocolatine* the most common term in Québec and accepts *pain au chocolat* as well. Usito, the Université de Sherbrooke's dictionary of Québec French, marks *chocolatine* as Québec and Canadian usage. Order a *chocolatine* in Montréal and nobody will blink."
+            },
+            {
               "type": "h",
               "text": "The skeleton of the argument"
             },
@@ -2554,6 +2564,11 @@
               ]
             },
             {
+              "type": "callout",
+              "label": "In Québec",
+              "text": "These familiar words are the ones you'll hear in France. Familiar Québec French has its own set: *char* for the car (Usito flags it as a criticized anglicism), *chum* for a friend or a boyfriend, *blonde* for a girlfriend, *jaser* for to chat and *plate* for boring. Unit 5 shows how to recognise them."
+            },
+            {
               "type": "p",
               "text": "None of these is wrong; each belongs to a register, the way *mate* and *colleague* both exist in English. *Bagnole* in a job interview sounds odd; *Veuillez agréer, Madame, l'expression de mes salutations distinguées* in a text to a friend sounds odder."
             },
@@ -2795,6 +2810,11 @@
             },
             {
               "type": "callout",
+              "label": "In Québec",
+              "text": "Verlan belongs to France. Québec slang draws on other sources: old French words that France has dropped, borrowings from English and the *sacres* covered in Unit 5. And if Julien lived in Montréal, noon would be lunchtime, *l'heure du dîner*: in Québec the meals are *déjeuner*, *dîner* and *souper*: breakfast, lunch and supper."
+            },
+            {
+              "type": "callout",
               "label": "Common mistake",
               "text": "Idioms are frozen. *Il pleut des cordes* is idiomatic; swap *cordes* for *ficelles* and the spell breaks. Never translate an English idiom word for word either: *it's raining cats and dogs* is *il pleut des cordes*, and *to throw in the towel* is *jeter l'éponge*, a sponge rather than a towel."
             },
@@ -2882,6 +2902,748 @@
                 "nues"
               ],
               "explain": "*Tomber des nues*, literally to fall from the clouds, means to be flabbergasted. *Nues* is an old word for clouds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Hearing Québec",
+      "summary": "Hear Québec vowel and consonant sounds, follow questions with -tu and notice how people change their French as the situation changes.",
+      "lessons": [
+        {
+          "id": "u5-l1",
+          "title": "The sound of Québec",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "Listen for the little hiss in *tu* and *lundi*, then work out when to show up for *dîner*.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A friend in Montréal asks *T'as-tu vu ça ?* You recognise *vu ça*, but there was a little hiss in the middle. Did you miss a word? Play the question again. Listen for the sound of *tu*. A speaker can produce a quick *s* sound between the *t* and the vowel, even in careful speech."
+            },
+            {
+              "type": "say",
+              "lang": "fr-CA",
+              "text": "T'as-tu vu ça ? Tu viens lundi ? On ira dîner, si tu veux.",
+              "translation": "Did you see that? Are you coming on Monday? We can go for lunch if you like."
+            },
+            {
+              "type": "h",
+              "text": "Hearing ts and dz"
+            },
+            {
+              "type": "p",
+              "text": "Say *tulipe* slowly. In Québec French, the tongue often releases the *t* through a short hiss, giving something like *tsulipe*. A similar thing happens to the *d* in *lundi*, giving *lundzi*. Linguists call this **affrication**. Listen for [ts] and [dz] before the vowel sounds of French *i* and *u*, and before the glides in *diable* and *induire*. The Office québécois de la langue française (OQLF) describes it as normal inside a word. It can vary across word boundaries. In *peut-il*, the inverted pronoun behaves as part of the same word. Compare the plain stops in *patate* and *demain*."
+            },
+            {
+              "type": "h",
+              "text": "Shortcuts of fast speech"
+            },
+            {
+              "type": "p",
+              "text": "As elsewhere in the French-speaking world, informal speech often drops *ne* and squeezes *tu as* into *t'as*. In Québec, listen for *chus* where you'd expect *je suis*, and *asteure* (from *à cette heure*) for *now*. The spoken form of *puis*, *pis*, often links two thoughts in a story."
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-CA",
+              "items": [
+                [
+                  "Chus fatigué, pis j'ai faim.",
+                  "I'm tired, and I'm hungry."
+                ],
+                [
+                  "Asteure, on part.",
+                  "Now we're leaving."
+                ],
+                [
+                  "Il pleut pas pantoute.",
+                  "It's not raining at all."
+                ],
+                [
+                  "On l'a vu sortir tantôt.",
+                  "We saw him go out a little while ago."
+                ]
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Familiar words, different meanings"
+            },
+            {
+              "type": "terms",
+              "lang": "fr-CA",
+              "items": [
+                [
+                  "allô",
+                  "hi, in person (familiar), as well as hello on the phone"
+                ],
+                [
+                  "pantoute",
+                  "not at all (familiar), from *pas en tout*"
+                ],
+                [
+                  "tantôt",
+                  "earlier today, or later today"
+                ],
+                [
+                  "le déjeuner, le dîner, le souper",
+                  "breakfast, lunch, supper"
+                ],
+                [
+                  "la fin de semaine",
+                  "the weekend"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The invitation in the recording is a good reason to know the local meal names. In Québec, breakfast, lunch and supper are *déjeuner, dîner, souper*. In much of France, *déjeuner* is lunch and *dîner* is the evening meal. The OQLF notes that *petit-déjeuner* turns up in Québec mainly in formal language and material for tourists. Ask *À quelle heure ?* before you make plans."
+            },
+            {
+              "type": "p",
+              "text": "*Bonjour* works in both directions. In Québec you can hear it as someone *leaves* a shop, meaning goodbye. The OQLF traces that use back at least to the seventeenth century. On a formal phone call it recommends *au revoir*."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "The Listen button uses a synthetic voice. A voice from France may pronounce *tu* quite differently. Try listening for the sound in a Québec interview, first in *tu*, then in *lundi* or *petit*."
+            }
+          ],
+          "takeaways": [
+            "Québec speakers often pronounce *t* and *d* as [ts] and [dz] before the vowel sounds in *tu* and *lundi*.",
+            "Fast Québec speech has its own contractions, such as *chus* for *je suis* and *asteure* for *now*.",
+            "In Québec the meals are *déjeuner*, *dîner* and *souper*, and *bonjour* can also mean goodbye."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A friend in Montréal invites you *à dîner* on Saturday. When should you turn up?",
+              "options": [
+                "Around seven in the evening",
+                "Around noon",
+                "Late at night, after a show",
+                "First thing in the morning"
+              ],
+              "answer": 1,
+              "explain": "In Québec, *dîner* is the midday meal. *Souper* is the evening meal and *déjeuner* is breakfast."
+            },
+            {
+              "type": "mcq",
+              "q": "In which word would a Québec speaker pronounce the *t* as [ts]?",
+              "options": [
+                "*patate*",
+                "*poteau*",
+                "*petit*",
+                "*tomate*"
+              ],
+              "answer": 2,
+              "explain": "In *petit* the *t* comes before *i*, so it affricates. Before *a*, *o* and the *e* of *demain*, *t* and *d* stay plain."
+            },
+            {
+              "type": "fill",
+              "q": "*Il pleut pas ___*: it's not raining at all.",
+              "answers": [
+                "pantoute"
+              ],
+              "explain": "*Pantoute* is a familiar Québec word for *not at all*, usually reinforcing a negation. It comes from *pas en tout*."
+            },
+            {
+              "type": "mcq",
+              "q": "At 3 p.m., a shop assistant in Québec City says *Bonjour !* as you walk out. What do they mean?",
+              "options": [
+                "Good evening.",
+                "They didn't see you come in.",
+                "Welcome back.",
+                "Goodbye."
+              ],
+              "answer": 3,
+              "explain": "In Québec, *bonjour* is commonly used during the day when leaving someone. The OQLF says this is not incorrect and has a long history."
+            }
+          ]
+        },
+        {
+          "id": "u5-l2",
+          "title": "Tu viens-tu ?",
+          "kind": "bite",
+          "minutes": 6,
+          "hook": "Two *tu*s in one question, and only one of them means you.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Two syllables in Richard Desjardins's song title *Tu m'aimes-tu ?* sound exactly alike. Cover the second *tu* and you have a statement, *Tu m'aimes*. Put it back and the words ask whether you love me. Only the first *tu* refers to a person."
+            },
+            {
+              "type": "h",
+              "text": "How it works"
+            },
+            {
+              "type": "p",
+              "text": "In familiar Québec speech, put *-tu* just after the conjugated verb to ask a yes-or-no question. Try changing the subject. Can you still hear the same little word after the verb?"
+            },
+            {
+              "type": "pairs",
+              "lang": "fr-CA",
+              "items": [
+                [
+                  "Tu viens-tu ce soir ?",
+                  "Are you coming tonight?"
+                ],
+                [
+                  "C'est-tu important pour toi ?",
+                  "Is it important to you?"
+                ],
+                [
+                  "Ils ont-tu aimé ça ?",
+                  "Did they like it?"
+                ],
+                [
+                  "Je peux-tu t'emprunter un sac ?",
+                  "Can I borrow a bag from you?"
+                ],
+                [
+                  "Ça se peut-tu ?",
+                  "Is that possible?"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "In a compound tense, listen just after the auxiliary in *Ils ont-tu aimé ça ?* The same pattern works with *c'est*. In *C'est-tu loin ?* (Is it far?) nobody is addressing the distance as *you*."
+            },
+            {
+              "type": "h",
+              "text": "Three ways to check your reading"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Does the question ask for information such as a name or place? Use *Comment tu t'appelles ?* or *Tu habites où ?* without the particle.",
+                "Does it begin with *est-ce que*? The question already has a marker. Leave off *-tu*.",
+                "Are you reporting the question? In *Je me demande s'il cuisine bien*, the word *si* introduces the indirect question."
+              ]
+            },
+            {
+              "type": "h",
+              "text": "An old particle with a new spelling"
+            },
+            {
+              "type": "p",
+              "text": "The particle began life in France as *-ti*. It grew out of inverted questions such as *fait-il ?*: the *l* fell silent, and the liaison *t* plus *i* came to be heard as a question marker that could follow any verb. *-Ti* appeared in seventeenth-century France and crossed the Atlantic with the first settlers. In France, grammarians judged it too *populaire*, and *est-ce que* replaced it. In Québec it turned into *-tu* around 1900, probably by association with the pronoun, and it has spread further in recent decades. A short article by the Université de Sherbrooke's research group on Québec French traces this history."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "The particle fits casual speech. When you choose *vous* to sound formal, use a matching question form, such as *Est-ce que vous venez ?* In an email to a client you might write *Venez-vous à la réunion ?* Among friends a rising *Tu viens ?* also does the job."
+            }
+          ],
+          "takeaways": [
+            "Listen for *-tu* after the verb in yes-or-no questions like *Tu viens-tu ?*",
+            "Use *-tu* in a direct yes-or-no question without another question marker such as *est-ce que*.",
+            "It descends from the older *-ti*, which France dropped and Québec kept and changed."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which sentence is possible in Québec speech?",
+              "options": [
+                "*Où tu vas-tu ?*",
+                "*Est-ce que tu viens-tu ?*",
+                "*Il fait-tu froid dehors ?*",
+                "*Quel est-tu ton nom ?*"
+              ],
+              "answer": 2,
+              "explain": "*-Tu* only makes yes-or-no questions, so it can't join *où* or *quel*, and it never combines with *est-ce que*. *Il fait-tu froid dehors ?* asks whether it's cold out."
+            },
+            {
+              "type": "mcq",
+              "q": "In *Tu m'aimes-tu ?*, what does the second *tu* do?",
+              "options": [
+                "It repeats the subject for emphasis.",
+                "It marks a yes-or-no question.",
+                "It's the object of the verb.",
+                "It makes the question more polite."
+              ],
+              "answer": 1,
+              "explain": "The second *tu* is the question particle, not the pronoun. It turns *Tu m'aimes* (you love me) into *Do you love me?*"
+            },
+            {
+              "type": "mcq",
+              "q": "Where does *-tu* go in the passé composé?",
+              "options": [
+                "After the auxiliary: *Ils ont-tu aimé ça ?*",
+                "After the past participle: *Ils ont aimé-tu ça ?*",
+                "Before the auxiliary: *Ils tu ont aimé ça ?*",
+                "At the very end: *Ils ont aimé ça-tu ?*"
+              ],
+              "answer": 0,
+              "explain": "The particle follows the conjugated verb, and in a compound tense that's the auxiliary: *ont-tu*."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did the older particle *-ti* lose ground in France?",
+              "options": [
+                "A spelling reform abolished it.",
+                "It merged with the pronoun *tu*.",
+                "Grammarians judged it too *populaire*, and *est-ce que* took over.",
+                "It never existed in France."
+              ],
+              "answer": 2,
+              "explain": "The particle is attested in France from the seventeenth century. Grammarians associated it with popular speech, and *est-ce que* gained ground. In Québec a variant, *-tu*, spread."
+            }
+          ]
+        },
+        {
+          "id": "u5-l3",
+          "title": "Char, chum and fin de semaine",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "Why might the same person write *courriel* at work and ask a friend for a lift in their *char*?",
+          "body": [
+            {
+              "type": "p",
+              "text": "A text comes in from Montréal. *Mon chum a pris le char pour aller magasiner.* If you know the words *petit ami*, *voiture* and *shopping*, you can already translate most of it. The surprise is where English shows up. The word for shopping is built on *magasin*, while the word for the person who took the car came straight from English. And you still can't be quite sure who took it."
+            },
+            {
+              "type": "h",
+              "text": "Words you can use in a report"
+            },
+            {
+              "type": "p",
+              "text": "*Fin de semaine* took hold in Québec in the 1920s, while *week-end* was spreading in Europe. The OQLF prefers *fin de semaine*, though you'll also hear *week-end* in Québec. *Magasiner* and *magasinage* are the local verb and noun for shopping. In a work email you can ask *As-tu reçu mon courriel ?* You might hear the same person say *email* over lunch."
+            },
+            {
+              "type": "p",
+              "text": "How does the OQLF assess a borrowing? Its 2017 policy considers how long a term has been around, how it fits into French and how widely people have adopted it. Language advice can change as a word settles into everyday use. For instance, you can now find *bar à salades* among the terms it accepts."
+            },
+            {
+              "type": "terms",
+              "lang": "fr-CA",
+              "items": [
+                [
+                  "la fin de semaine",
+                  "the weekend"
+                ],
+                [
+                  "magasiner",
+                  "to go shopping"
+                ],
+                [
+                  "le courriel",
+                  "email"
+                ],
+                [
+                  "le dépanneur",
+                  "a corner shop that stays open late"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If the message had said *au dépanneur*, you'd know the destination. A *dépanneur* in Québec is the little shop where you can pick up a carton of milk late in the evening. Someone who fixes a breakdown can also be a *dépanneur*."
+            },
+            {
+              "type": "h",
+              "text": "The car and its driver"
+            },
+            {
+              "type": "p",
+              "text": "Look up *char* and *chum* in Usito, a dictionary produced at the Université de Sherbrooke. In addition to a definition, you'll find information about usage. The label *familier* tells you about the setting. The label *anglicisme critiqué* tells you that the English influence has drawn objections."
+            },
+            {
+              "type": "terms",
+              "lang": "fr-CA",
+              "items": [
+                [
+                  "le char",
+                  "the car (familiar, *voiture* or *auto* in formal writing)"
+                ],
+                [
+                  "un chum",
+                  "a friend, or a boyfriend or partner (familiar)"
+                ],
+                [
+                  "une blonde",
+                  "a girlfriend or partner (familiar)"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The history of each word matters. *Char* is an old French word for a cart, from Latin *carrus*. Usito traces its car sense to English *car*. *Chum* comes from English and has been recorded in Québec since 1907. *Blonde* has a different history. Usito connects the girlfriend sense with an older French meaning, a young woman being courted."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "*Mon chum* could mean my friend or my boyfriend. You'd need more context to pick one. When the distinction matters, *ami* and *conjoint* can make a relationship clearer."
+            }
+          ],
+          "takeaways": [
+            "Standard Québec French prefers French terms such as *fin de semaine*, *magasiner* and *courriel*.",
+            "Familiar Québec speech keeps English-derived words like *char* and *chum*, which dictionaries flag as informal.",
+            "Context helps distinguish the friend and partner senses of *mon chum*."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A Québec newspaper story about weekend shopping is most likely to say:",
+              "options": [
+                "*faire du shopping le week-end*",
+                "*magasiner la fin de semaine*",
+                "*shopper le weekend*",
+                "*faire les boutiques le week-end*"
+              ],
+              "answer": 1,
+              "explain": "The OQLF prefers *fin de semaine* and *magasiner* for Québec, and says *faire du shopping* doesn't fit Québec's sociolinguistic norm."
+            },
+            {
+              "type": "fill",
+              "q": "The familiar Québec word for *la voiture*: le ___",
+              "answers": [
+                "char"
+              ],
+              "explain": "*Char* is everyday Québec speech for a car. Usito flags this sense as a criticized anglicism, so write *voiture* or *auto*."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does Usito flag *char* meaning car?",
+              "options": [
+                "It's a swear word.",
+                "It comes from verlan.",
+                "Its car sense comes from English *car*.",
+                "It's an old spelling of *chariot*."
+              ],
+              "answer": 2,
+              "explain": "The word itself is old French, from Latin *carrus*, but Usito traces the car sense to English *car* and lists it as a criticized anglicism."
+            },
+            {
+              "type": "mcq",
+              "q": "A colleague mentions that *mon chum* is cooking tonight. Without more context, *mon chum* could be:",
+              "options": [
+                "their friend or their partner",
+                "only their boss",
+                "only their son",
+                "a restaurant"
+              ],
+              "answer": 0,
+              "explain": "Usito gives *chum* both senses, friend and boyfriend or partner. Only context tells you which is meant."
+            }
+          ]
+        },
+        {
+          "id": "u5-l4",
+          "title": "Recognising sacres",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "How can a word for a chalice turn into a verb in a Montréal film?",
+          "body": [
+            {
+              "type": "p",
+              "text": "In a Québec film, someone shuts a car door on a coat sleeve. You hear what sounds like the name of an object in a church. A subtitle might give you an English swear word and leave you wondering how the two are connected. Québec French draws on Catholic vocabulary for a family of swear words known as *sacres*."
+            },
+            {
+              "type": "h",
+              "text": "Where they come from"
+            },
+            {
+              "type": "list",
+              "items": [
+                "*tabarnak* comes from *tabernacle*, where consecrated hosts are kept.",
+                "*câlisse* comes from *calice*, a chalice.",
+                "*ostie* comes from *hostie*, a communion host.",
+                "*ciboire* is also the name of a vessel for the hosts.",
+                "*crisse* comes from *Christ*."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "In her account for Usito, linguist Diane Vincent dates the distinctive Québec use of this vocabulary to around the middle of the nineteenth century. A listener has to do more than recognise the root. Consider the difference between a tour guide naming a chalice and a character swearing as a door slams. Setting, stress and even where a word sits in the sentence help you hear what it means."
+            },
+            {
+              "type": "h",
+              "text": "How they work in a sentence"
+            },
+            {
+              "type": "p",
+              "text": "A word on its own can express surprise or anger. After *en*, a sacre can tell you how strongly the speaker feels. *Il fait froid en tabarnak* means it's extremely cold, with considerably more force than *très froid*. Before a noun, a form like *osti de* adds emphasis. Listen to the rest of the sentence to work out the speaker's attitude. There are even verbs. *Je m'en câlisse* is a coarse way of saying I don't give a damn."
+            },
+            {
+              "type": "p",
+              "text": "A second layer of vocabulary comes from changing a sound or two. *Tabarouette*, *tabarnouche*, *batinse* and *cibole* are milder substitutes. Compare the distance in English between *damn* and *darn*. The change in sound can make the outburst seem almost playful."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "Recognise sacres, but keep them out of your own French. How strong a sacre sounds depends on the word, the setting and who is speaking, and a learner can easily misjudge it. The softened forms are milder, but even those are best left until you've heard the people around you use them."
+            }
+          ],
+          "takeaways": [
+            "Many Québec *sacres* draw on the vocabulary of Catholic worship.",
+            "A sacre can be an exclamation, an intensifier or even a verb.",
+            "Recognise the softened forms *tabarouette* and *cibole* and listen for the setting before judging their force."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "*Tabarnak* comes from:",
+              "options": [
+                "the chalice used at Mass",
+                "a saint's name",
+                "an English oath",
+                "the altar box that holds the consecrated hosts"
+              ],
+              "answer": 3,
+              "explain": "*Tabarnak* comes from *tabernacle*, the box where the hosts are kept. The chalice gave *câlisse*."
+            },
+            {
+              "type": "mcq",
+              "q": "In *Il fait froid en tabarnak*, the sacre works as:",
+              "options": [
+                "an insult aimed at someone",
+                "an intensifier: really, extremely",
+                "a verb",
+                "a greeting"
+              ],
+              "answer": 1,
+              "explain": "*En* plus a sacre intensifies what comes before: it's extremely cold. *En maudit* works the same way."
+            },
+            {
+              "type": "mcq",
+              "q": "Which of these is a softened form?",
+              "options": [
+                "*câlisse*",
+                "*ostie*",
+                "*tabarouette*",
+                "*crisse*"
+              ],
+              "answer": 2,
+              "explain": "*Tabarouette* is a softened form of *tabarnak*, much like *darn* in English. The others are full-strength sacres."
+            },
+            {
+              "type": "mcq",
+              "q": "What's a sensible policy on sacres for a learner?",
+              "options": [
+                "Use them often to sound local.",
+                "Recognise them, but leave them out of your own speech.",
+                "Avoid anyone who uses them.",
+                "Use only *ostie*, since it's the mildest."
+              ],
+              "answer": 1,
+              "explain": "How strong a sacre sounds depends on the word, the setting and the speaker, and that's easy to misjudge. Understanding them is what matters."
+            }
+          ]
+        },
+        {
+          "id": "u5-l5",
+          "title": "From vous to joual",
+          "kind": "deep",
+          "minutes": 20,
+          "hook": "A bus breaks down in Montréal. How would you break the news to a client, a colleague and a friend?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Léa's bus breaks down on her way to work in Montréal. She writes to a client she's due to meet and texts a colleague. Then she sends a voice message to a close friend who works in the same building. Listen for the exact moment you can tell how well she knows the person at the other end."
+            },
+            {
+              "type": "say",
+              "lang": "fr-CA",
+              "text": "Bonjour Madame Tremblay,\n\nJe vous écris pour vous informer que je serai en retard à notre réunion de ce matin. Mon autobus est immobilisé à la suite d'une panne. Je devrais arriver vers 10 h 15. Je vous prie de m'excuser de ce contretemps.\n\nCordialement,\nLéa Gagnon",
+              "translation": "Dear Ms Tremblay,\n\nI am writing to let you know that I will be late for our meeting this morning. My bus has been stopped by a breakdown. I should arrive at about 10:15. Please accept my apologies for the delay.\n\nKind regards,\nLéa Gagnon"
+            },
+            {
+              "type": "say",
+              "lang": "fr-CA",
+              "text": "Salut Marc ! Mon autobus est en panne, je vais arriver vers 10 h 15. Peux-tu dire à l'équipe de commencer sans moi ? Merci, je te revaudrai ça !",
+              "translation": "Hi Marc! My bus has broken down, I'll get in at about 10:15. Can you tell the team to start without me? Thanks, I owe you one!"
+            },
+            {
+              "type": "say",
+              "lang": "fr-CA",
+              "text": "Allô, c'est moi ! Chus coincée dans l'autobus, y est en panne. C'est plate en maudit. Je vas être en retard, fait que m'attends pas, OK ? Pis garde-moi un café, là !",
+              "translation": "Hi, it's me! I'm stuck on the bus. It's broken down. What a drag. I'm going to be late, so don't wait for me, OK? And save me a coffee, will you!"
+            },
+            {
+              "type": "h",
+              "text": "Three ways to be late"
+            },
+            {
+              "type": "p",
+              "text": "That first *Bonjour Madame Tremblay* tells you a great deal. Before she gets to the delay, Léa has chosen a title and a surname. The second message opens with Marc's first name. In the third, her friend can identify her by her voice alone. Linguists call the way we adapt our language to a situation **register**. You can hear several changes at once."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Léa addresses the client with *vous*. Marc gets *tu* in *peux-tu*, and her friend gets *tu* in the form of the command *garde-moi*.",
+                "In the email, *je serai* puts the delay in the simple future. With Marc, *je vais arriver* uses the present of *aller* followed by an infinitive. Both put the arrival in the future.",
+                "In the voice message, *m'attends pas* leaves out the *ne* of *ne m'attends pas*. That happens in informal speech in many parts of the French-speaking world.",
+                "The email has *immobilisé* and *contretemps*. The voice message has *plate* (a drag), *chus* for *je suis*, *y est* for *il est* and the familiar *je vas* for *je vais*.",
+                "The connectors *fait que* (so) and *pis* (and) hold the voice message together. A final *là* adds emphasis."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "One word stays put. All three messages call the vehicle an *autobus*. Now compare Marc's *peux-tu* with a question you might hear at a bus stop, *Tu peux-tu me dire l'heure ?* In the first, inversion puts the subject *tu* after the verb. In the second, the subject is already there before the verb. The extra *-tu* tells you it's a question. Try replacing *tu* with *on*. In *On peut-tu partir ?* the marker survives the change of subject."
+            },
+            {
+              "type": "h",
+              "text": "How soon can you say tu?"
+            },
+            {
+              "type": "p",
+              "text": "The OQLF points out that in Québec you may hear *tu* at a first meeting more often than in some other French-speaking regions. A colleague might say *Tu veux un café ?* before you've even taken off your coat. In a formal meeting that same colleague might introduce a guest with *Je vous présente Madame Tremblay*."
+            },
+            {
+              "type": "p",
+              "text": "Who is being addressed? In a room full of people, *vous* can simply be plural. In a one-to-one conversation it can signal courtesy, reserve or professional distance. A server asking two diners *Vous avez choisi ?* gives you very little evidence about which form they'd use with either diner alone. In contrast, *Qu'est-ce que je te sers ?* gives you the answer in the tiny word *te*."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "With an adult stranger in a formal setting, *vous* is a safe opening. To suggest a change, ask *On peut se tutoyer ?* If the answer is yes, listen for the changes to the possessives too. *Vous avez votre billet ?* becomes *Tu as ton billet ?* The change reaches well beyond the subject pronoun."
+            },
+            {
+              "type": "h",
+              "text": "What joual meant on a Montréal stage"
+            },
+            {
+              "type": "p",
+              "text": "The word *joual* comes from a regional pronunciation of *cheval*, horse. It became a focus of public argument in 1959, when André Laurendeau wrote in the Montréal daily *Le Devoir* about the French spoken by teenagers. A Marist brother and teacher, Jean-Paul Desbiens, responded in letters under the name *Frère Untel*. In 1960 the letters appeared in *Les insolences du frère Untel*. To these critics, the way pupils spoke raised questions about education and the future of French in Québec."
+            },
+            {
+              "type": "p",
+              "text": "What happens when an audience pays to hear the very speech teachers have been criticising? On 28 August 1968, Montréal's Théâtre du Rideau Vert opened Michel Tremblay's *Les Belles-sœurs*. Fifteen women gather in a kitchen. Their working-class Montréal French is the language of the play. The choice gave the women a public voice in the very register that critics had singled out. Part of the argument over *joual* was now an argument over who could sound like themselves on stage."
+            },
+            {
+              "type": "p",
+              "text": "In her account for Usito, Elke Laur describes how the word acquired different meanings for its critics and defenders. Class, neighbourhood, language politics and attitudes to English all shaped the debate. That history makes *joual* a poor label for everything you hear in Québec. A newsreader can pronounce the *t* of *tu* with the very same hiss as someone chatting outside a dépanneur. Affrication by itself tells you little about how formal a conversation is."
+            },
+            {
+              "type": "h",
+              "text": "Old words in new company"
+            },
+            {
+              "type": "p",
+              "text": "A dictionary can also help you separate regional vocabulary from register. Usito marks *jaser* (to chat) and *niaiser* (to tease or waste time) as dated in France in these senses. In Québec they are still useful words to recognise. *Tantôt* can point in either direction on the same day. In *Je l'ai vu tantôt*, the past tense tells you it was earlier. In *On se voit tantôt*, the meeting is still to come."
+            },
+            {
+              "type": "terms",
+              "lang": "fr-CA",
+              "items": [
+                [
+                  "jaser",
+                  "to chat"
+                ],
+                [
+                  "niaiser",
+                  "to tease or waste time"
+                ],
+                [
+                  "plate",
+                  "boring, a drag (familiar)"
+                ],
+                [
+                  "c'est correct",
+                  "it's fine, that's OK"
+                ],
+                [
+                  "attache ta tuque",
+                  "brace yourself (familiar)"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "Listen to Léa's last message once more. If *chus* and *pis* go by too fast, listen for *autobus*, *panne* and *retard*. They give you the event and its consequence. Then listen for the little request about coffee. You now know something about the friendship too."
+            }
+          ],
+          "takeaways": [
+            "Léa changes her greeting, pronouns, vocabulary and verb forms to suit each listener.",
+            "Québec speakers may offer *tu* early, and *vous* remains a safe opening in formal settings.",
+            "The debate over *joual* reached the Montréal stage in 1968 with *Les Belles-sœurs*.",
+            "The tense can tell you whether *tantôt* means earlier or later today."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What stays the same across Léa's three messages?",
+              "options": [
+                "The way she greets the listener",
+                "The way she expresses the future",
+                "The word for the bus",
+                "The request she makes"
+              ],
+              "answer": 2,
+              "explain": "Each message contains *autobus*. The greetings, verb forms and requests change with the listener."
+            },
+            {
+              "type": "mcq",
+              "q": "A server asks a couple *Vous avez choisi ?* Why is it hard to tell how formal the server is being?",
+              "options": [
+                "The server has left out *ne*.",
+                "*Vous* can simply address both diners.",
+                "*Vous* is only used with strangers.",
+                "*Choisi* is a familiar word in Québec."
+              ],
+              "answer": 1,
+              "explain": "*Vous* is the plural form even when the speaker would address each person individually with *tu*."
+            },
+            {
+              "type": "mcq",
+              "q": "*Joual* originally referred to:",
+              "options": [
+                "a regional pronunciation of *cheval*",
+                "a Montréal neighbourhood",
+                "a kind of folk song",
+                "an English loanword"
+              ],
+              "answer": 0,
+              "explain": "*Joual* began as a pronunciation of *cheval*, recorded in Canadian glossaries from 1894, before it named a way of speaking."
+            },
+            {
+              "type": "mcq",
+              "q": "Why was *Les Belles-sœurs* (1968) controversial?",
+              "options": [
+                "It was performed in English.",
+                "It was banned before it opened.",
+                "It was set in France.",
+                "Its working-class characters spoke joual on a Montréal stage."
+              ],
+              "answer": 3,
+              "explain": "The play put the familiar speech of working-class Montréal women at the centre of a major stage production."
+            },
+            {
+              "type": "fill",
+              "q": "Familiar Québec for *ennuyeux*: c'est ___",
+              "answers": [
+                "plate"
+              ],
+              "explain": "Usito gives *plate* as a familiar Québec adjective meaning boring or tedious: *un film plate*, *c'est plate*."
+            },
+            {
+              "type": "mcq",
+              "q": "A server in Montréal asks you *Qu'est-ce que je te sers ?* What's the natural response?",
+              "options": [
+                "Reply with *tu* if you're comfortable.",
+                "Insist on *vous* to correct them.",
+                "Switch to English.",
+                "Ask them to use *vous*."
+              ],
+              "answer": 0,
+              "explain": "The small word *te* tells you the server has already chosen tutoiement. You can use *tu* in return."
+            },
+            {
+              "type": "mcq",
+              "q": "*Jaser*, *niaiser* and *tantôt* (earlier or later today) are best described as:",
+              "options": [
+                "recent anglicisms",
+                "old French that's dated in France but alive in Québec",
+                "softened sacres",
+                "verlan"
+              ],
+              "answer": 1,
+              "explain": "Usito marks these senses as dated in France. In Québec you can still hear them in a conversation today."
             }
           ]
         }

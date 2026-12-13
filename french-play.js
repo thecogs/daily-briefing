@@ -3,61 +3,61 @@
   "use strict";
   // Each exchange has a prompt, its meaning, a small goal, the reply, two alternatives with English glosses and a usage note.
   const places = [
-    ["Nice", "Une table au soleil", "Your table is waiting on the terrace.", [
-      ["Bonjour, vous êtes combien ?", "Hello, how many of you are there?", "Ask for a table for two outside.",
-       "Deux, en terrasse si possible.", ["Deux, à l’intérieur de préférence.", "Two, preferably indoors."], ["On attend encore deux amis.", "We’re still waiting for two friends."], "En terrasse means outside, at the café’s outdoor tables. À l’intérieur means inside."],
-      ["Vous voulez boire quelque chose ?", "Would you like something to drink?", "Ask for a jug of tap water.",
-       "Une carafe d’eau, s’il vous plaît.", ["Une bouteille d’eau gazeuse, merci.", "A bottle of sparkling water, thanks."], ["On va attendre un peu.", "We’ll wait a bit."], "Une carafe d’eau is the usual way to order tap water. Gazeuse means sparkling."],
-      ["Vous avez choisi ?", "Have you decided?", "Say you need another minute.",
-       "Pas encore, vous pouvez nous laisser une minute ?", ["Oui, on va prendre le plat du jour.", "Yes, we’ll have the daily special."], ["On voudrait l’addition, s’il vous plaît.", "We’d like the bill, please."], "Pas encore means “not yet.” L’addition is the bill, and le plat du jour is the daily special."]
+    ["Montréal", "Au dépanneur", "Milk in your bag, you’re back on the street.", [
+      ["Allô ! Je peux t’aider ?", "Hi! Can I help you?", "Ask whether they have milk.",
+       "Oui, vous avez du lait ?", ["Oui, vous avez des journaux ?", "Yes, do you have newspapers?"], ["Non, je regarde juste.", "No, I’m just looking."], "Allô is a familiar hello in person as well as on the phone. Un dépanneur is a corner shop. Vous here can refer to the shop as a whole."],
+      ["Dans le frigo, au fond. Autre chose ?", "In the fridge at the back. Anything else?", "Say that’s all, thanks.",
+       "Non, c’est correct, merci.", ["Oui, des chips aussi.", "Yes, some chips too."], ["C’est trop cher, merci.", "It’s too expensive, thanks."], "C’est correct means it’s fine, that’s all good. Usito records this familiar Québec use."],
+      ["T’as-tu besoin d’un sac ?", "Do you need a bag?", "You brought your own.",
+       "Non merci, j’ai le mien.", ["Oui, un grand si possible.", "Yes, a large one if possible."], ["Je n’en ai pas, justement.", "As it happens, I don’t have one."], "T’as-tu… ? combines t’as (tu as) with the Québec question marker -tu. The clerk says tu straight away, which is common in Québec."]
     ]],
-    ["Lyon", "Le dernier train", "You’re on the last train home.", [
-      ["Vous allez où ?", "Where are you going?", "Book a one-way ticket to Paris.",
-       "Un aller simple pour Paris, s’il vous plaît.", ["Un aller-retour pour Paris, merci.", "A round trip to Paris, please."], ["Je viens de Paris.", "I’m coming from Paris."], "Un aller simple gets you there. Un aller-retour brings you back too."],
-      ["Ça vous va, avec un changement ?", "Is one transfer OK?", "Ask whether there’s a direct train.",
-       "Il y a un train direct ?", ["J’ai combien de temps pour changer ?", "How long do I have to change trains?"], ["Je peux changer mon billet ?", "Can I change my ticket?"], "Un changement is a transfer. Changer de train and changer son billet are different requests."],
-      ["Il part dans cinq minutes !", "It leaves in five minutes!", "Find out which track.",
-       "Il part de quelle voie ?", ["Il arrive à quelle heure ?", "What time does it arrive?"], ["C’est quel numéro de voiture ?", "What’s the carriage number?"], "Look for voie on the departure board. Voiture is the carriage number printed on your ticket."]
-    ]],
-    ["Bordeaux", "Au marché", "Your picnic is packed.", [
-      ["Elles sont pour quand, les pêches ?", "When are the peaches for?", "You want to eat them today.",
-       "Pour aujourd’hui, bien mûres.", ["Pour la fin de la semaine.", "For the end of the week."], ["Plutôt fermes, pour dans trois jours.", "Fairly firm, for three days from now."], "Bien mûres means nice and ripe. Mûres agrees with the feminine plural pêches."],
-      ["Je vous en mets combien ?", "How many shall I give you?", "Ask for four.",
-       "J’en voudrais quatre, merci.", ["Un quart de kilo, merci.", "A quarter of a kilo, please."], ["J’en ai déjà quatre, merci.", "I already have four, thanks."], "En stands in for the peaches. J’en voudrais quatre means “I’d like four of them.”"],
-      ["Il vous faut un sac ?", "Do you need a bag?", "You brought your own.",
-       "Non merci, j’ai le mien.", ["Oui, un grand si possible.", "Yes, a large one if possible."], ["Je n’en ai pas, justement.", "As it happens, I don’t have one."], "Le mien means “mine.” The article matches the thing you own, here un sac."]
-    ]],
-    ["Paris", "Chez le bouquiniste", "You’ve found a novel for the journey.", [
-      ["Vous cherchez un titre en particulier ?", "Are you looking for a particular title?", "Say you’re just browsing.",
-       "Non, je regarde juste, merci.", ["Oui, le dernier roman de cet auteur.", "Yes, the latest novel by this author."], ["Je l’ai réservé hier.", "I reserved it yesterday."], "Je regarde juste is a friendly way to browse without asking for help."],
-      ["Celui-ci vient de sortir.", "This one just came out.", "Ask whether it’s available in paperback.",
-       "Il existe en poche ?", ["Vous l’avez en anglais ?", "Do you have it in English?"], ["Il est déjà épuisé ?", "Is it already sold out?"], "En poche means in the small paperback format. Épuisé means sold out or out of print."],
-      ["Je vous le mets de côté ?", "Shall I put it aside for you?", "You’ll take it now.",
-       "Non merci, je le prends tout de suite.", ["Oui, je repasse demain.", "Yes, I’ll come back tomorrow."], ["Je vais y réfléchir.", "I’ll think about it."], "Tout de suite means right away. Je vais y réfléchir buys you time to think."]
-    ]],
-    ["Marseille", "Rendez-vous au port", "Your friend knows exactly where to find you.", [
-      ["T’es où ? Je te vois pas.", "Where are you? I can’t see you.", "You’re opposite the bakery.",
-       "Je suis en face de la boulangerie.", ["Je suis derrière la boulangerie.", "I’m behind the bakery."], ["Je viens de quitter la boulangerie.", "I just left the bakery."], "En face de means across from. In casual speech, tu es often sounds like t’es."],
-      ["Je suis à la mairie. Je vais par où ?", "I’m at city hall. Which way do I go?", "Have your friend take the first left.",
+    ["Trois-Rivières", "Au bord du fleuve", "Your friend knows exactly where to find you.", [
+      ["T’es où ? Je te vois pas.", "Where are you? I can’t see you.", "You’re opposite the café.",
+       "Je suis en face du café.", ["Je suis derrière le café.", "I’m behind the café."], ["Je viens de partir du café.", "I just left the café."], "En face de means across from. In fast Québec speech, je suis often shrinks to chus, as in Chus en face du café."],
+      ["Je suis au parc. Je vais par où ?", "I’m at the park. Which way do I go?", "Have your friend take the first left.",
        "Prends la première à gauche.", ["Continue tout droit.", "Keep going straight."], ["Prends la deuxième à droite.", "Take the second right."], "La première is short for la première rue. À gauche is left, à droite is right."],
-      ["Ah, je te vois ! On bouge ?", "Ah, I see you! Shall we get going?", "Suggest a walk along the water.",
-       "Ça te dit de longer le port ?", ["On rentre directement ?", "Shall we head straight home?"], ["On reste ici un peu ?", "Shall we stay here a bit?"], "Ça te dit de… is a casual invitation. Longer means to walk or travel alongside something."]
+      ["Ah, je te vois ! On fait quoi ?", "Ah, I see you! What shall we do?", "Suggest a chat by the river.",
+       "On va jaser au bord du fleuve ?", ["On va magasiner au centre-ville ?", "Shall we go shopping downtown?"], ["On rentre directement ?", "Shall we head straight home?"], "Jaser means to chat. Usito notes this sense is dated in France. Magasiner is the Québec verb for going shopping. Le fleuve here is the St. Lawrence."]
     ]],
-    ["Annecy", "À vélo", "You’re off around the lake.", [
-      ["Vous le louez pour combien de temps ?", "How long are you renting it for?", "Rent the bike for half a day.",
-       "Pour une demi-journée.", ["Jusqu’à demain soir.", "Until tomorrow evening."], ["Pour une demi-heure.", "For half an hour."], "Une demi-journée is half a day. Une demi-heure would only give you thirty minutes."],
-      ["La selle est à la bonne hauteur ?", "Is the saddle at the right height?", "Ask to have it lowered.",
-       "Vous pourriez la baisser un peu ?", ["Vous pourriez la remonter un peu ?", "Could you raise it a little?"], ["Oui, c’est parfait comme ça.", "Yes, it’s perfect like that."], "La refers to la selle. Pourriez makes the request more polite, and baisser means to lower."],
-      ["Vous connaissez le coin ?", "Do you know the area?", "Ask where the bike path starts.",
-       "Non, elle commence où, la piste cyclable ?", ["Oui, je viens souvent ici.", "Yes, I come here often."], ["Non, vous fermez à quelle heure ?", "No, what time do you close?"], "Le coin can mean the local area. In conversation, you’ll often hear the noun repeated after a pronoun."]
+    ["Ville de Québec", "Souper sur la terrasse", "Your table on the terrace is waiting.", [
+      ["Bonsoir ! Vous êtes combien pour souper ?", "Good evening! How many for supper?", "Ask for a table for two outside.",
+       "Deux, sur la terrasse si possible.", ["Deux, à l’intérieur de préférence.", "Two, preferably indoors."], ["On attend encore deux amis.", "We’re still waiting for two friends."], "Le souper is the evening meal in Québec. Le dîner is lunch and le déjeuner is breakfast."],
+      ["Vous voulez boire quelque chose ?", "Would you like something to drink?", "Ask for plain tap water.",
+       "Juste de l’eau du robinet, s’il vous plaît.", ["Une bouteille d’eau pétillante, merci.", "A bottle of sparkling water, thanks."], ["On va attendre un peu.", "We’ll wait a bit."], "L’eau du robinet is tap water wherever French is spoken. Pétillante means sparkling."],
+      ["Avez-vous choisi ?", "Have you decided?", "Say you need another minute.",
+       "Pas encore, vous pouvez nous laisser une minute ?", ["Oui, on va prendre le plat du jour.", "Yes, we’ll have the daily special."], ["On voudrait la facture, s’il vous plaît.", "We’d like the bill, please."], "Pas encore means not yet. Tu comes quickly in Québec, but vous is still the usual start with an adult stranger, and this server keeps it."]
     ]],
-    ["Strasbourg", "La boulangerie", "Breakfast is wrapped and ready.", [
-      ["Une tradition, comme d’habitude ?", "A traditional baguette, as usual?", "Ask for one that’s lightly baked.",
-       "Oui, pas trop cuite, s’il vous plaît.", ["Oui, bien cuite, merci.", "Yes, well baked, thanks."], ["Non, un pain de campagne.", "No, a country loaf."], "Pas trop cuite asks for a paler crust. Bien cuite gets you a darker, crustier loaf."],
-      ["Et avec ça ?", "Anything else?", "Add two croissants.",
-       "Je vais prendre deux croissants aussi.", ["Ce sera tout, merci.", "That’ll be all, thanks."], ["Il vous reste du pain aux noix ?", "Do you have any walnut bread left?"], "Je vais prendre… is a natural way to order. Ce sera tout closes the order."],
-      ["Vous avez la monnaie ?", "Do you have the change?", "Ask if you can pay by card.",
-       "Je peux régler par carte ?", ["Je n’ai qu’un billet de vingt.", "I only have a twenty."], ["Je vais payer en espèces.", "I’ll pay in cash."], "Régler means to settle the bill. Par carte means by card, en espèces means in cash."]
+    ["Tadoussac", "Les baleines", "You’re aboard, with a seat on deck.", [
+      ["Bonjour ! C’est pour la croisière de quelle heure ?", "Hello! Which sailing is it for?", "Book the one o’clock sailing.",
+       "Celle de treize heures, s’il vous plaît.", ["Celle de dix heures, merci.", "The ten o’clock one, thanks."], ["Elle dure combien de temps ?", "How long does it last?"], "Celle stands in for la croisière. Treize heures is 1 p.m. Timetables in French use the 24-hour clock."],
+      ["Habillez-vous chaudement, il vente sur le fleuve.", "Dress warmly, it’s windy on the river.", "Say you brought a toque and gloves.",
+       "J’ai apporté ma tuque et mes gants.", ["J’ai oublié mon manteau.", "I forgot my coat."], ["Il fait beau aujourd’hui.", "It’s nice out today."], "Une tuque is a knitted winter hat. Usito notes that in Québec it traditionally means a wool hat with a pompom. Il vente means it’s windy."],
+      ["Regardez à droite, une baleine !", "Look to the right, a whale!", "Ask whether it’s a beluga.",
+       "C’est-tu un béluga ?", ["C’est-tu la première fois ?", "Is it the first time?"], ["Elle est où, la baleine ?", "Where’s the whale?"], "C’est-tu… ? asks a yes-or-no question with the Québec particle -tu. Listen for it in casual speech."]
+    ]],
+    ["Saguenay", "Au-dessus du fjord", "The view over the fjord was worth the climb.", [
+      ["Tu montes au belvédère tantôt ?", "Are you going up to the lookout later?", "Say yes, after lunch.",
+       "Oui, après le dîner.", ["Oui, après le souper.", "Yes, after supper."], ["Oui, après le déjeuner.", "Yes, after breakfast."], "Tantôt can mean later today or earlier today in Québec. Le dîner is the midday meal there, so après le dîner means after lunch."],
+      ["Il fait froid en haut. T’as-tu une tuque ?", "It’s cold up top. Do you have a toque?", "Say yes, it’s in your bag.",
+       "Oui, elle est dans mon sac.", ["Non, je vais en acheter une.", "No, I’ll buy one."], ["Oui, je la porte déjà.", "Yes, I’m already wearing it."], "Tuque is feminine, so elle and une. T’as-tu is tu as plus the question marker -tu."],
+      ["Le sentier est pas mal long. Ça te dérange pas ?", "The trail’s pretty long. You don’t mind?", "Say not at all.",
+       "Pas pantoute, j’adore marcher.", ["Un peu, je suis fatigué.", "A bit, I’m tired."], ["Pas encore, je viens d’arriver.", "Not yet, I just got here."], "Pantoute, from pas en tout, is familiar Québec for not at all. Pas mal long means pretty long."]
+    ]],
+    ["Gaspésie", "Sur la route 132", "The coast road is all yours.", [
+      ["On prend-tu mon char ?", "Shall we take my car?", "Suggest taking theirs.",
+       "On prend le tien, il est plus grand.", ["On prend le mien, j’ai fait le plein.", "Let’s take mine, I’ve filled up."], ["On y va à pied ?", "Shall we walk?"], "Char is everyday Québec speech for a car. Usito flags it as a criticized anglicism, so write voiture or auto. Le tien means yours."],
+      ["On arrête-tu au dépanneur avant de partir ?", "Shall we stop at the corner shop before we go?", "Agree and say you need snacks.",
+       "Oui, faut que j’achète quelque chose à grignoter.", ["Non, on a déjà tout ce qu’il faut.", "No, we already have everything we need."], ["Oui, mais juste pour mettre de l’essence.", "Yes, but just to get gas."], "On arrête-tu… ? uses -tu to ask a yes-or-no question. Faut que is il faut que with the il dropped, and it still takes the subjunctive in que j’achète."],
+      ["Attache ta tuque, la route tourne pas mal !", "Brace yourself, the road’s pretty twisty!", "Say no problem, you’re in no hurry.",
+       "C’est correct, on est pas pressés.", ["Tu peux ralentir un peu ?", "Can you slow down a bit?"], ["J’ai oublié ma tuque.", "I forgot my toque."], "Attache ta tuque literally means tie on your toque. Usito records it as a familiar way to say brace yourself. C’est correct means it’s fine."]
+    ]],
+    ["Cantons-de-l’Est", "Le tour du lac", "You’re off around the lake.", [
+      ["Tu le loues pour combien de temps ?", "How long are you renting it for?", "Rent the bike for half a day.",
+       "Pour une demi-journée.", ["Jusqu’à demain soir.", "Until tomorrow evening."], ["Pour une demi-heure.", "For half an hour."], "Une demi-journée is half a day. Une demi-heure would give you only thirty minutes. In a relaxed setting in Québec, staff often say tu."],
+      ["La selle est-tu correcte ?", "Is the saddle OK?", "Ask to have it lowered.",
+       "Tu pourrais la baisser un peu ?", ["Tu pourrais la remonter un peu ?", "Could you raise it a little?"], ["Oui, c’est parfait comme ça.", "Yes, it’s perfect like that."], "Correcte agrees with la selle, and la stands for it too. Pourrais keeps the request polite, even with tu."],
+      ["T’es ici pour la fin de semaine ?", "Are you here for the weekend?", "Say until Sunday evening.",
+       "Oui, jusqu’à dimanche soir.", ["Non, juste pour aujourd’hui.", "No, just for today."], ["Non, je suis ici pour le travail.", "No, I’m here for work."], "La fin de semaine is the usual Québec word for the weekend. The OQLF prefers it to week-end, which you’ll also hear."]
     ]]
   ];
   function mount(slot) {
@@ -67,7 +67,7 @@
     function make(tag, cls, text, fr) {
       const n = document.createElement(tag);
       n.className = "voy-" + cls;
-      if (fr) n.lang = "fr";
+      if (fr) n.lang = "fr-CA";
       if (text) n.textContent = text;
       return n;
     }
@@ -83,8 +83,8 @@
         try {
           const synth = window.speechSynthesis;
           const line = new SpeechSynthesisUtterance(text);
-          line.lang = "fr-FR"; line.rate = .88;
-          const voice = synth.getVoices().find(v=>v.localService && /^fr[-_]FR$/i.test(v.lang));
+          const voice = window.Learn?.voiceFor?.("fr-CA",true);
+          line.lang = voice?.lang || "fr-CA"; line.rate = .88;
           if (voice) line.voice = voice;
           line.onerror = e=>{
             if (utterance===line && !["interrupted","canceled"].includes(e.error)) play.textContent="Audio unavailable";
@@ -108,7 +108,7 @@
         const stamp=make("div","stamp",null,true);
         stamp.setAttribute("aria-hidden","true");
         const date=[now.getDate(),now.getMonth()+1,now.getFullYear()%100].map(n=>String(n).padStart(2,"0")).join(" · ");
-        stamp.append(make("span","country","✦ France ✦"),make("strong","place",name,true),make("span","date",date));
+        stamp.append(make("span","country","✦ Québec ✦"),make("strong","place",name,true),make("span","date",date));
         review.append(result,make("p","goal",score+" of "+rounds.length+" right on the first try."));
         finale.append(review,stamp);
         panel.append(finale);

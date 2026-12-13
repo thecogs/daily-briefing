@@ -14,7 +14,7 @@ const isStr = (v) => typeof v === "string" && v.trim().length > 0;
 const words = (s) => (String(s).match(/\S+/g) || []).length;
 const BAD_MARKUP = /<[a-zA-Z/][^>]*>|\]\(|^#{1,6}\s/m;
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const KEYS = new Set(["id", "title", "when", "paragraphs", "glossary", "quiz", "source"]);
+const KEYS = new Set(["id", "title", "when", "paragraphs", "glossary", "quiz", "source", "further"]);
 
 function text(w, v) { if (isStr(v) && BAD_MARKUP.test(v)) err(w, "HTML, links or markdown headings are not allowed in text"); }
 
@@ -74,10 +74,11 @@ list.forEach((s, i) => {
     if (s.quiz.length < 3 || s.quiz.length > 6) warn(w, `quiz has ${s.quiz.length} questions (3 to 6 suits the tile)`);
   }
 
-  if (!s.source || typeof s.source !== "object") err(w, "needs source { name, url }");
-  else {
-    if (!isStr(s.source.name)) err(w, "source needs a name");
-    if (!isStr(s.source.url) || !/^https?:\/\/\S+$/i.test(s.source.url)) err(w, "source url must be an http(s) link");
+  if ("further" in s && !Array.isArray(s.further)) err(w, "further must be a list of sources");
+  for (const source of [s.source, ...(Array.isArray(s.further) ? s.further : [])]) {
+    if (!isStr(source?.name)) err(w, "source needs a name");
+    if (!isStr(source?.url) || !/^https?:\/\/\S+$/i.test(source.url)) err(w, "source url must be an http(s) link");
+    else if (source !== s.source && !/^https:/i.test(source.url)) err(w, "additional sources need HTTPS links");
   }
 });
 

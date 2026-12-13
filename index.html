@@ -2443,7 +2443,7 @@
   function cleanStories(list) {
     if (!Array.isArray(list)) return [];
     return list.filter(function (s) {
-      return s && strOK(s.id) && strOK(s.title) && Array.isArray(s.paragraphs) && s.paragraphs.some(strOK);
+      return s && strOK(s.id) && /^[a-z0-9-]+$/.test(s.id) && strOK(s.title) && Array.isArray(s.paragraphs) && s.paragraphs.some(strOK);
     }).map(function (s) {
       var src = s.source && typeof s.source === "object" && strOK(s.source.url) && /^https?:\/\//i.test(s.source.url) ? s.source : null;
       return {
@@ -2451,7 +2451,8 @@
         paragraphs: s.paragraphs.filter(strOK),
         glossary: Array.isArray(s.glossary) ? s.glossary.filter(function (g) { return Array.isArray(g) && strOK(g[0]) && strOK(g[1]); }) : [],
         quiz: Array.isArray(s.quiz) ? s.quiz : [],
-        source: src ? { name: strOK(src.name) ? src.name : "", url: src.url } : null
+        source: src ? { name: strOK(src.name) ? src.name : "", url: src.url } : null,
+        further: Array.isArray(s.further) ? s.further.filter(row=>strOK(row?.name) && strOK(row.url) && /^https:\/\/\S+$/i.test(row.url)) : []
       };
     });
   }
@@ -2508,7 +2509,8 @@
     if (L && s.quiz.length) html += '<div class="fs-quiz"></div>';
     if (s.source) {
       html += '<div class="fs-source"><a class="btn-link" href="' + escAttr(s.source.url) + '" target="_blank" rel="noopener">Read the original ↗</a>' +
-        (s.source.name ? '<span class="note">' + esc(s.source.name) + '</span>' : '') + '</div>';
+        (s.source.name ? '<span class="note">' + esc(s.source.name) + '</span>' : '') +
+        s.further.map(row=>'<a class="btn-link" href="' + escAttr(row.url) + '" target="_blank" rel="noopener">' + esc(row.name) + ' ↗</a>').join("") + '</div>';
     }
     slot.innerHTML = html;
     if (storySlots.indexOf(slot) === -1) storySlots.push(slot);
@@ -2549,8 +2551,8 @@
       var para = btn.closest(".fs-para");
       if (para) {
         var n = +para.getAttribute("data-p");
-        L.say(s.paragraphs[n], "fr-FR", btn, function (k) { mark(k === -1 ? -1 : n); }, +speed.value);
-      } else L.say(s.paragraphs, "fr-FR", btn, mark, +speed.value);
+        L.say(s.paragraphs[n], "fr-CA", btn, function (k) { mark(k === -1 ? -1 : n); }, +speed.value);
+      } else L.say(s.paragraphs, "fr-CA", btn, mark, +speed.value);
     });
 
     var quizEl = slot.querySelector(".fs-quiz");
@@ -2673,7 +2675,9 @@
         try {
           window.speechSynthesis.cancel();
           var u = new SpeechSynthesisUtterance(f.fr);
-          u.lang = "fr-FR"; u.rate = 0.9;
+          const voice = window.Learn?.voiceFor("fr-CA");
+          u.lang = voice?.lang || "fr-CA"; u.rate = 0.9;
+          if (voice) u.voice = voice;
           window.speechSynthesis.speak(u);
         } catch (e) {}
       });

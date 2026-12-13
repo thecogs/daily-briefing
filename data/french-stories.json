@@ -806,5 +806,310 @@
       { "type": "fill", "q": "Depuis 2005, ce flamant a pris la clé des ___.", "answers": ["champs"], "explain": "Prendre la clé des champs = to run off, to escape (lit. to take the key to the fields)." }
     ],
     "source": { "name": "CNN", "url": "https://www.cnn.com/2022/04/01/world/escaped-flamingo-492-texas-scn/index.html" }
+  },
+  {
+    "id": "vol-de-sirop-d-erable",
+    "title": "Le grand vol de sirop d'érable",
+    "when": "2012",
+    "paragraphs": [
+      "Au Québec, le sirop d'érable se garde parfois comme de l'or. Les producteurs acéricoles de la province gèrent une réserve stratégique qui sert à stabiliser les prix : on met du sirop de côté quand il y en a trop, et on en ressort en cas de pénurie. Encore faut-il que le sirop soit bien là. En juillet 2012, en vérifiant son inventaire, la Fédération des producteurs acéricoles du Québec a trouvé de l'eau dans des barils censés contenir du sirop.",
+      "Entre août 2011 et juillet 2012, à Saint-Louis-de-Blandford, dans le Centre-du-Québec, des malfaiteurs ont trouvé le moyen d'accéder à l'entrepôt de la Fédération des producteurs acéricoles. Leur méthode était simple, mais culottée : ils transportaient des barils dans un autre entrepôt, les vidaient, les remplissaient d'eau, puis les rapportaient à leur place. Au total, près de 10 000 barils ont été dérobés, pour une valeur de 18,7 millions de dollars. Le pot aux roses a été découvert en 2012, lors d'un contrôle de routine. C'était alors le plus gros vol ayant fait l'objet d'une enquête dans l'histoire de la Sûreté du Québec.",
+      "Richard Vallières a été reconnu coupable de vol, de fraude et de trafic de biens criminellement obtenus. Au procès, il a déclaré avoir vendu le sirop pour 10 millions de dollars. En mars 2022, la Cour suprême du Canada a rétabli une amende de plus de 9 millions de dollars. L'histoire était si invraisemblable qu'elle a inspiré une série de fiction, *The Sticky*."
+    ],
+    "glossary": [
+      ["un producteur acéricole", "a maple syrup producer"],
+      ["mettre de côté", "to set aside"],
+      ["un entrepôt", "a warehouse"],
+      ["un malfaiteur", "a criminal, a crook"],
+      ["culotté", "gutsy, cheeky (familiar)"],
+      ["dérober", "to steal (formal)"],
+      ["découvrir le pot aux roses", "to find out what was really going on"],
+      ["la Sûreté du Québec (SQ)", "Québec's provincial police force"],
+      ["une amende", "a fine"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "À quoi sert la réserve stratégique de sirop d'érable ?", "options": ["À stabiliser les prix en gardant du sirop de côté", "À fournir du sirop gratuit aux écoles", "À envoyer tout le surplus aux États-Unis"], "answer": 0, "explain": "On met du sirop de côté quand il y en a trop et on en ressort en cas de pénurie : les prix restent ainsi plus stables." },
+      { "type": "mcq", "q": "Comment les voleurs cachaient-ils leur vol ?", "options": ["Ils peignaient les barils vides", "Ils changeaient les étiquettes des barils", "Ils remplaçaient le sirop par de l'eau avant de rapporter les barils"], "answer": 2, "explain": "Les barils revenaient à leur place, mais remplis d'eau : de l'extérieur, rien ne semblait manquer." },
+      { "type": "fill", "q": "Au total, les voleurs ont ___ près de 10 000 barils. (dérober, passé composé)", "answers": ["dérobé"], "explain": "Dérober est un synonyme soutenu (formal) de voler. Au passé composé, avec l'auxiliaire avoir : ils ont dérobé." },
+      { "type": "mcq", "q": "Que veut dire « découvrir le pot aux roses » ?", "options": ["Trouver un trésor enterré", "Découvrir ce que quelqu'un essayait de cacher", "Gagner un concours de jardinage"], "answer": 1, "explain": "L'expression signifie découvrir le secret ou la supercherie. Ici, c'est un contrôle de routine qui a révélé le vol." },
+      { "type": "mcq", "q": "Qu'a décidé la Cour suprême du Canada en 2022 ?", "options": ["Elle a annulé la condamnation", "Elle a rétabli une amende de plus de 9 millions de dollars", "Elle a ordonné de rendre les barils d'eau"], "answer": 1, "explain": "Rétablir, c'est remettre en vigueur. La Cour suprême a rétabli l'amende qui avait été réduite en appel." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/recit-numerique/12522/reserve-strategique-sirop-erable-quebec" },
+    "further": [
+      {"name": "Cour suprême du Canada · R. c. Vallières", "url": "https://www.scc-csc.ca/pdf/cb/2022/39162-fra.pdf"}
+    ]
+  },
+  {
+    "id": "baleine-a-montreal",
+    "title": "Une baleine à bosse en visite à Montréal",
+    "when": "juin 2020",
+    "paragraphs": [
+      "Au printemps 2020, les Montréalais ont eu droit à un spectacle inédit. En mai, un rorqual à bosse, qu'on appelle aussi baleine à bosse, a été aperçu dans le fleuve Saint-Laurent près de Québec. L'animal a ensuite remonté le fleuve jusqu'à Montréal, à plus de 500 kilomètres des aires où ces baleines passent habituellement l'été. Selon les experts, il est extrêmement rare qu'un rorqual à bosse s'aventure aussi loin, jusqu'en eau douce.",
+      "Pendant plus d'une semaine, la jeune baleine a fait ses cabrioles près du pont Jacques-Cartier et attiré de nombreux curieux. Des policiers en motomarine empêchaient les plaisanciers de trop s'approcher. Les spécialistes, eux, s'inquiétaient : la peau d'une baleine n'est pas faite pour l'eau douce, et le risque de collision avec les navires augmente à mesure que le fleuve se rétrécit.",
+      "Le 7 juin, la baleine a disparu. Quarante-huit heures plus tard, on a retrouvé sa carcasse près de Varennes, à l'est de Montréal. C'était une jeune femelle. Après la nécropsie, le rapport a retenu deux hypothèses : une collision avec un navire, ou les effets d'un long séjour en eau douce sur son organisme. Pourquoi est-elle venue si loin ? Ce sera sans doute toujours un mystère, mais les jeunes rorquals ont parfois des comportements exploratoires et partent à la recherche de nouveaux endroits où se nourrir."
+    ],
+    "glossary": [
+      ["un rorqual à bosse", "a humpback whale (also une baleine à bosse)"],
+      ["le fleuve", "the river; in Québec, « le fleuve » means the St. Lawrence"],
+      ["s'aventurer", "to venture"],
+      ["faire des cabrioles", "to leap and roll about"],
+      ["une motomarine", "a jet ski, a personal watercraft (Québec usage)"],
+      ["un plaisancier", "a recreational boater"],
+      ["se rétrécir", "to narrow, to get narrower"],
+      ["une nécropsie", "an autopsy on an animal"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Où a-t-on aperçu la baleine avant son arrivée à Montréal ?", "options": ["À Montréal", "Près de Québec", "À Varennes"], "answer": 1, "explain": "Elle a d'abord été vue près de Québec, puis elle a remonté le fleuve jusqu'à Montréal." },
+      { "type": "mcq", "q": "Pourquoi les spécialistes s'inquiétaient-ils ?", "options": ["La baleine bloquait le pont Jacques-Cartier", "Les curieux lui lançaient de la nourriture", "Sa peau n'est pas faite pour l'eau douce et le risque de collision augmentait"], "answer": 2, "explain": "L'eau douce est mauvaise pour la peau d'une baleine, et plus le fleuve se rétrécit, plus les navires sont proches." },
+      { "type": "fill", "q": "Au Québec, un jet ski s'appelle une ___.", "answers": ["motomarine"], "explain": "Motomarine est le mot employé au Québec, formé comme motoneige (snowmobile). En France, on dit plutôt « scooter des mers »." },
+      { "type": "mcq", "q": "Quelles hypothèses le rapport de nécropsie a-t-il retenues ?", "options": ["Une collision avec un navire ou les effets d'un long séjour en eau douce", "La pollution et la faim", "Une maladie contagieuse ou une attaque d'orque"], "answer": 0, "explain": "Le rapport n'a pas pu trancher : la collision reste possible, tout comme les effets de l'eau douce sur son organisme." },
+      { "type": "fill", "q": "Plus on remonte vers Montréal, plus le fleuve ___. (se rétrécir, présent)", "answers": ["se rétrécit", "rétrécit"], "explain": "Le fleuve se rétrécit ou le fleuve rétrécit. Dans les deux cas, il devient plus étroit." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/nouvelle/1766231/rorqual-mort-saint-laurent-raisons-inconnues" },
+    "further": [
+      {"name": "Radio-Canada · Les curieux au bord du fleuve", "url": "https://ici.radio-canada.ca/nouvelle/1707477/rorqual-baleine-bosses-baleine-fleuve-saint-laurent-montreal"},
+      {"name": "Radio-Canada · La découverte à Varennes", "url": "https://ici.radio-canada.ca/nouvelle/1710369/baleine-bosse-echouee-varennes-fleuve-saint-laurent"}
+    ]
+  },
+  {
+    "id": "bibliotheque-haskell-frontiere",
+    "title": "Une bibliothèque, deux pays, une nouvelle porte",
+    "when": "juin 2026",
+    "paragraphs": [
+      "À Stanstead, en Estrie, se dresse un bâtiment bien particulier : la bibliothèque et salle d'opéra Haskell. La frontière canado-américaine le traverse. La bibliothèque et la scène de l'opéra se trouvent à Stanstead, au Québec, alors que les sièges du public et l'entrée principale historique sont à Derby Line, au Vermont. Depuis plus de 100 ans, l'édifice était considéré comme une zone neutre et un symbole d'amitié entre les deux pays.",
+      "Les Canadiens pouvaient y aller sans passer par la douane : il suffisait de se stationner du côté canadien et de suivre le trottoir jusqu'à la porte principale, pourtant située aux États-Unis. Mais en mars 2025, les autorités américaines ont décidé de restreindre l'accès à cette entrée, en invoquant des raisons de sécurité. La bibliothèque a donc dû trouver une solution… de son côté de la ligne.",
+      "La solution : transformer une ancienne porte de service, au Québec, en véritable entrée canadienne. Le projet, d'environ 700 000 $, a été plus compliqué que prévu, car le bâtiment est patrimonial : le choix des matériaux et les travaux devaient être approuvés par le ministère de la Culture et des Communications du Québec. La nouvelle entrée a été inaugurée en juin 2026. Pour Sylvie Boudreau, présidente du conseil d'administration, c'était un soulagement après plus d'un an de travail."
+    ],
+    "glossary": [
+      ["la frontière canado-américaine", "the Canada–US border"],
+      ["se dresser", "to stand (of a building)"],
+      ["la douane", "customs"],
+      ["se stationner", "to park (Québec usage; in France, se garer)"],
+      ["invoquer", "to cite (a reason)"],
+      ["une porte de service", "a service door"],
+      ["patrimonial", "heritage-listed, historic"],
+      ["le conseil d'administration", "the board of directors"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'est-ce qui rend la bibliothèque Haskell unique ?", "options": ["Elle est construite sur la frontière entre le Canada et les États-Unis", "C'est la plus vieille bibliothèque du Canada", "Elle n'ouvre que l'hiver"], "answer": 0, "explain": "La frontière traverse le bâtiment : la bibliothèque et la scène sont au Québec, les sièges du public et l'entrée historique au Vermont." },
+      { "type": "mcq", "q": "Avant 2025, comment les Canadiens se rendaient-ils à l'entrée principale ?", "options": ["En passant par la douane américaine", "En suivant le trottoir depuis le côté canadien, sans passer la douane", "Par un tunnel sous la frontière"], "answer": 1, "explain": "Ils se stationnaient du côté canadien et suivaient le trottoir jusqu'à la porte, sans contrôle douanier." },
+      { "type": "fill", "q": "Au Québec, on dit « se ___ » ; en France, on dit plutôt « se garer ».", "answers": ["stationner"], "explain": "Se stationner est l'usage courant au Québec, d'où aussi « un stationnement » pour a parking lot." },
+      { "type": "mcq", "q": "Pourquoi les travaux ont-ils été plus compliqués que prévu ?", "options": ["Les Américains ont refusé les plans", "Il manquait de bénévoles", "Le bâtiment est patrimonial, donc les matériaux et les travaux devaient être approuvés"], "answer": 2, "explain": "Un bâtiment patrimonial est protégé : le ministère de la Culture devait approuver le choix des matériaux et les travaux." },
+      { "type": "mcq", "q": "Que veut dire « de son côté de la ligne » dans ce texte ?", "options": ["Du côté canadien de la frontière", "Sur la ligne d'arrivée", "Dans la file d'attente"], "answer": 0, "explain": "Ici, « la ligne » désigne la frontière : la bibliothèque a trouvé une solution sur son côté québécois." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/nouvelle/2260577/bibliotheque-haskell-standstead-entree-canada" },
+    "further": [
+      {"name": "Radio-Canada · La frontière en 2025", "url": "https://ici.radio-canada.ca/en-bref/90-12369/bibliotheque-stanstead-fermeture-acces-canadien/"}
+    ]
+  },
+  {
+    "id": "canal-rideau-sans-patinoire",
+    "title": "L'hiver où le canal Rideau n'a pas ouvert",
+    "when": "février 2023",
+    "paragraphs": [
+      "D'habitude, en hiver, à Ottawa, le canal Rideau se transforme en une immense patinoire, que la Commission de la capitale nationale (CCN) présente comme la plus grande du monde. C'est l'une des attractions les plus emblématiques de la capitale fédérale. Mais le 24 février 2023, la CCN a fait une annonce inédite : pour la première fois de son histoire, la patinoire n'ouvrirait pas de l'hiver.",
+      "Le problème, c'était la glace. Avant de déclarer la patinoire sécuritaire, les équipes de la CCN vérifient notamment l'épaisseur de la glace. Sur le canal, elles cherchent à obtenir au moins 30 centimètres de bonne glace. Malgré les efforts des équipes, les tests montraient que la glace restait dangereuse. Le Bal de neige, le festival d'hiver de la région, avait même dû se dérouler sans son attraction principale. La CCN a reconnu la déception des amateurs de patinage.",
+      "À l'époque, une saison de patinage sur le canal durait en moyenne une cinquantaine de jours. Si les hivers se réchauffent, comment maintenir la patinoire ouverte ? Pour mieux comprendre l'effet des changements climatiques, la CCN s'est associée à l'Université Carleton pour recueillir des données sur la glace et tester de nouvelles façons de la gérer."
+    ],
+    "glossary": [
+      ["une patinoire", "a skating rink"],
+      ["emblématique", "iconic"],
+      ["inédit", "unprecedented"],
+      ["sécuritaire", "safe (Canadian usage; in France, sûr)"],
+      ["une épaisseur", "a thickness"],
+      ["se dérouler", "to take place"],
+      ["la déception", "disappointment"],
+      ["les changements climatiques", "climate change (usually plural in Québec)"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'a annoncé la CCN le 24 février 2023 ?", "options": ["Que la patinoire ouvrirait plus tôt que prévu", "Que la patinoire n'ouvrirait pas de l'hiver, une première", "Que le canal serait fermé aux bateaux"], "answer": 1, "explain": "Pour la première fois de son histoire, la patinoire du canal Rideau est restée fermée tout l'hiver." },
+      { "type": "fill", "q": "Sur le canal, les équipes visent une ___ de glace d'au moins 30 centimètres.", "answers": ["épaisseur"], "explain": "Le nom épaisseur vient de l'adjectif épais. Le chiffre cité ici concerne le travail des équipes sur le canal Rideau." },
+      { "type": "mcq", "q": "Quelle durée moyenne d'une saison le reportage de 2023 indique-t-il ?", "options": ["29 jours", "Plus de 90 jours", "50 jours"], "answer": 2, "explain": "Une cinquantaine de jours, c'est environ 50 jours. Il s'agit d'une moyenne sur plusieurs hivers." },
+      { "type": "mcq", "q": "Au Canada, on dit qu'une glace est « sécuritaire ». Quel mot emploierait-on plutôt en France ?", "options": ["Glissante", "Sûre", "Salée"], "answer": 1, "explain": "En France, on dirait « une glace sûre ». « Sécuritaire » est un mot courant au Québec et dans le français canadien." },
+      { "type": "mcq", "q": "Que fait la CCN pour s'adapter aux hivers plus doux ?", "options": ["Elle étudie la glace avec l'Université Carleton", "Elle a construit un toit au-dessus du canal", "Elle a déplacé la patinoire à Gatineau"], "answer": 0, "explain": "Avec l'Université Carleton, la CCN recueille des données et teste de nouvelles façons de gérer la glace." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/nouvelle/1956367/patinoire-canal-rideau-ottawa-fermeture-changement-climatique-2023" }
+  },
+  {
+    "id": "meteorite-sur-l-oreiller",
+    "title": "Une météorite tombe dans son lit",
+    "when": "octobre 2021",
+    "paragraphs": [
+      "Une nuit d'octobre 2021, à Golden, en Colombie-Britannique, Ruth Hamilton dormait quand un bruit fracassant l'a réveillée en sursaut. Un morceau de roche venait de traverser le plafond de sa chambre pour s'écraser si près de son visage qu'elle en a senti les débris. Elle a raconté qu'elle avait eu la peur de sa vie.",
+      "Elle a appelé les services d'urgence et, pendant qu'elle parlait au répartiteur, elle a aperçu une roche entre ses deux oreillers. Le policier envoyé sur place a d'abord cru à des débris d'un chantier de construction voisin. Mais au chantier, on lui a répondu qu'il n'y avait pas eu de détonation… et qu'on avait plutôt vu une sorte d'explosion dans le ciel. La roche, gris charbon et de la taille d'un melon, était en fait une météorite. Ruth Hamilton n'a pas été blessée, mais elle est restée assise à trembler pendant quelques heures.",
+      "Elle a ensuite prêté la météorite à l'Université Western, à London, en Ontario, pour qu'on l'étudie. C'est une chondrite, l'un des types de météorites les plus courants sur Terre. Selon les premières hypothèses, elle proviendrait de la ceinture d'astéroïdes. Les chercheurs disposent à la fois de la pierre et de données sur sa trajectoire. La roche appartient à la famille des chondrites ordinaires, mais rares sont les gens qui en découvrent une dans leur lit !"
+    ],
+    "glossary": [
+      ["réveiller en sursaut", "to wake (someone) with a start"],
+      ["le plafond", "the ceiling"],
+      ["un répartiteur", "an emergency dispatcher"],
+      ["un oreiller", "a pillow"],
+      ["un chantier", "a construction site"],
+      ["prêter", "to lend"],
+      ["la ceinture d'astéroïdes", "the asteroid belt"],
+      ["appartenir à", "to belong to"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Où Ruth Hamilton a-t-elle trouvé la roche ?", "options": ["Dans sa cuisine", "Entre ses deux oreillers", "Sur son toit"], "answer": 1, "explain": "Pendant son appel aux services d'urgence, elle a aperçu la roche entre ses deux oreillers." },
+      { "type": "mcq", "q": "Qu'a d'abord pensé le policier ?", "options": ["Que c'étaient des débris d'un chantier voisin", "Que c'était une mauvaise blague", "Qu'un avion avait perdu une pièce"], "answer": 0, "explain": "Il a pensé à un chantier de construction, mais on lui a dit qu'il n'y avait pas eu de détonation, plutôt une explosion dans le ciel." },
+      { "type": "fill", "q": "Ruth Hamilton a ___ la météorite à une université pour qu'on l'étudie. (prêter, passé composé)", "answers": ["prêté"], "explain": "Prêter = to lend (on rend l'objet ensuite). Au passé composé : elle a prêté." },
+      { "type": "mcq", "q": "À quelle famille appartient la roche trouvée dans le lit ?", "options": ["Aux roches volcaniques", "Aux météorites de fer", "Aux chondrites ordinaires"], "answer": 2, "explain": "Ici, appartenir à signifie faire partie de. La roche est une chondrite ordinaire." },
+      { "type": "mcq", "q": "Pourquoi le texte dit-il que la météorite « proviendrait » de la ceinture d'astéroïdes ?", "options": ["Parce que c'est une hypothèse des chercheurs, pas une certitude", "Parce que l'événement aura lieu dans le futur", "Parce que c'est une erreur de conjugaison"], "answer": 0, "explain": "Les journalistes utilisent le conditionnel pour une information non confirmée : « elle proviendrait » = it is thought to come from." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/nouvelle/1854761/datation-trahectoire-orbite-pret-hamilton" },
+    "further": [
+      {"name": "Radio-Canada · Le récit de Ruth Hamilton", "url": "https://ici.radio-canada.ca/nouvelle/1830924/meteorite-golden-ruth-hamilton-chambre"},
+      {"name": "Brown et coll. · La météorite de Golden", "url": "https://arxiv.org/abs/2310.17822"}
+    ]
+  },
+  {
+    "id": "anticosti-patrimoine-mondial",
+    "title": "Anticosti, un joyau de l'humanité",
+    "when": "septembre 2023",
+    "paragraphs": [
+      "Le 19 septembre 2023, réuni à Riyad, en Arabie saoudite, le Comité du patrimoine mondial de l'UNESCO a ajouté l'île d'Anticosti à sa prestigieuse liste. Située dans le golfe du Saint-Laurent, l'île est 17 fois plus grande que l'île de Montréal. Pourtant, ce n'est pas sa taille qui lui vaut cet honneur, mais sa géologie.",
+      "Ses falaises et ses cailloux gardent les traces de la première des cinq grandes extinctions de masse de l'histoire, il y a 444 millions d'années. Les fossiles y sont abondants, variés et bien préservés, ce qui permet un travail scientifique de classe mondiale. Joëlle Dufour, responsable du volet scientifique au centre d'interprétation de l'île, compare le site à un laboratoire à ciel ouvert. Le site protégé comprend les falaises qui font le tour de l'île et le lit des rivières Jupiter et Vauréal, mais pas le village de Port-Menier.",
+      "Pour les quelque 200 résidents de l'époque, la reconnaissance était une source de fierté qui soulevait aussi une question. Comment accueillir les visiteurs avec une trentaine de chambres à peine ? En septembre 2023, la mairesse, Hélène Boulanger, s'attendait à voir arriver plus de scientifiques et de touristes. Elle comptait rappeler aux gouvernements les besoins de la population, notamment en eau potable. L'aide promise se faisait toujours attendre."
+    ],
+    "glossary": [
+      ["le patrimoine mondial", "world heritage"],
+      ["une falaise", "a cliff"],
+      ["une extinction de masse", "a mass extinction"],
+      ["à ciel ouvert", "open-air"],
+      ["le volet", "the part, the side (of a project)"],
+      ["la mairesse", "the (female) mayor (standard in Québec)"],
+      ["l'eau potable", "drinking water"],
+      ["se faire attendre", "to be slow in coming"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Pourquoi Anticosti a-t-elle été inscrite au patrimoine mondial ?", "options": ["Pour sa grande taille", "Pour sa géologie et ses fossiles", "Pour ses phares historiques"], "answer": 1, "explain": "Ce n'est pas sa taille, mais sa géologie : ses roches et ses fossiles racontent une extinction de masse." },
+      { "type": "mcq", "q": "De quel événement les roches d'Anticosti gardent-elles la trace ?", "options": ["La première des cinq grandes extinctions de masse", "La disparition des dinosaures", "La dernière période glaciaire"], "answer": 0, "explain": "Il y a 444 millions d'années, bien avant les dinosaures, a eu lieu la première des cinq grandes extinctions de masse." },
+      { "type": "fill", "q": "Parmi les besoins de la population, on cite l'eau ___. (safe to drink)", "answers": ["potable"], "explain": "L'eau potable est l'eau qu'on peut boire sans danger." },
+      { "type": "mcq", "q": "Quelle partie de l'île ne fait pas partie du site protégé ?", "options": ["Les falaises", "Le lit de la rivière Vauréal", "Le village de Port-Menier"], "answer": 2, "explain": "Le site comprend les falaises et le lit des grandes rivières, mais le village de Port-Menier en est exclu." },
+      { "type": "mcq", "q": "Que veut dire « une aide qui se fait toujours attendre » ?", "options": ["Une aide qui arrive très vite", "Une aide promise qui n'est pas encore arrivée", "Une aide que l'île a refusée"], "answer": 1, "explain": "Se faire attendre = tarder à arriver. Les gouvernements ont promis de l'aide, mais elle n'était pas encore là." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/nouvelle/2011382/ile-anticosti-patrimoine-mondial-unesco" }
+  },
+  {
+    "id": "epave-du-terror",
+    "title": "L'épave du Terror sort de l'oubli",
+    "when": "septembre 2016",
+    "paragraphs": [
+      "En 1845, l'expédition Franklin quitte l'Angleterre avec deux navires, le HMS Erebus et le HMS Terror. Son but : trouver le passage du Nord-Ouest, une route maritime à travers l'Arctique canadien. Aucun des deux ne reviendra. En 1846, ils restent pris dans les glaces, pour des raisons encore mystérieuses. Il faudra attendre 2014 pour qu'on retrouve l'épave de l'Erebus. Restait celle du Terror.",
+      "Au début de septembre 2016, l'équipe de l'Arctic Research Foundation naviguait au Nunavut, près de Gjoa Haven. Un membre inuit de l'équipage a alors parlé au chef des opérations, Adrian Schimnowski, de quelque chose qu'il avait vu sept ans plus tôt dans les environs : le bout d'un mât qui sortait de la glace. L'équipage a aussitôt fait un détour pour aller voir. Après deux heures et demie de recherche, il a repéré une épave au large de l'île King William. Parcs Canada a confirmé plus tard ce mois-là qu'il s'agissait bien du Terror.",
+      "Les images sous-marines ont étonné tout le monde. Adrian Schimnowski a été frappé par le bon état du navire. À l'intérieur, on voyait les pièces où vivaient les matelots, et tout semblait en ordre, comme si l'équipage avait pris ce dont il avait besoin avant d'abandonner le navire. Cette découverte, rendue possible par le témoignage d'un Inuk, pourrait aider à comprendre ce qui s'est réellement passé pendant l'expédition."
+    ],
+    "glossary": [
+      ["une épave", "a shipwreck"],
+      ["le passage du Nord-Ouest", "the Northwest Passage"],
+      ["rester pris dans les glaces", "to get stuck in the ice"],
+      ["un mât", "a mast"],
+      ["repérer", "to spot, to locate"],
+      ["au large de", "off (the coast of)"],
+      ["un matelot", "a sailor"],
+      ["un Inuk, des Inuit", "one Inuk, several Inuit"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Quel était le but de l'expédition Franklin ?", "options": ["Trouver le passage du Nord-Ouest", "Atteindre le pôle Nord", "Chasser la baleine"], "answer": 0, "explain": "L'expédition cherchait une route maritime à travers l'Arctique canadien : le passage du Nord-Ouest." },
+      { "type": "mcq", "q": "Qu'est-ce qui a mis l'équipe sur la piste du Terror ?", "options": ["Une vieille carte retrouvée dans un musée", "Le témoignage d'un membre inuit de l'équipage", "Un signal capté par satellite"], "answer": 1, "explain": "Un membre inuit de l'équipage avait vu, sept ans plus tôt, le bout d'un mât sortir de la glace." },
+      { "type": "fill", "q": "En inuktitut, le pluriel est Inuit. Quel est le singulier ? ___", "answers": ["Inuk"], "explain": "En inuktitut, Inuk est le singulier et Inuit le pluriel. En français, on rencontre aussi un Inuit et des Inuits." },
+      { "type": "mcq", "q": "Pourquoi l'épave a-t-elle étonné les chercheurs ?", "options": ["Elle était coupée en deux", "Elle avait été pillée", "Elle était en excellent état"], "answer": 2, "explain": "Les images montraient des pièces bien conservées où tout semblait encore en ordre." },
+      { "type": "mcq", "q": "Dans « Aucun des deux ne reviendra », pourquoi utilise-t-on le futur ?", "options": ["Pour annoncer la suite d'un récit raconté au présent", "Pour exprimer une hypothèse", "Pour parler d'une habitude"], "answer": 0, "explain": "Le premier paragraphe raconte le passé au présent (le présent historique) ; le futur annonce alors ce qui arrivera ensuite." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/nouvelle/802746/nsm-terror-expedition-franklin-epave-retrouvee-identifiee" },
+    "further": [
+      {"name": "Radio-Canada · La confirmation de Parcs Canada", "url": "https://ici.radio-canada.ca/nouvelle/805311/franklin-bateau-parcs-canada-confirme-decouverte-arctique"},
+      {"name": "OQLF · Les noms de peuples autochtones", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25335/la-typographie/majuscules/emploi-de-la-majuscule-pour-des-types-de-denominations/designations-de-peuples-autochtones"}
+    ]
+  },
+  {
+    "id": "celine-dion-tour-eiffel",
+    "title": "Céline Dion chante sur la tour Eiffel",
+    "when": "juillet 2024",
+    "paragraphs": [
+      "Le 26 juillet 2024, la cérémonie d'ouverture des Jeux olympiques de Paris se déroulait sur la Seine et sur ses berges, imaginée par le directeur artistique français Thomas Jolly. Le clou du spectacle est arrivé vers 23 h 15, heure de Paris (17 h 15 au Québec) : Céline Dion est montée sur scène dans la tour Eiffel pour chanter Hymne à l'amour, le classique d'Édith Piaf, accompagnée au piano par Scott Price.",
+      "C'était un retour très attendu. La chanteuse québécoise n'était pas montée sur scène depuis mars 2020. La pandémie avait d'abord forcé le report d'une partie de sa tournée mondiale, puis, en décembre 2022, elle avait annoncé qu'elle souffrait du syndrome de la personne raide, un trouble neurologique rare. La rumeur de sa présence aux Jeux courait depuis avril, quand elle avait fait la couverture de l'édition française du magazine Vogue. Elle avait alors expliqué que son retour sur scène dépendrait de son état de santé.",
+      "Les éloges ont vite déferlé sur les réseaux sociaux. François Legault, alors premier ministre du Québec, a exprimé sa fierté. Le premier ministre canadien de l'époque, Justin Trudeau, a rappelé les épreuves que la chanteuse avait dû surmonter pour pouvoir chanter à Paris."
+    ],
+    "glossary": [
+      ["les berges", "the riverbanks"],
+      ["le clou du spectacle", "the highlight of the show"],
+      ["monter sur scène", "to go on stage, to perform"],
+      ["le report", "the postponement"],
+      ["un trouble neurologique", "a neurological disorder"],
+      ["faire la couverture", "to be on the cover"],
+      ["déferler", "to pour in, to flood in (like waves)"],
+      ["surmonter une épreuve", "to overcome a hardship"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Quelle chanson Céline Dion a-t-elle interprétée ?", "options": ["Pour que tu m'aimes encore", "Hymne à l'amour, d'Édith Piaf", "La Marseillaise"], "answer": 1, "explain": "Elle a chanté Hymne à l'amour, un classique d'Édith Piaf, accompagnée au piano par Scott Price." },
+      { "type": "mcq", "q": "Depuis quand n'était-elle pas montée sur scène ?", "options": ["Depuis mars 2020", "Depuis décembre 2022", "Depuis avril 2024"], "answer": 0, "explain": "Son dernier spectacle datait de mars 2020. En décembre 2022, elle a annoncé sa maladie ; en avril 2024, elle faisait la couverture de Vogue." },
+      { "type": "fill", "q": "La pandémie a forcé le ___ d'une partie de sa tournée. (= postponement)", "answers": ["report"], "explain": "Le report vient du verbe reporter (to postpone) : on reporte un spectacle à plus tard." },
+      { "type": "mcq", "q": "Qu'avait expliqué Céline Dion avant les Jeux ?", "options": ["Qu'elle consulterait un médecin le lendemain", "Qu'elle refusait de chanter aux Jeux", "Que son retour sur scène dépendait de sa santé"], "answer": 2, "explain": "À l'époque de l'entrevue, l'état de santé de la chanteuse devait déterminer la date de son retour." },
+      { "type": "mcq", "q": "« Les éloges ont déferlé » : quelle image ce verbe évoque-t-il ?", "options": ["Des vagues qui arrivent en grand nombre", "Un feu qui s'éteint", "Une porte qui se ferme"], "answer": 0, "explain": "Déferler se dit des vagues qui se brisent sur la plage ; au figuré, les compliments arrivent en masse." }
+    ],
+    "source": { "name": "La Presse", "url": "https://www.lapresse.ca/arts/spectacles/2024-07-26/ceremonie-d-ouverture-des-jeux/celine-dion-chante-hymne-a-l-amour-a-paris.php" }
+  },
+  {
+    "id": "crise-du-verglas",
+    "title": "1998 : le Québec dans le noir",
+    "when": "janvier 1998",
+    "paragraphs": [
+      "À Montréal, au retour du congé des Fêtes de 1998, la pluie gèle au contact des arbres et des fils électriques. La glace s'y accumule pendant près de quatre jours. La tempête touche des régions aussi éloignées que l'est de l'Ontario et le Nouveau-Brunswick. La Montérégie, au sud de Montréal, est particulièrement éprouvée. Les branches cassent et tombent sur les fils électriques, les écoles ferment et les routes deviennent presque impraticables.",
+      "Le vendredi 9 janvier, surnommé depuis le « vendredi noir », le réseau électrique s'effondre. Dans le sud-ouest du Québec, des centaines de pylônes et de transformateurs cèdent sous le poids de la glace, et 1,4 million de foyers québécois se retrouvent sans électricité, en plein hiver. À Montréal, le métro ne fonctionne que par moments, les feux de circulation s'éteignent et les principaux ponts vers la Rive-Sud sont fermés. On demande même aux Montréalais de limiter leur consommation d'eau, car des usines de traitement de l'eau potable manquent de courant.",
+      "Des dizaines de milliers de sinistrés se réfugient dans des centres de la Croix-Rouge, chez des proches ou même chez des inconnus. L'armée canadienne déploie 12 000 militaires au Québec, ce qui représente alors son plus gros déploiement au pays en temps de paix, et les monteurs de lignes deviennent des héros. Dans le « triangle noir », entre Granby, Saint-Hyacinthe et Saint-Jean-sur-Richelieu, il faudra un mois pour que tous les clients résidentiels d'Hydro-Québec soient rebranchés. Bien des gens en gardent un vif souvenir d'entraide et de débrouillardise… ou un traumatisme."
+    ],
+    "glossary": [
+      ["la pluie verglaçante", "freezing rain"],
+      ["le congé des Fêtes", "the Christmas and New Year holidays (Québec)"],
+      ["s'abattre sur", "to hit, to strike (of a storm)"],
+      ["un pylône", "a transmission tower, a pylon"],
+      ["la Rive-Sud", "the South Shore (south of Montréal)"],
+      ["un sinistré", "a disaster victim"],
+      ["un monteur de lignes", "a power line worker"],
+      ["la débrouillardise", "resourcefulness"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Qu'appelle-t-on le « vendredi noir » ?", "options": ["Le jour des soldes après Noël", "Le 9 janvier 1998, quand le réseau électrique s'est effondré", "Le jour où la tempête a commencé"], "answer": 1, "explain": "Le vendredi 9 janvier 1998, le réseau s'est effondré et 1,4 million de foyers ont perdu l'électricité." },
+      { "type": "fill", "q": "La pluie ___ gèle au contact du sol et des objets. (freezing)", "answers": ["verglaçante"], "explain": "La pluie verglaçante forme du verglas, une couche de glace lisse et lourde. Au Québec, on parle souvent simplement de « verglas »." },
+      { "type": "mcq", "q": "Pourquoi a-t-on demandé aux Montréalais de limiter leur consommation d'eau ?", "options": ["Parce que les tuyaux avaient gelé", "Parce que des usines de traitement de l'eau potable manquaient de courant", "Parce que l'eau était réservée aux militaires"], "answer": 1, "explain": "Sans électricité, les usines de traitement de l'eau potable ne pouvaient plus bien assurer la distribution d'eau potable." },
+      { "type": "mcq", "q": "Quelles villes forment le « triangle noir » ?", "options": ["Montréal, Laval et Longueuil", "Québec, Lévis et Trois-Rivières", "Granby, Saint-Hyacinthe et Saint-Jean-sur-Richelieu"], "answer": 2, "explain": "C'est en Montérégie, entre ces trois villes, que la situation a mis le plus de temps à revenir à la normale." },
+      { "type": "mcq", "q": "Que veut dire « la débrouillardise » ?", "options": ["La peur du noir", "La capacité de se débrouiller, de trouver des solutions", "Le désordre après une tempête"], "answer": 1, "explain": "Se débrouiller = to manage, to get by. La débrouillardise, c'est savoir s'en sortir avec les moyens du bord." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/nouvelle/1076244/verglas-anniversaire-meteo-panne-archives" },
+    "further": [
+      {"name": "Gouvernement du Québec · Les usines de filtration (PDF)", "url": "https://diffusion.mern.gouv.qc.ca/public/biblio/Mono/2016/06/1184140/Rapport.pdf#page=69"}
+    ]
+  },
+  {
+    "id": "canot-a-glace",
+    "title": "Ramer sur les glaces du Saint-Laurent",
+    "when": "janvier 2015",
+    "paragraphs": [
+      "Quand le froid s'installe et que le fleuve Saint-Laurent se couvre de glaces, certains Québécois sortent leur canot. Le canot à glace est un sport bien particulier : cinq coéquipiers doivent ramer, pousser et barrer un canot d'environ 300 livres pour traverser les glaces. En janvier 2015, Renaud McKinnon, alors entraîneur de l'équipe de relève de l'Université du Québec à Rimouski (UQAR), insistait sur les efforts que ce sport exige.",
+      "Dans le canot, chacun a un rôle précis. À l'arrière, le barreur décide des grandes lignes de la course. Deux « moteurs » forcent pour faire avancer le bateau le plus vite possible, et deux autres coéquipiers s'occupent des petits changements de direction. L'entretien de l'embarcation prend du temps aussi. Avant une sortie, l'équipe de l'UQAR a passé six heures à farter son canot. Côté vêtements, les canotiers s'habillent comme des skieurs de fond, avec une veste de sauvetage, des crampons, des bottes en néoprène, des genouillères et des jambières.",
+      "Cette tradition remonte loin. La traversée du fleuve en canot date du début de la colonie, au XVIIe siècle : les canotiers assuraient le passage entre Québec et Lévis quand les glaces se déplaçaient sur le fleuve. La première course de canot à glace a eu lieu en 1894, selon le Circuit québécois de canot à glace. Depuis le 6 février 2014, cette pratique est même désignée comme un élément du patrimoine immatériel du Québec."
+    ],
+    "glossary": [
+      ["ramer", "to row, to paddle"],
+      ["barrer", "to steer (a boat)"],
+      ["une livre", "a pound (about 454 g)"],
+      ["l'équipe de relève", "the up-and-coming team, the junior squad"],
+      ["farter", "to wax (skis or a hull)"],
+      ["le ski de fond", "cross-country skiing"],
+      ["des genouillères", "knee pads"],
+      ["remonter à", "to date back to"]
+    ],
+    "quiz": [
+      { "type": "mcq", "q": "Combien de personnes compte une équipe de canot à glace ?", "options": ["Trois", "Cinq", "Huit"], "answer": 1, "explain": "Cinq coéquipiers rament, poussent et barrent le canot : un barreur, deux « moteurs » et deux personnes qui ajustent la direction." },
+      { "type": "mcq", "q": "Quel est le rôle du barreur ?", "options": ["Il pousse le canot sur la glace", "Il prépare la cire", "Il décide des grandes lignes de la course, à l'arrière"], "answer": 2, "explain": "Assis à l'arrière, le barreur choisit le trajet ; barrer veut dire diriger un bateau." },
+      { "type": "fill", "q": "Avant une sortie, l'équipe a passé six heures à ___ le canot. (= to wax)", "answers": ["farter"], "explain": "Farter = appliquer du fart (de la cire), comme on le fait sous des skis. Après « passer du temps à », on met l'infinitif." },
+      { "type": "mcq", "q": "À quoi servaient les canots bien avant les premières courses ?", "options": ["À entraîner les coureurs", "À relier les deux rives entre Québec et Lévis", "À chasser le phoque"], "answer": 1, "explain": "Le canot permettait de traverser le fleuve même quand les glaces se déplaçaient." },
+      { "type": "fill", "q": "Cette tradition ___ au XVIIe siècle. (remonter, présent)", "answers": ["remonte"], "explain": "Remonter à = to date back to. Au présent : la tradition remonte au XVIIe siècle (à + le = au)." }
+    ],
+    "source": { "name": "Radio-Canada", "url": "https://ici.radio-canada.ca/nouvelle/701246/canot-glace-saint-laurent-coupe-glaces" },
+    "further": [
+      {"name": "Répertoire du patrimoine culturel du Québec · Le canot à glace", "url": "https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?methode=consulter&id=10&type=imma"}
+    ]
   }
 ]

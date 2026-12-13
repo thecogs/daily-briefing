@@ -131,6 +131,7 @@ Scripture, poetry and literature courses (`scripture-study`, `poetry-and-literat
 ```
 
 - Text is plain, with only `**bold**` and `*italic*`; quiz questions follow the course quiz rules above (`mcq` or `fill`), three to six per story.
+- Keep the principal report in `source`. Additional sources can go in `further`, an array of the same name and URL objects with HTTPS links.
 - Never change or reuse an `id`: the day's pick and the quiz result (`tasks._story`) are stored against it. Add stories anywhere in the file; the rotation shows each story once before any repeats.
 - Run `node tools/validate-stories.mjs` after editing. It must pass with no errors.
 
