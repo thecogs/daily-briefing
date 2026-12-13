@@ -21,6 +21,8 @@
   var INDEX_URL = "courses/index.json";
   var RECENT_KEY = "morning-ledger-learn-recent-v1";
   var FRENCH_ID = "french-b1-b2";
+  const MARKETS_ID = "markets-mental-models";
+  const SECOND_VOLUME = "-part-2";
   var REVIEW_ROUND = 10;
   var RING_C = 2 * Math.PI * 34;
   var LANG_RE = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$/;
@@ -89,6 +91,14 @@
   // it gets its own title, its subject's cloth colour and a fountain pen nib.
   var SPINES = {
     "system-architecture": {label:"Architecture",path:"M10 3H22V11H10ZM16 11V17M6 22V17H26V22M2 22H10V29H2ZM22 22H30V29H22ZM13 7H19M16 17V25M14 25H18"},
+    "system-architecture-part-2": {
+      label:"Architecture II",
+      path:"M16 2 26 7 16 12 6 7Z M6 7V17L16 22 26 17V7M16 12V22M6 13 1 16 11 21V30L21 25V20M1 16V25L11 30M26 13 31 16V25L21 30 16 27.5M31 16 21 21V30"
+    },
+    "markets-mental-models": {
+      label:"Market models", book:"Markets",
+      path:"M16 3V27M6 8H26M12 27H20M9 30H23M6 8 1 20H11ZM26 8 21 20H31ZM1 20Q6 28 11 20M21 20Q26 28 31 20M13 8A3 3 0 1 1 19 8A3 3 0 1 1 13 8"
+    },
     "systems-thinking": {label:"Systems",path:"M3 15A13 13 0 0 1 26 8L26 3M26 8H20M29 17A13 13 0 0 1 6 24L6 29M6 24H12M11 16A5 5 0 1 1 21 16A5 5 0 1 1 11 16Z"},
     "greek-mythology": {label:"Mythology",path:"M2 10L16 2L30 10ZM4 13H28M6 13V25M10 13V25M14 13V25M18 13V25M22 13V25M26 13V25M4 26H28M2 29H30"},
     "french-b1-b2": {
@@ -110,9 +120,17 @@
       path: "M8 10C3 12 1 3 7 3H25C31 3 29 12 24 10C21 9 22 5 25 6Q27 7 25 8M24 10H8C11 9 10 5 7 6Q5 7 7 8 " +
         "M11 6H21M8 13H24M10 13V26M14 13V26M18 13V26M22 13V26M8 26H24M6 29H26"
     },
+    "history-and-big-ideas-part-2": {
+      label:"History II",
+      path:"M3 16A13 13 0 1 0 29 16A13 13 0 1 0 3 16M16 3C7 9 7 23 16 29C25 23 25 9 16 3M16 3V29M3 16H29M6 8Q16 12 26 8M6 24Q16 20 26 24"
+    },
     "biology-how-life-works": {
       label: "Biology",
       path: "M8 2C8 16 24 16 24 30M24 2C24 16 8 16 8 30M9 5H23M11 9H21M14 13H18M14 19H18M11 23H21M9 27H23"
+    },
+    "biology-how-life-works-part-2": {
+      label:"Biology II",
+      path:"M5 28 25 8M9 24C0 5 20 8 29 2 27 17 23 29 9 24ZM13 20 13 14M17 16 18 10M13 20 21 20M17 16 24 15"
     },
     "medicine-how-the-body-works": {
       label: "Medicine",
@@ -134,15 +152,20 @@
   // each volume. All the lettering is live text, including on new courses.
   function cover(c) {
     const mark = SPINES[c.id];
+    const label = (mark?.book || mark?.label || c.title).replace(/ II$/, "\nII");
     const motifs = {
       "french-b1-b2": [8, "M0 -22Q-19 -31 0 -46Q19 -31 0 -22M0 -26V-41"],
       "system-architecture": [12, "M-13 -19V-34H13V-19M-8 -34V-39H8V-34M0 -39V-45"],
+      "system-architecture-part-2": [8, "M-8 -25L0 -40 8 -25M-8 -33L0 -46 8 -33M0 -22V-32"],
+      "markets-mental-models": [24, "M-3 -24L0 -43 3 -24M0 -28V-37"],
       "systems-thinking": [6, "M0 -22C42 -23 14 -61 -13 -34S-10 -18 0 -22Z"],
       "greek-mythology": [24, "M0 -22L-4 -36H4L0 -22M0 -38V-45"],
       "poetry-and-literature": [10, "M0 -22C-21 -33 0 -48 12 -42C-1 -41 8 -29 0 -22Z"],
       "scripture-study": [32, "M0 -23V-46M-2 -24L-3 -37"],
       "history-and-big-ideas": [4, "M-17 -17Q-28 -42 0 -42T17 -17M-13 -19Q-24 -38 0 -38T13 -19"],
+      "history-and-big-ideas-part-2": [8, "M-8 -21L0 -46 8 -21 0 -33ZM0 -46V-33"],
       "biology-how-life-works": [16, "M0 -22Q-14 -38 0 -44Q14 -38 0 -22"],
+      "biology-how-life-works-part-2": [10, "M0 -22Q-14 -40 7 -44Q13 -28 0 -22M0 -22L5 -40"],
       "medicine-how-the-body-works": [12, "M-6 -23C-22 -45 16 -50 6 -23M0 -30V-46"]
     };
     const [n, path] = motifs[c.id] || [16, "M0 -22V-42"];
@@ -151,8 +174,8 @@
     return '<span class="ln-cover" aria-hidden="true"><span class="ln-binding">' +
       '<span class="ln-stamp"><svg viewBox="-50 -50 100 100" stroke="currentColor" stroke-width=".65" fill="none">' +
       '<circle r="47" stroke-dasharray="1 2"/><circle r="22"/><circle r="20"/>' + petals + '</svg>' +
-      engraving(mark) + '</span><span class="ln-volume' + (mark && mark.label.length > 10 ? ' small' : '') + '">' +
-      esc(mark ? mark.label : c.title) + '</span></span></span>';
+      engraving(mark) + '</span><span class="ln-volume' + (label.length > 10 ? ' small' : '') + '">' +
+      esc(label) + '</span></span></span>';
   }
 
   var ICON = {
@@ -259,7 +282,7 @@
       if (str(s.url)) {
         try {
           var u = new URL(s.url.trim());
-          if (u.protocol === "http:" || u.protocol === "https:") { out.href = u.href; out.host = u.hostname.replace(/^www\./, ""); }
+          if (!u.username && !u.password && (u.protocol === "http:" || u.protocol === "https:")) { out.href = u.href; out.host = u.hostname.replace(/^www\./, ""); }
         } catch (e) {}
       }
       return out.author || out.work ? out : null;
@@ -321,12 +344,18 @@
         courses = list.filter(Boolean);
         byId = Object.create(null);
         courses.forEach(function (c) { byId[c.id] = c; });
+        // Either volume remains readable if the other failed to download.
+        for (const c of courses) if (c.id.endsWith(SECOND_VOLUME)) {
+          c.first = byId[c.id.slice(0,-SECOND_VOLUME.length)];
+          if (c.first) c.first.sequel = c;
+        }
         status = "ready";
       })
       .catch(function () { courses = []; byId = Object.create(null); status = "failed"; })
       .then(function () {
         refreshOutside();
-        if (route && !opts.view.querySelector(".kv-page,.mk-page")) render(false);
+        if (route && opts.view.querySelector(".mk-page")) linkMarketLesson();
+        else if (route && !opts.view.querySelector(".kv-page")) render(false);
         if (opts.onReady) { try { opts.onReady(); } catch (e) { console.error(e); } }
       });
   }
@@ -447,7 +476,28 @@
       var e = p.lessons[c.id + "/" + l.id];
       if (e) { done++; at = Math.max(at, e.at); } else if (!next) next = l;
     });
-    return { done: done, total: c.lessons.length, next: next, touched: Math.max(at, (rec || recent())[c.id] || 0) };
+    const touched = Math.max(at, (rec || recent())[c.id] || 0);
+    // Completing the first volume hands off its place in the queue. Never
+    // mark the second one started until it has actually been opened.
+    const prior = c.first?.lessons.map(l=>p.lessons[c.first.id+"/"+l.id]);
+    const finished = prior?.every(Boolean);
+    const priority = finished ? Math.max(touched,...prior.map(e=>e.at)) : touched;
+    return { done, total:c.lessons.length, next, touched, priority,
+      suggest:!prior || finished || touched>0 || done>0 };
+  }
+  function nextCourses(p) {
+    const rec=recent();
+    // Both parts can be in progress. Offer the most recent one in a mix
+    // and leave both available in the subject picker.
+    const choices=courses.map(c=>({c,st:courseState(c,p,rec)}))
+      .filter(x=>x.st.next && x.st.suggest).sort((a,b)=>b.st.priority-a.st.priority);
+    const seen=new Set();
+    return choices.filter(({c})=>{
+      const series=c.first || c;
+      if (seen.has(series)) return false;
+      seen.add(series);
+      return true;
+    });
   }
   function todayRecord() {
     var s = allDays(), k = opts.today();
@@ -807,11 +857,8 @@
       el.innerHTML = head + '<p class="ln-today-note">' + (status === "failed" ? "Courses couldn’t load just now. They’ll be back next time you open the app." : "No courses yet. Tell your agent what you’d like to learn and it will appear here.") + '</p>';
       return;
     }
-    var p = progress(), rec = recent();
-    var states = courses.map(function (c) { return { c: c, st: courseState(c, p, rec) }; }).filter(function (x) { return x.st.next; });
-    var going = states.filter(function (x) { return x.st.done > 0; }).sort(function (a, b) { return b.st.touched - a.st.touched; });
-    var fresh = states.filter(function (x) { return x.st.done === 0; });
-    var picks = going.concat(fresh).slice(0, 3);
+    var p = progress();
+    const picks = nextCourses(p).slice(0,3);
     var pool = reviewPool(p).length;
     var html = head + caseTeaser(true);
     if (!picks.length) html += '<p class="ln-today-note">You’ve finished every lesson in every course. Tell your agent what you’d like to learn next.</p>';
@@ -1274,10 +1321,16 @@
   }
   // Build the lesson search index lazily. Only authored course material is searched.
   let courseIndex=null;
+  function courseSearchTerms(c) {
+    const title=c.title.replace(/\band\b/gi,"&");
+    return c.title+" "+subject(c)+(c.sequel?" Part 1":"")+(title===c.title ? "" : " "+title);
+  }
   function searchLessons(words) {
+      words=words.map(plain).filter(Boolean);
+      if (!words.length) return [];
       if(!courseIndex)courseIndex=courses.flatMap(c=>c.lessons.map(l=>({
-        l,c,title:norm(l.title),topic:norm(c.title+" "+l.unit.title+" "+l.hook),
-        body:norm(l.body.map(b=>[b.text,b.label,b.items?.flat().join(" ")].filter(Boolean).join(" ")).join(" ")+" "+l.takeaways.join(" "))
+        l,c,title:norm(plain(l.title)),topic:norm(plain(courseSearchTerms(c)+" "+l.unit.title+" "+l.hook)),
+        body:norm(plain(l.body.map(b=>[b.text,b.label,b.items?.flat().join(" ")].filter(Boolean).join(" ")).join(" ")+" "+l.takeaways.join(" ")))
       })));
       return courseIndex.map(({l,c,title,topic,body})=>({l,c,score:words.reduce((n,w)=>n<0 ? -1 : title.includes(w)?n+6:topic.includes(w)?n+3:body.includes(w)?n+1:-1,0)}))
         .filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
@@ -1286,7 +1339,7 @@
     const words=norm(term).split(" ").filter(Boolean);
     if (!words.length || status!=="ready") return [];
     const includes=s=>words.every(w=>norm(s).includes(w));
-    const books=courses.filter(c=>includes(c.title)).map(c=>({label:c.title,detail:"Course",href:courseHref(c)}));
+    const books=courses.filter(c=>includes(courseSearchTerms(c))).map(c=>({label:c.title,detail:"Course",href:courseHref(c)}));
     const worked=cases.filter(c=>includes(c.topic+" "+c.title+" "+c.lead)).map(c=>({label:c.title,detail:"Casebook",href:caseLink(c)}));
     const days=allDays(), fields=[];
     for (const {c,past} of casePlan().list) for (const date of past) {
@@ -1375,28 +1428,28 @@
   // Keep the chosen list stable as lessons finish, including after Back.
   let study = null;
   function studyPage(host) {
-    const p=progress(), rec=recent();
-    const states=courses.map(c=>({c, ...courseState(c,p,rec)}))
-      .filter(x=>x.next)
-      .sort((a,b)=>b.touched-a.touched);
+    const p=progress(), mix=nextCourses(p);
+    function candidates(subject) {
+      if (!subject) return mix.map(x=>x.st.next);
+      return byId[subject]?.lessons.filter(l=>!p.lessons[subject+"/"+l.id]) || [];
+    }
     function choose(minutes, subject) {
       let available=minutes;
       const lessons=[];
-      for (const x of states) {
-        if (subject && subject!==x.c.id) continue;
-        const queue=subject ? x.c.lessons.filter(l=>!p.lessons[x.c.id+"/"+l.id]) : [x.next];
-        for (const l of queue) {
-          if (l.minutes>available) break;
-          lessons.push(l);
-          available-=l.minutes;
+      for (const l of candidates(subject)) {
+        if (l.minutes>available) {
+          if (subject) break;
+          continue;
         }
+        lessons.push(l);
+        available-=l.minutes;
       }
       study={minutes,subject,lessons};
     }
     if (!study) choose(15,"");
     host.innerHTML=crumb("#learn","Learn")+'<div class="ln-page narrow study-page">'+
       '<header><h2 class="page-title" tabindex="-1" data-focus>Study session</h2>'+
-      '<p class="ln-sub">Choose a subject or mix the next unfinished lesson from each course. Recently opened courses come first.</p></header>'+
+      '<p class="ln-sub">Choose a course or mix subjects. A mix starts with recent study and takes one lesson per subject.</p></header>'+
       '<div class="study-pickers"><div role="group" aria-label="Time available">'+
       [5,10,15,30].map(n=>'<button type="button" data-budget="'+n+'">'+n+' min</button>').join("")+
       '</div><select aria-label="Study subject"><option value="">Mix subjects</option>'+
@@ -1420,8 +1473,8 @@
         '<span><small>'+esc(l.course.title)+'</small><strong>'+fmt(l.title)+'</strong><span>'+
         (done(l)?"✓ Finished · ":"")+l.minutes+' min</span></span>'+ICON.next+'</a>').join("");
       if (!total) {
-        const options=states.filter(x=>!study.subject || study.subject===x.c.id);
-        const shortest=options.sort((a,b)=>a.next.minutes-b.next.minutes)[0]?.next;
+        const options=candidates(study.subject);
+        const shortest=study.subject ? options[0] : options.sort((a,b)=>a.minutes-b.minutes)[0];
         queue.innerHTML='<div class="ln-empty glass">'+(shortest ?
           'The next lesson needs '+shortest.minutes+' minutes. Try a longer session or <a href="#deck">review French words</a>.' :
           'No unfinished lessons here. <a href="#learn">Browse the library</a>.')+'</div>';
@@ -1457,7 +1510,7 @@
     // Prefer the unfinished lesson the reader actually opened in this tab.
     // After a completion, use the next outstanding lesson in course order.
     const open = states.filter(x=>x.st.next);
-    const touched = open.filter(x=>x.st.touched).sort((a,b)=>b.st.touched-a.st.touched)[0];
+    const touched = open.filter(x=>x.st.priority).sort((a,b)=>b.st.priority-a.st.priority)[0];
     const hero = open.find(x=>x.resume) || touched || open.find(x=>x.c.id==="system-architecture") || open[0];
     html += '<section class="ln-top" aria-label="Up next">';
     if (hero) {
@@ -1489,7 +1542,7 @@
         '<a class="ln-card-main" href="' + courseHref(c) + '">' + cover(c) +
         '<span class="ln-card-text"><span class="ln-card-title">' + esc(c.title) + '</span>' +
         (c.tagline ? '<span class="ln-card-tag">' + fmt(c.tagline) + '</span>' : "") +
-        (c.level ? '<span class="ln-level">' + esc(c.level) + '</span>' : "") + '</span></a>' +
+        (c.level ? '<span class="ln-level">' + (c.sequel ? "Part 1 · " : "") + esc(c.level) + '</span>' : "") + '</span></a>' +
         bar(st.done / st.total) +
         '<div class="ln-card-foot"><div class="ln-card-meta"><span class="ln-card-count">' + st.done + ' of ' + st.total + ' lessons</span>' +
         (st.next ? '<span class="ln-next-time">Next · ' + st.next.minutes + ' min</span>' : '<span class="ln-chip ok">' + ICON.check + 'Complete</span>') + '</div>' +
@@ -1500,6 +1553,24 @@
     html += courses.length ? '<div class="ln-empty ln-no-match" hidden><p>No courses match these filters. Length applies to the next unfinished lesson.</p><button class="ln-btn" type="button">Clear filters</button></div>' :
       '<div class="ln-empty glass"><p>No courses are available right now.</p></div>';
     return html + '</div>';
+  }
+  // A reading can open before the courses finish loading. Attach the
+  // companion link in place so the reader keeps any answer already given.
+  function linkMarketLesson() {
+    const article=opts.view.querySelector(".mk-article");
+    const course=byId[MARKETS_ID], lesson=course?.lessonById[article?.dataset.lesson];
+    if (!article || !lesson || article.querySelector(".ln-series")) return;
+    const link=document.createElement("a");
+    link.className="ln-series";
+    link.href=lessonHref(lesson);
+    link.textContent=course.title+" · "+plain(lesson.title)+" →";
+    article.append(link);
+  }
+  function relatedVolume(c) {
+    if (c.first) return '<a class="ln-series" href="'+courseHref(c.first)+'">'+ICON.back+'<span>Part 1 · '+esc(c.first.title)+'</span></a>';
+    if (c.sequel) return '<a class="ln-series" href="'+courseHref(c.sequel)+'"><span>Continue to Part 2</span>'+ICON.next+'</a>';
+    if (c.id===MARKETS_ID && window.MarketStudy) return '<a class="ln-series" href="#learn/markets"><span>Companion readings · SEC and St. Louis Fed</span>'+ICON.next+'</a>';
+    return "";
   }
   function courseHTML(c) {
     var p = progress(), st = courseState(c, p);
@@ -1516,7 +1587,7 @@
       '<div class="ln-cp-text"><strong>' + (st.done === st.total ? "Course complete" : st.done ? Math.round(st.done / st.total * 100) + "% through" : "Not started yet") + '</strong>' +
       (st.next ? '<span>Up next: ' + fmt(st.next.title) + '</span>' : '<span>Every lesson finished. Nicely done.</span>') + '</div>' +
       (st.next ? '<a class="ln-btn primary" href="' + lessonHref(st.next) + '">' + (st.done ? "Continue" : "Start") + ICON.next + '</a>' : "") + '</div>' +
-      '</header>';
+      relatedVolume(c) + '</header>';
     c.units.forEach(function (u) {
       var ud = u.lessons.filter(function (l) { return p.lessons[c.id + "/" + l.id]; }).length;
       html += '<section class="ln-unit glass"><div class="ln-unit-head"><span class="ln-unit-num">Unit ' + u.n + '</span><span class="ln-unit-count">' + ud + '/' + u.lessons.length + '</span></div>' +
@@ -1545,6 +1616,31 @@
     }
     return html + '</div>';
   }
+  // Keep bibliographies separate from the plain-text course format. Load
+  // once on demand, with no effect on reading or grading if unavailable.
+  let bibliography;
+  function bindSources(root,l) {
+    const panel=root.querySelector(".ln-lesson-sources");
+    if (!panel) return;
+    const list=panel.querySelector("ol");
+    panel.ontoggle=async()=>{
+      if (!panel.open) return;
+      list.textContent="Loading sources…";
+      bibliography ??= fetch("data/lesson-sources.json",{cache:"no-cache"})
+        .then(r=>r.ok ? r.json() : null).catch(()=>null);
+      const data=await bibliography;
+      const items=cleanSources(data?.[l.course.id+"/"+l.id]).filter(s=>s.work && s.href.startsWith("https:"));
+      if (!items.length) {
+        // A cached copy from a different release may lack just this lesson.
+        bibliography=null;
+        list.textContent="Sources unavailable. Reopen this section when online.";
+        return;
+      }
+      list.innerHTML=items.map(s=>'<li><a href="'+esc(s.href)+'" target="_blank" rel="noopener noreferrer">'+
+        '<cite>'+esc(s.work)+'</cite><span>'+esc(s.host)+' ↗</span></a></li>').join("");
+      panel.ontoggle=null;
+    };
+  }
   function lessonHTML(c, l) {
     var p = progress(), e = p.lessons[c.id + "/" + l.id], anthology = isAnthology(l);
     var prev = c.lessons[l.n - 2], next = c.lessons[l.n];
@@ -1558,10 +1654,18 @@
       (e ? '<span class="ln-chip ok">' + ICON.check + 'Done · best ' + e.best + '/' + e.t + '</span>' : "") + '</div>' +
       '<div class="ln-audio" role="group" aria-label="Listen to this lesson"></div>' +
       '<div class="ln-body' + (anthology ? " anthology" : "") + '">' + blocksHTML(l.body) + '</div>';
+    if (c.id===MARKETS_ID && l.id==="u3-l5") html+='<div class="ln-sequence"></div>';
     if (l.takeaways.length) {
       html += '<section class="ln-takeaways' + (anthology ? " verbatim" : "") + '"><h3>Takeaways</h3><ul>' + l.takeaways.map(function (t) {
         return '<li>' + ICON.check + '<span>' + fmtLines(t) + '</span></li>';
       }).join("") + '</ul></section>';
+    }
+    if (c.id===MARKETS_ID || c.id.endsWith(SECOND_VOLUME)) {
+      html+='<details class="ln-sources ln-lesson-sources"><summary>Sources for this lesson</summary><ol></ol></details>';
+    }
+    if (c.id===MARKETS_ID) {
+      const reading=window.MarketStudy?.readings.find(r=>r.lesson===l.id);
+      if (reading) html+='<a class="cb-quick" href="#learn/markets/'+enc(reading.id)+'"><span>Reading</span><strong>'+esc(reading.title)+'</strong>'+ICON.next+'</a>';
     }
     const worked=cases.find(x=>x.course===c.id && x.lesson===l.id);
     if(worked) html+='<a class="cb-quick" href="'+caseLink(worked)+'"><span>Try the case</span><strong>'+esc(worked.title)+'</strong>'+ICON.next+'</a>';
@@ -1569,6 +1673,7 @@
       ? '<section class="ln-cta"><div class="ln-cta-text"><strong>' + (e ? "Have another go?" : "Ready for the quiz?") + '</strong><span>' + plural(l.quiz.length, "question", "questions") + ', one at a time. Misses wait for you in Review.</span></div>' +
         '<button type="button" class="ln-btn primary lg" data-act="quiz">' + (e ? "Retake quiz" : "Start quiz") + '</button></section>'
       : '<section class="ln-cta"><div class="ln-cta-text"><strong>All read?</strong><span>This lesson has no quiz.</span></div><button type="button" class="ln-btn primary lg" data-act="finish">Mark as done</button></section>';
+    if (!next && c.sequel) html+=relatedVolume(c);
     html += '</article><nav class="ln-pager" aria-label="Other lessons">' +
       (prev ? '<a class="ln-pg glass-chip" href="' + lessonHref(prev) + '"><span class="ln-pg-dir">' + ICON.back + 'Previous</span><span class="ln-pg-title">' + fmt(prev.title) + '</span></a>' : '<span></span>') +
       (next ? '<a class="ln-pg next glass-chip" href="' + lessonHref(next) + '"><span class="ln-pg-dir">Next' + ICON.next + '</span><span class="ln-pg-title">' + fmt(next.title) + '</span></a>'
@@ -1834,7 +1939,9 @@
       (missed.length ? '<p class="ln-result-note">' + ICON.review + plural(missed.length, "missed question is", "missed questions are") + ' waiting in Review.</p>' : "") +
       '<div class="ln-result-actions">' +
       (study?.lessons.includes(l) ? '<a class="ln-btn lg" href="#learn/study">Back to study session</a>' : '') +
-      (next ? '<a class="ln-btn primary lg" href="' + lessonHref(next) + '">Next lesson' + ICON.next + '</a>' : '<a class="ln-btn primary lg" href="#learn">All courses</a>') +
+      (next ? '<a class="ln-btn primary lg" href="' + lessonHref(next) + '">Next lesson' + ICON.next + '</a>' :
+        (c.sequel ? '<a class="ln-btn primary lg" href="'+courseHref(c.sequel)+'">Continue to Part 2'+ICON.next+'</a>' : "") +
+        '<a class="ln-btn lg'+(c.sequel ? "" : " primary")+'" href="#learn">All courses</a>') +
       '<a class="ln-btn lg" href="' + courseHref(c) + '">Back to course</a>' +
       (total ? '<button type="button" class="ln-btn lg" data-act="quiz">Retake quiz</button>' : "") +
       '</div></section></div>';
@@ -1921,7 +2028,10 @@
     }
     else if(route[0]==="markets" && route.length<=2 && window.MarketStudy) {
       if(route[1] && !window.MarketStudy.readings.some(r=>r.id===route[1])) root.innerHTML=notFoundHTML("That reading");
-      else window.MarketStudy.show(root,route[1],opts);
+      else {
+        window.MarketStudy.show(root,route[1],opts);
+        linkMarketLesson();
+      }
     }
     else if (status !== "ready") root.innerHTML = statusHTML();
     else if (!route.length) {
@@ -1943,7 +2053,10 @@
       else if (!cl.l) root.innerHTML = notFoundHTML("That lesson");
       else {
         root.innerHTML=lessonHTML(cl.c,cl.l);
+        const sequence=root.querySelector(".ln-sequence");
+        if (sequence) window.MarketStudy?.sequence?.(sequence);
         bindNarration(root);
+        bindSources(root,cl.l);
         window.Vault?.lesson(root,{source:plain(cl.l.title),subject:subject(cl.c),href:lessonHref(cl.l)});
         lastReading=cl.l; touch(cl.c.id);
       }
@@ -2016,7 +2129,14 @@
     },
     show: function (parts) {
       if (!opts) return;
-      if (!parts) { route = null; stopSpeech(); return; }
+      if (!parts) {
+        // Opening a lesson changes the suggested course even before a quiz is saved.
+        const leaving=route!==null;
+        route = null;
+        stopSpeech();
+        if (leaving && status==="ready") renderToday();
+        return;
+      }
       var key = parts.join("/");
       var changed = route === null || key !== routeKey;
       route = parts;
@@ -2031,14 +2151,11 @@
       return true;
     },
     historyHTML: function (day) { return opts ? historyHTML(day) : ""; },
-    // Today's routine keeps course order even when the library has a specific lesson open. Use the
-    // next lesson in the course touched most recently, else the
-    // first course not finished. { href, title, course } or null (courses not loaded, or all done).
+    // Today's routine follows recent study, including a newly available
+    // second volume. Within each course keep the original lesson order.
     suggestNext: function () {
       if (!opts || status !== "ready") return null;
-      var p = progress(), rec = recent();
-      var open = courses.map(function (c) { return { c: c, st: courseState(c, p, rec) }; }).filter(function (x) { return x.st.next; });
-      var pick = open.filter(function (x) { return x.st.touched; }).sort(function (a, b) { return b.st.touched - a.st.touched; })[0] || open[0];
+      const pick = nextCourses(progress())[0];
       return pick ? { href: lessonHref(pick.st.next), title: plain(pick.st.next.title), course: pick.c.title } : null;
     },
     // Whether that lesson exists in the loaded catalogue: true or false, or null while courses are loading.

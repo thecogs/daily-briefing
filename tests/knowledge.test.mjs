@@ -4,9 +4,9 @@ import {readFileSync} from "node:fs";
 import vm from "node:vm";
 
 const source=file=>readFileSync(new URL("../"+file,import.meta.url),"utf8");
-function app() {
+function app(localStorage) {
   const noop=()=>{}, window={addEventListener:noop,__DECK_TEST__:true};
-  const requests=[], env=vm.createContext({window,console,URL,crypto,setTimeout:noop,clearTimeout:noop,
+  const requests=[], env=vm.createContext({window,console,URL,crypto,localStorage,requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,
     document:{addEventListener:noop,getElementById:()=>null,querySelector:()=>null},
     fetch:async file=>{requests.push(file);return {ok:true,json:async()=>JSON.parse(source(file))};}});
   const load=file=>{
@@ -14,15 +14,160 @@ function app() {
     vm.runInContext(source(file),env,{filename:file});
     return env.module.exports;
   };
-  for (const name of ["state","learn","deck","finder","bible"]) load(name+".js");
+  for (const name of ["state","markets","learn","deck","finder","bible"]) load(name+".js");
   const notes=load("vault.js"), recall=load("recall.js");
-  return {window,requests,model:window.AppState.vault,notes,recall};
+  return {window,requests,env,model:window.AppState.vault,notes,recall};
 }
 const id="n-0123456789abcdef01234567", day="2026-03-07";
 const input={text:"Café au lait",subject:"French",source:"Jean-Guy",tags:["Québec","drink"],
   href:"#story/le-coq-maurice",prompt:"Which drink?"};
 const {model,recall,notes}=app();
 const start=model.edit({},id,undefined,input,day,100);
+
+test("Barnaby also finds earlier Finance Bot takeaways without rewriting the original source",()=>{
+  const saved={...input,subject:"Markets",source:"Finance Bot",tags:[]};
+  assert.ok(notes.matches(saved,app().window.BriefFinder.matcher("Barnaby")));
+  assert.equal(saved.source,"Finance Bot");
+});
+
+const sequels=["system-architecture","history-and-big-ideas","biology-how-life-works"];
+const additions=["markets-mental-models",...sequels.map(id=>id+"-part-2")];
+const course=id=>JSON.parse(source("courses/"+id+".json"));
+
+test("Each new lesson has terms, quiz, working note route and a bibliography in the bundled library",()=>{
+  const refs=JSON.parse(source("data/lesson-sources.json"));
+  const catalogue=JSON.parse(source("courses/index.json")).courses;
+  assert.equal(catalogue.length,new Set(catalogue).size);
+  for (const first of sequels) {
+    assert.equal(catalogue[catalogue.indexOf(first)+1],first+"-part-2");
+    assert.equal(course(first).color,course(first+"-part-2").color);
+  }
+  for (const id of additions) {
+    assert.ok(catalogue.includes(id));
+    const c=course(id);
+    assert.equal(c.units.length,4);
+    for (const u of c.units) {
+      assert.deepEqual(u.lessons.map(l=>l.kind),["bite","bite","bite","bite","deep"]);
+      for (const l of u.lessons) {
+        const key=id+"/"+l.id, deep=l.kind==="deep";
+        assert.ok(model.validLink("#learn/"+key),key);
+        assert.ok(l.body.some(b=>b.type==="terms" && b.items.length>=2),key);
+        assert.ok(l.quiz.length>=(deep?6:4),key);
+        assert.ok(l.minutes>=(deep?15:5) && l.minutes<=(deep?25:8),key);
+        assert.ok(refs[key]?.length,key);
+        for (const {work,url} of refs[key]) {
+          const link=new URL(url);
+          assert.ok(work.trim() && link.protocol==="https:" && !link.username && !link.password,key);
+        }
+        assert.equal(new Set(refs[key].map(s=>s.url)).size,refs[key].length,key);
+      }
+    }
+  }
+});
+
+test("Library, Finder, Notes and Recall distinguish the four courses, their first volumes and the five readings",async()=>{
+  const {window:w,requests,recall}=app();
+  const attempts={};
+  await new Promise(resolve=>w.Learn.init({view:{addEventListener(){}},getStore:()=>({[day]:{_learn:attempts}}),today:()=>day,onReady:resolve}));
+  const before=requests.length;
+  for (const part of [1,2]) {
+    const expected="#learn/history-and-big-ideas"+(part===2?"-part-2":"");
+    assert.equal(w.Learn.findStudy("History & Big Ideas Part "+part)[0]?.href,expected);
+  }
+  for (const id of additions) {
+    const c=course(id), lesson=c.units[0].lessons[0], key=id+"/"+lesson.id;
+    assert.ok(w.Learn.hasLesson(id,lesson.id));
+    assert.ok(w.Learn.findStudy(c.title).some(x=>x.href==="#learn/"+id));
+    for (const text of [lesson.title,lesson.takeaways[0],lesson.body.find(b=>b.type==="terms").items[0][0]]) {
+      assert.ok(w.Learn.findStudy(text.replaceAll("*","")).some(x=>x.href==="#learn/"+key),key);
+    }
+    const t=lesson.quiz.length;
+    attempts[key]={s:t-1,t,m:[0],at:100};
+  }
+  const empty=model.merge({}), info=w.Learn.knowledge(empty);
+  const cards=recall.collection(empty,info), {subjects}=recall.report(cards,info);
+  assert.equal(subjects.length,JSON.parse(source("courses/index.json")).courses.length+1);
+  assert.equal(subjects.find(s=>s.href==="#learn/markets").length,5);
+  for (const key of Object.keys(attempts)) {
+    const s=subjects.find(s=>s.href==="#learn/"+key.split("/")[0]);
+    assert.deepEqual([s.done,s.length,s.due],[1,20,1]);
+    const card=cards.find(c=>c.key===key+"#0");
+    assert.equal(card.href,"#learn/"+key);
+    assert.equal(card.subject,s.name);
+  }
+  assert.equal(requests.length,before);
+});
+
+test("Today's routine carries a completed volume forward without granting Part 2 credit",async()=>{
+  for (const first of sequels) {
+    const {window:w}=app(), records={};
+    const days={[day]:{_learn:records}};
+    const lessons=course(first).units.flatMap(u=>u.lessons);
+    for (const l of lessons.slice(0,-1)) records[first+"/"+l.id]={s:3,t:4,at:100};
+    await new Promise(resolve=>w.Learn.init({view:{addEventListener(){}},getStore:()=>days,today:()=>day,onReady:resolve}));
+    const last=first+"/"+lessons.at(-1).id, second="#learn/"+first+"-part-2";
+    assert.equal(w.Learn.suggestNext().href,"#learn/"+last);
+    records[last]={s:6,t:6,at:200};
+    assert.equal(w.Learn.suggestNext().href,second+"/u1-l1");
+    assert.equal(w.Learn.knowledge(model.merge({})).subjects.find(s=>s.href===second).done,0);
+    records["markets-mental-models/u1-l1"]={s:4,t:4,at:300};
+    assert.equal(w.Learn.suggestNext().href,"#learn/markets-mental-models/u1-l2");
+  }
+});
+
+async function openReader() {
+  const saved=new Map(), {window:w,env}=app({getItem:key=>saved.get(key)});
+  w.Writer.setItem=(key,value)=>saved.set(key,value);
+  w.scrollTo=()=>{};
+  const tile={querySelectorAll:()=>[]}, list={}, panel={open:true,querySelector:()=>list};
+  const view={...tile,addEventListener(){},setAttribute(){},
+    querySelector:s=>s===".ln-audio"?{}:s===".ln-lesson-sources"?panel:null};
+  w.Vault.lesson=()=>{};
+  await new Promise(resolve=>w.Learn.init({view,todayTile:tile,account:"learner",getStore:()=>({}),today:()=>day,onReady:resolve}));
+  return {w,env,tile,list,panel};
+}
+
+test("Opening Part 2 directly updates Today and the note source without marking either volume finished",async()=>{
+  const {w,tile}=await openReader();
+  const first="history-and-big-ideas", second=first+"-part-2", href="#learn/"+second+"/u1-l1";
+  let capture;
+  w.Vault.lesson=(_,ctx)=>{capture=ctx;};
+  assert.ok(!tile.innerHTML.includes(href));
+  w.Learn.show([second,"u1-l1"]);
+  assert.equal(capture.href,href);
+  w.Learn.show(null);
+  assert.ok(tile.innerHTML.includes(href));
+  assert.equal(w.Learn.suggestNext().href,href);
+  const {subjects}=w.Learn.knowledge(model.merge({}));
+  for (const id of [first,second]) assert.equal(subjects.find(s=>s.href==="#learn/"+id).done,0);
+});
+
+test("Lesson sources load on demand, retry an incomplete file, escape titles and share the result",async()=>{
+  const {w,env,list,panel}=await openReader();
+  const id=additions[0], data=JSON.parse(source("data/lesson-sources.json"));
+  const first=id+"/u1-l1";
+  data[first]=[
+    {work:"Unsafe",url:"javascript:alert(1)"},
+    {work:"Untrusted",url:"https://user@example.com/"},
+    {work:"<b>Author</b>",url:"https://example.com/book"}
+  ];
+  let reads=0;
+  env.fetch=async path=>{
+    assert.equal(path,"data/lesson-sources.json");
+    return {ok:true,json:async()=>++reads===1?{}:data};
+  };
+  w.Learn.show([id,"u1-l1"]);
+  assert.equal(reads,0);
+  await panel.ontoggle();
+  assert.match(list.textContent,/unavailable/);
+  await panel.ontoggle();
+  assert.match(list.innerHTML,/&lt;b&gt;Author&lt;\/b&gt;/);
+  assert.doesNotMatch(list.innerHTML,/Unsafe|Untrusted/);
+  w.Learn.show([id,"u1-l2"]);
+  await panel.ontoggle();
+  assert.ok(list.innerHTML.includes(new URL(data[id+"/u1-l2"][0].url).hostname.replace(/^www\./,"")));
+  assert.equal(reads,2);
+});
 
 test("Pasted controls in note metadata become spaces without changing the body or relaxing link validation",()=>{
   const field=value=>({value});
@@ -160,7 +305,7 @@ test("Finder reads the loaded catalogue, terms, takeaways and Bible aliases with
   assert.equal(w.Learn.findStudy("turnstile")[0].href,"#learn/cases/gates/"+day);
   const lesson=JSON.parse(source("courses/french-b1-b2.json")).units.flatMap(u=>u.lessons).find(l=>l.body.some(b=>b.type==="terms"));
   const term=lesson.body.find(b=>b.type==="terms").items[0][0];
-  for(const s of [term,lesson.takeaways[0],lesson.title]) {
+  for(const s of [term,lesson.takeaways[0],lesson.takeaways[0].replaceAll("*",""),lesson.title]) {
     assert.ok(w.Learn.findStudy(s).some(x=>x.href==="#learn/french-b1-b2/"+lesson.id),s);
   }
   assert.equal(w.Bible.findRefs("jn 3:16")[0].href,"#bible/john/3/16");

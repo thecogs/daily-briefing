@@ -280,7 +280,7 @@ a.ln-hist-chip:hover { text-decoration: underline; }
 .ln-stamp { width: 80%; position: relative; }
 .ln-stamp svg { display: block; width: 100%; }
 .ln-stamp .ln-engraving { position: absolute; top: 34%; left: 34%; width: 32%; height: 32%; }
-.ln-volume { font: 550 12cqi/1 var(--display); letter-spacing: -.025em; text-align: center; max-width: 96%; overflow-wrap: anywhere; }
+.ln-volume { font: 550 12cqi/1.1 var(--display); letter-spacing: -.025em; text-align: center; white-space:pre-line; max-width: 96%; overflow-wrap: anywhere; }
 .ln-volume.small { font-size: 9.7cqi; }
 .ln-hero .ln-cover { max-width: 12rem; width: 32%; transform: rotate(-4deg); }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
@@ -359,6 +359,9 @@ a.ln-hist-chip:hover { text-decoration: underline; }
 .ln-course-title { margin: 0.25rem 0 0; font-family: var(--font-read); font-size: 2.25rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.08; }
 .ln-course-tag { margin: 0; font-size: 1.0625rem; color: var(--ink-soft); line-height: 1.4; }
 .ln-course-desc { margin: 0.25rem 0 0; font-family: var(--font-read); font-size: 1.0625rem; line-height: 1.6; }
+.ln-series {display:flex;align-items:center;gap:.4rem;min-height:44px;color:var(--accent);font:600 .95rem/1.4 var(--font-ui);text-underline-offset:.2em}
+.ln-series svg {width:1.1rem;flex:none}
+.ln-reader .ln-series,.mk-article .ln-series {margin-top:1rem}
 .ln-course-progress {
   display: flex; align-items: center; gap: 1rem; width: 100%; margin-top: 0.5rem; padding: 0.875rem 1rem;
   border-radius: var(--r-md); background: var(--inner); box-shadow: inset 0 0 0 1px var(--hairline); flex-wrap: wrap;
@@ -543,6 +546,11 @@ a.ln-hist-chip:hover { text-decoration: underline; }
 .ln-src-year { color: var(--ink-soft); }
 .ln-src-link { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .ln-src-link:hover { text-decoration: underline; }
+.ln-lesson-sources {margin:1.25rem 0;background:var(--inner);border-radius:var(--r-md);font-family:var(--font-ui)}
+.ln-lesson-sources li a {display:flex;flex-direction:column;justify-content:center;min-height:44px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.ln-lesson-sources cite {font:500 1.05rem/1.35 var(--font-read)}
+.ln-lesson-sources li span {color:var(--accent);font-size:.86rem}
+.ln-lesson-sources a:is(:focus-visible,:hover) cite {text-decoration:underline;text-underline-offset:.2em}
 
 .ln-cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline); }
 .ln-cta-text { display: flex; flex-direction: column; gap: 0.125rem; min-width: 12rem; flex: 1; }
@@ -822,6 +830,11 @@ a.ln-hist-chip:hover { text-decoration: underline; }
 .mk-source {display:inline-flex;align-items:center;color:var(--accent);font-weight:580;min-height:44px;line-height:1.4;text-underline-offset:.19em}
 .mk-demo {padding:1rem 1.25rem;margin:1rem 0;background:var(--accent-wash);border-radius:1rem;font-variant-numeric:tabular-nums}
 .mk-demo figcaption {font-weight:650}
+.mk-sequence {font:1rem/1.5 var(--font-ui);font-variant-numeric:tabular-nums}
+.mk-sequence input {max-width:100%}
+.mk-balance {display:grid;grid-template-columns:5rem minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;font-size:.9rem;margin:.65rem 0}
+.mk-balance span+span {height:.6rem;background:var(--accent);border-radius:1rem}
+.mk-balance strong {text-align:right}
 .mk-demo p {margin:.45rem 0}
 .mk-demo label {display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
 .mk-demo input {flex:1;min-width:7rem;min-height:44px;cursor:pointer;accent-color:var(--accent)}

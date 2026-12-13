@@ -1,38 +1,38 @@
 // Readings stay on their publishers' sites. Questions, explanations and the
-// fixed-rate bond illustration work offline without a price feed.
+// interactive bond and withdrawal examples work offline without a price feed.
 (function (root) {
   "use strict";
   const readings=[
     {
-      id:"statements", title:"A profit without the cash", publisher:"SEC",
+      id:"statements", lesson:"u1-l1", title:"A profit without the cash", publisher:"SEC",
       source:"Beginners’ Guide to Financial Statements", url:"https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
       question:"A company reports a profit in December but many of its sales are on credit. Which statement tracks the cash its operations actually generated that month?",
       options:["Balance sheet","Statement of cash flows","Income statement"], answer:1,
       why:"The income statement can include revenue before payment. The cash flow statement tracks cash during the period. A balance sheet shows the position on one date."
     },
     {
-      id:"inflation", title:"What can the money buy?", publisher:"St. Louis Fed",
+      id:"inflation", lesson:"u4-l1", title:"What can the money buy?", publisher:"St. Louis Fed",
       source:"Adjusting for Inflation",url:"https://www.stlouisfed.org/publications/page-one-economics/2023/01/03/adjusting-for-inflation",
       question:"Your income rises by the same percentage as the price of your basket of goods. What happens to the number of baskets you can buy?",
       options:["It stays the same","It rises","It falls"], answer:0,
       why:"The dollars and the cost of a basket grow by the same factor. Dividing one by the other cancels it. A price index lets you make this comparison over time."
     },
     {
-      id:"index", title:"When a fund trails its index", publisher:"SEC",
+      id:"index", lesson:"u2-l3", title:"When a fund trails its index", publisher:"SEC",
       source:"Investor Bulletin: Index Funds",url:"https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-26",
       question:"A fund holds every security in its benchmark in the correct proportions. What could still leave it a little behind the published return?",
       options:["A change in the index that the fund matches exactly","The number of investors alone","Fees and trading costs"], answer:2,
       why:"A benchmark is a calculation. A fund pays expenses to hold and trade its investments. Sampling just part of an index can introduce a separate difference."
     },
     {
-      id:"bonds", title:"The price of a fixed promise", publisher:"SEC",
+      id:"bonds", lesson:"u4-l2", title:"The price of a fixed promise", publisher:"SEC",
       source:"Investor Bulletin: Fixed Income Investments — When Interest Rates Go Up, Prices of Fixed-Rate Bonds Fall",url:"https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-86",
       question:"An existing bond promises fixed payments. New bonds of comparable risk and maturity now pay more. Which adjustment makes the existing bond competitive?",
       options:["Its coupon automatically increases","Its market price falls","Its maturity changes"], answer:1,
       why:"Paying less today for the same future dollars raises the buyer’s yield. The issuer still owes the original payments."
     },
     {
-      id:"curve", title:"The shape of the yield curve", publisher:"St. Louis Fed",
+      id:"curve", lesson:"u4-l3", title:"The shape of the yield curve", publisher:"St. Louis Fed",
       source:"Should We Fear the Inverted Yield Curve?",url:"https://www.stlouisfed.org/publications/page-one-economics/2019/11/29/should-we-fear-the-inverted-yield-curve",
       question:"The two-year Treasury yield exceeds the ten-year yield. What does this observation establish?",
       options:["The ten-year minus two-year spread is negative","Every maturity has a lower yield than the one before it","A recession has already started"], answer:0,
@@ -41,13 +41,47 @@
   ];
   // One year left. The only remaining cash flow is principal plus one coupon.
   const price = rate => 103/(1+rate/100);
-  if (typeof module!=="undefined") module.exports={readings,price};
+  // Two hypothetical years. Withdraw the same amount after each return.
+  const balances = draw=>[
+    Math.round((800-draw)*1.25-draw),
+    Math.round((1250-draw)*.8-draw)
+  ];
+  if (typeof module!=="undefined") module.exports={readings,price,balances};
   if (!root) return;
   function add(parent,tag,text,cls) {
     const el=document.createElement(tag);
     if (cls) el.className=cls;
     if (text) el.textContent=text;
     parent.append(el);return el;
+  }
+  function sequence(host) {
+    const figure=add(host,"figure","","mk-demo mk-sequence");
+    add(figure,"figcaption","What changes when the loss comes first?");
+    add(figure,"p","Start with $1,000. One year gains 25% and one loses 20%. Take the same amount out at each year’s end. Try setting it to zero.");
+    const label=add(figure,"label","Yearly withdrawal");
+    const slider=add(label,"input");
+    slider.type="range"; slider.min=0; slider.max=300; slider.step=20; slider.value=100;
+    const value=add(label,"strong");
+    const rows=["Loss first","Gain first"].map(order=>{
+      const row=add(figure,"div","","mk-balance");
+      add(row,"span",order);
+      const bar=add(row,"span");
+      bar.setAttribute("aria-hidden","true");
+      return {bar,amount:add(row,"strong")};
+    });
+    const result=add(figure,"output");
+    function update() {
+      const draw=Number(slider.value), amounts=balances(draw);
+      value.textContent="$"+draw;
+      slider.setAttribute("aria-valuetext",value.textContent);
+      rows.forEach(({bar,amount},i)=>{
+        bar.style.width=amounts[i]/10+"%";
+        amount.textContent="$"+amounts[i];
+      });
+      result.textContent=draw ? "$"+(amounts[1]-amounts[0])+" less after an early loss" : "Both finish at $1,000";
+    }
+    slider.oninput=update;
+    update();
   }
   function experiment(el) {
     const figure=add(el,"figure","","mk-demo");
@@ -137,6 +171,7 @@
     const save=add(article,"button","Save progress","ln-btn primary");
     save.type="button";save.hidden=true;save.dataset.marketSave="";
     const next=add(article,"a","","ln-btn");next.hidden=true;
+    article.dataset.lesson=selected.lesson;
     function advance() {
       const remaining=readings.find(r=>!completed.has(r.id));
       next.href=remaining ? "#learn/markets/"+remaining.id : "#learn";
@@ -174,5 +209,5 @@
       next.focus({preventScroll:true});
     };
   }
-  root.MarketStudy={readings,done,show};
+  root.MarketStudy={readings,done,show,sequence};
 })(typeof window!=="undefined"?window:null);

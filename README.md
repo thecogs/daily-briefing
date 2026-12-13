@@ -82,7 +82,7 @@ The interface follows the system light or dark theme, with an Auto / Light / Dar
 
 **Capture a takeaway.** Open Learn → Notes (`#learn/notes`) or press ⌘K or Ctrl+K, type `> note` and press Return. Choose **Add note** in a lesson, on a Bible verse, in a Dispatch story, in Markets or on a French story to keep a link back. Select text first to include an excerpt, or use **Bookmark** to save just the reference. A French story link (`#story/<id>`) still opens the same reading when the daily pick changes. A Dispatch link (`#dispatch/<date>/<item>`) opens the issue at the story. Reopening a private issue requires a connection unless it is still in memory.
 
-**Organise and retrieve.** Give a note a subject, comma-separated tags, a source and an optional HTTPS link. The Medical Education, Jean-Guy and Finance Bot buttons fill in the source, subject and tag. These are manual shortcuts. The app never contacts a tutor. Save with the button or ⌘/Ctrl+Return. Notes lets you filter by subject, search, edit, delete or download all active notes as JSON or Markdown. The export includes questions and links. Treat downloaded files as private.
+**Organise and retrieve.** Give a note a subject, comma-separated tags, a source and an optional HTTPS link. The Medical Education, Jean-Guy and Barnaby buttons fill in the source, subject and tag. Searching for Barnaby also finds earlier notes tagged Finance Bot. These are manual shortcuts. The app never contacts a tutor. Save with the button or ⌘/Ctrl+Return. Notes lets you filter by subject, search, edit, delete or download all active notes as JSON or Markdown. The export includes questions and links. Treat downloaded files as private.
 
 **Find it again.** Search (⌘K, Ctrl+K or /) looks through notes, tags, sources, loaded lessons including terms and takeaways, Casebook field notes, French story titles, Bible references such as `jn 3:16`, and Dispatch issues loaded in this tab. Matching runs on the device. The app never writes search terms to storage or a URL. Following a result opens its own address. Private notes use a random ID.
 
@@ -94,12 +94,29 @@ The interface follows the system light or dark theme, with an Auto / Light / Dar
 
 ## Courses
 
-Each course is one JSON file in [`courses/`](courses), listed in `courses/index.json`. [`AGENTS.md`](AGENTS.md) defines the format, the writing standard and how to add a course; `node tools/validate-courses.mjs` checks them.
+The library has 13 courses, 265 lessons and 1,060 quiz questions. Each course is one JSON file in [`courses/`](courses), listed in `courses/index.json`. [`AGENTS.md`](AGENTS.md) defines the format and writing standard. Run `node tools/validate-courses.mjs` to check it.
 
-Two kinds of course:
+| Course | Lessons | Focus |
+|---|---:|---|
+| [French from B1 to B2](courses/french-b1-b2.json) | 25 | Grammar, register and listening in Québec |
+| [System Architecture](courses/system-architecture.json) | 20 | Application boundaries, records and reliable delivery |
+| [System Architecture — Part 2](courses/system-architecture-part-2.json) | 20 | Distributed data, streams, reliability and identity |
+| [Systems Thinking](courses/systems-thinking.json) | 20 | Feedback, queues and constraints |
+| [Markets Mental Models](courses/markets-mental-models.json) | 20 | Valuation, market structure, risk and economic cycles |
+| [Greek Mythology](courses/greek-mythology.json) | 20 | Greek myths and their tellers |
+| [How to Read a Poem](courses/poetry-and-literature.json) | 20 | Poetry and criticism |
+| [Scripture in Context](courses/scripture-study.json) | 20 | Douay-Rheims readings and historical commentary |
+| [History and Big Ideas](courses/history-and-big-ideas.json) | 20 | States, political thought, revolution and industrialisation |
+| [History and Big Ideas — Part 2](courses/history-and-big-ideas-part-2.json) | 20 | Global exchange, knowledge, empire and independence |
+| [Biology — How Life Works](courses/biology-how-life-works.json) | 20 | Cells, genomes, evolution and microbes |
+| [Biology — Part 2](courses/biology-how-life-works-part-2.json) | 20 | Inheritance, development, ecology and animal senses |
+| [Medicine — Mechanisms of Health and Disease](courses/medicine-how-the-body-works.json) | 20 | Physiology, disease and evidence |
 
-- **Written courses** (French, history, biology, medicine): original lessons written for this project.
-- **Human-text-only courses** (poetry and literature, Scripture): every reading is quoted word for word from a named author in a public-domain edition, checked by script against the fetched source. Only the titles and quiz questions are written for the project. Scripture is always the Douay-Rheims Bible (Challoner revision).
+You can open either part of a series at any time. Follow **Continue to Part 2** from the first volume or its final lesson. After you finish Part 1, Today and mixed Study sessions can suggest the next volume. Each part has its own progress and Recall history. The paired course IDs share a stem, with `-part-2` on the second.
+
+**Sources for this lesson** lists the evidence behind each Markets Mental Models and Part 2 lesson. The app caches [the bibliography](data/lesson-sources.json) alongside the courses. It maps each `course-id/lesson-id` to titles and HTTPS links. Opening a publisher’s copy needs a connection. Some publishers provide only an abstract without a subscription.
+
+In **How to Read a Poem** and **Scripture in Context**, each reading is copied from a named author in a public-domain edition and checked by script against the fetched source. Scripture uses the Douay-Rheims Bible (Challoner revision).
 
 The daily verses are built the same way: `data/verse-refs.txt` is a curated list of references, and `tools/build-verses.mjs` copies the text for each out of the Douay-Rheims in `data/bible/` (built from Project Gutenberg ebook 1581) into `data/verses.json`.
 
@@ -111,7 +128,9 @@ The language references include the OQLF on [affrication](https://vitrinelinguis
 
 ### Markets
 
-Learn → Markets opens a reading path through five SEC and St. Louis Fed articles. Each question works offline, including a one-year bond price illustration. The linked originals require a connection. A correct answer unlocks Save progress. The saved question IDs sync per day and appear in History. These readings have no price feed and make no trading recommendations.
+**Markets Mental Models** follows the cash behind a price, the parties to a transaction, the arithmetic of risk and the role of credit and investor behaviour. In the third capstone, change a hypothetical withdrawal and compare two accounts with identical returns in reverse order. Barnaby handles the separate weekday trading lessons.
+
+**Learn → Markets** opens five SEC and St. Louis Fed readings. Each links to its related course lesson and back. The questions and one-year bond price illustration work offline. A correct answer unlocks Save progress. Saved reading IDs sync per day and appear in History. Locked in tracks the short readings under **Markets** and the full course under **Market models**.
 
 ### Learn and the casebook
 

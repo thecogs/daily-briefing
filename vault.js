@@ -3,12 +3,17 @@
 (function (root) {
   "use strict";
   const state = root.AppState, model = state?.vault;
-  const tutors = new Map([["Medical Education","Medicine"],["Jean-Guy","French"],["Finance Bot","Markets"]]);
+  const tutors = new Map([["Medical Education","Medicine"],["Jean-Guy","French"],["Barnaby","Markets"]]);
   const read = () => model.merge(state.get("vault"));
   const active = data => Object.entries(data.notes).filter(([,n])=>!n.removed)
     .sort(([i,a],[j,b])=>b.t-a.t || i.localeCompare(j));
   const title = n => n.prompt || n.text.split("\n")[0].slice(0,100);
-  const matches = (n,match) => match([n.text,n.prompt,n.subject,n.source,...n.tags].join(" "));
+  function matches(n,match) {
+    // Find older takeaways under the new tutor name without rewriting saved notes.
+    const labels=[n.source,...n.tags];
+    if (labels.includes("Finance Bot")) labels.push("Barnaby");
+    return match([n.text,n.prompt,n.subject,...labels].join(" "));
+  }
   // Cache text rows only, never queries or results. AppState.get also copies
   // the schedules, which would be expensive on every keypress.
   let rows, owner;
@@ -139,7 +144,7 @@
     for (const [name,subject] of tutors) {
       get(".kv-tutors").append(button(name,()=>{
         reset();
-        const tags=f.tags.value.split(",").map(t=>t.trim()).filter(t=>t && !tutors.has(t));
+        const tags=f.tags.value.split(",").map(t=>t.trim()).filter(t=>t && !tutors.has(t) && t!=="Finance Bot");
         f.tags.value=[name,...tags].join(", ");
         f.source.value=name; f.subject.value=subject; f.href.value="";
         f.body.focus();

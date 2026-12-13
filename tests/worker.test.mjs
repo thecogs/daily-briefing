@@ -74,6 +74,26 @@ test('A failed optional resource still permits installation, with only mapped bo
   assert.ok([...saved].every(url=>url.startsWith(base)));
 });
 
+test('Installation warms the real course catalogue and the lesson bibliographies for offline reading',async()=>{
+  const index=JSON.parse(readFileSync(new URL('../courses/index.json',import.meta.url)));
+  const saved=new Set(), cache={
+    addAll:async reqs=>reqs.forEach(r=>saved.add(r.url)),
+    add:async req=>saved.add(req.url),match:async key=>saved.has(key),
+    put:async key=>saved.add(key)
+  };
+  const {ctx,events}=worker({caches:{open:async()=>cache},fetch:async req=>({
+    type:'basic',ok:true,status:200,clone(){return this;},
+    json:async()=>req.url===base+'courses/index.json'?index:{}
+  })});
+  ctx.self.skipWaiting=async()=>{};
+  let waiting;
+  events.install({waitUntil:promise=>waiting=promise});
+  await waiting;
+  assert.ok(saved.has(base+'data/lesson-sources.json'));
+  assert.ok(saved.has(base+'courses/index.json'));
+  for(const id of index.courses) assert.ok(saved.has(base+'courses/'+id+'.json'),id);
+});
+
 test('Activation retires old versions under this exact scope and keeps the current books',async()=>{
   const removed=[];
   const {ctx,events}=worker({caches:{

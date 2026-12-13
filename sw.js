@@ -16,7 +16,7 @@
  */
 "use strict";
 
-var VERSION = "2026-12-12.knowledge-2";
+var VERSION = "2026-12-12.courses-1";
 var BIBLE_VERSION = "1";
 // Cache names carry this app's scope, so clean-up can never touch another app's caches on the same origin
 // (GitHub Pages serves several project sites from one origin).
@@ -37,7 +37,7 @@ var CORE = [
 var OPTIONAL = [
   "study-lamp.jpg", "harbor-day.jpg", "harbor-night.jpg", "walnut.jpg",
   "icons/almanac.svg", "icons/almanac-192.png", "icons/almanac-512.png", "icons/almanac-touch.png",
-  "data/verses.json", "data/french-stories.json", "data/poems.json", "data/facts.json"
+  "data/verses.json", "data/french-stories.json", "data/poems.json", "data/facts.json", "data/lesson-sources.json"
 ];
 
 function scoped(path) { return new URL(path, self.registration.scope).href; }
