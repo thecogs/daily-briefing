@@ -83,6 +83,14 @@
     clearTimeout(timer);
     timer=setTimeout(()=>status.hidden=true,4000);
   }
+  // Pasting a row from a table can leave tabs in single-line inputs.
+  // Preserve the note's formatting and let validLink check the URL as entered.
+  function noteFields(f) {
+    const line=s=>s.replace(/[\x00-\x1f]+/g," ").trim();
+    const tags=f.tags.value.split(",").map(s=>line(s).replace(/^#\s*/,"")).filter(Boolean);
+    return {text:f.body.value.trim(),subject:line(f.subject.value) || "General",tags:[...new Set(tags)],
+      source:line(f.source.value),href:f.href.value.trim(),prompt:f.card.checked ? line(f.prompt.value) : ""};
+  }
   function capture(initial={},id) {
     if (editor?.open || !today) return;
     const original=id ? read().notes[id] : undefined;
@@ -191,20 +199,18 @@
       feedback(!values ? "Note deleted" : values.prompt ? "Saved to Notes and Recall" : "Note saved");
     }
     function submitNote(copy) {
-      const tags=[...new Set(f.tags.value.split(",").map(s=>s.trim().replace(/^#/,"")).filter(Boolean))];
-      const href=f.href.value.trim();
-      if (!f.body.value.trim() || f.card.checked && !f.prompt.value.trim()) {
+      const values=noteFields(f);
+      if (!values.text || f.card.checked && !values.prompt) {
         status.textContent="Enter a note and, for a card, a question."; return;
       }
       if (f.body.value.length>f.body.maxLength || f.card.checked && f.prompt.value.length>f.prompt.maxLength) {
         status.textContent="Keep the note to 4,000 characters and the question to 300."; return;
       }
-      if (tags.length>12 || tags.some(t=>t.length>48)) {
+      if (values.tags.length>12 || values.tags.some(t=>t.length>48)) {
         status.textContent="Use up to 12 tags of 48 characters each."; return;
       }
-      if (!model.validLink(href)) { status.textContent="Use an app link or a full https:// address."; return; }
-      commit({text:f.body.value.trim(),subject:f.subject.value.trim() || "General",tags,
-        source:f.source.value.trim(),href,prompt:f.card.checked ? f.prompt.value.trim() : ""},copy);
+      if (!model.validLink(values.href)) { status.textContent="Use an app link or a full https:// address."; return; }
+      commit(values,copy);
     }
     form.onsubmit=e=>{e.preventDefault();submitNote(false);};
     form.onkeydown=e=>{
@@ -300,5 +306,5 @@
   }
   if (model) root.Vault={init,quick,read,save,active,find,notes,capture,captureButton,lesson,changed,
     busy:()=>!!editor?.open,clear(){editor?.close(); redraw=rows=owner=null; clearTimeout(timer);}};
-  if (typeof module!=="undefined") module.exports={exportNotes,find,matches};
+  if (typeof module!=="undefined") module.exports={exportNotes,find,matches,noteFields};
 })(typeof window==="undefined" ? globalThis : window);

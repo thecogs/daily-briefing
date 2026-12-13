@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const source=file=>readFileSync(new URL("../"+file,import.meta.url),"utf8");
 function app() {
-  const noop=()=>{}, window={addEventListener:noop};
+  const noop=()=>{}, window={addEventListener:noop,__DECK_TEST__:true};
   const requests=[], env=vm.createContext({window,console,URL,crypto,setTimeout:noop,clearTimeout:noop,
     document:{addEventListener:noop,getElementById:()=>null,querySelector:()=>null},
     fetch:async file=>{requests.push(file);return {ok:true,json:async()=>JSON.parse(source(file))};}});
@@ -23,6 +23,36 @@ const input={text:"Café au lait",subject:"French",source:"Jean-Guy",tags:["Qué
   href:"#story/le-coq-maurice",prompt:"Which drink?"};
 const {model,recall,notes}=app();
 const start=model.edit({},id,undefined,input,day,100);
+
+test("Pasted controls in note metadata become spaces without changing the body or relaxing link validation",()=>{
+  const field=value=>({value});
+  const form={body:field("Two\tcolumns\nSecond line"),subject:field("\tFrench\tusage"),
+    tags:field("#Quebec\tFrench, Quebec French, #\twords"),source:field("A\x1fbook"),
+    href:field(input.href),card:{checked:true},prompt:field("Which\t\texpression?")};
+  const values=notes.noteFields(form);
+  const note=model.edit(start,id,start.notes[id],values,day,110).notes[id];
+  assert.equal(note.text,form.body.value);
+  assert.equal(note.subject,"French usage");
+  assert.deepEqual([...note.tags],["Quebec French","words"]);
+  assert.equal(note.source,"A book");
+  assert.equal(note.prompt,"Which expression?");
+  form.href.value="https://example.org/a\tb";
+  assert.equal(model.validLink(notes.noteFields(form).href),false);
+});
+
+test("Both Québec lessons teach la fin de semaine while the deck keeps the first card in either order",()=>{
+  const deck=app().window.__deckCore;
+  deck.setContent([],JSON.parse(source("courses/french-b1-b2.json")));
+  const finished=lesson=>({_learn:{["french-b1-b2/"+lesson]:{s:4,t:4}}});
+  const cards=days=>deck.deriveDeck(days,deck.normalize({})).list.filter(c=>c.fr==="la fin de semaine");
+  for (const [first,second] of [["u5-l1","u5-l3"],["u5-l3","u5-l1"]]) {
+    const days={"2026-03-06":finished(first)};
+    const before=cards(days);
+    assert.equal(before.length,1);
+    days[day]=finished(second);
+    assert.deepEqual(Array.from(cards(days),c=>c.id),[before[0].id]);
+  }
+});
 
 test("Vault merges per field, rejects stale forms and preserves deletions in any arrival order",()=>{
   const change=(patch,t)=>model.edit(start,id,start.notes[id],{...input,...patch},day,t);

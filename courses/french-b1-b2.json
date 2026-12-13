@@ -3281,7 +3281,7 @@
           ],
           "takeaways": [
             "Standard Québec French prefers French terms such as *fin de semaine*, *magasiner* and *courriel*.",
-            "Familiar Québec speech keeps English-derived words like *char* and *chum*, which dictionaries flag as informal.",
+            "Québec French borrowed *chum* from English, while English *car* gave the old French word *char* a new meaning.",
             "Context helps distinguish the friend and partner senses of *mon chum*."
           ],
           "quiz": [
@@ -3599,7 +3599,7 @@
                 "an English loanword"
               ],
               "answer": 0,
-              "explain": "*Joual* began as a pronunciation of *cheval*, recorded in Canadian glossaries from 1894, before it named a way of speaking."
+              "explain": "*Joual* began as a regional pronunciation of *cheval* (horse). It later became a name for a way of speaking."
             },
             {
               "type": "mcq",
@@ -3635,15 +3635,15 @@
             },
             {
               "type": "mcq",
-              "q": "*Jaser*, *niaiser* and *tantôt* (earlier or later today) are best described as:",
+              "q": "What do *jaser* (to chat) and *niaiser* (to tease) have in common?",
               "options": [
-                "recent anglicisms",
-                "old French that's dated in France but alive in Québec",
-                "softened sacres",
-                "verlan"
+                "Both are recent borrowings from English.",
+                "These meanings are dated in France and still current in Québec.",
+                "Both are softened forms of sacres.",
+                "Both come from reversing syllables in verlan."
               ],
               "answer": 1,
-              "explain": "Usito marks these senses as dated in France. In Québec you can still hear them in a conversation today."
+              "explain": "Usito marks these meanings of *jaser* and *niaiser* as dated in France. You can still hear both in everyday conversation in Québec."
             }
           ]
         }
