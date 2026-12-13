@@ -17,7 +17,7 @@
           "title": "The map drawn overnight",
           "kind": "bite",
           "minutes": 8,
-          "hook": "In 1911 an undergraduate took home a stack of fly-breeding records and came back the next morning with the first map of a chromosome.",
+          "hook": "In 1911 an undergraduate spent most of a night turning records from a fly room into the first map of a chromosome.",
           "body": [
             {
               "type": "p",
@@ -29,11 +29,11 @@
             },
             {
               "type": "p",
-              "text": "The logic rests on additivity. Call the fraction of offspring that carry a new combination of the parents' alleles the **recombination frequency**. If genes A and B recombine in 10 per cent of offspring and B and C in 5 per cent, a linear arrangement predicts that A and C will recombine in roughly 15 or 5 per cent, depending on whether C lies beyond B or between them. The unit of map distance, one per cent recombination, is still called a **centimorgan**."
+              "text": "The logic rests on additivity. Call the fraction of offspring that carry a new combination of the parents' alleles the **recombination frequency**. If genes A and B recombine in 10 per cent of offspring and B and C in 5 per cent, a linear arrangement predicts that A and C will recombine in roughly 15 or 5 per cent, depending on whether C lies beyond B or between them. Over short intervals, one per cent recombination corresponds to about one **centimorgan** of map distance."
             },
             {
               "type": "p",
-              "text": "The fit failed in a revealing direction. Over long distances the observed frequencies fell short of the sums. Sturtevant identified the reason. When two exchanges occur between distant genes, the outer markers end up back in their original combination and the double event leaves no trace. However far apart two genes lie, their recombination frequency can never exceed 50 per cent, the value for genes that assort independently. Hermann Muller then showed that one crossover makes a second one nearby less likely, a phenomenon called interference. Crossovers also cluster in hotspots, so one centimorgan corresponds to very different lengths of DNA in different parts of a genome."
+              "text": "The fit failed in a revealing direction. Over long distances the observed frequencies fell short of the sums. Sturtevant identified the reason. If a chromosome strand switches to its partner and back between the two markers, their original combination is restored. Counting the outer markers alone misses both exchanges. However far apart two genes lie, their recombination frequency can never exceed 50 per cent, the value for genes that assort independently. Hermann Muller then showed that one crossover makes a second one nearby less likely, a phenomenon called interference. Crossovers also cluster in hotspots, so one centimorgan corresponds to very different lengths of DNA in different parts of a genome."
             },
             {
               "type": "h",
@@ -49,7 +49,7 @@
             },
             {
               "type": "p",
-              "text": "Nature sometimes builds on linkage. The ruff, a Eurasian wading bird, has three kinds of male. Independents are dark, aggressive and hold courts on a display ground. Satellites have white ruffs and are tolerated there. Faeders mimic females. In 2016 two research teams showed that satellites and faeders carry alternative versions of a 4.5-megabase **inversion**, a chromosome segment flipped end to end, which arose about 3.8 million years ago. Crossing over between an inverted and a standard segment is largely suppressed, so the roughly 125 genes inside are inherited as a single block, a **supergene**. One end of the inversion breaks an essential gene, so birds with two inverted copies die, which helps keep all three male types in the population."
+              "text": "Nature sometimes builds on linkage. The ruff, a Eurasian wading bird, has three kinds of male. Independents are dark, aggressive and hold courts on a display ground. Satellites have white ruffs and are tolerated there. Faeders mimic females. In 2016 two research teams showed that satellites and faeders carry alternative versions of a 4.5-megabase **inversion**, a chromosome segment flipped end to end, which arose about 3.8 million years ago. Crossing over between an inverted and a standard segment is largely suppressed, so the roughly 125 genes inside are inherited as a single block, a **supergene**. One end of the inversion breaks an essential gene, so birds with two inverted copies die, preventing either inverted version from taking over. That cost leaves a second question. What reproductive advantage could keep an inverted version from disappearing?"
             },
             {
               "type": "terms",
@@ -60,7 +60,7 @@
                 ],
                 [
                   "Centimorgan",
-                  "The map distance over which one per cent of offspring are recombinant."
+                  "A unit of genetic map distance, corresponding to about one per cent recombination over a short interval."
                 ],
                 [
                   "Inversion",
@@ -74,8 +74,8 @@
             }
           ],
           "takeaways": [
-            "Recombination frequencies add along a chromosome, which is why genes can be placed on a linear map.",
-            "Double crossovers hide each other, so recombination between two genes never exceeds 50 per cent.",
+            "Over short intervals recombination frequencies approximate distances that add along a chromosome.",
+            "Multiple crossovers can escape a count of recombinant offspring, so distant genes on the same chromosome can look unlinked.",
             "Creighton and McClintock showed that genetic recombination is a physical exchange between chromosomes.",
             "An inversion can lock many genes into one inherited unit, as in the three male types of the ruff."
           ],
@@ -90,7 +90,7 @@
                 "The genes cannot lie on one chromosome"
               ],
               "answer": 2,
-              "explain": "Distances add along a line. X to Z (5) plus Z to Y (7) gives 12, matching X to Y, so Z must sit between them."
+              "explain": "Distances add along a line. X to Z (5) plus Z to Y (7) gives 12, matching X to Y, which places Z between them on the simplest map."
             },
             {
               "type": "mcq",
@@ -159,7 +159,7 @@
             },
             {
               "type": "p",
-              "text": "The many-genes picture makes a prediction. Selection should go on finding usable variation for a long time, because each generation shifts allele frequencies only slightly at each of a great many places in the genome. In 1896 Cyril Hopkins at the University of Illinois analysed 163 ears of an open-pollinated variety called Burr's White and began breeding from the highest and lowest for oil and protein. The experiment is still running. Oil in the high line rose from about 5 per cent of the kernel to nearly 20 per cent, and after more than a hundred generations the high-oil and high-protein lines had shown no limit. The low lines did reach limits, which is unsurprising when a kernel cannot contain less than no oil."
+              "text": "The many-genes picture makes a prediction. Selection should go on finding usable variation for a long time, because each generation shifts allele frequencies only slightly at each of a great many places in the genome. In 1896 Cyril Hopkins at the University of Illinois analysed 163 ears of an open-pollinated variety called Burr's White and began breeding from the highest and lowest for oil and protein. More than a hundred generations later, oil and protein content were still responding in the lines selected for high values. The low lines reached limits. An oil content approaching zero leaves little room for a further decrease. The striking result is the persistence of variation in the other direction."
             },
             {
               "type": "p",
@@ -256,11 +256,11 @@
             },
             {
               "type": "p",
-              "text": "Selection on survivors is half of evolution. The other half is whether their offspring inherit the difference, which is what **heritability** quantifies. In the narrow sense used by breeders, heritability is the fraction of the variation in a trait, within one population at one time, that is due to additive genetic differences between individuals. The breeder's equation then predicts the response. The change in the offspring mean equals heritability multiplied by the **selection differential**, the gap between the mean of the parents that actually breed and the mean of the whole population."
+              "text": "Survival changed the average beak depth of the birds left on the island. How much of that change would persist in the next generation? One part of the answer is **heritability**. In the narrow sense used by breeders, this is the fraction of the variation in a trait, within one population at one time, that is due to additive genetic differences between individuals. The breeder's equation then predicts the response. The change in the offspring mean equals heritability multiplied by the **selection differential**, the gap between the mean of the parents that actually breed and the mean of the whole population."
             },
             {
               "type": "p",
-              "text": "The Grants had estimated heritability for beak depth by comparing offspring with their parents, and it was high, around 0.7 or more. When the drought survivors bred, their offspring had deeper beaks than the pre-drought population, by an amount close to the equation's prediction. Later droughts and wet years confirmed the method and also showed something less comfortable. Across thirty years selection repeatedly changed direction as climate and seeds changed, so the long-run course of beak size could not have been forecast from any single episode."
+              "text": "The Grants had estimated heritability for beak depth by comparing offspring with their parents, and found a strong resemblance between generations. When the drought survivors bred, their offspring had deeper beaks than the pre-drought population, by an amount close to the equation's prediction. Later droughts and wet years confirmed the method and also showed something less comfortable. Across thirty years selection repeatedly changed direction as climate and seeds changed, so the long-run course of beak size could not have been forecast from any single episode."
             },
             {
               "type": "h",
@@ -268,7 +268,7 @@
             },
             {
               "type": "p",
-              "text": "Heritability is a ratio of variances, which makes it easy to misread. First, it describes a population in an environment and says nothing about an individual. A heritability of 0.7 does not mean that 70 per cent of one bird's beak comes from its genes. Second, it changes without any change in genes. Make the environment more uniform and environmental variance falls, so heritability rises. Third, high heritability within groups says nothing about the cause of a difference between groups. Richard Lewontin's classic illustration used seed. Take one genetically varied handful, sow half in rich soil and half in poor. Within each plot, height differences are largely genetic. The difference between the plots is entirely environmental."
+              "text": "Heritability is a ratio of variances, which makes it easy to misread. First, it describes a population in an environment and says nothing about an individual. A heritability of 0.7 does not mean that 70 per cent of one bird's beak comes from its genes. Second, it changes without any change in genes. Make the environment more uniform and environmental variance falls, so heritability rises. Third, high heritability within groups says nothing about the cause of a difference between groups. Consider a version of Richard Lewontin’s seed example. Imagine two plots with the same mix of genotypes. One plot has uniformly rich soil and the other uniformly poor soil. Within each plot, differences in height could be largely genetic even if the entire difference in average height between plots came from the soil."
             },
             {
               "type": "p",
@@ -301,7 +301,7 @@
           "quiz": [
             {
               "type": "mcq",
-              "q": "Beak depth has a heritability of 0.7. Survivors of a drought have beaks 0.5 mm deeper than the pre-drought mean. What does the breeder's equation predict for their offspring?",
+              "q": "Suppose beak depth has a heritability of 0.7 and drought survivors have beaks 0.5 mm deeper than the pre-drought mean. What does the breeder's equation predict for their offspring?",
               "options": [
                 "About 0.5 mm deeper than the old mean",
                 "About 0.35 mm deeper than the old mean",
@@ -443,7 +443,7 @@
                 "They switched the receptor's hormone preference directly",
                 "They made the receptor bind every steroid equally",
                 "They were harmful and later removed by selection",
-                "They stabilised an otherwise fragile protein"
+                "They stabilised parts needed for later changes"
               ],
               "answer": 3,
               "explain": "Permissive substitutions had little immediate effect on function but changed the protein's structural context, opening a route for the later changes that switched specificity."
@@ -479,7 +479,7 @@
             },
             {
               "type": "p",
-              "text": "The population does not settle the way many deer or cattle populations do. Nearly every mature ewe conceives each autumn regardless of crowding, so numbers can rise in a single breeding season far beyond what the island can feed through a winter. Crashes follow at irregular intervals, more likely when bad weather coincides with large numbers of vulnerable lambs and males, and the population rebuilds over several years. This pattern differs from the red deer on the nearby island of Rum, whose numbers are steadier, and the contrast is part of what made Hirta interesting from the start. For an evolutionary biologist the crashes are a gift. Each crash is a severe, repeated episode of selection, and each recovery shows what the survivors passed on."
+              "text": "The population does not settle the way many deer or cattle populations do. Nearly every mature ewe conceives each autumn regardless of crowding, so numbers can rise in a single breeding season far beyond what the island can feed through a winter. Crashes follow at irregular intervals, more likely when bad weather coincides with large numbers of vulnerable lambs and males, and the population rebuilds over several years. This pattern differs from the red deer on the Hebridean island of Rum, whose numbers are steadier, and the contrast is part of what made Hirta interesting from the start. For an evolutionary biologist the crashes are a gift. Each crash is a severe, repeated episode of selection, and each recovery shows what the survivors passed on."
             },
             {
               "type": "h",
@@ -527,7 +527,7 @@
             },
             {
               "type": "p",
-              "text": "Other long studies point the same way. In bighorn sheep at Ram Mountain in Alberta, Alastair Wilson and colleagues found in 2005 that the traits most closely tied to lifetime reproductive success had the lowest heritabilities, mainly because those traits carry large amounts of non-genetic variation. The Galápagos finches, followed for thirty years, showed selection that changed direction with the weather, so the end state could not have been predicted at the start."
+              "text": "Other long studies point the same way. In bighorn sheep at Ram Mountain in Alberta, David Coltman and colleagues found in 2005 that the traits most closely tied to lifetime reproductive success had the lowest heritabilities, mainly because those traits carry large amounts of non-genetic variation. The Galápagos finches, followed for thirty years, showed selection that changed direction with the weather, so the end state could not have been predicted at the start."
             },
             {
               "type": "p",
@@ -632,7 +632,7 @@
                 "Selection had added genetic variance to them"
               ],
               "answer": 0,
-              "explain": "Heritability is a ratio. Wilson and colleagues found the fitness-related traits carried large residual variance, which shrinks the ratio even when genetic variance remains."
+              "explain": "Heritability is a ratio. Coltman and colleagues found the fitness-related traits carried large residual variance, which shrinks the ratio even when genetic variance remains."
             },
             {
               "type": "mcq",
@@ -688,7 +688,7 @@
             },
             {
               "type": "p",
-              "text": "Homology can be judged at several levels that need not agree. The wings of birds and bats are analogous as wings, since flight evolved separately, yet homologous as forelimbs. Genes add another level. Similar regulatory circuits are used to build organs that are not themselves homologous, a pattern Shubin, Cliff Tabin and Sean Carroll called **deep homology** in 2009. Shared genes in two organs therefore show a shared ancestral toolkit, which is a weaker claim than shared ancestry of the organs themselves."
+              "text": "Homology can be judged at several levels that need not agree. The wings of birds and bats are analogous as wings, since flight evolved separately, yet homologous as forelimbs. Genes add another level. Similar regulatory circuits are used to build organs that are not themselves homologous, a pattern Shubin, Cliff Tabin and Sean Carroll named **deep homology** in 1997 and explored further in 2009. Shared genes in two organs therefore show a shared ancestral toolkit, which is a weaker claim than shared ancestry of the organs themselves."
             },
             {
               "type": "terms",
@@ -886,7 +886,7 @@
           "body": [
             {
               "type": "p",
-              "text": "Evolution can change a body without inventing new parts, by changing when developmental events start, stop or how fast they run. The general name for such shifts is **heterochrony**. Ernst Haeckel coined it in the nineteenth century, and Stephen Jay Gould revived it in 1977. Two modern cases show what it looks like when the timing can actually be measured."
+              "text": "Evolution can change a body without inventing new parts, by changing when developmental events start, stop or how fast they run. The general name for such shifts is **heterochrony**. Ernst Haeckel coined the word in the nineteenth century. Gavin de Beer developed its modern sense in the 1930s, and Stephen Jay Gould brought it back to prominence in 1977. Two modern cases show what it looks like when the timing can actually be measured."
             },
             {
               "type": "h",
@@ -894,7 +894,7 @@
             },
             {
               "type": "p",
-              "text": "Vertebrae develop from **somites**, blocks of tissue that bud off one by one from a strip of unsegmented tissue at the tail end of the embryo. In 1976 Jonathan Cooke and Christopher Zeeman proposed the clock-and-wavefront model. Cells in the strip carry an internal oscillator, and a front of maturation sweeps slowly backwards along it. Each time the clock completes a cycle, the cells the front has just passed form one somite. Later work found the clock in the rhythmic switching on and off of particular genes, with a period of roughly ninety minutes in the chick embryo."
+              "text": "Vertebrae develop from **somites**, blocks of tissue that form in pairs, one on either side of the embryo’s midline. Behind them lie two strips of unsegmented tissue. In 1976 Jonathan Cooke and Christopher Zeeman proposed the clock-and-wavefront model. Cells in each strip carry an internal oscillator, and a front of maturation moves backwards along the tissue. With each cycle a new pair of somites takes shape at the front. Later work found the clock in the rhythmic switching on and off of particular genes, with a period of roughly ninety minutes in the chick embryo."
             },
             {
               "type": "p",
@@ -906,7 +906,7 @@
             },
             {
               "type": "p",
-              "text": "Most salamanders hatch as aquatic larvae with feathery external gills and a finned tail, then metamorphose into land-dwelling adults. The axolotl, *Ambystoma mexicanum*, native to the lake system of the Valley of Mexico, usually never does. It keeps its gills and fin and breeds in water, a condition called **paedomorphosis**. In 1864 a small group of axolotls reached the Paris natural history museum, where Auguste Duméril bred them. In late 1865 some of the young lost their gills and changed shape and colour, ending up resembling tiger salamanders. The aquatic animal was a sexually mature larva. Historians have noted that the Paris stock may have included related species, which could explain why some offspring transformed."
+              "text": "Most salamanders hatch as aquatic larvae with feathery external gills and a finned tail, then metamorphose into land-dwelling adults. The axolotl, *Ambystoma mexicanum*, native to the lake system of the Valley of Mexico, usually never does. It keeps its gills and fin and breeds in water, a condition called **paedomorphosis**. In 1864 a shipment of 34 living axolotls reached Paris. Six went to Auguste Duméril at the natural history museum. They bred, and in late 1865 some of their offspring lost their external gills and changed shape and colour. The parents had already shown they could reproduce while retaining larval features. The offspring showed that metamorphosis was still possible. Those observations leave open why only some of the young transformed."
             },
             {
               "type": "p",
@@ -925,7 +925,7 @@
                 ],
                 [
                   "Somite",
-                  "A block of embryonic tissue that gives rise to a vertebra and associated muscle."
+                  "One of a series of paired blocks of embryonic tissue that contribute to the vertebrae and skeletal muscles."
                 ],
                 [
                   "Paedomorphosis",
@@ -1045,7 +1045,7 @@
           ],
           "takeaways": [
             "Spadefoot tadpoles switch to a fast-developing carnivore form after eating enough shrimp, a cue that predicts a short-lived pond.",
-            "In Bicyclus butterflies a hormone peak converts a smooth temperature gradient into distinct wet and dry season forms.",
+            "In Bicyclus butterflies, hormone timing and some seasonal traits switch abruptly across a temperature range while wing pattern changes gradually.",
             "Waddington's flies showed that an induced trait can become genetically fixed, though how often plasticity leads evolution remains debated."
           ],
           "quiz": [
@@ -1063,7 +1063,7 @@
             },
             {
               "type": "mcq",
-              "q": "In Bicyclus anynana, how does a smooth range of larval temperatures produce two distinct adult forms?",
+              "q": "In Bicyclus anynana, what helps explain why some adult traits switch abruptly across a smooth temperature range?",
               "options": [
                 "Temperature shifts the timing of a hormone peak",
                 "Two different species are involved",
@@ -1071,7 +1071,7 @@
                 "Temperature directly kills the eyespot cells"
               ],
               "answer": 0,
-              "explain": "Oostra and colleagues found the hormone peak timing was binary across a linear temperature gradient, translating a continuous cue into discrete seasonal programmes."
+              "explain": "Oostra and colleagues observed two distinct timings for the peak. Some adult traits switched with it, while wing pattern responded more gradually."
             },
             {
               "type": "mcq",
@@ -1104,15 +1104,15 @@
           "title": "The same lizards, four times over",
           "kind": "deep",
           "minutes": 20,
-          "hook": "On four Caribbean islands, anole lizards evolved the same set of body types independently. Then hurricanes, invaders and biologists tested how they got there.",
+          "hook": "Anoles on different Caribbean islands share a striking range of body types, so how many times did evolution produce a twig specialist?",
           "body": [
             {
               "type": "p",
-              "text": "Walk through a forest in Jamaica, Puerto Rico, Hispaniola or Cuba and you will find small lizards of the genus *Anolis* sorted by where they sit. Stocky, long-legged lizards with modest toepads perch low on tree trunks and run down to the ground to catch prey. Slender, short-legged lizards creep along thin twigs. Large lizards with big toepads live in the canopy. Thin lizards with long tails live in grass and bushes. Biologists call these habitat specialists **ecomorphs**, a term coined by Ernest Williams in the 1970s, and there are six main types. On each of the four large islands of the Greater Antilles, the same ecomorphs recur, with the same matches between body and habitat."
+              "text": "Walk through a forest in Jamaica, Puerto Rico, Hispaniola or Cuba and you will find small lizards of the genus *Anolis* sorted by where they sit. Stocky, long-legged lizards with modest toepads perch low on tree trunks and run down to the ground to catch prey. Slender, short-legged lizards creep along thin twigs. Large lizards with big toepads live in the canopy. Thin lizards with long tails live in grass and bushes. Biologists call these habitat specialists **ecomorphs**, a term coined by Ernest Williams in the 1970s, and recognise six main types. Four occur on all four large islands of the Greater Antilles. Jamaica lacks the grass-bush type, and both Jamaica and Puerto Rico lack the trunk type. A repeated pattern can have gaps."
             },
             {
               "type": "p",
-              "text": "There are two ways this could happen. Each ecomorph might have evolved once and then spread from island to island, so the twig lizards of Cuba and Puerto Rico would be each other's closest relatives. Or each island's anoles might have radiated independently from a few colonists, evolving the same set of forms separately. The two hypotheses make opposite predictions about the family tree. Similarity alone cannot decide between them, because convergent forms and shared ancestry both produce lookalikes. Only the branching pattern of descent can tell a single origin followed by spread from repeated origins on separate islands, which is why the decisive evidence came from DNA."
+              "text": "There are two ways this could happen. Each ecomorph might have evolved once and then spread from island to island, so the twig lizards of Cuba and Puerto Rico would be each other's closest relatives. Or each island's anoles might have radiated independently from a few colonists, evolving similar forms separately. The two hypotheses make opposite predictions about the family tree. Similarity alone cannot decide between them, because convergent forms and shared ancestry both produce lookalikes. Only the branching pattern of descent can tell a single origin followed by spread from repeated origins on separate islands, which is why the decisive evidence came from DNA."
             },
             {
               "type": "h",
@@ -1120,11 +1120,11 @@
             },
             {
               "type": "p",
-              "text": "In 1998 Jonathan Losos, Todd Jackman, Allan Larson, Kevin de Queiroz and Luis Rodríguez-Schettino measured anoles from all four islands and built a phylogeny from DNA sequences. Morphometric analysis confirmed the same ecomorph set on each island. The tree showed that, with few exceptions, species on the same island were more closely related to each other than to the same ecomorph elsewhere. The ecomorphs had originated independently, again and again. Similar environments had overcome the accidents of history to produce strikingly similar outcomes. This is **convergent evolution** on the scale of whole communities."
+              "text": "In 1998 Jonathan Losos, Todd Jackman, Allan Larson, Kevin de Queiroz and Luis Rodríguez-Schettino measured anoles from all four islands and built a phylogeny from DNA sequences. The body measurements identified similar specialists on different islands. The tree showed that, with few exceptions, species on the same island were more closely related to each other than to the same ecomorph elsewhere. The ecomorphs had originated independently, again and again. Similar environments had overcome the accidents of history to produce strikingly similar outcomes. This is **convergent evolution** on the scale of whole communities."
             },
             {
               "type": "p",
-              "text": "In 2013 Luke Mahler and colleagues returned to the question with a model of the adaptive landscape, the idea, going back to George Gaylord Simpson, that body forms sit on peaks of fitness separated by valleys. Fitting this landscape to the anole radiation, they found that lineages on different islands had repeatedly converged on the same peaks, that those peaks seemed stable over long periods, and that larger islands let lineages discover more peaks. Convergence was a feature of entire faunas, beyond any single pair of species."
+              "text": "In 2013 Luke Mahler and colleagues returned to the question with a model of the **adaptive landscape**. Sewall Wright pictured genetic combinations on a landscape of fitness peaks and valleys. George Gaylord Simpson extended the idea to changes in form over evolutionary time. Fitting this landscape to the anole radiation, they found that lineages on different islands had repeatedly converged on the same peaks, that those peaks seemed stable over long periods, and that larger islands let lineages discover more peaks. Convergence was a feature of entire faunas, beyond any single pair of species."
             },
             {
               "type": "h",
@@ -1136,7 +1136,7 @@
             },
             {
               "type": "p",
-              "text": "In 1977 Thomas Schoener and Amy Schoener introduced brown anoles, *Anolis sagrei*, from Staniel Cay in the Bahamas onto a set of small islands that lacked lizards. The islands differed in vegetation, some with broad-trunked trees and others mostly scrub with thin stems. When Losos, Kenneth Warheit and Schoener measured the descendants in the early 1990s, populations living with thinner vegetation had evolved relatively shorter hindlimbs, as the ecomorph pattern predicted. Change had occurred within a decade or two."
+              "text": "A set of small islands in the Bahamas offered a shorter test. Biologists introduced brown anoles, *Anolis sagrei*, to islands where the vegetation differed in the thickness of its stems. Less than fifteen years later, Losos, Kenneth Warheit and Thomas Schoener compared the descendants. Lizards living on narrower perches had relatively shorter hindlimbs, as the comparison across ecomorphs predicted. Did the change reflect what the lizards inherited or where they grew up?"
             },
             {
               "type": "p",
@@ -1168,7 +1168,7 @@
             },
             {
               "type": "p",
-              "text": "There is a deeper argument underneath. In 1989 Stephen Jay Gould asked what would happen if the tape of life were rewound and played again, and he expected a different result each time, because history is full of contingent accidents. Replicated radiations such as the anoles of the Greater Antilles, sticklebacks in many lakes and cichlid fishes in the great African lakes are the nearest nature comes to running the experiment. They suggest that at the level of ecological form the tape often plays a similar tune, even if the genetic details and the particular species differ each time."
+              "text": "Part 1 used an experiment with bacteria to explore contingency. The island comparison brings us back to the puzzle. In 1989 Stephen Jay Gould asked what would happen if the tape of life were rewound and played again, and he expected a different result each time, because history is full of contingent accidents. Replicated radiations such as the anoles of the Greater Antilles, sticklebacks in many lakes and cichlid fishes in the great African lakes are the nearest nature comes to running the experiment. They suggest that at the level of ecological form the tape often plays a similar tune, even if the genetic details and the particular species differ each time."
             },
             {
               "type": "p",
@@ -1213,7 +1213,7 @@
           "quiz": [
             {
               "type": "mcq",
-              "q": "What phylogenetic result showed that anole ecomorphs evolved independently on each island?",
+              "q": "What feature of the family tree supports repeated evolution of similar anole body types?",
               "options": [
                 "Each ecomorph formed a single branch shared across all islands",
                 "Close relatives usually shared an island",
@@ -1225,7 +1225,7 @@
             },
             {
               "type": "mcq",
-              "q": "Brown anoles on islands with thin vegetation evolved shorter hindlimbs. Why would short limbs help there?",
+              "q": "Brown anoles on islands with thin vegetation had shorter hindlimbs. Why would short limbs help there?",
               "options": [
                 "Better grip and control on narrow perches",
                 "Short limbs are faster on broad trunks",
@@ -1418,7 +1418,7 @@
             },
             {
               "type": "p",
-              "text": "Joseph Connell took the question onto the rocks of the Isle of Cumbrae in Scotland around 1960. Adults of the small barnacle *Chthamalus stellatus* lived in a band high on the shore, and *Balanus balanoides* occupied the band below. Yet *Chthamalus* larvae settled lower down too. Connell followed individual barnacles on marked stones and removed *Balanus* from some areas. Where *Balanus* was present, the faster-growing species smothered, crushed and undercut young *Chthamalus*. Where it was removed, *Chthamalus* survived well in the lower zone. *Balanus*, for its part, could not survive the drying exposure higher up. The upper limit of each species was set by physical stress, and the lower limit of *Chthamalus* by competition."
+              "text": "Joseph Connell took the question onto the rocks of the Isle of Cumbrae in Scotland in the mid-1950s. He published the results in 1961. Adults of the small barnacle *Chthamalus stellatus* lived in a band high on the shore, and *Balanus balanoides* occupied the band below. Yet *Chthamalus* larvae settled lower down too. Connell followed individual barnacles on marked stones and removed *Balanus* from some areas. Where *Balanus* was present, the faster-growing species smothered, crushed and undercut young *Chthamalus*. Where it was removed, *Chthamalus* survived well in the lower zone. *Balanus*, for its part, could not survive the drying exposure higher up. The upper limit of each species was set by physical stress, and the lower limit of *Chthamalus* by competition."
             },
             {
               "type": "p",
@@ -1636,7 +1636,7 @@
           "title": "Webs, nests and the stability puzzle",
           "kind": "bite",
           "minutes": 8,
-          "hook": "In 1972 a physicist turned ecologist proved that large, richly connected ecosystems should fall apart. Rainforests and coral reefs carried on regardless.",
+          "hook": "In Robert May’s 1972 model, adding species and random connections could destabilise a community, so how do rainforests and coral reefs persist?",
           "body": [
             {
               "type": "p",
@@ -1769,7 +1769,7 @@
             },
             {
               "type": "p",
-              "text": "By about 250 days, every island except the most distant had regained a number of species similar to its count before fumigation and to untreated islands, although populations were still sparse. The most distant island, which had started with the fewest species, recovered more slowly. Two years on, species numbers on all the islands had returned close to their earlier levels, while the list of species present often differed from the original. Numbers came back to equilibrium, and composition turned over, as the theory predicted. The experiment had obvious limits. The islands were tiny, the organisms mostly small and highly mobile, and the timescale short. It nonetheless gave island biogeography something rare in ecology, a replicated manipulation of an entire fauna."
+              "text": "By about 250 days, every island except the most distant had regained a number of species similar to its count before fumigation and to untreated islands, although populations were still sparse. The most distant island, which had started with the fewest species, recovered more slowly. At the end of the second year the researchers surveyed four of the six islands again. The totals had changed little since the first year, though species kept arriving and disappearing. On three of the four islands the mix of species was slowly moving back towards the original one. The number of species could stabilise long before their identities did. The experiment had obvious limits. The islands were tiny, the organisms mostly small and highly mobile, and the timescale short. It nonetheless gave island biogeography something rare in ecology, a replicated manipulation of an entire fauna."
             },
             {
               "type": "h",
@@ -1843,7 +1843,7 @@
           ],
           "takeaways": [
             "Species number on an island is a balance between immigration and extinction, set by distance and area, with constant turnover in which species are present.",
-            "Defaunated mangrove islands regained their species numbers within about a year, but with different species lists.",
+            "Most of the mangrove islands regained roughly their earlier species counts within a year while the species lists continued to change.",
             "The Glanville fritillary persists across thousands of meadows through recolonisation, and inbreeding raises the extinction risk of local populations.",
             "Separating habitat loss from the arrangement of the habitat left behind changes how we interpret studies of fragmentation."
           ],
@@ -1862,7 +1862,7 @@
             },
             {
               "type": "mcq",
-              "q": "Two years after fumigation, mangrove islands had about the same number of species as before, but different species. Which prediction does this support?",
+              "q": "After recolonisation, several mangrove islands held about as many species as before, with some different species. Which prediction does this support?",
               "options": [
                 "Islands have fixed species lists",
                 "Competition prevents recolonisation",
@@ -2059,7 +2059,7 @@
             },
             {
               "type": "p",
-              "text": "For horizontal direction, the main cue at lower frequencies is the **interaural time difference**, the tiny delay between a sound's arrival at the nearer ear and at the farther one. For an animal with a head the size of an owl's, the largest possible delay is a fraction of a millisecond, and useful discrimination requires resolving differences of millionths of a second. For elevation the barn owl has an unusual trick. Its ear openings are placed asymmetrically, one higher than the other, so a sound from above is louder in one ear and a sound from below in the other. Level differences between the ears then encode height."
+              "text": "For horizontal direction, the barn owl’s main cue is the **interaural time difference**, the tiny delay between a sound's arrival at the nearer ear and at the farther one. For an animal with a head the size of an owl's, the largest possible delay is a fraction of a millisecond, and useful discrimination requires resolving differences of millionths of a second. For elevation the barn owl has an unusual trick. Its ear openings are placed asymmetrically, one higher than the other, so a sound from above is louder in one ear and a sound from below in the other. Level differences between the ears then encode height."
             },
             {
               "type": "h",
@@ -2176,7 +2176,7 @@
             },
             {
               "type": "p",
-              "text": "Early in the twentieth century some scientists argued that bees were colour-blind. Karl von Frisch tested this by training honeybees to feed from a dish on a blue card set among grey cards of every shade from white to black. Afterwards he offered clean cards with no food. The bees still landed on the blue card. A colour-blind bee would have confused blue with whichever grey matched it in brightness, so the bees were responding to colour itself. The same method showed that bees confuse red with dark grey but readily distinguish colours we cannot see. Later physiological work found that bees have receptors most sensitive to ultraviolet, blue and green light, a trichromatic system shifted towards short wavelengths. Many flowers carry ultraviolet patterns invisible to people, and to a bee they are plainly marked. Von Frisch shared the 1973 Nobel Prize, mostly for decoding the bee dance."
+              "text": "Early in the twentieth century some scientists argued that bees were colour-blind. Karl von Frisch tested this by training honeybees to feed from a dish on a blue card set among grey cards of every shade from white to black. Afterwards he offered clean cards with no food. The bees still landed on the blue card. A colour-blind bee would have confused blue with whichever grey matched it in brightness, so the bees were responding to colour itself. The tests also showed that bees confuse red with dark grey. In the 1920s Alfred Kühn trained bees using light of selected wavelengths and showed that they could see ultraviolet. Later physiological work found that bees have receptors most sensitive to ultraviolet, blue and green light, a trichromatic system shifted towards short wavelengths. Many flowers carry ultraviolet patterns invisible to people, and to a bee they are plainly marked. Von Frisch shared the 1973 Nobel Prize, mostly for decoding the bee dance."
             },
             {
               "type": "h",
@@ -2196,7 +2196,7 @@
             },
             {
               "type": "p",
-              "text": "Light also has **polarisation**, the orientation in which its waves vibrate. Many animals detect linear polarisation, which bees and ants use to read the pattern of the sky. In 2008 Tsyr-Huei Chiou and colleagues showed that some mantis shrimp can distinguish the handedness of circularly polarised light, in which the plane of vibration rotates as the wave travels, a capacity found in no other animal tested. Some species reflect circularly polarised light from parts of the body, suggesting a private signalling channel for courtship, though other functions such as improving contrast in murky water remain possible."
+              "text": "Light also has **polarisation**, the orientation in which its waves vibrate. Many animals detect linear polarisation, which bees and ants use to read the pattern of the sky. In 2008 Tsyr-Huei Chiou and colleagues showed that some mantis shrimp can distinguish the handedness of circularly polarised light, in which the electric field rotates as the wave passes. This was the first behavioural demonstration of that ability in an animal. Some species reflect circularly polarised light from parts of the body, suggesting a private signalling channel for courtship, though other functions such as improving contrast in murky water remain possible."
             },
             {
               "type": "terms",
@@ -2217,7 +2217,7 @@
             }
           ],
           "takeaways": [
-            "Colour vision requires comparing photoreceptor types, and von Frisch's training experiments proved bees see colour, including ultraviolet.",
+            "Von Frisch’s grey cards showed that bees distinguish colour from brightness, and Kühn’s experiments extended the known range into ultraviolet.",
             "Mantis shrimp have twelve colour channels yet discriminate colours poorly, suggesting fast recognition instead of fine comparison.",
             "Some mantis shrimp can detect the handedness of circularly polarised light, possibly for signalling."
           ],

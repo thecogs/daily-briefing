@@ -1201,6 +1201,10 @@
     {
       "work": "Iowa State University, Crop Genetics, ch. 8, Nilsson-Ehle’s wheat crosses",
       "url": "https://iastate.pressbooks.pub/cropgenetics/chapter/inheritance-of-quantitative-traits-2/"
+    },
+    {
+      "work": "Dudley and Lambert (2003) 100 Generations of Selection for Oil and Protein in Corn. Plant Breeding Reviews",
+      "url": "https://doi.org/10.1002/9780470650240.ch5"
     }
   ],
   "biology-how-life-works-part-2/u1-l3": [
@@ -1227,6 +1231,14 @@
     {
       "work": "Núñez-Farfán and Schlichting (2001) Evolution in changing environments, the synthetic work of Clausen, Keck, and Hiesey. Quarterly Review of Biology",
       "url": "https://doi.org/10.1086/420540"
+    },
+    {
+      "work": "Lewontin (1970) Race and Intelligence. Bulletin of the Atomic Scientists, the seed example",
+      "url": "https://doi.org/10.1080/00963402.1970.11457774"
+    },
+    {
+      "work": "Iowa State University, Inheritance of Quantitative Traits, Californian garden sites and genotype by environment interaction",
+      "url": "https://pbea.agron.iastate.edu/files/2021/11/Inheritance-of-Quantitative-Traits.pdf"
     }
   ],
   "biology-how-life-works-part-2/u1-l4": [
@@ -1277,7 +1289,7 @@
       "url": "https://doi.org/10.1038/nature12489"
     },
     {
-      "work": "Wilson et al. (2005) Selection and genetic (co)variance in bighorn sheep. Evolution",
+      "work": "Coltman et al. (2005) Selection and genetic (co)variance in bighorn sheep. Evolution",
       "url": "https://doi.org/10.1111/j.0014-3820.2005.tb01786.x"
     },
     {
@@ -1305,6 +1317,10 @@
     {
       "work": "A Phenomenological and Dynamic View of Homology, on Owen’s distinction in 1843",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5569646/"
+    },
+    {
+      "work": "Shubin, Tabin and Carroll (1997) Fossils, genes and the evolution of animal limbs. Nature",
+      "url": "https://doi.org/10.1038/41710"
     }
   ],
   "biology-how-life-works-part-2/u2-l2": [
@@ -1313,7 +1329,7 @@
       "url": "https://doi.org/10.1038/353031a0"
     },
     {
-      "work": "Retrospective (2023) The 1991 review by Coen and Meyerowitz on the war of the whorls and the ABC model of floral organ identity. Quantitative Plant Biology",
+      "work": "Schneitz (2023) The 1991 review by Coen and Meyerowitz on the war of the whorls and the ABC model of floral organ identity. Quantitative Plant Biology",
       "url": "https://doi.org/10.1017/qpb.2023.12"
     },
     {
@@ -1345,6 +1361,22 @@
     {
       "work": "Reiß (2022) Cut and paste, the Mexican axolotl, experimental practices and the long history of regeneration research in amphibians, 1864 to present. Frontiers in Cell and Developmental Biology",
       "url": "https://doi.org/10.3389/fcell.2022.786533"
+    },
+    {
+      "work": "Homology and heterochrony, the evolutionary embryologist Gavin Rylands de Beer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16506229/"
+    },
+    {
+      "work": "Palmeirim et al. (1997) Avian hairy gene expression identifies a molecular clock linked to vertebrate segmentation and somitogenesis. Cell",
+      "url": "https://doi.org/10.1016/S0092-8674(00)80451-1"
+    },
+    {
+      "work": "Notch signaling, the segmentation clock, and the patterning of vertebrate somites",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2688916/"
+    },
+    {
+      "work": "Olivares Sandoval (2021) The Scientific Images of the Axolotl by José María Velasco and Their Role in Nineteenth-Century Evolutionary Thinking. Nuncius",
+      "url": "https://doi.org/10.1163/18253911-bja10005"
     }
   ],
   "biology-how-life-works-part-2/u2-l4": [
@@ -1413,6 +1445,18 @@
     {
       "work": "Blount, Lenski and Losos, Contingency and determinism in evolution, Science (2018), on Gould’s thought experiment",
       "url": "https://pubmed.ncbi.nlm.nih.gov/30409860/"
+    },
+    {
+      "work": "Losos, Ecological and evolutionary determinants of the species–area relation in Caribbean anoline lizards, on the distribution of ecomorphs",
+      "url": "https://bpb-us-e2.wpmucdn.com/sites.wustl.edu/dist/6/1127/files/2018/12/Ecological-and-evolutionary-determinants-of-the-species-area-relation-in-Caribbean-anoline-lizards.pdf"
+    },
+    {
+      "work": "Experimental studies of adaptive differentiation in Bahamian Anolis lizards, Washington University in St. Louis",
+      "url": "https://profiles.wustl.edu/en/publications/experimental-studies-of-adaptive-differentiation-in-bahamian-anol/"
+    },
+    {
+      "work": "The adaptive landscape as a conceptual bridge between micro- and macroevolution, on Simpson’s contribution",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11838790/"
     }
   ],
   "biology-how-life-works-part-2/u3-l1": [
@@ -1461,6 +1505,14 @@
     {
       "work": "G. Evelyn Hutchinson, Concluding Remarks, Cold Spring Harbor Symposia on Quantitative Biology (1957)",
       "url": "https://people.uncw.edu/borretts/courses/BIO602/Hutchinson%201957%20Concluding%20Remarks.pdf"
+    },
+    {
+      "work": "Resolution of Respect, Joseph Hurd Connell (1923–2020), Ecological Society of America (2021), on fieldwork on Cumbrae",
+      "url": "https://doi.org/10.1002/bes2.1846"
+    },
+    {
+      "work": "Hutchinson (1957) Concluding Remarks, publisher record",
+      "url": "https://doi.org/10.1101/SQB.1957.022.01.039"
     }
   ],
   "biology-how-life-works-part-2/u3-l3": [
@@ -1649,6 +1701,10 @@
     {
       "work": "Mechanisms, functions and ecology of colour vision in the honeybee, on the grey-card experiment",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4035557/"
+    },
+    {
+      "work": "Kühn (1927) Über den Farbensinn der Bienen. Zeitschrift für vergleichende Physiologie",
+      "url": "https://doi.org/10.1007/BF00302277"
     }
   ],
   "biology-how-life-works-part-2/u4-l4": [
