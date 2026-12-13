@@ -1,0 +1,2714 @@
+{
+  "id": "markets-mental-models",
+  "title": "Markets Mental Models",
+  "emoji": "⚖️",
+  "color": "navy",
+  "tagline": "Follow the cash, find the other side of a trade and test what a price assumes.",
+  "description": "Start with a profitable business that needs cash. Trace a claim on that business through exchanges, funds and credit markets, then see how timing, inflation and human judgement can change the outcome. The examples are for understanding markets and carry no investment recommendations.",
+  "level": "Intermediate to advanced",
+  "units": [
+    {
+      "id": "u1",
+      "title": "Reading value from cash",
+      "summary": "How accounting profit, cash, time and uncertainty combine into an estimate of what a business is worth.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "A profitable month and an empty till",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "A firm can book its best month on record and still finish it with less money in the bank.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Picture a hypothetical furniture maker, Harbour Joinery, that ships $500,000 of tables to a hotel chain in December. The hotel has sixty days to pay. During the month the workshop pays $380,000 in cash for timber, wages and rent, and it charges $40,000 of depreciation on a machine it bought the year before. Ignoring tax, December’s income statement shows a profit of $80,000. The bank account tells another story. It is $380,000 lighter than it was on the first of the month, because the hotel’s money will only arrive in February."
+            },
+            {
+              "type": "p",
+              "text": "The explanation lies in **accrual accounting**, the convention that records revenue when it is earned and expenses when they are incurred in earning it, whatever day the cash happens to move. The SEC’s *Beginners’ Guide to Financial Statements* describes the income statement as a report of what a company earned over a period and what it cost to earn it. It describes the cash flow statement as the record of money moving in and out, and it is careful about the relationship. Cash flows, the guide says, are related to net income without being equivalent to it."
+            },
+            {
+              "type": "h",
+              "text": "Rebuilding cash from profit"
+            },
+            {
+              "type": "p",
+              "text": "The cash flow statement reconciles the two views. In the indirect method used here, the operating section starts from net income and adjusts for items that changed profit without moving cash, and for changes in working capital, the short-term assets and liabilities tied up in running the business. Apply that to Harbour Joinery. Start with $80,000 of profit. Add back the $40,000 of depreciation, which spread the cost of last year’s machine across this month and used no cash today. Subtract the $500,000 rise in accounts receivable, the money customers now owe. Operating cash flow for December comes to minus $380,000, exactly the fall in the bank balance."
+            },
+            {
+              "type": "p",
+              "text": "In February the hotel pays. Receivables drop by $500,000 and the cash arrives. The workshop has no second sale to report. If you follow that one invoice across the two months, you can see the timing difference disappear. You cannot assume the same for the entire business. It may be sending out a fresh batch of invoices each week, and repeated depreciation charges reduce profit while the purchase of machinery appears elsewhere on the cash flow statement."
+            },
+            {
+              "type": "h",
+              "text": "Which month earned the money?"
+            },
+            {
+              "type": "p",
+              "text": "It is tempting to treat cash as the truth and accruals as fiction. That gets the purpose backwards. A cash-only record would make December look like a disaster and February a triumph, when the work and the sale both happened in December. Accrual accounting matches effort to reward. Depreciation follows the same logic, and the guide explains it as spreading an asset’s cost over the periods in which the asset is used, so each period carries a fraction of the original cost."
+            },
+            {
+              "type": "p",
+              "text": "The price of better matching is judgement. Someone has to estimate how long a machine will last, how many customers will fail to pay and how much revenue to hold back for returns. Each estimate moves profit without moving a cent. Reading the two statements side by side is how an analyst checks whether reported earnings are turning into money, and how quickly."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "Spending on long-lived assets appears under investing activities. When Harbour Joinery bought its machine, the cash left in one period while the cost entered profit gradually through depreciation. A fast-growing firm can therefore report rising profits while consuming cash in both its operating and investing sections at once."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Accrual accounting",
+                  "Recording revenue when earned and expenses when incurred, regardless of when cash changes hands."
+                ],
+                [
+                  "Accounts receivable",
+                  "Money customers owe for goods or services already delivered."
+                ],
+                [
+                  "Depreciation",
+                  "The share of a long-lived asset’s cost charged against profit in each period of its use."
+                ],
+                [
+                  "Operating cash flow",
+                  "Cash generated or consumed by the core business over a period."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Profit records what was earned in a period, while operating cash flow records what was collected and paid.",
+            "Changes in working capital and non-cash charges such as depreciation can pull the two figures apart.",
+            "Accrual figures rest on estimates, so checking them against cash shows how firmly earnings are backed."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical company reports $120,000 of profit for a quarter. That profit is after $30,000 of depreciation, and accounts receivable rose by $90,000. Ignoring everything else, what is its operating cash flow?",
+              "options": [
+                "$240,000",
+                "$0",
+                "$60,000",
+                "$120,000"
+              ],
+              "answer": 2,
+              "explain": "Start at $120,000, add back the $30,000 of depreciation that used no cash, and subtract the $90,000 of sales that customers have not yet paid for. That leaves $60,000."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does the operating section of the cash flow statement add depreciation back to net income?",
+              "options": [
+                "Depreciation is a tax refund that arrives later",
+                "It reduced earnings without a cash payment",
+                "Depreciation is counted twice on the income statement",
+                "Depreciation is a financing cost"
+              ],
+              "answer": 1,
+              "explain": "Depreciation spreads the cost of an asset bought earlier across the periods it is used. The cash left when the asset was bought, so this period’s charge is reversed to find cash generated now."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Harbour Joinery record when the hotel pays the December invoice in full in February?",
+              "options": [
+                "Another sale and a rise in receivables",
+                "New sales revenue and a fall in receivables",
+                "A fall in receivables and a financing inflow",
+                "A fall in receivables and an operating inflow"
+              ],
+              "answer": 3,
+              "explain": "The customer’s payment settles an existing debt. The sale was earned in December, so recording it again in February would count the same revenue twice."
+            },
+            {
+              "type": "mcq",
+              "q": "Harbour Joinery buys a new $200,000 machine for cash. Where does that payment first appear on the cash flow statement?",
+              "options": [
+                "Investing activities",
+                "Operating activities",
+                "Financing activities",
+                "It appears only as depreciation in later years"
+              ],
+              "answer": 0,
+              "explain": "Purchases of long-term assets such as machinery are investing outflows. The cost reaches the income statement gradually through depreciation, which is why profit and cash diverge in the year of purchase."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "What is a promise worth today?",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "What would make $1,000 in three years worth about $864 today?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Suppose someone offers you a choice between $864 today and a guaranteed $1,000 three years from now. Many people reach instinctively for the larger number. Whether that is right depends on what the $864 could earn in the meantime. If a safe account paid 5% a year, $864 would grow to almost exactly $1,000 in three years, and the two offers would be worth the same. At any higher rate, the money today wins."
+            },
+            {
+              "type": "p",
+              "text": "That small comparison holds the whole idea of present value. Irving Fisher put it at the centre of *The Theory of Interest* in 1930."
+            },
+            {
+              "type": "quote",
+              "text": "Capital, in the sense of capital value, is simply future income discounted or, in other words, capitalized.",
+              "cite": "Irving Fisher, The Theory of Interest (1930), Part I, Chapter I, §7"
+            },
+            {
+              "type": "p",
+              "text": "Fisher insisted on the direction of the reasoning. The value of a farm comes from the value of its expected crops, and the value of a bond from its promised payments. In his words, the value of capital must be computed from the value of its estimated future net income, and he added the pointed phrase “not vice versa”. The rate of interest, he wrote later, expresses a price in the exchange between present and future goods."
+            },
+            {
+              "type": "h",
+              "text": "The arithmetic"
+            },
+            {
+              "type": "p",
+              "text": "To find the present value of one future payment, divide it by one plus the discount rate, once for each year of waiting. At 5%, $1,000 due in three years is worth $1,000 divided by 1.05 cubed, about $863.84. At 8% it is worth about $793.83. A stream of payments is simply the sum of each payment discounted on its own. Five yearly payments of $100 discounted at 6% are worth about $421.24 today, well below the $500 total."
+            },
+            {
+              "type": "p",
+              "text": "Distance magnifies the effect of the rate. A $1,000 payment ten years away is worth about $613.91 at 5% and only about $385.54 at 10%. Use the same rate change for the three-year payment. Moving from 5% to 10% cuts it from $863.84 to $751.31, about 13%. The ten-year payment loses about 37%. When a payment continues forever, the sum collapses into a short formula. A perpetual $50 a year at 8% is worth $50 divided by 0.08, or $625. If that payment grows by 3% a year, divide instead by the gap between rate and growth, 0.05, and the value rises to $1,000."
+            },
+            {
+              "type": "h",
+              "text": "Choosing the rate"
+            },
+            {
+              "type": "p",
+              "text": "The discount rate is the return given up by committing money here instead of to the best alternative of similar risk. A government promise deserves a lower rate than a promise from a small firm that might fail. The rate also has to match the cash flows it discounts. If the cash flows include expected inflation, the rate must include it too, a consistency rule stressed in the valuation literature."
+            },
+            {
+              "type": "p",
+              "text": "Present value is a disciplined way of comparing payments that arrive at different times. Its weakness is that the answer is only as good as the forecast and the rate, and long-dated values are acutely sensitive to both."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Present value",
+                  "The amount today that is equivalent to a future payment, given a chosen discount rate."
+                ],
+                [
+                  "Discount rate",
+                  "The annual return used to translate future amounts into present ones, reflecting time and risk."
+                ],
+                [
+                  "Annuity",
+                  "A fixed payment repeated for a set number of periods."
+                ],
+                [
+                  "Perpetuity",
+                  "A payment that continues indefinitely, valued as the payment divided by the discount rate."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "A future payment is worth less today because money available now could earn a return in the meantime.",
+            "The further away a payment lies, the more its present value depends on the discount rate.",
+            "Cash flows and discount rates must be measured on the same basis, including inflation."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical bond promises a single payment of $1,000 in two years. If the appropriate discount rate rises from 4% to 6%, what happens to its present value?",
+              "options": [
+                "It rises, because higher rates mean higher income",
+                "The same payment has a lower present value",
+                "It stays the same, because the promised payment is fixed",
+                "It doubles, because the rate rose by half"
+              ],
+              "answer": 1,
+              "explain": "Present value equals the payment divided by one plus the rate for each year. A larger rate makes that divisor bigger, so the same promised $1,000 is worth less today."
+            },
+            {
+              "type": "mcq",
+              "q": "Two hypothetical payments of $1,000 are due in 1 year and in 20 years. The discount rate moves from 5% to 7%. Which present value changes more in percentage terms?",
+              "options": [
+                "The 1-year payment",
+                "Both change by the same percentage",
+                "Neither changes, because the face amounts are equal",
+                "The 20-year payment"
+              ],
+              "answer": 3,
+              "explain": "The rate is compounded once for each year of waiting, so a change in rate is applied twenty times to the distant payment and once to the near one. Long-dated values are much more sensitive."
+            },
+            {
+              "type": "mcq",
+              "q": "A perpetual payment of $40 a year is discounted at 8%, with no growth. What is its present value?",
+              "options": [
+                "$500",
+                "$320",
+                "$3,200",
+                "$540"
+              ],
+              "answer": 0,
+              "explain": "A perpetuity is valued as the payment divided by the rate. $40 divided by 0.08 gives $500."
+            },
+            {
+              "type": "mcq",
+              "q": "An analyst forecasts cash flows in today’s prices, stripping out expected inflation, but discounts them with a market interest rate that includes expected inflation. What error results?",
+              "options": [
+                "None, because inflation cancels out automatically",
+                "The value will be overstated",
+                "It understates the present value",
+                "The error only affects the first year"
+              ],
+              "answer": 2,
+              "explain": "Rates and cash flows must be on the same footing. Dividing real cash flows by a nominal rate applies an inflation penalty to numbers that never received inflation, pushing the estimate too low."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "Which price belongs over which profit?",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Two identical businesses can look cheap or dear on the same screen, depending only on how they borrowed.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine two hypothetical bakeries that are mirror images in every operating respect. Each earns $100 million a year before interest, tax, depreciation and amortisation, known as EBITDA, and $70 million in operating income after depreciation. Each holds $50 million of cash. The only difference is funding. Bakery A has no debt. Bakery B has borrowed $400 million at 5%, so it pays $20 million of interest a year. Both pay tax at 25%. Assume their cash earns no interest."
+            },
+            {
+              "type": "p",
+              "text": "To isolate the effect of debt on the two shareholder claims, suppose the market puts a value of $800 million on each bakery’s operations. That assumption sets aside the tax benefit of B’s interest deductions. Shareholders of A own those operations plus the cash, so A’s equity is worth $850 million. Shareholders of B own the same operations and cash but stand behind lenders owed $400 million, so B’s equity is worth $450 million. The operations have one value. The equity slices differ because of who has the prior claim."
+            },
+            {
+              "type": "h",
+              "text": "Two kinds of numerator"
+            },
+            {
+              "type": "p",
+              "text": "In his chapter on the fundamental principles of relative valuation, the valuation scholar Aswath Damodaran sets out a simple consistency test. Every multiple has a numerator and a denominator. The numerator is either an equity value, such as share price or market capitalisation, or a firm value, such as **enterprise value**, the value of debt plus equity, net of cash. The denominator must belong to the same claimholders. Earnings per share and net income belong to shareholders alone, because interest has already been paid. EBITDA and operating income belong to everyone who funded the firm."
+            },
+            {
+              "type": "p",
+              "text": "Run the numbers. A’s net income is $70 million less 25% tax, or $52.5 million. B’s is $50 million after interest, less tax, or $37.5 million. A trades at about 16.2 times earnings and B at exactly 12 times. On a price-to-earnings screen B looks the bargain. On enterprise value to EBITDA, each is $800 million over $100 million, or 8 times. The firm-level multiple sees through the financing and finds the two businesses priced identically."
+            },
+            {
+              "type": "h",
+              "text": "What mismatching does"
+            },
+            {
+              "type": "p",
+              "text": "Now break the rule. Divide equity value by EBITDA and A shows 8.5 times while B shows 4.5 times. B appears almost half the price, yet nothing about its operations is cheaper. The numerator removed the lenders’ share while the denominator still included the income that pays them. Damodaran’s chapter on earnings multiples makes the same point about cash. Interest earned on cash is excluded from EBITDA, so cash is netted out of enterprise value, keeping each asset matched with its income."
+            },
+            {
+              "type": "p",
+              "text": "Matching makes the definitions consistent. Judgement comes next. Two firms with identical multiples can still differ in growth, risk and reinvestment needs, and debt carries its own risk to shareholders that a firm-level multiple deliberately ignores. Multiples also inherit the market’s mood, a weakness Damodaran flags directly."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Enterprise value",
+                  "The market value of equity plus debt, minus cash, representing the value of the operating business."
+                ],
+                [
+                  "Equity value",
+                  "The market value of the shareholders’ claim, after all prior claims such as debt."
+                ],
+                [
+                  "EBITDA",
+                  "Earnings before interest, taxes, depreciation and amortisation, an operating figure available to all capital providers."
+                ],
+                [
+                  "Multiple",
+                  "A ratio of a market value to a measure of the business, such as earnings or revenue."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Enterprise value measures the whole operating business, while equity value measures only the shareholders’ claim on it.",
+            "A multiple is consistent only when its numerator and denominator belong to the same group of claimholders.",
+            "Leverage alone can make price-to-earnings ratios differ between firms with identical operations."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical firm has a market capitalisation of $600 million, debt of $250 million and cash of $50 million. What is its enterprise value?",
+              "options": [
+                "$800 million",
+                "$900 million",
+                "$400 million",
+                "$600 million"
+              ],
+              "answer": 0,
+              "explain": "Enterprise value adds debt to equity and subtracts cash. $600 million plus $250 million minus $50 million gives $800 million."
+            },
+            {
+              "type": "mcq",
+              "q": "Which pairing produces a consistent multiple?",
+              "options": [
+                "Market capitalisation divided by EBITDA",
+                "Enterprise value divided by net income",
+                "Enterprise value divided by operating income",
+                "Share price divided by operating profit per share"
+              ],
+              "answer": 2,
+              "explain": "Enterprise value belongs to all capital providers, and operating income is earned before any of them are paid. Net income belongs only to shareholders, so pairing it with enterprise value mixes claims."
+            },
+            {
+              "type": "mcq",
+              "q": "Two firms have identical operations, but one carries much more debt. Which multiple is most likely to stay similar across them?",
+              "options": [
+                "Price to earnings",
+                "EV to EBITDA",
+                "Price to book equity",
+                "Dividend yield"
+              ],
+              "answer": 1,
+              "explain": "Enterprise value and EBITDA both sit above the financing decision, so they look through leverage. Equity multiples move because debt changes both the equity value and the earnings left for shareholders."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is cash subtracted when computing enterprise value for an EV to EBITDA multiple?",
+              "options": [
+                "Cash is a liability",
+                "Cash has no value to shareholders",
+                "Regulators require it",
+                "EBITDA excludes interest on cash"
+              ],
+              "answer": 3,
+              "explain": "A multiple should pair an asset with the income it produces. EBITDA leaves out interest income on cash, so leaving cash in the numerator would overstate the multiple."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "How much room is there for error?",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "How large a change in an assumption would erase the apparent bargain?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Take a hypothetical business expected to produce $10 million of free cash next year, growing at 3% a year indefinitely, valued with a 9% discount rate. The growing perpetuity formula gives $10 million divided by six percentage points, or about $166.7 million. Change the growth assumption to 4% and the value becomes $200 million. Change it to 2% and the value is about $142.9 million. Raise the discount rate to 10% at 3% growth and the answer is again about $142.9 million. One percentage point in either input swings the estimate by roughly 15 to 20%."
+            },
+            {
+              "type": "p",
+              "text": "Aswath Damodaran makes the same observation in his work on terminal value. Of all the inputs in a discounted cash flow model, he writes, none moves value more than the stable growth rate, and the effect grows as growth approaches the discount rate. He adds that analysts often use this input to tilt a valuation towards their own biases. A number with a decimal point is still a guess."
+            },
+            {
+              "type": "h",
+              "text": "Two kinds of not knowing"
+            },
+            {
+              "type": "p",
+              "text": "Frank Knight, in *Risk, Uncertainty and Profit* (1921), drew a line that still organises the problem. Some uncertainty is measurable. When outcomes come from a repeated process, a probability can be estimated from experience, and Knight argued that grouping many such cases can make outcomes reasonably predictable in aggregate. His illustration was insurance. No one can say whether a particular building will burn, but an insurer covering many buildings faces a fairly steady rate of loss. Other uncertainty concerns situations that are unique or changing, where no frequency table exists and judgement is the only instrument. Knight called the second kind true uncertainty and argued that it cannot be eliminated by pooling."
+            },
+            {
+              "type": "p",
+              "text": "A business forecast lives mostly in Knight’s second category. There is no long run of identical firms facing identical futures from which to read a probability. That is why a valuation is better described as a range than a point."
+            },
+            {
+              "type": "h",
+              "text": "Why the range is usually too narrow"
+            },
+            {
+              "type": "p",
+              "text": "Psychology adds a second reason for caution. In their 1974 review in *Science*, Amos Tversky and Daniel Kahneman summarised studies in which people gave ranges they believed had a 98% chance of containing a true quantity. The true values fell outside those ranges in about 30% of cases. People state intervals that reflect more certainty than their knowledge justifies, and the authors noted that the bias appears in sophisticated subjects as well as naive ones."
+            },
+            {
+              "type": "p",
+              "text": "A **margin of safety** is the practical answer to both problems. It is the gap between a central estimate of value and the price paid or the obligation accepted, sized to absorb plausible errors in the estimate. Hyman Minsky used the same phrase for lenders, describing how a borrower who must borrow to pay interest lowers the margin of safety offered to its creditors. The logic is identical in both settings. The buffer exists because the forecast cannot be trusted to the decimal point."
+            },
+            {
+              "type": "p",
+              "text": "Its limitation is that no margin is large enough for every surprise, and a buffer chosen without honest error ranges is decoration. The idea works only when the width of the margin follows from an explicit view of what could go wrong."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Knightian uncertainty",
+                  "Uncertainty about outcomes for which no reliable probability can be estimated from experience."
+                ],
+                [
+                  "Calibration",
+                  "The match between the confidence people state and how often they turn out to be right."
+                ],
+                [
+                  "Margin of safety",
+                  "A deliberate buffer between an estimate of value and the price paid or obligation taken on."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Small changes in growth or discount rate can move a valuation by a fifth or more.",
+            "Knight distinguished measurable probability from true uncertainty, and most business forecasts involve the second.",
+            "Studies of calibration show that stated confidence ranges are often too narrow, which is why a margin of safety is needed."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical firm’s next-year cash flow is $20 million, the discount rate is 8% and perpetual growth is 3%. What value does the growing perpetuity formula give, and what happens if growth is 4% instead?",
+              "options": [
+                "$400 million, rising to $500 million",
+                "$250 million, rising to $500 million",
+                "$400 million, falling to $333 million",
+                "$200 million, rising to $250 million"
+              ],
+              "answer": 0,
+              "explain": "$20 million divided by 0.05 gives $400 million. At 4% growth the gap narrows to 0.04, giving $500 million, a 25% rise from one percentage point."
+            },
+            {
+              "type": "mcq",
+              "q": "In Knight’s terms, which situation involves measurable risk instead of true uncertainty?",
+              "options": [
+                "Forecasting demand for a product that has never existed",
+                "Projecting fire claims for many similar homes",
+                "Judging whether a new management team will succeed",
+                "Predicting how a novel regulation will be enforced"
+              ],
+              "answer": 1,
+              "explain": "Knight held that outcomes drawn from a stable, repeated process can be grouped and assigned probabilities from experience. Knight’s own illustration of this kind of grouping is insurance against fire loss."
+            },
+            {
+              "type": "mcq",
+              "q": "What did the calibration studies summarised by Tversky and Kahneman find about 98% confidence intervals?",
+              "options": [
+                "They were too wide, containing the truth every time",
+                "They were accurate for experts only",
+                "They missed the true value about 30% of the time",
+                "They could not be tested"
+              ],
+              "answer": 2,
+              "explain": "A well-calibrated 98% interval should miss about 2% of the time. Missing about 30% shows the ranges were far narrower than the judges’ knowledge warranted."
+            },
+            {
+              "type": "mcq",
+              "q": "Which description best captures a margin of safety as discussed here?",
+              "options": [
+                "A guarantee that a price will rise",
+                "A fixed percentage that suits every situation",
+                "A way to remove uncertainty from a forecast",
+                "A buffer sized to the plausible error in an estimate"
+              ],
+              "answer": 3,
+              "explain": "The margin does not eliminate uncertainty. It acknowledges that the estimate may be wrong and leaves room for that error, so its size should follow from how uncertain the inputs are."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "The factory beyond year five",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "A factory must pay for the growth in a forecast, even beyond its final column.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Consider a hypothetical company, Northfield Instruments, that makes laboratory equipment. Next year it expects $100 million of after-tax operating profit, known as NOPAT. It earns a 15% return on the capital it invests, and it ploughs 40% of its operating profit back into new capacity, research and working capital. Its cost of capital, the blended return its lenders and shareholders require, is 9%. An analyst wants a value for the whole business. This case walks through how those few numbers interlock, and how one careless assumption about the far future can inflate the answer by nearly 40%."
+            },
+            {
+              "type": "h",
+              "text": "Growth has to be paid for"
+            },
+            {
+              "type": "p",
+              "text": "Cash available to all capital providers, called free cash flow to the firm, is operating profit minus reinvestment. If Northfield reinvests 40% of NOPAT, it keeps 60%, so next year’s free cash flow is $60 million. The reinvestment buys growth. In his chapter on terminal value, Aswath Damodaran states the link directly. Expected growth in operating income equals the reinvestment rate multiplied by the return on capital. For Northfield that is 40% times 15%, or 6% a year."
+            },
+            {
+              "type": "p",
+              "text": "This identity is the spine of the whole case. A firm cannot assume growth without paying for it, and the price of growth depends on how productively the money is reinvested. At a 15% return, each point of growth costs a modest slice of profit. At a lower return the same growth would require more reinvestment and leave less cash for owners."
+            },
+            {
+              "type": "h",
+              "text": "The explicit forecast"
+            },
+            {
+              "type": "p",
+              "text": "Assume the 6% growth lasts five years. NOPAT runs $100 million, $106 million, $112.36 million, $119.10 million and $126.25 million. Free cash flow is 60% of each, or $60 million, $63.60 million, $67.42 million, $71.46 million and $75.75 million. Discounting each at 9% gives present values of about $55.05 million, $53.53 million, $52.06 million, $50.62 million and $49.23 million. Their sum is about $260.49 million."
+            },
+            {
+              "type": "p",
+              "text": "Five years of cash, carefully modelled, accounts for little more than a fifth of what this business will turn out to be worth. The remainder sits in the terminal value."
+            },
+            {
+              "type": "h",
+              "text": "Closing the model"
+            },
+            {
+              "type": "p",
+              "text": "Because no one can forecast cash flows forever, a valuation stops at some year and places a single value on everything after it. Damodaran’s chapter lists three ways to do this. One assumes the business is liquidated and estimates what its assets would fetch. One applies a multiple, such as a ratio of value to earnings, to the final year’s figures. One assumes cash flows grow at a constant rate forever. He warns that taking the multiple from today’s comparable firms turns a cash-flow valuation into a relative one, mixing two methods. He concludes that the consistent choices are liquidation value or a stable growth model."
+            },
+            {
+              "type": "p",
+              "text": "Stable growth comes with two firm limits. A rate that persists forever cannot exceed the growth rate of the economy the firm operates in, or the firm would eventually become larger than that economy. Damodaran also offers a rule of thumb that stable growth should not exceed the risk-free rate used in the valuation, since over the long run the risk-free rate tends to track the economy’s growth. And the growth rate must match the currency and inflation basis of the cash flows."
+            },
+            {
+              "type": "p",
+              "text": "Suppose Northfield settles into 3% growth after year five. The forecast makes a simplifying assumption at the boundary. Both the lower growth rate and the new reinvestment policy begin in year six. The crucial question is what return it earns on new investment once it matures. Competition tends to erode excess returns, so a conservative assumption is that the return on new capital falls to the 9% cost of capital. The reinvestment rate needed for 3% growth is then growth divided by return, 3% over 9%, or one third."
+            },
+            {
+              "type": "p",
+              "text": "Year-six NOPAT is $126.25 million grown by 3%, about $130.04 million. Free cash flow keeps two thirds of that, about $86.69 million. The terminal value at the end of year five is that cash flow divided by the gap between the 9% cost of capital and 3% growth, which gives about $1,444.83 million. Discounted back five years it is worth about $939.04 million today. Add the explicit forecast and Northfield is worth about $1,199.53 million. The terminal value supplies roughly 78% of the total."
+            },
+            {
+              "type": "h",
+              "text": "A curious equivalence"
+            },
+            {
+              "type": "p",
+              "text": "Divide year-six NOPAT by the 9% cost of capital, ignoring growth entirely, and the answer is again about $1,444.83 million. That is no coincidence. Damodaran proves that when the return on capital equals the cost of capital, the growth term drops out of the terminal value. Growth that earns only what investors require adds nothing, because every dollar of reinvestment buys a stream worth exactly a dollar. Growth creates value only when new capital earns more than it costs."
+            },
+            {
+              "type": "h",
+              "text": "The tempting error"
+            },
+            {
+              "type": "p",
+              "text": "Now suppose a second analyst keeps the 3% terminal growth but forgets reinvestment, treating all of year-six NOPAT as free cash. The terminal value becomes $130.04 million divided by 0.06, about $2,167.25 million, worth about $1,408.57 million today. The total jumps to about $1,669.06 million, roughly 39% more than the consistent figure. Nothing about the business changed. The model simply assumed growth that arrives free of charge, forever."
+            },
+            {
+              "type": "p",
+              "text": "A third analyst might instead assume Northfield earns 15% on new capital forever. Then 3% growth needs reinvestment of only one fifth of NOPAT, free cash flow is about $104.03 million, and the terminal value is about $1,733.80 million. That is internally consistent, but it asserts a permanent competitive advantage. It may be defensible for some firms. It should be argued explicitly, since it moves value by hundreds of millions."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Suppose Northfield can earn 15% on new capital and wants to grow at 3% in perpetuity. How much of its operating profit must it retain? Divide 3 by 15. Now try a 10% return on new capital. The same growth takes 30% of profit instead of 20%."
+            },
+            {
+              "type": "h",
+              "text": "What the case teaches"
+            },
+            {
+              "type": "p",
+              "text": "Three habits follow. First, tie every growth assumption to the reinvestment that would produce it, using growth equals reinvestment rate times return on capital. Second, notice where the value lies. When three quarters of an answer comes from the terminal value, the assumptions behind that one figure deserve the most scrutiny. Third, test the excess-return assumption, since the gap between return on capital and cost of capital, more than the growth rate itself, decides whether growth adds value."
+            },
+            {
+              "type": "p",
+              "text": "The method has honest limits. The return on capital and cost of capital are estimates, accounting capital can misstate economic capital, and a constant growth rate is a convenience no business follows. Those weaknesses argue for ranges and sensitivity tables, connecting this case to the margin of safety in the previous lesson. They do not rescue a model that assumes growth without cost."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "NOPAT",
+                  "Net operating profit after taxes, the operating profit available before any payments to lenders or shareholders."
+                ],
+                [
+                  "Reinvestment rate",
+                  "The share of operating profit spent on new capital and working capital to support growth."
+                ],
+                [
+                  "Return on capital",
+                  "Operating profit after tax divided by the capital invested in the business."
+                ],
+                [
+                  "Terminal value",
+                  "A single estimate of the value of all cash flows beyond the explicit forecast period."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Growth equals the reinvestment rate times the return on capital, so growth assumptions carry a cost in cash.",
+            "Terminal value often supplies most of a valuation, so its assumptions deserve the most scrutiny.",
+            "When the return on new capital equals the cost of capital, extra growth adds no value.",
+            "Assuming terminal growth without reinvestment can inflate a valuation dramatically without any change in the business."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical firm reinvests 30% of its operating profit and earns a 20% return on new capital. What growth rate in operating income does this imply?",
+              "options": [
+                "6%",
+                "50%",
+                "10%",
+                "3%"
+              ],
+              "answer": 0,
+              "explain": "Growth equals the reinvestment rate times the return on capital. 30% times 20% gives 6%."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does Damodaran argue that using a multiple from today’s comparable firms to set terminal value undermines a discounted cash flow model?",
+              "options": [
+                "Multiples cannot be computed for future years",
+                "It imports the market’s current pricing",
+                "Multiples always undervalue mature firms",
+                "Regulators forbid it in published valuations"
+              ],
+              "answer": 1,
+              "explain": "A discounted cash flow valuation aims at intrinsic value. Pulling the terminal figure from how peers trade today mixes in relative valuation, along with any mispricing in those peers."
+            },
+            {
+              "type": "mcq",
+              "q": "In stable growth, a hypothetical firm earns exactly its cost of capital on new investment. Hold first-year operating profit in the stable period and the cost of capital fixed. What happens to terminal value if the growth rate for subsequent years rises from 2% to 3%?",
+              "options": [
+                "It rises sharply",
+                "It falls, because reinvestment is higher",
+                "It doubles",
+                "It stays flat as reinvestment rises"
+              ],
+              "answer": 3,
+              "explain": "When return on capital equals cost of capital, terminal value reduces to next year’s NOPAT divided by the cost of capital. Growth then adds nothing, because each reinvested dollar earns only what it costs."
+            },
+            {
+              "type": "mcq",
+              "q": "In the Northfield case, what was wrong with the second analyst’s terminal value?",
+              "options": [
+                "It used too high a discount rate",
+                "It assumed growth above the economy’s rate",
+                "It allowed growth without reinvestment",
+                "It ignored the first five years of cash flow"
+              ],
+              "answer": 2,
+              "explain": "Treating all NOPAT as free cash while still assuming growth means the firm grows without spending anything. Since growth equals reinvestment rate times return on capital, zero reinvestment implies zero growth."
+            },
+            {
+              "type": "mcq",
+              "q": "Which is the strongest reason a perpetual growth rate should not exceed the growth rate of the economy the firm operates in?",
+              "options": [
+                "A firm growing faster forever would eventually become larger than the economy itself",
+                "Tax law caps corporate growth",
+                "Discount rates are set equal to economic growth by central banks",
+                "Auditors require it"
+              ],
+              "answer": 0,
+              "explain": "Perpetual means forever. Any rate above the economy’s growth, compounded without end, implies the firm outgrows the economy that contains it, which is impossible."
+            },
+            {
+              "type": "mcq",
+              "q": "Northfield’s terminal value supplied about 78% of its total value. What is the most useful response to that fact?",
+              "options": [
+                "Ignore it, since this share is unusual",
+                "Shorten the forecast to two years",
+                "Report the value to the nearest dollar to show precision",
+                "Test the assumptions behind the terminal value"
+              ],
+              "answer": 3,
+              "explain": "When most of the value rests on terminal growth, return on capital and cost of capital, small errors there matter most. Sensitivity tests show how far the answer moves when those inputs change."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "The people behind a transaction",
+      "summary": "Who stands on the other side of a trade, what liquidity costs, how index funds and ETFs are built, and where risk travels when markets strain.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "Who took the other side?",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "An investor sees a purchase confirmation, but who sold the shares?",
+          "body": [
+            {
+              "type": "p",
+              "text": "At 10:31 on a hypothetical Tuesday, an investor taps a button to buy 100 shares of a large company at $50.10. The screen confirms the purchase within a second. It is natural to imagine the shares arriving from some central pool. They do not. Every share bought was sold by somebody, and the price is simply the point at which a willing buyer and a willing seller met."
+            },
+            {
+              "type": "p",
+              "text": "Who that seller was depends on where the order went. The SEC’s Investor.gov guide to executing an order explains that a broker may send an order for an exchange-listed stock to that exchange, to another exchange, or to a firm called a **market maker**, which stands ready to buy or sell the stock at publicly quoted prices. Limit orders may go to an electronic communications network that matches buyers and sellers automatically. A broker may also fill the order from its own firm’s inventory, a practice the guide calls internalization, earning money on the spread between the price it paid and the price it charges."
+            },
+            {
+              "type": "h",
+              "text": "The duty that governs routing"
+            },
+            {
+              "type": "p",
+              "text": "Because brokers choose among venues, and some market makers pay brokers for order flow, the guide stresses that brokers owe customers a duty of best execution. They must seek the best execution reasonably available for each customer order. That obligation exists precisely because the investor cannot see, and does not choose, who sits on the other side."
+            },
+            {
+              "type": "h",
+              "text": "After the click"
+            },
+            {
+              "type": "p",
+              "text": "Agreement on a price is only the beginning. The trade still has to clear, meaning the details are matched and confirmed, and settle, meaning shares and money actually change hands. A 2021 SEC staff report on equity and options market structure explains that clearing agencies act as the central counterparty for almost all US equity and options trades, serving as the buyer to every seller and the seller to every buyer. The report gives an example. If a buyer agrees to pay $100 a share and the price collapses to $20 before settlement, the buyer may regret the deal. The central counterparty guarantees the seller is paid anyway."
+            },
+            {
+              "type": "p",
+              "text": "Investor.gov’s page on market participants notes that clearing agencies are self-regulatory organisations registered with the SEC. They come in two types, clearing corporations and depositories. The staff report names the National Securities Clearing Corporation as the clearing agency for US equities and The Depository Trust Company as the depository holding the securities records. In 2021 most stock trades settled two business days after the trade date. The SEC adopted amendments in February 2023 shortening that to one business day, and the change took effect on 28 May 2024, according to an SEC investor bulletin."
+            },
+            {
+              "type": "p",
+              "text": "Thinking about the other side is a useful discipline. Each trade is two decisions that pointed in opposite directions at the same price. Every purchase pays cash to a seller, so a trade moves money between investors while the shares themselves stay in the market."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Market maker",
+                  "A firm that stands ready to buy and sell a security at publicly quoted prices."
+                ],
+                [
+                  "Internalization",
+                  "A broker filling a customer order from its own firm’s inventory."
+                ],
+                [
+                  "Central counterparty",
+                  "A clearing agency that becomes buyer to every seller and seller to every buyer, guaranteeing completion."
+                ],
+                [
+                  "Settlement",
+                  "The final exchange of securities for cash after a trade."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Every purchase is matched by a sale, and the price is where the two decisions met.",
+            "A broker may route an order to an exchange, a market maker, an electronic network or its own inventory, and owes a duty of best execution.",
+            "A central counterparty guarantees that a trade completes, and US stock trades have settled one business day after trading since 28 May 2024."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A broker fills a customer’s buy order from its own firm’s inventory. What is this practice called?",
+              "options": [
+                "Settlement",
+                "Direct routing",
+                "Internalization",
+                "Creation"
+              ],
+              "answer": 2,
+              "explain": "Investor.gov describes filling an order from the broker’s own inventory as internalization. The firm can earn the spread between what it paid and what it charges."
+            },
+            {
+              "type": "mcq",
+              "q": "A hypothetical buyer agrees to pay $80 a share, and the price drops to $50 before settlement. What role does the central counterparty play?",
+              "options": [
+                "It cancels the trade at the new price",
+                "It stands behind settlement",
+                "It refunds the buyer’s loss",
+                "It sets the new market price"
+              ],
+              "answer": 1,
+              "explain": "By becoming buyer to every seller, the clearing agency guarantees completion. That protection is most valuable exactly when prices move sharply before settlement."
+            },
+            {
+              "type": "mcq",
+              "q": "Under the standard cycle in effect since 28 May 2024, when does a typical US stock trade made on a Monday settle, assuming no holidays?",
+              "options": [
+                "Tuesday",
+                "Wednesday",
+                "The same Monday",
+                "Friday"
+              ],
+              "answer": 0,
+              "explain": "The SEC’s amendments moved the standard cycle from two business days to one, so a Monday trade settles on Tuesday."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does the destination a broker selects matter for best execution?",
+              "options": [
+                "The destination sets the standard settlement cycle",
+                "Brokers must prioritise the venue with the most recent transaction",
+                "All orders in a listed share have to pass through its primary exchange",
+                "Order venues can offer different prices and execution quality"
+              ],
+              "answer": 3,
+              "explain": "A broker can choose where to route many orders. The duty of best execution concerns the most favourable terms reasonably available under the circumstances, including price and execution quality."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "What does immediacy cost?",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Being able to trade right now is a service, and like any service it has a price.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A hypothetical share shows two prices on the screen. The bid, what someone will pay right now, is $19.98. The ask, what someone will sell for right now, is $20.02. Buy 1,000 shares at the ask and sell them back a moment later at the bid, and $40 has vanished with the price unchanged. That $40, 0.2% of the $20 midpoint, is the cost of demanding a trade immediately instead of waiting for a counterparty to arrive."
+            },
+            {
+              "type": "p",
+              "text": "The SEC’s investor bulletin on ETFs defines the terms plainly. The bid is the highest price a buyer will pay for a given number of shares at any moment, and the ask is the lowest price at which a seller will sell. The gap between them is the **bid-ask spread**."
+            },
+            {
+              "type": "h",
+              "text": "Selling immediacy"
+            },
+            {
+              "type": "p",
+              "text": "Buyers and sellers rarely arrive at the same instant. A report by the Committee on the Global Financial System, a body of central bankers convened at the Bank for International Settlements, describes market makers in bond markets as providers of immediacy. They absorb temporary imbalances between supply and demand by taking on inventory risk, holding positions until the other side shows up. To do it they need capital to take principal positions, access to funding and hedging markets, and the ability to manage inventory risk. The spread is their compensation for bearing that risk and cost."
+            },
+            {
+              "type": "p",
+              "text": "The report points to earlier work defining liquidity along several dimensions, including tightness, depth and resiliency. Tightness is the size of the spread. Depth is how much can trade near the best prices. Resiliency is how quickly prices recover after a large trade. A narrow spread with almost nothing behind it can be misleading."
+            },
+            {
+              "type": "p",
+              "text": "Suppose only 500 shares are offered at $20.02 and the next 1,000 at $20.05. A buyer of 1,000 shares takes all 500 at the first price and 500 at the second, paying an average of $20.035. The quoted spread suggested a cost of two cents above the midpoint. The real cost was three and a half."
+            },
+            {
+              "type": "h",
+              "text": "When liquidity thins"
+            },
+            {
+              "type": "p",
+              "text": "The CGFS report describes what tends to happen under stress. As volatility rises, the measured risk on a market maker’s inventory climbs and hedging becomes dearer. Spreads widen and quoted depth falls, and market makers may eventually stop quoting continuously and only respond to requests. The report also found signs of liquidity bifurcation in fixed income markets, with activity concentrating in the most liquid instruments and deteriorating in less liquid ones, and noted signs that liquidity risks had been underpriced before the 2007 to 2009 financial crisis."
+            },
+            {
+              "type": "p",
+              "text": "The lesson is that liquidity is a condition, measured at a moment, that depends on intermediaries’ willingness and capacity to bear risk. It tends to be most abundant when it is least needed."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Bid-ask spread",
+                  "The difference between the highest price a buyer will pay and the lowest price a seller will accept."
+                ],
+                [
+                  "Depth",
+                  "The quantity that can be traded at or near the best quoted prices."
+                ],
+                [
+                  "Immediacy",
+                  "The ability to complete a trade now, supplied by intermediaries who take on inventory risk."
+                ],
+                [
+                  "Resiliency",
+                  "How quickly prices recover after a trade pushes them away from their previous level."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The bid-ask spread is the price of immediacy, compensating market makers for inventory risk.",
+            "Liquidity has several dimensions, and a tight spread with little depth can understate the true cost of a large trade.",
+            "Under stress, spreads tend to widen and depth to shrink, because intermediaries’ own risk limits tighten."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical share is quoted at a bid of $49.95 and an ask of $50.05. What is the round-trip cost of buying and immediately selling 200 shares, ignoring commissions?",
+              "options": [
+                "$10",
+                "$20",
+                "$0.10",
+                "$100"
+              ],
+              "answer": 1,
+              "explain": "The spread is $0.10 per share. Buying at the ask and selling at the bid loses that amount on each of 200 shares, or $20."
+            },
+            {
+              "type": "mcq",
+              "q": "In the CGFS description, what does a market maker mainly provide in exchange for the spread?",
+              "options": [
+                "A guarantee of future price rises",
+                "Settlement of trades",
+                "Regulatory approval",
+                "Immediate execution against stock held at risk"
+              ],
+              "answer": 3,
+              "explain": "The report describes market makers in bond markets as providers of immediacy who absorb temporary imbalances by bearing inventory risk. The spread compensates that service."
+            },
+            {
+              "type": "mcq",
+              "q": "Only 300 shares are offered at $10.00 and the next 700 at $10.04. What is the average price paid for 1,000 shares?",
+              "options": [
+                "$10.028",
+                "$10.020",
+                "$10.040",
+                "$10.000"
+              ],
+              "answer": 0,
+              "explain": "300 at $10.00 costs $3,000 and 700 at $10.04 costs $7,028. The total of $10,028 over 1,000 shares averages $10.028."
+            },
+            {
+              "type": "mcq",
+              "q": "According to the CGFS report, what tends to happen to quoted markets as volatility rises sharply?",
+              "options": [
+                "Spreads narrow as more traders arrive",
+                "Depth increases",
+                "Spreads widen and quoted depth falls",
+                "Market makers are required to quote larger sizes"
+              ],
+              "answer": 2,
+              "explain": "Higher volatility raises the measured risk on inventory and the cost of hedging, so market makers quote wider and smaller, and may stop quoting continuously."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "Why a fund can trail its index",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "Copy the index exactly and a fund still has bills to pay.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In a hypothetical year a stock index returns 8.00%. A fund built to track it holds every stock in the right proportions and returns 7.85%. Nothing went wrong. The index is a number computed from prices, with no costs. The fund had to pay staff, custodians and data providers, and it had to trade when the index changed. Suppose its expense ratio was 0.10% and its trading costs came to roughly 0.05%. The shortfall is accounted for."
+            },
+            {
+              "type": "p",
+              "text": "The SEC’s investor bulletin on index funds lays out the machinery. Some index funds hold all of the securities in an index, while others hold only a sample. Many indexes weight each company by its market capitalisation, the share price times the number of shares outstanding, so larger companies count for more. Some, such as the Dow Jones Industrial Average, are price-weighted, so a higher share price means a larger weight. Some funds use derivatives such as futures to help track their target. Each choice can open a gap between fund and benchmark."
+            },
+            {
+              "type": "h",
+              "text": "The arithmetic of active management"
+            },
+            {
+              "type": "p",
+              "text": "In a short 1991 article in the *Financial Analysts Journal*, the economist William Sharpe set out an argument that rests only on arithmetic. Pick a market, such as a broad set of large company shares. A passive investor holds every security in that market at its market weight. An active investor is anyone who does not."
+            },
+            {
+              "type": "p",
+              "text": "Since passive investors each hold the market, they earn the market return before costs. The market return is the weighted average of what passive and active investors earn, so active investors as a group must also earn the market return before costs. Active management usually costs more, through research and heavier trading, so after costs the average actively managed dollar must earn less than the average passively managed dollar."
+            },
+            {
+              "type": "p",
+              "text": "A hypothetical example makes it concrete. If passive investors hold 30% of a market that returns 10%, they earn 10% before costs. The remaining 70% held actively must also average 10% before costs. If active costs average 1% a year, the average active dollar nets about 9%. Some active managers can beat the market after costs, Sharpe notes, but they must be balanced by others who fall short."
+            },
+            {
+              "type": "h",
+              "text": "Why studies can seem to disagree"
+            },
+            {
+              "type": "p",
+              "text": "Sharpe listed reasons published comparisons sometimes appear to contradict this. Some index funds only sample the market or charge high fees. Some studies omit individual investors, include funds holding cash, or leave out funds that closed, which flatters the survivors. Equal-weighted or median comparisons measure the typical fund, which can differ from the average dollar. He concluded that a manager should be judged against a feasible passive benchmark chosen before the measurement period."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Benchmark",
+                  "A specified index or portfolio against which a fund’s results are measured."
+                ],
+                [
+                  "Market-cap weighting",
+                  "Weighting each company in an index by its share price times shares outstanding."
+                ],
+                [
+                  "Expense ratio",
+                  "A fund’s annual operating costs expressed as a percentage of its assets."
+                ],
+                [
+                  "Tracking difference",
+                  "The gap between a fund’s return and its benchmark’s return over a period."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "An index has no costs, so a fund tracking it will usually trail by roughly its expenses and trading costs.",
+            "Sharpe showed that, before costs, the average active dollar must earn the market return, and after costs it must earn less than the average passive dollar.",
+            "Fair comparisons need a feasible benchmark chosen in advance and a full count of funds, including those that closed."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical index returns 6.00% in a year. A fund that fully replicates it has an expense ratio of 0.20% and trading costs of about 0.05%. What return should the fund roughly expect?",
+              "options": [
+                "6.25%",
+                "6.00%",
+                "5.75%",
+                "5.95%"
+              ],
+              "answer": 2,
+              "explain": "Full replication matches the index’s holdings, but the fund still pays about 0.25% in total costs, leaving roughly 5.75%."
+            },
+            {
+              "type": "mcq",
+              "q": "In Sharpe’s argument, why must active investors as a group earn the market return before costs?",
+              "options": [
+                "Because regulators cap active returns",
+                "The active group owns what is left of the market portfolio",
+                "Because active managers hold only large companies",
+                "Because returns are measured after taxes"
+              ],
+              "answer": 1,
+              "explain": "The market return is the weighted average of passive and active holdings. If the passive part earns exactly the market return, the active part must also average the market return before costs."
+            },
+            {
+              "type": "mcq",
+              "q": "A study of active funds excludes every fund that closed during the period. How is that likely to bias the result?",
+              "options": [
+                "It can flatter active funds",
+                "It makes active funds look worse",
+                "It has no effect on averages",
+                "It lowers the benchmark return"
+              ],
+              "answer": 0,
+              "explain": "Funds tend to close after poor results, so leaving them out removes many weak performers and flatters the remaining group, a problem Sharpe flagged."
+            },
+            {
+              "type": "mcq",
+              "q": "In a price-weighted index, which company carries the largest weight?",
+              "options": [
+                "The one with the most employees",
+                "The one with the largest market capitalisation",
+                "The one with the highest dividend",
+                "The one with the highest share price"
+              ],
+              "answer": 3,
+              "explain": "The SEC bulletin explains that in a price-weighted index such as the Dow Jones Industrial Average, the price per share determines each security’s weight."
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "An ETF has two markets",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "How can one fund have a share price and a different price for the assets inside it?",
+          "body": [
+            {
+              "type": "p",
+              "text": "A hypothetical exchange-traded fund holds a basket of shares worth exactly $40.00 per fund share at today’s prices. Yet its own shares are changing hands on an exchange at $40.20. Who would pay twenty cents more than the contents are worth, and what stops the gap from growing?"
+            },
+            {
+              "type": "p",
+              "text": "The answer lies in the two markets an ETF lives in. In the secondary market, investors buy and sell ETF shares among themselves on an exchange, at whatever price supply and demand produce during the day. In the primary market, new ETF shares are created and old ones destroyed directly with the fund. The SEC’s investor bulletin on ETFs explains that only certain large financial institutions, called **authorized participants** and typically large broker-dealers, deal with the fund directly. They do so only in large blocks, such as 50,000 shares, called creation units."
+            },
+            {
+              "type": "h",
+              "text": "Creation and redemption"
+            },
+            {
+              "type": "p",
+              "text": "To create shares, an authorized participant assembles a designated basket of securities and cash, delivers it to the fund, and receives a block of new ETF shares, which it can sell on the exchange. Redemption runs in reverse. It buys ETF shares in the market, hands them to the fund and receives a basket of the underlying securities or their cash equivalent."
+            },
+            {
+              "type": "p",
+              "text": "Work through the hypothetical premium. An authorized participant delivers a basket worth 50,000 times $40.00, or $2,000,000, and receives 50,000 new ETF shares. Selling them at $40.20 brings in $2,010,000, a gross gain of $10,000 before trading and financing costs. The extra shares add supply and push the market price back towards the value of the holdings. At a discount, the participant buys cheap ETF shares and redeems them for the more valuable basket. The bulletin describes this arbitrage as designed to keep the market price close to the fund’s underlying value."
+            },
+            {
+              "type": "p",
+              "text": "The bulletin notes a side effect. Because redemptions are often paid in securities instead of cash, the fund need not sell holdings to meet them, which can make ETFs more tax-efficient than comparable mutual funds."
+            },
+            {
+              "type": "h",
+              "text": "When the mechanism strains"
+            },
+            {
+              "type": "p",
+              "text": "Arbitrage works only if authorized participants can trade the underlying securities cheaply. A 2020 Bank for International Settlements bulletin examined corporate bond ETFs in March of that year, when they traded at steep discounts to their net asset values. It identified several factors. Corporate bonds trade infrequently, so the net asset value absorbs new information slowly. Dealers also provided less support to corporate bond liquidity, limiting the arbitrage that would normally close the gap. The bulletin suggested that the ETF price may at times have been the more up-to-date signal of value."
+            },
+            {
+              "type": "p",
+              "text": "The SEC bulletin warns that an investor may pay more or less than the fund’s holdings are worth, and that premiums and discounts vary over time. A fund’s own history of them is disclosed in its prospectus or on its website."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Net asset value",
+                  "The value of a fund’s holdings minus liabilities, per share."
+                ],
+                [
+                  "Authorized participant",
+                  "A large institution permitted to create and redeem ETF shares directly with the fund."
+                ],
+                [
+                  "Creation unit",
+                  "The large block of ETF shares exchanged with the fund in a creation or redemption."
+                ],
+                [
+                  "Premium or discount",
+                  "The amount by which an ETF’s market price sits above or below its net asset value per share."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "ETF shares trade among investors in the secondary market, while authorized participants create and redeem them with the fund in the primary market.",
+            "Creation and redemption give authorized participants a reason to push the market price towards the value of the holdings.",
+            "When the underlying securities are hard to trade, premiums and discounts can widen, as corporate bond ETFs showed in March 2020."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical ETF’s holdings are worth $25.00 per share, and its shares trade at $24.80. Which action by an authorized participant would tend to close the gap?",
+              "options": [
+                "Redeeming discounted shares for the basket",
+                "Delivering a basket to create new ETF shares",
+                "Selling ETF shares short to retail investors",
+                "Asking the exchange to halt trading"
+              ],
+              "answer": 0,
+              "explain": "At a discount, buying cheap ETF shares and redeeming them for a more valuable basket is profitable before costs. The buying lifts the ETF price towards net asset value."
+            },
+            {
+              "type": "mcq",
+              "q": "A participant creates 50,000 ETF shares by delivering a basket worth $30.00 per share and sells the new shares at $30.12. What is the gross gain before costs?",
+              "options": [
+                "$600",
+                "$60,000",
+                "$12,000",
+                "$6,000"
+              ],
+              "answer": 3,
+              "explain": "The price exceeds value by $0.12 per share. Across 50,000 shares that is $6,000 before trading and financing costs."
+            },
+            {
+              "type": "mcq",
+              "q": "Where does a typical retail investor buy ETF shares?",
+              "options": [
+                "Directly from the fund at net asset value",
+                "From an authorized participant in creation units",
+                "On exchange at the market price",
+                "Only at the end-of-day net asset value"
+              ],
+              "answer": 2,
+              "explain": "The SEC bulletin explains that ETFs do not sell individual shares directly to retail investors. Retail buyers trade on exchanges at market prices that may differ from net asset value."
+            },
+            {
+              "type": "mcq",
+              "q": "What did the BIS bulletin identify as one reason corporate bond ETFs traded at large discounts in March 2020?",
+              "options": [
+                "ETFs had stopped publishing holdings",
+                "Infrequent trades can make bond valuations lag",
+                "Authorized participants were legally barred from redeeming",
+                "Exchanges closed for several days"
+              ],
+              "answer": 1,
+              "explain": "Illiquid bonds are priced less often, so net asset values lagged fast-moving ETF prices. Reduced dealer support also limited the arbitrage that would usually narrow the gap."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "Who has to find the cash?",
+          "kind": "deep",
+          "minutes": 18,
+          "hook": "When prices lurch, who supplies the cash behind a guarantee?",
+          "body": [
+            {
+              "type": "p",
+              "text": "On a hypothetical Monday, thousands of customers of a retail broker buy shares in one suddenly popular company. Each customer sees a confirmed trade and a position in their account. Behind that screen the trades will settle the next business day, and between trade and settlement a chain of firms carries the risk that someone fails to pay or deliver. This case follows that chain, using a real episode documented by SEC staff and a second documented by the Bank for International Settlements, to show where risk sits and how stress travels along it."
+            },
+            {
+              "type": "h",
+              "text": "The links"
+            },
+            {
+              "type": "p",
+              "text": "The chain for a US stock trade runs roughly like this. The customer deals with a broker. The broker either clears trades itself as a member of the clearing agency or relies on a clearing broker that is a member. The clearing agency for US equities, the National Securities Clearing Corporation, stands as central counterparty. The SEC’s 2021 staff report on market conditions in early 2021 describes this role as becoming buyer to every seller and seller to every buyer, so that one party’s failure does not leave the other unpaid. The report observes that the guarantee is particularly valuable when a stock’s price is swinging violently."
+            },
+            {
+              "type": "p",
+              "text": "A guarantor must protect itself. The staff report explains that NSCC maintains a Clearing Fund into which member broker-dealers deposit margin in cash and eligible securities. This protects NSCC against losses from a defaulted member’s portfolio until it can close that member’s positions. The largest part of a member’s requirement is usually a volatility component, which estimates the future risk of the member’s cleared portfolio at a 99th percentile level of confidence using a value-at-risk model based on historical price movements."
+            },
+            {
+              "type": "h",
+              "text": "How a price swing becomes a cash demand"
+            },
+            {
+              "type": "p",
+              "text": "Consider a hypothetical broker whose customers have $500 million of net purchases awaiting settlement in volatile stocks. If the clearing agency’s model estimates the risk of that portfolio at 5%, the broker owes about $25 million of margin. Suppose the stocks begin moving several times more violently and the estimate jumps to 20%. Overnight the requirement becomes about $100 million. Nothing has gone wrong yet. No one has defaulted. But the broker must find $75 million of extra collateral, from its own capital or from borrowing, by the deadline."
+            },
+            {
+              "type": "p",
+              "text": "This is how a guarantee works under stress. Price risk at the top of the chain is converted into a liquidity demand on the intermediaries below it, and it arrives exactly when volatility is highest."
+            },
+            {
+              "type": "h",
+              "text": "January 2021"
+            },
+            {
+              "type": "p",
+              "text": "The SEC staff report records how this played out during the surge in GameStop and other so-called meme stocks. On 27 January 2021, NSCC made intraday margin calls on 36 clearing members totalling $6.9 billion, bringing total required margin across all members to $25.5 billion. Of the $6.9 billion, $2.1 billion were intraday mark-to-market calls and $4.8 billion was a special charge imposed on 18 members because of unusual volatility in certain securities, and all 18 met it. NSCC also used its rules-based discretion to waive another charge on 28 January. The report notes that without the waiver, one retail broker-dealer would have faced an additional charge of more than double its $1.4 billion margin requirement that day."
+            },
+            {
+              "type": "p",
+              "text": "Some retail brokers restricted new purchases. Several attributed those restrictions to clearing deposit demands and capital charges. The staff report describes their explanations and considers how a shorter settlement cycle could reduce exposure. Less time between the trade and its completion gives prices less time to move. The SEC adopted a change in 2023. For most US securities transactions covered by the rule, the standard cycle fell from two business days to one in May 2024."
+            },
+            {
+              "type": "h",
+              "text": "A second chain, through a fund"
+            },
+            {
+              "type": "p",
+              "text": "A different chain links an investor in a corporate bond ETF to the bonds themselves. The investor sells ETF shares on an exchange. A market maker or authorized participant buys them. To turn them back into cash at net asset value, the participant can redeem them with the fund and receive bonds, which it must then hold or sell in the dealer market. The CGFS report on market-making explains that dealers absorb such imbalances only while they have capacity to carry inventory, and that rising volatility raises measured risk and hedging costs, leading them to widen spreads and cut the quantities they quote."
+            },
+            {
+              "type": "p",
+              "text": "The BIS bulletin on March 2020 documents what happened when that capacity was squeezed. Corporate bond ETFs traded at steep discounts to net asset value. The authors attribute this to slow-moving net asset values in an illiquid market, reduced dealer support that limited arbitrage, and investors shifting towards money market funds. They trace discounts that opened, narrowed and then opened again within days, and they link the narrowing to dealers taking on more credit risk, which they describe as probably helped by the Federal Reserve’s asset purchases freeing space on dealer balance sheets."
+            },
+            {
+              "type": "h",
+              "text": "Who carried what"
+            },
+            {
+              "type": "p",
+              "text": "Map the two episodes onto the chain. In the clearing chain, the clearing agency carried counterparty risk and protected itself with margin. The margin landed on member brokers as an urgent need for cash. Brokers protected themselves by raising requirements on customers and limiting new positions, so customers experienced the risk as restrictions. In the fund chain, the investor who needed immediacy sold at a discount, effectively paying for liquidity. The participant and dealers bore the inventory risk of bonds that were hard to sell. Investors who stayed in the fund bore the uncertainty of what its holdings were really worth."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "Concluding that a guarantee or a liquid wrapper removes risk. Each link manages its exposure by passing a demand for cash or a price concession to the next link down. The end customer often meets the risk last and in an unexpected form."
+            },
+            {
+              "type": "h",
+              "text": "Limits of the evidence"
+            },
+            {
+              "type": "p",
+              "text": "Both documents describe specific episodes. The staff report carries the usual note that the Commission expressed no view on its findings, and the BIS bulletin states that it takes an asset pricing perspective without addressing every financial stability concern. Neither describes the arrangements breaking down. All 18 members met the special charge in January 2021, and the bond ETFs kept trading through March 2020. What they show is the direction in which strain travels, and that the cost of a guarantee or of immediacy is set by the stress in the system at the moment it is needed."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Counterparty risk",
+                  "The risk that the other party to a trade fails to pay or deliver."
+                ],
+                [
+                  "Clearing fund",
+                  "Collateral deposited by clearing members to protect a clearing agency against a member’s default."
+                ],
+                [
+                  "Value at risk",
+                  "A statistical estimate of the loss a portfolio might exceed only rarely, at a stated confidence level, over a set horizon."
+                ],
+                [
+                  "Margin call",
+                  "A demand for additional collateral when the measured risk of a position rises."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "A central counterparty takes on the risk of a clearing member failing to settle and collects collateral against it.",
+            "When volatility jumps, margin models turn price risk into sudden cash demands on intermediaries.",
+            "Intermediaries pass strain down the chain through higher requirements, trading limits or wider discounts.",
+            "Shorter settlement cycles reduce the time over which prices can move before trades are completed."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical broker has $300 million of net purchases awaiting settlement. The clearing agency’s risk estimate rises from 4% to 12%. By how much does its margin requirement rise?",
+              "options": [
+                "$12 million",
+                "$36 million",
+                "$24 million",
+                "$8 million"
+              ],
+              "answer": 2,
+              "explain": "The requirement goes from 4% of $300 million, or $12 million, to 12%, or $36 million. The increase is $24 million, needed even though no one has defaulted."
+            },
+            {
+              "type": "mcq",
+              "q": "According to the SEC staff report, what usually forms the largest part of an NSCC member’s Clearing Fund requirement?",
+              "options": [
+                "Portfolio volatility risk",
+                "A fixed membership fee",
+                "The member’s commission income",
+                "Customer account balances"
+              ],
+              "answer": 0,
+              "explain": "The report states that the volatility component, based on a value-at-risk model at the 99th percentile, is typically the largest piece. It therefore rises when prices become more volatile."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does shortening the settlement cycle reduce risk at a clearing agency?",
+              "options": [
+                "It eliminates the need for margin",
+                "It lets brokers skip clearing",
+                "It raises trading volumes",
+                "Less time for price changes"
+              ],
+              "answer": 3,
+              "explain": "Unsettled trades expose the guarantor to price moves until they settle. A shorter cycle leaves less time for adverse moves, so less margin is needed for the same volatility."
+            },
+            {
+              "type": "mcq",
+              "q": "When bond ETFs traded below their reported asset values in March 2020, what might part of the gap have represented?",
+              "options": [
+                "A fee charged by the regulator",
+                "A concession for liquidity",
+                "A tax on ETF sales",
+                "An error in the exchange’s systems"
+              ],
+              "answer": 1,
+              "explain": "With dealers’ balance sheets strained and bonds hard to sell, buyers of ETF shares demanded compensation for taking on that inventory. The seller who needed to trade at once bore that cost."
+            },
+            {
+              "type": "mcq",
+              "q": "Which pressure did some retail brokers cite when they restricted purchases during the volatility of January 2021?",
+              "options": [
+                "Clearing deposits and capital charges",
+                "A change in the standard settlement date",
+                "A drop in bank deposit insurance limits",
+                "A loss of access to index fund redemptions"
+              ],
+              "answer": 0,
+              "explain": "The brokers described a demand for cash or eligible collateral at short notice. The staff report records this as their account of the restrictions."
+            },
+            {
+              "type": "mcq",
+              "q": "Which statement best summarises the case?",
+              "options": [
+                "Guarantees and liquid wrappers remove risk from the system",
+                "Retail customers bear no risk once a trade is confirmed",
+                "Risk shifts and can become a demand for cash",
+                "Clearing agencies failed in both episodes"
+              ],
+              "answer": 2,
+              "explain": "In both chains, intermediaries protected themselves through margin, trading limits or discounts. The risk reached end customers in a changed form, while the central arrangements kept functioning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Returns, risk and luck",
+      "summary": "Compare compound returns, weigh a record against its base rate and work out when the order of gains and losses matters.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "Two years, no average gain, a quarter gone",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "A 50% gain followed by a 50% loss leaves a quarter of the money missing.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A hypothetical $100 investment rises 50% in its first year, to $150, then falls 50% in its second, to $75. Average the two annual returns and the answer is zero. The investor has lost a quarter of the money. Both statements are arithmetically correct, and only one describes what happened to the wealth."
+            },
+            {
+              "type": "p",
+              "text": "The **arithmetic mean** adds the yearly returns and divides by the number of years. The **geometric mean** asks which single steady rate, compounded each year, would turn the starting amount into the ending amount. Here $100 became $75 in two years, so the steady rate solves the equation growth factor squared equals 0.75. The answer is about minus 13.4% a year. Wealth compounds, so the geometric figure is the one that describes an investor who stays invested."
+            },
+            {
+              "type": "h",
+              "text": "Volatility drags on growth"
+            },
+            {
+              "type": "p",
+              "text": "Take a less dramatic hypothetical sequence of 20%, minus 10%, 15% and minus 5%. The arithmetic average is 5%. Multiply the growth factors, 1.20 times 0.90 times 1.15 times 0.95, and $1 becomes about $1.18. The geometric mean is about 4.2% a year. The gap appears whenever returns vary, because a loss is applied to a larger or smaller base than the gain before it, and losses need proportionally bigger gains to repair."
+            },
+            {
+              "type": "p",
+              "text": "Taking logarithms of the growth factors gives a useful approximation. The geometric mean is roughly the arithmetic mean minus half the variance of returns. A hypothetical asset averaging 8% a year with a 20% standard deviation would compound at roughly 8% minus half of 4%, or about 6%. The approximation weakens when returns are very large, but its message holds. For the same average, more variable returns compound into less wealth."
+            },
+            {
+              "type": "h",
+              "text": "The rate that governs the long run"
+            },
+            {
+              "type": "p",
+              "text": "John Kelly, a Bell Labs researcher, built a 1956 paper around this quantity. He defined the exponential rate of growth of a gambler’s capital as the long-run average of the logarithm of wealth growth per bet. It is, in effect, a geometric mean, and Kelly treated it as the right target for someone who reinvests winnings repeatedly."
+            },
+            {
+              "type": "p",
+              "text": "Compounding also reshapes the spread of outcomes. Hendrik Bessembinder’s 2018 study in the *Journal of Financial Economics* examined US common stocks in the CRSP database over 1926–2016. He found that most of them had lifetime buy-and-hold returns below those of one-month Treasury bills, while the best-performing 4% of companies accounted for the US stock market’s net wealth creation measured against Treasury bills. He attributed this partly to skewness in monthly returns and partly to the effects of compounding, which stretch a few winners into enormous outcomes while many others shrink."
+            },
+            {
+              "type": "p",
+              "text": "The limitation of geometric thinking is that it describes one path held through time. Someone adding or withdrawing money experiences a different return, a theme the capstone of this unit develops."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Arithmetic mean return",
+                  "The simple average of periodic returns."
+                ],
+                [
+                  "Geometric mean return",
+                  "The constant rate that, compounded, links the starting and ending values."
+                ],
+                [
+                  "Volatility drag",
+                  "The shortfall of geometric below arithmetic return caused by variability in returns."
+                ],
+                [
+                  "Skewness",
+                  "Asymmetry in a distribution, such as a few very large gains among many small or negative outcomes."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Wealth compounds, so the geometric mean describes what a buy-and-hold investor actually earns.",
+            "For a given average return, more volatile returns compound into less wealth.",
+            "In Bessembinder’s sample a small group of companies accounted for the entire US market’s net wealth gain over Treasury bills."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical investment gains 25% in year one and loses 20% in year two. What is the overall change in value?",
+              "options": [
+                "A gain of 5%",
+                "A loss of 5%",
+                "A gain of 2.5%",
+                "No change"
+              ],
+              "answer": 3,
+              "explain": "Multiplying the growth factors gives 1.25 times 0.80, which equals exactly 1. The investment ends where it started, even though the arithmetic average return is 2.5%."
+            },
+            {
+              "type": "mcq",
+              "q": "Two hypothetical assets both have an arithmetic average return of 7%. Asset X has a 10% standard deviation and asset Y has 30%. Which is likely to compound faster over time?",
+              "options": [
+                "Asset X",
+                "Asset Y",
+                "They compound identically",
+                "It cannot be estimated"
+              ],
+              "answer": 0,
+              "explain": "The geometric mean is roughly the arithmetic mean minus half the variance. X loses about half of 1%, Y about half of 9%, so X compounds at roughly 6.5% against about 2.5%."
+            },
+            {
+              "type": "mcq",
+              "q": "Bessembinder found that most CRSP common stocks in his 1926–2016 sample had lifetime returns below Treasury bills. What else did he report about market-wide wealth creation?",
+              "options": [
+                "It was spread evenly across all stocks",
+                "It came mostly from the smallest companies",
+                "About 4% of firms accounted for the net gain over bills",
+                "Treasury bills outperformed the market as a whole"
+              ],
+              "answer": 2,
+              "explain": "The study found that a small group of exceptional performers explained the net wealth created by the market, with the remaining stocks collectively matching Treasury bills."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does a loss followed by an equal percentage gain leave an investor behind?",
+              "options": [
+                "Fees are charged only on gains",
+                "The gain starts from a smaller base",
+                "Taxes reduce gains",
+                "Percentages cannot be compared across years"
+              ],
+              "answer": 1,
+              "explain": "After a 20% loss, $100 becomes $80. A 20% gain on $80 adds only $16, leaving $96. The base shrank before the recovery began."
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "How many winners should luck produce?",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "A brilliant five-year record looks different once you know how many managers tried.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine 1,000 hypothetical fund managers with no skill at all. Each year, each has an even chance of beating the benchmark, independent of every other year. After one year about 500 have won. After two, about 250. After five years, about 31 will have beaten the benchmark every single year, by luck alone. Those 31 will have the strongest records in the industry, and every one will have a plausible explanation for it."
+            },
+            {
+              "type": "p",
+              "text": "The trap is to judge each record on its own story while ignoring how many attempts produced it. Amos Tversky and Daniel Kahneman documented this pattern in their 1974 review in *Science*. In one experiment, people read short personality sketches said to be drawn from a group of 70 engineers and 30 lawyers, or from a group of 30 engineers and 70 lawyers. Bayes’ rule says the mix should strongly change the answer. The odds that a given sketch belonged to an engineer should differ between the two groups by a factor of about 5.44. Yet the two groups of subjects gave essentially the same probability judgments. They judged by how much the description resembled an engineer and largely ignored the **base rate**."
+            },
+            {
+              "type": "h",
+              "text": "Putting the base rate back"
+            },
+            {
+              "type": "p",
+              "text": "Suppose a sketch is twice as likely to describe an engineer as a lawyer, and engineers make up 30% of the group. Bayes’ rule combines the two. Weight the 30% by two and the 70% by one, giving 0.6 against 0.7. The probability of an engineer is 0.6 divided by 1.3, about 46%. The description moved the answer from 30% towards a coin toss, and no further. Evidence should shift a prior, without replacing it."
+            },
+            {
+              "type": "h",
+              "text": "Base rates in markets"
+            },
+            {
+              "type": "p",
+              "text": "Markets offer sobering base rates. Hendrik Bessembinder’s 2018 study found that most US common stocks in his 1926–2016 sample earned less over their listed lifetimes than one-month Treasury bills. For a stock drawn at random from that sample, the historical chance of beating that benchmark was below one half. A probability for a new company would require further assumptions."
+            },
+            {
+              "type": "p",
+              "text": "Selection distorts the evidence as well. William Sharpe noted in 1991 that studies of active funds can omit funds that closed, which leaves a flattering sample of survivors. Tversky and Kahneman also described regression toward the mean, first documented by Francis Galton, in which extreme results tend to be followed by less extreme ones whenever luck plays a part. A manager selected for an outstanding year has been selected partly for good fortune, and fortune does not persist on command."
+            },
+            {
+              "type": "h",
+              "text": "Limits"
+            },
+            {
+              "type": "p",
+              "text": "Base rates are not destiny. A reference class can be chosen badly, and genuine skill can exist. The point is order of operations. Start from how often outcomes like this occur in a fair population, then ask how much the specific evidence should move that estimate. Tversky and Kahneman called the confidence that comes from a good story fitting the evidence the illusion of validity, and they noted that it persists even when people know the limits of their information."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Base rate",
+                  "How often an outcome occurs in the relevant population before any specific evidence is considered."
+                ],
+                [
+                  "Survivorship bias",
+                  "Distortion that arises when only the cases that survived are counted."
+                ],
+                [
+                  "Regression toward the mean",
+                  "The tendency of extreme results to be followed by results closer to average when chance contributes."
+                ],
+                [
+                  "Representativeness",
+                  "Judging probability by how closely something resembles a stereotype."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "With many independent attempts, even an impressive streak can easily arise by chance.",
+            "Bayes’ rule moves a base rate in light of evidence, and people tend to skip the base rate.",
+            "Survivorship and regression toward the mean make past winners look more skilful than they are."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Out of 2,000 hypothetical managers with no skill, each with an even chance of beating a benchmark each year, about how many would beat it four years in a row by luck alone?",
+              "options": [
+                "250",
+                "500",
+                "125",
+                "62"
+              ],
+              "answer": 2,
+              "explain": "The chance of four independent wins is one half to the fourth power, or one sixteenth. One sixteenth of 2,000 is 125."
+            },
+            {
+              "type": "mcq",
+              "q": "In the Tversky and Kahneman experiment, what did subjects largely ignore when judging whether a sketch described an engineer?",
+              "options": [
+                "The description itself",
+                "The group’s base rates",
+                "The length of the sketch",
+                "Their own profession"
+              ],
+              "answer": 1,
+              "explain": "Subjects gave essentially the same judgments whether engineers were 70% or 30% of the group, ignoring the base rate that Bayes’ rule says should matter."
+            },
+            {
+              "type": "mcq",
+              "q": "A signal is three times as likely for a successful firm as for an unsuccessful one. If 20% of firms succeed, roughly what percentage of those showing the signal succeed?",
+              "options": [
+                "43%",
+                "60%",
+                "20%",
+                "75%"
+              ],
+              "answer": 0,
+              "explain": "Weight 20% by three and 80% by one, giving 0.6 against 0.8. The probability is 0.6 divided by 1.4, about 43%. The signal raised the chance from 20% without making success likely."
+            },
+            {
+              "type": "mcq",
+              "q": "A manager is chosen because of an exceptional year. What does regression toward the mean predict for the next year, if luck contributed to the result?",
+              "options": [
+                "An even better year",
+                "An identical result",
+                "A loss",
+                "Nearer the mean"
+              ],
+              "answer": 3,
+              "explain": "When chance helps produce an extreme result, the lucky component is unlikely to repeat, so the following result tends to sit closer to the average."
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "A portfolio below its peak",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "How much risk survives when a portfolio holds hundreds of different companies?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Two hypothetical assets each have an annual standard deviation of 20%. Put half your money in each and how volatile is the combination? It depends entirely on how they move together. If they move in perfect lockstep, the mix is exactly as volatile as either one, 20%. If their movements are unrelated, the mix has a standard deviation of about 14.1%. If they are moderately related, with a correlation of 0.5, it sits at about 17.3%. The average return is the same in every case. Only the risk changes."
+            },
+            {
+              "type": "p",
+              "text": "Harry Markowitz formalised this in “Portfolio Selection”, published in the *Journal of Finance* in 1952. He began by rejecting the rule that an investor should simply maximise expected return, because that rule implies putting everything into the single best-looking security. Since diversification is both observed and sensible, he argued, a theory that never recommends it must be wrong. His alternative weighed expected return against variance, and showed that a portfolio’s variance depends on the covariances between its holdings as well as their individual variances."
+            },
+            {
+              "type": "h",
+              "text": "The floor that diversification cannot break"
+            },
+            {
+              "type": "p",
+              "text": "Markowitz also explained why diversification has limits. If returns were independent, the law of large numbers would make a big portfolio almost riskless. They are not. Markowitz observed that security returns move together too much for that, so diversification cannot remove all variance. A hypothetical illustration makes the floor visible. Take many assets, each with 20% volatility and a correlation of 0.3 with every other. An equally weighted mix of 10 has volatility of about 12.2%. With 100 it is about 11.1%. However many are added, it never falls below about 11%, the part of risk the assets share."
+            },
+            {
+              "type": "p",
+              "text": "Individual stock returns are also highly skewed. Hendrik Bessembinder’s 2018 study found that the best 4% of US listed companies accounted for the market’s net wealth creation above Treasury bills in the 1926–2016 sample, and he concluded that this helps explain why poorly diversified strategies most often lag market averages. A narrow portfolio is likely to miss the rare outsized winners."
+            },
+            {
+              "type": "h",
+              "text": "Drawdowns and the arithmetic of recovery"
+            },
+            {
+              "type": "p",
+              "text": "Volatility is one measure of risk. Another is **drawdown**, the fall from a portfolio’s previous peak to a later trough. Drawdowns have unforgiving arithmetic. A 20% fall needs a 25% gain to recover. A 50% fall needs 100%. An 80% fall needs 400%. The required gain is one divided by one minus the loss, minus one, and it climbs steeply as losses deepen. This is the same asymmetry that separates geometric from arithmetic returns."
+            },
+            {
+              "type": "p",
+              "text": "Diversification works on drawdowns through the same channel as on volatility, by combining holdings that do not all fall together. Its limitation lies in the inputs. Markowitz’s method depends on estimates of expected returns, variances and correlations, and his paper treats forming those beliefs as a separate stage of the problem. Correlations measured in one period are estimates of another."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Correlation",
+                  "A measure from minus one to one of how closely two returns move together."
+                ],
+                [
+                  "Covariance",
+                  "The expected product of two returns’ deviations from their means, which drives portfolio variance."
+                ],
+                [
+                  "Diversification",
+                  "Spreading holdings across assets whose returns do not move in lockstep."
+                ],
+                [
+                  "Drawdown",
+                  "The decline from a previous peak value to a subsequent low."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "With positive weights and imperfect correlation, a pair of risky assets has less volatility than the weighted average of their individual volatilities.",
+            "Risks shared across many holdings can survive even very broad diversification.",
+            "A loss of a given size requires a proportionally larger gain to recover, so deep drawdowns are especially costly."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A portfolio falls 40% from its peak. To the nearest whole percent, what gain would restore that peak?",
+              "options": [
+                "40%",
+                "60%",
+                "67%",
+                "100%"
+              ],
+              "answer": 2,
+              "explain": "After a 40% fall, $100 becomes $60. Returning to $100 requires $40 of gain on $60, or about 67%."
+            },
+            {
+              "type": "mcq",
+              "q": "Two hypothetical assets each have 20% volatility. In which case does a 50/50 mix have the lowest volatility?",
+              "options": [
+                "Correlation of 0",
+                "Correlation of 1",
+                "Correlation of 0.5",
+                "Volatility is the same in all cases"
+              ],
+              "answer": 0,
+              "explain": "Lower correlation means the assets offset each other more often. At zero correlation the mix falls to about 14.1%, against 17.3% at 0.5 and 20% at 1."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did Markowitz argue that diversification cannot eliminate all variance?",
+              "options": [
+                "Because fees rise with the number of holdings",
+                "Because markets close at weekends",
+                "Many stocks move together",
+                "Because expected returns are always equal"
+              ],
+              "answer": 2,
+              "explain": "If returns were independent, spreading money across many would wash out risk. Shared movements across securities leave a component that diversification cannot remove."
+            },
+            {
+              "type": "mcq",
+              "q": "How does Bessembinder’s finding on skewness bear on narrow portfolios?",
+              "options": [
+                "Narrow portfolios capture more of the winners",
+                "Skewness has no effect on portfolio results",
+                "It shows that all stocks have similar lifetime returns",
+                "A narrow portfolio may miss the few biggest winners"
+              ],
+              "answer": 3,
+              "explain": "When a small share of stocks drives most of the gains, holding only a few names makes it likely that the rare big winners are absent, which he links to the underperformance of poorly diversified strategies."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "The cost of betting too much",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "In a game with favourable odds, the size of each bet can still doom the player.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Imagine a hypothetical game with a bent coin that lands heads 55% of the time. You may stake any fraction of your current bankroll on heads at even money, as many times as you like. The edge is real. The question is how much to stake each round."
+            },
+            {
+              "type": "p",
+              "text": "Edward Thorp, the mathematician who applied these ideas to blackjack, set out the dilemma in a 2006 handbook chapter. To maximise expected wealth you would stake everything every time, since each bet has positive expectation. But one loss wipes you out, and over many rounds ruin becomes almost certain. To minimise the chance of ruin you would stake the smallest possible amount, which also minimises gain. Neither extreme is attractive."
+            },
+            {
+              "type": "h",
+              "text": "Kelly’s answer"
+            },
+            {
+              "type": "p",
+              "text": "John Kelly’s 1956 paper suggested a different target, the long-run growth rate of capital. Maximising it is equivalent to maximising the expected logarithm of wealth, and for an even-money bet the best fraction is the probability of winning minus the probability of losing. In this game that is 0.55 minus 0.45, or 10% of the bankroll per round."
+            },
+            {
+              "type": "p",
+              "text": "The expected log growth per round at that fraction is about 0.50%. Over 100 rounds the typical, or median, bankroll grows by a factor of about 1.65. Halve the stake to 5% and growth per round is about 0.375%, roughly three quarters of the maximum, giving a typical factor of about 1.46. The calculation weights the logarithm of 1.05 by 0.55 and the logarithm of 0.95 by 0.45. The ratio to the full stake’s growth is an approximation specific to these odds."
+            },
+            {
+              "type": "h",
+              "text": "The cliff on the other side"
+            },
+            {
+              "type": "p",
+              "text": "Now overbet. At 20% per round, double the Kelly fraction, the expected log growth is slightly negative, and the typical bankroll after 100 rounds is a little smaller than it began, despite the favourable coin. At 25% the typical bankroll roughly halves over 100 rounds. Growth peaks at the Kelly fraction and falls to zero near twice that amount."
+            },
+            {
+              "type": "h",
+              "text": "When the edge is estimated"
+            },
+            {
+              "type": "p",
+              "text": "In real life the coin’s bias is unknown and must be estimated. Suppose you believe it lands heads 55% of the time but the truth is 52%. Staking the 10% your estimate suggests now gives an expected log growth of about minus 0.10% per round, and the typical bankroll shrinks over 100 rounds even though the coin still favours you. Staking 5% instead still grows slowly. Thorp concludes that overbetting is much more harmful than underbetting, so fractional Kelly is prudent to the extent the inputs are uncertain. Leonard MacLean, Thorp and William Ziemba add that full Kelly stakes can be very large and very risky in the short term."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "This is a teaching game with known payoffs and independent rounds. Its lesson is about the shape of the problem. Growth rises and then falls as the stake increases, and errors in the estimated edge push the safe range down."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Kelly fraction",
+                  "The stake that maximises the long-run growth rate of a bankroll, equal to the edge divided by the odds in a simple bet."
+                ],
+                [
+                  "Expected log growth",
+                  "The average logarithm of wealth growth per round, which governs typical long-run outcomes."
+                ],
+                [
+                  "Fractional Kelly",
+                  "Staking a set fraction of the Kelly amount to reduce volatility and sensitivity to estimation error."
+                ],
+                [
+                  "Edge",
+                  "The expected gain per unit staked."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "In this even-money game the fraction that maximises long-run growth depends on the true probability of winning.",
+            "In the 55% example, half the Kelly stake retains about three quarters of maximum log growth.",
+            "A small error in the estimated edge can turn apparent growth into a typical loss."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In a hypothetical even-money game with a 60% chance of winning, what is the Kelly fraction?",
+              "options": [
+                "60%",
+                "10%",
+                "40%",
+                "20%"
+              ],
+              "answer": 3,
+              "explain": "For an even-money bet the Kelly fraction is the probability of winning minus the probability of losing. 0.60 minus 0.40 gives 20%."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does staking the whole bankroll on every favourable bet tend to end badly over many rounds?",
+              "options": [
+                "Because the edge disappears after the first round",
+                "One loss wipes out the entire stake",
+                "Because expected wealth falls",
+                "Because the odds change with stake size"
+              ],
+              "answer": 1,
+              "explain": "Thorp notes that betting everything maximises expected wealth but makes eventual ruin almost sure, since any loss ends the game."
+            },
+            {
+              "type": "mcq",
+              "q": "In the example, a half-sized stake gives expected log growth of about 0.375% per round and the full Kelly stake gives about 0.50%. What does this imply?",
+              "options": [
+                "Halving the stake keeps roughly three quarters of the growth",
+                "Halving the stake cuts expected log growth exactly in half",
+                "The smaller stake maximises long-run growth at these odds",
+                "Both sizes give the same median wealth after 100 rounds"
+              ],
+              "answer": 0,
+              "explain": "Dividing 0.375 by 0.50 gives about 0.75. Log growth bends as the stake rises because losses also shrink the amount available for the next round."
+            },
+            {
+              "type": "mcq",
+              "q": "You estimate a 55% chance of winning but the true chance is 52%, and you stake the 10% your estimate implies. What happens to the typical bankroll over many rounds?",
+              "options": [
+                "It grows faster than expected",
+                "It grows exactly as estimated",
+                "It tends to shrink",
+                "It stays exactly the same"
+              ],
+              "answer": 2,
+              "explain": "At 52% the true Kelly fraction is 4%, and growth turns negative near 8%. A 10% stake overshoots, so expected log growth becomes negative despite a favourable coin."
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "When the bad year comes first",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "Two investors can hold the same assets with the same returns and end up far apart, because of when their money came and went.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Three hypothetical years produce returns of minus 20%, plus 5% and plus 25%. Run them in the opposite order, plus 25%, plus 5% and minus 20%, and a buy-and-hold investor ends in exactly the same place. Multiplication does not care about order. $100 becomes $105 either way, an average compound return of about 1.6% a year. The moment money moves in or out, order becomes decisive. This case follows three hypothetical investors through those two sequences and then sets the arithmetic against research on how real investors fare."
+            },
+            {
+              "type": "h",
+              "text": "The withdrawer"
+            },
+            {
+              "type": "p",
+              "text": "The first investor starts with $100 and withdraws $8 at the end of each year to live on. In the bad-first order, the portfolio drops to $80, and the withdrawal leaves $72. A 5% gain takes it to $75.60, less $8 is $67.60. The final 25% lifts it to $84.50, and after the last withdrawal $76.50 remains."
+            },
+            {
+              "type": "p",
+              "text": "In the good-first order, $100 grows to $125, leaving $117 after the withdrawal. A 5% gain gives $122.85, less $8 is $114.85. Then the 20% fall cuts it to $91.88, and $83.88 remains. Same returns, same withdrawals, and the good-first investor finishes about $7.38 richer. The early loss hurt more because withdrawals were taken from a shrunken base and those dollars never shared in the later recovery."
+            },
+            {
+              "type": "h",
+              "text": "The saver"
+            },
+            {
+              "type": "p",
+              "text": "Now reverse the cash flow. A second investor adds $100 at the start of each year. In the bad-first order the first $100 falls to $80. Adding $100 makes $180, which grows 5% to $189. Adding another $100 makes $289, which the 25% gain lifts to $361.25. In the good-first order the first $100 grows to $125, plus $100 is $225, grows to $236.25, plus $100 is $336.25, and the final 20% fall leaves $269.00. The saver who met the bad year first, while the balance was small, ends $92.25 ahead. The order that hurts a withdrawer helps a saver, because each is most exposed when the balance is largest."
+            },
+            {
+              "type": "h",
+              "text": "Two ways to measure a return"
+            },
+            {
+              "type": "p",
+              "text": "A third investor shows why the measurement itself matters. They put in $100, which gains 30% to $130. Encouraged, they add another $100, making $230. The next year brings a 20% loss, leaving $184 from $200 contributed."
+            },
+            {
+              "type": "p",
+              "text": "The **time-weighted return** links the yearly returns regardless of the money in play. 1.30 times 0.80 is 1.04, so about 2.0% a year. That is the return of the investment. The **money-weighted return** is the internal rate of return on the investor’s own cash flows, the single rate at which the contributions grow into the final balance. Here it is about minus 5.4% a year. The investment rose, and the investor lost money, because the larger sum arrived just before the fall."
+            },
+            {
+              "type": "p",
+              "text": "Neither figure is wrong. They answer different questions. The time-weighted return suits judging whoever manages the investment, since a manager does not control when clients add or remove money. The money-weighted return suits judging what happened to the investor, since it counts every dollar for the time it was actually exposed. A fund can report a respectable return while many of its investors, having bought after the good years, earn far less. Both numbers can be published honestly about the same fund in the same period."
+            },
+            {
+              "type": "h",
+              "text": "What the evidence says about real investors"
+            },
+            {
+              "type": "p",
+              "text": "Ilia Dichev, in the *American Economic Review* in 2007, applied this distinction to whole markets. He measured investor returns as dollar-weighted returns that reflect the timing and size of money flowing into and out of stocks, and compared them with buy-and-hold returns. He reported that actual investor returns were systematically lower than buy-and-hold returns for nearly all major international stock markets, and suggested this implies the historical equity premium is lower than commonly assumed."
+            },
+            {
+              "type": "p",
+              "text": "That conclusion is contested. Simon Hayley, in a 2012 paper, argued that the gap between geometric and dollar-weighted returns combines two effects. One is genuine bad timing, when flows predict poor future returns. The other is a hindsight bias that arises when flows respond to past returns, which can create a gap even without any ability or inability to time markets. Measuring the true cost of investor timing is therefore harder than the raw gap suggests."
+            },
+            {
+              "type": "h",
+              "text": "The withdrawal question in history"
+            },
+            {
+              "type": "p",
+              "text": "William Bengen’s 1994 article in the *Journal of Financial Planning*, reprinted by the Financial Planning Association, studied how long hypothetical portfolios would have lasted under actual US market history. He tested portfolios of 50% common stocks and 50% intermediate-term Treasury notes, kept rebalanced to that mix, with a first-year withdrawal set as a percentage of the starting balance and raised with inflation afterwards. He began by criticising the idea that average returns and average inflation are a sound basis for planning withdrawals, because sequences such as the Great Depression or the 1973–74 recession can overwhelm the averages. Bengen credits earlier work by Larry Bierwirth on this point."
+            },
+            {
+              "type": "p",
+              "text": "The design captures both forces in this case at once. Because each year’s withdrawal rises with inflation, a decade of high inflation increases the dollars taken out just as real returns are poor, so the portfolio shrinks from both ends. A withdrawer in such a period is exposed in the same way as the first investor above, only over decades instead of three years, and with withdrawals that grow instead of staying fixed."
+            },
+            {
+              "type": "p",
+              "text": "In his data, a 4% first-year withdrawal never exhausted a portfolio in under 33 years. At 5%, retirements beginning in the late 1960s and early 1970s might have lasted only about 20 years, as poor early returns combined with high inflation. The numbers belong to one country, one century and one asset mix, held in tax-deferred accounts. They describe history and promise nothing. What the study establishes is the mechanism. Early losses combined with steady withdrawals do damage that later averages cannot repair."
+            },
+            {
+              "type": "callout",
+              "label": "Try it",
+              "text": "Take the withdrawer’s bad-first sequence and raise the withdrawal to $12 a year. Work out the final balance in both orders and compare the gap with the $8 case. Larger withdrawals make the order matter more."
+            },
+            {
+              "type": "h",
+              "text": "What the case teaches"
+            },
+            {
+              "type": "p",
+              "text": "Three lessons follow. First, a fund’s reported return and an investor’s experienced return answer different questions, and both can be correct. Second, cash flows turn the order of returns from irrelevant to decisive, with the greatest effect when balances are largest. Third, research on investor timing shows a real gap, but how much of it reflects bad decisions remains disputed, so the evidence should be read with its critique."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Sequence risk",
+                  "The effect of the order of returns on the outcome when money is being added or withdrawn."
+                ],
+                [
+                  "Time-weighted return",
+                  "A return that links period returns and ignores the size and timing of cash flows."
+                ],
+                [
+                  "Money-weighted return",
+                  "The internal rate of return on an investor’s actual cash flows, also called the dollar-weighted return."
+                ],
+                [
+                  "Withdrawal rate",
+                  "Annual withdrawals expressed as a percentage of a portfolio’s starting value."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Without cash flows the order of returns does not change the ending value.",
+            "With withdrawals early losses hurt most, while with contributions early losses hurt least.",
+            "Time-weighted returns measure an investment, while money-weighted returns measure an investor’s experience.",
+            "Evidence that investors earn less than buy-and-hold returns is real but debated, partly because of hindsight bias in the measure."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical $100 investment earns plus 10% then minus 10%, with no money added or withdrawn. What changes if the order is reversed?",
+              "options": [
+                "The ending value is higher",
+                "The ending value is lower",
+                "It still ends at $99",
+                "It depends on inflation"
+              ],
+              "answer": 2,
+              "explain": "Without cash flows, the ending value is the product of the growth factors. 1.10 times 0.90 equals 0.99 in either order."
+            },
+            {
+              "type": "mcq",
+              "q": "Which hypothetical investor is most hurt by a large loss in the first year?",
+              "options": [
+                "One taking fixed yearly withdrawals",
+                "One who adds a fixed amount each year",
+                "One who never adds or withdraws",
+                "All are hurt equally"
+              ],
+              "answer": 0,
+              "explain": "Withdrawals taken after an early loss come out of a smaller base, and those dollars cannot share in the later recovery. A saver is least exposed early, when the balance is small."
+            },
+            {
+              "type": "mcq",
+              "q": "A fund gains 30% and then loses 20%. An investor added most of their money just before the loss. Which statement is correct?",
+              "options": [
+                "The fund’s time-weighted return must be negative",
+                "The investor’s money-weighted return will be higher than the fund’s",
+                "Both returns must be equal",
+                "The fund can gain while the investor loses"
+              ],
+              "answer": 3,
+              "explain": "The time-weighted figure links 1.30 and 0.80 to show a gain. The investor’s cash was mostly exposed to the loss, so their own internal rate of return can be negative."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Dichev’s 2007 study report?",
+              "options": [
+                "Investors earned more than buy-and-hold returns in most markets",
+                "Investors generally earned less than buy-and-hold returns",
+                "Investor returns and buy-and-hold returns were identical",
+                "Only US investors earned less than buy-and-hold returns"
+              ],
+              "answer": 1,
+              "explain": "Dichev found that the timing and size of investor flows left actual investor returns below buy-and-hold returns across nearly all major international markets."
+            },
+            {
+              "type": "mcq",
+              "q": "What is Hayley’s main criticism of using the dollar-weighted gap to measure poor timing?",
+              "options": [
+                "Dollar-weighted returns cannot be calculated",
+                "Flows can respond to past returns",
+                "Buy-and-hold returns ignore dividends",
+                "The data covered too few years"
+              ],
+              "answer": 1,
+              "explain": "Hayley argued that the gap combines genuine bad timing with a bias that arises when cash flows react to earlier returns, so the raw gap overstates the cost of timing."
+            },
+            {
+              "type": "mcq",
+              "q": "What central point did Bengen make about planning withdrawals from historical averages?",
+              "options": [
+                "Average returns guarantee safe withdrawals",
+                "Inflation can be ignored over long periods",
+                "Bad early years can dominate the outcome",
+                "Withdrawal rates do not affect portfolio life"
+              ],
+              "answer": 2,
+              "explain": "Bengen criticised relying on average returns and inflation, showing that historical sequences with bad early years and high inflation exhausted portfolios far sooner than averages implied."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Rates, inflation and credit",
+      "summary": "How inflation separates money from purchasing power, how interest rates move bond prices and the yield curve, and how credit cycles interact with human judgement.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "A raise that buys less",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "A pay rise and a pay cut can be the same event, depending on what happened to prices.",
+          "body": [
+            {
+              "type": "p",
+              "text": "A hypothetical worker’s salary rises 5% in a year, from $52,000 to $54,600. Over the same year the consumer price index rises from 250 to 262.5, also 5%. In dollars the worker is better off. In groceries, rent and bus fares the worker can buy exactly what they bought before. The raise measured in money is **nominal**. The raise measured in purchasing power is **real**, and here it is zero."
+            },
+            {
+              "type": "p",
+              "text": "A St. Louis Fed explainer on adjusting for inflation sets out the conversion. To express a value in constant prices, divide the nominal value by a price index and multiply by 100 when the index is set to 100 in its base period. To bring an old dollar amount into today’s money, multiply it by the current index and divide by the index at the earlier date. The explainer’s own example takes about $260.4 million of ticket sales from the first Star Wars film in 1977 and 1978 and, scaling by the ratio of consumer price index values, arrives at roughly $1,279 million in August 2022 dollars."
+            },
+            {
+              "type": "h",
+              "text": "What the index measures"
+            },
+            {
+              "type": "p",
+              "text": "The Bureau of Labor Statistics describes the consumer price index as a family of indexes measuring the average change over time in the prices urban consumers pay for a market basket of goods and services. Its handbook explains that the aim is a cost-of-living index, the spending needed to reach a base period’s standard of living, and that the CPI only approximates this. It covers urban consumers, so rural and some other populations sit outside it, and it leaves out items such as investments and income taxes. Any one household’s inflation can differ from the index."
+            },
+            {
+              "type": "h",
+              "text": "Money interest and real interest"
+            },
+            {
+              "type": "p",
+              "text": "Irving Fisher devoted a chapter of *The Theory of Interest* (1930) to the gap between interest measured in money and interest measured in goods. When the value of money is stable, he explained, the two rates coincide. When money gains or loses purchasing power, they diverge. Imagine a loan of $100 repaid with $105. If the price of the same basket has risen from $100 to $105 as well, lending the money has gained the lender nothing in purchasing power."
+            },
+            {
+              "type": "p",
+              "text": "The St. Louis Fed explainer gives the working rule that the real interest rate is the nominal rate minus expected inflation. A hypothetical deposit paying 5% while prices rise 3% earns about 2% in purchasing power. The exact figure divides growth factors, 1.05 divided by 1.03, giving about 1.94%. The approximation is close at low rates and drifts apart as rates climb."
+            },
+            {
+              "type": "p",
+              "text": "Fisher also stressed foresight. If inflation is unexpected, interest rates fixed in advance do not adjust, and wealth shifts between borrowers and lenders. In his preface he recorded that wartime and postwar inflation pushed real interest rates in Germany and elsewhere far below zero, impoverishing millions of investors and turning fixed-income securities into speculative holdings. The distinction between nominal and real is the difference between the number on a statement and what it can actually buy."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Nominal value",
+                  "An amount measured in current money, without adjusting for changes in prices."
+                ],
+                [
+                  "Real value",
+                  "An amount adjusted for inflation, measured in constant purchasing power."
+                ],
+                [
+                  "Consumer price index",
+                  "A measure of the average change over time in prices urban consumers pay for a basket of goods and services."
+                ],
+                [
+                  "Real interest rate",
+                  "The interest rate adjusted for inflation, approximately the nominal rate minus expected inflation."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "A real value divides a nominal value by a price index, showing purchasing power instead of money.",
+            "The real interest rate is roughly the nominal rate minus expected inflation, and exactly the ratio of their growth factors minus one.",
+            "Unexpected inflation redistributes wealth from lenders to borrowers when rates are fixed in advance."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical salary rises from $40,000 to $42,000 while the price index rises from 200 to 214. What happened to real pay?",
+              "options": [
+                "It rose 5%",
+                "It fell by about 1.9%",
+                "It stayed the same",
+                "It rose 7%"
+              ],
+              "answer": 1,
+              "explain": "Pay rose 5% and prices rose 7%. The real change is 1.05 divided by 1.07 minus one, about minus 1.9%. More dollars buy less."
+            },
+            {
+              "type": "mcq",
+              "q": "A hypothetical bond pays 6% a year and inflation turns out to be 4%. What is the approximate real return?",
+              "options": [
+                "10%",
+                "6%",
+                "4%",
+                "2%"
+              ],
+              "answer": 3,
+              "explain": "The working rule subtracts inflation from the nominal rate, giving about 2%. The exact value is 1.06 divided by 1.04 minus one, about 1.92%."
+            },
+            {
+              "type": "mcq",
+              "q": "According to the BLS handbook, how does the CPI relate to a cost-of-living index?",
+              "options": [
+                "The CPI approximates it",
+                "It is identical to one",
+                "It measures investment returns",
+                "It includes income taxes"
+              ],
+              "answer": 0,
+              "explain": "The handbook says the cost-of-living concept sets the CPI’s goal, but many influences on living costs cannot be observed in market prices, so the CPI only approximates it."
+            },
+            {
+              "type": "mcq",
+              "q": "In Fisher’s account, who is hurt when money unexpectedly gains purchasing power during a fixed-rate loan?",
+              "options": [
+                "The lender",
+                "Neither party",
+                "The borrower",
+                "Only the government"
+              ],
+              "answer": 2,
+              "explain": "Fisher explains that unforeseen appreciation of money injures the debtor, since repaying the principal costs more goods than either party anticipated."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "The price of a fixed promise",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Why would anyone pay yesterday’s price for a fixed coupon when new bonds offer more?",
+          "body": [
+            {
+              "type": "p",
+              "text": "A hypothetical government bond has ten years to run and pays a 4% coupon, $4 a year on each $100 of face value, with the $100 returned at the end. When comparable bonds yield 4%, it trades at $100. Then market yields rise to 5%. New buyers can get $5 a year elsewhere, so nobody will pay $100 for $4. The bond’s price falls until its fixed payments deliver a 5% return to a new buyer. Discounting every remaining payment at 5% gives a price of about $92.28, a fall of about 7.7%."
+            },
+            {
+              "type": "p",
+              "text": "The SEC’s investor bulletin on fixed-rate bonds pictures this as a seesaw, with market rates on one end and prices of existing fixed-rate bonds on the other. It calls the resulting exposure **interest rate risk** and stresses that it applies to all bonds, Treasuries included. A bond’s price is just the present value of its payments, the idea Irving Fisher summarised in 1930 when he wrote that capital value is future income discounted."
+            },
+            {
+              "type": "h",
+              "text": "What makes a bond more sensitive"
+            },
+            {
+              "type": "p",
+              "text": "The bulletin identifies two features. Longer maturities mean more payments sit far in the future, where a change in the discount rate bites hardest. Lower coupons have the same effect, since more of the bond’s value waits until the final repayment. Its example compares two otherwise identical bonds paying 2% and 4%, and notes that when rates rise the 2% bond falls further."
+            },
+            {
+              "type": "p",
+              "text": "Compare the hypothetical 4% bond with a ten-year zero-coupon bond, which pays nothing until maturity. At a 4% yield the zero is worth about $67.56. At 5% it is worth about $61.39, a fall of about 9.1%, steeper than the coupon bond’s 7.7%."
+            },
+            {
+              "type": "h",
+              "text": "Duration"
+            },
+            {
+              "type": "p",
+              "text": "FINRA’s guide to bonds and interest rate changes describes **duration** as a measure of how much a bond’s value is likely to change if rates move. Its rule of thumb is that for each percentage point change in rates, the price moves in the opposite direction by roughly the duration figure in percent. A bond with a duration of 10 would fall about 10% if rates rose one point. FINRA notes that higher coupons mean lower duration and longer maturities mean higher duration."
+            },
+            {
+              "type": "p",
+              "text": "For the hypothetical 4% bond at a 4% yield, the payment-weighted average time to receive its cash, known as Macaulay duration, is about 8.44 years. Dividing by 1.04 gives a modified duration of about 8.11, which predicts a fall of roughly 8.1% for a one-point rise. The actual fall is 7.7%. If rates instead fall to 3%, the bond rises to about $108.53, a gain of 8.5%. Price changes are larger on the way up than on the way down, a curvature called convexity that the straight-line rule of thumb ignores."
+            },
+            {
+              "type": "p",
+              "text": "FINRA adds a point often missed. An investor who holds a bond to maturity receives the promised payments regardless of interim price moves, provided the issuer pays. Interest rate risk bites hardest for those who sell early."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Coupon",
+                  "The fixed interest payment a bond makes, usually stated as a percentage of face value."
+                ],
+                [
+                  "Yield to maturity",
+                  "The single discount rate that equates a bond’s price with its remaining payments."
+                ],
+                [
+                  "Duration",
+                  "A measure of a bond’s price sensitivity to interest rate changes, roughly the percentage change per point of yield."
+                ],
+                [
+                  "Convexity",
+                  "The curvature in the price-yield relationship that makes gains from falling rates exceed losses from equal rises."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "When market rates rise, prices of existing fixed-rate bonds fall until their yields match new bonds.",
+            "Longer maturities and lower coupons make a bond more sensitive to rate changes.",
+            "Duration estimates price sensitivity, and convexity explains why the estimate is imperfect for large moves."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical bond fund has a duration of 6. If interest rates rise by one percentage point, roughly how will its value change?",
+              "options": [
+                "Rise about 6%",
+                "Fall about 1%",
+                "Fall about 6%",
+                "Stay unchanged"
+              ],
+              "answer": 2,
+              "explain": "FINRA’s rule of thumb says the price moves opposite to rates by about the duration in percent per point. A duration of 6 implies a fall of about 6%."
+            },
+            {
+              "type": "mcq",
+              "q": "Two hypothetical bonds are identical except that one pays a 2% coupon and the other 5%. Rates rise. Which falls more in price?",
+              "options": [
+                "The 2% bond",
+                "The 5% bond",
+                "Both fall equally",
+                "Neither falls"
+              ],
+              "answer": 0,
+              "explain": "A lower coupon puts more of the bond’s value in the distant final payment, which is most sensitive to the discount rate. The SEC bulletin makes the same comparison."
+            },
+            {
+              "type": "mcq",
+              "q": "A 10-year zero-coupon bond yields 4%. What is its price per $100 of face value?",
+              "options": [
+                "$96.15",
+                "$100.00",
+                "$85.48",
+                "$67.56"
+              ],
+              "answer": 3,
+              "explain": "A zero pays only at maturity. $100 divided by 1.04 to the tenth power is about $67.56."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does a bond’s price rise more when rates fall one point than it drops when rates rise one point?",
+              "options": [
+                "Because coupons increase when rates fall",
+                "The price-yield curve is convex",
+                "Because of tax rules",
+                "Because issuers buy back bonds"
+              ],
+              "answer": 1,
+              "explain": "Discounting is a curved function of the rate. In the example the 4% bond gains 8.5% for a one-point fall and loses 7.7% for a one-point rise."
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "What the yield curve can tell you",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Lining up interest rates by maturity turns a list of numbers into a picture of expectations.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Suppose a hypothetical one-year government bond yields 5% today, and investors widely expect one-year rates to be 3% a year from now. Someone with two years to invest can buy a two-year bond, or buy a one-year bond and roll it over. If the two plans are to offer roughly the same expected result, the two-year yield must sit near the average of 5% and 3%. Computed exactly, it is about 4.0% a year. The two-year yield is below the one-year yield, and plotted on a chart, the line slopes down."
+            },
+            {
+              "type": "p",
+              "text": "That chart is the **yield curve**. A St. Louis Fed explainer defines it as a graph of the yields of US Treasuries with different maturity dates. Normally it slopes upward, with longer maturities paying more, compensating investors for tying money up longer. When long yields fall below short ones the curve is said to be inverted. The explainer gives a 2019 example. On 27 August that year, the two-year yield of 1.53% exceeded the ten-year yield of 1.49%."
+            },
+            {
+              "type": "h",
+              "text": "Why curves invert"
+            },
+            {
+              "type": "p",
+              "text": "The explainer’s main account is the one in the opening example. Investors expect the economy to weaken and short-term rates to fall, partly because they expect the central bank to cut rates to support employment, so they accept lower yields on long-term bonds. Arturo Estrella and Frederic Mishkin, in a 1996 New York Fed study, added that the spread also carries expectations about future inflation and real interest rates."
+            },
+            {
+              "type": "h",
+              "text": "A record, and its limits"
+            },
+            {
+              "type": "p",
+              "text": "Estrella and Mishkin examined the spread between the ten-year Treasury note and the three-month Treasury bill. They found it significantly outperformed other financial and macroeconomic indicators at predicting US recessions two to six quarters ahead, and that it was simple to use. Writing in 2019, the St. Louis Fed authors noted that an inversion had preceded each US recession since 1955 in the record they examined, typically by about a year."
+            },
+            {
+              "type": "p",
+              "text": "Try reading an observation on its own. On 1 June 2023 the ten-year minus three-month spread published by the St. Louis Fed was minus 1.89 percentage points. That tells us which maturity yielded more and by how much. It gives no date for a downturn. The authors distinguish an indicator from a cause. Even if each recession in a sample follows an inversion, some inversions can pass without a recession."
+            },
+            {
+              "type": "h",
+              "text": "Curves and regimes"
+            },
+            {
+              "type": "p",
+              "text": "A macro regime is a persistent combination of conditions, such as the pace of growth, the level and direction of inflation, and the stance of the central bank. The curve’s shape summarises how markets read that combination. A steep upward curve fits expectations of rising short rates or higher future inflation. A flat or inverted curve fits expectations of falling short rates. Reading a regime from the curve is interpretation, and the evidence supports it as one input among several. A single snapshot tells you the shape of today’s expectations without telling you whether they will be borne out."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Yield curve",
+                  "A chart of government bond yields against their time to maturity."
+                ],
+                [
+                  "Term spread",
+                  "The difference between a long-term and a short-term yield, such as ten years minus three months."
+                ],
+                [
+                  "Inversion",
+                  "A curve shape in which shorter maturities yield more than longer ones."
+                ],
+                [
+                  "Macro regime",
+                  "A persistent combination of growth, inflation and policy conditions."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Long-term yields partly reflect expected future short-term rates, so expected rate cuts can invert the curve.",
+            "The ten-year minus three-month spread has a strong historical record of signalling US recessions two to six quarters ahead.",
+            "An inversion can signal elevated recession risk without establishing a cause or giving a date."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical one-year yield is 2% and investors expect next year’s one-year rate to be 4%. Under the expectations reasoning, roughly what should the two-year yield be?",
+              "options": [
+                "2%",
+                "3%",
+                "4%",
+                "6%"
+              ],
+              "answer": 1,
+              "explain": "Holding a two-year bond should offer about the same as rolling two one-year bonds. Compounding 2% and 4% gives about 3% a year, so the curve slopes upward."
+            },
+            {
+              "type": "mcq",
+              "q": "Which spread did Estrella and Mishkin study as a recession predictor?",
+              "options": [
+                "Ten-year Treasury minus two-year Treasury",
+                "Corporate bonds minus Treasuries",
+                "Thirty-year mortgages minus ten-year Treasuries",
+                "Ten-year Treasury note minus three-month Treasury bill"
+              ],
+              "answer": 3,
+              "explain": "Their 1996 study used the ten-year note minus the three-month bill and found it predicted recessions two to six quarters ahead better than other indicators."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the St. Louis Fed explainer say about the link between inversions and recessions?",
+              "options": [
+                "An inversion can be a warning without being a cause",
+                "Inversions cause recessions",
+                "Every inversion is followed by a recession within a month",
+                "Inversions have no historical link to recessions"
+              ],
+              "answer": 0,
+              "explain": "Starting with known recessions tells us how often there was an earlier warning. Estimating the chance of a recession after an inversion requires counting false alarms too."
+            },
+            {
+              "type": "mcq",
+              "q": "Under the main explanation given, what expectation produces an inverted curve?",
+              "options": [
+                "Expected rises in short-term rates",
+                "Lower short rates ahead",
+                "Expected increases in bond supply",
+                "Expected higher inflation"
+              ],
+              "answer": 1,
+              "explain": "If investors expect short rates to fall, longer yields, which reflect those expected future rates, sit below current short rates."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "The price of credit",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Why might a lender demand much more than the expected cost of defaults?",
+          "body": [
+            {
+              "type": "p",
+              "text": "A hypothetical one-year corporate bond yields 7% while a one-year Treasury yields 4%. The 3-point gap is the **credit spread**, the extra return lenders demand for lending to the company instead of the government. Suppose there is a 2% chance the company defaults within the year, and if it does, lenders recover 40 cents on the dollar. The expected loss is 2% times the 60% lost, or about 1.2%. That leaves about 1.8 points of the spread as compensation beyond expected losses, for bearing the uncertainty, the difficulty of selling and other risks."
+            },
+            {
+              "type": "p",
+              "text": "FINRA’s guide to high-yield bonds explains the ratings vocabulary. Bonds rated below Baa3 by Moody’s, or below BBB− by S&P and Fitch, are considered speculative grade, also called high-yield or junk. They pay higher interest to compensate for a higher risk of default. All bonds also carry interest rate risk."
+            },
+            {
+              "type": "h",
+              "text": "The part of the spread that is mood"
+            },
+            {
+              "type": "p",
+              "text": "Researchers at the Federal Reserve and elsewhere have tried to split spreads into those two parts. A 2016 FEDS Note by Giovanni Favara, Simon Gilchrist, Kurt Lewis and Egon Zakrajšek describes the **excess bond premium**, an indicator introduced by Gilchrist and Zakrajšek in 2012. It is the component of corporate bond spreads that is not directly attributable to expected default risk. The authors argue it is an effective measure of investor sentiment or risk appetite in the corporate bond market, and they use it to estimate the probability of a US recession within twelve months."
+            },
+            {
+              "type": "h",
+              "text": "A cycle in credit"
+            },
+            {
+              "type": "p",
+              "text": "David López-Salido, Jeremy Stein and Egon Zakrajšek studied US data from 1929 to 2013 in a 2015 Federal Reserve working paper. They found that elevated credit-market sentiment two years earlier is associated with a decline in economic activity in the following years. Underlying this is predictable mean reversion. When their proxies indicate credit risk is aggressively priced, a widening of spreads tends to follow, and the timing of the widening is closely tied to the onset of a contraction. They also found that buoyant sentiment predicts a later fall in net debt issuance and a rise in net equity issuance. Their sentiment proxies follow earlier work by Greenwood and Hanson, using the level of credit spreads and the share of new debt that is rated high-yield."
+            },
+            {
+              "type": "p",
+              "text": "Hyman Minsky’s financial instability hypothesis offers a narrative for the same cycle. He classified borrowers by whether cash flows cover their obligations. Hedge units can pay both interest and principal from cash flow. Speculative units can pay interest but must roll over principal. Ponzi units must borrow or sell assets even to pay interest. His second theorem holds that over prolonged prosperity, economies drift from financing dominated by hedge units towards structures with more speculative and Ponzi finance, making the system more prone to amplify shocks."
+            },
+            {
+              "type": "p",
+              "text": "These are complementary lenses, with limits. The excess bond premium depends on a model of expected default. The sentiment findings are statistical associations over long samples, and Minsky’s framework is a theory. Together they suggest that the price of credit swings with the confidence of lenders as well as with the arithmetic of default."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Credit spread",
+                  "The yield on a risky bond minus the yield on a government bond of similar maturity."
+                ],
+                [
+                  "Expected loss",
+                  "The probability of default multiplied by the share of the investment lost if default occurs."
+                ],
+                [
+                  "Excess bond premium",
+                  "The part of corporate bond spreads not explained by expected default risk, used as a gauge of risk appetite."
+                ],
+                [
+                  "Speculative grade",
+                  "Bonds rated below Baa3 by Moody’s or below BBB− by S&P and Fitch, also called high-yield."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "A credit spread combines compensation for expected default losses with a premium for bearing risk.",
+            "The excess bond premium isolates the part of spreads that reflects investors’ risk appetite.",
+            "Research finds that aggressively priced credit tends to be followed by wider spreads and weaker economic activity."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A hypothetical bond has a 3% chance of default within a year and would recover 50% if it defaulted. What is the expected loss?",
+              "options": [
+                "3%",
+                "1.5%",
+                "0.5%",
+                "6%"
+              ],
+              "answer": 1,
+              "explain": "Expected loss is the default probability times the share lost. 3% times 50% gives 1.5%."
+            },
+            {
+              "type": "mcq",
+              "q": "With a credit spread of 2.5 points and an expected loss of 1.5%, how much of the spread compensates for risks beyond expected loss?",
+              "options": [
+                "4.0 points",
+                "2.5 points",
+                "1.5 points",
+                "1.0 point"
+              ],
+              "answer": 3,
+              "explain": "Subtract the expected loss from the spread. 2.5 minus 1.5 leaves 1.0 point as a premium for uncertainty, liquidity and other risks."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the excess bond premium aim to capture?",
+              "options": [
+                "Compensation above estimated default losses",
+                "The total yield on corporate bonds",
+                "The default rate of junk bonds",
+                "The coupon on Treasury bonds"
+              ],
+              "answer": 0,
+              "explain": "The Fed note defines it as the spread component not directly explained by expected default, which the authors treat as a measure of investor risk appetite."
+            },
+            {
+              "type": "mcq",
+              "q": "In Minsky’s classification, which borrower must borrow or sell assets just to pay interest?",
+              "options": [
+                "A hedge unit",
+                "A speculative unit",
+                "A Ponzi unit",
+                "A government"
+              ],
+              "answer": 2,
+              "explain": "Minsky defined Ponzi units as those whose operating cash flows cover neither principal nor interest, so they must borrow or sell assets to meet interest payments."
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "A lender through a full cycle",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "The same analyst, with the same training, can make opposite errors at the top and the bottom of a cycle.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Meet a hypothetical credit analyst at a lending firm, followed across one full credit cycle. Nothing in her story is real, but each of the tendencies she displays has been documented in published research. The case pairs her decisions at each stage with that evidence, to show how ordinary features of human judgement interact with the credit cycle described in the previous lesson. It is a study in how judgement fails, offered so the failures can be recognised."
+            },
+            {
+              "type": "h",
+              "text": "Stage one, the long calm"
+            },
+            {
+              "type": "p",
+              "text": "Four years have passed with almost no defaults in her portfolio. A new borrower, rated just below investment grade, asks for a loan. She estimates a 2% annual chance of default and a 60% loss if it happens, an expected loss of 1.2%. Three years ago, loans like this carried a spread of 4.0 points over government rates, leaving 2.8 points above expected loss. Competition has pushed the spread down to 2.5 points, leaving 1.3 points. The cushion beyond expected loss has more than halved, while her default estimate has not changed."
+            },
+            {
+              "type": "p",
+              "text": "Why does the shrinking cushion feel acceptable? One answer lies in what Amos Tversky and Daniel Kahneman, in their 1974 review, called representativeness. People judge likelihood by resemblance and pay too little attention to base rates. The recent past, four quiet years, resembles the present and becomes her reference class, crowding out the longer record of defaults across full cycles. The same review documented the illusion of validity, unwarranted confidence produced by a good fit between evidence and conclusion. A borrower whose recent numbers look clean fits the story of a safe credit."
+            },
+            {
+              "type": "p",
+              "text": "The market around her shows the same pattern in aggregate. López-Salido, Stein and Zakrajšek measured credit-market sentiment with proxies including the level of spreads and the high-yield share of new debt. In US data from 1929 to 2013 they found that when these proxies show credit risk aggressively priced, a widening of spreads tends to follow. Hyman Minsky’s financial instability hypothesis describes the balance-sheet side. Over prolonged prosperity, he argued, financing drifts from hedge structures, where cash flows cover debts, towards speculative and Ponzi structures, which depend on refinancing. Each such shift lowers the margin of safety lenders receive."
+            },
+            {
+              "type": "h",
+              "text": "Stage two, confidence"
+            },
+            {
+              "type": "p",
+              "text": "Her ranges narrow. Asked for a range she is 98% sure will contain next year’s default rate, she gives a tight one. Tversky and Kahneman reported studies in which such 98% ranges missed the true value about 30% of the time, and noted that the tendency affects sophisticated subjects as well as naive ones. They linked it partly to anchoring, starting from a single best guess and adjusting too little."
+            },
+            {
+              "type": "p",
+              "text": "Confidence can also raise activity. Brad Barber and Terrance Odean, in the *Journal of Finance* in 2000, studied 66,465 households with accounts at a large discount broker from 1991 to 1996. The households that traded most earned an annual return of 11.4% while the market returned 17.9%, and the authors argued that overconfidence can explain both the heavy trading and the poor results. They studied individual investors. Applying the result to professional lenders is an analogy. The mechanism they describe, more action driven by more certainty than the evidence supports, is the same one at work in the analyst’s narrowing ranges."
+            },
+            {
+              "type": "h",
+              "text": "Stage three, the turn"
+            },
+            {
+              "type": "p",
+              "text": "Spreads begin to widen. Two borrowers miss payments. The research on credit sentiment describes this phase as the predictable reversal, with the widening closely tied in time to a contraction in activity. The excess bond premium published by Federal Reserve staff, an estimate of the part of spreads left after accounting for default risk, is built to capture that change in risk appetite, and its authors use it to gauge recession risk."
+            },
+            {
+              "type": "p",
+              "text": "Now a different bias takes over. Kahneman and Tversky’s 1979 paper on prospect theory found that losses loom larger than gains, and identified a reflection effect. People who avoid risk when choosing among gains tend to seek risk when choosing among losses, preferring a gamble to a certain loss of similar expected size. Faced with a troubled loan, the analyst can write it down now, a certain loss, or extend it and hope, a gamble. The laboratory evidence predicts a pull towards the gamble. This is an interpretation. The experiments used hypothetical choices about sums of money, and a loan book is a different setting. Even so, the finding describes a recognisable temptation."
+            },
+            {
+              "type": "h",
+              "text": "Stage four, the bust"
+            },
+            {
+              "type": "p",
+              "text": "Defaults cluster. Spreads on loans like her original one blow out to 8 points. Her default estimate jumps to 8% with a 60% loss, an expected loss of 4.8%, leaving a cushion of 3.2 points, larger than at any point in the calm. Yet the new loans feel reckless. The same representativeness that made four quiet years look permanent now makes one terrible year look permanent. The reference class has flipped, and it is still too short."
+            },
+            {
+              "type": "p",
+              "text": "Prospect theory’s certainty effect adds weight. Kahneman and Tversky found that people overweight outcomes that are certain compared with those that are merely probable. In a bust, the certainty of holding cash or government bonds becomes disproportionately attractive. And the CGFS report on market-making notes that liquidity providers retreat under stress, widening spreads and reducing depth, so selling becomes costly exactly when fear peaks."
+            },
+            {
+              "type": "h",
+              "text": "Stage five, recovery"
+            },
+            {
+              "type": "p",
+              "text": "Defaults peak and fall. Spreads narrow gradually. Each quiet quarter makes the next feel safer, and the cycle of judgement begins again. Minsky described this drift as built into prosperity itself."
+            },
+            {
+              "type": "callout",
+              "label": "Why it matters",
+              "text": "The analyst’s errors at the top and the bottom have the same root, an overly short reference class combined with confidence that outruns evidence. Long base rates that span full cycles, and explicit separation of expected loss from the premium above it, are disciplines aimed at that root."
+            },
+            {
+              "type": "h",
+              "text": "Limits of the evidence"
+            },
+            {
+              "type": "p",
+              "text": "The behavioural findings come largely from experiments with hypothetical choices and from studies of individual investors, and their transfer to professional lending is plausible without being proven. The credit-sentiment results are statistical associations across decades and do not time individual turns. The excess bond premium depends on a default model. Minsky’s hypothesis is a theory with empirical support that economists still debate. Used together, they offer a map of where judgement tends to slip, without a schedule of when."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Representativeness",
+                  "Judging probability by resemblance to a familiar pattern, often at the expense of base rates."
+                ],
+                [
+                  "Loss aversion",
+                  "The tendency for losses to weigh more heavily than equal gains."
+                ],
+                [
+                  "Reflection effect",
+                  "The reversal from risk aversion among gains to risk seeking among losses."
+                ],
+                [
+                  "Credit-market sentiment",
+                  "The degree of optimism in the pricing of credit risk, measured by proxies such as spreads and the high-yield share of issuance."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "In calm periods, a short reference class and overconfidence can make shrinking credit cushions feel acceptable.",
+            "Research links aggressively priced credit to later spread widening and weaker activity.",
+            "In the lending example, the prospect of recording a sure loss helps explain the analyst’s willingness to gamble on recovery.",
+            "At the bottom, the same short reference class can make the largest cushions feel the most dangerous."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In the hypothetical calm, a spread of 2.5 points sits on a loan with 1.2% expected loss. Earlier, the spread was 4.0 points. By how much did the cushion above expected loss shrink?",
+              "options": [
+                "From 2.8 to 1.3 points",
+                "From 4.0 to 2.5 points",
+                "From 1.2 to 0.5 points",
+                "It did not change"
+              ],
+              "answer": 0,
+              "explain": "Subtract the 1.2% expected loss from each spread. 4.0 minus 1.2 is 2.8, and 2.5 minus 1.2 is 1.3, so the cushion more than halved."
+            },
+            {
+              "type": "mcq",
+              "q": "Which bias best explains treating four quiet years as the guide to future defaults?",
+              "options": [
+                "The certainty effect",
+                "The reflection effect",
+                "Representativeness with neglect of base rates",
+                "The disposition to diversify"
+              ],
+              "answer": 2,
+              "explain": "Tversky and Kahneman showed that people judge by resemblance and give too little weight to base rates. Recent calm years resemble the present and displace the longer record."
+            },
+            {
+              "type": "mcq",
+              "q": "Which inference is warranted by Barber and Odean’s comparison of households at a discount broker?",
+              "options": [
+                "Their data isolate the causal effect of confidence on returns",
+                "The most active households lagged the market after costs",
+                "Higher turnover increased the average return after costs",
+                "The households reveal how professional lenders set spreads"
+              ],
+              "answer": 1,
+              "explain": "In the sample, the heaviest traders earned 11.4% annually while the market returned 17.9%. Overconfidence offers a possible explanation, but the comparison alone cannot establish motive."
+            },
+            {
+              "type": "mcq",
+              "q": "Prospect theory’s reflection effect predicts which behaviour when an analyst faces a certain loss on a troubled loan?",
+              "options": [
+                "A strong preference to recognise the loss immediately",
+                "Indifference between options",
+                "A preference for the most certain option in all cases",
+                "A gamble on recovery rather than a certain loss"
+              ],
+              "answer": 3,
+              "explain": "Kahneman and Tversky found risk aversion for gains reverses to risk seeking for losses. Extending a bad loan in hope of recovery is the gamble that the finding predicts people will favour."
+            },
+            {
+              "type": "mcq",
+              "q": "In the bust, the analyst’s new estimate is an 8% default chance with 60% loss, and spreads are 8 points. What cushion remains above expected loss?",
+              "options": [
+                "3.2 points",
+                "4.8 points",
+                "8.0 points",
+                "0.8 points"
+              ],
+              "answer": 0,
+              "explain": "Expected loss is 8% times 60%, or 4.8%. Subtracting that from 8 points leaves 3.2 points, larger than the 1.3-point cushion in the calm."
+            },
+            {
+              "type": "mcq",
+              "q": "Which statement about the evidence in this case is most accurate?",
+              "options": [
+                "The credit-sentiment research dates each turn in advance",
+                "Behavioural experiments directly measured professional lenders’ loan decisions",
+                "The studies suggest possible biases without establishing their role in lending",
+                "Minsky’s hypothesis is settled fact"
+              ],
+              "answer": 2,
+              "explain": "The behavioural results come mostly from experiments and individual investors, the sentiment results are long-run associations, and Minsky’s framework is a debated theory. Together they guide attention without predicting timing."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

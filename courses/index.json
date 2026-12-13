@@ -2,12 +2,16 @@
   "courses": [
     "french-b1-b2",
     "system-architecture",
+    "system-architecture-part-2",
     "systems-thinking",
+    "markets-mental-models",
     "greek-mythology",
     "poetry-and-literature",
     "scripture-study",
     "history-and-big-ideas",
+    "history-and-big-ideas-part-2",
     "biology-how-life-works",
+    "biology-how-life-works-part-2",
     "medicine-how-the-body-works"
   ]
 }

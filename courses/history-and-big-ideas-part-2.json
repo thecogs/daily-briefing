@@ -1,0 +1,2587 @@
+{
+  "id": "history-and-big-ideas-part-2",
+  "title": "History and Big Ideas — Part 2",
+  "emoji": "🌍",
+  "color": "forest",
+  "tagline": "Trace who gets to describe the world, from ocean trade to independence.",
+  "description": "Read the evidence left by merchants, printers, imperial officials and people claiming the right to govern themselves. Follow an idea across a border and ask who could translate it, enforce it or refuse it.",
+  "level": "Advanced",
+  "units": [
+    {
+      "id": "u1",
+      "title": "Trading around the Indian Ocean",
+      "summary": "How a shipwreck, a stone town, a merchant's letters and a giraffe reveal a connected ocean, and why historians still argue over whether it formed a single system.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "A Tang cargo in a sewn ship",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "In 1998 divers off an Indonesian island found tens of thousands of Chinese bowls packed inside a ship whose planks were sewn together with cord. Who built it, and who had the right to raise it?",
+          "body": [
+            {
+              "type": "p",
+              "text": "The ship went down in the Java Sea off Belitung Island, between Sumatra and Borneo, some time in the second quarter of the ninth century. When it was found in 1998 it still held roughly 60,000 ceramics made in Tang China, most of them bowls from the Changsha kilns in Hunan, alongside gold and silver vessels and bronze mirrors. Scholars read the incised date on one Changsha bowl as the equivalent of 826 CE. Radiocarbon tests on resin, star anise and a piece of wood from the wreck give a broader time range. That single inscription anchors the chronology, so the precise year of the sinking remains an estimate."
+            },
+            {
+              "type": "h",
+              "text": "Reading a hull"
+            },
+            {
+              "type": "p",
+              "text": "Look below the cargo. Cord runs through holes in the planks, pulling them against wadding that seals the seams. The maritime archaeologist Michael Flecker recognised a technique familiar in the western Indian Ocean. The identification of some structural timbers as African species of *Afzelia* led him to favour a Near Eastern shipyard. Other beams were Indian teak. Even an exact identification of the tree would leave room for a timber merchant between the forest and the shipyard."
+            },
+            {
+              "type": "p",
+              "text": "In 2019 Stephen Haw questioned whether the samples could be identified down to species. The genus grows in Southeast Asia too, and Haw saw eastern Indian Ocean parallels in the construction. Compare that disagreement with the evidence for a Chinese export trade. Thousands of near-identical bowls came from the Changsha kilns. Some bear motifs familiar in the Abbasid world, suggesting a market to the west. A bowl can tell us where it was made more confidently than where its buyer lived, let alone who built the ship."
+            },
+            {
+              "type": "h",
+              "text": "Evidence and its price"
+            },
+            {
+              "type": "p",
+              "text": "How the wreck was raised matters as much as what it contained. The site was worked in 1998 and 1999 by a commercial salvage company under an Indonesian licence, and the collection was later acquired for Singapore. It is now displayed in the Khoo Teck Puat Gallery of the Asian Civilisations Museum. In 2011 the Smithsonian's Sackler Gallery planned to show it in Washington, and Smithsonian scientists, maritime archaeologists and others protested that a profit-driven recovery broke the professional standards set out in UNESCO's 2001 Convention on the Protection of the Underwater Cultural Heritage, adopted two years after the salvage ended. In December 2011 the Smithsonian cancelled the exhibition."
+            },
+            {
+              "type": "p",
+              "text": "Defenders of the salvage answer that looters were already at work on the site and that the alternative was dispersal, and that the objects at least survive together in a public museum. Critics reply that speed cost the record of exactly where each object lay, how the cargo was stowed and which parts of the hull survived, information that once destroyed cannot be recovered. The case shows that archaeological evidence includes the context around an object, and that a site can be excavated only once."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Sewn-plank construction",
+                  "Shipbuilding in which hull planks are stitched together with cord, characteristic of the western Indian Ocean."
+                ],
+                [
+                  "Underwater cultural heritage",
+                  "Traces of human existence that have lain underwater for at least a century, protected under UNESCO's 2001 Convention."
+                ],
+                [
+                  "Archaeological context",
+                  "The precise position and associations of an object at a site, which give it much of its evidential value."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The Belitung cargo came from Tang China, while two interpretations of the timber and stitching point to different shipbuilding traditions.",
+            "One dated bowl and radiocarbon dating together place the voyage in the second quarter of the ninth century.",
+            "The commercial recovery preserved the objects while losing much of the context that archaeologists use to interpret them."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What evidence led Flecker to favour a Near Eastern shipyard?",
+              "options": [
+                "Its cargo included gold and silver from Persia",
+                "Its crew's remains were identified as Arab",
+                "The sewn hull and wood identified as African",
+                "An Arabic inscription on the hull named its port"
+              ],
+              "answer": 2,
+              "explain": "Flecker combined construction details with the original timber identifications. Haw challenged both parts of that inference, so the shipyard remains in dispute."
+            },
+            {
+              "type": "mcq",
+              "q": "What is the strongest reason to treat 826 as an approximate date for the voyage?",
+              "options": [
+                "The date rests on one inscribed bowl, supported only broadly by radiocarbon dating",
+                "Tang calendars cannot be converted to the Western calendar",
+                "The bowls were made centuries before the voyage",
+                "The salvage company reported several conflicting dates"
+              ],
+              "answer": 0,
+              "explain": "A single dated object gives a point after which the ship sailed, and radiocarbon dates give a range. Neither fixes the year of the sinking itself."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did the Smithsonian cancel its planned exhibition of the cargo in 2011?",
+              "options": [
+                "Indonesia demanded the objects be returned",
+                "The ceramics were found to be modern copies",
+                "Singapore withdrew the loan after a dispute over insurance",
+                "Objections to exhibiting commercially salvaged material"
+              ],
+              "answer": 3,
+              "explain": "The objection was ethical and professional. Critics argued that rapid recovery for profit fell short of the standards in UNESCO's 2001 Convention and destroyed archaeological context."
+            },
+            {
+              "type": "mcq",
+              "q": "A museum displays every object from a wreck but has no record of where each lay on the seabed. What has been lost?",
+              "options": [
+                "Nothing important, since the objects themselves survive",
+                "The spatial relationships among finds",
+                "Only the monetary value of the cargo",
+                "The ability to date the ceramics by style"
+              ],
+              "answer": 1,
+              "explain": "Context is part of the evidence. How a cargo was packed and which objects lay together can reveal loading ports, ownership and the ship's structure, and it cannot be reconstructed afterwards."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "Kilwa and the argument over Swahili origins",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Around 1331 the Moroccan traveller Ibn Battuta admired the beauty of Kilwa, a town whose origins would divide scholars centuries later.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Kilwa Kisiwani is a small island off the southern coast of Tanzania. Between the twelfth and fifteenth centuries its rulers controlled much of the gold that came down from the Zimbabwe plateau to the port of Sofala and out into the Indian Ocean. They minted their own copper coins, built a Great Mosque of coral stone with domes and vaulted bays, and around 1310 to 1333 began Husuni Kubwa, a cliff-top palace with more than a hundred rooms and an octagonal bathing pool that was never finished. Ibn Battuta visited around 1331, praised the generosity of the sultan, and noted that most of the townspeople were Africans. The ruins of Kilwa and nearby Songo Mnara were inscribed as a UNESCO World Heritage Site in 1981."
+            },
+            {
+              "type": "h",
+              "text": "Colonists or a coastal African society?"
+            },
+            {
+              "type": "p",
+              "text": "A chronicle of Kilwa, preserved in Arabic and in a Portuguese summary from the sixteenth century, tells of a prince from Shiraz in Persia who bought the island and founded its dynasty. Colonial-era scholars took such traditions at face value. Neville Chittick, who excavated Kilwa from 1958, read the stone towns as the work of Arab and Persian settlers on a coast with little connection to the African interior."
+            },
+            {
+              "type": "p",
+              "text": "From the 1980s that picture was dismantled. In 1985 the linguist Derek Nurse and the historian Thomas Spear built on Swahili’s established place in the Bantu family. They traced its origins among the Sabaki languages of the northern coast, distinguishing that inheritance from later Arabic borrowing. Archaeologists, among them Mark Horton at Shanga and Felix Chami in Tanzania, traced the towns back to earlier African farming and fishing settlements, though they disagreed about how continuous that development was. Historians reread the Shirazi story as a prestige genealogy that coastal Muslim elites used to claim distinction, and coins suggest that the 'Shirazi' rulers came from the northern Swahili coast itself."
+            },
+            {
+              "type": "h",
+              "text": "What the genomes added"
+            },
+            {
+              "type": "p",
+              "text": "In 2023 a team including Esther Brielle, Jeffrey Fleisher, Stephanie Wynne-Jones, Chapurukha Kusimba and David Reich published ancient DNA from 80 people. Six coastal towns supplied burials dating from about 1250 to 1800, and an inland site supplied burials after 1650. Many individuals derived over half their ancestry from African ancestors, mainly women. The Asian contribution varied and sometimes exceeded half. Much of it came through men with Persian-related ancestry. The team placed the beginnings of this mixing around 1000 CE, consistent with an element of the Shirazi tradition."
+            },
+            {
+              "type": "p",
+              "text": "That finding sharpened the debate without closing it. Genes record who had children with whom and are silent about language, belief or who built a mosque. One interpretation brings men from the Gulf into established coastal families whose children grew up speaking a Bantu language. Many sampled burials also came from elite cemeteries near stone mosques, where claims to foreign descent might have mattered particularly strongly. The coast was African and cosmopolitan at once, and each kind of evidence captures a different part of that mixture."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Swahili",
+                  "From the Arabic *sawahil*, 'coasts', the Bantu-speaking urban society of the East African littoral and its language."
+                ],
+                [
+                  "Shirazi tradition",
+                  "Coastal origin stories tracing ruling families to Shiraz in Persia, long used to claim status."
+                ],
+                [
+                  "Sex-biased admixture",
+                  "Mixing of populations in which ancestry from one source arrives mainly through men and from another mainly through women."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Kilwa's wealth came from controlling the export of Zimbabwe-plateau gold through Sofala.",
+            "Linguistics and archaeology overturned the colonial view of the Swahili towns as foreign colonies.",
+            "Ancient DNA shows substantial Persian-related male ancestry from about 1000 CE, which complements the African character of the language and towns."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What evidence did Nurse and Spear use to challenge the foreign-colony view of Swahili society?",
+              "options": [
+                "Coin hoards from Kilwa",
+                "Swahili’s close Bantu relatives",
+                "Radiocarbon dates from mosques",
+                "Portuguese descriptions of Kilwa's sultan"
+              ],
+              "answer": 1,
+              "explain": "Language history showed that Swahili grew from local Bantu languages. Arabic vocabulary was added later, which pointed to an African society that absorbed outside influences."
+            },
+            {
+              "type": "mcq",
+              "q": "The 2023 genomes showed Asian ancestry arriving mainly through men. Which interpretation fits best?",
+              "options": [
+                "Persian families replaced the local population",
+                "African men migrated to the Persian Gulf and returned",
+                "The towns were founded only after 1300",
+                "Male migration into established coastal families"
+              ],
+              "answer": 3,
+              "explain": "The pattern fits migration into established families in Bantu-speaking towns. DNA alone cannot tell us what language a child spoke or whether the parents married."
+            },
+            {
+              "type": "mcq",
+              "q": "Why might elite burials overstate foreign ancestry in the coastal population as a whole?",
+              "options": [
+                "Elite marriage networks could be atypical",
+                "Elite graves preserve DNA less well",
+                "Elite cemeteries were always built later",
+                "Only elites spoke Swahili"
+              ],
+              "answer": 0,
+              "explain": "Burial near a stone mosque could reflect social rank. If access to overseas networks varied with rank, the burials might give a skewed picture of the wider population."
+            },
+            {
+              "type": "mcq",
+              "q": "Historians who read the Shirazi story as a prestige genealogy are claiming that it",
+              "options": [
+                "Was invented by Portuguese chroniclers",
+                "Proves the towns were built by Persians",
+                "Could establish elite status",
+                "Refers only to traders from India"
+              ],
+              "answer": 2,
+              "explain": "Origin stories often do social work. A claimed Persian ancestry signalled high status within coastal society, so its value did not depend on being literally true."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "Abraham Ben Yiju’s letters from India",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Some of the richest evidence for medieval Indian Ocean trade survives because Jews in Cairo would not throw away paper that might bear the name of God.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Jewish custom forbade destroying writing that might contain the divine name. Worn-out texts were placed in a *geniza*, a storeroom, to await burial. The community of the Ben Ezra synagogue in Fustat, old Cairo, kept adding to its geniza for centuries and seldom emptied it. When scholars reached it in the 1890s it held hundreds of thousands of fragments, from Torah scrolls to shopping lists. Solomon Schechter took the largest share to Cambridge in 1896 and 1897, where it forms the Taylor-Schechter Collection. Many of the papers were written in Judaeo-Arabic, Arabic in Hebrew script, by merchants who traded from Spain to India."
+            },
+            {
+              "type": "h",
+              "text": "A trader from Tunisia on the Malabar coast"
+            },
+            {
+              "type": "p",
+              "text": "The historian S. D. Goitein spent decades assembling the documents of what he called the India Book, the letters and accounts of Jewish merchants in the India trade. One of the best-documented is Abraham Ben Yiju, from Mahdiyya in Ifriqiya, modern Tunisia. He went to Aden and then to the Malabar coast, where by 1132 he was living in Mangalore. Between 1132 and 1149, with some years back in Aden, he ran a bronze workshop, and shipped pepper, cardamom and other goods westward while importing iron, copper, textiles and household goods. His partner in Aden, Madmun ibn Hasan ibn Bundar, head of the Jews of Yemen and superintendent of the port, wrote to him about prices, shipments and losses."
+            },
+            {
+              "type": "p",
+              "text": "The papers are intimate as well as commercial. A draft deed dated 17 October 1132 records that Ben Yiju freed an enslaved woman called Ashu, and Goitein inferred that she became his wife and the mother of his children. A letter sent from Aden in 1148 passes greetings to Bama, whom Ben Yiju enslaved and who also acted as his agent. A Cambridge fragment carries medical recipes, probably in Ben Yiju's hand, with a draft court record on the back. Its catalogue notes that Jewish traders in India sometimes wrote on cloth when paper ran short. In 1149, back in Aden, Ben Yiju wrote to his family about his safe return and his hopes of reuniting the family."
+            },
+            {
+              "type": "h",
+              "text": "What letters can and cannot show"
+            },
+            {
+              "type": "p",
+              "text": "The Geniza reveals an ocean run on trust between people of different faiths. Ben Yiju dealt with Muslim shipowners, Hindu officials and Indian suppliers, and the letters treat these relationships as routine. Credit, partnerships and the reputations of distant agents carried goods across thousands of kilometres. Goitein followed these merchants into the Indian Ocean as an extension of the Mediterranean commercial world he studied."
+            },
+            {
+              "type": "p",
+              "text": "The archive is also lopsided. It speaks for one literate community that kept its papers in one building. Ashu and the Indian agent appear only through Ben Yiju's documents, in fragments that rarely let them speak for themselves. To reconstruct a Gujarati supplier’s business, we would want to know which of his other dealings never brought him into contact with this congregation. What survived was what happened to be discarded in Fustat, so the Geniza is an accident of religious practice. Historians use it as a deep but narrow window."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Geniza",
+                  "A storeroom where worn-out Hebrew-script writings were kept to avoid destroying the divine name, most famously at Fustat's Ben Ezra synagogue."
+                ],
+                [
+                  "Judaeo-Arabic",
+                  "Arabic written in Hebrew characters, the everyday language of the Geniza merchants."
+                ],
+                [
+                  "India Book",
+                  "Goitein's project collecting Geniza documents on the India trade, published with Mordechai Akiva Friedman."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The Cairo Geniza preserved merchants' everyday papers because of a religious rule against destroying writing that might contain God's name.",
+            "Abraham Ben Yiju's documents show a Tunisian Jewish trader working in Mangalore through partnerships with Aden and local Indian contacts.",
+            "The Geniza is rich but partial, speaking mainly for literate Jewish men and only indirectly for the Indians and enslaved people around them."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did ordinary commercial letters end up in the Ben Ezra geniza?",
+              "options": [
+                "Merchants were legally required to file them there",
+                "Cairo's rulers seized merchants' records",
+                "Scholars collected them there in the nineteenth century",
+                "A precaution against destroying sacred names"
+              ],
+              "answer": 3,
+              "explain": "The deposit followed from a religious practice. Any Hebrew-script writing might carry the divine name, so it went into the storeroom, business letters included."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the Ben Yiju material mainly reveal about Indian Ocean trade?",
+              "options": [
+                "Jewish merchants monopolised the pepper trade",
+                "Cross-faith partnerships and credit",
+                "Merchants avoided dealing with Hindu officials",
+                "Goods moved only under state protection"
+              ],
+              "answer": 1,
+              "explain": "Prices, instructions and news travelled with letters addressed to trusted partners. The correspondence shows how merchants arranged transactions across religious boundaries."
+            },
+            {
+              "type": "mcq",
+              "q": "A historian wants to know how Ashu understood her own life. What is the main obstacle?",
+              "options": [
+                "Her letters are written in an undeciphered script",
+                "The manumission deed was forged",
+                "She appears through other people’s records",
+                "She lived after the Geniza was sealed"
+              ],
+              "answer": 2,
+              "explain": "Ashu appears only as the subject of others' records. The archive preserves Ben Yiju's perspective and gives no direct testimony from her."
+            },
+            {
+              "type": "mcq",
+              "q": "Why should the Geniza not be treated as a representative sample of Indian Ocean merchants?",
+              "options": [
+                "One congregation shaped what survived",
+                "It contains only religious texts",
+                "It was compiled by colonial officials",
+                "Its documents date only from the nineteenth century"
+              ],
+              "answer": 0,
+              "explain": "The congregation preserved its own papers. A partner who appears briefly in one letter may have done most of his business elsewhere."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "Zheng He, the Galle inscription and a giraffe",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "In 1414 envoys from Bengal presented a giraffe at the Ming court. Officials hailed it as a qilin, the auspicious beast said to appear under a sage ruler.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Between 1405 and 1433 the Yongle emperor and his successor sent seven great fleets from China into the Indian Ocean under Zheng He, a Muslim eunuch from Yunnan who rose in Yongle's service. The fleets called at Champa, Java, Melaka, Sri Lanka and Calicut, and later voyages reached Hormuz, Aden and the East African coast as far as Malindi. Envoys and rulers came back with them to Nanjing and Beijing. The interpreter Ma Huan, a Muslim who sailed on three voyages, wrote a description of the countries visited that remains a key source."
+            },
+            {
+              "type": "h",
+              "text": "Three languages on one stone"
+            },
+            {
+              "type": "p",
+              "text": "In 1911 an engineer found a carved slab in a culvert at Galle in southern Sri Lanka. Dated in Chinese to the seventh year of Yongle, 1409, it carries parallel texts in Chinese, Tamil and Persian, the last in Arabic script. The Chinese text records offerings to the Buddha at the sacred mountain of the island, the Tamil text honours a Hindu deity worshipped at Devinuwara, and the Persian text makes offerings in the name of Islam. The stone was inscribed in China before the fleet sailed, so the Ming court had prepared a gift aimed at each of the island's main religious communities. It is now in the Colombo National Museum and is listed in UNESCO's Memory of the World register."
+            },
+            {
+              "type": "h",
+              "text": "The giraffe as political evidence"
+            },
+            {
+              "type": "p",
+              "text": "On 20 September 1414 envoys of the sultan of Bengal presented a giraffe, which had probably come from Malindi, to the emperor. Court writers identified it with the *qilin*, and a painting labelled as a picture of a qilin commemorated it. Versions survive in the National Palace Museum in Taipei and the Philadelphia Museum of Art, though the Philadelphia museum judges its painting a later copy and does not accept the traditional attribution to the court artist Shen Du. For a usurper like Yongle, who had seized the throne from his nephew in a civil war, an auspicious beast arriving from beyond the seas was valuable proof of Heaven's favour."
+            },
+            {
+              "type": "h",
+              "text": "Diplomacy or proto-colonialism?"
+            },
+            {
+              "type": "p",
+              "text": "The People's Republic of China has presented the voyages as peaceful diplomacy, celebrated at their six-hundredth anniversary in 2005. The historian Geoff Wade has argued instead that the voyages amounted to a maritime proto-colonialism. He points to fleets that carried tens of thousands of soldiers, to the capture of the Sri Lankan ruler Alagakkonara during the 1409–11 voyage and his arrival in China as a prisoner in 1411, and to armed interventions in Sumatra, all aimed at controlling ports and trade routes. Other historians stress that the Ming founded no colonies and exacted tribute more symbolic than profitable. In 2002 Gavin Menzies claimed the fleets had circumnavigated the globe in 1421. Specialists, Wade among them, showed that no document or artefact supports this. The fleets reached East Africa and no further."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Tribute system",
+                  "The Chinese court's framework for foreign relations, in which envoys presented gifts and received recognition and reciprocal gifts."
+                ],
+                [
+                  "Qilin",
+                  "A mythical auspicious creature in Chinese tradition whose appearance signalled virtuous rule."
+                ],
+                [
+                  "Proto-colonialism",
+                  "Wade's term for the use of naval power to control ports and trade networks without permanent territorial colonies."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Zheng He's seven fleets between 1405 and 1433 projected Ming power and ceremony across the Indian Ocean as far as East Africa.",
+            "The Galle inscription shows the Ming court tailoring its offerings to Buddhist, Hindu and Muslim audiences in Sri Lanka.",
+            "Historians disagree over whether the voyages were diplomacy, tribute theatre or an early form of maritime domination."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does the Galle trilingual inscription suggest about Ming planning?",
+              "options": [
+                "The court expected to convert Sri Lanka to Buddhism",
+                "Tamil was the court language of the Ming",
+                "A planned appeal to several religions",
+                "The stone was carved locally after the fleet arrived"
+              ],
+              "answer": 2,
+              "explain": "The stone was inscribed in China and addresses three religious audiences in their own languages, which implies prior knowledge of the island's religious landscape."
+            },
+            {
+              "type": "mcq",
+              "q": "Why was a giraffe politically useful to the Yongle emperor?",
+              "options": [
+                "It could be read as an omen of good rule",
+                "It could be sold for a large sum",
+                "It proved Chinese ships had reached America",
+                "It was required by tribute law"
+              ],
+              "answer": 0,
+              "explain": "Auspicious omens confirmed legitimacy. Yongle had usurped the throne, so a qilin arriving from overseas was a useful sign of virtuous rule."
+            },
+            {
+              "type": "mcq",
+              "q": "Which evidence does Geoff Wade use for his proto-colonialism argument?",
+              "options": [
+                "Chinese settlements founded in East Africa",
+                "Maps showing Ming claims to the Indian Ocean",
+                "The Ming abolition of tribute",
+                "Intervention in Sri Lankan politics"
+              ],
+              "answer": 3,
+              "explain": "Wade points to the capture of Alagakkonara, taken to China by 1411. He reads such interventions as efforts to dominate ports and trade routes."
+            },
+            {
+              "type": "mcq",
+              "q": "What is the best response to the claim that Zheng He's fleets reached America in 1421?",
+              "options": [
+                "It is plausible because the fleets were large",
+                "No document or artefact supports it, and the evidence places the fleets' furthest reach in East Africa",
+                "It is proven by Ma Huan's account",
+                "It is uncertain because Ming records were all destroyed"
+              ],
+              "answer": 1,
+              "explain": "An extraordinary claim needs positive evidence. Specialists found none, while Chinese sources and the inscriptions place the voyages within the Indian Ocean."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "Was there an Indian Ocean world system?",
+          "kind": "deep",
+          "minutes": 20,
+          "hook": "The journal of Vasco da Gama’s voyage describes the pilot who guided him to India in 1498, so why do later writers give the man different identities?",
+          "body": [
+            {
+              "type": "p",
+              "text": "In April 1498 the ruler of Malindi, on the Kenyan coast, supplied a pilot to take Vasco da Gama’s ships across the Arabian Sea to Calicut. The anonymous journal of the voyage calls him a Christian. Read a few pages around that entry and a difficulty appears. The visitors were quick to recognise Christians in people whose religion they scarcely understood. The label tells us what the writer thought he saw. It gives us neither a name nor a birthplace."
+            },
+            {
+              "type": "p",
+              "text": "Portuguese chroniclers writing in the 1550s, including Castanheda and Barros, traced the pilot to Gujarat in western India. Decades after the voyage the Meccan scholar Qutb al-Din al-Nahrawali named Ahmad ibn Majid, the celebrated Arab navigator. Gabriel Ferrand publicised this story in the twentieth century. The journal gives no support for identifying the pilot with Ibn Majid, and the Portuguese chroniclers point elsewhere. We can leave his name open without losing the most striking fact. The newcomers relied on local expertise. Ibn Majid’s own sailing guides document the stars, seasons and routes already known to Indian Ocean sailors. What kind of world had the Portuguese entered?"
+            },
+            {
+              "type": "h",
+              "text": "Abu-Lughod's eight circuits"
+            },
+            {
+              "type": "p",
+              "text": "In *Before European Hegemony* (1989) the sociologist Janet Abu-Lughod argued that between about 1250 and 1350 a world system already linked northwestern Europe to China. She traced eight overlapping trading circuits, from Flanders and the Mediterranean through the Red Sea, the Persian Gulf and Central Asia to the western and eastern Indian Ocean and the South China Sea. No single power dominated. Europe was a peripheral latecomer, buying spices and silks with silver and wool. Her most provocative claim was about timing. The system weakened in the fourteenth century, through the Black Death, the fragmentation of the Mongol empires and, later, the Ming withdrawal from the sea after 1433, before the Portuguese arrived. Europe, on this reading, rose into a vacuum it had not created."
+            },
+            {
+              "type": "p",
+              "text": "Abu-Lughod drew on the economic historian K. N. Chaudhuri, whose *Trade and Civilisation in the Indian Ocean* (1985) treated the ocean, in the manner of Fernand Braudel's Mediterranean, as a unit shaped by the monsoon. The winds blow from the southwest in summer and the northeast in winter, so voyages were timed to the season and long routes broke into segments. Chaudhuri identified three overlapping zones, the Arabian Sea, the Bay of Bengal and the South China Sea, linked by great emporia such as Aden, Calicut, Melaka and Guangzhou, where cargoes changed hands and merchants waited for the wind to turn."
+            },
+            {
+              "type": "h",
+              "text": "What moved, and who moved it"
+            },
+            {
+              "type": "p",
+              "text": "The ocean's trade was dominated by bulk goods as well as luxuries. Cotton cloth from Gujarat and the Coromandel coast was close to a currency in its own right, exchanged for spices in Southeast Asia and for gold and ivory in East Africa. The Ashmolean Museum in Oxford holds a collection of block-printed and resist-dyed cotton fragments, collected in Egypt by the Egyptologist Percy Newberry, most of them made in Gujarat and many dating from the medieval centuries. The textile historian Ruth Barnes used them to show that ordinary Indian cottons were widely traded to Egypt by the thirteenth and fourteenth centuries, far beyond elite markets. Horses travelled from Arabia and Persia to Indian kingdoms that could not breed enough cavalry, and cowrie shells from the Maldives served as small change in Bengal."
+            },
+            {
+              "type": "p",
+              "text": "People were traded too. Enslaved labourers of African origin were among the rebels who challenged the Abbasid caliphate near Basra in southern Iraq during the Zanj revolt of 869 to 883. Historians debate the composition of that coalition. Africans taken to India, known there as Habshis, served as soldiers and sometimes rose to power. Malik Ambar, born in Ethiopia around 1548 and sold more than once before reaching the Deccan, became regent of the sultanate of Ahmadnagar and led its resistance to the Mughal empire until his death in 1626. His career is a reminder that the ocean's connections included coercion, and that coerced people could reshape the societies they were carried to."
+            },
+            {
+              "type": "h",
+              "text": "Objections"
+            },
+            {
+              "type": "p",
+              "text": "Critics accept the connections and question the word 'system'. Barry Gills noted that Abu-Lughod's scheme omitted the Baltic and stopped short of the East African coast, so Kilwa and Sofala, the source of much of the gold that settled Indian Ocean accounts, fell outside her map. Others argue that a system implies a degree of integration, in prices or in political coordination, that the evidence rarely shows. A Geniza merchant in Mangalore and a Chinese potter in Hunan were linked, but by long chains of intermediaries who knew little of one another."
+            },
+            {
+              "type": "p",
+              "text": "Different historians have offered different units of analysis. Michael Pearson proposed the idea of a littoral society, arguing that people of the coasts, from Mombasa to Calicut, had more in common with each other than with their own hinterlands. Subrahmanyam urged connected histories, following particular people, goods and ideas across boundaries without assuming that civilisations or systems were the natural containers of history. Each approach fits some evidence better than others. Kilwa's elites with Persian fathers and African mothers look like a littoral society. Ben Yiju's partnerships look like connected history in miniature."
+            },
+            {
+              "type": "h",
+              "text": "Did the Portuguese change the ocean?"
+            },
+            {
+              "type": "p",
+              "text": "Their methods were violent and their geography selective. In 1509 a Portuguese fleet defeated a combined Mamluk and Gujarati force off Diu. Afonso de Albuquerque then seized Goa in 1510, Melaka in 1511 and Hormuz in 1515, aiming to hold the chokepoints through which the ocean's trade had to pass. He failed to take Aden, and the Red Sea stayed open."
+            },
+            {
+              "type": "p",
+              "text": "The Portuguese brought something new, armed control of the sea as a claim of sovereignty. From the early sixteenth century they required Asian ships to buy a *cartaz*, a pass, on pain of seizure, built fortresses at Goa, Hormuz and Melaka, and tried to monopolise the pepper trade. Older Indian historiography, notably K. M. Panikkar in 1953, named the whole period from 1498 to 1945 after Vasco da Gama and treated it as an age of Western dominance. Later work by Pearson, Subrahmanyam and others has shown how limited the Portuguese grip was. Most Asian trade continued, much of it carried by Gujarati, Arab and Chinese merchants. The economic historian Frederic Lane showed as early as 1940 that by the mid-sixteenth century spices were again flowing in quantity through the Red Sea to Venice. The Portuguese were one more armed participant, often collecting protection money rather than controlling commerce. Real European dominance came later, with the Dutch and English companies in the seventeenth and eighteenth centuries, and industrial power in the nineteenth."
+            },
+            {
+              "type": "h",
+              "text": "The limits of the evidence"
+            },
+            {
+              "type": "p",
+              "text": "This unit's sources each light one stretch of the ocean. A wreck preserves a cargo but no voices. A chronicle preserves a dynasty's story about itself. Genomes record ancestry without language. A geniza preserves one community's papers. A stone records what a court wished to proclaim. Enslaved people, sailors, women and the inland producers who grew pepper and mined gold appear at the edges of nearly all of them. Large frameworks like Abu-Lughod's are attempts to join these fragments into a picture, and their value lies in the questions they force about scale and timing."
+            },
+            {
+              "type": "p",
+              "text": "Chronology is another trap. Sources cluster where institutions were strong, in the Abbasid ninth century, the Fatimid and Ayyubid Geniza centuries, the Ming voyages and the Portuguese archives after 1500. Gaps between those clusters can look like decline when they may only mean that fewer records were kept or kept safely. Before concluding that trade shrank or a network collapsed, a historian has to ask whether the evidence for it simply stopped being produced."
+            },
+            {
+              "type": "h",
+              "text": "What would count as a test?"
+            },
+            {
+              "type": "p",
+              "text": "Imagine finding two complete ledgers, one in a port on the western coast of India and another on the Red Sea. Both list pepper purchases for the same sequence of seasons. Even a perfect match between the names of the merchants would settle only the question of contact. A stronger claim about integration needs a reason to expect an event in one ledger to leave a trace in the other."
+            },
+            {
+              "type": "p",
+              "text": "Suppose the Indian ledger records a poor harvest and a sharp rise in the local price. Look for a corresponding change after the next plausible sailing, allowing for differences in weights, quality and currency. A rise in both ports before a message could have made the journey points to a shared cause or a dating problem. A delayed rise, recorded alongside letters explaining a shortage, would make transmission along the route more credible. Even then the argument would concern two markets for one commodity. A merchant might recognise a trading partner across the ocean and still know very little about what happened to the grain price in the next valley."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "World-system",
+                  "A network of exchange spanning several societies and regions, with its own division of labour, as defined by Immanuel Wallerstein and adapted by Abu-Lughod."
+                ],
+                [
+                  "Emporium",
+                  "A major port where long-distance cargoes were exchanged between segments of a trade route."
+                ],
+                [
+                  "Monsoon",
+                  "The seasonal reversal of winds across the Indian Ocean that set the calendar of sailing."
+                ],
+                [
+                  "Cartaz",
+                  "A Portuguese pass that Asian ships were required to carry from the early sixteenth century."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The voyage journal leaves the pilot unnamed, Portuguese chroniclers point to Gujarat and a later account names Ibn Majid.",
+            "Abu-Lughod argued that a multi-centred world system existed before Europe's rise and had weakened before the Portuguese arrived.",
+            "Critics accept the connections but question whether they amounted to an integrated system, offering littoral societies or connected histories instead.",
+            "The Portuguese tried to control shipping through forts and passes, while existing regional trade continued."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What weighs against identifying da Gama’s pilot as Ahmad ibn Majid?",
+              "options": [
+                "Ibn Majid never wrote about the Arabian Sea",
+                "Portuguese chroniclers trace the pilot to Gujarat",
+                "Da Gama crossed the Arabian Sea without a pilot",
+                "Ibn Majid was Portuguese"
+              ],
+              "answer": 1,
+              "explain": "The shipboard account supplies no name. The Portuguese chroniclers point to Gujarat, and the explicit identification with Ibn Majid appears in a much later narrative."
+            },
+            {
+              "type": "mcq",
+              "q": "What is Abu-Lughod's most distinctive claim about timing?",
+              "options": [
+                "Europe built the world system after 1500",
+                "The thirteenth-century system was dominated by China",
+                "The Indian Ocean had no long-distance trade before 1250",
+                "The older system weakened before Europe’s rise"
+              ],
+              "answer": 3,
+              "explain": "She argued that the Black Death, the Mongol breakup and the Ming withdrawal weakened older circuits. European expansion therefore exploited a decline it had not caused."
+            },
+            {
+              "type": "mcq",
+              "q": "How did the monsoon shape trade in Chaudhuri's account?",
+              "options": [
+                "Seasonal winds favoured stages and transfer ports",
+                "It made voyages impossible for half the year everywhere",
+                "It favoured overland trade over sea trade",
+                "It allowed ships to sail any direction at any time"
+              ],
+              "answer": 0,
+              "explain": "Reversing seasonal winds dictated when ships could sail. Long routes therefore broke into stages joined at ports like Calicut and Melaka."
+            },
+            {
+              "type": "mcq",
+              "q": "Which objection do critics most often raise against the term 'world system' for this period?",
+              "options": [
+                "There was no long-distance trade before 1500",
+                "Europe dominated trade from the twelfth century",
+                "Connections alone may fall short of integration",
+                "Archaeology contradicts all written sources"
+              ],
+              "answer": 2,
+              "explain": "Connection and integration differ. Long chains of intermediaries linked distant places without necessarily forming a coordinated whole."
+            },
+            {
+              "type": "mcq",
+              "q": "Frederic Lane's research on the Venetian spice trade challenged which assumption?",
+              "options": [
+                "That Venice never traded in spices",
+                "That the monsoon governed sailing",
+                "That pepper came from India",
+                "A rapid end to Red Sea spice trade"
+              ],
+              "answer": 3,
+              "explain": "Lane showed that spice shipments through the Red Sea recovered by the mid-sixteenth century. That evidence undercuts the idea of an effective Portuguese monopoly."
+            },
+            {
+              "type": "mcq",
+              "q": "Kilwa’s residents spoke a Bantu language and maintained commercial and family ties across the ocean. Which idea highlights the shared experiences of people living along such coasts?",
+              "options": [
+                "Panikkar's Vasco da Gama epoch",
+                "Pearson’s littoral society",
+                "A purely Chinese tribute system",
+                "A European core and Asian periphery"
+              ],
+              "answer": 1,
+              "explain": "Pearson's concept describes cosmopolitan coastal communities shaped by the sea. Kilwa's mixed ancestry and maritime orientation are an apt example."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Paper, print and the survival of knowledge",
+      "summary": "How paper, translation, printing and maps carried knowledge between China, the Islamic world and Europe, and why the archives that record it survived where and as they did.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "Did one battle carry paper west?",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Can a sheet of paper found near Samarkand overturn the story of Chinese prisoners teaching the craft after the battle of Talas in 751?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Paper was a Chinese invention. Tradition credits the court official Cai Lun with presenting it to the emperor in 105 CE, but archaeologists have recovered paper from Chinese sites at least two centuries older. It spread first through East Asia and along the Silk Road. By the ninth century it was the normal writing material of the Abbasid caliphate, and over the next centuries it displaced papyrus in Egypt and parchment across much of the Mediterranean. How it crossed from the Chinese to the Islamic world has long been told through one dramatic episode."
+            },
+            {
+              "type": "h",
+              "text": "A battle and a story"
+            },
+            {
+              "type": "p",
+              "text": "In 751 an Abbasid army defeated a Tang force near the Talas River in Central Asia. Writing in the eleventh century, the Persian-born man of letters al-Tha'alibi reported that Chinese prisoners from that battle had brought papermaking to Samarkand, whose paper became famous. The tale is neat, and generations of textbooks repeated it, until it took on the appearance of fact."
+            },
+            {
+              "type": "p",
+              "text": "In *Paper Before Print* (2001) the art historian Jonathan Bloom questioned the story. Letters from Mount Mugh, a Sogdian fortress near Samarkand abandoned in 722, were written on paper three decades before Talas. Some sheets had travelled from China and been reused. Their presence proves that people here could get paper. A local workshop would be a further inference."
+            },
+            {
+              "type": "p",
+              "text": "A Chinese captive, Du Huan, described Chinese painters and weavers working in the caliphate. His surviving account says nothing about papermakers. He was describing craftspeople, so the omission is interesting, though his account gives us no complete list of prisoners. Materials offer a different clue. Makers in the Islamic world often used linen or hemp rags where Chinese makers commonly used bark fibres. The change fits a craft adapting to local supplies. Bloom argued for a gradual spread along trade routes, with monks, merchants and craftspeople carrying the knowledge. These clues still leave room for individual captives to have helped."
+            },
+            {
+              "type": "h",
+              "text": "Why paper mattered"
+            },
+            {
+              "type": "p",
+              "text": "Under the Abbasid caliph Harun al-Rashid, who ruled from 786 to 809, officials in Baghdad began to adopt paper for administration. Paper was cheaper than parchment and more abundant than papyrus, and the chancery reportedly preferred it because writing on it was harder to scrape away and alter unnoticed. A large book trade followed, with copyists, booksellers' markets and private libraries. Islamic Spain had paper mills by the twelfth century, at Xàtiva near Valencia, and Italian makers at Fabriano developed watermarks and gelatin sizing in the thirteenth. Europe's later print revolution ran on a material and a technique that had reached it through the Islamic world."
+            },
+            {
+              "type": "p",
+              "text": "The Talas legend persists because it turns a slow process into a single memorable event. Historians of technology meet this pattern repeatedly. A gradual diffusion carried by anonymous workers is harder to narrate than a battle, so stories attach inventions to famous moments."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Rag paper",
+                  "Paper made from pulped linen or hemp rags, the dominant type in the Islamic world and later Europe."
+                ],
+                [
+                  "Bast fibre",
+                  "Fibre from the inner bark of plants such as mulberry, the usual material of Chinese paper."
+                ],
+                [
+                  "Watermark",
+                  "A design pressed into paper during manufacture, visible when held to light, which helps date and locate a sheet."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The Mount Mugh documents show paper in use near Samarkand decades before the battle of Talas.",
+            "Bloom argued that papermaking spread gradually with monks, merchants and craftspeople, adapting to local materials along the way.",
+            "Paper reached Europe through the Islamic world, which supplied the material base for later printing."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What rules out the claim that paper was unknown near Samarkand before Talas?",
+              "options": [
+                "Al-Tha'alibi's account",
+                "The size of the Abbasid army",
+                "The Mount Mugh documents",
+                "Watermarks on Italian paper"
+              ],
+              "answer": 2,
+              "explain": "The fortress was abandoned in 722. A sheet used there must predate the battle, even if someone made it hundreds of miles away."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does Du Huan’s silence about papermakers carry some weight?",
+              "options": [
+                "He describes other Chinese craftspeople",
+                "He was a papermaker who denied the story",
+                "He wrote the original Talas legend",
+                "He described papermaking in Baghdad"
+              ],
+              "answer": 0,
+              "explain": "A writer interested in skilled workers might have mentioned papermakers. The surviving passages are too limited to establish who was among the prisoners."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the shift from bark fibre to rag fibre suggest?",
+              "options": [
+                "Islamic paper was imported from China",
+                "Rag paper was older than Chinese paper",
+                "A gradual local adaptation",
+                "Samarkand used only parchment"
+              ],
+              "answer": 2,
+              "explain": "Makers changed the recipe to suit their supplies. Fibre choice is evidence of adaptation, although on its own it gives no date for the transfer."
+            },
+            {
+              "type": "mcq",
+              "q": "Why do legends like the Talas story persist?",
+              "options": [
+                "They give a slow process a memorable turning point",
+                "They are always correct",
+                "They come from contemporary documents",
+                "Historians invented them in the twentieth century"
+              ],
+              "answer": 0,
+              "explain": "Narratives favour events with dates and names. Gradual diffusion through ordinary workers rarely leaves a single story, so a battle absorbs the credit."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "Who paid to translate Greek into Arabic?",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "Popular histories picture a grand academy in Baghdad, the House of Wisdom, staffed by translators. The dozens of surviving reports about translating Greek books never mention it.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Between the mid-eighth and the late tenth century, a large part of the Greek scientific and philosophical corpus was translated into Arabic. Aristotle, Galen, Euclid, Ptolemy and many others became available to readers in Baghdad, often by way of Syriac, the Aramaic literary language of Middle Eastern Christians. The translators were mostly Christians, among them Nestorians and Jacobites, together with Sabians from Harran and some Muslims. Their patrons were caliphs, courtiers, physicians and scholars."
+            },
+            {
+              "type": "h",
+              "text": "Hunayn ibn Ishaq at work"
+            },
+            {
+              "type": "p",
+              "text": "The most famous translator, Hunayn ibn Ishaq, a Nestorian Christian physician who died in 873, left a letter listing the works of Galen he and his circle had translated and for whom. It shows a demanding method. Hunayn sought several Greek manuscripts of a text, collated them to establish the best reading, and translated sense for sense instead of word for word. He described travelling through Mesopotamia, Syria, Palestine and Egypt hunting for one Galenic work, *On Demonstration*, and finding only about half of it, in Damascus. Translation here was textual scholarship, slow and expensive."
+            },
+            {
+              "type": "h",
+              "text": "Why Baghdad wanted Greek books"
+            },
+            {
+              "type": "p",
+              "text": "In *Greek Thought, Arabic Culture* (1998) Dimitri Gutas argued that the movement answered demand in Baghdad. The Abbasids, who moved their capital to Iraq, adopted a Sasanian imperial ideology that held that the sciences had originally been Persian, scattered by Alexander, and were now being recovered. Patrons needed astrology for political timing, medicine, engineering, mathematics for administration, and Aristotelian logic for theological argument. The caliph al-Mahdi asked the Nestorian patriarch Timothy I to translate Aristotle's *Topics*, a handbook of debate. Gutas stressed that these were Abbasid needs, met with Abbasid money."
+            },
+            {
+              "type": "h",
+              "text": "The House of Wisdom question"
+            },
+            {
+              "type": "p",
+              "text": "Gutas also attacked the image of the *Bayt al-Hikma* as a translation academy. He read it as a palace library and bureau on the Sasanian model, active in copying and in translating Persian works, which under al-Ma'mun acquired a role in astronomy and mathematics. Among the many reports about translations from Greek, he observed, not one connects them to the Bayt al-Hikma, and Hunayn, hunting across the Near East for manuscripts, never mentions looking there. Other scholars hold to a broader picture of a centre combining library, debate and translation. The disagreement turns on how to weigh scattered later reports, notably in Ibn al-Nadim's tenth-century catalogue the *Fihrist*, against the silence of the translators themselves."
+            },
+            {
+              "type": "p",
+              "text": "The debate matters beyond Baghdad. If translation was a state academy's project, it can look like a single enlightened policy. If it was driven by many patrons with practical and ideological motives, it looks like a market in knowledge, sustained for two centuries by elite demand. Either way the result was an Arabic scientific culture that went well beyond its sources, and whose texts were later translated into Latin."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Syriac",
+                  "The literary form of Aramaic used by Middle Eastern Christians, often an intermediate language between Greek and Arabic."
+                ],
+                [
+                  "Bayt al-Hikma",
+                  "The 'House of Wisdom', an Abbasid palace institution whose functions are disputed."
+                ],
+                [
+                  "Collation",
+                  "Comparing several manuscripts of a text to establish its most reliable wording."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The Graeco-Arabic translation movement ran from the eighth to the tenth century, largely through Christian translators working for Abbasid patrons.",
+            "Gutas explained the movement through Baghdad's demand, including Sasanian-inspired imperial ideology and practical needs.",
+            "Whether the Bayt al-Hikma was a translation academy or a palace library remains disputed because the translators' own reports never mention it."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does Hunayn's search for *On Demonstration* show about his method?",
+              "options": [
+                "He translated from memory",
+                "He relied entirely on Syriac versions",
+                "He translated only Persian texts",
+                "He compared manuscript readings"
+              ],
+              "answer": 3,
+              "explain": "Hunayn travelled widely to collect copies and collated them. His method treated translation as careful textual scholarship."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did al-Mahdi want Aristotle's *Topics* in Arabic, on Gutas's account?",
+              "options": [
+                "To teach Greek to courtiers",
+                "To develop skills in debate",
+                "To replace the Qur'an in schools",
+                "To win favour with Byzantium"
+              ],
+              "answer": 1,
+              "explain": "The *Topics* teaches how to argue. Gutas links the request to the debates among religious communities at the Abbasid court."
+            },
+            {
+              "type": "mcq",
+              "q": "Gutas's key evidence against the Bayt al-Hikma as a translation academy is",
+              "options": [
+                "Archaeological excavation of its site",
+                "Its absence from translation accounts",
+                "A caliphal decree closing it",
+                "Hunayn's description of its classrooms"
+              ],
+              "answer": 1,
+              "explain": "He relies on silence where mention would be expected. Translators described patrons and manuscript hunts in detail without naming the institution."
+            },
+            {
+              "type": "mcq",
+              "q": "Which statement best captures Gutas's explanation of the translation movement?",
+              "options": [
+                "Byzantine scholars exported Greek learning to Baghdad",
+                "A single academy organised all translation",
+                "Translation began only in the twelfth century",
+                "Sustained demand from patrons in Baghdad"
+              ],
+              "answer": 3,
+              "explain": "He places the driving force in Abbasid society. Patrons had political, scientific and religious uses for the texts and paid for them."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "Printing without a single revolution",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "The oldest dated printed book is a Buddhist scroll of 868, paid for by a man named Wang Jie on behalf of his parents. Gutenberg came nearly six centuries later.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Among the manuscripts found in a sealed cave at Dunhuang in western China was a printed copy of the *Diamond Sutra*, a Buddhist scripture. It is made of seven printed sheets joined into a scroll about five metres long, with a frontispiece of the Buddha preaching. Its colophon dates it to the ninth year of the Xiantong era, equivalent to 11 May 868, and states that Wang Jie had it made for free distribution on behalf of his two parents. Now in the British Library, it is the earliest complete printed book bearing a date. Earlier printed charms survive without dates."
+            },
+            {
+              "type": "h",
+              "text": "Woodblocks and movable type in East Asia"
+            },
+            {
+              "type": "p",
+              "text": "East Asian printing grew from Buddhist merit-making, calendars and official publishing. Printers carved a whole page into a wooden block. Movable type was also invented in China, in fired clay by the artisan Bi Sheng in the 1040s, as the scholar Shen Kuo recorded, and in Korea bronze type was used under the Goryeo dynasty. The *Jikji*, a Korean anthology of Buddhist teachings printed with metal type in 1377, survives in one volume in the Bibliothèque nationale de France. Woodblocks nonetheless remained dominant in East Asia into the nineteenth century. With thousands of characters, carving a block could be cheaper than casting and sorting type, and blocks could be stored and reprinted on demand."
+            },
+            {
+              "type": "h",
+              "text": "Mainz and the argument over consequences"
+            },
+            {
+              "type": "p",
+              "text": "In the 1450s Johannes Gutenberg in Mainz combined cast metal type, an oil-based ink and a screw press. In *The Printing Press as an Agent of Change* (1979) Elizabeth Eisenstein argued that print transformed European culture through standardisation, preservation and wide dissemination, and that these qualities made the Reformation and the Scientific Revolution durable. Adrian Johns replied in *The Nature of the Book* (1998) that early print was full of errors, piracy and unauthorised editions, so readers had to decide which books to trust. For Johns, fixity was produced over time by printers, booksellers, learned societies and laws, and was never simply built into the press."
+            },
+            {
+              "type": "h",
+              "text": "The Ottoman 'ban' that wasn't"
+            },
+            {
+              "type": "p",
+              "text": "A long-repeated claim holds that Ottoman sultans banned printing in Arabic script for nearly three centuries. Historians such as Kevin Schwartz have found no decree establishing such a ban. Jewish printers worked in Istanbul from the 1490s, and Armenian and Greek presses followed. In 1727 Sultan Ahmed III, with an opinion from the chief jurist, licensed Ibrahim Müteferrika to print secular works such as dictionaries, histories and geographies, excluding religious texts. His first book, a two-volume Arabic-Turkish dictionary, appeared in 1729, and the press produced seventeen titles. The political scientist Ahmet Kuru answers that, ban or no ban, Arabic-script printing remained marginal for a long time, which still needs explaining. Calligraphy's prestige, scribal interests and limited demand are all offered as reasons."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Colophon",
+                  "A note at the end of a book recording who made it, when and why."
+                ],
+                [
+                  "Movable type",
+                  "Individual reusable characters arranged to print a page and then redistributed."
+                ],
+                [
+                  "Fixity",
+                  "Eisenstein's term for the stability of printed texts across many identical copies."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The dated Diamond Sutra of 868 and the metal-type Jikji of 1377 show that East Asian printing long preceded Gutenberg.",
+            "Eisenstein credited print with fixing and spreading knowledge, while Johns argued that trust in print had to be built socially.",
+            "There is little evidence of a formal Ottoman ban on printing, though the slow uptake of Arabic-script print still needs explanation."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did woodblocks remain dominant in East Asia after movable type was invented?",
+              "options": [
+                "Blocks could be stored and used again",
+                "Movable type was forbidden by law",
+                "Paper was unsuitable for metal type",
+                "Buddhist monasteries opposed movable type"
+              ],
+              "answer": 0,
+              "explain": "The economics of a large character set favoured blocks. A carved page could be reused whenever more copies were needed."
+            },
+            {
+              "type": "mcq",
+              "q": "What is Adrian Johns's main objection to Eisenstein?",
+              "options": [
+                "Gutenberg did not invent the press",
+                "Print had no effect on science",
+                "Printers had to earn their readers’ trust",
+                "Manuscripts were more accurate than printed books"
+              ],
+              "answer": 2,
+              "explain": "Johns locates fixity in practices and institutions. Piracy and errors meant that readers' trust had to be earned over time."
+            },
+            {
+              "type": "mcq",
+              "q": "Which fact most weakens the claim that the Ottomans banned printing altogether?",
+              "options": [
+                "Müteferrika printed the Qur'an in 1729",
+                "Ottoman calligraphers used movable type",
+                "No books were printed in Istanbul before 1800",
+                "Non-Muslim presses operated in the empire"
+              ],
+              "answer": 3,
+              "explain": "Jewish printers worked in Istanbul from the 1490s. Armenian and Greek presses followed later. A narrower question concerns the slow adoption of printing in Arabic script."
+            },
+            {
+              "type": "mcq",
+              "q": "What makes the 868 Diamond Sutra the 'earliest dated' printed book while earlier printing exists?",
+              "options": [
+                "It was printed with movable type",
+                "A printing date in its colophon",
+                "It is longer than any earlier print",
+                "It was the first book in Chinese"
+              ],
+              "answer": 1,
+              "explain": "The claim is about dating. Earlier printed charms survive, but this is the oldest complete book that states when it was made."
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "Two ways to map the world",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "In 1402 Korean officials completed a map showing the southern tip of Africa, decades before a Portuguese ship rounded the Cape.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Every world map makes choices about what goes at the centre, what goes at the top and which sources to trust. Two medieval maps, one made in Norman Sicily and one in Joseon Korea, show how knowledge moved across the Afro-Eurasian world and how mapmakers turned it into political statements."
+            },
+            {
+              "type": "h",
+              "text": "A Muslim geographer at a Christian court"
+            },
+            {
+              "type": "p",
+              "text": "Muhammad al-Idrisi, born around 1100 into a noble family descended from the Prophet's line, spent many years at the court of Roger II, the Norman king of Sicily, in Palermo. In 1154 he completed for Roger the *Nuzhat al-mushtaq*, 'the entertainment of one who longs to travel the world', often called the *Book of Roger*. It divides the inhabited world into seven climates from south to north, each split into ten sections, giving seventy regional maps with a text describing towns, routes and products. Al-Idrisi combined Ptolemy's geography with Arabic geographical writing and with interviews of travellers at the Sicilian court. As in much Islamic cartography, south lies at the top. Roger's great silver map is lost. About ten manuscript copies survive, including one in the Bibliothèque nationale de France, Arabe 2221, dated to about 1300, and one in the Bodleian Library copied in Cairo in 1553."
+            },
+            {
+              "type": "p",
+              "text": "The project reflected its setting. Roger ruled Greek, Arab and Latin subjects, and patronising an Arabic geography of the whole world displayed his reach and learning. Al-Idrisi's descriptions of distant places are only as good as his informants, and some, like his account of the sources of the Nile in the Mountains of the Moon, repeat Ptolemy more than they report observation."
+            },
+            {
+              "type": "h",
+              "text": "A Korean view of the world"
+            },
+            {
+              "type": "p",
+              "text": "In 1402, early in the Joseon dynasty, the ministers Kim Sa-hyeong and Yi Mu directed work on the *Honil gangni yeokdae gukdo ji do*, known as the Kangnido. Yi Hoe drew the map and Kwon Kun wrote its preface. The preface describes the combination of two Chinese maps of the Mongol era with a map of Korea and one of Japan. China dominates the centre, and Korea is drawn far larger than its true size relative to its neighbours. In the far west appear Arabia, Europe and an Africa with a recognisable southern tip, reflecting geographical knowledge that Islamic geographers had brought into China under the Mongols. The 1402 original is lost. The copy at Ryukoku University in Kyoto carries later Korean place names. A reader using it to reconstruct what the mapmakers knew in 1402 must first separate the layers of revision."
+            },
+            {
+              "type": "p",
+              "text": "Enthusiasts sometimes treat the Kangnido as proof that Chinese or Korean sailors had rounded Africa. The map supports a more modest claim. Information about Africa's shape circulated through Muslim geographers into East Asia, and the mapmakers incorporated it without having seen it. The enlarged Korea was a statement of the new dynasty's place in a world centred on China."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Climate (iqlim)",
+                  "One of seven latitudinal bands into which Greek and Islamic geographers divided the inhabited world."
+                ],
+                [
+                  "Orientation",
+                  "Which direction a map places at the top, a convention that differed between traditions."
+                ],
+                [
+                  "Copy history",
+                  "The sequence of copies through which a lost original map survives, each potentially altered."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Al-Idrisi's 1154 geography combined Greek, Arabic and travellers' knowledge for a Norman king who ruled a multilingual island.",
+            "The Kangnido shows Islamic geographical knowledge reaching Korea through Mongol-era Chinese maps.",
+            "Both maps survive only in later copies and both make political claims through scale and placement."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What best explains the Kangnido's knowledge of Africa's southern tip?",
+              "options": [
+                "Korean sailors had rounded the Cape",
+                "Portuguese charts reached Korea before 1402",
+                "Islamic geography reached China under Mongol rule",
+                "It was added by Japanese copyists in the nineteenth century"
+              ],
+              "answer": 2,
+              "explain": "The preface names Chinese maps of the Mongol period as sources. Those maps drew on Muslim geographical knowledge that circulated across Mongol Eurasia."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is Korea drawn so large on the Kangnido?",
+              "options": [
+                "Korea’s prominence reflects its makers’ priorities",
+                "Surveyors overestimated its area",
+                "Korea had conquered parts of China",
+                "The copyists confused it with Japan"
+              ],
+              "answer": 0,
+              "explain": "Scale on a map can express significance. The new Joseon dynasty gave itself prominence beside the Ming."
+            },
+            {
+              "type": "mcq",
+              "q": "What limits al-Idrisi's descriptions of distant regions?",
+              "options": [
+                "He refused to use Greek sources",
+                "He wrote in Latin, which lacked geographical terms",
+                "Uneven evidence from texts and travellers",
+                "Roger II censored the text"
+              ],
+              "answer": 2,
+              "explain": "He compiled rather than surveyed. Where informants were few, he relied on older authorities, as with the Nile's sources."
+            },
+            {
+              "type": "mcq",
+              "q": "Why must historians treat surviving copies of these maps cautiously?",
+              "options": [
+                "Copyists could revise details",
+                "Copies were always more accurate",
+                "No copies survive",
+                "The originals are kept secret"
+              ],
+              "answer": 0,
+              "explain": "The Ryukoku Kangnido includes later Korean place names. Each copy is evidence for its own time as well as for the original."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "Who kept the manuscripts of Dunhuang and Timbuktu?",
+          "kind": "deep",
+          "minutes": 20,
+          "hook": "In 1900 a Daoist caretaker clearing sand at Dunhuang found a sealed room holding tens of thousands of manuscripts. In 2013 departing militants set fire to manuscripts in Timbuktu. Both are stories about what survives, and who decides.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Historians work with what happened to last. Every archive is shaped by decisions to keep, hide, discard, sell, move or destroy, and by accidents of climate and war. The two great manuscript hoards of this lesson, one Buddhist and Chinese, one Islamic and West African, show how an archive's formation shapes what can be known from it."
+            },
+            {
+              "type": "h",
+              "text": "The Library Cave"
+            },
+            {
+              "type": "p",
+              "text": "Dunhuang, an oasis town at the western end of the Gansu corridor, was a crossroads of the Silk Road. Its Mogao caves contain hundreds of painted Buddhist shrines. In June 1900 Wang Yuanlu, a Daoist who had made himself the site's caretaker, found a hidden doorway behind a wall painting. The small chamber behind it, now Cave 17, held tens of thousands of manuscripts, printed items, paintings and textiles in Chinese, Tibetan, Sanskrit, Khotanese, Sogdian, Uyghur and Hebrew. The cave had been walled up early in the eleventh century."
+            },
+            {
+              "type": "p",
+              "text": "Why it was sealed is still argued. Paul Pelliot thought monks hid their library from an approaching enemy. Rong Xinjiang has argued that it held the library of the Sanjie monastery, sealed in fear after Turkic Karakhanid armies conquered Khotan in 1006. Others have argued that it was a deposit of worn-out sacred texts and objects that could not be thrown away, closer to a Buddhist geniza than a library. Recent work has stressed ritual and funerary contexts. The answer matters for interpretation. A library hidden in an emergency would reflect a collection someone chose. A repository of sacred waste would reflect what had been discarded."
+            },
+            {
+              "type": "p",
+              "text": "The contents were far wider than scripture. Alongside sutras and commentaries the cave held contracts for loans and land, letters, school exercises, calendars, medical texts, census registers and the Old Tibetan Annals, a chronicle of the Tibetan empire that ruled Dunhuang from the late eighth century to 848. Many Buddhist texts were copied on the backs of discarded official documents, because paper was valuable enough to reuse. Some of the best evidence for Tang administration therefore survives by accident, on the reverse of something a monk thought worth copying."
+            },
+            {
+              "type": "h",
+              "text": "Dispersal"
+            },
+            {
+              "type": "p",
+              "text": "In May 1907 the Hungarian-born British archaeologist Aurel Stein persuaded Wang to let him select thousands of manuscripts and paintings in exchange for a donation of silver toward restoring the shrines. In 1908 the French sinologist Pelliot, who read Chinese, chose many of the most important texts. Japanese, Russian and other expeditions followed, and the remainder went to Beijing. The hoard is now divided among London, Paris, St Petersburg, Beijing, Kyoto and elsewhere. Wang is both revered as a preserver and reviled for selling. Chinese scholars have long described the dispersal as a national loss, while the British Library's own programme presents Wang as the collection's first curator. The International Dunhuang Programme, begun in 1994, now reunites the dispersed material digitally, which restores access without resolving the question of ownership."
+            },
+            {
+              "type": "h",
+              "text": "Timbuktu's private libraries"
+            },
+            {
+              "type": "p",
+              "text": "Timbuktu, on the southern edge of the Sahara in Mali, became a centre of Islamic scholarship from the fifteenth century. Its scholars, the most famous of them Ahmad Baba, who was deported to Marrakesh after Morocco's conquest of the Songhay empire in 1591, wrote and copied works on law, theology, grammar, astronomy and medicine. Manuscripts were kept for centuries in family libraries, passed down through generations, in a dry climate that preserved paper. In the twentieth century the Malian state founded the Ahmed Baba Institute to collect and conserve them, and private owners formed associations to protect their own."
+            },
+            {
+              "type": "p",
+              "text": "The libraries preserve argument as well as learning. Ahmad Baba compiled a biographical dictionary of Maliki jurists and answered legal questions sent to him from across the Sahara. His treatise known as the *Mi'raj al-su'ud*, traditionally dated to 1615, replied to questions about whether people brought north from the Sahel could lawfully be enslaved. He held that the legal ground for enslavement was unbelief and that free Muslims of any origin must not be sold, a position that condemned much of the trade of his day while accepting slavery itself. John Hunwick and Fatima Harrak edited and translated it in 2000. Texts like this show West African scholars debating law, race and religion in writing, and they belong to a wider tradition of Arabic and Arabic-script writing in African languages across the Sahel."
+            },
+            {
+              "type": "p",
+              "text": "Enthusiasm has its own distortions. Press reports have described hundreds of thousands, or even a million, manuscripts in and around Timbuktu, figures that mix catalogued holdings with estimates of material never counted. Many manuscripts are recent copies, from the eighteenth to the twentieth century, of older works. Historians welcome the attention while asking for catalogues, dates and contents before broad claims are made about what the collections prove."
+            },
+            {
+              "type": "p",
+              "text": "In 2012 armed groups occupied northern Mali. The librarian Abdel Kader Haidara helped organise the evacuation of manuscripts from private libraries to Bamako, hidden in vehicles, carts and river boats. As French and Malian forces approached in January 2013, the occupiers set fire inside the Ahmed Baba Institute’s new building. A UNESCO mission estimated that the institute had lost 4,203 manuscripts. The same report described about 300,000 evacuated manuscripts in urgent need of conservation. It is tempting to divide one number by the sum of the two to get a loss rate. Look at the labels first. The smaller count refers to a particular institution. The larger one covers an evacuation across collections. Even if both counts were exact, the calculation would answer no clear question about the institution’s losses."
+            },
+            {
+              "type": "h",
+              "text": "When a famous source is two sources"
+            },
+            {
+              "type": "p",
+              "text": "Survival can mislead in subtler ways. The *Tarikh al-fattash*, long treated as a sixteenth- and seventeenth-century chronicle of the Songhay empire, was edited in French in the early twentieth century and became a pillar of West African history. In 2015 Mauro Nobili and Mohamed Shahid Mathee argued, from manuscripts earlier editors had not used, that the edited text conflates a seventeenth-century chronicle with a nineteenth-century reworking produced under the Islamic state of Hamdallahi, which inserted passages supporting its own legitimacy. Passages historians had used as evidence for the Songhay period may instead be evidence for nineteenth-century politics."
+            },
+            {
+              "type": "h",
+              "text": "What the archive cannot hold"
+            },
+            {
+              "type": "p",
+              "text": "The deposits in this unit and the last share a pattern. The Cairo Geniza survived because of a rule against destroying sacred writing. Dunhuang's cave may have been a similar deposit. Timbuktu's libraries survived because families treated manuscripts as inheritance and as a source of standing. In these collections, religious and family motives shaped what came down to us. As a result, the history most fully documented is often that of scholars, clerics and merchants who belonged to such communities."
+            },
+            {
+              "type": "p",
+              "text": "Both cases show survival bias at work. Dry climates preserve paper, monasteries and scholarly families preserve texts they value, and collectors take what they can read and sell. Oral traditions, perishable records and the papers of people who were not literate mostly vanish. Digitisation, like the Dunhuang programme and projects scanning Timbuktu's manuscripts, widens access but reproduces existing selections. A careful historian asks of every source how it reached the present, through whose hands, and what else once stood beside it."
+            },
+            {
+              "type": "p",
+              "text": "Digitisation adds its own layer of choice. The Hill Museum and Manuscript Library in Minnesota has worked with Malian owners' associations to photograph the evacuated Timbuktu manuscripts in Bamako, and the British Library's Endangered Archives Programme funds copying of collections around the world. Each project decides what to photograph first, how to describe it and in which language to catalogue it. Those decisions shape which texts scholars will find and cite, so the next generation's archive is being formed now. Images also travel more easily than the objects they record, which spreads access widely while leaving the physical manuscripts, and decisions about their care, with their owners."
+            },
+            {
+              "type": "h",
+              "text": "A catalogue experiment"
+            },
+            {
+              "type": "p",
+              "text": "Suppose a catalogue lists a hundred items under astronomy and ten under arithmetic. A claim that readers in that city preferred astronomy by ten to one has slipped a remarkable number of assumptions into a small sum. Ask first what the catalogue counts. Ten fragments of the same astronomical table may have separate shelf marks. A single bound volume can contain several works on arithmetic, each copied at a different date."
+            },
+            {
+              "type": "p",
+              "text": "Try counting again by distinct text, by surviving copy and by owner. The first count asks about the range of ideas represented. The second can reveal repeated copying if the fragments have been matched correctly. The third asks how widely a text circulated among the people whose collections survive. A work represented by many copies in a single family library would tell a different story from one known through a handful of copies scattered among several towns. These are three defensible inventories of the same shelves. Each needs a different heading, and none by itself counts readers."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Survival bias",
+                  "Distortion that arises because surviving evidence is a non-random sample of what once existed."
+                ],
+                [
+                  "Provenance",
+                  "The documented history of an object's ownership and location since its creation."
+                ],
+                [
+                  "Recension",
+                  "A distinct version of a text produced by revision, which may differ substantially from the original."
+                ],
+                [
+                  "Sacred waste",
+                  "Worn religious texts or objects that cannot be destroyed and are deposited for safekeeping."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Dunhuang's Library Cave was sealed in the early eleventh century, and whether it was a hidden library or a deposit of sacred waste shapes how its contents are read.",
+            "The 1907–08 acquisitions by Stein and Pelliot dispersed the hoard across several countries, a loss that digitisation addresses only in part.",
+            "A loss estimate for Timbuktu’s Ahmed Baba Institute and a rescue estimate spanning many libraries describe different collections.",
+            "The *Tarikh al-fattash* case shows how a famous source can prove to be a later reworking that changes what it can be used to prove."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why does it matter whether Cave 17 was a hidden library or a deposit of sacred waste?",
+              "options": [
+                "It determines the language of the manuscripts",
+                "Only a library could contain printed books",
+                "Sacred waste cannot be dated",
+                "The two motives select different material"
+              ],
+              "answer": 3,
+              "explain": "The nature of a deposit shapes what its contents represent. Historians need to know whether they are reading a chosen collection or the remains of ordinary use."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the International Dunhuang Programme achieve, and what does it leave unresolved?",
+              "options": [
+                "It returns all manuscripts to China",
+                "Shared digital access leaves title unsettled",
+                "It proves Wang Yuanlu sold the manuscripts illegally",
+                "It replaces the originals with copies"
+              ],
+              "answer": 1,
+              "explain": "Digital reunification restores scholarly access to a dispersed collection. Where the physical objects belong is a separate and continuing dispute."
+            },
+            {
+              "type": "mcq",
+              "q": "Why can’t we calculate the Ahmed Baba Institute’s loss rate from UNESCO’s estimates of 4,203 lost and 300,000 evacuated?",
+              "options": [
+                "Evacuated manuscripts should all count as losses",
+                "The figures cover different collections",
+                "Manuscripts need to be priced before we can count them",
+                "An estimate cannot enter a percentage calculation"
+              ],
+              "answer": 1,
+              "explain": "The total used to calculate a rate has to cover the same collection as the losses. We would need to know how many manuscripts the institute held before the fire, using the same counting rules."
+            },
+            {
+              "type": "mcq",
+              "q": "What did Nobili and Mathee argue about the *Tarikh al-fattash*?",
+              "options": [
+                "It was forged by French editors",
+                "It was written entirely in the twentieth century",
+                "It was a history of Morocco throughout",
+                "An earlier chronicle and a later revision overlap"
+              ],
+              "answer": 3,
+              "explain": "Using previously unused manuscripts, they showed two texts had been combined. Some passages may reflect nineteenth-century Hamdallahi politics."
+            },
+            {
+              "type": "mcq",
+              "q": "Which of these is the clearest example of survival bias?",
+              "options": [
+                "Dry sites preserve paper better",
+                "A chronicle contains an error of date",
+                "A historian disagrees with a colleague",
+                "Two copies of a map differ"
+              ],
+              "answer": 0,
+              "explain": "Survival bias arises when the conditions of preservation skew the sample. Climate decides which places leave paper records."
+            },
+            {
+              "type": "mcq",
+              "q": "Stein selected manuscripts without reading Chinese well, whereas Pelliot read Chinese fluently. What follows for historians?",
+              "options": [
+                "The London and Paris collections are identical",
+                "Pelliot's collection contains only paintings",
+                "Collectors selected what they took",
+                "Stein's choices make his collection more reliable"
+              ],
+              "answer": 2,
+              "explain": "Collectors shape archives. Pelliot could pick textually important items, so the division of the hoard was itself a selective process."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Who could claim the right to govern?",
+      "summary": "How nineteenth- and early twentieth-century empires classified and educated their subjects, and how Bengali, Japanese, Canadian and Fante actors turned the same knowledge into arguments for governing themselves.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "Roy and Macaulay disagree about education",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "In 1823 a Bengali reformer asked the British to stop funding a new Sanskrit college. Twelve years later an English politician used similar arguments to dismiss Indian learning altogether.",
+          "body": [
+            {
+              "type": "p",
+              "text": "The Charter Act of 1813 obliged the East India Company to set aside at least a lakh of rupees, a hundred thousand, each year for reviving and improving literature, encouraging learned natives of India, and introducing and promoting a knowledge of the sciences. What that meant was fought over for two decades. On the Company's General Committee of Public Instruction, the 'Orientalists', among them the Sanskritist Horace Hayman Wilson, wanted the money spent on Sanskrit and Arabic learning and on printing classical texts. The 'Anglicists' wanted Western science and the English language."
+            },
+            {
+              "type": "h",
+              "text": "Rammohun Roy's letter"
+            },
+            {
+              "type": "p",
+              "text": "Rammohun Roy was a Bengali scholar who wrote in Bengali, Sanskrit, Persian and English, translated Upanishads and campaigned against the burning of widows. When the government announced a new Sanskrit college in Calcutta, he wrote to the governor-general, Lord Amherst, on 11 December 1823. He worried about what the college would ask students to spend their time on."
+            },
+            {
+              "type": "quote",
+              "text": "grammatical niceties and metaphysical distinctions of little or no practical use to the possessors or to society.",
+              "cite": "Rammohun Roy, letter to Lord Amherst, 11 December 1823, in The English Works of Raja Rammohun Roy, vol. 2, excerpt"
+            },
+            {
+              "type": "p",
+              "text": "Roy asked instead for mathematics, natural philosophy, chemistry and anatomy, taught by European-trained teachers with books and apparatus. His target was a particular scholastic curriculum, and his own career shows a man who valued Indian texts and reinterpreted them. The college opened anyway in 1824. Wealthy Calcuttans had already funded the Hindu College in 1817 to teach English and Western subjects, so the demand for English learning was partly Indian in origin."
+            },
+            {
+              "type": "h",
+              "text": "Macaulay's minute"
+            },
+            {
+              "type": "p",
+              "text": "Thomas Babington Macaulay arrived in 1834 as law member of the governor-general's council. On 2 February 1835 he wrote a minute arguing that the 1813 clause allowed the money to go to English education. In weighing the literatures he invoked the judgement of people who knew those languages."
+            },
+            {
+              "type": "quote",
+              "text": "a single shelf of a good European library was worth the whole native literature of India and Arabia.",
+              "cite": "T. B. Macaulay, Minute on Education, 2 February 1835, excerpt"
+            },
+            {
+              "type": "p",
+              "text": "Macaulay admitted he knew neither Sanskrit nor Arabic. He proposed forming a class who would be interpreters between the British and the millions they governed, people Indian in blood and colour but English in taste, opinions, morals and intellect, who would in turn enrich the vernacular languages. Governor-General William Bentinck's resolution of 7 March 1835 directed funds toward English education, though Orientalist institutions were not abolished as Macaulay wanted."
+            },
+            {
+              "type": "h",
+              "text": "Interpreting the outcome"
+            },
+            {
+              "type": "p",
+              "text": "Gauri Viswanathan's *Masks of Conquest* (1989) argued that English literary study was shaped in India as an instrument of moral authority and control. Lynn Zastoupil and Martin Moir's documentary collection on the debate (1999) stressed how much Indian demand, local politics and practical compromise shaped policy. Later, Wood's Education Despatch of 1854 promoted vernacular schooling too. Roy and Macaulay could cite similar arguments for opposite ends. Roy wanted modern knowledge for Indians to use, while Macaulay wanted a loyal intermediary class."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Orientalists",
+                  "In this debate, officials and scholars who favoured funding classical Indian and Islamic learning."
+                ],
+                [
+                  "Anglicists",
+                  "Those who favoured English-medium education in Western science and literature."
+                ],
+                [
+                  "Minute",
+                  "A formal written opinion circulated within a government council."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The 1813 Charter Act's education fund created a long dispute between Orientalists and Anglicists over what knowledge to support.",
+            "Rammohun Roy argued for modern science on his own terms, and Indian patrons had already founded the Hindu College in 1817.",
+            "Macaulay's 1835 minute dismissed Indian learning to justify English education for an intermediary class."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What was Roy's central complaint in his 1823 letter?",
+              "options": [
+                "That English was too difficult for Indians",
+                "That the British should leave India",
+                "That Persian should be the language of government",
+                "The practical sciences would lose out"
+              ],
+              "answer": 3,
+              "explain": "Roy compared the proposed college to pre-Baconian European schools. He asked for mathematics, chemistry, anatomy and natural philosophy."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is the founding of the Hindu College in 1817 important for interpreting the debate?",
+              "options": [
+                "It proves Macaulay founded it",
+                "Some Indian founders sought English instruction",
+                "It taught only Sanskrit",
+                "It was closed by Bentinck"
+              ],
+              "answer": 1,
+              "explain": "Calcutta elites paid for English and Western subjects before Macaulay arrived. Policy responded to Indian demand as well as to British aims."
+            },
+            {
+              "type": "mcq",
+              "q": "How did Macaulay justify his verdict on Sanskrit and Arabic literature?",
+              "options": [
+                "By reading them extensively",
+                "By citing Indian scholars' rejection of them",
+                "He appealed to the views of Orientalists",
+                "By surveying Indian students"
+              ],
+              "answer": 2,
+              "explain": "His judgement rested on secondhand valuation. He admitted ignorance of both languages, which weakens the claim's authority."
+            },
+            {
+              "type": "mcq",
+              "q": "Which statement best captures the difference between Roy and Macaulay?",
+              "options": [
+                "Roy emphasised access to science, Macaulay the training of intermediaries",
+                "Both wanted to abolish Indian languages",
+                "Roy supported the Orientalists and Macaulay opposed science",
+                "They agreed entirely"
+              ],
+              "answer": 0,
+              "explain": "Similar arguments served different goals. Roy sought useful sciences for his society, and Macaulay sought loyal interpreters of empire."
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "What Japan’s envoys went abroad to learn",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "In December 1871 leading members of Japan's new government sailed from Yokohama on a tour of America and Europe that lasted almost two years.",
+          "body": [
+            {
+              "type": "p",
+              "text": "From 1858 Japan was bound by treaties with the United States and European powers that fixed low import tariffs and gave foreigners extraterritoriality, the right to be tried by their own consuls. These 'unequal treaties' resembled those imposed on Qing China. After the Meiji Restoration of 1868 overthrew the Tokugawa shogunate, the new leaders made treaty revision a central goal. Western governments insisted that Japan first reform its laws and institutions to a 'civilised' standard."
+            },
+            {
+              "type": "h",
+              "text": "The Iwakura Mission"
+            },
+            {
+              "type": "p",
+              "text": "On 23 December 1871 an embassy led by Iwakura Tomomi left Yokohama with about a hundred officials and students, including the ministers Okubo Toshimichi and Kido Takayoshi and the younger Ito Hirobumi. Their hopes of renegotiating the treaties in Washington failed quickly. They turned the journey into a study tour of factories, parliaments, schools, prisons and armies in the United States, Britain, France, Germany and elsewhere, returning on 13 September 1873. The historian Kume Kunitake, Iwakura's secretary, published a five-volume record in 1878. The mission concluded that Japan's gap with the West was recent and could be closed by deliberate reform."
+            },
+            {
+              "type": "h",
+              "text": "A constitution from above and below"
+            },
+            {
+              "type": "p",
+              "text": "Pressure for representative government also came from inside Japan. In 1874 former officials including Itagaki Taisuke petitioned for an elected assembly, launching the Freedom and People's Rights Movement. Local study societies drafted their own constitutions. In 1968 the historian Irokawa Daikichi and his students found a draft in a storehouse at Itsukaichi, west of Tokyo. The city archive dates it to about 1881 and credits a young schoolteacher, Chiba Takusaburo. It has 204 articles, many of them guaranteeing rights, including education and local autonomy."
+            },
+            {
+              "type": "p",
+              "text": "The government promised in 1881 to convene a parliament by 1890 and sent Ito to Europe in 1882 to study constitutions. In Berlin and Vienna he heard Rudolf von Gneist and Lorenz von Stein, who advised a strong monarchy with limited parliamentary power. The Meiji Constitution, promulgated on 11 February 1889, presented itself as a gift from the emperor, declared him sacred and inviolable, made ministers responsible to him, and granted rights within the limits of law. An elected lower house gained real leverage through its power over the budget."
+            },
+            {
+              "type": "h",
+              "text": "Joining the club"
+            },
+            {
+              "type": "p",
+              "text": "Treaty revision followed. Britain agreed in 1894 to end extraterritoriality, effective in 1899, and Japan regained tariff autonomy in 1911. The same years saw Japan acquire Taiwan in 1895 and annex Korea in 1910. Gerrit Gong studied the test Western powers applied, known at the time as the ‘standard of civilisation’. Meeting it brought equality among the powers and, in Japan's case, an empire of its own. Historians such as Carol Gluck have shown how Meiji ideology was constructed, and Irokawa's 'people's history' recovered the popular constitutionalism the oligarchs sidelined."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Extraterritoriality",
+                  "The exemption of foreigners from local courts, so that they were tried by their own consuls."
+                ],
+                [
+                  "Unequal treaties",
+                  "Agreements imposed on East Asian states that limited their tariffs and jurisdiction over foreigners."
+                ],
+                [
+                  "Standard of civilisation",
+                  "The legal and institutional tests Western states used to decide which countries counted as full members of international society."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The Iwakura Mission failed to revise the unequal treaties but became a systematic study of Western institutions.",
+            "The 1889 Meiji Constitution adopted a German-style strong monarchy, while popular drafts like the Itsukaichi constitution show alternatives with broader rights.",
+            "Japan ended extraterritoriality and became an imperial power in the same decades, showing that the standard of civilisation also opened the door to empire."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did the Iwakura Mission become a study tour?",
+              "options": [
+                "Its members preferred travel to negotiation",
+                "The emperor ordered it to avoid Washington",
+                "Attempts at treaty revision stalled",
+                "It was always planned purely as education"
+              ],
+              "answer": 2,
+              "explain": "Treaty revision depended on meeting Western legal and institutional standards. Once negotiation failed, studying those standards became the mission's purpose."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the Itsukaichi draft constitution add to the history of the Meiji Constitution?",
+              "options": [
+                "Broader rights appeared in alternative drafts",
+                "It proves the 1889 constitution was written by villagers",
+                "It shows Japan rejected constitutional government",
+                "It was a copy of the US constitution"
+              ],
+              "answer": 0,
+              "explain": "A local schoolteacher's 204-article draft demonstrates that alternatives existed. The official constitution was one choice among several proposals."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did Ito favour German and Austrian advice over British models?",
+              "options": [
+                "Britain refused to meet him",
+                "German was easier to translate",
+                "Japan was allied to Austria",
+                "A stronger crown suited the oligarchs"
+              ],
+              "answer": 3,
+              "explain": "The Prussian model kept ministers responsible to the monarch. That arrangement preserved the power of the existing leadership while creating a parliament."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Japan's path between 1894 and 1910 suggest about the 'standard of civilisation'?",
+              "options": [
+                "Meeting it required abandoning imperial ambitions",
+                "Legal equality could accompany empire",
+                "It applied only to European states",
+                "It was abolished in 1899"
+              ],
+              "answer": 1,
+              "explain": "Japan regained jurisdiction over foreigners while annexing Taiwan and Korea. Equality among the powers included the right to rule others."
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "Who won self-government in Canada?",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "On 25 April 1849 a Montreal crowd burned the parliament of the Province of Canada because the governor had signed a bill passed by the elected majority.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In 1837 and 1838 rebellions broke out in both Upper Canada, now Ontario, and Lower Canada, now Quebec. Their grievances differed, but both attacked governments controlled by appointed councils and governors answerable to London. Britain sent John Lambton, Earl of Durham, to investigate. His report of 1839 made two recommendations that pulled in different directions. His account turned a political dispute into a question of nationality."
+            },
+            {
+              "type": "quote",
+              "text": "I found two nations warring in the bosom of a single state",
+              "cite": "Lord Durham, Report on the Affairs of British North America (1839), Lower Canada, excerpt"
+            },
+            {
+              "type": "p",
+              "text": "Durham proposed responsible government, meaning that the colonial executive should be formed from and answerable to the majority in the elected assembly. He also proposed uniting the two Canadas so that English-speakers would outnumber and eventually assimilate the French. He described the French Canadians as a people with no history and no literature. The British Parliament’s Act of Union, passed in 1840 and in force from 1841, created a single Province of Canada, but London at first withheld responsible government."
+            },
+            {
+              "type": "h",
+              "text": "LaFontaine, Baldwin and 1848"
+            },
+            {
+              "type": "p",
+              "text": "Durham's assimilation plan was defeated by the politics it created. Louis-Hippolyte LaFontaine, leader of the French Canadian reformers, allied with Robert Baldwin of Canada West. The alliance won a majority, and the colonial secretary Earl Grey and the new governor, Lord Elgin, accepted the principle. Nova Scotia had the first responsible ministry early in 1848, and in March the Province of Canada followed with a LaFontaine-Baldwin ministry. In 1849 it passed the Rebellion Losses Bill, compensating people in Canada East whose property had been damaged in the rebellions. Tory opponents called it a reward for rebels. Despite his misgivings Elgin signed it on the advice of ministers who held a majority. Rioters burned the parliament building in Montreal. The precedent held, and the governor acted on his ministers' advice."
+            },
+            {
+              "type": "h",
+              "text": "The other side of self-government"
+            },
+            {
+              "type": "p",
+              "text": "Self-government for settlers coincided with expanding control over Indigenous peoples. The Gradual Civilization Act of 1857 offered 'enfranchisement', meaning loss of Indian status, to men judged sufficiently assimilated. After Confederation in 1867 gave Ottawa jurisdiction over Indians and their reserved lands, the Indian Act of 1876 consolidated earlier laws, defined who was an Indian largely through male descent, and placed band governance under federal Indian agents. The federal government and several churches also ran a residential school system that separated Indigenous children from families and communities. For a child sent away to school, the identity of the minister responsible to parliament said very little about whose consent mattered at home."
+            },
+            {
+              "type": "p",
+              "text": "Historians have framed this in different ways. Arthur Lower's *Colony to Nation* (1946) told a story of growing liberty. Ian McKay's 'liberal order framework' (2000) reads responsible government as part of a project to entrench private property and individual rights, which required excluding or remaking those, such as Indigenous nations, whose ways of holding land and governing did not fit. Self-rule, in this case, meant rule by a particular electorate over a wider territory and population."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Responsible government",
+                  "The convention that the executive must hold the confidence of the elected assembly, with the governor acting on ministers' advice."
+                ],
+                [
+                  "Enfranchisement (Indian Act)",
+                  "The legal removal of Indian status, presented as an offer of full citizenship."
+                ],
+                [
+                  "Confederation",
+                  "The 1867 union of Canada, Nova Scotia and New Brunswick into the Dominion of Canada."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "The alliance between French- and English-speaking reformers helped win responsible government and frustrated Durham’s hopes of assimilation.",
+            "Elgin's signature on the Rebellion Losses Bill in 1849 confirmed that governors would act on the advice of ministers with a majority.",
+            "Settler self-government expanded alongside federal control of Indigenous peoples through the Indian Act of 1876."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did Elgin's signing of the Rebellion Losses Bill matter constitutionally?",
+              "options": [
+                "It abolished the governor's office",
+                "The governor followed ministerial advice",
+                "It united Upper and Lower Canada",
+                "It granted independence to Canada"
+              ],
+              "answer": 1,
+              "explain": "The ministers retained the assembly’s confidence, so Elgin followed their advice despite his misgivings. The controversy put responsible government to a public test."
+            },
+            {
+              "type": "mcq",
+              "q": "How did LaFontaine turn the union against Durham's intentions?",
+              "options": [
+                "By leading a new rebellion",
+                "By persuading London to separate the Canadas",
+                "By refusing to sit in the assembly",
+                "Through a reform alliance with Baldwin"
+              ],
+              "answer": 3,
+              "explain": "The union was meant to submerge French Canadians. LaFontaine's partnership with Baldwin instead made them indispensable to a governing majority."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the Indian Act of 1876 reveal about responsible government?",
+              "options": [
+                "Settler autonomy alongside Indigenous subordination",
+                "Indigenous nations gained equal votes",
+                "The Act was repealed in 1877",
+                "It applied responsible government to reserves"
+              ],
+              "answer": 0,
+              "explain": "The same state that governed itself imposed agents and definitions on Indigenous peoples. Self-rule was bounded by who counted as the political community."
+            },
+            {
+              "type": "mcq",
+              "q": "How does McKay's 'liberal order framework' differ from Lower's *Colony to Nation*?",
+              "options": [
+                "McKay denies responsible government happened",
+                "Both argue Canada remained a colony",
+                "Lower traced liberty, McKay the limits of a liberal order",
+                "McKay focuses only on Quebec"
+              ],
+              "answer": 2,
+              "explain": "Lower told a narrative of freedom growing. McKay asks whose freedom and on what terms, highlighting those the liberal order excluded."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "The Fante Confederation writes a constitution",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "In November 1871 Fante rulers and educated men at Mankessim adopted a written constitution with a King-President, an assembly, schools and roads. A British official had its ministers arrested.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In 1865 a Select Committee of the British House of Commons, worried by the cost of West African settlements, recommended that Britain encourage the peoples there to develop the qualities needed for self-government, with a view to eventual withdrawal from all of them except, probably, Sierra Leone. West Africans read the recommendation as an invitation."
+            },
+            {
+              "type": "h",
+              "text": "Horton's blueprint"
+            },
+            {
+              "type": "p",
+              "text": "James Africanus Beale Horton, born in Sierra Leone in 1835 to parents freed from a slave ship, qualified in medicine at King's College London and Edinburgh and served as a British army surgeon. In 1868 he published *West African Countries and Peoples*, subtitled as a statement of the requirements for the self-government the 1865 committee had recommended, and as a vindication of the African race. He refuted the racial theories of contemporary anthropologists and sketched constitutions for the Gold Coast, the Fante country, Lagos and Igbo country. He has been called the first modern African political thinker to argue openly for West African self-government."
+            },
+            {
+              "type": "h",
+              "text": "From alliance to constitution"
+            },
+            {
+              "type": "p",
+              "text": "On the Gold Coast, now Ghana, the British and Dutch exchanged coastal forts in 1867 and 1868, transferring Fante communities into the Dutch sphere without consultation. Facing that and the military power of Asante to the north, Fante rulers met at Mankessim in January 1868 and formed a confederation. In November 1871 they adopted a constitution. It provided for a King-President, an executive of educated men, a representative assembly of kings and chiefs, a poll tax, and programmes to build roads and schools. Its educational provisions have been described as an early African constitutional commitment to modern schooling."
+            },
+            {
+              "type": "p",
+              "text": "When the executive presented the constitution to the British administrator at Cape Coast, Charles Spencer Salmon, in late 1871, he treated it as a conspiracy and had its leaders arrested. London ordered their release. Sources differ on the wider British attitude, which ranged from hostility on the spot to cautious interest among some officials. The confederation faded, and after the Anglo-Asante war of 1873 and 1874 Britain declared the Gold Coast Colony."
+            },
+            {
+              "type": "h",
+              "text": "Readings of Mankessim"
+            },
+            {
+              "type": "p",
+              "text": "Ghanaian historians writing around independence saw the confederation as a forerunner of modern nationalism. Others have stressed narrower motives, including chiefs' interest in resisting Asante, educated merchants' commercial ambitions and rivalries among Fante states. The sources shape the interpretation. Much of what survives comes from British colonial files and the educated drafters. The lawyer John Mensah Sarbah later reprinted the key documents in *Fanti National Constitution* (1906). The perspectives of ordinary townspeople and farmers, who paid the poll tax and supplied the levies, are much harder to recover."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Select Committee of 1865",
+                  "A House of Commons inquiry that recommended preparing West African settlements for self-government."
+                ],
+                [
+                  "Confederation",
+                  "A union of states that keep their own rulers while sharing common institutions."
+                ],
+                [
+                  "Asante",
+                  "The powerful inland kingdom whose rivalry with the coastal Fante states shaped Gold Coast politics."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Horton's 1868 book used a British parliamentary recommendation to argue for West African self-government and to refute racial science.",
+            "The 1871 Mankessim constitution created representative and executive institutions with commitments to roads and schools.",
+            "The arrest of its ministers and the 1874 colony show the limits of British tolerance for African-designed self-government."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "How did Horton use the 1865 Select Committee report?",
+              "options": [
+                "He rejected it as a British trick",
+                "He wrote it himself",
+                "He argued it applied only to Sierra Leone",
+                "As an opening to plan for self-rule"
+              ],
+              "answer": 3,
+              "explain": "His book's subtitle refers to the requirements for the self-government the committee recommended. He took British words and built a programme on them."
+            },
+            {
+              "type": "mcq",
+              "q": "What prompted Fante rulers to form a confederation in 1868?",
+              "options": [
+                "A British invitation to draft a constitution",
+                "A fort exchange and pressure from Asante",
+                "The discovery of gold at Mankessim",
+                "A Dutch offer of independence"
+              ],
+              "answer": 1,
+              "explain": "Fante communities were transferred between European powers without consultation while facing Asante power. Collective organisation answered both pressures."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is it hard to know how ordinary Fante people viewed the confederation?",
+              "options": [
+                "They were illiterate in all languages",
+                "The confederation banned petitions",
+                "Most accounts come from officials or drafters",
+                "The documents were destroyed in 1874"
+              ],
+              "answer": 2,
+              "explain": "The archive reflects those who wrote and filed documents. Farmers and townspeople left few records of their own."
+            },
+            {
+              "type": "mcq",
+              "q": "Which interpretation emphasises narrower motives behind the confederation?",
+              "options": [
+                "Security and commercial interests",
+                "That it was the direct ancestor of Ghana's independence",
+                "That it was a British invention",
+                "That it aimed at union with Sierra Leone"
+              ],
+              "answer": 0,
+              "explain": "Some historians read the confederation through the interests of particular groups. That reading complicates the nationalist view without denying its significance."
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "Counting caste and following the money",
+          "kind": "deep",
+          "minutes": 19,
+          "hook": "For the 1901 census of India, Herbert Risley asked officials to rank castes in order of social precedence. Caste associations across the country began petitioning to be placed higher.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Empires govern by knowing. In nineteenth-century India, British rule produced surveys, gazetteers, ethnographies and above all the census, held across British India from 1871 and 1872 and every ten years from 1881. Each census asked about religion, occupation, language and caste, and each sorted millions of answers into printed tables. This lesson asks what that knowledge did, and how Indians answered it with knowledge of their own."
+            },
+            {
+              "type": "h",
+              "text": "Risley's ranking"
+            },
+            {
+              "type": "p",
+              "text": "Herbert Hope Risley, a Bengal civil servant and ethnographer, was census commissioner for 1901. He had measured skulls and noses across Bengal and claimed that the order of castes by average nasal index corresponded to their social rank, which he took as evidence that caste originated in racial difference. For 1901 he instructed officials to arrange castes by social precedence as recognised by local opinion, using markers such as whether Brahmans would accept water from a caste and whether it permitted widows to remarry."
+            },
+            {
+              "type": "p",
+              "text": "Colonial ethnographers disagreed among themselves. Denzil Ibbetson, who ran the Punjab census of 1881, thought caste in the Punjab was largely a matter of occupation, and status could shift as a group's fortunes changed. John Nesfield in the North-Western Provinces derived caste from function and denied that it reflected race at all. Risley's racial theory was one position in a live argument, and his authority as commissioner allowed it to shape the published tables."
+            },
+            {
+              "type": "p",
+              "text": "The response was immediate. Groups petitioned census officers to be recorded under higher varna names, such as Kshatriya or Vaishya, and caste associations, or *sabhas*, formed or grew around such claims. The sociologist G. S. Ghurye later lamented this mobilisation. Later censuses dropped the ranking. The 1931 census was the last to publish comprehensive caste tables. After independence India’s regular census enumerated Scheduled Castes and Scheduled Tribes. On 30 April 2025 the government announced that the next census would include a wider enumeration of caste. The old question about how to classify the responses has consequences for representation and public policy."
+            },
+            {
+              "type": "p",
+              "text": "Classification could also criminalise. The Criminal Tribes Act of 1871 allowed the government to declare whole communities, many of them itinerant traders, entertainers or pastoralists, hereditarily criminal. Members of notified groups had to register, report to the police and seek passes to travel. The law rested on the same assumption as Risley's anthropometry, that character and status passed down by birth within a group. Successive laws extended the system. In 1952 independent India repealed the 1924 Act then in force and lifted the designation from the communities. Later habitual-offender laws and police practice kept much of the stigma alive. Few cases show as plainly how a category created for administration could reshape the lives of the people placed in it."
+            },
+            {
+              "type": "h",
+              "text": "Did the census make caste?"
+            },
+            {
+              "type": "p",
+              "text": "The anthropologist Bernard Cohn argued in the 1980s that the census objectified Indian society, turning fluid, local identities into fixed, countable categories that people then had to deal with. Nicholas Dirks pushed further in *Castes of Mind* (2001), arguing that caste as a single, all-India system of hierarchy was in large part a product of colonial rule, and treating Risley's census as the high point of that colonial project."
+            },
+            {
+              "type": "h",
+              "text": "Religion by numbers"
+            },
+            {
+              "type": "p",
+              "text": "Caste was not the only category the census hardened. Enumerators had to place every person under a single religion, a demand that sat awkwardly with practices that mixed shrines, saints and festivals across communities. Reform movements fought over the boundaries. In Punjab, some Hindu reformers counted Sikhs as Hindus, and in 1898 the Sikh scholar Kahn Singh Nabha published *Ham Hindu Nahin*, 'We are not Hindus', insisting on a distinct Sikh identity. The numbers soon carried political weight. The Morley-Minto reforms of 1909 created separate electorates for Muslims, so the relative size of religious communities in each province became a matter of seats and power. Every decennial count was then watched, contested and used in argument, by communal organisations and nationalists alike."
+            },
+            {
+              "type": "p",
+              "text": "Susan Bayly's *Caste, Society and Politics in India* (1999) took a different view. She traced the spread and hardening of caste ideals from the eighteenth century, under Indian regional kingdoms and the warrior and scribal elites who served them, before the British were dominant. Colonial rule intensified and standardised these trends without inventing them. Sumit Guha's *Beyond Caste* (2013) used Maratha and other precolonial records of caste disputes adjudicated by rulers to argue for a long political history of caste ranking. Most historians now agree on a middle position. Caste predates colonialism, and colonial law and the census gave it a new bureaucratic fixity and an all-India scale."
+            },
+            {
+              "type": "p",
+              "text": "Indian scholars entered the argument early. In May 1916, at an anthropology seminar at Columbia University, the young B. R. Ambedkar read a paper titled *Castes in India: Their Mechanism, Genesis and Development*. He reviewed the definitions offered by Émile Senart, Nesfield and Risley and found little in Risley’s definition to distinguish it from the others. For Ambedkar the essence of caste was endogamy, marriage only within the group, imposed on a society that had once been exogamous and enforced through customs controlling women, including enforced widowhood and child marriage. He argued that Brahmans first closed themselves off and that other groups copied them. The paper moved the question from racial origins to the social mechanisms that reproduce caste, which he later turned into a political programme against it."
+            },
+            {
+              "type": "h",
+              "text": "Indian counter-knowledge"
+            },
+            {
+              "type": "p",
+              "text": "Colonial categories were also contested from within. In *Gulamgiri* (1873), the reformer Jotirao Phule of Pune described caste as a system of Brahman domination over the labouring castes, an argument that drew on, and reversed, colonial theories of Aryan conquest. Indian critics used colonial statistics as weapons too. Dadabhai Naoroji, a Parsi businessman and scholar who won a seat in the British House of Commons in 1892, spent decades analysing official figures. From papers delivered in London in 1867 to *Poverty and Un-British Rule in India* (1901), he argued that India suffered a 'drain' of wealth. Salaries and pensions of British officials, interest on debt raised in London, guaranteed returns on railway capital and the costs of imperial wars were paid from Indian revenues to Britain as 'home charges', with no equivalent return. His title was itself an argument, that such rule betrayed Britain's own principles."
+            },
+            {
+              "type": "p",
+              "text": "Naoroji presided over the Indian National Congress three times, in 1886, 1893 and 1906, and his statistical case shaped its early economic nationalism. Romesh Chunder Dutt's *Economic History of India* (1902 and 1904) extended the critique to land revenue and the decline of Indian manufactures. These authors mostly wrote in English, addressed British as well as Indian readers, and accepted much of the official data while contesting its interpretation, which made their arguments harder to dismiss."
+            },
+            {
+              "type": "p",
+              "text": "Economic historians still argue over the drain. Some judge the net transfer modest relative to India's national income and point to the capital, services and market access India received. Others, notably Utsa Patnaik, have produced far larger estimates that critics in turn contest. The measurement depends on what is counted as a transfer and what as payment for services. Naoroji's achievement was methodological as well as political, turning the empire's own numbers into an indictment of empire."
+            },
+            {
+              "type": "h",
+              "text": "Knowledge as rule and as resistance"
+            },
+            {
+              "type": "p",
+              "text": "The census and the drain debate show imperial knowledge working in two directions. Categories created for administration reshaped the identities they described, as caste petitions show. The same statistical apparatus gave Indian critics evidence against the regime. A careful reader of any colonial table asks who designed the categories, what respondents had at stake in their answers, and what the numbers left out. The same questions apply to the statistics that modern states collect, which also decide which identities are recognised and counted."
+            },
+            {
+              "type": "h",
+              "text": "Read the same petition twice"
+            },
+            {
+              "type": "p",
+              "text": "Imagine two petitions sent to a census officer. In one, the signatories ask to be listed under a different name. In the other, they demand a higher place in a published table. For a historian of government the first document might suggest that a category on the form fitted badly. For a historian of local politics it raises another question. Who among the people assigned that name had the means to organise a petition and speak for everyone else?"
+            },
+            {
+              "type": "p",
+              "text": "The second petition establishes that the published order mattered to its authors. It cannot tell us when the rivalry began. For that, look for evidence made before officials announced the table. A dispute recorded in an earlier court over precedence at a ceremony could put an older contest in view. Finding the same parties on both occasions would still leave room for change. A judgement about one ceremony and a place in a classification applied across a province give a victory very different reach."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Jati and varna",
+                  "Jati are the many local, endogamous caste groups, while varna is the fourfold scriptural scheme into which census officials tried to fit them."
+                ],
+                [
+                  "Objectification",
+                  "Cohn's term for turning fluid social identities into fixed, countable categories."
+                ],
+                [
+                  "Drain theory",
+                  "Naoroji's argument that colonial rule transferred Indian wealth to Britain without equivalent return."
+                ],
+                [
+                  "Home charges",
+                  "Payments made from Indian revenues in Britain for administration, pensions, debt and military costs."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Risley's 1901 census ranking turned caste status into a bureaucratic prize that groups organised to claim.",
+            "Dirks argued colonial rule largely made modern caste, while Bayly and Guha traced its hardening and politics well before British dominance.",
+            "Naoroji and Phule turned colonial statistics and categories into arguments against colonial and caste domination.",
+            "The size of the drain remains disputed because it depends on how transfers and services are counted."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did the 1901 census provoke caste petitions?",
+              "options": [
+                "It abolished caste",
+                "It counted only Brahmans",
+                "Rank became an official prize",
+                "It replaced caste with occupation"
+              ],
+              "answer": 2,
+              "explain": "An official ranking turned recognition into a prize. Groups organised to be recorded under higher varna names."
+            },
+            {
+              "type": "mcq",
+              "q": "What is the main difference between Dirks and Bayly?",
+              "options": [
+                "Dirks places more weight on colonial rule than Bayly does",
+                "Dirks denies the census existed",
+                "Bayly says the British invented caste",
+                "They agree entirely"
+              ],
+              "answer": 0,
+              "explain": "Both accept colonial influence. They disagree about how much of modern caste predates British rule."
+            },
+            {
+              "type": "mcq",
+              "q": "Which evidence would most strengthen Guha's position?",
+              "options": [
+                "Risley's nasal measurements",
+                "The 1931 census tables",
+                "Macaulay's minute",
+                "Earlier court rulings on rank"
+              ],
+              "answer": 3,
+              "explain": "Guha argues caste ranking was political well before British rule. Precolonial adjudication of caste disputes supports that directly."
+            },
+            {
+              "type": "mcq",
+              "q": "What was methodologically distinctive about Naoroji's drain argument?",
+              "options": [
+                "He refused to use official statistics",
+                "He redeployed official statistics",
+                "He relied on oral testimony",
+                "He measured castes"
+              ],
+              "answer": 1,
+              "explain": "Naoroji turned imperial data against the empire. That made his case hard to dismiss as mere opinion."
+            },
+            {
+              "type": "mcq",
+              "q": "Why do estimates of the drain vary so widely?",
+              "options": [
+                "The home charges were secret",
+                "Disagreement over what counted as a transfer",
+                "India had no national income",
+                "Naoroji's papers were lost"
+              ],
+              "answer": 1,
+              "explain": "Definitions drive the totals. Whether pensions or railway returns count as payment for value received changes the result."
+            },
+            {
+              "type": "mcq",
+              "q": "Phule's *Gulamgiri* drew on colonial theories of Aryan conquest. How did he use them?",
+              "options": [
+                "To defend Brahman authority",
+                "To argue for British withdrawal from Pune",
+                "To support Risley's ranking",
+                "To challenge Brahman authority"
+              ],
+              "answer": 3,
+              "explain": "Phule turned a colonial racial theory into a critique of caste hierarchy. Subjects could repurpose imperial knowledge for their own arguments."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Self-determination and world order",
+      "summary": "From Wilson's promise in 1918 to the New International Economic Order of 1974, how colonised peoples seized the language of self-determination, what the UN made of it, and which alternatives to the nation-state were tried and lost.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "Who heard Wilson’s promise?",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "The phrase 'self-determination' does not appear in Woodrow Wilson's Fourteen Points. He first used it a month later, and people across the colonial world took him at his word.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Wilson's Fourteen Points speech of 8 January 1918 called for an impartial adjustment of colonial claims in which the interests of the populations concerned would have equal weight with the claims of governments. It never used the words 'self-determination'. The term had been popularised by Lenin and the Bolsheviks, who promised it in 1917 as a weapon against empires. Wilson took it up in an address to Congress on 11 February 1918."
+            },
+            {
+              "type": "quote",
+              "text": "\"Self-determination\" is not a mere phrase. It is an imperative principle of action, which statesmen will henceforth ignore at their peril.",
+              "cite": "Woodrow Wilson, Address to Congress on International Order, 11 February 1918, excerpt"
+            },
+            {
+              "type": "p",
+              "text": "Wilson had mainly the peoples of the defeated Austro-Hungarian, Ottoman and Russian empires in mind. The historian Trygve Throntveit argues that he meant consent-based self-government developed over time, closer to a liberal ideal of democracy than to a right of every nation to its own state. Wilson's own racial views, and his administration's segregation of the federal civil service, sit uneasily beside the universal language."
+            },
+            {
+              "type": "h",
+              "text": "Listeners in the colonies"
+            },
+            {
+              "type": "p",
+              "text": "In *The Wilsonian Moment* (2007) Erez Manela showed how nationalists in Egypt, India, China and Korea read Wilson's words as a promise and organised to claim it at the Paris Peace Conference. When Britain refused to let an Egyptian delegation led by Saad Zaghlul travel to Paris and deported him in March 1919, a nationwide revolt followed. In Korea, the March First Movement proclaimed independence from Japan. In China, the decision to give Germany's rights in Shandong to Japan set off the May Fourth Movement. Indian nationalists petitioned the conference as the Rowlatt Acts and the Amritsar massacre of April 1919 hardened opinion."
+            },
+            {
+              "type": "p",
+              "text": "On 18 June 1919 a petition titled 'Demands of the Annamite People' reached the conference, signed Nguyen Ai Quoc, a name later used by Ho Chi Minh, and probably drafted with fellow Vietnamese in Paris. Its eight demands included amnesty for political prisoners, equal legal rights with the French, freedoms of the press and association, and elected Vietnamese representation in the French parliament. It sought rights within French rule and did not ask for independence. An aide to the American delegate Edward House acknowledged receipt. The conference took no action on the demands."
+            },
+            {
+              "type": "h",
+              "text": "A clause that failed"
+            },
+            {
+              "type": "p",
+              "text": "Japan, one of the victorious powers, proposed adding the principle of equality of nations and just treatment of their nationals to the League of Nations Covenant. On 11 April 1919, eleven members of the commission drafting the Covenant voted for it. Wilson, chairing, ruled that so important a matter required unanimity, under pressure from Australia's prime minister Billy Hughes and the British Empire delegation. The League's mandate system then placed former German colonies and Ottoman territories under the tutelage of the victors. Manela argues that this disappointment pushed many anticolonial movements toward more radical paths, some of them toward the Soviet Union."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Self-determination",
+                  "The principle that a people should choose its own political status and government."
+                ],
+                [
+                  "Mandate system",
+                  "The League of Nations arrangement placing former enemy territories under supervised administration by victorious powers."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Wilson first used 'self-determination' in February 1918, and he meant mainly European peoples and gradual consent-based government.",
+            "Manela showed that anticolonial nationalists in Egypt, India, China and Korea read Wilson's words as a universal promise in 1919.",
+            "The rejection of Japan's racial equality clause and the mandate system turned that hope into disillusionment."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What is the historical point of noting that the Fourteen Points never use 'self-determination'?",
+              "options": [
+                "Readers helped shape the slogan’s force",
+                "Wilson opposed the idea",
+                "The term was invented in 1945",
+                "The Fourteen Points were never delivered"
+              ],
+              "answer": 0,
+              "explain": "Wilson took up a Bolshevik slogan later and used it loosely. Its global meaning was shaped by audiences who heard a universal promise."
+            },
+            {
+              "type": "mcq",
+              "q": "What did the 'Demands of the Annamite People' actually ask for?",
+              "options": [
+                "Immediate independence for Vietnam",
+                "Union with China",
+                "Rights within the French empire",
+                "A League of Nations mandate"
+              ],
+              "answer": 2,
+              "explain": "The petition sought amnesty, legal equality, civil freedoms and elected representation. Its moderation makes its rejection more telling."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did the racial equality proposal fail although a majority supported it?",
+              "options": [
+                "Japan withdrew it",
+                "It lost a plenary vote",
+                "The League had not yet been founded",
+                "Wilson required unanimity"
+              ],
+              "answer": 3,
+              "explain": "Eleven members supported the proposal. Wilson’s ruling meant that a majority could still lose without a formal vote against the proposal."
+            },
+            {
+              "type": "mcq",
+              "q": "How does Manela connect 1919 to later anticolonial politics?",
+              "options": [
+                "Paris satisfied most nationalists",
+                "Some turned to more radical methods",
+                "Movements abandoned nationalism after 1919",
+                "Wilson's promises were fully implemented in Asia"
+              ],
+              "answer": 1,
+              "explain": "The gap between promise and outcome discredited reliance on Western goodwill. Some leaders, including Ho Chi Minh, turned toward communism."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "An international order drafted by empires",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "In August 1941 Churchill and Roosevelt declared their respect for the right of all peoples to choose their form of government. Within a month Churchill told Parliament that this did not change policy toward India.",
+          "body": [
+            {
+              "type": "p",
+              "text": "The Atlantic Charter of 14 August 1941, issued by Roosevelt and Churchill before the United States entered the war, listed eight common principles. The third declared respect for the right of all peoples to choose the form of government under which they would live, and the wish to see sovereign rights and self-government restored to those forcibly deprived of them. On 9 September Churchill told the House of Commons that the charter chiefly concerned the nations of Europe under Nazi occupation and was a separate question from the progressive evolution of self-governing institutions in British territories such as India and Burma."
+            },
+            {
+              "type": "p",
+              "text": "Colonial readers challenged that limitation. In 1943 the Nigerian journalist Nnamdi Azikiwe and fellow members of a West African press delegation pressed the Colonial Office to apply the Atlantic Charter to British West Africa. Their memorandum demanded self-government. The question was who would get to decide when West Africans could exercise that right. In India the Quit India campaign of 1942 had already demanded an end to British rule."
+            },
+            {
+              "type": "h",
+              "text": "San Francisco, 1945"
+            },
+            {
+              "type": "p",
+              "text": "The United Nations Charter, signed at San Francisco in June 1945, wrote self-determination into international law for the first time, but cautiously. Article 1 lists among the UN's purposes friendly relations based on respect for the principle of equal rights and self-determination of peoples. Chapter XI, on non-self-governing territories, committed colonial powers to treat the well-being of the inhabitants as a sacred trust, to develop self-government and to send the Secretary-General information. Chapter XII set up a trusteeship system for former mandates and enemy colonies. Article 2(7) barred the UN from intervening in matters essentially within a state's domestic jurisdiction, which colonial powers read as covering their empires."
+            },
+            {
+              "type": "h",
+              "text": "Mazower's paradox"
+            },
+            {
+              "type": "p",
+              "text": "In *No Enchanted Palace* (2009) Mark Mazower opened with a puzzle. Jan Smuts, prime minister of South Africa and a champion of white supremacy, drafted the text that became the Charter's preamble, with its affirmation of fundamental human rights. Mazower argued that Smuts and many British planners saw the UN as a continuation of the League, a means of preserving imperial leadership and a civilising mission under a cooperative great-power order. Critics reply that scholars had long traced the UN's lineage to the League, and that Mazower underplays how quickly the organisation escaped its founders."
+            },
+            {
+              "type": "p",
+              "text": "That escape came fast. In 1946 India, still not independent, brought South Africa's discrimination against its Indian population before the first General Assembly, which adopted Resolution 44 (I). The Assembly called for treatment consistent with the two governments’ agreements and the Charter, and requested a report on measures taken. A dispute that South Africa sought to treat as internal had become a subject for international debate. The anticolonial majority that later used the UN against empire grew from the organisation's universal language and its open Assembly, features that its imperial architects had included for their own reasons."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Trusteeship",
+                  "The UN system of supervised administration for former mandates and certain other territories, aimed at self-government or independence."
+                ],
+                [
+                  "Non-self-governing territory",
+                  "Under Chapter XI of the UN Charter, a territory whose people had not yet attained a full measure of self-government."
+                ],
+                [
+                  "Domestic jurisdiction",
+                  "Article 2(7) generally bars UN intervention in matters essentially within domestic jurisdiction, with an exception for enforcement measures under Chapter VII."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Churchill limited the Atlantic Charter's self-determination clause to occupied Europe, but colonial leaders claimed it for themselves.",
+            "The UN Charter named self-determination as a principle and created obligations toward colonies without requiring independence.",
+            "Mazower argued that imperial statesmen like Smuts designed the UN to preserve empire, though the organisation soon became a forum against it."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "How did the West African press delegation use the Atlantic Charter in 1943?",
+              "options": [
+                "It rejected the charter as irrelevant to Africa",
+                "It asked for American rule",
+                "To press for self-government in British West Africa",
+                "It supported Churchill's interpretation"
+              ],
+              "answer": 2,
+              "explain": "Colonial leaders turned the charter's general language against Britain's narrow reading. They demanded its application to their own territories."
+            },
+            {
+              "type": "mcq",
+              "q": "Which Charter provision did colonial powers use to shield their empires from UN scrutiny?",
+              "options": [
+                "Article 2(7)",
+                "Chapter XII on trusteeship",
+                "Article 1 on self-determination",
+                "The preamble"
+              ],
+              "answer": 0,
+              "explain": "Domestic jurisdiction barred UN intervention in internal affairs. Colonial powers argued their colonies fell within it."
+            },
+            {
+              "type": "mcq",
+              "q": "What is the paradox at the centre of Mazower's book?",
+              "options": [
+                "The UN was founded by colonised peoples",
+                "The United States opposed the UN",
+                "A segregationist helped frame universal rights",
+                "The League of Nations survived into the 1950s"
+              ],
+              "answer": 2,
+              "explain": "Smuts both wrote the preamble and defended racial hierarchy. Mazower uses that contradiction to argue the UN began as an imperial project."
+            },
+            {
+              "type": "mcq",
+              "q": "Why is India's 1946 complaint against South Africa significant?",
+              "options": [
+                "The forum heard a challenge to Smuts’s policies",
+                "It led to South Africa's expulsion",
+                "India was already independent",
+                "It concerned trusteeship"
+              ],
+              "answer": 0,
+              "explain": "The General Assembly gave states a place to challenge racial and imperial practices. Its use against Smuts shows the founders' design being turned."
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "Bandung’s difficult compromise",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "In April 1955 delegations from 29 Asian and African countries met in a former Dutch colonial club in Bandung. They agreed on ten principles, and on very little else.",
+          "body": [
+            {
+              "type": "p",
+              "text": "The Asian-African Conference met in Bandung, Indonesia, from 18 to 24 April 1955 at the invitation of the prime ministers of Burma, Ceylon, India, Indonesia and Pakistan. Its sessions took place in a building that had been a club for the Dutch colonial elite, renamed Gedung Merdeka, Freedom Building. Twenty-nine countries attended, among them China, Japan, Egypt, Ethiopia, Turkey, the Philippines and the Gold Coast, which was still under British rule. Israel, the two Koreas, South Africa and Taiwan were not invited. Leaders included Sukarno, Nehru, Zhou Enlai and Gamal Abdel Nasser. The African-American novelist Richard Wright came to report, and his book *The Color Curtain* (1956) helped make the meeting famous."
+            },
+            {
+              "type": "h",
+              "text": "Divisions in the room"
+            },
+            {
+              "type": "p",
+              "text": "Bandung is remembered as a gathering of the colonised in solidarity, but its delegates were sharply divided. Pakistan, Turkey, the Philippines and Thailand belonged to Western alliances. Nehru argued for nonalignment, staying out of both Cold War blocs. China’s Zhou Enlai sought to calm suspicions of communist expansion by stressing peaceful coexistence and agreement on common ground. Ceylon's prime minister, John Kotelawala, provoked a storm by asking whether Soviet domination of Eastern Europe was not also colonialism. The communiqué's eventual condemnation of colonialism in all its manifestations was a compromise that let both sides read it their own way."
+            },
+            {
+              "type": "h",
+              "text": "What the communiqué said"
+            },
+            {
+              "type": "p",
+              "text": "The Final Communiqué, adopted unanimously on 24 April, covered economic and cultural cooperation, human rights and self-determination, and the problems of dependent peoples. It declared that colonialism was an evil to be speedily ended, supported the rights of the peoples of Algeria, Morocco and Tunisia, and specified that the proposed economic cooperation was intended to avoid the formation of a regional bloc. It closed with ten principles. These included respect for human rights and the UN Charter, for sovereignty and territorial integrity, recognition of the equality of all races and nations, non-intervention, the right of collective self-defence and abstention from collective defence arrangements serving the particular interests of any of the big powers. The last pair shows the compromise between aligned and nonaligned states at work. The list drew on the Five Principles of Peaceful Coexistence agreed by China and India in 1954."
+            },
+            {
+              "type": "h",
+              "text": "Spirit and substance"
+            },
+            {
+              "type": "p",
+              "text": "The 'Bandung spirit' became a political memory invoked for decades. The Non-Aligned Movement, founded at Belgrade in 1961 by Tito, Nasser, Nehru, Sukarno and Nkrumah, claimed it. Scholars disagree on its weight. Contributors to Christopher J. Lee's collection *Making a World after Empire* (2010) treat Bandung as a moment when new states imagined a different world order. Others stress that the conference created no institution, papered over Cold War divisions and left national interests intact, as the Sino-Indian war of 1962 soon showed. International lawyers in the 'Third World approaches' tradition see Bandung as the start of a collective challenge to an international law shaped by empire. At Bandung, Asian and African governments set a common agenda across two continents even as they disagreed over who posed the greater threat."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Nonalignment",
+                  "The policy of staying outside both Cold War military blocs while engaging with each."
+                ],
+                [
+                  "Final Communiqué",
+                  "The agreed statement issued at the end of a conference, here including Bandung's ten principles."
+                ],
+                [
+                  "Third World",
+                  "A term coined in 1952 by the French demographer Alfred Sauvy for countries outside the Western and Soviet blocs."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Bandung brought together 29 Asian and African states, many of them divided by Cold War alignments.",
+            "The Final Communiqué's ten principles combined anticolonialism, racial equality and non-intervention with compromises over collective defence.",
+            "Historians debate whether Bandung's significance lay in lasting institutions or in the political imagination it inspired."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did Kotelawala's intervention cause controversy?",
+              "options": [
+                "He proposed a military alliance with China",
+                "He demanded Ceylon leave the conference",
+                "He opposed the ten principles",
+                "He raised Soviet rule in Eastern Europe"
+              ],
+              "answer": 3,
+              "explain": "Extending 'colonialism' to Soviet domination split aligned and nonaligned states. The communiqué's broad wording was the compromise."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the pairing of collective self-defence with abstention from big-power defence arrangements show?",
+              "options": [
+                "Unanimous rejection of alliances",
+                "Compromise across alliance lines",
+                "Soviet drafting of the communiqué",
+                "A plan for an Asian army"
+              ],
+              "answer": 1,
+              "explain": "Aligned members wanted their alliances respected, and nonaligned members wanted blocs constrained. The text accommodated both."
+            },
+            {
+              "type": "mcq",
+              "q": "Which criticism do sceptics of the 'Bandung spirit' make?",
+              "options": [
+                "The conference never took place",
+                "National rivalries persisted",
+                "It excluded all African states",
+                "It endorsed colonial rule"
+              ],
+              "answer": 1,
+              "explain": "Bandung left no organisation and its unity was fragile. The Sino-Indian war of 1962 showed the limits of its solidarity."
+            },
+            {
+              "type": "mcq",
+              "q": "Where did several of Bandung's principles come from?",
+              "options": [
+                "The Atlantic Charter only",
+                "The League of Nations Covenant",
+                "The Warsaw Pact",
+                "The Five Principles and the UN Charter"
+              ],
+              "answer": 3,
+              "explain": "The Five Principles on sovereignty, non-aggression and non-interference fed into the ten. Bandung also tied its list to the UN Charter."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Resolution 1514 and the problem of borders",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "On 14 December 1960 the UN General Assembly declared that subjecting peoples to alien domination denied fundamental human rights. The vote was 89 to none. Deciding who counted as a people, and within what borders, proved harder.",
+          "body": [
+            {
+              "type": "p",
+              "text": "In 1960 seventeen newly independent states, sixteen of them African, joined the United Nations. That December the General Assembly adopted Resolution 1514, the Declaration on the Granting of Independence to Colonial Countries and Peoples, sponsored by 43 Asian and African states. It declared that the subjection of peoples to alien domination denied fundamental human rights, that all peoples have the right to self-determination, and that inadequate political, economic, social or educational preparedness should never serve as a pretext for delaying independence. That last clause rejected the logic of trusteeship, under which colonial powers decided when a people was ready. The vote was 89 in favour, none against, with nine abstentions, including Britain, France, Belgium, Portugal, Spain, South Africa, Australia and the United States."
+            },
+            {
+              "type": "h",
+              "text": "Who is a people?"
+            },
+            {
+              "type": "p",
+              "text": "The declaration did not define 'peoples'. The next day Resolution 1541 set out criteria for which territories were non-self-governing, centring on territories geographically separate from the administering state and ethnically or culturally distinct. This became known as the salt-water or blue-water thesis. Overseas colonies qualified. Minorities and Indigenous peoples inside existing states did not. Belgium had argued in the early 1950s, in what was called the Belgian thesis, that Indigenous peoples within sovereign states in the Americas and elsewhere were in a colonial situation too. The thesis was rejected, partly because it came from a colonial power seeking to spread scrutiny, and partly because many new and old states feared its implications for their own unity. In 1961 the Assembly created a special committee, later the Committee of 24, to monitor implementation."
+            },
+            {
+              "type": "h",
+              "text": "Keeping colonial lines"
+            },
+            {
+              "type": "p",
+              "text": "Paragraph 6 of Resolution 1514 condemned any attempt to disrupt the national unity and territorial integrity of a country. In July 1964, meeting in Cairo, the Organization of African Unity declared that the borders of African states on the day of independence were a tangible reality, and member states pledged to respect them. The principle, called *uti possidetis juris* after a Roman formula and earlier used by the Spanish American republics, turned colonial administrative lines into international frontiers. In the 1986 frontier case between Burkina Faso and Mali, the International Court of Justice described it as a general principle whose purpose was to prevent fratricidal struggles after decolonisation."
+            },
+            {
+              "type": "p",
+              "text": "The consequence was that self-determination usually meant independence for a colonial territory as a whole. Katanga's secession from the Congo (1960 to 1963) and Biafra's from Nigeria (1967 to 1970) failed, and most states refused recognition. Two later African cases involved negotiated referendums. Eritrea, once a separate Italian colony, gained independence from Ethiopia in 1993. South Sudan gained independence from Sudan in 2011. Each vote had its own history and terms. Defenders argue that the principle prevented endless wars over ethnic boundaries. Critics argue that it froze arbitrary colonial lines and denied self-determination to groups such as the Somali of Ethiopia and Kenya."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Salt-water thesis",
+                  "The doctrine limiting colonial self-determination to territories separated from the administering state by sea."
+                ],
+                [
+                  "Uti possidetis juris",
+                  "The principle that new states inherit the administrative boundaries in place at independence."
+                ],
+                [
+                  "Committee of 24",
+                  "The UN special committee created in 1961 to monitor decolonisation under Resolution 1514."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Resolution 1514 declared colonial rule a denial of human rights and rejected unpreparedness as a reason to delay independence.",
+            "Resolution 1541's salt-water criteria confined colonial self-determination to overseas territories.",
+            "The OAU's 1964 Cairo resolution and uti possidetis kept colonial borders, limiting self-determination for groups within new states."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What did the 'preparedness' clause of Resolution 1514 reject?",
+              "options": [
+                "Delay on grounds of unreadiness",
+                "The right to self-determination",
+                "The admission of new states to the UN",
+                "Territorial integrity"
+              ],
+              "answer": 0,
+              "explain": "Trusteeship logic let rulers decide readiness. The declaration denied that unpreparedness justified continued rule."
+            },
+            {
+              "type": "mcq",
+              "q": "Under the salt-water thesis, which group would most likely be denied colonial self-determination?",
+              "options": [
+                "Inhabitants of an overseas colony",
+                "A trust territory",
+                "An Indigenous nation within an independent state",
+                "A League mandate"
+              ],
+              "answer": 2,
+              "explain": "The criteria required geographical separation from the administering state. Indigenous peoples within a state's own territory fell outside them."
+            },
+            {
+              "type": "mcq",
+              "q": "Why did the OAU adopt the principle of respecting borders at independence?",
+              "options": [
+                "To restore precolonial kingdoms",
+                "To transfer territory to former colonial powers",
+                "Because the UN required it",
+                "To avoid disputes over redrawing borders"
+              ],
+              "answer": 3,
+              "explain": "Reopening colonial lines threatened endless disputes. The Cairo resolution accepted inherited borders as the lesser risk."
+            },
+            {
+              "type": "mcq",
+              "q": "What do Eritrea in 1993 and South Sudan in 2011 have in common?",
+              "options": [
+                "Both were overseas colonies",
+                "Referendums preceded independence",
+                "Both were recognised by the OAU in 1964",
+                "Both seceded by force without recognition"
+              ],
+              "answer": 1,
+              "explain": "Both countries held votes on independence under negotiated arrangements. Eritrea also had a distinct colonial boundary, which complicates any simple comparison with Biafra."
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "What if independence had meant federation?",
+          "kind": "deep",
+          "minutes": 19,
+          "hook": "Léopold Sédar Senghor spent the decade after 1945 trying to turn the French empire into a federation of equal citizens. He became president of Senegal, a nation-state he had not set out to create.",
+          "body": [
+            {
+              "type": "p",
+              "text": "We tend to read decolonisation backward from its result, a world of roughly two hundred sovereign states. Two influential books argue that this outcome was far from inevitable, and that the alternatives anticolonial leaders pursued tell us what they thought self-determination meant. Frederick Cooper's *Citizenship between Empire and Nation* (2014) follows French West Africa. Adom Getachew's *Worldmaking after Empire* (2019) follows a set of thinkers and statesmen from Africa and the Caribbean. Both have been sharply criticised."
+            },
+            {
+              "type": "h",
+              "text": "Citizenship of empire"
+            },
+            {
+              "type": "p",
+              "text": "In 1946 the French Fourth Republic replaced the old empire with the French Union. The Lamine Guèye law of that year, named after the Senegalese deputy who sponsored it, extended citizenship to all inhabitants of the overseas territories. African deputies, among them Senghor of Senegal and Félix Houphouët-Boigny of Côte d'Ivoire, sat in the National Assembly in Paris. Cooper shows that many of them used this citizenship to claim equal wages, family allowances and social rights from the French state, and that trade unions in Dakar won significant concessions through it. Senghor's goal was a federation in which African territories, grouped together, would share sovereignty with metropolitan France as equals."
+            },
+            {
+              "type": "p",
+              "text": "France resisted the costs. The loi-cadre of 1956 devolved power to individual territories, which Senghor denounced as balkanisation because it broke up the federal unit of French West Africa. In the 1958 referendum on de Gaulle's French Community, Guinea under Sékou Touré voted no by about 95 per cent and became independent at once, losing French aid. Senghor tried to keep the larger unit through the Mali Federation of Senegal and Soudan, which became independent in June 1960 and broke apart that August amid rivalry between Senghor and Mamadou Dia on one side and Modibo Keita on the other."
+            },
+            {
+              "type": "h",
+              "text": "Worldmaking"
+            },
+            {
+              "type": "p",
+              "text": "Getachew argues that leaders such as Kwame Nkrumah, Julius Nyerere, Eric Williams and Michael Manley understood colonialism as one symptom of a wider problem, the unequal integration of their peoples into an international order that allowed domination even after formal independence. Self-determination for them was a project of remaking that order. She traces three phases. The first established self-determination as a right in UN law, culminating in Resolution 1514. The second pursued regional federations, among them the Ghana-Guinea-Mali union and the West Indies Federation of 1958, meant to give small states economic weight. The third was the New International Economic Order."
+            },
+            {
+              "type": "p",
+              "text": "East Africa offers a telling case. In 1960 Julius Nyerere said that Tanganyika would be willing to delay its own independence if that allowed Kenya, Uganda and Tanganyika to become free together as a federation. The offer came to nothing. Tanganyika became independent alone in 1961, and the three states shared only common services, which themselves broke down in 1977. Even leaders who preferred federation found that each territory's politicians, civil servants and voters had acquired interests in their own state."
+            },
+            {
+              "type": "p",
+              "text": "The federations failed. Jamaica voted to leave the West Indies Federation in a referendum on 19 September 1961, by about 54 per cent to 46, and the federation dissolved in 1962. The vote posed a question that mattered well beyond the Caribbean. If Jamaica’s electorate wanted to take decisions back from a federal capital, which unit could claim to speak for the people exercising self-determination? Federation required agreement on the electorate as well as on the powers it could delegate."
+            },
+            {
+              "type": "p",
+              "text": "The continental argument was sharper still. In 1961 African states split into a Casablanca group, including Ghana, Guinea, Mali and Morocco, which favoured rapid political unity and support for liberation movements, and a larger Monrovia group that preferred cooperation among sovereign states and non-interference. Nkrumah published *Africa Must Unite* in 1963 and pressed for a union government at the founding summit of the Organization of African Unity in Addis Ababa that May. The OAU's charter instead committed members to sovereign equality, non-interference in internal affairs and respect for territorial integrity. Federation lost partly because the leaders who would have had to surrender power were the same people who had just acquired it."
+            },
+            {
+              "type": "h",
+              "text": "The New International Economic Order"
+            },
+            {
+              "type": "p",
+              "text": "The economic argument had intellectual roots. The Argentine economist Raúl Prebisch, first secretary-general of the UN Conference on Trade and Development founded in 1964, argued with Hans Singer that the prices of primary commodities tended to fall over time relative to manufactured goods. Countries exporting raw materials would then have to sell ever more to buy the same imports. If that was true, political independence without changes to the terms of trade would leave former colonies structurally poorer."
+            },
+            {
+              "type": "p",
+              "text": "The final project was economic. Building on the 1962 General Assembly resolution on permanent sovereignty over natural resources and on the Group of 77 formed in 1964, the Assembly adopted in May 1974 a Declaration and Programme of Action on the Establishment of a New International Economic Order. A Charter of Economic Rights and Duties of States, first proposed by Mexico's president Luis Echeverría, followed on 12 December 1974, adopted by a large majority. Belgium, Denmark, West Germany, Luxembourg, Britain and the United States voted against. The 1974 texts asserted each state’s right to nationalise foreign property and regulate multinational corporations, and called for stable commodity prices, transfer of technology and reform of international finance. The oil producers' price rises of 1973 made the demand seem enforceable. Getachew describes the vision as an international welfare world, redistribution between states modelled on the national welfare state."
+            },
+            {
+              "type": "p",
+              "text": "The NIEO stalled within a decade. Western governments rejected binding commitments, commodity prices fell, and the debt crisis of the early 1980s left many postcolonial states dependent on loans conditioned by the International Monetary Fund and World Bank. The decisive economic rules of the late twentieth century favoured open capital and trade on terms set largely elsewhere. Some of the NIEO's principles survived in weaker form. Permanent sovereignty over natural resources remains part of international law, UNCTAD still argues for developing countries' trade interests, and later campaigns for debt relief and for climate finance have revived the claim that formal sovereignty means little without a fairer distribution of economic power."
+            },
+            {
+              "type": "h",
+              "text": "The critics"
+            },
+            {
+              "type": "p",
+              "text": "Samuel Moyn, reviewing Cooper in *Dissent*, accepted the research but questioned the moral. Federal citizenship, he argued, was never likely to be granted by a France unwilling to pay for equal rights, and treating it as a lost opportunity risks romanticising empire. Other reviewers note that Getachew's protagonists were a select group of anglophone statesmen whose worldmaking did not always match their domestic records, as one-party rule in several of their states showed. Supporters respond that historians need not judge an alternative achievable to show that people pursued it seriously, and that recovering the alternatives explains why postcolonial states fought so hard over economic sovereignty and why their leaders described independence as a beginning."
+            },
+            {
+              "type": "h",
+              "text": "Judging the counterfactual"
+            },
+            {
+              "type": "p",
+              "text": "Was the nation-state inevitable? Votes offer some evidence. Guinea's overwhelming no in 1958 and Jamaica's majority for leaving the federation in 1961 show ordinary voters choosing separate sovereignty when offered it. Yet the options on the ballot were set by metropolitan governments and local elites, and what voters wanted, whether wages, dignity or control of resources, could be pursued in several institutional forms. The safest conclusion is that the nation-state became the dominant outcome through specific choices under real constraints. That conclusion makes the debates of 1946 to 1974 part of the history of the present international order, which is still argued over in the same terms of sovereignty, borders and economic fairness."
+            },
+            {
+              "type": "h",
+              "text": "What a ballot leaves undecided"
+            },
+            {
+              "type": "p",
+              "text": "Imagine a territory voting on whether to leave a federation. A teacher who wants a locally elected government to run schools might still prefer a common currency and a shared university. A shopkeeper who favours free movement across the islands might also oppose a central tax. If both mark the same box, the return gives them a single voice on the question printed on the ballot. Their reasons remain separate."
+            },
+            {
+              "type": "p",
+              "text": "One way to recover the history behind such a result is to set campaign material beside the proposed constitutional text. Underline each promise that requires somebody else to pay. Then find the clause giving a legislature power to raise that money, decide where to spend it or block a transfer. A campaign could promise equal social rights with considerable sincerity while leaving the purse in the hands of a body whose voters opposed the cost. That gap offers a way to judge how feasible an alternative was even when its authors never secured a vote on their preferred version."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Federation",
+                  "A union in which sovereignty is shared between a central authority and constituent states."
+                ],
+                [
+                  "Loi-cadre",
+                  "France's 1956 framework law that devolved power to individual African territories."
+                ],
+                [
+                  "New International Economic Order (NIEO)",
+                  "The 1974 UN programme demanding fairer terms of trade, control over resources and reform of global finance for postcolonial states."
+                ],
+                [
+                  "Permanent sovereignty over natural resources",
+                  "The principle, affirmed by the UN in 1962, that states control the resources within their territory."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Cooper shows that leaders like Senghor sought equal citizenship within a federal France before settling for national independence.",
+            "Getachew reads anticolonial self-determination as worldmaking, pursued through UN law, regional federations and the NIEO.",
+            "Federations and the NIEO failed amid reluctance to share sovereignty, Western opposition and the 1980s debt crisis.",
+            "Critics warn against romanticising lost alternatives, while defenders argue they explain postcolonial demands for economic sovereignty."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why did Senghor oppose the loi-cadre of 1956?",
+              "options": [
+                "It abolished African representation in Paris",
+                "It granted immediate independence",
+                "It shifted power to individual territories",
+                "It imposed forced labour"
+              ],
+              "answer": 2,
+              "explain": "Senghor wanted a federal African bloc sharing sovereignty with France. Territorial devolution fragmented that unit, which he called balkanisation."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the Lamine Guèye law illustrate in Cooper's argument?",
+              "options": [
+                "Citizenship as a route to claims for equality",
+                "France's refusal to grant any rights",
+                "The end of the French Union",
+                "Senghor's support for Algerian independence"
+              ],
+              "answer": 0,
+              "explain": "Extending citizenship gave Africans a legal basis for claims to wages and benefits. Cooper treats these claims as a serious political path."
+            },
+            {
+              "type": "mcq",
+              "q": "How does Getachew interpret anticolonial self-determination?",
+              "options": [
+                "As a demand only for flags and seats at the UN",
+                "As a rejection of international law",
+                "A plan to reshape the world economy",
+                "As a return to precolonial states"
+              ],
+              "answer": 2,
+              "explain": "She argues leaders saw domination as built into global hierarchy. Independence was a step toward changing that hierarchy."
+            },
+            {
+              "type": "mcq",
+              "q": "What weakened the NIEO most directly in the early 1980s?",
+              "options": [
+                "Debt crises and weaker commodity prices",
+                "The founding of the OAU",
+                "The success of the West Indies Federation",
+                "Unanimous Western support"
+              ],
+              "answer": 0,
+              "explain": "The NIEO depended on bargaining power from commodities. Debt and falling prices reversed that leverage."
+            },
+            {
+              "type": "mcq",
+              "q": "What is Moyn's main criticism of Cooper's moral?",
+              "options": [
+                "Cooper's archival research is flawed",
+                "Senghor opposed federation",
+                "Cooper ignores the Mali Federation",
+                "France was unlikely to fund full equality"
+              ],
+              "answer": 3,
+              "explain": "Moyn accepts the evidence and questions the lesson. He doubts the federal alternative was achievable."
+            },
+            {
+              "type": "mcq",
+              "q": "Guinea voted no in 1958 and Jamaica voted to leave the federation in 1961. What is the most careful inference?",
+              "options": [
+                "Voters everywhere opposed all federations",
+                "The votes reveal preferences among the choices offered",
+                "Federation would have succeeded with better publicity",
+                "Referendums are irrelevant evidence"
+              ],
+              "answer": 1,
+              "explain": "Votes reveal choices among the options presented. The framing of those options limits how far they prove that the nation-state was inevitable."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

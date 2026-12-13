@@ -1,0 +1,1726 @@
+{
+  "system-architecture-part-2/u1-l1": [
+    {
+      "work": "Leslie Lamport, Time, Clocks, and the Ordering of Events in a Distributed System, Communications of the ACM 21(7), July 1978 (Clock Condition and Anomalous Behavior sections)",
+      "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf"
+    },
+    {
+      "work": "Cloudflare blog, How and why the leap second affected Cloudflare DNS (2017)",
+      "url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/"
+    }
+  ],
+  "system-architecture-part-2/u1-l2": [
+    {
+      "work": "Doug Terry, Replicated Data Consistency Explained Through Baseball, Communications of the ACM 56(12), December 2013",
+      "url": "https://www.microsoft.com/en-us/research/publication/replicated-data-consistency-explained-through-baseball-2/"
+    },
+    {
+      "work": "Doug Terry, Replicated Data Consistency Explained Through Baseball, accepted manuscript, §4 and Table 4 (PDF)",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2013/12/ConsistencyAndBaseballCACMAccepted.pdf"
+    },
+    {
+      "work": "Jepsen, Consistency models, Linearizability",
+      "url": "https://jepsen.io/consistency/models/linearizable"
+    },
+    {
+      "work": "Jepsen, Consistency models, Causal consistency",
+      "url": "https://jepsen.io/consistency/models/causal"
+    },
+    {
+      "work": "Jepsen, Consistency models, Read your writes",
+      "url": "https://jepsen.io/consistency/models/read-your-writes"
+    },
+    {
+      "work": "Corbett et al., Spanner: Google's Globally-Distributed Database, OSDI 2012 (sections 1 and 3, TrueTime, and 4.1.2, commit wait)",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf"
+    }
+  ],
+  "system-architecture-part-2/u1-l3": [
+    {
+      "work": "DeCandia et al., Dynamo: Amazon's Highly Available Key-value Store, SOSP 2007 (sections 4.4 vector clocks, 4.5 quorums, 4.6 hinted handoff, 6.3 divergent versions)",
+      "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    }
+  ],
+  "system-architecture-part-2/u1-l4": [
+    {
+      "work": "Diego Ongaro and John Ousterhout, In Search of an Understandable Consensus Algorithm (Extended Version), 2014 (sections 5.2 leader election, 5.3 log replication, 5.4 safety, 5.6 timing, 8 client interaction)",
+      "url": "https://raft.github.io/raft.pdf"
+    },
+    {
+      "work": "The Raft Consensus Algorithm, project site",
+      "url": "https://raft.github.io/"
+    }
+  ],
+  "system-architecture-part-2/u1-l5": [
+    {
+      "work": "GitHub Blog, October 21 post-incident analysis (Jason Warner, 30 October 2018)",
+      "url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+    },
+    {
+      "work": "Eric Brewer, Spanner, TrueTime and the CAP Theorem, Google, 2017 (sections Availability data and What happens during a Partition)",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/45855.pdf"
+    },
+    {
+      "work": "Ongaro and Ousterhout, In Search of an Understandable Consensus Algorithm (Extended Version), section 5",
+      "url": "https://raft.github.io/raft.pdf"
+    },
+    {
+      "work": "GitHub Engineering, MySQL High Availability at GitHub, 20 June 2018, local acknowledgement and cross-region failure",
+      "url": "https://github.blog/engineering/infrastructure/mysql-high-availability-at-github/"
+    }
+  ],
+  "system-architecture-part-2/u2-l1": [
+    {
+      "work": "Akidau et al., The Dataflow Model, PVLDB 8(12), 2015 (sections 1.2 and 1.3, windowing and time domains, footnote 6 and Figure 2)",
+      "url": "https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf"
+    },
+    {
+      "work": "Apache Beam Programming Guide, Windowing",
+      "url": "https://beam.apache.org/documentation/programming-guide/#windowing"
+    }
+  ],
+  "system-architecture-part-2/u2-l2": [
+    {
+      "work": "Apache Kafka, Introduction, Main Concepts and Terminology",
+      "url": "https://kafka.apache.org/intro"
+    },
+    {
+      "work": "Apache Kafka 4.3 documentation, Design, Consumer Position",
+      "url": "https://kafka.apache.org/43/design/design/"
+    },
+    {
+      "work": "Apache Kafka 4.3 documentation, Basic Kafka Operations, Key Distribution Changes",
+      "url": "https://kafka.apache.org/43/operations/basic-kafka-operations/"
+    },
+    {
+      "work": "Ananthanarayanan et al., Photon: Fault-tolerant and Scalable Joining of Continuous Data Streams, SIGMOD 2013 (section 1.2, delayed primary stream)",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/41318.pdf"
+    }
+  ],
+  "system-architecture-part-2/u2-l3": [
+    {
+      "work": "Akidau et al., MillWheel: Fault-Tolerant Stream Processing at Internet Scale, PVLDB 6(11), 2013 (sections 2 Zeitgeist and 4.5 Low Watermarks)",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/41378.pdf"
+    },
+    {
+      "work": "Akidau et al., The Dataflow Model, PVLDB 8(12), 2015 (sections 2.3 triggers and refinement modes, 3.2 design principles, 3.3.3 billing)",
+      "url": "https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf"
+    }
+  ],
+  "system-architecture-part-2/u2-l4": [
+    {
+      "work": "Apache Kafka 4.3 documentation, Design, Message Delivery Semantics and Using Transactions",
+      "url": "https://kafka.apache.org/43/design/design/"
+    },
+    {
+      "work": "Akidau et al., MillWheel, PVLDB 6(11), 2013 (sections 6.1 exactly-once delivery, 6.1.2 strong productions, 6.2 state management, zombie writers and sequencers)",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/41378.pdf"
+    },
+    {
+      "work": "Carbone et al., Lightweight Asynchronous Snapshots for Distributed Dataflows, arXiv 1506.08603, 2015 (section 4, asynchronous barrier snapshotting)",
+      "url": "https://arxiv.org/abs/1506.08603"
+    }
+  ],
+  "system-architecture-part-2/u2-l5": [
+    {
+      "work": "Ananthanarayanan et al., Photon: Fault-tolerant and Scalable Joining of Continuous Data Streams, SIGMOD 2013 (sections 1.2 requirements, 2 Paxos-based IdRegistry, 3.3 minimizing joiner losses and verification, 4 production, 5 design lessons)",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/41318.pdf"
+    },
+    {
+      "work": "Google Research publication page for Photon",
+      "url": "https://research.google/pubs/photon-fault-tolerant-and-scalable-joining-of-continuous-data-streams/"
+    }
+  ],
+  "system-architecture-part-2/u3-l1": [
+    {
+      "work": "Sigelman et al., Dapper, a Large-Scale Distributed Systems Tracing Infrastructure, Google Technical Report dapper-2010-1, April 2010 (sections 2.1, 4.3 to 4.6)",
+      "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf"
+    },
+    {
+      "work": "OpenTelemetry documentation, Concepts, Sampling",
+      "url": "https://opentelemetry.io/docs/concepts/sampling/"
+    }
+  ],
+  "system-architecture-part-2/u3-l2": [
+    {
+      "work": "Prometheus documentation, Metric and label naming, Labels",
+      "url": "https://prometheus.io/docs/practices/naming/"
+    },
+    {
+      "work": "Prometheus documentation, Instrumentation, Do not overuse labels",
+      "url": "https://prometheus.io/docs/practices/instrumentation/"
+    }
+  ],
+  "system-architecture-part-2/u3-l3": [
+    {
+      "work": "Google SRE Workbook, Chapter 5, Alerting on SLOs (sections Alert on Burn Rate, Multiwindow Multi-Burn-Rate Alerts, Low-Traffic Services)",
+      "url": "https://sre.google/workbook/alerting-on-slos/"
+    },
+    {
+      "work": "Google SRE Workbook, Chapter 2, Implementing SLOs",
+      "url": "https://sre.google/workbook/implementing-slos/"
+    }
+  ],
+  "system-architecture-part-2/u3-l4": [
+    {
+      "work": "Amazon Builders' Library, Static stability using Availability Zones (2019)",
+      "url": "https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones"
+    },
+    {
+      "work": "AWS Well-Architected, Reducing the Scope of Impact with Cell-Based Architecture, What is a cell-based architecture?",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html"
+    }
+  ],
+  "system-architecture-part-2/u3-l5": [
+    {
+      "work": "AWS, Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region, October 2025",
+      "url": "https://aws.amazon.com/message/101925/"
+    },
+    {
+      "work": "Bronson, Aghayev, Charapko and Zhu, Metastable Failures in Distributed Systems, HotOS 2021 (sections 1 and 2.1)",
+      "url": "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf"
+    },
+    {
+      "work": "Google SRE Book, Chapter 21, Handling Overload (Deciding to Retry)",
+      "url": "https://sre.google/sre-book/handling-overload/"
+    }
+  ],
+  "system-architecture-part-2/u4-l1": [
+    {
+      "work": "Norm Hardy, The Confused Deputy (or why capabilities might have been invented), ACM SIGOPS Operating Systems Review 22(4), October 1988",
+      "url": "https://people.cs.vt.edu/~kafura/cs6204/Readings/ConfusedDeputy.pdf"
+    },
+    {
+      "work": "RFC 8693, OAuth 2.0 Token Exchange, January 2020 (section 1.1 Delegation vs. Impersonation Semantics, section 4.1 act claim)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8693.html"
+    }
+  ],
+  "system-architecture-part-2/u4-l2": [
+    {
+      "work": "OpenID Connect Core 1.0 (sections 1, 2 ID Token, 3.1.3.7 ID Token Validation, 5.7 Claim Stability and Uniqueness)",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+    },
+    {
+      "work": "Rory Ward and Betsy Beyer, BeyondCorp: A New Approach to Enterprise Security, ;login: 39(6), December 2014",
+      "url": "https://www.usenix.org/system/files/login/articles/login_dec14_02_ward.pdf"
+    }
+  ],
+  "system-architecture-part-2/u4-l3": [
+    {
+      "work": "GitHub Docs, OpenID Connect (Actions security concepts)",
+      "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+    },
+    {
+      "work": "SPIFFE documentation, SPIFFE Concepts (SPIFFE ID, SVID, Workload API, Trust Bundle)",
+      "url": "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/"
+    }
+  ],
+  "system-architecture-part-2/u4-l4": [
+    {
+      "work": "RFC 7009, OAuth 2.0 Token Revocation, August 2013 (section 3, implementation note on self-contained tokens)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7009.html"
+    },
+    {
+      "work": "RFC 7662, OAuth 2.0 Token Introspection, October 2015 (sections 2 and 4)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7662.html"
+    },
+    {
+      "work": "Open Policy Agent documentation, Philosophy",
+      "url": "https://www.openpolicyagent.org/docs/latest/philosophy/"
+    }
+  ],
+  "system-architecture-part-2/u4-l5": [
+    {
+      "work": "Pang et al., Zanzibar: Google's Consistent, Global Authorization System, USENIX ATC 2019 (sections 2.1 relation tuples, 2.2 consistency model and zookies, 2.3.1 userset rewrites, 3.2.1 evaluation timestamp, 3.2.4 Leopard, 3.2.5 hot spots, 3.2.7 tail latency mitigation, 4 experience, 4.5 lessons learned)",
+      "url": "https://www.usenix.org/system/files/atc19-pang.pdf"
+    },
+    {
+      "work": "USENIX ATC 2019 presentation page for Zanzibar",
+      "url": "https://www.usenix.org/conference/atc19/presentation/pang"
+    },
+    {
+      "work": "Lamport, Time, Clocks, and the Ordering of Events in a Distributed System, 1978 (Anomalous Behavior)",
+      "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf"
+    }
+  ],
+  "markets-mental-models/u1-l1": [
+    {
+      "work": "SEC, Beginners’ Guide to Financial Statements, sections on the income statement, cash flow statement (operating, investing, financing) and depreciation",
+      "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    },
+    {
+      "work": "Irving Fisher, The Theory of Interest (1930), Part I, Chapter I, Income and Capital",
+      "url": "https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=5"
+    },
+    {
+      "work": "IFRS Foundation, IAS 7 Statement of Cash Flows, direct and indirect methods",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows.html/"
+    }
+  ],
+  "markets-mental-models/u1-l2": [
+    {
+      "work": "Irving Fisher, The Theory of Interest (1930), Part I, Chapter I, §7 Capital Value",
+      "url": "https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=5"
+    },
+    {
+      "work": "Irving Fisher, The Theory of Interest (1930), Part II, Chapter IV, Time Preference (Human Impatience), §1",
+      "url": "https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=8"
+    },
+    {
+      "work": "Aswath Damodaran, Closure in Valuation: Estimating Terminal Value (book chapter), section on nominal and real stable growth",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/termvalue.pdf"
+    }
+  ],
+  "markets-mental-models/u1-l3": [
+    {
+      "work": "Aswath Damodaran, Investment Valuation, Chapter 17, Fundamental Principles of Relative Valuation, section on consistency of multiples",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch17.pdf"
+    },
+    {
+      "work": "Aswath Damodaran, Investment Valuation, Chapter 18, Earnings Multiples, section on enterprise value to EBITDA",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch18.pdf"
+    }
+  ],
+  "markets-mental-models/u1-l4": [
+    {
+      "work": "Frank H. Knight, Risk, Uncertainty and Profit (1921), Part III, Chapter VII, The Meaning of Risk and Uncertainty",
+      "url": "https://www.econlib.org/library/Knight/knRUP.html?chapter_num=9"
+    },
+    {
+      "work": "Amos Tversky and Daniel Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science 185 (1974), section on anchoring and the calibration of subjective probability distributions",
+      "url": "https://web.stanford.edu/~jlmcc/Presentations/tversky_kahneman_1974.pdf"
+    },
+    {
+      "work": "Aswath Damodaran, Closure in Valuation: Estimating Terminal Value, section Stable Growth Model",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/termvalue.pdf"
+    },
+    {
+      "work": "Hyman P. Minsky, The Financial Instability Hypothesis, Levy Economics Institute Working Paper No. 74 (1992), discussion of hedge, speculative and Ponzi finance",
+      "url": "https://www.levyinstitute.org/pubs/wp74.pdf"
+    }
+  ],
+  "markets-mental-models/u1-l5": [
+    {
+      "work": "Aswath Damodaran, Closure in Valuation: Estimating Terminal Value, sections Closure in Valuation, Multiple Approach, Stable Growth Model and the reinvestment-rate derivation",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/termvalue.pdf"
+    },
+    {
+      "work": "Irving Fisher, The Theory of Interest (1930), Part I, Chapter I, §7 Capital Value",
+      "url": "https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=5"
+    },
+    {
+      "work": "SEC, Beginners’ Guide to Financial Statements, cash flow statement sections",
+      "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements"
+    }
+  ],
+  "markets-mental-models/u2-l1": [
+    {
+      "work": "SEC Investor.gov, How Stock Markets Work, Executing an Order (order routing, internalization, best execution)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order"
+    },
+    {
+      "work": "SEC Investor.gov, How Stock Markets Work, Market Participants (broker-dealers, clearing agencies)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/market-participants"
+    },
+    {
+      "work": "SEC Staff Report on Equity and Options Market Structure Conditions in Early 2021, Section 2.5 Clearance and Settlement",
+      "url": "https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf"
+    },
+    {
+      "work": "SEC Investor.gov, New “T+1” Settlement Cycle, What Investors Need To Know, Investor Bulletin (27 March 2024)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin"
+    }
+  ],
+  "markets-mental-models/u2-l2": [
+    {
+      "work": "Committee on the Global Financial System, CGFS Papers No 52, Market-making and proprietary trading (BIS, 2014), Section 2 on immediacy services and Section 3 on liquidity trends",
+      "url": "https://www.bis.org/publications/cgfs-paper-52-market-making-and-proprietary-trading-industry-trends-drivers-and-policy-implications.pdf"
+    },
+    {
+      "work": "SEC Investor.gov, Updated Investor Bulletin: Exchange-Traded Funds (ETFs), section on bid-ask spread",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24"
+    },
+    {
+      "work": "SEC Investor.gov, How Stock Markets Work, Executing an Order",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/executing-order"
+    }
+  ],
+  "markets-mental-models/u2-l3": [
+    {
+      "work": "William F. Sharpe, The Arithmetic of Active Management, Financial Analysts Journal 47(1), 1991",
+      "url": "https://web.stanford.edu/~wfsharpe/art/active/active.htm"
+    },
+    {
+      "work": "SEC Investor.gov, Investor Bulletin: Index Funds, sections on how index funds invest and index weighting",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-26"
+    }
+  ],
+  "markets-mental-models/u2-l4": [
+    {
+      "work": "SEC Investor.gov, Updated Investor Bulletin: Exchange-Traded Funds (ETFs), sections on how ETFs work, creation units, premiums and discounts, tax efficiency",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24"
+    },
+    {
+      "work": "SEC Investor.gov, Mutual Funds and ETFs, A Guide for Investors (2019)",
+      "url": "https://www.investor.gov/sites/investorgov/files/2019-02/mutual-funds-ETFs.pdf"
+    },
+    {
+      "work": "Sirio Aramonte and Fernando Avalos, The recent distress in corporate bond markets, cues from ETFs, BIS Bulletin No 6 (14 April 2020)",
+      "url": "https://www.bis.org/publications/bulletin-6-recent-distress-corporate-bond-markets-cues-etfs.pdf"
+    }
+  ],
+  "markets-mental-models/u2-l5": [
+    {
+      "work": "SEC Staff Report on Equity and Options Market Structure Conditions in Early 2021 (October 2021), Section 2.5 Clearance and Settlement, Section 3.5 Clearing Agency Margin and Capital Issues, Section 3.6 Broker-Dealer Reactions and Trading Restrictions, and the concluding considerations on settlement",
+      "url": "https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf"
+    },
+    {
+      "work": "Sirio Aramonte and Fernando Avalos, The recent distress in corporate bond markets, cues from ETFs, BIS Bulletin No 6 (14 April 2020)",
+      "url": "https://www.bis.org/publications/bulletin-6-recent-distress-corporate-bond-markets-cues-etfs.pdf"
+    },
+    {
+      "work": "Committee on the Global Financial System, CGFS Papers No 52, Market-making and proprietary trading (2014), discussion of liquidity under stress",
+      "url": "https://www.bis.org/publications/cgfs-paper-52-market-making-and-proprietary-trading-industry-trends-drivers-and-policy-implications.pdf"
+    },
+    {
+      "work": "SEC Investor.gov, New “T+1” Settlement Cycle, Investor Bulletin (27 March 2024)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin"
+    }
+  ],
+  "markets-mental-models/u3-l1": [
+    {
+      "work": "J. L. Kelly Jr., A New Interpretation of Information Rate, Bell System Technical Journal (1956), definition of the exponential rate of growth G",
+      "url": "https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf"
+    },
+    {
+      "work": "Hendrik Bessembinder, Do stocks outperform Treasury bills?, Journal of Financial Economics 129 (2018), abstract and introduction",
+      "url": "https://jmc877.github.io/Corporate-Finance/Bessembinder%20JoFE%20Intro.pdf"
+    },
+    {
+      "work": "Hendrik Bessembinder, Do Stocks Outperform Treasury Bills? Original study and subsequent samples, Arizona State University",
+      "url": "https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills"
+    },
+    {
+      "work": "J. L. Kelly, A New Interpretation of Information Rate (Bell System Technical Journal, 1956), archived issue",
+      "url": "https://archive.org/details/bstj35-4-917"
+    }
+  ],
+  "markets-mental-models/u3-l2": [
+    {
+      "work": "Amos Tversky and Daniel Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science 185 (1974), sections Insensitivity to prior probability of outcomes, Misconceptions of regression and The illusion of validity",
+      "url": "https://web.stanford.edu/~jlmcc/Presentations/tversky_kahneman_1974.pdf"
+    },
+    {
+      "work": "Hendrik Bessembinder, Do stocks outperform Treasury bills?, Journal of Financial Economics 129 (2018), abstract",
+      "url": "https://jmc877.github.io/Corporate-Finance/Bessembinder%20JoFE%20Intro.pdf"
+    },
+    {
+      "work": "William F. Sharpe, The Arithmetic of Active Management (1991), section on why evidence can seem to contradict the arithmetic",
+      "url": "https://web.stanford.edu/~wfsharpe/art/active/active.htm"
+    },
+    {
+      "work": "Hendrik Bessembinder, Do Stocks Outperform Treasury Bills? Original study and subsequent samples, Arizona State University",
+      "url": "https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills"
+    }
+  ],
+  "markets-mental-models/u3-l3": [
+    {
+      "work": "Harry Markowitz, Portfolio Selection, Journal of Finance 7(1), 1952, pages 77 to 79 on rejecting expected-return maximisation and on intercorrelation",
+      "url": "https://traders.studentorg.berkeley.edu/papers/Markowitz.pdf"
+    },
+    {
+      "work": "Hendrik Bessembinder, Do stocks outperform Treasury bills?, Journal of Financial Economics 129 (2018), abstract",
+      "url": "https://jmc877.github.io/Corporate-Finance/Bessembinder%20JoFE%20Intro.pdf"
+    },
+    {
+      "work": "Hendrik Bessembinder, Do Stocks Outperform Treasury Bills? Original study and subsequent samples, Arizona State University",
+      "url": "https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills"
+    }
+  ],
+  "markets-mental-models/u3-l4": [
+    {
+      "work": "J. L. Kelly Jr., A New Interpretation of Information Rate, Bell System Technical Journal (1956)",
+      "url": "https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf"
+    },
+    {
+      "work": "Edward O. Thorp, The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market, in Handbook of Asset and Liability Management Vol. 1 (2006), Chapter 9, Section 2 on coin tossing and Section 7.3 The case for fractional Kelly",
+      "url": "https://gwern.net/doc/statistics/decision/2006-thorp.pdf"
+    },
+    {
+      "work": "Leonard C. MacLean, Edward O. Thorp and William T. Ziemba, Good and bad properties of the Kelly criterion (2010), abstract",
+      "url": "https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf"
+    },
+    {
+      "work": "J. L. Kelly, A New Interpretation of Information Rate (Bell System Technical Journal, 1956), archived issue",
+      "url": "https://archive.org/details/bstj35-4-917"
+    }
+  ],
+  "markets-mental-models/u3-l5": [
+    {
+      "work": "Ilia D. Dichev, What Are Stock Investors’ Actual Historical Returns? Evidence from Dollar-Weighted Returns, American Economic Review 97(1), 2007, abstract",
+      "url": "https://www.aeaweb.org/articles?id=10.1257/aer.97.1.386"
+    },
+    {
+      "work": "Simon Hayley, Measuring Investors’ Historical Returns, Hindsight Bias in Dollar-Weighted Returns (2012), abstract and Section I",
+      "url": "https://openaccess.city.ac.uk/id/eprint/6226/1/Measuring%20Investors%20Historical%20Returns%20-%20March%202012.pdf"
+    },
+    {
+      "work": "William P. Bengen, Determining Withdrawal Rates Using Historical Data, Journal of Financial Planning (October 1994), FPA reprint, sections The Averages and the portfolio longevity results",
+      "url": "https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf"
+    },
+    {
+      "work": "Simon Hayley, Hindsight Effects in Dollar-Weighted Returns, Journal of Financial and Quantitative Analysis (2014)",
+      "url": "https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/abs/hindsight-effects-in-dollarweighted-returns/4CD3BA8ED6F2806F262C8CB06EB13066"
+    }
+  ],
+  "markets-mental-models/u4-l1": [
+    {
+      "work": "Federal Reserve Bank of St. Louis, Page One Economics, Adjusting for Inflation (3 January 2023)",
+      "url": "https://www.stlouisfed.org/publications/page-one-economics/2023/01/03/adjusting-for-inflation"
+    },
+    {
+      "work": "US Bureau of Labor Statistics, Handbook of Methods, Consumer Price Index, Concepts",
+      "url": "https://www.bls.gov/opub/hom/cpi/concepts.htm"
+    },
+    {
+      "work": "Irving Fisher, The Theory of Interest (1930), Part I, Chapter II, Money Interest and Real Interest, §1 and §2",
+      "url": "https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=6"
+    },
+    {
+      "work": "Irving Fisher, The Theory of Interest (1930), Preface",
+      "url": "https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=3"
+    }
+  ],
+  "markets-mental-models/u4-l2": [
+    {
+      "work": "SEC Investor.gov, Investor Bulletin: Fixed Income Investments, When Interest Rates Go Up, Prices of Fixed-Rate Bonds Fall, sections on the seesaw and the effect of coupon rates",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-86"
+    },
+    {
+      "work": "FINRA, Brush Up on Bonds: Interest Rate Changes and Duration",
+      "url": "https://www.finra.org/investors/insights/bonds-interest-rate-changes-duration"
+    },
+    {
+      "work": "Irving Fisher, The Theory of Interest (1930), Part I, Chapter I, §7 Capital Value",
+      "url": "https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=5"
+    }
+  ],
+  "markets-mental-models/u4-l3": [
+    {
+      "work": "Federal Reserve Bank of St. Louis, Page One Economics, Should We Fear the Inverted Yield Curve? (29 November 2019)",
+      "url": "https://www.stlouisfed.org/publications/page-one-economics/2019/11/29/should-we-fear-the-inverted-yield-curve"
+    },
+    {
+      "work": "Arturo Estrella and Frederic S. Mishkin, The Yield Curve as a Predictor of U.S. Recessions, Federal Reserve Bank of New York Current Issues in Economics and Finance 2(7), June 1996",
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/current_issues/ci2-7.pdf"
+    },
+    {
+      "work": "Federal Reserve Bank of St. Louis, FRED, T10Y3M, daily ten-year minus three-month Treasury spread, 1 June 2023",
+      "url": "https://fred.stlouisfed.org/data/T10Y3M"
+    }
+  ],
+  "markets-mental-models/u4-l4": [
+    {
+      "work": "FINRA, What to Know Before Saying Hi to High-Yield Bonds",
+      "url": "https://www.finra.org/investors/insights/what-to-know-high-yield-bonds"
+    },
+    {
+      "work": "Giovanni Favara, Simon Gilchrist, Kurt F. Lewis and Egon Zakrajšek, Updating the Recession Risk and the Excess Bond Premium, FEDS Notes (6 October 2016)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html"
+    },
+    {
+      "work": "David López-Salido, Jeremy C. Stein and Egon Zakrajšek, Credit-Market Sentiment and the Business Cycle, Finance and Economics Discussion Series 2015-028, abstract and sentiment proxies section",
+      "url": "https://www.federalreserve.gov/econresdata/feds/2015/files/2015028pap.pdf"
+    },
+    {
+      "work": "Hyman P. Minsky, The Financial Instability Hypothesis, Levy Economics Institute Working Paper No. 74 (1992), hedge, speculative and Ponzi finance and the two theorems",
+      "url": "https://www.levyinstitute.org/pubs/wp74.pdf"
+    },
+    {
+      "work": "S&P Global, About the S&P Global Ratings Scale, lowest investment-grade category (PDF)",
+      "url": "https://www.spglobal.com/content/dam/spglobal/global-assets/en/documents/general/info/easset_upload_file32914_994814_e.pdf"
+    }
+  ],
+  "markets-mental-models/u4-l5": [
+    {
+      "work": "Amos Tversky and Daniel Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science 185 (1974), sections on representativeness, the illusion of validity, and anchoring with calibration",
+      "url": "https://web.stanford.edu/~jlmcc/Presentations/tversky_kahneman_1974.pdf"
+    },
+    {
+      "work": "Daniel Kahneman and Amos Tversky, Prospect Theory: An Analysis of Decision under Risk, Econometrica 47(2), 1979, sections The Certainty Effect and The Reflection Effect",
+      "url": "https://kahneman.scholar.princeton.edu/sites/g/files/toruqf3831/files/kahneman/files/prospect_theory.pdf"
+    },
+    {
+      "work": "Brad M. Barber and Terrance Odean, Trading Is Hazardous to Your Wealth, The Common Stock Investment Performance of Individual Investors, Journal of Finance (2000), abstract",
+      "url": "https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/individual_investor_performance_final.pdf"
+    },
+    {
+      "work": "David López-Salido, Jeremy C. Stein and Egon Zakrajšek, Credit-Market Sentiment and the Business Cycle, FEDS 2015-028, abstract",
+      "url": "https://www.federalreserve.gov/econresdata/feds/2015/files/2015028pap.pdf"
+    },
+    {
+      "work": "Giovanni Favara, Simon Gilchrist, Kurt F. Lewis and Egon Zakrajšek, Updating the Recession Risk and the Excess Bond Premium, FEDS Notes (6 October 2016)",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html"
+    },
+    {
+      "work": "Hyman P. Minsky, The Financial Instability Hypothesis, Levy Economics Institute Working Paper No. 74 (1992)",
+      "url": "https://www.levyinstitute.org/pubs/wp74.pdf"
+    },
+    {
+      "work": "Committee on the Global Financial System, CGFS Papers No 52, Market-making and proprietary trading (2014), discussion of liquidity under stress",
+      "url": "https://www.bis.org/publications/cgfs-paper-52-market-making-and-proprietary-trading-industry-trends-drivers-and-policy-implications.pdf"
+    },
+    {
+      "work": "Daniel Kahneman and Amos Tversky, Prospect Theory, Econometrica (1979), pp. 265–269 and 279, MIT copy (PDF)",
+      "url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_Tversky_1979_Prospect_theory.pdf"
+    }
+  ],
+  "history-and-big-ideas-part-2/u1-l1": [
+    {
+      "work": "Michael Flecker, 'A Ninth-Century Arab Shipwreck in Indonesia', in Shipwrecked: Tang Treasures and Monsoon Winds (Smithsonian, 2010), chapter PDF",
+      "url": "https://asia.si.edu/wp-content/uploads/2023/06/shipwrecked-07-flecker.pdf"
+    },
+    {
+      "work": "Tom Vosmer, chapter on the sewn-plank hull and the Jewel of Muscat reconstruction, Shipwrecked (Smithsonian), PDF",
+      "url": "https://archive.asia.si.edu/Shipwrecked/downloads/08Vosmer.pdf"
+    },
+    {
+      "work": "Washington Post, 'Sackler Gallery cancels controversial exhibit of Tang dynasty treasures from shipwreck', 15 December 2011",
+      "url": "https://www.washingtonpost.com/lifestyle/style/sackler-gallery-cancels-controversial-exhibit-of-tang-dynasty-treasures-from-shipwreck/2011/12/15/gIQAnlyjwO_story.html"
+    },
+    {
+      "work": "Indonesia at Melbourne (University of Melbourne), 'Wrecked? Belitung, Indonesia and the politics of maritime heritage'",
+      "url": "https://indonesiaatmelbourne.unimelb.edu.au/wrecked-belitung-indonesia-and-the-politics-of-maritime-heritage/"
+    },
+    {
+      "work": "Michael Flecker, A Ninth-Century Arab or Indian Shipwreck in Indonesia, the dated bowl and radiocarbon samples (ISEAS)",
+      "url": "https://www.iseas.edu.sg/wp-content/uploads/2016/05/01_flecker_002to039.pdf"
+    },
+    {
+      "work": "Stephen G. Haw, The genus Afzelia and the Belitung ship, Journal of the Royal Asiatic Society (2019)",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/genus-afzelia-and-the-belitung-ship/AEF2EA06E333ED19CACCC7A01B866F7E"
+    },
+    {
+      "work": "National Heritage Board, Singapore, Sunken Treasure, a ninth-century shipwreck and the dating of the cargo",
+      "url": "https://www.roots.gov.sg/stories-landing/stories/sunken-treasure-a-ninth-century-shipwreck/story"
+    },
+    {
+      "work": "National Heritage Board, Singapore, Bowl with dated inscription, collection record",
+      "url": "https://www.roots.gov.sg/collection-landing/listing/1308235"
+    }
+  ],
+  "history-and-big-ideas-part-2/u1-l2": [
+    {
+      "work": "Brielle, Fleisher, Wynne-Jones et al., 'Entwined African and Asian genetic roots of medieval peoples of the Swahili coast', Nature 615 (2023), 866–873",
+      "url": "https://www.nature.com/articles/s41586-023-05754-w"
+    },
+    {
+      "work": "Rice University news release on the 2023 Swahili ancient DNA study",
+      "url": "https://news.rice.edu/news/2023/ancient-dna-reveals-entwined-african-and-asian-ancestry-along-swahili-coast-eastern"
+    },
+    {
+      "work": "Derek Nurse and Thomas Spear, The Swahili: Reconstructing the History and Language of an African Society, 800–1500 (1985), Google Books",
+      "url": "https://books.google.com/books/about/The_Swahili.html?id=7uJmgsq37dMC"
+    },
+    {
+      "work": "Thomas Spear, 'Early Swahili History Reconsidered', International Journal of African Historical Studies (PDF)",
+      "url": "https://alteritas.net/alteritas/wp-content/uploads/2021/10/Early-Swahili-History-Reconsidered.pdf"
+    },
+    {
+      "work": "UNESCO World Heritage Centre, Ruins of Kilwa Kisiwani and Ruins of Songo Mnara",
+      "url": "https://whc.unesco.org/en/list/144"
+    },
+    {
+      "work": "Ibn Battuta on Kilwa, Medieval Slavery in Comparative Perspective",
+      "url": "https://medievalslavery.org/africa/source-kilwa-slavery-on-the-east-african-coast/source-ibn-ba%E1%B9%AD%E1%B9%ADu%E1%B9%ADa-on-slaves-at-kilwa/"
+    }
+  ],
+  "history-and-big-ideas-part-2/u1-l3": [
+    {
+      "work": "Princeton Geniza Project, T-S 10J10.15, letter home from Aden, 1149",
+      "url": "https://geniza.princeton.edu/en/documents/5512/"
+    },
+    {
+      "work": "Princeton Geniza Project, T-S Ar.41.81, prescriptions and a draft court record",
+      "url": "https://geniza.princeton.edu/en/documents/5540/"
+    },
+    {
+      "work": "Princeton Geniza Project, T-S 8J7.23, Ben Yiju account (India Book III, 28a)",
+      "url": "https://geniza.princeton.edu/en/documents/5504/"
+    },
+    {
+      "work": "S. D. Goitein, 'Portrait of a medieval India trader: three letters from the Cairo Geniza', Bulletin of SOAS 50:3 (1987)",
+      "url": "https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/portrait-of-a-medieval-india-trader-three-letters-from-the-cairo-geniza1/219CCB203855FE535A602ADDE0B4F91A"
+    },
+    {
+      "work": "Princeton Geniza Project, deed of manumission, IOM D 55.10 (1132)",
+      "url": "https://geniza.princeton.edu/en/documents/5501/"
+    },
+    {
+      "work": "Princeton Geniza Project, NLI 577.3/6, letter from Aden to Mangalore with greetings for Bama (1148)",
+      "url": "https://geniza.princeton.edu/en/documents/5499/"
+    }
+  ],
+  "history-and-big-ideas-part-2/u1-l4": [
+    {
+      "work": "UNESCO Memory of the World, Trilingual Inscription (Tribhasha Sellipiya)",
+      "url": "https://www.unesco.org/en/memory-world/trilingual-inscription-tribhashasellipiya"
+    },
+    {
+      "work": "Sally K. Church, 'The Giraffe of Bengal: A Medieval Encounter in Ming China', Medieval History Journal 7 (2004), PDF",
+      "url": "https://arinbasu.github.io/articles/giraffe_bengal.pdf"
+    },
+    {
+      "work": "Robert Finlay, 'How Not to (Re)Write World History: Gavin Menzies and the Chinese Discovery of America', Journal of World History",
+      "url": "https://historycooperative.org/journal/how-not-to-rewrite-world-history-gavin-menzies-and-the-chinese-discovery-of-america/"
+    },
+    {
+      "work": "Philadelphia Museum of Art, Tribute Giraffe with Attendant (1977-42-1)",
+      "url": "https://philamuseum.org/collection/object/181783"
+    },
+    {
+      "work": "Geoff Wade, The Zheng He Voyages: A Reassessment, Asia Research Institute working paper 31 (2004)",
+      "url": "https://ari.nus.edu.sg/publications/wps-31-the-zheng-he-voyages-a-reassessment/"
+    }
+  ],
+  "history-and-big-ideas-part-2/u1-l5": [
+    {
+      "work": "K. N. Chaudhuri, Trade and Civilisation in the Indian Ocean (Cambridge, 1985), chapter 1",
+      "url": "https://www.cambridge.org/core/books/abs/trade-and-civilisation-in-the-indian-ocean/trade-and-civilisation-in-the-indian-ocean-social-cultural-economic-and-temporal-dimensions/9A15D10940D38A59C372B32C9B78FE21"
+    },
+    {
+      "work": "Banglapedia, Cartaz System",
+      "url": "https://en.banglapedia.org/index.php/Cartaz_System"
+    },
+    {
+      "work": "A Journal of the First Voyage of Vasco da Gama, 1497-1499, trans. and ed. E. G. Ravenstein (Hakluyt Society, 1898), Project Gutenberg 46440",
+      "url": "https://www.gutenberg.org/files/46440/46440-h/46440-h.htm"
+    },
+    {
+      "work": "Peter Wibaux, 'The India Road: Portugal in the last quarter of the fifteenth century', British Historical Society of Portugal (PDF)",
+      "url": "https://www.bhsportugal.org/uploads/fotos_artigos/files/P_TheIndiaRoad.pdf"
+    },
+    {
+      "work": "Paul Lunde, 'The Navigator Ahmad Ibn Majid', Saudi Aramco World 56:4 (July/August 2005)",
+      "url": "https://archive.aramcoworld.com/issue/200504/the.navigator.ahmad.ibn.majid.htm"
+    },
+    {
+      "work": "Frederic C. Lane, 'The Mediterranean Spice Trade: Further Evidence of its Revival in the Sixteenth Century', American Historical Review 45:3 (April 1940), 581–590",
+      "url": "https://academic.oup.com/ahr/article-abstract/45/3/581/107025"
+    },
+    {
+      "work": "Gale encyclopedias, Afonso de Albuquerque",
+      "url": "https://www.encyclopedia.com/people/history/south-asian-history-biographies/afonso-de-albuquerque"
+    },
+    {
+      "work": "Richard M. Eaton, 'Malik Ambar (1548–1626): the rise and fall of military slavery', ch. 5 of A Social History of the Deccan, 1300–1761 (Cambridge, 2005)",
+      "url": "https://www.cambridge.org/core/books/abs/social-history-of-the-deccan-13001761/malik-ambar-15481626-the-rise-and-fall-of-military-slavery/4513E28350A64CDE4F1A1DE54059896F"
+    },
+    {
+      "work": "Tayeb El-Hibri, review of Alexandre Popovic, The Revolt of African Slaves in Iraq in the 3rd/9th Century, IJMES 32:3 (2000), 413–414",
+      "url": "https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/abs/alexandre-popovic-the-revolt-of-african-slaves-in-iraq-in-the-3rd9th-century-trans-leon-king-princeton-nj-markus-wiener-publishers-1999-pp-180-1895-paper/EF5E7D0B8E474C6FD130DF34E432C7A9"
+    },
+    {
+      "work": "Barry K. Gills, Janet Abu-Lughod and the World System, Journal of World-Systems Research 20 (2), 174–184 (2014)",
+      "url": "https://jwsr.pitt.edu/ojs/jwsr/article/view/547"
+    },
+    {
+      "work": "National Library of Portugal, David de Melo Lopes, on Ferrand, the Arabic account and Portuguese chroniclers",
+      "url": "https://dichp.bnportugal.gov.pt/imagens/david_lopes_eng.pdf"
+    },
+    {
+      "work": "Omar H. Ali, Malik Ambar, Columbia University South Asia Institute",
+      "url": "https://sai.columbia.edu/sites/sai.columbia.edu/files/content/Ali%20-%20Malik%20Ambar.pdf"
+    },
+    {
+      "work": "Oxford Research Encyclopedia of African History, Zanj Revolt in the Abbasid Caliphate (Iraq)",
+      "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553388422"
+    },
+    {
+      "work": "Ashmolean Museum, Newberry collection of printed textiles and embroideries",
+      "url": "https://jameelcentre.ashmolean.org/collection/7/10236/10316"
+    }
+  ],
+  "history-and-big-ideas-part-2/u2-l1": [
+    {
+      "work": "Encyclopaedia Iranica, 'Paper ii. Paper and Papermaking'",
+      "url": "https://www.iranicaonline.org/articles/paper-and-papermaking/"
+    },
+    {
+      "work": "Jonathan M. Bloom, 'Revolution by the Ream: A History of Paper', Saudi Aramco World 50:3 (May/June 1999)",
+      "url": "https://archive.aramcoworld.com/issue/199903/revolution.by.the.ream-a.history.of.paper.htm"
+    },
+    {
+      "work": "Johan Solberg, The Papermaking Tradition of Central Asia (MA thesis, University of Iowa, 2020)",
+      "url": "https://iro.uiowa.edu/view/pdfCoverPage?instCode=01IOWA_INST&filePid=13731052380002771&download=true"
+    }
+  ],
+  "history-and-big-ideas-part-2/u2-l2": [
+    {
+      "work": "Dimitri Gutas, Greek Thought, Arabic Culture (Routledge, 1998), extended excerpts on the Bayt al-Hikma",
+      "url": "https://www.historyofinformation.com/detail.php?id=1583"
+    },
+    {
+      "work": "Jeffrey Oaks, 'Was al-Khwarizmi an Applied Algebraist?', University of Indianapolis, discussion of Gutas",
+      "url": "https://uindy.edu/cas/mathematics/oaks/articles/mhmc"
+    },
+    {
+      "work": "Uwe Vagelpohl, The Prior Analytics in the Syriac and Arabic traditions, especially note 66",
+      "url": "https://wrap.warwick.ac.uk/id/eprint/38544/1/Vivarium-28-1_Vagelpohl.pdf"
+    }
+  ],
+  "history-and-big-ideas-part-2/u2-l3": [
+    {
+      "work": "British Library International Dunhuang Programme, 'The Diamond Sutra' (Or.8210/P.2)",
+      "url": "https://idp.bl.uk/blog/the-diamond-sutra/"
+    },
+    {
+      "work": "Adrian Johns, How to Acknowledge a Revolution, American Historical Review 107 (2002), pp. 106–125",
+      "url": "https://doi.org/10.1086/ahr/107.1.106"
+    },
+    {
+      "work": "Kevin L. Schwartz, 'Did Ottoman Sultans Ban Print?', Book History 20 (2017), PDF",
+      "url": "https://religionculturesociety.com/wp-content/uploads/2019/05/s1__schwartz_did-ottoman-sultans-ban-print.pdf"
+    },
+    {
+      "work": "Ahmet T. Kuru, 'The Ottoman Printing Press Debate', The Montreal Review",
+      "url": "https://www.themontrealreview.com/Articles/the_ottoman_printing_press_debate.php"
+    }
+  ],
+  "history-and-big-ideas-part-2/u2-l4": [
+    {
+      "work": "Digital Bodleian / Biblissima, Oxford Bodleian Library MS. Pococke 375 (al-Idrisi, Nuzhat al-mushtaq)",
+      "url": "https://iiif.biblissima.fr/collections/manifest/2e0cde48e59005a74afe9f9d651071e04469465b"
+    },
+    {
+      "work": "Factum Foundation, Re-creating the Lost Silver Map of al-Idrisi (2019), PDF",
+      "url": "https://factumfoundation.org/wp-content/uploads/publication_al_idrisi_factum_foundation_daniel_crouch_2019_web.pdf"
+    },
+    {
+      "work": "CiNii Books record, 島原本混一疆理歴代国都地図 (Kyoto University 21st-century COE digitization; Fujii Jōji, Sugiyama Masaaki, Kinda Akihiro)",
+      "url": "https://ci.nii.ac.jp/ncid/BC03684115?l=en"
+    },
+    {
+      "work": "S. Maqbul Ahmad, Cartography of al-Sharīf al-Idrīsī, The History of Cartography, vol. 2, book 1, ch. 7",
+      "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter7.pdf"
+    },
+    {
+      "work": "Gari Ledyard, Cartography in Korea, The History of Cartography, vol. 2, book 2, ch. 10",
+      "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B2/HOC_VOLUME2_Book2_chapter10.pdf"
+    },
+    {
+      "work": "Kenneth R. Robinson, Chosŏn Korea in the Ryūkoku Kangnido (2007)",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/03085690701300964"
+    },
+    {
+      "work": "Bibliothèque nationale de France, Livre de Roger, manuscript Arabe 2221 and the regional maps (French)",
+      "url": "https://classes.bnf.fr/pdf/Idrisi2.pdf"
+    }
+  ],
+  "history-and-big-ideas-part-2/u2-l5": [
+    {
+      "work": "British Library International Dunhuang Programme, 'Shaping the Stein collection's Dunhuang corpus (1): Wang Yuanlu, the first curator'",
+      "url": "https://idp.bl.uk/blog/shaping-the-stein-collections-dunhuang-corpus-1-wang-yuanlu-the-first-curator/"
+    },
+    {
+      "work": "International Dunhuang Programme, 'Cave 17: the Library Cave, Discovering Cave 17'",
+      "url": "https://idp.bl.uk/discover/learning/dunhuang/dunhuang-articles/cave-17-the-library-cave/discovering-cave-17/"
+    },
+    {
+      "work": "'Reconstructing a Medieval Library? The Contents of the Manuscript Bundles in the Dunhuang Library Cave', Silk Roads Archaeology and Heritage",
+      "url": "https://silkroadsarchaeoheritage.org/articles/10.5334/srah.8"
+    },
+    {
+      "work": "UNESCO, 'Damage to Timbuktu's cultural heritage worse than first estimated', June 2013",
+      "url": "https://www.unesco.org/en/articles/damage-timbuktus-cultural-heritage-worse-first-estimated-reports-unesco-mission"
+    },
+    {
+      "work": "National Geographic, 'The Brave Sage of Timbuktu: Abdel Kader Haidara'",
+      "url": "https://www.nationalgeographic.com/culture/article/140421-haidara-timbuktu-manuscripts-mali-library-conservation"
+    },
+    {
+      "work": "Mauro Nobili and Mohamed Shahid Mathee, Towards a New Study of the So-Called Tārīkh al-fattāsh, History in Africa (2015)",
+      "url": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/towards-a-new-study-of-the-socalled-tarikh-alfattash/F9AC89F940A7085882CCCA63A63D11A8"
+    },
+    {
+      "work": "HMML Global Operations: Mali",
+      "url": "https://hmml.org/about/global-operations/mali/"
+    },
+    {
+      "work": "14 Fascinating Facts about the Cave Temples of Dunhuang | Getty News",
+      "url": "https://www.getty.edu/news/14-facts-cave-temples-dunhuang/"
+    }
+  ],
+  "history-and-big-ideas-part-2/u3-l1": [
+    {
+      "work": "Rammohun Roy, A Letter on English Education, The English Works of Raja Rammohun Roy, vol. 2, Wikisource",
+      "url": "https://en.wikisource.org/wiki/The_English_Works_of_Raja_Rammohun_Roy/Volume_II/A_Letter_on_English_Education"
+    },
+    {
+      "work": "T. B. Macaulay, Minute on Education, 2 February 1835, in Minutes on Education in India, Wikisource",
+      "url": "https://en.wikisource.org/wiki/Minutes_on_Education_In_India/Minute_by_Mr._Macaulay_(2_February,_1835)"
+    },
+    {
+      "work": "University of Washington teaching text of Macaulay's Minute with numbered paragraphs (PDF)",
+      "url": "https://english.washington.edu/sites/english/files/documents/ewp/teaching_resources/minute_on_indian_education_1835_by_thomas_babington_macaulay.pdf"
+    },
+    {
+      "work": "Rammohun Roy, scan of page 337, Wikisource",
+      "url": "https://en.wikisource.org/wiki/Page:The_English_Works_of_Raja_Rammohun_Roy_Vol_2.djvu/337"
+    }
+  ],
+  "history-and-big-ideas-part-2/u3-l2": [
+    {
+      "work": "National Diet Library, Modern Japan in Archives, '2-5 Ito Hirobumi's Constitutional Study Mission to Europe'",
+      "url": "https://www.ndl.go.jp/modern/e/cha2/description05.html"
+    },
+    {
+      "work": "Library of Congress, Imperial Order dispatching Ito to Europe to study constitutional government (1882)",
+      "url": "https://www.loc.gov/item/2021667431/"
+    },
+    {
+      "work": "Nippon.com, 'Drawing Up the Meiji Constitution: Popular Rights and Political Wrangling'",
+      "url": "https://www.nippon.com/en/japan-topics/b06912/"
+    },
+    {
+      "work": "Cambridge Group for the History of Population, 'A Japanese delegation visits Britain in 1872' (Kume Kunitake), PDF",
+      "url": "https://www.campop.geog.cam.ac.uk/research/projects/transport/travellerstales/kunitake.pdf"
+    },
+    {
+      "work": "National Diet Library, Modern Japan in Archives, Chronological Table",
+      "url": "https://www.ndl.go.jp/modern/e/utility/chronology.html"
+    },
+    {
+      "work": "National Diet Library, Modern Japan in Archives, '1-7 Iwakura Mission'",
+      "url": "https://www.ndl.go.jp/modern/e/cha1/description07.html"
+    },
+    {
+      "work": "National Diet Library, Birth of the Constitution of Japan, 'The Constitution of the Empire of Japan' (Ito Miyoji translation)",
+      "url": "https://www.ndl.go.jp/constitution/e/etc/c02.html"
+    },
+    {
+      "work": "Sir Hugh Cortazzi et al., 'The Revision of Japan's Early Commercial Treaties', STICERD/LSE International Studies paper IS/377 (PDF)",
+      "url": "https://eprints.lse.ac.uk/6899/1/The_Revision_of_Japan's_Early_Commercial_Treaties.pdf"
+    },
+    {
+      "work": "City of Akiruno, Chiba Takusaburō and the Itsukaichi draft constitution (Japanese)",
+      "url": "https://www.city.akiruno.tokyo.jp/kanko/cmsfiles/contents/0000005/5110/23_allpage.pdf.pdf"
+    }
+  ],
+  "history-and-big-ideas-part-2/u3-l3": [
+    {
+      "work": "Lord Durham, Report on the Affairs of British North America (1839), Lower Canada section, Wikisource",
+      "url": "https://en.wikisource.org/wiki/Report_on_the_Affairs_of_British_North_America/Lower_Canada"
+    },
+    {
+      "work": "Government of Canada, Discover Canada, Rebellions of 1837–38 and responsible government",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html"
+    },
+    {
+      "work": "Rebellion Losses Bill (1849) – Dictionary of Canadian Biography",
+      "url": "https://www.biographi.ca/en/topics/topic-match-list.php?id=1461"
+    },
+    {
+      "work": "First Nations in Canada",
+      "url": "https://www.rcaanc-cirnac.gc.ca/eng/1307460755710/1536862806124"
+    },
+    {
+      "work": "The Residential School System - Canada.ca",
+      "url": "https://www.canada.ca/en/parks-canada/news/2020/09/the-residential-school-system.html"
+    },
+    {
+      "work": "Ian McKay, The Liberal Order Framework (2000), McMaster University publication record",
+      "url": "https://experts.mcmaster.ca/scholarly-works/383635"
+    }
+  ],
+  "history-and-big-ideas-part-2/u3-l4": [
+    {
+      "work": "J. A. B. Horton, West African Countries and Peoples (1868), Online Books Page record",
+      "url": "https://onlinebooks.library.upenn.edu/webbin/book/lookupid?key=ha100732043"
+    },
+    {
+      "work": "'An African contribution to the constitutional right to modern schooling 150 years ago', International Review of Education (2020)",
+      "url": "https://link.springer.com/article/10.1007/s11159-020-09862-x"
+    },
+    {
+      "work": "Dennis Laumann, The Fante Confederation Project (1868–1872), Ufahamu 21, pp. 120–136",
+      "url": "https://escholarship.org/content/qt6372j70c/qt6372j70c.pdf"
+    },
+    {
+      "work": "King's College London, 'Africanus Horton'",
+      "url": "https://www.kcl.ac.uk/people/africanus-horton"
+    }
+  ],
+  "history-and-big-ideas-part-2/u3-l5": [
+    {
+      "work": "Nicholas B. Dirks, Castes of Mind, Princeton University Press, chapter 1 (PDF)",
+      "url": "https://assets.press.princeton.edu/chapters/s7191.pdf"
+    },
+    {
+      "work": "Columbia University, 'The Politics of Representation' (on Risley, the census and the Dirks–Bayly debate), PDF",
+      "url": "https://econ.columbia.edu/wp-content/uploads/sites/12/2021/04/Politics-of-Representation.pdf"
+    },
+    {
+      "work": "'Deindustrialisation and the Drain Theory', MPRA working paper 108977 (PDF)",
+      "url": "https://mpra.ub.uni-muenchen.de/108977/1/MPRA_paper_108977.pdf"
+    },
+    {
+      "work": "B. R. Ambedkar, 'Castes in India: Their Mechanism, Genesis and Development', in Dr. Babasaheb Ambedkar: Writings and Speeches, vol. 1 (Government of Maharashtra), PDF hosted by India's Ministry of External Affairs",
+      "url": "https://www.mea.gov.in/images/CPV/Volume1.pdf"
+    },
+    {
+      "work": "Denzil Ibbetson, Panjab Castes (reprint of the caste chapter of the 1881 Punjab census report, 1883), Internet Archive full text",
+      "url": "https://archive.org/stream/panjabcastesbein00ibbeuoft/panjabcastesbein00ibbeuoft_djvu.txt"
+    },
+    {
+      "work": "John C. Nesfield, Brief View of the Caste System of the North-Western Provinces and Oudh (Allahabad, 1885), Internet Archive full text",
+      "url": "https://archive.org/stream/BriefViewOfTheCasteSystemOfTheNorth-westernProvincesAndOudh/Brief_view_of_the_caste_system_of_the_No_djvu.txt"
+    },
+    {
+      "work": "The Criminal Tribes Laws (Repeal) Act, 1952 (Act XXIV of 1952), Wikisource",
+      "url": "https://en.wikisource.org/wiki/Criminal_Tribes_Law_(Repeal)_Act,_1952"
+    },
+    {
+      "work": "Lovenish Saini and Vidhi Madaan Chadda, 'De-notified tribal communities and administrative exclusion in India', Frontiers in Sociology (2026)",
+      "url": "https://www.frontiersin.org/journals/sociology/articles/10.3389/fsoc.2026.1995894/full"
+    },
+    {
+      "work": "Roopinder Singh, 'Bhai Kahn Singh', The Sunday Tribune, Spectrum (21 November 2004)",
+      "url": "https://www.tribuneindia.com/2004/20041121/spectrum/main3.htm"
+    },
+    {
+      "work": "English Heritage, blue plaque 'Dadabhai Naoroji'",
+      "url": "https://www.english-heritage.org.uk/visit/blue-plaques/dadabhai-naoroji/"
+    },
+    {
+      "work": "Prime Minister’s Office of India, Cabinet approves caste enumeration in the upcoming census (30 April 2025)",
+      "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-caste-enumeration-in-the-upcoming-census/"
+    }
+  ],
+  "history-and-big-ideas-part-2/u4-l1": [
+    {
+      "work": "American Presidency Project (UC Santa Barbara), Woodrow Wilson, Address to Congress on International Order, 11 February 1918",
+      "url": "https://www.presidency.ucsb.edu/documents/address-congress-international-order"
+    },
+    {
+      "work": "Japan Institute of International Affairs, Japan Review 3:3–4 (2020), on the 1919 racial equality proposal (PDF)",
+      "url": "https://www.jiia.or.jp/eng/upload/eng/JapanReview_Vol3No3-4.pdf"
+    },
+    {
+      "work": "Marc A. Hertzman, 'The Pacific Route: Brazil, Japan, the Paris Peace Conference, and the Meanings of Racial Equality', Comparative Studies in Society and History (2025), open PDF",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8C84B7C006B700D7CA31DD39119CF6B3/S0010417525000106a.pdf/pacific_route_brazil_japan_the_paris_peace_conference_and_the_meanings_of_racial_equality.pdf"
+    },
+    {
+      "work": "Trygve Throntveit, The Fable of the Fourteen Points, Diplomatic History 35 (3), 2011",
+      "url": "https://academic.oup.com/dh/article-abstract/35/3/445/397582"
+    },
+    {
+      "work": "University of Massachusetts Boston, letter to Robert Lansing and petition of 18 June 1919",
+      "url": "https://vietnamwar.lib.umb.edu/origins/docs/Lansing.html"
+    },
+    {
+      "work": "Kevin Pham, The Cosmopolitan Nation, University of California, Riverside (2020), on the response to the petition",
+      "url": "https://escholarship.org/uc/item/1dd619hj"
+    }
+  ],
+  "history-and-big-ideas-part-2/u4-l2": [
+    {
+      "work": "Avalon Project, Yale Law School, The Atlantic Charter, 14 August 1941",
+      "url": "https://avalon.law.yale.edu/wwii/atlantic.asp"
+    },
+    {
+      "work": "United Nations, Charter, including Articles 1, 2, 73 and 76 (PDF)",
+      "url": "https://treaties-prod.un.org/doc/source/docs/charter-all-lang.pdf"
+    },
+    {
+      "work": "H-Net review of Mark Mazower, No Enchanted Palace (Princeton, 2009)",
+      "url": "https://www.h-net.org/reviews/showrev.php?id=35115"
+    },
+    {
+      "work": "European Journal of International Law review of Mazower, No Enchanted Palace",
+      "url": "https://academic.oup.com/ejil/article/21/3/789/508663"
+    },
+    {
+      "work": "UN General Assembly, Resolution 44 (I), Treatment of Indians in the Union of South Africa, 8 December 1946",
+      "url": "https://digitallibrary.un.org/record/671248?ln=en"
+    },
+    {
+      "work": "UN Repertory of Practice, Article 2(7), 1945–54, with the South African case (PDF)",
+      "url": "https://legal.un.org/repertory/art2/english/rep_orig_vol1_art2_7.pdf"
+    },
+    {
+      "work": "British Documents on the End of Empire, Nigeria, part I, on the 1943 West African press delegation",
+      "url": "https://sas-space.sas.ac.uk/6136/1/vB7_Nigeria_Part_I.pdf"
+    },
+    {
+      "work": "Testing the Atlantic Charter, on anticolonial delegations and self-determination",
+      "url": "https://ibhawoh.humanities.mcmaster.ca/wp-content/uploads/2020/04/Testing-the-Atlantic-Charter-Published.pdf"
+    }
+  ],
+  "history-and-big-ideas-part-2/u4-l3": [
+    {
+      "work": "CVCE, Final Communiqué of the Asian-African Conference of Bandung (24 April 1955)",
+      "url": "https://www.cvce.eu/en/obj/final_communique_of_the_asian_african_conference_of_bandung_24_april_1955-en-676237bd-72f7-471f-949a-88b6ae513585.html"
+    },
+    {
+      "work": "The World and Japan Database (University of Tokyo), Final Communiqué of the Asian-African Conference, 1955",
+      "url": "https://worldjpn.net/documents/texts/docs/19550424.D1E.html"
+    },
+    {
+      "work": "Quinton Brown, 'Bandung, 1955', Atlas of Hidden Histories of Human Rights (IEG Mainz)",
+      "url": "https://hhr-atlas.ieg-mainz.de/articles/quinton-brown-bandung"
+    },
+    {
+      "work": "Luis Eslava, Michael Fakhri et al., 'The Bandung Conference', Oxford Bibliographies in International Law (PDF)",
+      "url": "https://law.uoregon.edu/sites/default/files/fakhri_the_bandung_conference_international_law_oxford_bibliographies.pdf"
+    }
+  ],
+  "history-and-big-ideas-part-2/u4-l4": [
+    {
+      "work": "UN Audiovisual Library of International Law, Declaration on the Granting of Independence to Colonial Countries and Peoples (historical note)",
+      "url": "https://legal.un.org/avl/ha/dicc/dicc.html"
+    },
+    {
+      "work": "UN Digital Library, Resolution 1514 (XV), voting record",
+      "url": "https://digitallibrary.un.org/record/662085?ln=en"
+    },
+    {
+      "work": "African Union Peace and Security, OAU Resolution AHG/Res. 16(I), Border Disputes among African States, Cairo, July 1964 (PDF)",
+      "url": "https://www.peaceau.org/uploads/ahg-res-16-i-en.pdf"
+    },
+    {
+      "work": "Max Planck Institute, World Court Digest, Frontier Dispute (Burkina Faso/Mali), 1986",
+      "url": "https://www.mpil.de/de/pub/publikationen/archiv/world-court-digest.cfm?fuseaction_wcd=aktdat&aktdat=201020400100.cfm"
+    },
+    {
+      "work": "UN General Assembly Resolution 1514, text and voting record, Wikisource",
+      "url": "https://en.wikisource.org/wiki/United_Nations_General_Assembly_Resolution_1514"
+    },
+    {
+      "work": "Foreign Relations of the United States 1958–1960, vol. XIV, doc. 88 (Office of the Historian)",
+      "url": "https://history.state.gov/historicaldocuments/frus1958-60v14/d88"
+    },
+    {
+      "work": "UN observer mission, the Eritrean referendum, 1992–93",
+      "url": "https://dppa.un.org/en/united-nations-observer-mission-to-verify-the-referendum-in-eritrea-unover-1992-1993"
+    },
+    {
+      "work": "UN Mission in the Sudan, Referendum in Southern Sudan",
+      "url": "https://peacekeeping.un.org/sites/default/files/past/unmis/referendum.shtml"
+    }
+  ],
+  "history-and-big-ideas-part-2/u4-l5": [
+    {
+      "work": "H-Diplo Roundtable XXI-13 on Adom Getachew, Worldmaking after Empire (Princeton, 2019)",
+      "url": "https://networks.h-net.org/node/28443/discussions/5305954/h-diplo-roundtable-xxi-13-worldmaking-after-empire-rise-and-fall"
+    },
+    {
+      "work": "Ethics & International Affairs review of Getachew, Worldmaking after Empire",
+      "url": "https://www.ethicsandinternationalaffairs.org/journal/worldmaking-after-empire-the-rise-and-fall-of-self-determination"
+    },
+    {
+      "work": "Frederick Cooper, 'Alternatives to Empire: France and Africa after World War II' (University of Chicago paper, 2005), PDF",
+      "url": "https://icspt.uchicago.edu/papers/2005/cooper05.pdf"
+    },
+    {
+      "work": "Samuel Moyn, 'Fantasies of Federalism', Dissent (2015)",
+      "url": "https://dissentmagazine.org/article/fantasies-of-federalism/"
+    },
+    {
+      "work": "National Library of Jamaica, Jamaica’s Struggle for Independence, 1945–1962, on the 1961 referendum",
+      "url": "https://www.nlj.gov.jm/Ja50/1945-1962%20Jamaica%20Struggle%20for%20Independence.htm"
+    },
+    {
+      "work": "UN Audiovisual Library of International Law, Charter of Economic Rights and Duties of States (1974), historical note with NIEO context and vote",
+      "url": "https://legal.un.org/avl/ha/cerds/cerds.html"
+    },
+    {
+      "work": "Kevin P. Donovan, 'Uhuru Sasa! Federal Futures and Liminal Sovereignty in Decolonizing East Africa', Comparative Studies in Society and History 65:2 (2023)",
+      "url": "https://www.cambridge.org/core/journals/comparative-studies-in-society-and-history/article/uhuru-sasa-federal-futures-and-liminal-sovereignty-in-decolonizing-east-africa/96C5589FDBE5ADD04C30756ECD273137"
+    },
+    {
+      "work": "Poppy Cullen, 'A Federal Army for East Africa', Itinerario 49 (2025)",
+      "url": "https://www.cambridge.org/core/journals/itinerario/article/federal-army-for-east-africa-late-colonial-visions-for-the-future-of-the-kings-african-rifles-and-east-african-federation/FB3D36A16E74B7E8AD1CC2A1D1A7197D"
+    },
+    {
+      "work": "African Union, OAU at 60, 'The Pan-Africanist Movement and the road to liberation'",
+      "url": "https://oau60.au.int/en/pan-africanist-movement-and-road-liberation"
+    },
+    {
+      "work": "CARICOM, The West Indies Federation",
+      "url": "https://caricom.org/the-west-indies-federation/"
+    },
+    {
+      "work": "East African Community, History of the EAC",
+      "url": "https://www.eac.int/eac-history"
+    },
+    {
+      "work": "Ministry of Justice, Jamaica, West Indies Act 1962",
+      "url": "https://laws.moj.gov.jm/legislation/statutes/W/West%20Indies%20Act%2C%201962.pdf"
+    }
+  ],
+  "biology-how-life-works-part-2/u1-l1": [
+    {
+      "work": "Sturtevant (1913) The linear arrangement of six sex-linked factors in Drosophila, as shown by their mode of association. Journal of Experimental Zoology",
+      "url": "https://doi.org/10.1002/jez.1400140104"
+    },
+    {
+      "work": "Creighton and McClintock (1931) A correlation of cytological and genetical crossing-over in Zea mays. PNAS",
+      "url": "https://doi.org/10.1073/pnas.17.8.492"
+    },
+    {
+      "work": "Küpper et al. (2016) A supergene determines highly divergent male reproductive morphs in the ruff. Nature Genetics",
+      "url": "https://doi.org/10.1038/ng.3443"
+    },
+    {
+      "work": "Lamichhaney et al. (2016) Structural genomic changes underlie alternative reproductive strategies in the ruff (Philomachus pugnax). Nature Genetics",
+      "url": "https://doi.org/10.1038/ng.3430"
+    },
+    {
+      "work": "The Roots of Bioinformatics, PLOS Computational Biology (2010), Sturtevant’s recollection of drawing the first map",
+      "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000809"
+    }
+  ],
+  "biology-how-life-works-part-2/u1-l2": [
+    {
+      "work": "Fisher (1918) The correlation between relatives on the supposition of Mendelian inheritance. Transactions of the Royal Society of Edinburgh",
+      "url": "https://doi.org/10.1017/S0080456800012163"
+    },
+    {
+      "work": "Visscher and Goddard (2019) From R.A. Fisher's 1918 paper to GWAS a century later. Genetics",
+      "url": "https://doi.org/10.1534/genetics.118.301594"
+    },
+    {
+      "work": "Moose, Dudley and Rocheford (2004) Maize selection passes the century mark: a unique resource for 21st century genomics. Trends in Plant Science",
+      "url": "https://doi.org/10.1016/j.tplants.2004.05.005"
+    },
+    {
+      "work": "Laurie et al. (2004) The genetic architecture of response to long-term artificial selection for oil concentration in the maize kernel. Genetics",
+      "url": "https://doi.org/10.1534/genetics.104.029686"
+    },
+    {
+      "work": "Iowa State University, Crop Genetics, ch. 8, Nilsson-Ehle’s wheat crosses",
+      "url": "https://iastate.pressbooks.pub/cropgenetics/chapter/inheritance-of-quantitative-traits-2/"
+    }
+  ],
+  "biology-how-life-works-part-2/u1-l3": [
+    {
+      "work": "Boag and Grant (1981) Intense natural selection in a population of Darwin's finches (Geospizinae) in the Galápagos. Science",
+      "url": "https://doi.org/10.1126/science.214.4516.82"
+    },
+    {
+      "work": "Grant and Grant (1995) Predicting microevolutionary responses to directional selection on heritable variation. Evolution",
+      "url": "https://doi.org/10.1111/j.1558-5646.1995.tb02236.x"
+    },
+    {
+      "work": "Grant and Grant (2002) Unpredictable evolution in a 30-year study of Darwin's finches. Science",
+      "url": "https://doi.org/10.1126/science.1070315"
+    },
+    {
+      "work": "Visscher, Hill and Wray (2008) Heritability in the genomics era, concepts and misconceptions. Nature Reviews Genetics",
+      "url": "https://doi.org/10.1038/nrg2322"
+    },
+    {
+      "work": "Lewontin (1974, reprinted 2006) The analysis of variance and the analysis of causes. International Journal of Epidemiology",
+      "url": "https://doi.org/10.1093/ije/dyl062"
+    },
+    {
+      "work": "Núñez-Farfán and Schlichting (2001) Evolution in changing environments, the synthetic work of Clausen, Keck, and Hiesey. Quarterly Review of Biology",
+      "url": "https://doi.org/10.1086/420540"
+    }
+  ],
+  "biology-how-life-works-part-2/u1-l4": [
+    {
+      "work": "Schmutz, Berryere and Goldfinch (2002) TYRP1 and MC1R genotypes and their effects on coat color in dogs. Mammalian Genome",
+      "url": "https://doi.org/10.1007/s00335-001-2147-2"
+    },
+    {
+      "work": "Kacser and Burns (1981) The molecular basis of dominance. Genetics",
+      "url": "https://doi.org/10.1093/genetics/97.3-4.639"
+    },
+    {
+      "work": "Ortlund et al. (2007) Crystal structure of an ancient protein, evolution by conformational epistasis. Science",
+      "url": "https://doi.org/10.1126/science.1142819"
+    },
+    {
+      "work": "Hill, Goddard and Visscher (2008) Data and theory point to mainly additive genetic variance for complex traits. PLoS Genetics",
+      "url": "https://doi.org/10.1371/journal.pgen.1000008"
+    },
+    {
+      "work": "Phillips (2008) Epistasis, the essential role of gene interactions in the structure and evolution of genetic systems. Nature Reviews Genetics",
+      "url": "https://doi.org/10.1038/nrg2452"
+    },
+    {
+      "work": "On the Classification of Epistatic Interactions, historical terminology and masking",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2845349/"
+    }
+  ],
+  "biology-how-life-works-part-2/u1-l5": [
+    {
+      "work": "Soay Sheep Project, University of Edinburgh. History of the project",
+      "url": "https://biology.ed.ac.uk/soaysheep/project/history"
+    },
+    {
+      "work": "Kruuk (2004) Estimating genetic parameters in natural populations using the animal model. Philosophical Transactions of the Royal Society B",
+      "url": "https://doi.org/10.1098/rstb.2003.1437"
+    },
+    {
+      "work": "Ozgul et al. (2009) The dynamics of phenotypic change and the shrinking sheep of St. Kilda. Science",
+      "url": "https://doi.org/10.1126/science.1173668"
+    },
+    {
+      "work": "Gratten et al. (2008) A localized negative genetic correlation constrains microevolution of coat color in wild sheep. Science",
+      "url": "https://doi.org/10.1126/science.1151182"
+    },
+    {
+      "work": "Johnston et al. (2013) Life history trade-offs at a single locus maintain sexually selected genetic variation. Nature",
+      "url": "https://doi.org/10.1038/nature12489"
+    },
+    {
+      "work": "Wilson et al. (2005) Selection and genetic (co)variance in bighorn sheep. Evolution",
+      "url": "https://doi.org/10.1111/j.0014-3820.2005.tb01786.x"
+    },
+    {
+      "work": "Grant and Grant (2002) Unpredictable evolution in a 30-year study of Darwin's finches. Science",
+      "url": "https://doi.org/10.1126/science.1070315"
+    }
+  ],
+  "biology-how-life-works-part-2/u2-l1": [
+    {
+      "work": "Daeschler, Shubin and Jenkins (2006) A Devonian tetrapod-like fish and the evolution of the tetrapod body plan. Nature",
+      "url": "https://doi.org/10.1038/nature04639"
+    },
+    {
+      "work": "Shubin, Daeschler and Jenkins (2006) The pectoral fin of Tiktaalik roseae and the origin of the tetrapod limb. Nature",
+      "url": "https://doi.org/10.1038/nature04637"
+    },
+    {
+      "work": "Niedźwiedzki et al. (2010) Tetrapod trackways from the early Middle Devonian period of Poland. Nature",
+      "url": "https://doi.org/10.1038/nature08623"
+    },
+    {
+      "work": "Shubin, Tabin and Carroll (2009) Deep homology and the origins of evolutionary novelty. Nature",
+      "url": "https://doi.org/10.1038/nature07891"
+    },
+    {
+      "work": "A Phenomenological and Dynamic View of Homology, on Owen’s distinction in 1843",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5569646/"
+    }
+  ],
+  "biology-how-life-works-part-2/u2-l2": [
+    {
+      "work": "Coen and Meyerowitz (1991) The war of the whorls, genetic interactions controlling flower development. Nature",
+      "url": "https://doi.org/10.1038/353031a0"
+    },
+    {
+      "work": "Retrospective (2023) The 1991 review by Coen and Meyerowitz on the war of the whorls and the ABC model of floral organ identity. Quantitative Plant Biology",
+      "url": "https://doi.org/10.1017/qpb.2023.12"
+    },
+    {
+      "work": "Pelaz et al. (2000) B and C floral organ identity functions require SEPALLATA MADS-box genes. Nature",
+      "url": "https://doi.org/10.1038/35012103"
+    },
+    {
+      "work": "Honma and Goto (2001) Complexes of MADS-box proteins are sufficient to convert leaves into floral organs. Nature",
+      "url": "https://doi.org/10.1038/35054083"
+    },
+    {
+      "work": "Kanno et al. (2003) Heterotopic expression of class B floral homeotic genes supports a modified ABC model for tulip (Tulipa gesneriana). Plant Molecular Biology",
+      "url": "https://doi.org/10.1023/a:1025070827979"
+    }
+  ],
+  "biology-how-life-works-part-2/u2-l3": [
+    {
+      "work": "Gomez et al. (2008) Control of segment number in vertebrate embryos. Nature",
+      "url": "https://doi.org/10.1038/nature07020"
+    },
+    {
+      "work": "Cooke and Zeeman (1976) A clock and wavefront model for control of the number of repeated structures during animal morphogenesis. Journal of Theoretical Biology",
+      "url": "https://doi.org/10.1016/S0022-5193(76)80131-2"
+    },
+    {
+      "work": "Johnson and Voss (2013) Salamander paedomorphosis, linking thyroid hormone to life history and life cycle evolution. Current Topics in Developmental Biology",
+      "url": "https://doi.org/10.1016/b978-0-12-385979-2.00008-3"
+    },
+    {
+      "work": "Reiß (2022) Cut and paste, the Mexican axolotl, experimental practices and the long history of regeneration research in amphibians, 1864 to present. Frontiers in Cell and Developmental Biology",
+      "url": "https://doi.org/10.3389/fcell.2022.786533"
+    }
+  ],
+  "biology-how-life-works-part-2/u2-l4": [
+    {
+      "work": "Pfennig (1990) The adaptive significance of an environmentally-cued developmental switch in an anuran tadpole. Oecologia",
+      "url": "https://doi.org/10.1007/bf00317349"
+    },
+    {
+      "work": "Brakefield et al. (1996) Development, plasticity and evolution of butterfly eyespot patterns. Nature",
+      "url": "https://doi.org/10.1038/384236a0"
+    },
+    {
+      "work": "Oostra et al. (2011) Translating environmental gradients into discontinuous reaction norms via hormone signalling in a polyphenic butterfly. Proceedings of the Royal Society B",
+      "url": "https://doi.org/10.1098/rspb.2010.1560"
+    },
+    {
+      "work": "Oostra et al. (2014) Ecdysteroid hormones link the juvenile environment to alternative adult life histories in a seasonal insect. American Naturalist",
+      "url": "https://doi.org/10.1086/677260"
+    },
+    {
+      "work": "Waddington (1953) Genetic assimilation of an acquired character. Evolution",
+      "url": "https://doi.org/10.1111/j.1558-5646.1953.tb00070.x"
+    },
+    {
+      "work": "Levis and Pfennig (2016) Evaluating plasticity-first evolution in nature, key criteria and empirical approaches. Trends in Ecology and Evolution",
+      "url": "https://doi.org/10.1016/j.tree.2016.03.012"
+    }
+  ],
+  "biology-how-life-works-part-2/u2-l5": [
+    {
+      "work": "Losos et al. (1998) Contingency and determinism in replicated adaptive radiations of island lizards. Science",
+      "url": "https://doi.org/10.1126/science.279.5359.2115"
+    },
+    {
+      "work": "Mahler et al. (2013) Exceptional convergence on the macroevolutionary landscape in island lizard radiations. Science",
+      "url": "https://doi.org/10.1126/science.1232392"
+    },
+    {
+      "work": "Losos and Sinervo (1989) The effects of morphology and perch diameter on sprint performance of Anolis lizards. Journal of Experimental Biology",
+      "url": "https://doi.org/10.1242/jeb.145.1.23"
+    },
+    {
+      "work": "Losos, Warheit and Schoener (1997) Adaptive differentiation following experimental island colonization in Anolis lizards. Nature",
+      "url": "https://doi.org/10.1038/387070a0"
+    },
+    {
+      "work": "Losos et al. (2000) Evolutionary implications of phenotypic plasticity in the hindlimb of the lizard Anolis sagrei. Evolution",
+      "url": "https://doi.org/10.1111/j.0014-3820.2000.tb00032.x"
+    },
+    {
+      "work": "Stuart et al. (2014) Rapid evolution of a native species following invasion by a congener. Science",
+      "url": "https://doi.org/10.1126/science.1257008"
+    },
+    {
+      "work": "Donihue et al. (2018) Hurricane-induced selection on the morphology of an island lizard. Nature",
+      "url": "https://doi.org/10.1038/s41586-018-0352-3"
+    },
+    {
+      "work": "Donihue et al. (2020) Hurricane effects on Neotropical lizards span geographic and phylogenetic scales. PNAS",
+      "url": "https://doi.org/10.1073/pnas.2000801117"
+    },
+    {
+      "work": "Ernest Williams, Ecomorphs, Faunas, Island Size, and Diverse End Points (1983), on the term ecomorph",
+      "url": "https://www.anoleannals.org/wp-content/uploads/2011/03/williams-1983-ecomorphs-faunas-island-size-and-diverse-end-points_hi_res.pdf"
+    },
+    {
+      "work": "Blount, Lenski and Losos, Contingency and determinism in evolution, Science (2018), on Gould’s thought experiment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30409860/"
+    }
+  ],
+  "biology-how-life-works-part-2/u3-l1": [
+    {
+      "work": "Elton and Nicholson (1942) The ten-year cycle in numbers of the lynx in Canada. Journal of Animal Ecology",
+      "url": "https://doi.org/10.2307/1358"
+    },
+    {
+      "work": "Gilpin (1973) Do hares eat lynx? American Naturalist",
+      "url": "https://doi.org/10.1086/282870"
+    },
+    {
+      "work": "Krebs et al. (1995) Impact of food and predation on the snowshoe hare cycle. Science",
+      "url": "https://doi.org/10.1126/science.269.5227.1112"
+    },
+    {
+      "work": "Krebs, Boonstra, Boutin and Sinclair (2001) What drives the 10-year cycle of snowshoe hares? BioScience",
+      "url": "https://doi.org/10.1641/0006-3568(2001)051[0025:WDTYCO]2.0.CO;2"
+    },
+    {
+      "work": "Sheriff, Krebs and Boonstra (2009) The sensitive hare, sublethal effects of predator stress on reproduction in snowshoe hares. Journal of Animal Ecology",
+      "url": "https://doi.org/10.1111/j.1365-2656.2009.01552.x"
+    }
+  ],
+  "biology-how-life-works-part-2/u3-l2": [
+    {
+      "work": "Gause (1934) The Struggle for Existence. Williams and Wilkins, Internet Archive full text",
+      "url": "https://archive.org/details/struggleforexist00gauz"
+    },
+    {
+      "work": "Connell (1961) The influence of interspecific competition and other factors on the distribution of the barnacle Chthamalus stellatus. Ecology",
+      "url": "https://doi.org/10.2307/1933500"
+    },
+    {
+      "work": "Hutchinson (1961) The paradox of the plankton. American Naturalist",
+      "url": "https://doi.org/10.1086/282171"
+    },
+    {
+      "work": "Chesson (2000) Mechanisms of maintenance of species diversity. Annual Review of Ecology and Systematics",
+      "url": "https://doi.org/10.1146/annurev.ecolsys.31.1.343"
+    },
+    {
+      "work": "Chesson (2018) Updates on mechanisms of maintenance of species diversity. Journal of Ecology",
+      "url": "https://doi.org/10.1111/1365-2745.13035"
+    },
+    {
+      "work": "G. Evelyn Hutchinson, Concluding Remarks, Cold Spring Harbor Symposia on Quantitative Biology (1957)",
+      "url": "https://people.uncw.edu/borretts/courses/BIO602/Hutchinson%201957%20Concluding%20Remarks.pdf"
+    }
+  ],
+  "biology-how-life-works-part-2/u3-l3": [
+    {
+      "work": "Paine (1966) Food web complexity and species diversity. American Naturalist",
+      "url": "https://doi.org/10.1086/282400"
+    },
+    {
+      "work": "Lafferty and Suchanek (2016) Revisiting Paine's 1966 sea star removal experiment, the most-cited empirical article in the American Naturalist",
+      "url": "https://doi.org/10.1086/688045"
+    },
+    {
+      "work": "Estes and Palmisano (1974) Sea otters, their role in structuring nearshore communities. Science",
+      "url": "https://doi.org/10.1126/science.185.4156.1058"
+    },
+    {
+      "work": "Estes et al. (1998) Killer whale predation on sea otters linking oceanic and nearshore ecosystems. Science",
+      "url": "https://doi.org/10.1126/science.282.5388.473"
+    },
+    {
+      "work": "Ripple and Beschta (2004) Wolves and the ecology of fear, can predation risk structure ecosystems? BioScience",
+      "url": "https://doi.org/10.1641/0006-3568(2004)054[0755:WATEOF]2.0.CO;2"
+    },
+    {
+      "work": "Kauffman, Brodie and Jules (2010) Are wolves saving Yellowstone's aspen? A landscape-level test of a behaviorally mediated trophic cascade. Ecology",
+      "url": "https://doi.org/10.1890/09-1949.1"
+    },
+    {
+      "work": "Brice, Larsen and MacNulty (2022) Sampling bias exaggerates a textbook example of a trophic cascade. Ecology Letters",
+      "url": "https://doi.org/10.1111/ele.13915"
+    },
+    {
+      "work": "National Park Service, History of Wolf Management in Yellowstone",
+      "url": "https://www.nps.gov/yell/learn/historyculture/wolf-management.htm"
+    }
+  ],
+  "biology-how-life-works-part-2/u3-l4": [
+    {
+      "work": "May (1972) Will a large complex system be stable? Nature",
+      "url": "https://doi.org/10.1038/238413a0"
+    },
+    {
+      "work": "Allesina and Tang (2012) Stability criteria for complex ecosystems. Nature",
+      "url": "https://doi.org/10.1038/nature10832"
+    },
+    {
+      "work": "McCann, Hastings and Huxel (1998) Weak trophic interactions and the balance of nature. Nature",
+      "url": "https://doi.org/10.1038/27427"
+    },
+    {
+      "work": "Bascompte et al. (2003) The nested assembly of plant-animal mutualistic networks. PNAS",
+      "url": "https://doi.org/10.1073/pnas.1633576100"
+    },
+    {
+      "work": "Thébault and Fontaine (2010) Stability of ecological communities and the architecture of mutualistic and trophic networks. Science",
+      "url": "https://doi.org/10.1126/science.1188321"
+    }
+  ],
+  "biology-how-life-works-part-2/u3-l5": [
+    {
+      "work": "MacArthur and Wilson (1963) An equilibrium theory of insular zoogeography. Evolution",
+      "url": "https://doi.org/10.1111/j.1558-5646.1963.tb03295.x"
+    },
+    {
+      "work": "Simberloff and Wilson (1969) Experimental zoogeography of islands, the colonization of empty islands. Ecology",
+      "url": "https://doi.org/10.2307/1934856"
+    },
+    {
+      "work": "Simberloff and Wilson (1970) Experimental zoogeography of islands, a two-year record of colonization. Ecology",
+      "url": "https://doi.org/10.2307/1933995"
+    },
+    {
+      "work": "Ojanen et al. (2013) Long-term metapopulation study of the Glanville fritillary butterfly (Melitaea cinxia), survey methods, data management, and long-term population trends. Ecology and Evolution",
+      "url": "https://doi.org/10.1002/ece3.733"
+    },
+    {
+      "work": "Saccheri et al. (1998) Inbreeding and extinction in a butterfly metapopulation. Nature",
+      "url": "https://doi.org/10.1038/33136"
+    },
+    {
+      "work": "Laurance et al. (2011) The fate of Amazonian forest fragments, a 32-year investigation. Biological Conservation",
+      "url": "https://doi.org/10.1016/j.biocon.2010.09.021"
+    },
+    {
+      "work": "Diamond (1975) The island dilemma, lessons of modern biogeographic studies for the design of natural reserves. Biological Conservation",
+      "url": "https://doi.org/10.1016/0006-3207(75)90052-X"
+    },
+    {
+      "work": "Simberloff and Abele (1976) Island biogeography theory and conservation practice. Science",
+      "url": "https://doi.org/10.1126/science.191.4224.285"
+    },
+    {
+      "work": "Haddad et al. (2015) Habitat fragmentation and its lasting impact on Earth's ecosystems. Science Advances",
+      "url": "https://doi.org/10.1126/sciadv.1500052"
+    },
+    {
+      "work": "Fahrig (2017) Ecological responses to habitat fragmentation per se. Annual Review of Ecology, Evolution, and Systematics",
+      "url": "https://doi.org/10.1146/annurev-ecolsys-110316-022612"
+    }
+  ],
+  "biology-how-life-works-part-2/u4-l1": [
+    {
+      "work": "Wiltschko and Wiltschko (1972) Magnetic compass of European robins. Science",
+      "url": "https://doi.org/10.1126/science.176.4030.62"
+    },
+    {
+      "work": "Lohmann et al. (2001) Regional magnetic fields as navigational markers for sea turtles. Science",
+      "url": "https://doi.org/10.1126/science.1064557"
+    },
+    {
+      "work": "Lohmann et al. (2004) Geomagnetic map used in sea-turtle navigation. Nature",
+      "url": "https://doi.org/10.1038/428909a"
+    },
+    {
+      "work": "Brothers and Lohmann (2015) Evidence for geomagnetic imprinting and magnetic navigation in the natal homing of sea turtles. Current Biology",
+      "url": "https://doi.org/10.1016/j.cub.2014.12.035"
+    },
+    {
+      "work": "Ritz, Adem and Schulten (2000) A model for photoreceptor-based magnetoreception in birds. Biophysical Journal",
+      "url": "https://doi.org/10.1016/s0006-3495(00)76629-x"
+    },
+    {
+      "work": "Treiber et al. (2012) Clusters of iron-rich cells in the upper beak of pigeons are macrophages not magnetosensitive neurons. Nature",
+      "url": "https://doi.org/10.1038/nature11046"
+    },
+    {
+      "work": "Engels et al. (2014) Anthropogenic electromagnetic noise disrupts magnetic compass orientation in a migratory bird. Nature",
+      "url": "https://doi.org/10.1038/nature13290"
+    },
+    {
+      "work": "Xu et al. (2021) Magnetic sensitivity of cryptochrome 4 from a migratory songbird. Nature",
+      "url": "https://doi.org/10.1038/s41586-021-03618-9"
+    }
+  ],
+  "biology-how-life-works-part-2/u4-l2": [
+    {
+      "work": "Payne (1971) Acoustic location of prey by barn owls (Tyto alba). Journal of Experimental Biology",
+      "url": "https://doi.org/10.1242/jeb.54.3.535"
+    },
+    {
+      "work": "Jeffress (1948) A place theory of sound localization. Journal of Comparative and Physiological Psychology",
+      "url": "https://doi.org/10.1037/h0061495"
+    },
+    {
+      "work": "Knudsen and Konishi (1978) A neural map of auditory space in the owl. Science",
+      "url": "https://doi.org/10.1126/science.644324"
+    },
+    {
+      "work": "Carr and Konishi (1990) A circuit for detection of interaural time differences in the brain stem of the barn owl. Journal of Neuroscience",
+      "url": "https://doi.org/10.1523/JNEUROSCI.10-10-03227.1990"
+    },
+    {
+      "work": "Brand et al. (2002) Precise inhibition is essential for microsecond interaural time difference coding. Nature",
+      "url": "https://doi.org/10.1038/417543a"
+    },
+    {
+      "work": "Christensen-Dalsgaard and Carr (2008) Evolution of a sensory novelty, tympanic ears and the associated neural processing. Brain Research Bulletin",
+      "url": "https://doi.org/10.1016/j.brainresbull.2007.10.044"
+    },
+    {
+      "work": "How the owl tracks its prey – II, on the Payne and Drury experiment with a mouse and paper",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2948474/"
+    }
+  ],
+  "biology-how-life-works-part-2/u4-l3": [
+    {
+      "work": "Von Frisch (1973) Decoding the language of the bee, Nobel lecture. NobelPrize.org",
+      "url": "https://www.nobelprize.org/prizes/medicine/1973/frisch/lecture/"
+    },
+    {
+      "work": "Peitsch et al. (1992) The spectral input systems of hymenopteran insects and their receptor-based colour vision. Journal of Comparative Physiology A",
+      "url": "https://doi.org/10.1007/bf00190398"
+    },
+    {
+      "work": "Marshall and Oberwinkler (1999) The colourful world of the mantis shrimp. Nature",
+      "url": "https://doi.org/10.1038/44751"
+    },
+    {
+      "work": "Thoen et al. (2014) A different form of color vision in mantis shrimp. Science",
+      "url": "https://doi.org/10.1126/science.1245824"
+    },
+    {
+      "work": "Chiou et al. (2008) Circular polarization vision in a stomatopod crustacean. Current Biology",
+      "url": "https://doi.org/10.1016/j.cub.2008.02.066"
+    },
+    {
+      "work": "Mechanisms, functions and ecology of colour vision in the honeybee, on the grey-card experiment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4035557/"
+    }
+  ],
+  "biology-how-life-works-part-2/u4-l4": [
+    {
+      "work": "O'Keefe and Dostrovsky (1971) The hippocampus as a spatial map, preliminary evidence from unit activity in the freely-moving rat. Brain Research",
+      "url": "https://doi.org/10.1016/0006-8993(71)90358-1"
+    },
+    {
+      "work": "Taube, Muller and Ranck (1990) Head-direction cells recorded from the postsubiculum in freely moving rats. Journal of Neuroscience",
+      "url": "https://doi.org/10.1523/JNEUROSCI.10-02-00420.1990"
+    },
+    {
+      "work": "Hafting et al. (2005) Microstructure of a spatial map in the entorhinal cortex. Nature",
+      "url": "https://doi.org/10.1038/nature03721"
+    },
+    {
+      "work": "Nobel Prize in Physiology or Medicine 2014, press release. NobelPrize.org",
+      "url": "https://www.nobelprize.org/prizes/medicine/2014/press-release/"
+    },
+    {
+      "work": "Tsoar et al. (2011) Large-scale navigational map in a mammal. PNAS",
+      "url": "https://doi.org/10.1073/pnas.1107365108"
+    },
+    {
+      "work": "Yartsev and Ulanovsky (2013) Representation of three-dimensional space in the hippocampus of flying bats. Science",
+      "url": "https://doi.org/10.1126/science.1235338"
+    },
+    {
+      "work": "Sarel et al. (2017) Vectorial representation of spatial goals in the hippocampus of bats. Science",
+      "url": "https://doi.org/10.1126/science.aak9589"
+    },
+    {
+      "work": "Seelig and Jayaraman (2015) Neural dynamics for landmark orientation and angular path integration. Nature",
+      "url": "https://doi.org/10.1038/nature14446"
+    }
+  ],
+  "biology-how-life-works-part-2/u4-l5": [
+    {
+      "work": "Wehner (2003) Desert ant navigation, how miniature brains solve complex tasks. Journal of Comparative Physiology A",
+      "url": "https://doi.org/10.1007/s00359-003-0431-1"
+    },
+    {
+      "work": "Müller and Wehner (1988) Path integration in desert ants, Cataglyphis fortis. PNAS",
+      "url": "https://doi.org/10.1073/pnas.85.14.5287"
+    },
+    {
+      "work": "Wittlinger, Wehner and Wolf (2006) The ant odometer, stepping on stilts and stumps. Science",
+      "url": "https://doi.org/10.1126/science.1126912"
+    },
+    {
+      "work": "Wystrach, Mangan and Webb (2015) Optimal cue integration in ants. Proceedings of the Royal Society B",
+      "url": "https://doi.org/10.1098/rspb.2015.1484"
+    },
+    {
+      "work": "Merlin, Gegear and Reppert (2009) Antennal circadian clocks coordinate sun compass orientation in migratory monarch butterflies. Science",
+      "url": "https://doi.org/10.1126/science.1176221"
+    },
+    {
+      "work": "Keeton (1969) Orientation by pigeons, is the sun necessary? Science",
+      "url": "https://doi.org/10.1126/science.165.3896.922"
+    },
+    {
+      "work": "Keeton (1971) Magnets interfere with pigeon homing. PNAS",
+      "url": "https://doi.org/10.1073/pnas.68.1.102"
+    },
+    {
+      "work": "Knudsen and Knudsen (1989) Vision calibrates sound localization in developing barn owls. Journal of Neuroscience",
+      "url": "https://doi.org/10.1523/jneurosci.09-09-03306.1989"
+    },
+    {
+      "work": "Bernhard Ronacher, Path integration as the basic navigation mechanism of the desert ant Cataglyphis fortis, Myrmecological News (2008)",
+      "url": "https://myrmecologicalnews.org/cms/index.php?filename=volume11%2Fmn11_53-62_printable.pdf&format=raw&option=com_download&view=download"
+    }
+  ]
+}

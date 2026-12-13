@@ -1,0 +1,2672 @@
+{
+  "id": "system-architecture-part-2",
+  "title": "System Architecture — Part 2",
+  "emoji": "🛰️",
+  "color": "oxblood",
+  "tagline": "Decide what a system can promise when its machines disagree.",
+  "description": "A late event can change a total that someone has already used. Follow data through replicas and streams, decide which failures deserve a page, and weigh the cost of making a permission change take effect everywhere.",
+  "level": "Advanced",
+  "units": [
+    {
+      "id": "u1",
+      "title": "Agreement without a shared clock",
+      "summary": "Order events without trusting wall clocks, choose the consistency each reader needs, size quorums and see what consensus does and does not settle.",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "title": "The second that ran backwards",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "At midnight on New Year's Day 2017, one extra second made part of a global DNS service fail.",
+          "body": [
+            {
+              "type": "p",
+              "text": "At midnight UTC on 1 January 2017, the world's official time gained a leap second. Inside Cloudflare's DNS software, a routine measured how quickly upstream resolvers answered by subtracting a start time from the current time. Those resolvers usually reply within milliseconds. When the clock stepped back by a second in the middle of a measurement, the duration came out negative. That negative number flowed into a weighted random choice of resolver, and the random-number function panics when it receives a negative argument. At the peak, about 0.2 percent of DNS queries were affected."
+            },
+            {
+              "type": "p",
+              "text": "Cloudflare's write-up names the faulty assumption plainly. The code believed time never moves backwards. Go, the language it was written in, offered no monotonic time source at that point, so the program read the wall clock for a job the wall clock cannot promise to do. A wall clock tells you roughly what time people agree it is. It can jump, slew or be corrected. Two readings on one machine can therefore come out in the wrong order, and readings from two machines carry the separate errors of two clocks."
+            },
+            {
+              "type": "h",
+              "text": "Order from influence"
+            },
+            {
+              "type": "p",
+              "text": "In 1978 Leslie Lamport proposed defining order by what could have influenced what. Event a **happened before** event b if both occur in one process with a first, if a is the sending of a message and b its receipt, or if a chain of such steps links them. Events with no such chain are **concurrent**. Nothing inside the system can say which came first, and the system can act correctly without knowing."
+            },
+            {
+              "type": "p",
+              "text": "Lamport then gave each process a simple counter. A process advances it between its own events, stamps every message with the current value, and on receipt moves its counter past the stamp it received. These counters satisfy what he called the Clock Condition. If a happened before b, then a carries the smaller number. Breaking ties with any fixed ranking of processes yields one total order that every participant computes identically."
+            },
+            {
+              "type": "callout",
+              "label": "Read the arrow carefully",
+              "text": "The guarantee runs in one direction only. A smaller counter does not prove that an event came first, and it certainly does not prove that it caused the later one. Two concurrent events can carry any numbers at all."
+            },
+            {
+              "type": "h",
+              "text": "The phone call the system never saw"
+            },
+            {
+              "type": "p",
+              "text": "Lamport's own example of the limit is memorable. A person submits request A on one computer, then telephones a friend in another city, who submits request B on another computer. Request B can receive the lower stamp, because the phone call travelled outside the system and left no trace in it. He offered two remedies. The first person can pass along A's stamp so the friend asks for a later one. Alternatively the system can use physical clocks synchronized tightly enough that the anomaly becomes impossible. Spanner uses bounded clocks in the next lesson. In Unit 4, Zanzibar carries a timestamp with a request."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Happened before",
+                  "The ordering in which one event could have influenced another, through a process's own sequence or a chain of messages."
+                ],
+                [
+                  "Concurrent events",
+                  "Two events where neither happened before the other. Their order is undefined inside the system."
+                ],
+                [
+                  "Lamport clock",
+                  "A counter that each process advances and attaches to messages, so that influence always moves to a higher number."
+                ],
+                [
+                  "Monotonic clock",
+                  "A local time source that only moves forward, suitable for measuring durations on one machine."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Measure durations with a monotonic source, because a wall clock can step backwards.",
+            "Lamport clocks guarantee that influence moves to higher numbers, and a higher number proves nothing about influence.",
+            "Causes that travel outside the system, such as a phone call, are invisible to its ordering unless someone carries them in."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A job records its start with the wall clock and later subtracts that from the wall clock again. In the Cloudflare case, what made this unsafe?",
+              "options": [
+                "The subtraction was too slow for millisecond answers",
+                "A backward clock step produced a negative duration",
+                "The resolvers returned timestamps in a different time zone",
+                "Leap seconds make clocks run twice as fast for a minute"
+              ],
+              "answer": 1,
+              "explain": "The resolvers answered within milliseconds. A one-second step backwards in the middle of a measurement produced a negative duration, and a later function rejected negative input."
+            },
+            {
+              "type": "mcq",
+              "q": "Process P sends a message stamped 12 to process Q, whose own counter reads 5. Under Lamport's rule, which stamp can Q give the receipt?",
+              "options": [
+                "6, because Q only advances its own counter",
+                "12, matching the sender exactly",
+                "Any number, since the events are concurrent",
+                "13 or higher, past the stamp it received"
+              ],
+              "answer": 3,
+              "explain": "Receiving a message moves the receiver's counter past the message's stamp. That keeps the send ahead of the receipt in the numbering, which is what the Clock Condition requires."
+            },
+            {
+              "type": "mcq",
+              "q": "Event x carries Lamport stamp 7 and event y carries 9. They are on different machines and no message chain links them. What follows?",
+              "options": [
+                "They are concurrent, and the stamps say nothing about which happened first",
+                "x caused y",
+                "x happened first in real time",
+                "The clocks are faulty, because concurrent events must share a stamp"
+              ],
+              "answer": 0,
+              "explain": "The Clock Condition only promises that influence moves to higher numbers. Without a chain of messages the two events are concurrent, whatever their stamps."
+            },
+            {
+              "type": "mcq",
+              "q": "A clerk submits a booking in one office, then phones a colleague who submits a dependent booking in another. Which design follows Lamport's first remedy?",
+              "options": [
+                "Run both offices on a faster network",
+                "Process requests in the order their emails arrive",
+                "Give the clerk the first booking's stamp and let the colleague require a later one",
+                "Assign stamps alphabetically by office name"
+              ],
+              "answer": 2,
+              "explain": "The phone call is invisible to the system. Carrying the first stamp across brings that external influence inside, so the system can order the second request after it."
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "title": "Six readers of one scoreboard",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "An umpire and a sportswriter both need the final score, but one has an hour to spare.",
+          "body": [
+            {
+              "type": "p",
+              "text": "At the end of the top half of the ninth inning, the umpire checks the score. If the home team leads, the game is over. Announce the wrong score on the radio and a listener may have to wait for a correction. Give it to the umpire and the teams may leave the field with the contest still open. In a 2013 article Doug Terry of Microsoft Research gave six people access to replicas of the same baseball records. Each used them to make a different decision."
+            },
+            {
+              "type": "p",
+              "text": "The umpire needs **strong consistency** to get the latest score. A radio reporter can tolerate an old score if it was real and the broadcast never goes backwards. A **consistent prefix** shows the effects of an unbroken sequence of updates from the start of the game. Add **monotonic reads** and each report sees at least as much of that sequence as the previous one. The sportswriter eats dinner for an hour after the last run is recorded. With a one-hour bound on staleness, even the oldest permissible copy now has the final score."
+            },
+            {
+              "type": "p",
+              "text": "The official scorekeeper alone updates the score. A **read-your-writes** guarantee lets that person see every change they made. A statistician needs a fresh final score to update the season total, but can rely on read-your-writes for the running total if nobody else changes it. A fan who checks that total occasionally can live with **eventual consistency**. Once changes stop, the replicas should converge, with no promised deadline."
+            },
+            {
+              "type": "h",
+              "text": "What each promise costs"
+            },
+            {
+              "type": "p",
+              "text": "Jepsen's reference on consistency models makes the price precise. **Linearizability** means each operation appears to take effect at one instant between its start and its finish, so a later read of an ordinary register must reflect a completed write or a subsequent one. It cannot be totally available. During a network split, serving every read and write on both sides can break that promise. Read-your-writes and causal consistency are sticky available, which means every node can keep working through a partition as long as each client stays with the same server. Weaker guarantees let more of the system keep serving when links fail."
+            },
+            {
+              "type": "callout",
+              "label": "Which reader are you?",
+              "text": "Take a parking lot's spaces-free counter. A driver steering toward the entrance can live with a figure a few seconds old. A barrier selling the final space needs an indivisible check and reservation, since two sellers could both read the same fresh count. Write the reader beside the guarantee before you choose a database setting."
+            },
+            {
+              "type": "h",
+              "text": "Buying real-time order with a wait"
+            },
+            {
+              "type": "p",
+              "text": "Google's Spanner offers external consistency, which its 2012 paper equates with linearizability. If transaction T1 commits before T2 starts, T1 gets the smaller timestamp, even across continents. Its TrueTime interface returns an interval rather than a single instant, with an uncertainty that the paper reports as a sawtooth from about 1 to 7 milliseconds, around 4 most of the time. After choosing a commit timestamp, a coordinator performs a **commit wait**. It holds back the results until TrueTime guarantees that timestamp has passed everywhere. This is Lamport's second remedy, physical clocks with a known error bound, made practical with GPS receivers and atomic clocks in Google's data centres. The wait can overlap other commit work, which can hide some of its cost."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Linearizability",
+                  "Operations appear to occur atomically, each at some instant during its execution, respecting the order of non-overlapping operations."
+                ],
+                [
+                  "Sticky available",
+                  "Able to keep serving through a partition as long as each client stays with the same server."
+                ],
+                [
+                  "Bounded staleness",
+                  "A promise that any value returned was current within a stated time limit."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Choose a consistency guarantee per reader and per decision, since one dataset can serve several.",
+            "Linearizability makes some nodes refuse work during a partition, while read-your-writes and causal consistency can remain available to clients that stay on one server.",
+            "Spanner buys real-time order by exposing clock uncertainty and waiting it out on each commit."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A radio reporter must never announce a score that never happened and must never announce an older score after a newer one. Which pairing fits?",
+              "options": [
+                "Eventual consistency alone",
+                "Read-your-writes alone",
+                "Consistent prefix with monotonic reads",
+                "Bounded staleness of one week"
+              ],
+              "answer": 2,
+              "explain": "Consistent prefix rules out invented combinations of values, and monotonic reads stops a later broadcast from going backwards. Neither requires the latest score."
+            },
+            {
+              "type": "mcq",
+              "q": "Only one clerk ever edits a warehouse's stock note. What is the least that guarantees the clerk sees each of their own edits on the next screen?",
+              "options": [
+                "Read-your-writes",
+                "Linearizability across all warehouses",
+                "Eventual consistency",
+                "Bounded staleness of a day"
+              ],
+              "answer": 0,
+              "explain": "With a single writer, seeing your own writes means seeing every write. Terry makes the same observation about the official scorekeeper."
+            },
+            {
+              "type": "mcq",
+              "q": "A network split leaves a client unable to reach most replicas. The application requires linearizable reads. What should the client expect from the minority side?",
+              "options": [
+                "Fresh data from the nearest replica",
+                "Some requests refused or timing out",
+                "Results labeled with the time they were read",
+                "The newest value from a cache"
+              ],
+              "answer": 1,
+              "explain": "Linearizability cannot be totally available. Nodes that cannot confirm they are current must stop serving rather than risk returning a stale value."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does a Spanner coordinator wait after picking a commit timestamp?",
+              "options": [
+                "To batch several transactions for throughput",
+                "To give replicas time to compress their logs",
+                "To let backups finish before the write is visible",
+                "To wait out the uncertainty in the clock"
+              ],
+              "answer": 3,
+              "explain": "TrueTime reports an interval. Waiting until the chosen timestamp is certainly in the past means any transaction starting afterwards receives a larger one, which preserves real-time order."
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "title": "The cart that remembered a deleted item",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Amazon designed a store that never loses an 'add to cart'. The price was that removed items could come back.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Amazon's 2007 Dynamo paper describes a key-value store built so that customers could add items to a shopping cart even while disks failed, network routes flapped or a data centre went dark. Each key is stored on N machines. A read waits for R of them to reply and a write for W. When R plus W exceeds N, every read group overlaps every write group in at least one machine, so a read is guaranteed to meet the latest successful write. The configuration the paper reports as common is N = 3, R = 2 and W = 2."
+            },
+            {
+              "type": "p",
+              "text": "The overlap argument is simple arithmetic. In a hypothetical cluster with N = 5, a W of 3 and an R of 3 sum to 6, so at least one replica belongs to both. A W of 2 and an R of 2 sum to 4, which leaves room for a read that touches only replicas the write never reached. Dynamo's authors also note that an operation's latency is set by the slowest of the R or W replicas it waits for. Lowering them buys speed by spending overlap."
+            },
+            {
+              "type": "h",
+              "text": "When the quorum gets sloppy"
+            },
+            {
+              "type": "p",
+              "text": "Strict quorums would make Dynamo refuse writes whenever too many of a key's home replicas were unreachable. So it uses a **sloppy quorum**. Reads and writes go to the first N healthy machines on the key's list, which may include stand-ins. A stand-in keeps the replica with a hint naming its intended home and delivers it once that machine recovers, a technique called **hinted handoff**. The paper says that with W set to 1 a write is rejected only if every node in the system is unavailable. The cost is that R plus W greater than N no longer guarantees overlap with the true home replicas, because the write may have landed on stand-ins the read never asks."
+            },
+            {
+              "type": "h",
+              "text": "Keeping both answers"
+            },
+            {
+              "type": "p",
+              "text": "When replicas disagree, Dynamo needs to know whether one version descends from the other or whether they diverged. It attaches a **vector clock**, a list of counters with one entry per coordinating node. If every counter in one version is at least as large as in the other, the newer version replaces the older. Otherwise both are returned and the application reconciles them. The shopping cart merges the versions, so an addition is never lost. The paper states the consequence plainly. Deleted items can resurface. Another service that stores session information simply keeps the version with the largest physical timestamp, last write wins, and accepts losing concurrent updates."
+            },
+            {
+              "type": "callout",
+              "label": "A surprising source of conflict",
+              "text": "Dynamo's operators measured how often the cart saw more than one version over 24 hours and found it rare. They reported that increases came mostly from many concurrent writers, usually automated clients, rather than from failures."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Quorum",
+                  "The number of replicas that must take part for a read (R) or write (W) to count as successful."
+                ],
+                [
+                  "Sloppy quorum",
+                  "A quorum allowed to use healthy stand-in machines when home replicas are unreachable."
+                ],
+                [
+                  "Vector clock",
+                  "A set of per-node counters that shows whether one version descends from another or whether they are concurrent."
+                ],
+                [
+                  "Last write wins",
+                  "A merge rule that keeps the version with the latest timestamp and silently discards the rest."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "R plus W greater than N guarantees overlap only when both operations use the same set of home replicas.",
+            "Sloppy quorums and hinted handoff trade guaranteed overlap for writes that keep succeeding during failures.",
+            "Vector clocks detect concurrent versions, and the application decides what a merge means."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "In a hypothetical store with N = 5, which setting guarantees that every read group overlaps every write group?",
+              "options": [
+                "R = 2, W = 2",
+                "R = 1, W = 4",
+                "R = 2, W = 3",
+                "R = 3, W = 3"
+              ],
+              "answer": 3,
+              "explain": "Overlap needs R plus W greater than N. Only 3 plus 3 exceeds 5. The other pairs sum to exactly 5 or less, which allows disjoint groups."
+            },
+            {
+              "type": "mcq",
+              "q": "Dynamo writes a replica to a stand-in while the home node is down. Why can a later read with R + W > N still miss it?",
+              "options": [
+                "The read set can miss the stand-in",
+                "Stand-ins delete hinted data immediately",
+                "Vector clocks block reads during handoff",
+                "The stand-in stores only the key, never the value"
+              ],
+              "answer": 0,
+              "explain": "The overlap argument assumes one fixed set of N replicas. A sloppy quorum lets the write use stand-ins outside that set until hinted handoff returns the data home."
+            },
+            {
+              "type": "mcq",
+              "q": "Version A's vector clock is [Sx 2, Sy 1] and version B's is [Sx 1, Sy 2]. What should the store do?",
+              "options": [
+                "Keep A, because Sx is the first node",
+                "Keep B, because its total is larger",
+                "Return both, because neither descends from the other",
+                "Delete both and restore from backup"
+              ],
+              "answer": 2,
+              "explain": "Each version has a counter larger than the other's, so the updates were concurrent. Dynamo hands both to the application to reconcile."
+            },
+            {
+              "type": "mcq",
+              "q": "A team's merge keeps every item that appears in any version of a cart. Which outcome should the product owner expect?",
+              "options": [
+                "Concurrent additions are lost",
+                "An item a customer removed can reappear",
+                "The cart is always empty after a conflict",
+                "Customers cannot add items during an outage"
+              ],
+              "answer": 1,
+              "explain": "A union keeps every addition, including items that a concurrent version had removed. The Dynamo paper names this exact consequence."
+            }
+          ]
+        },
+        {
+          "id": "u1-l4",
+          "title": "A vote that survives a silent leader",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Five servers lose touch with their leader. How do they pick another without ever accepting two?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Picture five servers that keep identical copies of a configuration log. One of them, the leader, accepts changes and sends them to the rest. One afternoon the followers stop hearing from it. Perhaps it crashed. Perhaps a cable failed and it is still running, sure that it leads. The group must choose a replacement quickly, and it must never end up with two leaders accepting conflicting changes."
+            },
+            {
+              "type": "p",
+              "text": "Raft, published by Diego Ongaro and John Ousterhout in 2014, solves this with a design chosen to be understandable. Time is divided into numbered **terms**, and each term has at most one leader. A follower that hears nothing for its election timeout becomes a candidate, increments the term and asks the others for votes. Each server votes at most once per term. A candidate needs a **majority**, three of five, so two candidates cannot both win the same term. To make split votes rare, each server picks its timeout at random from a range such as 150 to 300 milliseconds, so one usually wakes first."
+            },
+            {
+              "type": "h",
+              "text": "What counts as committed"
+            },
+            {
+              "type": "p",
+              "text": "A leader appends each change to its log and copies it to followers. An entry is **committed** once the leader that created it has stored it on a majority. Any future leader also needs a majority to be elected, and any two majorities of five share at least one server. A voter refuses a candidate whose log is less up to date than its own, so a winner always holds every committed entry. A cluster of five keeps working through the loss of any two servers and stops making progress if it loses three."
+            },
+            {
+              "type": "h",
+              "text": "The leader who does not know"
+            },
+            {
+              "type": "p",
+              "text": "The cut-off leader is the subtle case. It cannot commit anything, because it cannot reach a majority. It could still answer reads from its own copy, and that answer could be stale if a newer leader has accepted changes on the other side. The Raft paper's remedy is that a leader exchanges heartbeats with a majority before answering a read. It mentions a cheaper lease, where the leader trusts its recent heartbeats for a while, and warns that this relies on bounded clock skew for safety. Terms also expose old leaders. Every message carries the sender's term, and a server that sees a higher term steps down at once."
+            },
+            {
+              "type": "callout",
+              "label": "Timing affects speed, never safety",
+              "text": "Raft's safety does not depend on clocks. Its progress does. The paper asks for broadcast time much shorter than the election timeout, and the timeout much shorter than the average time between failures. Get those wrong and the cluster may keep electing without getting work done, though it still will not commit conflicting entries."
+            },
+            {
+              "type": "p",
+              "text": "One more trap lies at the client. If a leader commits an entry and crashes before replying, the client retries with a new leader and the command could run twice. Raft has clients number each command, and the replicated state machine remembers the latest number per client. That is the idempotency key from Part 1, now inside the consensus layer."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Term",
+                  "A numbered period with at most one leader. Higher terms expose stale leaders."
+                ],
+                [
+                  "Majority",
+                  "More than half the voting servers. Any two majorities of the same group overlap."
+                ],
+                [
+                  "Committed entry",
+                  "A log entry stored on a majority by the leader that created it, and therefore safe from being lost."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Majorities overlap, which is why one term can never elect two leaders.",
+            "An isolated leader can still serve stale reads unless it confirms leadership with a majority first.",
+            "Raft relies on timing to make progress and never to keep entries safe."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A seven-server Raft cluster loses contact with three servers. What happens?",
+              "options": [
+                "It stops, because more than a third failed",
+                "It continues, because four of seven is still a majority",
+                "It splits into two clusters with two leaders",
+                "It continues only if the leader is among the three"
+              ],
+              "answer": 1,
+              "explain": "Seven servers need four for a majority. The remaining four can still elect a leader and commit entries."
+            },
+            {
+              "type": "mcq",
+              "q": "Why do Raft servers choose their election timeouts at random?",
+              "options": [
+                "To stagger elections and limit split votes",
+                "To prevent attackers from predicting elections",
+                "To spread disk writes evenly",
+                "To make terms increase more slowly"
+              ],
+              "answer": 0,
+              "explain": "If all followers timed out together, they would all vote for themselves and nobody would reach a majority. Randomness staggers them."
+            },
+            {
+              "type": "mcq",
+              "q": "An old leader on the minority side of a split receives a read request. What does the Raft paper's safe approach require?",
+              "options": [
+                "Answer from its local copy immediately",
+                "Redirect to the server with the most disk space",
+                "Wait for the next election to finish",
+                "Confirm with a majority through heartbeats before answering"
+              ],
+              "answer": 3,
+              "explain": "Exchanging heartbeats with a majority proves it is still the leader. On the minority side it cannot do that, so it does not return a possibly stale answer."
+            },
+            {
+              "type": "mcq",
+              "q": "A leader commits a client's command and crashes before replying. The client retries with the new leader. What prevents the command from running twice?",
+              "options": [
+                "A longer election timeout",
+                "Making every follower vote twice",
+                "Client serial numbers tracked by the state machine",
+                "Deleting the log after each command"
+              ],
+              "answer": 2,
+              "explain": "The state machine stores the latest serial number per client and its result. A repeated number returns the saved result without executing again."
+            }
+          ]
+        },
+        {
+          "id": "u1-l5",
+          "title": "Forty-three seconds that took a day to undo",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "A brief network cut let a correct consensus system promote the wrong database, and GitHub chose a long outage over losing data.",
+          "body": [
+            {
+              "type": "p",
+              "text": "At 22:52 UTC on 21 October 2018, engineers replacing failing optical equipment cut the link between GitHub's US East Coast network hub and its primary East Coast data centre. Connectivity returned after 43 seconds. The site stayed degraded for 24 hours and 11 minutes. GitHub's post-incident analysis, published nine days later, is an unusually clear account of how a short partition turns into a long recovery, and it pulls together every idea in this unit."
+            },
+            {
+              "type": "h",
+              "text": "What the coordinators decided"
+            },
+            {
+              "type": "p",
+              "text": "GitHub ran MySQL clusters with a single primary that accepted writes and replicas that copied from it. A tool called Orchestrator managed failover, and Orchestrator's own nodes coordinated using Raft. During the cut, the Orchestrator node in the East Coast data centre lost its majority and began stepping down, exactly as the previous lesson describes. Nodes in the West Coast data centre and in an East Coast public-cloud region still formed a majority. They concluded the East Coast primaries were gone and promoted West Coast replicas in their place. When the link came back, the application tier began sending writes across the country to the new primaries."
+            },
+            {
+              "type": "p",
+              "text": "Raft did its job. The coordinators agreed on one decision with a valid majority. The problem lay in what that decision was about. Consensus settled which machine should lead. It did not settle whether the new leader held every write the old one had accepted. Replication to the West Coast was asynchronous, so the East Coast primaries had accepted several seconds of writes that never reached the West. On one of the busiest clusters that came to 954 writes. Meanwhile the West Coast began accepting new writes of its own. Each side now held data the other lacked, which is the two-version state from the Dynamo lesson, at the scale of entire databases."
+            },
+            {
+              "type": "callout",
+              "label": "Pause here",
+              "text": "List the guarantees in play. The coordinators had linearizable agreement about leadership. The data crossed regions asynchronously with no overlap requirement between the write that was accepted and the replica that was promoted. Which one did users depend on?"
+            },
+            {
+              "type": "h",
+              "text": "Choosing integrity over speed"
+            },
+            {
+              "type": "p",
+              "text": "The fast way back was to fail over to the East again. That would have discarded the West's new writes or the East's unreplicated ones. GitHub chose to keep the West Coast primaries and accept that East Coast applications now paid cross-country latency on every write, which left the site unusable for many people. At 23:19 UTC the team paused webhook delivery and GitHub Pages builds, and their stated aim was to prioritize data integrity over site usability and time to recovery."
+            },
+            {
+              "type": "p",
+              "text": "Recovery meant restoring backups, re-synchronizing replicas at both sites and then moving the primaries home. Backups ran every four hours and lived in public-cloud object storage, so restores alone took hours. Replicas then caught up along a decaying curve, which made early estimates of finishing time too optimistic. The primaries were back in the East by 11:12 UTC on 22 October, but read replicas lagged by hours, so users saw inconsistent data. Even after the topology was restored at 16:24 UTC, the status stayed red while queued work drained. More than five million webhook events and 80,000 Pages builds waited, and about 200,000 webhook payloads had outlived an internal time-to-live and were dropped. The post reports that no user data was lost, while a few seconds of writes were still being reconciled by hand when it was published."
+            },
+            {
+              "type": "h",
+              "text": "How a system built for this case behaves"
+            },
+            {
+              "type": "p",
+              "text": "Compare Google's Spanner. Each slice of its data is replicated by its own Paxos group, a consensus protocol in the same family as Raft, so a write counts only once a majority of that data's replicas hold it. Eric Brewer's 2017 note on Spanner and the CAP theorem describes the result. If a leader cannot keep a quorum during a partition, updates on that side stall, and Spanner gives up availability there. Brewer calls it technically a CP system, consistent at the cost of availability during partitions. He argues it is effectively CA because partitions are rare on Google's network. In the outage data he reports, network causes made up 7.6 percent of incidents, and no Spanner quorum was ever on the minority side of a partition."
+            },
+            {
+              "type": "p",
+              "text": "The contrast does not make GitHub's design foolish. Asynchronous replication is common because synchronous cross-region writes add latency to every request. The lesson is about matching the promise of the failover system to the promise of the data. If promotion can choose a replica that might be missing acknowledged writes, the design has silently converted a crash into a fork."
+            },
+            {
+              "type": "h",
+              "text": "What GitHub changed"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Orchestrator was configured to stop promoting primaries across regional boundaries.",
+                "The single green, yellow or red status gave way to per-component status.",
+                "Work toward running from several data centres at once, able to lose one without user impact, was accelerated.",
+                "The team committed to testing failure assumptions directly, with fault injection and chaos engineering.",
+                "Captured MySQL binary logs were analysed to decide which writes could be reconciled automatically and which needed users contacted."
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Review a promotion policy"
+            },
+            {
+              "type": "p",
+              "text": "Suppose you write the failover rule for a hypothetical database with one primary and replicas in two regions. Begin with the evidence. Before promoting a replica, require proof that it holds every write the old primary acknowledged. One approach is to record each acknowledged replication position in a store that itself commits only with a majority, then compare the candidate's position against it. If that proof is missing, prefer a period of refused writes to a promotion that forks history."
+            },
+            {
+              "type": "p",
+              "text": "Next, decide who may override the rule and what happens when they do. An override is a decision to accept two histories, so treat it as the start of a reconciliation with its own runbook, owner and customer message. Name the order of recovery work as well. GitHub paused webhooks and Pages builds so that the database work could finish first, then drained the queues with the status still red. Writing that sequence down in advance turns a midnight judgment into a rehearsed plan."
+            },
+            {
+              "type": "p",
+              "text": "Finally, test the rule with a partition shorter than a minute. Long outages tend to get careful attention. Short ones slip past assumptions, and GitHub's own conclusion was that a 43-second fault was enough."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Asynchronous replication",
+                  "Copying writes to replicas after the primary has already acknowledged them, so a replica can lag behind."
+                ],
+                [
+                  "Failover",
+                  "Moving the primary role to another machine when the current one seems to have failed."
+                ],
+                [
+                  "Split brain",
+                  "Two parts of a system each acting as the authority and accepting conflicting writes."
+                ],
+                [
+                  "Fail forward",
+                  "Recovering by continuing from the new state instead of reverting to the previous one."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Consensus about who leads protects the data only when commitment of the data itself needs the same majority.",
+            "Promoting a lagging asynchronous replica can turn a brief partition into two divergent histories.",
+            "Choosing integrity can mean a longer outage, and the decision belongs in a runbook before the incident.",
+            "Recovery time is set by backups, replica catch-up and queued work as much as by the original fault."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "GitHub's Orchestrator nodes reached a valid Raft majority during the partition. Why did data still diverge?",
+              "options": [
+                "Raft allowed two leaders in one term",
+                "The East Coast hub deleted its logs",
+                "A West Coast replica could lag acknowledged writes",
+                "The West Coast clocks were ahead by 43 seconds"
+              ],
+              "answer": 2,
+              "explain": "Consensus covered the leadership decision. Replication between the regions was asynchronous, so the replicas that became primaries did not hold several seconds of writes the East had accepted."
+            },
+            {
+              "type": "mcq",
+              "q": "Why could GitHub not simply fail back to the East Coast after connectivity returned?",
+              "options": [
+                "Either choice stranded acknowledged writes",
+                "The East Coast hardware had been decommissioned",
+                "Raft forbids returning to an earlier leader",
+                "The backups were encrypted with a West Coast key"
+              ],
+              "answer": 0,
+              "explain": "The West had accepted new writes after promotion while the East held unreplicated ones. Failing back would discard the West's writes unless they were reconciled first."
+            },
+            {
+              "type": "mcq",
+              "q": "Which change from the post most directly prevents the same fork?",
+              "options": [
+                "Retaining undelivered webhooks for longer",
+                "Showing per-component status",
+                "Taking backups more often",
+                "Keeping promotions within a region"
+              ],
+              "answer": 3,
+              "explain": "The fork came from promoting replicas in another region that lagged behind. Forbidding cross-region promotion removes that path. The other changes improve communication or recovery."
+            },
+            {
+              "type": "mcq",
+              "q": "In Brewer's description, what happens to Spanner writes on the minority side of a partition?",
+              "options": [
+                "They are accepted and merged later with vector clocks",
+                "They stall, because a leader there cannot keep a quorum",
+                "They are routed through GPS satellites",
+                "They succeed with last write wins"
+              ],
+              "answer": 1,
+              "explain": "Spanner commits through Paxos majorities. Without a quorum the minority side cannot commit, so it gives up availability there to stay consistent."
+            },
+            {
+              "type": "mcq",
+              "q": "Recovery estimates were too optimistic because replica catch-up followed a decaying curve. What should a recovery plan therefore include?",
+              "options": [
+                "A single fixed finish time announced at the start",
+                "An assumption that catch-up speed is constant",
+                "A rule never to update the status page",
+                "Measured progress checkpoints and the option to add capacity"
+              ],
+              "answer": 3,
+              "explain": "GitHub added read replicas in the cloud to spread load once progress stalled. Measuring progress, instead of extrapolating a straight line, shows when extra capacity is needed."
+            },
+            {
+              "type": "mcq",
+              "q": "A hypothetical promotion rule can choose a replica that might be missing acknowledged writes. What has the design effectively done?",
+              "options": [
+                "Guaranteed linearizable reads",
+                "Made the system totally available with no cost",
+                "Removed the need for backups",
+                "Converted a crash into a possible fork of history"
+              ],
+              "answer": 3,
+              "explain": "If acknowledged writes can be missing on the new primary while the old one kept them, the system now has two histories to reconcile."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Streams that arrive late and out of order",
+      "summary": "Count events by when they happened, keep order where it matters, decide when a window is finished and recover a running pipeline without counting twice.",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "title": "Two clocks on every event",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "A phone records video views in the wilderness and uploads them days later. Which hour do they belong to?",
+          "body": [
+            {
+              "type": "p",
+              "text": "A footnote in Google's 2015 Dataflow paper describes a person who takes a phone into the wilderness. The phone keeps recording which videos were watched and uploads the records when it finds a signal again, perhaps days later. A pipeline counting views per hour now faces a choice. It can credit those views to the hour they arrived or to the hour they were watched. The two answers can differ enormously, and only one of them describes what viewers actually did."
+            },
+            {
+              "type": "p",
+              "text": "The paper names the two clocks. **Event time** is when the thing happened, as recorded by whatever system produced the event. **Processing time** is when the pipeline observes it. Event time is fixed for a given event. Processing time keeps changing as the event moves through each stage. The gap between them, called **skew**, varies from moment to moment, because networks slow down, machines restart and devices go offline. The paper's own figure shows a pipeline whose lag grows, shrinks and grows again within a few minutes."
+            },
+            {
+              "type": "h",
+              "text": "Why the choice changes the answer"
+            },
+            {
+              "type": "p",
+              "text": "Take a hypothetical lot that reports entries per hour. Between 08:00 and 09:00, 400 cars entered. A gate controller lost its link at 08:40 and sent its last 60 entries at 09:05. Counting by processing time reports 340 for the eight o'clock hour and adds 60 to the nine o'clock hour. Counting by event time reports 400 for eight o'clock, provided the pipeline is still willing to change that hour's figure at 09:05. Event time gives the true answer and forces a new question about when an hour is finished. Processing time gives a quick answer that is simply about something else, namely the pipeline's own experience."
+            },
+            {
+              "type": "callout",
+              "label": "Ask the business question",
+              "text": "Staffing the gate at eight needs the event-time count. Measuring how far behind the pipeline is running needs processing time. Many dashboards silently mix the two. Write down which clock each chart uses."
+            },
+            {
+              "type": "h",
+              "text": "Three ways to slice time"
+            },
+            {
+              "type": "p",
+              "text": "Dataflow describes three common window shapes. **Fixed windows** cut time into equal, non-overlapping pieces, such as each hour. Sliding windows have a fixed length and start at regular intervals, so a one-hour window every ten minutes overlaps its neighbours. **Session windows** group bursts of activity by one key, separated by a gap of inactivity, so their boundaries differ for every user. The paper reports that sessions are used across search, ads, analytics and YouTube, and calls support for them its main contribution to windowing. To reconstruct a user’s activity, use event time. A delayed upload in processing time could split one real session in two or merge two separate ones."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Event time",
+                  "When something actually happened, recorded by the system that saw it happen."
+                ],
+                [
+                  "Processing time",
+                  "When a pipeline stage observes the event, according to that stage's clock."
+                ],
+                [
+                  "Skew",
+                  "The changing gap between event time and processing time."
+                ],
+                [
+                  "Session window",
+                  "A window that groups one key's activity until a gap of inactivity, so each key gets its own boundaries."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Event time describes the world and processing time describes the pipeline.",
+            "Counting by event time requires the pipeline to keep revising past windows as late data arrives.",
+            "Event-time sessions group activity by key and by gaps in the user’s actions."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A fitness tracker syncs a Tuesday run on Thursday. A weekly mileage chart should place the run in which bucket?",
+              "options": [
+                "Thursday, when the server received it",
+                "Tuesday, when the run happened",
+                "Whichever day the chart is viewed",
+                "The current week, regardless of date"
+              ],
+              "answer": 1,
+              "explain": "Mileage describes the runner's activity, so it belongs in event time. Placing it on Thursday would describe the sync, which is a pipeline fact."
+            },
+            {
+              "type": "mcq",
+              "q": "Which chart is correctly measured in processing time?",
+              "options": [
+                "Sales per hour of purchase",
+                "Riders per hour of boarding",
+                "Visitors per day of visit",
+                "How many minutes the pipeline is running behind"
+              ],
+              "answer": 3,
+              "explain": "Pipeline lag is a property of processing. The other charts describe real-world events and belong in event time."
+            },
+            {
+              "type": "mcq",
+              "q": "A user browses for five minutes, leaves for an hour, then returns. With a 30-minute session gap, how many sessions is that?",
+              "options": [
+                "Two sessions",
+                "One session",
+                "Twelve sessions",
+                "Zero, because the gap is too long"
+              ],
+              "answer": 0,
+              "explain": "A gap longer than 30 minutes closes the first session. The return starts a second one."
+            },
+            {
+              "type": "mcq",
+              "q": "Counting by processing time, a delayed batch of morning events lands in the afternoon. What has the dashboard actually measured?",
+              "options": [
+                "The true morning demand",
+                "A forecast of tomorrow",
+                "When the batch arrived",
+                "The event-time skew of each user"
+              ],
+              "answer": 2,
+              "explain": "Processing-time buckets record when data reached the pipeline. That is a valid question, just a different one from when the activity happened."
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "title": "Order lives inside a partition",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "A log keeps every event in order, but only within each of its partitions. Pick the wrong key and a refund can arrive before its sale.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Apache Kafka stores events in topics and splits each topic into partitions spread across servers. Its documentation is precise about the one ordering promise it makes. Any consumer of a given partition reads that partition's events in exactly the order they were written. Nothing is promised across partitions. Events that share a key, such as a customer or vehicle identifier, always go to the same partition, so everything about one key keeps its order."
+            },
+            {
+              "type": "p",
+              "text": "This is a deliberate trade. A single totally ordered log can only grow as fast as one machine can append to it. Partitions let many servers write and many consumers read in parallel. Within a consumer group, each partition is read by exactly one consumer, which is what lets that consumer process the partition's events in sequence while others handle other partitions."
+            },
+            {
+              "type": "h",
+              "text": "Choose the key that owns the order"
+            },
+            {
+              "type": "p",
+              "text": "The design question becomes which events must stay in order relative to each other. Suppose, in a hypothetical payments stream, a sale and its refund are keyed by transaction number. Each refund then shares a partition with its own sale and stays behind it. Now suppose the business rule is that an account must never go negative. That rule spans every transaction on the account, so the key must be the account. The order you need determines the key, and the key determines what can run in parallel."
+            },
+            {
+              "type": "callout",
+              "label": "Common mistake",
+              "text": "Keying by a random value spreads load perfectly and destroys every ordering guarantee you might have wanted. Keying by store spreads poorly when one flagship store produces half the traffic. A **hot key** like that pins one partition, and one consumer, to a disproportionate share of the work."
+            },
+            {
+              "type": "h",
+              "text": "When the map changes"
+            },
+            {
+              "type": "p",
+              "text": "The mapping from key to partition is not permanent. Kafka's operations guide warns that after adding partitions, messages with the same key may be routed to different partitions, and existing data is not redistributed. For a while, a key's old events sit in one partition and its new events in another, read by different consumers at different speeds. Plan partition changes as a migration, in the same spirit as Part 1's software rollouts, with a moment where both old and new placements are understood."
+            },
+            {
+              "type": "h",
+              "text": "Order you cannot have"
+            },
+            {
+              "type": "p",
+              "text": "Some order does not exist even in principle. Google's Photon paper describes joining ad clicks with the search queries that displayed the ads. A query logically happens before its click, yet the two are logged on different servers and shipped separately, and query logs are far larger. The paper reports that a click often arrives before its query. No partitioning scheme fixes that. The consumer has to wait, retry or keep the click until its partner appears."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Partition",
+                  "An ordered, append-only slice of a topic. Order is guaranteed only within it."
+                ],
+                [
+                  "Partition key",
+                  "The value that decides which partition an event goes to, so events sharing it stay in order."
+                ],
+                [
+                  "Consumer group",
+                  "A set of consumers sharing a topic, where each partition is read by exactly one member."
+                ],
+                [
+                  "Hot key",
+                  "A key carrying so much traffic that its partition becomes a bottleneck."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Kafka promises order within a partition and nothing across partitions.",
+            "Choose the partition key from the business rule whose order must hold.",
+            "Changing the number of partitions can move a key, so treat it as a migration."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A rule says a vehicle's location updates must be processed in the order they were sent. What should the partition key be?",
+              "options": [
+                "The vehicle identifier",
+                "A random number for even load",
+                "The minute the update was sent",
+                "The region with the most traffic"
+              ],
+              "answer": 0,
+              "explain": "Events with the same key go to the same partition, which is read in order. Keying by vehicle keeps each vehicle's updates in sequence."
+            },
+            {
+              "type": "mcq",
+              "q": "A topic has 6 partitions and a consumer group has 8 consumers. What happens?",
+              "options": [
+                "Each partition is split between two consumers",
+                "Kafka creates two more partitions",
+                "The group reads each event twice",
+                "Two of the consumers are idle"
+              ],
+              "answer": 3,
+              "explain": "Within a group, a partition is read by one consumer. With more consumers than partitions, the extras have nothing assigned."
+            },
+            {
+              "type": "mcq",
+              "q": "A team adds partitions to a busy topic keyed by account. What risk does Kafka's guide warn about?",
+              "options": [
+                "All existing events are deleted",
+                "A key can move between partitions",
+                "Consumers stop reading until a restart",
+                "Keys are rewritten to random values"
+              ],
+              "answer": 1,
+              "explain": "The key-to-partition mapping changes when the count changes, and old data stays where it was. An account's events can be split across partitions for a while."
+            },
+            {
+              "type": "mcq",
+              "q": "In Photon, a click often arrives before the query that produced it. What does that mean for the joining stage?",
+              "options": [
+                "Clicks can be discarded as invalid",
+                "Query and click should share one partition key",
+                "It needs a way to wait for the matching query",
+                "The click's timestamp must be wrong"
+              ],
+              "answer": 2,
+              "explain": "The two logs travel separately, so arrival order does not follow logical order. The join has to tolerate the missing partner for a while."
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "title": "Is the quiet real or just late?",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "Searches from one country suddenly stop. A trend detector must decide whether the internet went dark or the logs are delayed.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Google's Zeitgeist pipeline watched search queries for spikes and dips. The 2013 MillWheel paper describes the hard case for dips, illustrated with the example of a government switching off its country's internet. A sudden absence of expected queries could mean they were never typed or simply that they are delayed on the wire. Reporting a dip too early is a false alarm. Waiting forever means never reporting one."
+            },
+            {
+              "type": "p",
+              "text": "MillWheel's answer is the **low watermark**, a timestamp that says all data up to this point in event time has been received. Each stage computes it from the oldest work still pending at that stage and the watermarks of the stages feeding it. Once the watermark passes the end of a time bucket and the expected queries have not appeared, the absence is probably real. The paper notes that out-of-order input then becomes normal, because the watermark, rather than arrival order, signals progress."
+            },
+            {
+              "type": "h",
+              "text": "A guess with consequences"
+            },
+            {
+              "type": "p",
+              "text": "The watermark starts at the injectors that bring outside data in, and their knowledge of unseen data is usually an estimate. MillWheel therefore expects a small stream of **late records** behind the watermark. Zeitgeist dropped them and counted how many, which came to roughly 0.001 percent. Other pipelines went back and corrected their totals."
+            },
+            {
+              "type": "p",
+              "text": "The Dataflow paper, two years later, states the general problem bluntly. Watermarks are sometimes too fast, letting late data arrive after a result was declared complete. They are sometimes too slow, because one straggler can hold back the watermark for the whole pipeline. The design principle it adopts is to never rely on any notion of completeness."
+            },
+            {
+              "type": "h",
+              "text": "Results that can change"
+            },
+            {
+              "type": "p",
+              "text": "Dataflow separates where in event time a result is computed from when it is emitted. A **trigger** decides when to emit a pane of results for a window, perhaps an early estimate every minute, an on-time result when the watermark passes and a correction for each late arrival. A refinement mode decides how panes relate. Discarding mode sends each pane independently. Accumulating mode sends a running total that replaces the last one. Accumulating and retracting mode also sends an explicit retraction of the previous value, which matters when a downstream stage has already grouped the old figure under some other key."
+            },
+            {
+              "type": "callout",
+              "label": "Two billing stories",
+              "text": "The Dataflow paper reports that two billing teams on MillWheel struggled with the watermark-as-completeness approach. One, lacking principled updates and retractions, left to build its own system. Another suffered watermark lag from stragglers. Their troubles pushed the design toward adapting over time."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Low watermark",
+                  "A pipeline's estimate that all events up to a given event time have arrived."
+                ],
+                [
+                  "Late record",
+                  "An event that arrives behind the watermark, after its window was treated as complete."
+                ],
+                [
+                  "Trigger",
+                  "A rule for when a window emits a result, such as early, on time or for each late arrival."
+                ],
+                [
+                  "Retraction",
+                  "A message that withdraws a previously emitted result so downstream totals can be corrected."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "A watermark is an estimate of completeness, and it can be too fast or too slow.",
+            "Decide in advance whether late data is dropped and counted or used to correct published results.",
+            "When results can change, downstream consumers need replacements or retractions they can apply."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A stage's own oldest pending event is from 10:02, and its upstream stage reports a watermark of 09:58. What is this stage's low watermark under MillWheel's definition?",
+              "options": [
+                "10:02",
+                "09:58",
+                "10:00, the average",
+                "Whatever the stage's wall clock shows"
+              ],
+              "answer": 1,
+              "explain": "The low watermark is the minimum of the stage's oldest work and its inputs' watermarks. Upstream has not finished 09:58, so neither can this stage."
+            },
+            {
+              "type": "mcq",
+              "q": "One slow upload holds back a pipeline's watermark for an hour. Which shortcoming from the Dataflow paper is this?",
+              "options": [
+                "The watermark is too fast",
+                "The trigger is in discarding mode",
+                "Retractions are disabled",
+                "The watermark is too slow"
+              ],
+              "answer": 3,
+              "explain": "A single straggler can delay the global watermark, which delays every result waiting on it."
+            },
+            {
+              "type": "mcq",
+              "q": "Hourly totals feed a second step that groups hours by whether they were busy or quiet. A late event moves 11:00 from quiet to busy. Which mode lets the second step fix its groups?",
+              "options": [
+                "Accumulating and retracting",
+                "Discarding each pane after emission",
+                "Accumulating only",
+                "Dropping late events at the source"
+              ],
+              "answer": 0,
+              "explain": "A retraction removes 11:00's old figure from the quiet group before the new figure is added to the busy one. Without it the hour would be counted in both."
+            },
+            {
+              "type": "mcq",
+              "q": "A dashboard drops events that arrive behind the watermark. What should the team also do?",
+              "options": [
+                "Hide the dashboard until midnight",
+                "Assume no data was lost",
+                "Count the dropped events so the loss is measured",
+                "Lower the watermark to zero"
+              ],
+              "answer": 2,
+              "explain": "Zeitgeist dropped late records and tracked how many. Counting them turns an invisible loss into a number the team can watch."
+            }
+          ]
+        },
+        {
+          "id": "u2-l4",
+          "title": "Exactly once, and where it ends",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "A stream processor can count every event exactly once and still send a customer two emails.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Kafka's design documentation explains delivery guarantees with one small decision. A consumer reads some events, processes them and records its position in the log. If it saves the position first and then crashes, its replacement resumes after events that were never processed. That is **at most once**. If it processes first and crashes before saving, the replacement handles those events again. That is **at least once**, Kafka's default. Every exactly-once mechanism is a way to make the processing and the position change together."
+            },
+            {
+              "type": "h",
+              "text": "Three ways to make the pair atomic"
+            },
+            {
+              "type": "p",
+              "text": "MillWheel gives every record a unique identifier when it is produced. It writes that identifier in the same atomic operation as the state change the record causes, so a retried delivery is recognized and discarded. It also checkpoints a stage's outgoing records in that operation, which it calls **strong productions**. Without them, a stage could send a count, crash before saving, receive one more record and send a second, different count for the same window."
+            },
+            {
+              "type": "p",
+              "text": "Kafka keeps consumer positions as messages in an internal topic. A transactional producer can therefore commit its output records and the consumer's new position in one transaction. If the transaction aborts, neither becomes visible to readers configured for committed data only."
+            },
+            {
+              "type": "p",
+              "text": "Apache Flink, described in a 2015 paper by Carbone and colleagues, takes consistent snapshots without stopping the stream. A coordinator injects **barriers** into the sources. Each operator, after receiving the barrier on all its inputs, saves its state and passes the barrier on. After a failure, every operator restores the last snapshot and the sources rewind to the matching positions, so the replayed events rebuild exactly the state that was lost."
+            },
+            {
+              "type": "callout",
+              "label": "The edge of the guarantee",
+              "text": "These mechanisms cover state and output inside the system. Kafka's documentation says exactly-once delivery to other destinations generally requires their cooperation, for example by storing the consumer's position alongside the output. An email, a payment request or a text message sent during a replayed step happens again unless the receiving side can recognize the repeat."
+            },
+            {
+              "type": "h",
+              "text": "The writer who came back"
+            },
+            {
+              "type": "p",
+              "text": "One more failure deserves its own name. When work moves from one machine to another, the old machine may not know it was replaced. MillWheel calls these **zombie writers**. A delayed write from one could corrupt state the new owner has just loaded. MillWheel attaches a sequencer token to every write, and a new worker invalidates the old token before starting, so late writes from the zombie are rejected. It is the same idea as Raft's terms, a number that lets the storage refuse anyone who has been replaced."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "At most once",
+                  "Each event is processed zero or one times. Losses are possible and duplicates are not."
+                ],
+                [
+                  "At least once",
+                  "Each event is processed one or more times. Duplicates are possible and losses are not."
+                ],
+                [
+                  "Checkpoint barrier",
+                  "A marker sent through a stream so each operator can save state at a consistent cut."
+                ],
+                [
+                  "Zombie writer",
+                  "A replaced worker that keeps sending writes because it does not know it has been replaced."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Exactly once means the effect of each event is recorded once, by making progress and output change together.",
+            "Snapshots plus replay rebuild internal state, while outside effects need their own duplicate detection.",
+            "Fencing tokens let storage reject writes from workers that have been replaced."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A consumer commits its log position, then crashes before writing its results. Which guarantee has it provided?",
+              "options": [
+                "At least once",
+                "Exactly once",
+                "At most once",
+                "Causal consistency"
+              ],
+              "answer": 2,
+              "explain": "The replacement resumes after the committed position, so those events are never processed. Saving the position first can lose events and never duplicates them."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does MillWheel store a record's identifier in the same atomic write as the state change?",
+              "options": [
+                "So a retried delivery can be recognized after a crash",
+                "To sort records by arrival time",
+                "To compress the state store",
+                "To make the watermark advance faster"
+              ],
+              "answer": 0,
+              "explain": "If the receiver saved the state but crashed before acknowledging, the sender retries. The stored identifier reveals the record was already applied."
+            },
+            {
+              "type": "mcq",
+              "q": "A Flink job restores its last snapshot after a failure. What must happen at the sources for counts to stay correct?",
+              "options": [
+                "They must skip ahead to the newest events",
+                "They must rewind to the positions saved with the snapshot",
+                "They must restart from the beginning of time",
+                "They must pause until the failure is explained"
+              ],
+              "answer": 1,
+              "explain": "The snapshot records state as of a barrier. Replaying from the matching source positions rebuilds exactly the state that was lost, without gaps or double counting."
+            },
+            {
+              "type": "mcq",
+              "q": "A pipeline with exactly-once state sends a welcome email in one step. After a failure and replay, what can happen?",
+              "options": [
+                "Nothing, since exactly-once covers every effect",
+                "The email is automatically recalled",
+                "The snapshot deletes the sent email",
+                "A second email can go out"
+              ],
+              "answer": 3,
+              "explain": "Replay re-executes steps after the last snapshot. An outside effect needs its own idempotency, such as an identifier the email service checks."
+            }
+          ]
+        },
+        {
+          "id": "u2-l5",
+          "title": "Every click billed once",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "In Google’s 2013 account of Photon, two data centres could see the same click but only one charge should survive.",
+          "body": [
+            {
+              "type": "p",
+              "text": "When someone searches on Google and clicks an ad, two separate records are written. A query event describes the search and the ads shown. A click event describes the click and carries the query's identifier. Advertisers are billed from the joined result, so Google built Photon, described in a 2013 SIGMOD paper, to join each click to its query within seconds. The paper reports billions of joined events per day and peaks of millions per minute."
+            },
+            {
+              "type": "h",
+              "text": "A requirement with three parts"
+            },
+            {
+              "type": "p",
+              "text": "The authors state the money problem in both directions. Processing a click twice double-charges an advertiser. Missing a click loses Google revenue. The business wanted 99.9999 percent of events joined within a few seconds and all of them within a few hours. The paper translates that into three guarantees. At any moment the output must be at most once. In real time it must be nearly exact. Eventually it must be exactly once. That layered statement is worth copying. It says which error is never tolerated and which is tolerated briefly."
+            },
+            {
+              "type": "callout",
+              "label": "Pause here",
+              "text": "Before reading on, decide where you would store the fact that a click has been billed. It must survive the loss of a whole data centre, and workers in two regions may try to join the same click at the same moment."
+            },
+            {
+              "type": "h",
+              "text": "One small fact, agreed everywhere"
+            },
+            {
+              "type": "p",
+              "text": "In the 2013 design, Photon runs complete pipelines in more than one data centre, all reading the same logs, so that a data-centre outage needs no manual failover. That means two workers can try to join the same click. They coordinate through the **IdRegistry**, which records click identifiers already joined in the last N days. A worker must insert the identifier successfully before writing the joined event, and the registry guarantees that a second insert of the same identifier fails. The registry is built on Paxos and replicated across regions, so that losing one region does not lose it."
+            },
+            {
+              "type": "p",
+              "text": "That choice has a cost the paper quantifies. A round trip between the US east and west coasts can exceed 100 milliseconds, which would limit Paxos to fewer than 10 transactions per second, while Photon needed tens of thousands. The team added server-side batching, which commits many identifiers in one Paxos round, and sharding, which splits identifiers across many independent registry groups. In production more than a thousand shards ran in each data centre. The first design lesson in the paper follows directly. Keep the state that goes through Paxos as small as possible, ideally metadata only."
+            },
+            {
+              "type": "p",
+              "text": "The value of N is a business decision. A larger N costs storage. A smaller N means clicks delayed by more than N days must be discarded, because their duplicates can no longer be detected. Photon prefers to drop such a click rather than risk billing it twice."
+            },
+            {
+              "type": "h",
+              "text": "The click that arrives first"
+            },
+            {
+              "type": "p",
+              "text": "Query logs are far larger than click logs and travel separately, so a click often arrives before its query is available. A dispatcher reads clicks and sends each to a joiner, which looks up the query in an EventStore. If the query is missing, the joiner reports failure and the dispatcher retries later with exponential backoff. The paper points out a cost of batching clicks for efficiency, since one click waiting for its query would hold up the whole batch. This is the watermark problem from earlier in the unit, handled per event with retries instead of per window."
+            },
+            {
+              "type": "h",
+              "text": "Lost in the gap between two writes"
+            },
+            {
+              "type": "p",
+              "text": "Registering the identifier and writing the joined output are two separate actions without a shared transaction. Early test deployments lost a noticeable number of clicks in one specific way. The registry accepted a joiner's insert, but the reply was lost. The joiner retried, the registry said the click already existed, and the click was never written."
+            },
+            {
+              "type": "p",
+              "text": "The fix was a token. Each joiner sends a globally unique value with its insert, made from its server address, its process identifier and a timestamp, and retries with the same token. If the registry sees an existing identifier with a matching token, it knows the retry comes from the original owner and returns success. The paper reports that this reduced missing clicks in production by two orders of magnitude. It is the idempotency key from Part 1, applied to a consensus store."
+            },
+            {
+              "type": "p",
+              "text": "A joiner that crashes after registering and before writing still loses its click, since no one else holds the token. Photon limits how many requests a joiner may have outstanding, to cap the loss. It then runs a verification system that checks input events against the output. When a registered click is missing and its token names a joiner that has restarted, recovery deletes the identifier and injects the click again, which cannot create a duplicate. The paper reports normal losses below 0.0001 percent and describes recovery as insurance for bugs and catastrophic failures."
+            },
+            {
+              "type": "h",
+              "text": "What to take from Photon"
+            },
+            {
+              "type": "list",
+              "items": [
+                "State the guarantee as a ladder, never wrong in one direction, nearly right quickly and fully right eventually.",
+                "Put only the small deciding fact behind consensus, and scale it with batching and sharding.",
+                "Expect partners to arrive out of order and make waiting cheap.",
+                "Assume gaps between non-atomic writes will lose work, and build a checker that finds and repairs it."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Ninety percent of events were joined in under 7 seconds over the 30 days the paper plots. The authors credit that speed to stages that talk to each other directly instead of through intermediate files, with retries concentrated in one component, the dispatcher."
+            },
+            {
+              "type": "h",
+              "text": "Apply it to a smaller join"
+            },
+            {
+              "type": "p",
+              "text": "Suppose a hypothetical parking operator joins each exit payment to the entry scan that started the stay, keyed by ticket number. Payments sometimes arrive before their entry scan, because the entry gate uploads in batches. Work through the same questions Photon answered. Which error is never acceptable? Charging a ticket twice, so the output must be at most once at every moment. Where does the deciding fact live? In one small store of ticket numbers already charged, with an insert that fails on a repeat and a token so the original writer can retry. How long must that store remember? At least as long as the latest payment can plausibly arrive, and the team must decide what happens to a payment that arrives after the store has forgotten. Finally, who checks the gap? A nightly comparison of entries, payments and charges can find a registered ticket with no charge and decide whether reprocessing is safe."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "IdRegistry",
+                  "Photon's replicated record of event identifiers already joined, used to prevent double billing."
+                ],
+                [
+                  "Sharding",
+                  "Splitting one logical store into independent parts so they can work in parallel."
+                ],
+                [
+                  "Server-side batching",
+                  "Combining many client requests into one round of an expensive protocol."
+                ],
+                [
+                  "Verification and recovery",
+                  "A separate process that compares input with output and safely re-injects what went missing."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "A layered guarantee states which error is never acceptable and which is tolerated briefly.",
+            "Consensus is expensive across regions, so keep only the deciding fact behind it and scale with batching and sharding.",
+            "A retry token lets a store tell its original writer from a duplicate.",
+            "Non-atomic steps need an independent checker that can find and safely repair lost work."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Photon's output must be at most once at any moment. Which error does that rule out?",
+              "options": [
+                "A click joined a few seconds late",
+                "A click billed twice",
+                "A click missing from the first minute of output",
+                "A click joined in another data centre"
+              ],
+              "answer": 1,
+              "explain": "At most once forbids duplicates at every moment. Brief delays and temporary omissions are tolerated, then repaired toward exactly once."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does a cross-region Paxos registry need batching and sharding?",
+              "options": [
+                "Paxos cannot store numeric identifiers",
+                "To sort all clicks into one global order before joining",
+                "To spread the cost of consensus round trips",
+                "To replace agreement across regions with local writes"
+              ],
+              "answer": 2,
+              "explain": "Each Paxos round needs cross-region round trips. Batching amortizes a round over many identifiers and sharding runs many rounds in parallel."
+            },
+            {
+              "type": "mcq",
+              "q": "The registry accepted a joiner's insert but the reply was lost. What prevents the retry from looking like someone else's duplicate?",
+              "options": [
+                "The joiner retries with the same unique token, which the registry matches",
+                "The registry deletes identifiers after each reply",
+                "The dispatcher waits one hour before every retry",
+                "The joiner writes the output before registering"
+              ],
+              "answer": 0,
+              "explain": "A matching token proves the retry comes from the owner of the original insert, so the registry returns success and the click is written."
+            },
+            {
+              "type": "mcq",
+              "q": "A hypothetical team lowers N from 3 days to 1 day to save storage. What changes?",
+              "options": [
+                "The storage period for unmatched queries doubles",
+                "Reads on the same shard need fewer votes",
+                "Duplicates become impossible",
+                "The safe window for late clicks shrinks"
+              ],
+              "answer": 3,
+              "explain": "The registry can only detect duplicates within its N-day memory. Older events are discarded because their duplicate status is unknown."
+            },
+            {
+              "type": "mcq",
+              "q": "What can go wrong if Photon batches clicks before joining them?",
+              "options": [
+                "A click waiting for its delayed query would hold up the whole batch",
+                "Batches cannot be stored on disk",
+                "Batching makes the registry forget identifiers",
+                "Advertisers dislike batched invoices"
+              ],
+              "answer": 0,
+              "explain": "Clicks often arrive before their queries. Grouping them makes every click in a batch wait for the slowest join."
+            },
+            {
+              "type": "mcq",
+              "q": "A joiner crashes after registering a click and before writing it. How is the click recovered without a duplicate?",
+              "options": [
+                "Reassign the click as soon as a single output scan misses it",
+                "Retain the entry and repeat the ordinary join with a fresh token",
+                "Check for absent output and a restarted writer, then clear the entry and replay",
+                "Delete the identifier before checking for an output record"
+              ],
+              "answer": 2,
+              "explain": "The token names the joiner that registered the click. If that joiner restarted, it can no longer write the event, so removing the identifier and reprocessing is safe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Seeing and steering a live service",
+      "summary": "Follow a slow request through sampled traces, price the metrics that describe it, and decide which faults warrant a page.",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "title": "One request in a thousand",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Google traced only about one request in every 1,024. Why was that enough, and when is it not?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Part 1 introduced the trace, the record that follows one request across several programs. Google's Dapper, described in a 2010 technical report, put that idea into nearly every server in the company. A single web search could touch thousands of machines. Recording every step of every request would have slowed the very services being measured, so Dapper sampled. Its first production version used a uniform probability averaging one sampled trace for every 1,024 candidates."
+            },
+            {
+              "type": "p",
+              "text": "The report gives two reasons this worked. In a web search cluster, sampling rates below 1 in 16 had latency and throughput costs within experimental error. And for high-traffic services, the authors write, an execution pattern worth noticing appears so often that if it surfaces once it will surface thousands of times. A rare but important pattern in a service handling tens of thousands of requests per second still leaves plenty of examples behind."
+            },
+            {
+              "type": "h",
+              "text": "Where uniform sampling fails"
+            },
+            {
+              "type": "p",
+              "text": "The same rate starves a quiet service. The report notes that services handling perhaps dozens of requests per second can afford to trace everything, yet a uniform 1 in 1,024 would capture almost nothing from them. The Dapper team was introducing adaptive sampling, configured by a desired number of sampled traces per unit of time. Quiet services sample a larger share and busy ones a smaller share. Each trace records the probability it was sampled with, so analysis tools can weight it back up when estimating totals."
+            },
+            {
+              "type": "p",
+              "text": "Dapper added a second round of sampling at collection, because its clusters were producing more than a terabyte of sampled trace data per day. The collector hashes each span's trace identifier to a number between zero and one and keeps the span only if it falls below a threshold. Because every span of a trace shares the same identifier, whole traces survive or vanish together. A half-kept trace would show a request with mysterious gaps."
+            },
+            {
+              "type": "h",
+              "text": "Deciding at the start or at the end"
+            },
+            {
+              "type": "p",
+              "text": "OpenTelemetry's documentation names the two families. **Head sampling** decides when a trace begins, often from the trace identifier and a target percentage. It is simple and cheap. It cannot guarantee keeping every trace that later contains an error, since the error has not happened yet when the decision is made. **Tail sampling** decides after most spans have arrived, so it can keep all errors, all slow requests or every trace touching a newly deployed service. The price is a stateful system that holds every span until the decision, which the documentation says can need dozens or even hundreds of machines for heavy traffic."
+            },
+            {
+              "type": "callout",
+              "label": "A design question",
+              "text": "A checkout fails in one request out of 10,000. Under 1 in 1,024 head sampling, roughly one failure in a thousand is kept. Would you raise the rate, add tail sampling for errors or log every failure separately? Each answer has a different cost."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Span",
+                  "One timed unit of work inside a trace, with a parent that links it to the step that called it."
+                ],
+                [
+                  "Head sampling",
+                  "Deciding whether to keep a trace when it starts, before its outcome is known."
+                ],
+                [
+                  "Tail sampling",
+                  "Deciding after the trace's spans have arrived, so outcomes such as errors can count."
+                ],
+                [
+                  "Adaptive sampling",
+                  "Adjusting the sampling probability to aim for a steady number of kept traces per unit of time."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "At high volume, a tiny sample still shows every common pattern many times over.",
+            "Record each trace's sampling probability so totals can be estimated honestly.",
+            "Sample by trace identifier so whole traces are kept or dropped together.",
+            "Head sampling is cheap but blind to outcomes, while tail sampling sees outcomes at the cost of holding every span."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A service handles 20 requests per second. Why does a fixed 1 in 1,024 sample serve it badly?",
+              "options": [
+                "It samples too few traces to catch rare problems reliably",
+                "It would overload the service with tracing work",
+                "It would only keep traces with errors",
+                "It would duplicate every span"
+              ],
+              "answer": 0,
+              "explain": "At 20 requests per second, 1 in 1,024 keeps roughly one trace a minute. The Dapper team was moving to adaptive sampling so quiet services could sample a larger share."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does Dapper's collector hash the trace identifier instead of picking spans at random?",
+              "options": [
+                "Hashing is faster than random numbers",
+                "It hides the request's contents",
+                "To keep the spans of a trace together",
+                "It sorts spans by start time"
+              ],
+              "answer": 2,
+              "explain": "A trace is only useful if its spans stay together. Deciding from the shared identifier gives every span of a trace the same outcome."
+            },
+            {
+              "type": "mcq",
+              "q": "A collector receives all spans before deciding what to store. Which method lets it keep every trace that ends in an error?",
+              "options": [
+                "Head sampling at 5 percent",
+                "Tail sampling that keeps errors",
+                "Uniform 1 in 1,024 sampling",
+                "Sampling by the hour of the day"
+              ],
+              "answer": 1,
+              "explain": "Only tail sampling sees the outcome before deciding. Head sampling makes its choice before the error happens."
+            },
+            {
+              "type": "mcq",
+              "q": "A dashboard estimates total requests from sampled traces taken at different rates. What must each trace carry?",
+              "options": [
+                "The user's email address",
+                "The name of the engineer on call",
+                "The full request body",
+                "The probability with which it was sampled"
+              ],
+              "answer": 3,
+              "explain": "Weighting each trace by the inverse of its sampling probability turns a mixed sample back into an estimate of the whole population."
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "title": "The label that multiplied",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "Adding one innocent label to a metric can turn a hundred thousand time series into tens of millions.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Prometheus, a widely used open-source monitoring system, stores a metric as a set of **time series**. Each distinct combination of label values creates its own series. A request counter labelled by status code and region, with 5 codes and 4 regions, is 20 series. Add a label for the 10 endpoints and it is 200. The count multiplies with every label, which is why a sensible-looking addition can change the bill by orders of magnitude."
+            },
+            {
+              "type": "p",
+              "text": "Prometheus's instrumentation guide gives a worked example of its own. A node exporter reports tens of filesystem series per machine. Across 10,000 machines that is roughly 100,000 series, which the guide says Prometheus handles fine. Add a label for per-user disk quota with 10,000 users and the guide estimates a double-digit number of millions, which it calls too much for the current implementation."
+            },
+            {
+              "type": "h",
+              "text": "What the guidance says"
+            },
+            {
+              "type": "p",
+              "text": "The project's naming guide warns plainly against labels with high **cardinality**, meaning many possible values, and names user identifiers and email addresses as examples of unbounded sets. The instrumentation guide offers rules of thumb. Most metrics should have no labels. Try to keep a metric's cardinality below 10 and limit the exceptions to a handful across the whole system. For anything with cardinality over 100, or the potential to get there, reduce the dimensions or move the analysis out of monitoring and into a general-purpose processing system."
+            },
+            {
+              "type": "callout",
+              "label": "Do the multiplication first",
+              "text": "Before adding a label, write down how many values each label can take today and in a year, then multiply. A hypothetical label for app version looks small at 3 values. If old versions are never retired, it grows every week."
+            },
+            {
+              "type": "h",
+              "text": "Where the detail should live"
+            },
+            {
+              "type": "p",
+              "text": "Metrics answer how many and how fast across a population. They are cheap because they summarize. Questions about one particular customer or request belong in logs and traces, which store individual events and can be searched or sampled. A useful habit is to keep low-cardinality dimensions on metrics, such as region, status class and deployment, and carry the high-cardinality identifiers on traces. When a chart shows a problem, an example trace from that time bucket, linked from the dashboard, supplies the individual story."
+            },
+            {
+              "type": "p",
+              "text": "Cardinality also affects reliability. Monitoring is a dependency of every incident response. A metric that explodes in series count can slow queries or exhaust memory in the monitoring system exactly when engineers most need it. Treat label additions as changes that need review, the same as changes to a database schema."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Time series",
+                  "One stream of timestamped values for a single metric and a single combination of label values."
+                ],
+                [
+                  "Label",
+                  "A key and value attached to a metric that splits it by some dimension, such as region."
+                ],
+                [
+                  "Cardinality",
+                  "The number of distinct values a label, or a metric's label combinations, can take."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Every label multiplies a metric's series count by its number of values.",
+            "Keep unbounded identifiers such as user IDs out of metric labels.",
+            "Use metrics for population questions and traces or logs for individual ones.",
+            "A cardinality explosion can take down monitoring when it is needed most."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A metric has labels for 6 regions, 4 status classes and 25 endpoints. How many series can it produce?",
+              "options": [
+                "35",
+                "150",
+                "600",
+                "24"
+              ],
+              "answer": 2,
+              "explain": "Series count is the product of label values. Six times four times twenty-five is 600."
+            },
+            {
+              "type": "mcq",
+              "q": "Which label does Prometheus's guidance warn against?",
+              "options": [
+                "Customer ID",
+                "Region",
+                "HTTP status class",
+                "Deployment environment"
+              ],
+              "answer": 0,
+              "explain": "Customer identifiers form an unbounded set, which is the kind of high-cardinality dimension the naming guide names explicitly."
+            },
+            {
+              "type": "mcq",
+              "q": "Support needs response times for one specific customer last Tuesday. Where should that data come from?",
+              "options": [
+                "A new metric label for every customer",
+                "The monthly average for all customers",
+                "A larger monitoring server",
+                "Traces or logs that carry the customer identifier"
+              ],
+              "answer": 3,
+              "explain": "Individual questions belong in event-level data. Adding the customer as a metric label would multiply series for every customer forever."
+            },
+            {
+              "type": "mcq",
+              "q": "Why can a cardinality explosion be an outage risk as well as a cost?",
+              "options": [
+                "It deletes old dashboards",
+                "It can overwhelm monitoring",
+                "It makes services return errors",
+                "It changes users' passwords"
+              ],
+              "answer": 1,
+              "explain": "Monitoring has finite memory and query capacity. If it struggles, responders lose visibility exactly when they need it."
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "title": "An alert that reads the budget",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "A service promises 99.9 percent success over 30 days. How fast must failures arrive before someone should wake up?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Part 1 asked what a system promises the people who use it. A **service level objective**, or SLO, sets a measurable target for that promise. The Google SRE Workbook turns the target into a budget. A 99.9 percent objective over 30 days allows 0.1 percent of requests to fail in that time. That allowance is the **error budget**. The workbook's chapter on alerting asks a sharp question. Which rate of spending deserves a page in the middle of the night, and which can wait for a ticket?"
+            },
+            {
+              "type": "h",
+              "text": "Measure the speed of spending"
+            },
+            {
+              "type": "p",
+              "text": "The chapter defines **burn rate** as how fast, relative to the objective, a service consumes its budget. At a burn rate of 1, an error rate of exactly 0.1 percent uses the whole budget in exactly 30 days. At 10, a 1 percent error rate, the budget lasts three days. At 1,000, with every request failing, it lasts about 43 minutes. Burn rate turns a raw error percentage into the more useful question of how long until the promise is broken."
+            },
+            {
+              "type": "p",
+              "text": "The workbook's recommended starting point pages when 2 percent of the monthly budget is spent within an hour, which is a burn rate of 14.4. It also pages when 5 percent is spent within six hours, a burn rate of 6, and opens a ticket when 10 percent goes within three days, a burn rate of 1. Fast burns wake someone. Slow burns become planned work. The authors suggest adjusting the numbers to the service."
+            },
+            {
+              "type": "h",
+              "text": "Two windows for one alert"
+            },
+            {
+              "type": "p",
+              "text": "A long window alone has an awkward property. After a short, severe outage ends, the one-hour average stays above the threshold for most of an hour, so the alert keeps firing after the problem is fixed. The workbook adds a short window, one-twelfth of the long one. The alert fires only when both the one-hour and the five-minute burn rates exceed 14.4, so it stops about five minutes after recovery. This combination is the **multiwindow, multi-burn-rate** alert."
+            },
+            {
+              "type": "callout",
+              "label": "The quiet service problem",
+              "text": "The workbook's example is a service with 10 requests an hour. One failure in ten requests gives a 10 percent error rate. Divide 10 percent by the allowed 0.1 percent and the burn rate is 100. At steady traffic the service gets 7,200 requests in 30 days. One failure spends about 13.9 percent of its budget of 7.2 failures. Options include synthetic probe traffic, grouping related small services, adding retries with backoff and jitter, or a product decision to lower the objective."
+            },
+            {
+              "type": "p",
+              "text": "Notice what these alerts do not page on. High CPU, a full queue or a restarted process only matter if users are affected, and the budget measures exactly that. Other signals still belong on dashboards and in tickets, where they help explain a burn that has already been detected."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Error budget",
+                  "The amount of failure an objective allows in its window, such as 0.1 percent of requests over 30 days."
+                ],
+                [
+                  "Burn rate",
+                  "How fast the budget is being spent relative to spending it evenly across the window."
+                ],
+                [
+                  "Short window",
+                  "A second, shorter measurement that confirms the burn is still happening and lets alerts reset quickly."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Burn rate converts an error percentage into time until the objective is broken.",
+            "Page on fast burns, ticket slow burns and tune both to the service.",
+            "A short confirming window stops alerts from firing long after recovery.",
+            "Low-traffic services need probes, grouping or a different objective to alert sensibly."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A service with a 99.9 percent objective has a steady 0.5 percent error rate. What is its burn rate?",
+              "options": [
+                "0.5",
+                "50",
+                "2",
+                "5"
+              ],
+              "answer": 3,
+              "explain": "The budget allows 0.1 percent. Spending at 0.5 percent is five times that pace."
+            },
+            {
+              "type": "mcq",
+              "q": "At a burn rate of 10 against a 30-day window, how long does the budget last?",
+              "options": [
+                "Three days",
+                "Ten days",
+                "Thirty days",
+                "Ten hours"
+              ],
+              "answer": 0,
+              "explain": "Burning ten times faster than even spending uses a 30-day budget in a tenth of the time, which is three days."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does the workbook pair a one-hour window with a five-minute window?",
+              "options": [
+                "To double the number of pages",
+                "To make the alert stop soon after the problem ends",
+                "To measure CPU and memory together",
+                "To hide short outages entirely"
+              ],
+              "answer": 1,
+              "explain": "The one-hour average stays high after a short severe outage. Requiring the five-minute window too means the alert resets about five minutes after recovery."
+            },
+            {
+              "type": "mcq",
+              "q": "A service gets 10 requests an hour and a single failure pages the team. Which option does the workbook suggest?",
+              "options": [
+                "Ignore all failures in quiet services",
+                "Page on CPU instead",
+                "Route a regular stream of synthetic requests through the service",
+                "Raise the objective to 99.99 percent"
+              ],
+              "answer": 2,
+              "explain": "Probes increase the number of measured requests, so a single failure no longer represents a huge share of the hour."
+            }
+          ]
+        },
+        {
+          "id": "u3-l4",
+          "title": "Walls before the flood",
+          "kind": "bite",
+          "minutes": 7,
+          "hook": "Two services each spread across three zones. One zone goes bad, and fewer than half of requests escape it.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Ships survive hull breaches because watertight bulkheads keep flooding in one compartment. AWS uses the same image for **cell-based architecture**. Its Well-Architected guidance describes splitting a workload into independent cells that share no state, each serving a subset of customers, with a thin router in front. The guide's arithmetic is simple. If 10 cells serve 100 requests and one cell fails, 90 percent of requests are unaffected. A bad deployment or a request that triggers a rare bug stays inside one cell, provided changes roll out cell by cell."
+            },
+            {
+              "type": "h",
+              "text": "Why spreading everywhere can hurt"
+            },
+            {
+              "type": "p",
+              "text": "A 2019 article on static stability in the Amazon Builders' Library contains a counterintuitive calculation. Suppose an outer service and an inner service each spread their hosts across three availability zones, and each call can land in any zone. One zone develops a gray failure, a fault such as a software bug that health checks do not notice. A request avoids the bad zone at each hop with probability two-thirds, so across two hops it avoids it with probability four-ninths, worse than even odds. Each further hop multiplies in another two-thirds. If each service instead calls the copy of the next service in its own zone, only the first choice matters and two-thirds of requests stay clear however long the chain."
+            },
+            {
+              "type": "h",
+              "text": "Stable without acting"
+            },
+            {
+              "type": "p",
+              "text": "The article's main idea is **static stability**. A statically stable system keeps working when a dependency fails, perhaps without receiving updates, using only what it already has. In the article’s three-zone example, a stateless fleet carries 50 percent extra capacity. At peak each zone runs at two thirds of its tested capacity. If one zone fails, the other two can absorb its traffic without launching anything."
+            },
+            {
+              "type": "p",
+              "text": "That last phrase matters. Launching replacement servers after a failure needs the **control plane**, the machinery that creates and changes resources. The **data plane** does the daily work, such as routing packets or reading disks. The article explains that control planes have more moving parts and are statistically more likely to fail, so a recovery plan that depends on one can fail at the worst moment. Pre-provisioned capacity and standby databases avoid that dependency."
+            },
+            {
+              "type": "callout",
+              "label": "Check your recovery path",
+              "text": "List every action your system takes when a zone fails. Mark each one that must create, configure or register something new. Each mark is a dependency on a control plane during the very event that may have impaired it."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Cell",
+                  "An independent copy of a workload serving a subset of customers, so failures stay inside it."
+                ],
+                [
+                  "Gray failure",
+                  "A partial fault, such as a bug, that health checks fail to detect."
+                ],
+                [
+                  "Static stability",
+                  "Continuing to work through a dependency's failure without needing to change anything."
+                ],
+                [
+                  "Control plane and data plane",
+                  "The machinery that changes resources, and the machinery that does the everyday work."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Cells limit how many customers a single failure or deployment can reach.",
+            "Chains of services spread across zones multiply exposure to a gray failure, while zone-local calls keep it constant.",
+            "Pre-provision for failure instead of planning to launch capacity during it.",
+            "Recovery that depends on a control plane can fail exactly when it is needed."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Each of three successive services independently chooses one of three zones with equal probability. One zone has an undetected bug. What fraction of requests avoid that zone?",
+              "options": [
+                "2/3",
+                "8/27",
+                "4/9",
+                "1/3"
+              ],
+              "answer": 1,
+              "explain": "Each hop avoids the bad zone with probability two-thirds. Three hops give two-thirds cubed, which is eight twenty-sevenths."
+            },
+            {
+              "type": "mcq",
+              "q": "A fleet across three zones must survive losing one zone with no new launches. Using AWS's rule, how should it be sized?",
+              "options": [
+                "Each zone can carry half the peak load",
+                "Each zone carries one-third of peak load",
+                "One zone carries all load and two stay empty",
+                "Capacity is added after the failure"
+              ],
+              "answer": 0,
+              "explain": "If any two zones must carry the full load, each needs half of it. That is 150 percent of peak in total, the 50 percent over-provisioning the article describes."
+            },
+            {
+              "type": "mcq",
+              "q": "A recovery plan launches new database servers when a zone fails. What weakness does the static stability article point to?",
+              "options": [
+                "New servers are always slower",
+                "It needs more engineers on call",
+                "Databases cannot run in more than one zone",
+                "It needs a working control plane"
+              ],
+              "answer": 3,
+              "explain": "Launching is a control plane action. A warm standby avoids needing that machinery at the moment of failure."
+            },
+            {
+              "type": "mcq",
+              "q": "Each of 20 cells handles an equal share of requests. A faulty rollout stops after the first cell. What share of requests was exposed?",
+              "options": [
+                "100%",
+                "50%",
+                "5%",
+                "20%"
+              ],
+              "answer": 2,
+              "explain": "With 20 equal cells, one cell holds about a twentieth of traffic. Rolling out cell by cell keeps a bad change inside that share."
+            }
+          ]
+        },
+        {
+          "id": "u3-l5",
+          "title": "The empty address in us-east-1",
+          "kind": "deep",
+          "minutes": 16,
+          "hook": "In October 2025 a race in DNS automation erased one address, and the recovery itself became the next outage.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Late on 19 October 2025, Pacific time, the address that applications use to reach DynamoDB in AWS's us-east-1 region, dynamodb.us-east-1.amazonaws.com, began resolving to nothing. Services across the region that depended on DynamoDB started failing, including parts of AWS itself. AWS's post-event summary describes three linked failures across roughly fourteen and a half hours. Each one illustrates an idea from this unit, and the sequence shows how a system can fall from one problem into the next."
+            },
+            {
+              "type": "h",
+              "text": "Act one, a race between two writers"
+            },
+            {
+              "type": "p",
+              "text": "DynamoDB's DNS records are managed by two components. A DNS Planner watches load balancer health and capacity and periodically produces a new plan for each endpoint. A DNS Enactor applies plans through Amazon Route 53, and for resilience it runs independently in three availability zones. An Enactor checks once, before it begins, that its plan is newer than the one currently applied."
+            },
+            {
+              "type": "p",
+              "text": "On the night of the event, one Enactor ran into unusual delays and kept retrying. Meanwhile the Planner produced newer plans, and a second Enactor applied one of them quickly and then ran a cleanup of old plans. At that moment the delayed Enactor finished writing its much older plan over the newer one. Its freshness check had been true when made and false when acted upon. The cleanup then deleted that old plan as many generations stale, which removed every IP address from the regional endpoint. The system was left in a state that prevented further automatic updates, and operators had to repair it by hand."
+            },
+            {
+              "type": "callout",
+              "label": "Connect it to Unit 1",
+              "text": "This is a stale writer of the kind MillWheel fenced with sequencer tokens and Raft exposed with terms. A check made at the start of a slow operation says nothing about the moment of the write. Consider a possible design change. A write that could succeed only if the current plan still had the expected version would reject that stale update."
+            },
+            {
+              "type": "p",
+              "text": "AWS identified the DNS state as the source of the outage at 12:38 AM. Temporary mitigations at 1:15 AM restored some internal tooling, and all DNS information was restored at 2:25 AM. Customers reconnected between 2:25 and 2:40 AM as cached DNS answers expired."
+            },
+            {
+              "type": "h",
+              "text": "Act two, a recovery that could not finish"
+            },
+            {
+              "type": "p",
+              "text": "EC2's DropletWorkflow Manager, or DWFM, manages the physical servers that host virtual machines. It holds a lease on each server, renewed by a state check every few minutes, and those checks depend on DynamoDB. During the DNS failure the leases gradually expired. A server without a lease cannot receive new instances, so launches failed with capacity errors because servers without a lease were ineligible for new work."
+            },
+            {
+              "type": "p",
+              "text": "When DynamoDB returned, DWFM tried to re-establish all the leases at once. There were so many that each attempt took long enough to time out before it finished, and the timed-out work was queued again. The summary says DWFM entered a state of **congestive collapse** and could make no forward progress, and that there was no established recovery procedure. Engineers throttled incoming work and selectively restarted DWFM hosts beginning at 4:14 AM. Leases for all servers were restored at 5:28 AM."
+            },
+            {
+              "type": "p",
+              "text": "The 2021 HotOS paper on **metastable failures** by Bronson and colleagues describes exactly this shape. A trigger pushes a system that was healthy but vulnerable into a bad state, and a sustaining effect keeps it there after the trigger is gone. Their example starts with a web application sending a database 280 queries a second. Then the network fails for ten seconds. Clients retry slow queries, load doubles to 560 a second, latency stays high, and retries continue. The trigger was the outage. The sustaining effect was the retries. Applying that model to DWFM, the trigger was DynamoDB's absence and the sustaining effect was lease work that timed out and was retried faster than it could complete."
+            },
+            {
+              "type": "h",
+              "text": "Act three, health checks that removed healthy capacity"
+            },
+            {
+              "type": "p",
+              "text": "As EC2 launches resumed, new instances were put into service before their network configuration had propagated. Network Load Balancer health checks therefore failed on nodes that were actually healthy, then passed, then failed again. The flapping removed and restored nodes in DNS, the extra load degraded the health check system itself, and automatic zone failover removed capacity from load balancers. Engineers disabled automatic health-check failover at 9:36 AM, which resolved the connection errors, and re-enabled it at 2:09 PM. Full recovery of EC2 launches and network state came by 1:50 PM, after throttles were gradually relaxed."
+            },
+            {
+              "type": "h",
+              "text": "What AWS committed to change"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Disable the DNS Planner and Enactor automation worldwide until the race is fixed and protections against applying incorrect plans are added.",
+                "Add a velocity control that limits how much capacity a single load balancer can remove through health-check failover.",
+                "Build a test suite for DWFM's recovery workflow.",
+                "Rate-limit incoming work in EC2's data propagation systems based on queue size."
+              ]
+            },
+            {
+              "type": "h",
+              "text": "Lessons you can apply"
+            },
+            {
+              "type": "p",
+              "text": "Three habits follow from the summary. First, make every writer prove it is current at the instant of writing, with a version condition or a fencing token, instead of trusting an earlier check. Second, assume recovery creates a surge and design for it. The Google SRE book's chapter on handling overload recommends at most three attempts per request, a per-client limit that keeps retries below 10 percent of requests, and retrying only at the layer directly above the one rejecting work. Throttling based on queue length, which AWS now plans, is another form of the same discipline. Third, limit how fast automation can remove capacity. A health check is a judgment, and when it is wrong at scale it can do more damage than the fault it reacts to."
+            },
+            {
+              "type": "p",
+              "text": "Finally, notice that the DNS problem was fixed in under three hours and EC2 took until the afternoon. Recovery work was itself the long pole. A recovery path that has never been tested at full scale should be treated as a hypothesis, which is exactly what AWS's new DWFM test suite is meant to address."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Race condition",
+                  "A bug where the outcome depends on the timing of two activities that were assumed not to overlap."
+                ],
+                [
+                  "Lease",
+                  "Permission that lasts for a limited time and must be renewed, so it lapses if the holder or its dependency disappears."
+                ],
+                [
+                  "Congestive collapse",
+                  "A state where retried work consumes capacity so fully that little useful work completes."
+                ],
+                [
+                  "Metastable failure",
+                  "A failure that persists after its trigger is removed because a feedback loop sustains it."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "A freshness check made before a slow write must be repeated, or enforced, at the moment of the write.",
+            "Recovery creates surges, so throttles and retry limits belong in the design before the incident.",
+            "The trigger of a metastable failure is rarely what keeps it going.",
+            "Automation that removes capacity needs a speed limit."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "The delayed Enactor checked that its plan was newer before it started. Why did that not prevent the overwrite?",
+              "options": [
+                "The check used the wrong DNS name",
+                "The check went stale before the write",
+                "Route 53 ignored the check",
+                "Planner plans have no version numbers"
+              ],
+              "answer": 1,
+              "explain": "Newer plans were applied while the Enactor was delayed. A check-then-act sequence leaves a gap in which the facts can change."
+            },
+            {
+              "type": "mcq",
+              "q": "Which change would most directly stop a stale plan from overwriting a newer one?",
+              "options": [
+                "Running Enactors in more zones",
+                "Increasing the DNS cache lifetime",
+                "Require a matching version on write",
+                "Adding more Planner replicas"
+              ],
+              "answer": 2,
+              "explain": "A conditional write enforces freshness at the moment of writing, like a fencing token. More copies of the components would not close the gap."
+            },
+            {
+              "type": "mcq",
+              "q": "In the metastable failure model, what was the sustaining effect in DWFM's collapse?",
+              "options": [
+                "A backlog of retried lease operations",
+                "The original empty DNS record",
+                "A shortage of physical servers",
+                "A software deployment during recovery"
+              ],
+              "answer": 0,
+              "explain": "DynamoDB's outage was the trigger and had already ended. The collapse continued because retried lease work kept the system too busy to complete any."
+            },
+            {
+              "type": "mcq",
+              "q": "Under the SRE book's guidance, a request has already failed three attempts at an overloaded backend. What should happen?",
+              "options": [
+                "Retry three more times with less delay",
+                "Retry from every layer in the call chain",
+                "Switch to a random backend and keep retrying forever",
+                "Return the error to the caller instead of retrying again"
+              ],
+              "answer": 3,
+              "explain": "The per-request budget allows up to three attempts. Repeated failure suggests broad overload, so further retries would add load without helping."
+            },
+            {
+              "type": "mcq",
+              "q": "Healthy load balancer nodes were failing health checks because their network state had not propagated. What did AWS commit to add?",
+              "options": [
+                "Longer health-check timeouts only",
+                "A cap on the rate of capacity removal",
+                "Removal of all health checks",
+                "Manual approval for every new instance"
+              ],
+              "answer": 1,
+              "explain": "The damage came from automation removing capacity too fast on wrong judgments. A rate limit caps the harm when health checks are mistaken."
+            },
+            {
+              "type": "mcq",
+              "q": "DNS was restored by 2:25 AM, yet EC2 launches recovered much later. What does this suggest for planning?",
+              "options": [
+                "Exercise recovery at production scale",
+                "DNS outages are always the slowest to repair",
+                "Recovery time depends only on the original fault",
+                "Avoid using leases entirely"
+              ],
+              "answer": 0,
+              "explain": "Downstream recovery took hours and had no established procedure. AWS's new DWFM test suite targets exactly that gap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Who may do what, at scale",
+      "summary": "Distinguish identity from permission, weigh the lifetime of machine credentials and see how Google handled permission checks at scale.",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "title": "The compiler that overwrote the bills",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "A user asked a compiler to save its debug output to a file. The compiler obeyed, and the company's billing records were gone.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Around 1977, at the timesharing company Tymshare, a compiler lived in a system directory. Users ran it and could name a file to receive optional debugging output. The compiler also wrote usage statistics to a file in its own directory, so the operators gave it a special licence to write files there. The company's billing records lived in that directory too. One user, knowing the billing file's name, gave it as the debugging output file. The operating system saw that the compiler had permission to write there and allowed it. The billing records were overwritten."
+            },
+            {
+              "type": "p",
+              "text": "Norm Hardy recounted this case in his 1988 paper *The Confused Deputy*, noting that he had changed incidental details. The compiler was a deputy serving two masters. It acted for the operators when it wrote statistics and for the user when it wrote debugging output. The operating system checked only whether the compiler could write the file. It never asked on whose behalf the write was happening. Every permission the compiler held applied to every request it handled, a situation now called **ambient authority**."
+            },
+            {
+              "type": "h",
+              "text": "Name the authority you are using"
+            },
+            {
+              "type": "p",
+              "text": "Hardy rejects the obvious patch of checking for the billing file's name, since that directory held other sensitive files and new ones would keep appearing. His remedy was the **capability**, a reference that both identifies an object and carries the right to use it. The user would pass the compiler a capability for the output file, and the operators would give it a separate capability for the statistics file. Each write would cite the authority it relied on. His moral is that programs must know their sources of authority and name them when they use them."
+            },
+            {
+              "type": "callout",
+              "label": "A modern deputy",
+              "text": "A report service runs with broad database access and accepts a report name from any signed-in user. If it fetches whatever the user names using its own permissions, it is the Tymshare compiler again. Ask whose authority each request should carry, then make the service act with that authority."
+            },
+            {
+              "type": "h",
+              "text": "On whose behalf"
+            },
+            {
+              "type": "p",
+              "text": "OAuth 2.0 Token Exchange, standardized as RFC 8693 in 2020, distinguishes two ways one service can act for a user. In **impersonation**, the service receives a token that makes it indistinguishable from the user within a limited scope. In **delegation**, the service keeps its own identity and the token records both parties, with the user as subject and the service named in an actor claim. Chains of actors can be nested to show a history of hops. The standard warns that access decisions should consider only the token's top-level claims and its current actor, treating earlier actors as information."
+            },
+            {
+              "type": "p",
+              "text": "Delegation keeps the question Hardy cared about visible. A downstream service can see that a report tool is acting for a particular user and decide what that combination may do. Identity says who is asking. Authority is what that asker may do in this request, for this purpose."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Authentication",
+                  "Establishing who or what is making a request."
+                ],
+                [
+                  "Authorization",
+                  "Deciding whether that party may perform this action on this resource."
+                ],
+                [
+                  "Ambient authority",
+                  "Permission a program holds that applies to everything it does, whoever asked."
+                ],
+                [
+                  "Capability",
+                  "An unforgeable reference that both names a resource and grants the right to use it."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "A deputy that uses its own permissions for someone else's request can be steered into misuse.",
+            "Make each action carry the authority of the party it serves.",
+            "Delegation records both the user and the acting service, while impersonation hides the service."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Why could the Tymshare compiler overwrite the billing file?",
+              "options": [
+                "The user had stolen an operator password",
+                "The billing file had no permissions at all",
+                "It used the compiler’s authority for the user",
+                "The compiler crashed while writing statistics"
+              ],
+              "answer": 2,
+              "explain": "The compiler held a licence to write in its directory. The system applied that licence to the user's request too, because it never distinguished between the two purposes."
+            },
+            {
+              "type": "mcq",
+              "q": "Hardy rejected checking for the billing file's name. Why?",
+              "options": [
+                "New sensitive files would keep appearing",
+                "Filenames could not be compared in that system",
+                "The billing file changed its name every day",
+                "Users preferred longer filenames"
+              ],
+              "answer": 0,
+              "explain": "A list of forbidden names only protects the files someone remembered. The underlying flaw, using one authority for two purposes, would remain."
+            },
+            {
+              "type": "mcq",
+              "q": "A token's subject is a user and its actor claim names a scheduling service. What does this show?",
+              "options": [
+                "The scheduling service is impersonating the user",
+                "The user has become the scheduling service",
+                "The token is invalid because it has two parties",
+                "The scheduling service is acting for the user under delegation"
+              ],
+              "answer": 3,
+              "explain": "RFC 8693 uses the actor claim to express delegation. The service keeps its own identity while acting on the user's behalf."
+            },
+            {
+              "type": "mcq",
+              "q": "An export service holds full database access and exports whichever customer a caller names. What change follows Hardy's advice?",
+              "options": [
+                "Log every export to a file",
+                "Use the caller’s authority",
+                "Rename the database tables",
+                "Allow exports only at night"
+              ],
+              "answer": 1,
+              "explain": "The flaw is ambient authority. Acting with the caller's authority means a user can only export what that user may already see."
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "title": "A badge from somewhere else",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "Your app accepts sign-in from another company's identity service. Which part of the badge can you actually rely on?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Most applications no longer keep their own passwords for everyone. They let an identity provider, such as a company's directory or a large consumer account service, sign the user in and send back proof. This arrangement is **federation**. OpenID Connect, a widely used standard for it, describes itself as an identity layer on top of OAuth 2.0. Its central artefact is the **ID token**, a signed statement from the provider about how and when a user was authenticated for a particular application."
+            },
+            {
+              "type": "h",
+              "text": "Read the claims that matter"
+            },
+            {
+              "type": "p",
+              "text": "Every ID token must carry five claims. The issuer says who made it, the subject identifies the user, the audience names the application it was made for, and two times mark when it was issued and when it expires. Two rules in the specification do most of the protective work. The application must check that the audience contains its own client identifier and reject the token otherwise. A token minted for some other application should never work here, however genuine its signature."
+            },
+            {
+              "type": "p",
+              "text": "The second rule echoes Part 1's contractor that disappeared when it changed its name. Section 5.7 of the OpenID Connect Core specification says the issuer and subject together are the only claims an application can rely on as a stable identifier for a user. The subject must never be reassigned within its issuer. Email addresses, phone numbers and display names must not be used as unique identifiers, because an issuer may reuse an email address for a different person at a different time, and a person's address can change."
+            },
+            {
+              "type": "callout",
+              "label": "Try a counterexample",
+              "text": "An app keys accounts by email. A former employee's address is later assigned to a new hire at the same company, and both sign in through the same provider. Whose account does the new hire open? Keying by issuer and subject gives them separate accounts."
+            },
+            {
+              "type": "h",
+              "text": "Identity is the start of the decision"
+            },
+            {
+              "type": "p",
+              "text": "Google's BeyondCorp project, described in a 2014 article by Rory Ward and Betsy Beyer, shows how much more an access decision can weigh. Google removed the assumption that being on the corporate network made a request trustworthy. Access instead depends on user and device credentials, wherever the user happens to be. Each managed device carries a certificate, and the article stresses that the certificate identifies the device without granting access on its own. It is a key to a record about that device, such as its patch level."
+            },
+            {
+              "type": "p",
+              "text": "An access proxy then decides each request. The article's examples include restricting a bug tracker to full-time engineers on engineering devices and letting viewing require less than updating. A device that has missed a recent operating system patch can be given a lower level of trust. Identity tells the proxy who and what is asking. Policy, fed by inventories and group data, decides what that combination may do right now."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Federation",
+                  "Accepting another organization's authentication of a user, usually through signed tokens."
+                ],
+                [
+                  "ID token",
+                  "A signed statement from an identity provider about a user's authentication for a specific application."
+                ],
+                [
+                  "Audience",
+                  "The recipient a token was issued for. Other recipients should reject it."
+                ],
+                [
+                  "Subject identifier",
+                  "The issuer's permanent, never-reassigned identifier for a user."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Reject any token whose audience does not name your application.",
+            "Key federated accounts by issuer and subject, never by email address.",
+            "An identity credential names who is asking, and policy decides what they may do."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "An app receives a correctly signed ID token whose audience is a different app. What should it do?",
+              "options": [
+                "Accept it, since the signature is valid",
+                "Accept it if the email domain matches",
+                "Reject it for the wrong audience",
+                "Ask the user to confirm their email"
+              ],
+              "answer": 2,
+              "explain": "OpenID Connect requires the client to check that the audience contains its own client identifier. A valid signature authenticates the issuer. The audience identifies the intended recipient."
+            },
+            {
+              "type": "mcq",
+              "q": "Which value should an app store as the permanent key for a federated user?",
+              "options": [
+                "The issuer and subject together",
+                "The email address",
+                "The display name",
+                "The phone number"
+              ],
+              "answer": 0,
+              "explain": "Section 5.7 says issuer and subject together are the only stable identifier. Email, phone and names can change or be reassigned."
+            },
+            {
+              "type": "mcq",
+              "q": "In BeyondCorp, what role does a device certificate play?",
+              "options": [
+                "It grants access to every internal application",
+                "It replaces the user's password",
+                "It proves the device is on the office network",
+                "A key to the device record"
+              ],
+              "answer": 3,
+              "explain": "The certificate identifies the device. Access decisions then consider the device's inventory record, the user and the requested action."
+            },
+            {
+              "type": "mcq",
+              "q": "A laptop with a valid certificate has missed an important operating system patch. Under BeyondCorp's model, what can happen?",
+              "options": [
+                "Nothing, since the certificate is valid",
+                "Restrict which applications it can access",
+                "The laptop's user account is deleted",
+                "The laptop is moved onto the privileged network"
+              ],
+              "answer": 1,
+              "explain": "Trust is inferred dynamically from several sources, including patch level, and used in each per-request decision."
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "title": "Credentials nobody has to keep",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "A build job needs to deploy to the cloud. The safest password for it is the one that never exists.",
+          "body": [
+            {
+              "type": "p",
+              "text": "Programs need identities too. A deployment job must prove itself to a cloud account, and a payments service must prove itself to the ledger. The traditional answer was a long-lived secret, an API key or password created once, copied into configuration and rarely changed. Such secrets leak through logs, backups and copied files, and a leaked key works for anyone until someone notices and rotates it. Modern **workload identity** aims to remove the stored secret entirely."
+            },
+            {
+              "type": "h",
+              "text": "Proof issued per job"
+            },
+            {
+              "type": "p",
+              "text": "GitHub Actions shows the pattern clearly. Its documentation describes how a workflow job can request a token from GitHub's OpenID Connect provider. The token is unique to that job and carries claims describing it, such as the repository, the branch or environment and the workflow. The cloud provider has been configured in advance to trust tokens from GitHub's issuer when their claims match conditions on a particular cloud role. If the subject claim names the right repository and environment, the cloud exchanges the token for credentials that last only for that job. Nothing long-lived is ever copied into GitHub."
+            },
+            {
+              "type": "p",
+              "text": "The security now lives in those trust conditions. A role that trusts any job in an organization is broader than one that trusts only deployments from the main branch of one repository in the production environment. Writing the condition is an authorization decision about which code may act as which identity."
+            },
+            {
+              "type": "h",
+              "text": "Identity from where you run"
+            },
+            {
+              "type": "p",
+              "text": "SPIFFE, an open standard for workload identity, generalizes the idea beyond one vendor. Each workload gets a SPIFFE ID, a URI naming a trust domain and a path, such as a payments service in an organization's production domain. Its credential, called an SVID, is usually a short-lived X.509 certificate and can be a JWT when a proxy sits in the path. The documentation describes the JWT form as riskier, because an intercepted token can be replayed."
+            },
+            {
+              "type": "p",
+              "text": "A workload obtains its identity from a local Workload API, which identifies the caller from properties of the running process and the platform. The documentation compares it to cloud metadata services. The application needs no secret to bootstrap. Keys and certificates are short-lived and rotated automatically, which limits what a leaked key can do and for how long."
+            },
+            {
+              "type": "callout",
+              "label": "The exact limit",
+              "text": "SPIFFE assumes workloads are isolated well enough that one cannot steal another's credentials, and it leaves that isolation out of scope. If two services share a machine account or a container, a short-lived credential still belongs to whoever can reach it."
+            },
+            {
+              "type": "p",
+              "text": "Notice what these systems answer. They establish which workload is calling. They do not decide what it may do. A payments service with a perfect SPIFFE identity still needs a policy saying it may write to the ledger and may not read staff records. Workload identity removes stolen-secret risks and leaves the authorization question exactly where it was."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Workload identity",
+                  "An identity for a running program, used when it authenticates to other systems."
+                ],
+                [
+                  "Trust condition",
+                  "A rule on the receiving side stating which token claims may assume a given role."
+                ],
+                [
+                  "SPIFFE ID",
+                  "A URI naming a workload within a trust domain."
+                ],
+                [
+                  "SVID",
+                  "The short-lived certificate or token that proves a workload holds a SPIFFE ID."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Short-lived, per-job credentials remove long-lived secrets that can leak.",
+            "Trust conditions on claims are authorization rules and deserve review.",
+            "Workload identity proves which program is calling and still needs a policy for what it may do."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "What does a GitHub Actions job present to a cloud provider when using OpenID Connect?",
+              "options": [
+                "A job token checked against role rules",
+                "A password stored as a repository secret",
+                "The repository's source code",
+                "A permanent API key shared by all jobs"
+              ],
+              "answer": 0,
+              "explain": "The job's token is unique to that run. The cloud validates its claims against the role's conditions and returns short-lived credentials."
+            },
+            {
+              "type": "mcq",
+              "q": "Which trust condition is narrowest for a production deployment role?",
+              "options": [
+                "Any job from any repository",
+                "Any job in the organization",
+                "Jobs on release branches across the organisation",
+                "Production on one repo’s main branch"
+              ],
+              "answer": 3,
+              "explain": "Each added condition narrows which code can assume the role. Matching repository, branch and environment allows only the intended deployment."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does SPIFFE prefer X.509 certificates over JWTs where possible?",
+              "options": [
+                "JWTs cannot carry a SPIFFE ID",
+                "Certificates never expire",
+                "Reuse of a captured token",
+                "JWTs require a password"
+              ],
+              "answer": 2,
+              "explain": "The SPIFFE documentation warns that an intercepted JWT-SVID can be replayed to impersonate the workload, so it recommends the X.509 form unless something in the path, such as a proxy, requires a token."
+            },
+            {
+              "type": "mcq",
+              "q": "A service now authenticates with a short-lived SPIFFE identity. What question remains open?",
+              "options": [
+                "Who issued its certificate",
+                "Which actions that service is allowed to perform",
+                "Whether the certificate is valid today",
+                "What its trust domain is called"
+              ],
+              "answer": 1,
+              "explain": "Workload identity answers who is calling. Authorization policy still decides what that caller may do."
+            }
+          ]
+        },
+        {
+          "id": "u4-l4",
+          "title": "Taking access back",
+          "kind": "bite",
+          "minutes": 8,
+          "hook": "An administrator removes a contractor at 3:00. Their token keeps working until 3:55. Was anything broken?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Granting access is the easy half. Revoking it reveals how a system is built, because every place that caches a decision becomes a place where a revoked permission can linger. OAuth 2.0 offers two styles of access token, and they trade speed against the ability to take access back."
+            },
+            {
+              "type": "h",
+              "text": "Two kinds of token"
+            },
+            {
+              "type": "p",
+              "text": "A **self-contained token** carries its own claims and signature, so a service can validate it locally without asking anyone. A **reference token** is an opaque handle that the service must look up with the authorization server. RFC 7009, which defines how clients revoke tokens, spells out the consequence. For reference tokens, the authorization server can simply refuse a revoked handle. For self-contained tokens, immediate revocation needs some backend interaction between the authorization server and the services, which the RFC notes is not standardized. The common alternative is short-lived access tokens renewed through refresh tokens, which limits how long a revoked token remains useful."
+            },
+            {
+              "type": "p",
+              "text": "RFC 7662 defines token **introspection**, a way for a service to ask the authorization server whether a token is still active. Services may cache the answers, and the RFC asks designers to weigh the trade. A longer cache reduces load and opens a window in which a revoked token keeps working. Highly sensitive services may choose not to cache at all. A cached answer must never outlive the token's own expiry time."
+            },
+            {
+              "type": "h",
+              "text": "Write the window down"
+            },
+            {
+              "type": "p",
+              "text": "In a hypothetical system, access tokens last 60 minutes and services cache introspection results for 5 minutes. A token issued at 2:55 and revoked at 3:00 can keep working until 3:55 if services trust it locally. With introspection and no local trust, the worst case is 3:05. These are design choices, and each deserves a stated maximum, owned by someone, that matches the harm a lingering permission could cause."
+            },
+            {
+              "type": "callout",
+              "label": "Design review",
+              "text": "List every component that holds a copy of a permission, such as tokens, introspection caches, local policy data and session cookies. For each, write its maximum staleness. Trace one request through those copies. Independent caches may expire in parallel, but one cache can also refill from another that is still stale. In that case the delays can add up."
+            },
+            {
+              "type": "h",
+              "text": "Placing the decision"
+            },
+            {
+              "type": "p",
+              "text": "The same tension appears in where policy is evaluated. Open Policy Agent, a general-purpose policy engine, separates making a decision from enforcing it. A service sends structured input and receives a decision. OPA's documentation describes running it as a sidecar, a host-level daemon or a library, with policies and data cached in memory for performance and availability. Data can be loaded asynchronously whenever the world changes or fetched synchronously during evaluation. A local decision is fast and survives a network fault. It is also only as fresh as the last data that reached it."
+            },
+            {
+              "type": "p",
+              "text": "Revocation therefore becomes a consistency question, the subject of Unit 1. A central decision point gives fresh answers at the cost of a network round trip and a dependency. Local copies give speed at the cost of staleness. The next lesson shows how Google's Zanzibar lets each caller choose how fresh an answer must be."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Self-contained token",
+                  "A signed token a service can validate on its own, without contacting the issuer."
+                ],
+                [
+                  "Reference token",
+                  "An opaque handle that a service must look up with the authorization server."
+                ],
+                [
+                  "Introspection",
+                  "Asking the authorization server whether a token is currently active."
+                ],
+                [
+                  "Revocation window",
+                  "The longest time a withdrawn permission can still be used somewhere in the system."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Self-contained tokens trade easy revocation for local validation.",
+            "Every cached decision extends the time a revoked permission can be used.",
+            "State a maximum revocation window and design caches and token lifetimes to meet it."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "Which token style lets an authorization server refuse a revoked token at the next use without extra machinery?",
+              "options": [
+                "A reference token looked up on each use",
+                "A self-contained token with a long lifetime",
+                "A token printed in an email",
+                "A token stored only in the browser"
+              ],
+              "answer": 0,
+              "explain": "A reference token must be looked up, so the server can answer that it is no longer active. Self-contained tokens are validated locally."
+            },
+            {
+              "type": "mcq",
+              "q": "Hypothetical tokens last 30 minutes and are validated locally. One is revoked 5 minutes after issue. How long can it still work at most?",
+              "options": [
+                "Zero minutes",
+                "5 minutes",
+                "30 minutes",
+                "25 minutes"
+              ],
+              "answer": 3,
+              "explain": "Local validation only checks signature and expiry. The token keeps working until its expiry, 25 minutes after revocation."
+            },
+            {
+              "type": "mcq",
+              "q": "Under RFC 7662, how long may a service cache an introspection response that includes an expiry time?",
+              "options": [
+                "Indefinitely",
+                "For one week",
+                "No longer than the token's expiry",
+                "Only until the next server restart"
+              ],
+              "answer": 2,
+              "explain": "The RFC says a response must not be cached beyond the expiry it reports."
+            },
+            {
+              "type": "mcq",
+              "q": "A team runs a policy engine next to each service with data pushed every two minutes. What should they record?",
+              "options": [
+                "Nothing, since local evaluation is always current",
+                "That permission changes can take up to about two minutes to apply",
+                "That revocation is instant",
+                "That the policy engine needs no data"
+              ],
+              "answer": 1,
+              "explain": "Local copies are only as fresh as the last update. The push interval sets part of the revocation window."
+            }
+          ]
+        },
+        {
+          "id": "u4-l5",
+          "title": "Two trillion permissions and the new enemy",
+          "kind": "deep",
+          "minutes": 17,
+          "hook": "How did Google keep a former collaborator from seeing the next edit to a shared file?",
+          "body": [
+            {
+              "type": "p",
+              "text": "Google described Zanzibar, its global authorization system, at the 2019 USENIX Annual Technical Conference. At the time it answered permission questions for services including Calendar, Cloud, Drive, Maps, Photos and YouTube. The paper reports more than two trillion access control entries, more than 10 million client queries per second, 95th-percentile latency under 10 milliseconds and availability above 99.999 percent over three years. Its design gathers almost every idea from this course into one system."
+            },
+            {
+              "type": "h",
+              "text": "Permissions as a graph"
+            },
+            {
+              "type": "p",
+              "text": "Zanzibar stores permissions as **relation tuples**, each saying that a user or a set of users has a relation to an object. One tuple might say that user 10 owns a particular document. Another says that members of the engineering group are viewers of that document. A third says the document sits inside a folder. Because a tuple can point at another set, such as a group's members, permissions form a graph. Deciding whether someone may view a document can mean walking through folders, groups and nested groups."
+            },
+            {
+              "type": "p",
+              "text": "Each client service writes a namespace configuration that defines its relations and how they combine. A **userset rewrite** rule can say that every owner is also an editor and every editor also a viewer, or that viewers of a folder are viewers of the documents inside it. These rules avoid storing a tuple for every implied permission. The paper's lessons note that features such as inheriting through hierarchy with one tuple per hop let a service change inheritance rules without rewriting enormous numbers of tuples."
+            },
+            {
+              "type": "callout",
+              "label": "Pause here",
+              "text": "Alice removes Bob from a folder, then asks Charlie to move new documents into it. Documents inherit the folder's permissions. What could go wrong if permission checks read slightly old copies of the data?"
+            },
+            {
+              "type": "h",
+              "text": "The new enemy problem"
+            },
+            {
+              "type": "p",
+              "text": "The paper names exactly that danger. In its first example, a check that ignores the order of the two changes might combine the new document placement with the old folder permissions and show Bob the new documents. In the second, Alice removes Bob from a document and Charlie then adds new content. A check evaluated against a stale copy taken before Bob's removal would show Bob the new content. Compare these examples with the phone call in Lamport’s paper. The changes are causally related through people talking outside the system, so the system needs timestamps that respect causality and a way to ensure a check is fresh enough."
+            },
+            {
+              "type": "p",
+              "text": "Zanzibar stores tuples in Spanner, whose TrueTime-based timestamps give external consistency, so causally related writes receive increasing timestamps. Each check is evaluated at a single snapshot timestamp across all its reads. The remaining question is which snapshot to use."
+            },
+            {
+              "type": "h",
+              "text": "A receipt called a zookie"
+            },
+            {
+              "type": "p",
+              "text": "Always reading the very latest data would require cross-region round trips on every check. Instead, when an application is about to save new content, it asks Zanzibar for a **zookie**, an opaque token encoding a timestamp later than every earlier permission change. The application stores the zookie with that content version. Later checks on that content send the zookie, and Zanzibar promises to evaluate at a snapshot at least that fresh. This is Lamport's first remedy, carrying the stamp along, built into an interface."
+            },
+            {
+              "type": "p",
+              "text": "The at-least-as-fresh promise gives Zanzibar room to choose. Without a zookie, it uses a default staleness, tuned automatically so that data is very likely already replicated locally. With one, it may pick any later timestamp. It rounds evaluation timestamps up to coarse steps of one or ten seconds, so many checks share a snapshot and therefore share cached results. Rounding up is safe because a Spanner read at a future time simply waits until that time has passed."
+            },
+            {
+              "type": "p",
+              "text": "The paper's production figures show why this matters. Requests with zookies more than 10 seconds old, which it calls safe, can usually be answered within the region. Recent requests often need inter-region trips. Safe checks outnumber recent ones by about two orders of magnitude, so the great majority of checks are served locally."
+            },
+            {
+              "type": "p",
+              "text": "The traffic shape explains the priorities. Over a week in December 2018, the paper reports Check requests peaking at roughly 4.2 million a second and Read requests at 8.2 million, against about 25,000 writes. Reads outnumber writes by two orders of magnitude. The permission data is fully replicated in more than 30 locations and served by more than 10,000 servers, because a check for any object can arrive from anywhere in the world. A design that made every check pay for the rare write would waste most of that machinery."
+            },
+            {
+              "type": "h",
+              "text": "Hot spots and deep groups"
+            },
+            {
+              "type": "p",
+              "text": "Normalized data keeps consistency simple and creates hot spots. One search can trigger permission checks for every candidate result, and those results often share a large group. The paper calls hot-spot handling the most critical frontier for latency and availability. Zanzibar servers form a distributed cache keyed by snapshot timestamp, and a lock table makes concurrent identical requests wait for one evaluation instead of stampeding the database. Slow individual reads posed a separate problem. Zanzibar used **request hedging** for calls to Spanner and the Leopard index, sending a second request if the first ran long. Duplicating an entire check between Zanzibar servers would repeat the costliest work, so the designers confined hedging to those backends."
+            },
+            {
+              "type": "p",
+              "text": "Deeply nested groups get a specialized index called Leopard, which flattens group membership into sets that can be intersected quickly and keeps an incremental layer updated from changes so that answers remain consistent. It is a deliberate exception to normalization, used only where the graph walk would be too slow."
+            },
+            {
+              "type": "h",
+              "text": "What to borrow"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Model permissions as relations and rules, so inheritance can change without rewriting every grant.",
+                "Give callers a token that bounds staleness when it matters and let the system choose freely otherwise.",
+                "Quantize timestamps so that caching works, without weakening the freshness promise.",
+                "Share cached results and combine simultaneous checks for popular groups. Consider hedging slow backend reads separately."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Zanzibar's limits are worth stating too. It depends on Spanner's globally meaningful timestamps. A local counter on each server cannot provide that ordering by itself. Its clients must cooperate by storing and sending zookies, and a client that forgets loses the guarantee for that content. A smaller system can still adopt the core idea. Record a version number with each permission change, store it with protected content and refuse to evaluate a check against permission data older than that version."
+            },
+            {
+              "type": "terms",
+              "items": [
+                [
+                  "Relation tuple",
+                  "A stored fact that a user or set of users has a named relation to an object."
+                ],
+                [
+                  "Userset rewrite",
+                  "A rule that computes one relation from others, such as editors also being viewers."
+                ],
+                [
+                  "New enemy problem",
+                  "Showing new content to someone whose access was removed, because a check used permissions that were too old."
+                ],
+                [
+                  "Zookie",
+                  "Zanzibar's opaque consistency token, guaranteeing a check is evaluated at a snapshot at least as fresh as a content version."
+                ]
+              ]
+            }
+          ],
+          "takeaways": [
+            "Permission graphs make inheritance compact and turn a check into a walk through relations.",
+            "The new enemy problem is a causality problem, solved by causal timestamps and bounded staleness.",
+            "A freshness token lets most checks use fast local data while protecting the ones that must be current.",
+            "At scale, frequently checked groups can become hot spots in an authorisation service."
+          ],
+          "quiz": [
+            {
+              "type": "mcq",
+              "q": "A tuple says members of the engineering group are viewers of a document. What makes this a graph?",
+              "options": [
+                "Every user is stored as a separate document",
+                "The group points to a further set of users",
+                "Zanzibar stores pictures of permissions",
+                "Each document has exactly one viewer"
+              ],
+              "answer": 1,
+              "explain": "A userset such as a group's members is itself defined by other tuples. Checking access means following those links."
+            },
+            {
+              "type": "mcq",
+              "q": "Alice removes Bob from a document, and Charlie then adds new content. Which check result is the new enemy problem?",
+              "options": [
+                "Bob is denied the old content",
+                "Charlie is denied access",
+                "Bob reads Charlie’s addition",
+                "Alice is shown a warning"
+              ],
+              "answer": 2,
+              "explain": "Applying stale permissions to new content lets a removed person see it. The paper's second example describes exactly this."
+            },
+            {
+              "type": "mcq",
+              "q": "What does a zookie guarantee for a later permission check?",
+              "options": [
+                "A lower bound on the snapshot’s freshness",
+                "Evaluation at the newest possible data every time",
+                "A cached result regardless of age",
+                "That the user is an owner"
+              ],
+              "answer": 0,
+              "explain": "The zookie encodes a timestamp. Zanzibar may choose any snapshot at or after it, which prevents applying older permissions to that content."
+            },
+            {
+              "type": "mcq",
+              "q": "Why does Zanzibar round evaluation timestamps up to one or ten seconds?",
+              "options": [
+                "To reduce Spanner storage",
+                "To hide when changes happened",
+                "To slow down attackers",
+                "To share cached results"
+              ],
+              "answer": 3,
+              "explain": "Cache keys include the snapshot timestamp. Coarse timestamps make identical checks land on the same key, and rounding up keeps the freshness promise."
+            },
+            {
+              "type": "mcq",
+              "q": "A search issues 200 permission checks and one is slow. Which technique from the paper targets this?",
+              "options": [
+                "Request hedging",
+                "Disabling caches",
+                "Storing every permission twice",
+                "Removing nested groups"
+              ],
+              "answer": 0,
+              "explain": "Hedging sends a backup request when one is slow, so a single slow operation does not delay the whole search."
+            },
+            {
+              "type": "mcq",
+              "q": "A team without Spanner wants protection against the new enemy problem. Which approach follows Zanzibar's idea?",
+              "options": [
+                "Recheck once a day and reuse the last result until the next batch",
+                "Require a snapshot at least as new as the saved permission version",
+                "Keep a short cache lifetime for all decisions without recording versions",
+                "Timestamp each content edit and always read the nearest replica"
+              ],
+              "answer": 1,
+              "explain": "The essential idea is a freshness bound tied to content. A version number stored with the content can serve the same role as a zookie."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
