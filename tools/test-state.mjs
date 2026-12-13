@@ -2233,6 +2233,52 @@ await test("A13 two devices converge after an offline completion races a deletio
   eq(other.S.get("agenda")[storyId],{removed:true,t:200});
 });
 
+const noteA="n-0123456789abcdef01234567", noteB="n-abcdef0123456789abcdef01";
+const sampleNote={text:"A question",subject:"French",tags:["Jean-Guy"],prompt:"Prompt",source:"A lesson",href:"#learn/french-b1-b2/u1-l1"};
+await test("K1 vault: two offline devices merge independent notes, metadata and a grade and keep account boundaries",async()=>{
+  const srv=fakeServer(), first=await device(srv), v=first.S.vault;
+  const start=v.edit({},noteA,undefined,sampleNote,D1,100);
+  first.S.set("vault",start);await first.S.flush();
+  const second=await device(srv);
+  eq(second.S.get("vault"),start);
+  srv.offline=true;
+  const text=v.edit(start,noteA,start.notes[noteA],{...sampleNote,text:"Changed"},D2,50);
+  assert.equal(text.notes[noteA].t,101);
+  const other=v.edit(start,noteA,start.notes[noteA],{...sampleNote,tags:["Québec"]},D2,201);
+  other.reviews[noteA]={t:210,basis:100,due:D3,box:1,lapses:0,passed:true,log:{[D2]:[210,3]}};
+  first.S.set("vault",text);
+  second.S.set("vault",v.edit(other,noteB,undefined,sampleNote,D2,220));
+  await Promise.all([first.S.flush(),second.S.flush()]);
+  assert.ok(first.S.isDirty() && second.S.isDirty());
+  srv.offline=false;
+  await Promise.all([first.S.sync(),second.S.sync()]);
+  await first.S.sync();await second.S.sync();
+  const result=first.S.get("vault");
+  eq(result,second.S.get("vault"));
+  eq(result.notes[noteA].text,"Changed");
+  eq(result.notes[noteA].tags,["Québec"]);
+  eq(result.notes[noteA].day,D1);eq(result.notes[noteB].day,D2);
+  eq(result.reviews,other.reviews);
+  eq(srv.get("u1","1970-01-01").tasks._state.vault.v,result);
+  assert.equal(srv.get("u1",D1),undefined);
+  await first.S.connect(srv.client,"u2");
+  assert.equal(first.S.get("vault"),undefined);
+});
+await test("K2 vault: deleting a note purges its card through sync despite a later stale save",async()=>{
+  const srv=fakeServer(), first=await device(srv), v=first.S.vault;
+  const start=v.edit({},noteA,undefined,sampleNote,D1,100);
+  first.S.set("vault",start);await first.S.flush();
+  const second=await device(srv);
+  first.S.set("vault",v.edit(start,noteA,start.notes[noteA],null,D1,200));
+  await first.S.flush();
+  const stale=v.edit(start,noteA,start.notes[noteA],{...sampleNote,subject:"History"},D2,300);
+  stale.reviews[noteA]={t:350,basis:100,box:2,due:D3,lapses:0,passed:true,log:{[D2]:[350,3]}};
+  second.S.set("vault",stale);await second.S.flush();await first.S.sync();
+  eq(first.S.get("vault"),{notes:{[noteA]:{removed:true,t:200}},reviews:{},activity:[]});
+  eq(second.S.get("vault"),first.S.get("vault"));
+  eq(v.edit(first.S.get("vault"),noteA,start.notes[noteA],sampleNote,D3,400),null);
+});
+
 console.log(`\n${passed} passed, ${failed} failed` + (skipped ? `, ${skipped} skipped` : ""));
 // Retries the app schedules after a failed upload (with backoff) would otherwise keep the process alive.
 process.exit(failed ? 1 : 0);

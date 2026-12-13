@@ -1440,6 +1440,113 @@
     return { merge: merge, edit: edit, groups: groups, eastern: eastern, shift: shift, dateOK: dateOK };
   })();
 
+  // Notes and schedules share one AppState key. Text never enters a day log or
+  // a review record. A deletion permanently retires its random id, even when a
+  // disconnected device edits its old copy later.
+  const Vault = (function () {
+    const noteId = /^n-[a-f0-9]{24}$/;
+    const questionId = /^[a-z0-9-]+\/[a-z0-9-]+#\d{1,3}$/;
+    const fields = ["text","subject","tags","source","href","prompt"];
+    const stamp = t => Number.isSafeInteger(t) && t > 0 && t <= 2**51;
+    const day = d => Agenda.dateOK(d) && d !== SENTINEL;
+    const line = (s,n) => typeof s === "string" && s.length <= n && !/[\x00-\x1f]/.test(s);
+    function validLink(s) {
+      if (!line(s,1024)) return false;
+      if (!s || /^#(?:learn\/[a-z0-9-]+\/[a-z0-9-]+|story\/[a-z0-9-]+|bible\/[a-z0-9-]+\/\d{1,3}(?:\/\d{1,3})?|dispatch\/\d{4}-\d\d-\d\d(?:\/[a-z0-9-]+)?)$/.test(s)) return true;
+      if (!/^https:\/\/[^/]/i.test(s) || /[\s\\<>"`]/.test(s)) return false;
+      try {
+        const u = new URL(s);
+        return !!u.hostname && !u.username && !u.password;
+      } catch (_) { return false; }
+    }
+    function note(v) {
+      if (!isObj(v) || !stamp(v.t)) return null;
+      if (v.removed === true) return {removed:true,t:v.t};
+      if (!day(v.day) || typeof v.text !== "string" || !v.text.trim() || v.text.length > 4000 ||
+          !line(v.subject,80) || !v.subject.trim() || !line(v.prompt,300) || !line(v.source,240) ||
+          !Array.isArray(v.tags) || v.tags.length > 12 || !v.tags.every(x => line(x,48) && x.trim())) return null;
+      const out = {day:v.day,t:v.t,at:{}};
+      for (const k of fields) {
+        out[k] = k === "tags" ? v.tags.slice() : k === "href" && !validLink(v.href) ? "" : v[k];
+        const t = v.at?.[k];
+        out.at[k] = stamp(t) && t <= v.t ? t : v.t;
+      }
+      return out;
+    }
+    function combineNotes(a,b) {
+      if (a.removed || b.removed) return a.removed && b.removed ? newest(a,b,a.t,b.t) : a.removed ? a : b;
+      const out = {day:a.day < b.day ? a.day : b.day,t:Math.max(a.t,b.t),at:{}};
+      for (const k of fields) {
+        out[k] = newest(a[k],b[k],a.at[k],b.at[k]);
+        out.at[k] = Math.max(a.at[k],b.at[k]);
+      }
+      return out;
+    }
+    // One first answer per card per day for retention. Merging the small
+    // rolling window separately keeps two devices' history without double counts.
+    function history(a,b) {
+      const out = {};
+      for (const log of [a,b]) for (const d of keysOf(log)) {
+        const pair = log[d];
+        if (!day(d) || !Array.isArray(pair) || !stamp(pair[0]) || ![1,2,3,4].includes(pair[1])) continue;
+        const row = [pair[0],pair[1]];
+        if (!out[d] || row[0] < out[d][0] || row[0] === out[d][0] && row[1] < out[d][1]) out[d] = row;
+      }
+      return Object.fromEntries(Object.keys(out).sort().slice(-28).map(d=>[d,out[d]]));
+    }
+    function review(v) {
+      if (!isObj(v) || !stamp(v.t) || !stamp(v.basis) || !day(v.due) ||
+          ![1,2,3,4,5,6,7].includes(v.box) || !Number.isSafeInteger(v.lapses) || v.lapses < 0) return null;
+      return {t:v.t,basis:v.basis,due:v.due,box:v.box,lapses:v.lapses,passed:v.passed===true,log:history(v.log)};
+    }
+    function combineReviews(a,b) {
+      const {log:la,...x}=a, {log:lb,...y}=b;
+      return {...newest(x,y,x.t,y.t),log:history(la,lb)};
+    }
+    function merge(a,b) {
+      const notes={}, reviews={}, activity=new Set();
+      for (const src of [a,b]) {
+        // Keep streak dates independently of the rolling per-card stats. A
+        // deleted note leaves no text, id or grade in this list.
+        if (Array.isArray(src?.activity)) for (const d of src.activity) if (day(d)) activity.add(d);
+        for (const id of keysOf(src?.notes)) {
+          if (!noteId.test(id)) continue;
+          const n = note(src.notes[id]);
+          if (n) notes[id] = notes[id] ? combineNotes(notes[id],n) : n;
+        }
+        for (const id of keysOf(src?.reviews)) {
+          if (!noteId.test(id) && !questionId.test(id)) continue;
+          const r = review(src.reviews[id]);
+          if (r) reviews[id] = reviews[id] ? combineReviews(reviews[id],r) : r;
+        }
+      }
+      for (const id of Object.keys(notes)) if (notes[id].removed) delete reviews[id];
+      return {notes,reviews,activity:[...activity].sort()};
+    }
+    // Refuse stale forms, including equal-clock conflicts. Always edit a fresh copy.
+    function edit(src,id,expected,values,today,now=Date.now()) {
+      if (!noteId.test(id) || !day(today)) return null;
+      const data=merge(src), old=data.notes[id];
+      if (old?.removed || !same(old,expected)) return null;
+      const t=Math.max(now,(old?.t || 0)+1);
+      if (!stamp(t)) return null;
+      if (!values) {
+        if (!old) return null;
+        data.notes[id]={removed:true,t};
+        delete data.reviews[id];
+      } else {
+        if (!validLink(values.href)) return null;
+        const at={};
+        for (const k of fields) at[k]=old && same(values[k],old[k]) ? old.at[k] : t;
+        const n=note({...values,t,day:old?.day || today,at});
+        if (!n || n.removed) return null;
+        data.notes[id]=n;
+      }
+      return data;
+    }
+    return {merge,edit,validLink};
+  })();
+
   function createAppState(env) {
     var storage = env.storage, win = env.win || {};
     var acct = null, client = null, gen = 0, inflight = [];
@@ -1693,6 +1800,8 @@
     api.registerMerge("srs", mergeSrs);
     api.registerMerge("habits", mergeHabits);
     api.registerMerge("agenda", Agenda.merge);
+    api.registerMerge("vault", Vault.merge);
+    api.vault = Vault;
     api.agenda = Agenda;
     api.cleanHabits = cleanHabits;
     api.habits = Habits;
