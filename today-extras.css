@@ -268,7 +268,8 @@ button.navsub:hover { text-decoration:underline; text-underline-offset:.22em; }
   #dayDesk .dp-planner-head .dp-h {font-size:1.5rem}
 }
 
-@container planner (max-width:15rem) {
+/* Leave 44px per day after the narrow strip’s negative margins. */
+@container planner (max-width:294px) {
   #dayDesk .dp-week {grid-template-columns:repeat(4,minmax(0,1fr));row-gap:.3rem}
 }
 

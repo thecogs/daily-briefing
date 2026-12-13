@@ -11,6 +11,8 @@ Plan your day, read the morning Dispatch and keep up with habits and lessons. Si
 
 - [What it does](#what-it-does)
 - [Courses](#courses)
+  - [Markets](#markets)
+  - [Learn and the casebook](#learn-and-the-casebook)
 - [Authentication and sync](#authentication-and-sync)
 - [Why some things link out instead of embedding](#why-some-things-link-out-instead-of-embedding)
 - [Data and storage](#data-and-storage)
@@ -49,6 +51,8 @@ In **My day → Week**, compare open task counts across the seven visible dates.
 
 **Today** starts its checklist with Morning stretch and groups the routine into Morning, Daytime and Evening. Choose Morning, Daytime, Evening or Anytime in Edit list. Arrows move tasks within the selected group. In My day, choose a time when adding a task or tap its title to change it. Starred tasks come first. Use **Checklist** under the greeting to jump to the checklist, then use an arrow beside a habit to open its activity. Each activity and its checklist row share a single completion.
 
+Open **Checklist → Edit list** to see the time and repeat days for each habit. Expand a row to change its schedule, or use **Add task** to jump to the new habit form.
+
 The page tracks a daily list of habits as one-tap checkboxes that move into a "Completed today" list when done (tap the chip to undo). It starts with 14 built-in habits. **Edit list**, on the Checklist tile, adds your own tasks (shown as Checklist rows, in the list's order), renames them, sets the days of the week each task is on, hides or reorders any task, and deletes your own (with Undo); built-in habits can be hidden but not deleted, and their tiles disappear from Today while hidden. The list syncs across devices. Choose a day in the 14-day strip to see its entry in History. Progress and streaks use each day’s own list; a day with nothing on its list never counts toward a streak. Some habits open into their own tile:
 
 - **Continue learning**: the next lesson in up to three courses, and how many missed quiz questions are waiting for review.
@@ -62,11 +66,11 @@ The page tracks a daily list of habits as one-tap checkboxes that move into a "C
 
 **Learn** opens to an illustrated library. Filter courses by progress and the length of the next unfinished lesson. Resume reopens the last unfinished lesson you visited in this tab. After a reload the library uses saved course progress. **Listen** narrates lessons using voices installed on your device. Jump between passages, follow the highlighted text or adjust the speed. You need a local voice for each language in the lesson.
 
-Learn is a set of short courses. Each course is units of four 5-minute lessons and one longer capstone, every lesson ending in a quiz. Missed questions come back in Review until answered correctly. Finishing a lesson is recorded against the day, so it shows in History and syncs across devices.
+Each course has units of four short lessons and a longer capstone. Scripture uses a reading completion button. Other courses include quizzes. Missed questions come back in Review until answered correctly. Finishing a lesson is recorded against the day, so it shows in History and syncs across devices.
 
 **Bible** is the whole Douay-Rheims (Challoner revision, 73 books) read in the page from `data/bible/`: every book grouped by testament with chapters read, a quick-jump field ("jn 3", "ps 22", "1 sam 3", "apoc"), a long-form reader (text size, verse numbers on or off, book and chapter pickers, Previous/Next across books, swipe and arrow keys), bookmarks, copy with reference, verse links (`#bible/john/3/16`), reading plans (the Gospels in 30 days, the Psalms in a month, the New Testament in 90 days, the whole Bible in a year, or one book at a time) and a one-tap download of every book for offline reading. A chapter counts as read when you reach its end or tap **Mark as read**. Your place, read chapters, plan and bookmarks are saved under `bible` in `AppState`, so they sync across devices. Today shows a **Continue reading** card with the plan's next reading.
 
-**Daily 5K** appears above the checklist on Cardio days. Enter one distance for today in kilometres and optionally a time (mm:ss or h:mm:ss) to see pace. Check the Cardio option to log a Run and the habit together. The seven rings show distance toward 5 km, with a check at or above 5 km. Removing a distance leaves the habit alone. A plain Run check never implies a distance.
+**Daily 5K** appears on Cardio days. On a phone in Almanac, find it immediately after My day. On a wider screen, open Week to bring the log alongside the plan. Enter one distance for today in kilometres and optionally a time (mm:ss or h:mm:ss) to see pace. Check the Cardio option to log a Run and the habit together. The seven rings show distance toward 5 km, with a check at or above 5 km. Removing a distance leaves the habit alone. A plain Run check never implies a distance.
 
 **History** opens to Week. Runs shows 28 days of measured distances, days at or above 5 km and the fastest timed run of exactly 5 km in that period. Timed pace divides all timed seconds by all timed kilometres. Month lets you pick a date to see completed and outstanding habits. Trends shows four seven-day periods ending today, with the recorded days for each habit. Days without a record are gaps. Use the arrows above the rings to page through earlier weeks. Week lists every past day with the habits and lessons completed, counted against that day's list (tasks since removed still show, by name).
 
@@ -82,6 +86,14 @@ Two kinds of course:
 - **Human-text-only courses** (poetry and literature, Scripture): every reading is quoted word for word from a named author in a public-domain edition, checked by script against the fetched source. Only the titles and quiz questions are written for the project. Scripture is always the Douay-Rheims Bible (Challoner revision).
 
 The daily verses are built the same way: `data/verse-refs.txt` is a curated list of references, and `tools/build-verses.mjs` copies the text for each out of the Douay-Rheims in `data/bible/` (built from Project Gutenberg ebook 1581) into `data/verses.json`.
+
+### Markets
+
+Learn → Markets opens a reading path through five SEC and St. Louis Fed articles. Each question works offline, including a one-year bond price illustration. The linked originals require a connection. A correct answer unlocks Save progress. The saved question IDs sync per day and appear in History. These readings have no price feed and make no trading recommendations.
+
+### Learn and the casebook
+
+Search the downloaded lesson collection in Learn. The eight interactive cases at `#learn/cases` use illustrative models with explicit assumptions. Only the final self-assessment saves an entry. Each date holds one entry per case in `tasks._cases[caseId]` with the choice, optional field note and recall interval. Revisit schedules tomorrow. Got it advances to 3, 7 and then 21 days. A case counts for the learning streak and leaves quiz scores and habits alone. The oldest due case takes priority over unexplored cases.
 
 ## Authentication and sync
 
@@ -121,7 +133,7 @@ The crossword uses the same [Arkadium player](https://dictionary.arkadiumarena.c
 
 **One-off tasks** sync under the per-account `agenda` key in AppState. They use Eastern dates, as do Dispatch editions. Habit history follows the device clock. The private `dispatch_editions` table holds one structured issue per owner and date. The app fetches editions after sign-in and keeps them in memory. Original files stay in Google Drive. Opening an original passes the signed-in account as a hint to Google. The app has no Drive read or write permission.
 
-Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). Learning progress rides in the same `tasks` column under keys that start with `_` (`_learn` for finished lessons and scores, `_review` for cleared review questions, `_story` for the day's French story quiz), so it needed no schema change. `localStorage` holds each account's copy on the device (see [Authentication and sync](#authentication-and-sync)); it is what the app opens from offline, and the source for the one-time import into Supabase on an account's first sign-in.
+Each day's checkbox and cardio state lives in the `daily_logs` table described above (one row per user per date, `tasks` and `cardio` as JSONB columns). Learning records share `tasks` under `_learn`, `_review`, `_story`, `_cases`, `_markets` and `_fifteen`. A measured run is a separate `_run` entry with integer `meters` and `seconds`. An untimed run stores zero seconds. These keys never count as habits. `localStorage` holds each account's copy on the device (see [Authentication and sync](#authentication-and-sync)); it is what the app opens from offline, and the source for the one-time import into Supabase on an account's first sign-in.
 
 | Key | What it holds |
 |---|---|
@@ -135,7 +147,7 @@ Each day's checkbox and cardio state lives in the `daily_logs` table described a
 
 **State that isn't tied to a day** (Bible reading place and plans under `bible`, flashcard scheduling under `srs`, the daily list under `habits`) goes through `window.AppState` in `state.js`: `get(key)`, `set(key, value)`, `subscribe(fn)` and `ready`. Its server copy is one extra `daily_logs` row per user with `log_date = '1970-01-01'` and `tasks = { "_state": { "<key>": { "v": value, "t": ms } } }`; two devices merge key by key, written back only if the row is unchanged since it was read. `AppState.registerMerge(key, fn)` sets how a key's two copies combine; `bible`, `srs` and `habits` merge at the level you edit them (reading place and settings by their own timestamps, read chapters and bookmarks one by one with removals remembered, flashcards per card by latest review, the daily list task by task), and any other key takes the newest copy. Everything that walks days skips that row (`DaySync` never lets it into the day store, and History, the streak, the 14-day strip and the Learn progress scan all filter it). "Today's 15 minutes" records its steps in the day's `tasks._fifteen`.
 
-**The daily list** is the `AppState` key `habits`: `{ items: { <id>: { label, emoji, days, order, hidden, del, t } } }`. Custom tasks have ids `c-` plus 4 to 16 lowercase letters or digits, and a custom task's ticks are stored in the day's `tasks` under that id like any habit. The 14 built-in ids appear only as overrides; a built-in with no item keeps its defaults. `days` lists weekdays (0 = Sunday; absent = every day), `hidden` takes a task off the list, `del` marks a deleted custom task (it keeps its name for History), and `t` is when that item last changed; two devices merge item by item, the newest `t` winning, and the result never depends on the order copies arrive in. The list holds at most 200 items, deleted ones included; Edit list says so rather than adding more. An edit changes only the fields you touched. If another device changed the same task more recently and this one hasn't caught up, Edit list says so, changes nothing, fetches the latest list in the background and asks you to try again once it has arrived; offline, the newest change to each task wins. A deleted task can't be edited until Undo brings it back. Each day also records which tasks were on its list in `tasks._plan`: one number per task, `rev * 2 + on`, where `rev` is the task's `t` (0 for an unchanged built-in) and `on` is 1 if it was on the list, else 0. The larger number comes from the newer version of the task, so wherever two copies meet (an upload, a download, another device's copy) the larger one stays and is sent back to the server if it held a smaller one; a day synced late can't bring back an old list. Even a day with nothing on its list keeps a record. It is written only for today, with each save of today, and again by the writing tab when the list or today's day changes on another device. Counting uses it: today counts the live list for today's weekday, a past day counts its `_plan` entries that are odd (on), and a day from before the list was editable counts the 14 built-ins. The rules live in `AppState.habits` in `state.js`; details are in `AGENTS.md`.
+**The daily list** is the `AppState` key `habits`: `{ items: { <id>: { label, emoji, days, period, order, hidden, del, t } } }`. Custom tasks have ids `c-` plus 4 to 16 lowercase letters or digits, and a custom task's ticks are stored in the day's `tasks` under that id like any habit. The 14 built-in ids appear only as overrides; a built-in with no item keeps its defaults. `days` lists weekdays (0 = Sunday; absent = every day), `hidden` takes a task off the list, `del` marks a deleted custom task (it keeps its name for History), and `t` is when that item last changed; two devices merge item by item, the newest `t` winning, and the result never depends on the order copies arrive in. The list holds at most 200 items, deleted ones included; Edit list says so rather than adding more. An edit changes only the fields you touched. If another device changed the same task more recently and this one hasn't caught up, Edit list says so, changes nothing, fetches the latest list in the background and asks you to try again once it has arrived; offline, the newest change to each task wins. A deleted task can't be edited until Undo brings it back. Each day also records which tasks were on its list in `tasks._plan`: one number per task, `rev * 2 + on`, where `rev` is the task's `t` (0 for an unchanged built-in) and `on` is 1 if it was on the list, else 0. The larger number comes from the newer version of the task, so wherever two copies meet (an upload, a download, another device's copy) the larger one stays and is sent back to the server if it held a smaller one; a day synced late can't bring back an old list. Even a day with nothing on its list keeps a record. It is written only for today, with each save of today, and again by the writing tab when the list or today's day changes on another device. Counting uses it: today counts the live list for today's weekday, a past day counts its `_plan` entries that are odd (on), and a day from before the list was editable counts the 14 built-ins. The rules live in `AppState.habits` in `state.js`; details are in `AGENTS.md`.
 
 The Supabase project URL and anon key are embedded in `index.html` — that's expected for Supabase's client-side model; the anon key can't read or write anyone's data on its own, only what the row-level security policies allow for the signed-in user. The database password and the Google OAuth client secret are **not** in this repo (see `.env`, which is gitignored) — they're only needed once, inside Supabase's own dashboard.
 
@@ -152,13 +164,24 @@ On `localhost` the app skips sign-in and runs on local storage only ("local prev
 
 The service worker also runs on `localhost`. It is network-first, so edits show on reload; to test the subpath the live site uses, serve a parent folder with the repo linked in as `daily-briefing/` and open `http://localhost:<port>/daily-briefing/`.
 
+Run the local checks without installing packages. The browser-independent tests exercise the agenda, worker, Dispatch, study records, running history and account sync. The second state run simulates a browser without Web Locks.
+
+```bash
+node --test tests/*.mjs tools/test-dispatch.mjs
+node tools/test-state.mjs
+NO_LOCKS=1 node tools/test-state.mjs
+node tools/validate-courses.mjs
+node tools/validate-stories.mjs
+node tools/check-mass.mjs
+```
+
 ## Offline and installing
 
 - `manifest.webmanifest` and the icons in `icons/` make it installable: **Install app** under Account on Chrome, Edge and Android; on iPhone and iPad a one-time note on Today explains Share → Add to Home Screen. Sign in in Safari before adding it to the Home Screen: an installed iOS web app keeps its own storage, and Google sign-in started inside it may not come back to it.
 - `sw.js` caches the app so it opens offline once visited. Pages, code, styles and small JSON (courses, stories, facts, verses, Mass readings) are network first, so a deploy shows up on the next load, with the cached copy used offline or when the network stalls. `data/bible/*.json` is cache first in its own cache and is kept when the app updates. It never touches other sites (Supabase, PoetryDB, the crossword), anything but GET, or sign-in callbacks (`?code=`, `error=`, `access_token=`).
 - Open **Account → Offline library** to check the number of cached courses and Bible books on this device. These are file counts. The sync indicator still reports the state of personal edits.
 - The installer also tries to save the Bible index, Genesis, Psalms, the current Mass calendar and the books mapped for installation day in Eastern time. The full Bible remains an explicit download in Bible → Offline reading. Manifest shortcuts point to Dispatch, Study session, the French word deck and Bible.
-- When `sw.js` changes, the new version takes over at once and the page offers **Reload**. Bump `VERSION` in `sw.js` when its `CORE` or `OPTIONAL` list changes; bump `BIBLE_VERSION` only if the Bible files themselves change. Every `CORE` file must cache or the new version does not install at all (the previous one stays in charge with its complete cache).
+- When `sw.js` changes, the new version takes over at once and the page offers **Reload**. Bump `VERSION` in `sw.js` when shipping changed assets. Bump `BIBLE_VERSION` only if the Bible files themselves change. Every `CORE` file must cache or the new version does not install at all (the previous one stays in charge with its complete cache).
 - An **Offline** badge shows in the header while there's no connection; changes made then are queued and synced when it returns.
 - supabase-js is vendored and pinned in `vendor/` (version and SHA-384 in `vendor/README.md`), so start-up never depends on a CDN.
 
@@ -185,11 +208,3 @@ git push
 ## License
 
 Code in this repo is MIT-licensed (see [LICENSE](LICENSE)). The public-domain poems, Scripture and quoted texts in `index.html`, `data/` and `courses/` are not under copyright.
-
-### Markets
-
-Learn → Markets opens a reading path through five SEC and St. Louis Fed articles. Each question works offline, including a one-year bond price illustration. The linked originals require a connection. A correct answer unlocks Save progress. The saved question IDs sync per day and appear in History. These readings have no price feed and make no trading recommendations.
-
-### Learn and the casebook
-
-Search the downloaded lesson collection in Learn. The eight interactive cases at `#learn/cases` use illustrative models with explicit assumptions. Only the final self-assessment saves an entry. Each date holds one entry per case in `tasks._cases[caseId]` with the choice, optional field note and recall interval. Revisit schedules tomorrow. Got it advances to 3, 7 and then 21 days. A case counts for the learning streak and leaves quiz scores and habits alone. The oldest due case takes priority over unexplored cases.

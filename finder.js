@@ -115,7 +115,8 @@
       ];
       const actions = commands.filter(([label,terms,selector])=>{
         const control=document.querySelector(selector);
-        return control && !control.hidden && !control.closest("[hidden]") &&
+        const resumingRun=selector==="[data-open-run]" && control?.getAttribute("aria-expanded")==="true";
+        return control && (resumingRun || !control.closest("[hidden]")) &&
           (selector!=="#tile-stretch .practice-start" || available(byId("tile-stretch"))) &&
           match(label+" "+terms);
       }).map(([label,,selector])=>({label,detail:"Action",action() {
@@ -155,12 +156,14 @@
     function fitKeyboard() {
       if (dialog.open && viewport) dialog.style.setProperty("--search-height",viewport.height+"px");
     }
+    let openedHash;
     function launch() {
       if (dialog.open || blocked()) return;
       byId("accountMenu").open=byId("appearanceMenu").open=false;
       pageSize=15;
       field.value="";
       paint();
+      openedHash=location.hash;
       dialog.showModal();
       fitKeyboard();
       viewport?.addEventListener("resize",fitKeyboard);
@@ -216,7 +219,10 @@
       e.preventDefault();
       choices[Math.max(0,Math.min(choices.length-1,i+(e.key==="ArrowUp"?-1:1)))].focus();
     });
-    window.addEventListener("hashchange",()=>{ if (dialog.open) dialog.close(); });
+    // Tabs render synchronously. Their queued hashchange can arrive after ⌘K.
+    window.addEventListener("hashchange",()=>{
+      if (dialog.open && location.hash!==openedHash) dialog.close();
+    });
   }
   window.BriefFinder={init};
 })();

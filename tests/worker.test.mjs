@@ -73,3 +73,26 @@ test('A failed optional resource still permits installation, with only mapped bo
   assert.equal(saved.has(base+'data/bible/undefined.json'),false);
   assert.ok([...saved].every(url=>url.startsWith(base)));
 });
+
+test('Activation retires old versions under this exact scope and keeps the current books',async()=>{
+  const removed=[];
+  const {ctx,events}=worker({caches:{
+    keys:async()=>[ctx.SHELL_CACHE,ctx.BIBLE_CACHE,ctx.PREFIX+'shell:previous',
+      ctx.PREFIX+'bible:old','daily-briefing:/another/:shell:previous',ctx.PREFIX+'other'],
+    delete:async key=>removed.push(key)
+  }});
+  let waiting,claimed=false;
+  ctx.self.clients={claim:()=>{claimed=true;}};
+  events.activate({waitUntil:promise=>waiting=promise});
+  await waiting;
+  assert.equal(claimed,true);
+  assert.deepEqual(removed,[ctx.PREFIX+'shell:previous',ctx.PREFIX+'bible:old']);
+});
+
+test('Every script and stylesheet loaded at startup belongs to the atomic shell',()=>{
+  const {ctx}=worker();
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const expected=Array.from(html.matchAll(/<(?:script\b[^>]*src|link\b[^>]*rel="stylesheet"[^>]*href)="([^"]+)"/g),m=>m[1].replace(/^\.\//,''));
+  assert.ok(expected.includes('state.js') && expected.includes('shell.css'));
+  for(const name of expected) assert.ok(ctx.CORE.includes(name),name);
+});

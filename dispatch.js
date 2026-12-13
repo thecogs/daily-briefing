@@ -734,7 +734,7 @@
       if (byDate.has(day)) byDate.set(day,all.today);
       for (const task of all.later) byDate.get(task.day)?.push(task);
       const counts=Array.from(byDate.values(),rows=>rows.length);
-      const peak=Math.max(1,...counts), total=counts.reduce((sum,x)=>sum+x,0);
+      const total=counts.reduce((sum,x)=>sum+x,0);
       const carried=byDate.has(day) ? all.today.filter(t=>t.day<day).length : 0;
       list.replaceChildren();footer.replaceChildren();
       const plan=$("section","dp-overview");
@@ -756,9 +756,7 @@
         const priority=date===day && top?.star;
         const label=top ? (priority?"★ ":"")+top.title : "No tasks";
         titles.append($("span","",label));
-        const track=$("span","dp-load"),bar=$("span");
-        bar.style.width=100*rows.length/peak+"%";track.append(bar);
-        track.setAttribute("aria-hidden","true");titles.append(track);
+        if (rows.length>1) titles.append($("small","dp-more-tasks","+"+(rows.length-1)+" more"));
         b.dataset.date=date;
         if (date===planned) b.setAttribute("aria-current","true");
         b.setAttribute("aria-label",format(date,true)+", "+rows.length+" open"+(top ? ". "+(priority?"Priority, ":"")+top.title:"")+". Open day");
@@ -794,7 +792,7 @@
       const before=motion && previous===tab && motion.measure(list,".dp-row");
       paintedTab=tab;
       list.replaceChildren(); footer.replaceChildren();
-      if (!rows.length) list.append($("p","dp-empty",({today:planned===day ? "The day is clear. Add a task or pick something from the Dispatch." : "Nothing planned for "+format(planned)+".",later:"Nothing scheduled ahead.",done:"Completed tasks will appear here."})[tab]));
+      if (!rows.length) list.append($("p","dp-empty",({today:planned===day ? "Nothing due. The day is yours." : "Nothing planned for "+format(planned)+".",later:"Nothing scheduled ahead.",done:"Completed tasks will appear here."})[tab]));
       for (const r of visible) list.append(r.id === editing ? editor(r) : taskRow(r));
       if (rows.length > expanded) footer.append(button("Show "+(rows.length-expanded)+" more","dp-link",()=>{if(editing){notify("Save or cancel your edit first.");return;}expanded=rows.length;paintTasks();}));
       if (rows.length && !editing) {
@@ -943,11 +941,13 @@
     }
     function readerNav(date) {
       const nav = $("nav","dp-between dp-reader-nav"); nav.setAttribute("aria-label","Dispatch archive");
-      const prev = button("← My day","dp-link",opts.today);
-      nav.append(prev);
+      nav.append(button("← My day","dp-link",opts.today));
+      if (!selection && !opts.sampleDate) nav.className+=" dp-latest";
       if (!opts.sampleDate) {
-        const dateLabel = $("label","dp-date","Edition date ");
+        const dateLabel = $("label","dp-date");
+        dateLabel.append($("span","dp-date-label","Edition date"));
         const pick = $("input"); pick.type="date"; pick.value=date || day; pick.max=day;
+        pick.setAttribute("aria-label","Edition date");
         pick.onchange=()=>{if (model.dateOK(pick.value) && pick.value<=day) location.hash="#dispatch/"+pick.value;};
         dateLabel.append(pick); nav.append(dateLabel);
         if (selection!=="archive") nav.append(link("Archive","#dispatch/archive"));
@@ -1106,12 +1106,18 @@
     function missing(message,retry=true) {
       readingWatch?.disconnect();
       readerNav(model.dateOK(selection) ? selection : day);
+      if (retry && !selection) {
+        if (account==="local" && !opts.sampleDate) message="Preview an edition from a file, or start with today’s reading.";
+        else if (typeof navigator!=="undefined" && navigator.onLine===false) message="Offline. Reconnect for your private edition.";
+      }
       const panel=$("div","dp-paper dp-archive"), notice=$("p","dp-summary",message);
       const title=$("h2","page-title",selection==="preview" ? "Dispatch preview" : selection ? "Edition unavailable" : "The Dispatch");
       panel.append(title,notice); reader.append(panel); focusHeading(title);
+      const localPreview=!selection && account==="local" && !opts.sampleDate;
+      if (localPreview) panel.append(previewControl());
       if (retry && !selection) {
         const shelf=$("section","dp-reading");
-        shelf.append($("h3","","While you wait"));
+        shelf.append($("h3","","Today’s reading"));
         const shortcuts=new Map();
         const refreshLinks=()=>{
           const entries=opts.readings?.() || [];
@@ -1127,7 +1133,8 @@
               shelf.insertBefore(b,shelf.querySelector("a"));
               shortcuts.set(item.detail,b);
             }
-            if (b.lastChild.textContent!==item.label) b.lastChild.textContent=item.label;
+            const label=item.label.replace(/ · /g,"\n");
+            if (b.lastChild.textContent!==label) b.lastChild.textContent=label;
           }
         };
         refreshLinks();
@@ -1148,7 +1155,8 @@
       if (!opts.sampleDate) {
         const row=$("div","dp-sources");
         if (retry) row.append(button("Retry","dp-link",()=>selection ? show(selection) : refresh()));
-        row.append(previewControl());panel.append(row);
+        if (!localPreview) row.append(previewControl());
+        if (retry || !localPreview) panel.append(row);
       }
     }
     async function fetchDate(date,exact,controller) {

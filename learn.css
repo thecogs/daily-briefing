@@ -873,7 +873,17 @@ a.ln-hist-chip:hover { text-decoration: underline; }
 .study-pickers :is(button,select),.study-footer button {min-height:44px;cursor:pointer;min-width:0;border:0;border-radius:1.5rem;
   padding:.3rem .72rem;color:var(--ink);font:600 .95rem/1.3 var(--font-ui);background:transparent}
 .study-pickers [aria-pressed=true] {background:var(--action);color:var(--action-ink)}
-.study-pickers select {flex:1 1 12rem;max-width:100%;padding:.3rem 1rem;background:var(--solid);border:1px solid var(--hairline-strong);font-size:1rem}
+.study-pickers select {flex:1 1 12rem;max-width:100%;appearance:none;-webkit-appearance:none;
+  padding:.3rem 2.35rem .3rem 1rem;background-color:var(--solid);border:1px solid var(--hairline-strong);font-size:1rem;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right 1.31rem center,right 1rem center;background-size:.32rem .32rem;background-repeat:no-repeat}
+@media(forced-colors:active) {.study-pickers select {appearance:auto;background-image:none}}
+.study-footer {justify-content:space-between}
+.study-footer .ln-btn {padding-inline:1.1rem;border:1px solid var(--hairline-strong);color:var(--accent)}
+@media(max-width:36rem) {
+  .study-footer .ln-btn {width:100%;justify-content:center}
+  .study-footer span {width:100%;text-align:center;text-wrap:balance}
+}
 .study-count,.study-footer span {color:var(--ink-soft);font:.94rem/1.4 var(--font-ui)}
 .study-count:empty {display:none}
 .study-queue {display:grid;gap:.8rem}

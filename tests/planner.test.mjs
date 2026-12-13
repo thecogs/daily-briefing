@@ -174,3 +174,14 @@ test('Week counts carried tasks just once and selecting a date preserves a draft
   assert.equal(p.input.value,'Keep this draft');
   assert.equal(p.records().length,2);
 });
+
+test('Week identifies remaining tasks on a busy date without counting finished work',()=>{
+  const p=capture('2026-12-11');
+  for (const title of ['Read', 'French', 'Walk']) {p.type(title);p.add();}
+  p.find('dp-check')[0].onclick();
+  p.find('dp-filter').find(b=>b.textContent==='Week').onclick();
+  assert.equal(p.find('dp-more-tasks').length,1);
+  assert.equal(p.find('dp-more-tasks')[0].textContent,'+1 more');
+  assert.match(p.find('dp-week-entry')[0]['aria-label'],/2 open/);
+  assert.match(p.find('dp-week-count')[0].textContent,/2 open tasks/);
+});

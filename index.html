@@ -554,11 +554,7 @@
     </div>
     <section class="dp-home" id="dayDesk" aria-label="Daily plan and Dispatch" hidden></section>
     <div class="fifteen" id="fifteen"></div>
-    <div class="elastic" aria-hidden="true"></div>
-  </div>
-  <div class="dashboard" id="view-today">
-    <div class="span-4 install-note glass" id="installNote" hidden></div>
-    <section class="span-4 run-strip" id="runStrip" aria-label="Daily 5K" hidden>
+    <section class="run-strip" id="runStrip" aria-label="Daily 5K" hidden>
       <div class="run-heading">
         <svg viewBox="0 0 64 64" aria-hidden="true" fill="none">
           <path d="M19 10h26a16 16 0 0 1 0 32H19a16 16 0 0 1 0-32Z" transform="rotate(-37 32 26) translate(-4 7)" stroke="currentColor" stroke-width="2"/>
@@ -581,6 +577,10 @@
         </div>
       </form>
     </section>
+    <div class="elastic" aria-hidden="true"></div>
+  </div>
+  <div class="dashboard" id="view-today">
+    <div class="span-4 install-note glass" id="installNote" hidden></div>
     <div class="tile span-4" id="tile-checklist"></div>
     <div class="tile span-4" id="tile-completed">
       <div class="tile-label">Completed today</div>
@@ -1724,6 +1724,13 @@
   function activityGlyph(id,emoji) {
     if (!TASK_META[id] || emoji !== TASK_META[id].emoji) return esc(emoji);
     var shapes = {
+      "make-bed":'<path d="M3 5v15m18-9v9M3 17h18M3 11h16a2 2 0 0 1 2 2v2M6 11V8h5v3"/>',
+      shower:'<path d="M4 20V7a4 4 0 0 1 8 0m-4 4a4 4 0 0 1 8 0ZM9 14v1m3-1v2m3-2v1m-6 3v1m3 0v1m3-2v1"/>',
+      creatine:'<path d="M6 8h12v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Zm1-5h10v5H7Zm-1 9h12M6 17h12"/>',
+      diet:'<path d="M2 11h20c-1 5-5 9-10 9S3 16 2 11Zm3-3a3 3 0 0 1 5-3c3-4 8-2 8 2m-3 4c0-4 3-5 6-4l-1 4"/>',
+      book:'<path d="M12 6C8 3 5 4 2 4v14c4-1 7 0 10 2 3-2 6-3 10-2V4c-3 0-6-1-10 2Zm0 0v14"/>',
+      journal:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m3-13h6m-6 4h4"/>',
+      crossword:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6 0V3M3 9h18m0 6H3"/><path fill="currentColor" d="M9 9h6v6H9z"/>',
       stretch:'<circle cx="12" cy="4.5" r="2"/><path d="M3 6.5 8 10h8l5-3.5M12 10v4.5m-6 6.8 6-6.8 6 6.8"/>',
       lift:'<path d="M2 11v2m3-5v8m3-11v14m8-14v14m3-11v8m3-5v2M2 12h20"/>',
       cardio:'<path d="M20.5 13.5C17 18 12 21 12 21S2 15 2 8.7C2 3 8.3 1.5 12 6c3.7-4.5 10-3 10 2.7M4 12h4l1.7-3 3.3 7 2-4H20"/>',
@@ -1903,8 +1910,8 @@
       html += '<button type="button" class="hb-day" ' + attr + ' data-d="' + d + '" aria-pressed="' + (on.indexOf(d) !== -1) + '" aria-label="' + n + '" title="' + n + '">' + n.charAt(0) + '</button>';
     });
     var q = attr === "data-hb=\"day\"" ? "data-hb" : "data-add-quick";
-    return html + '<span class="hb-quicks"><button type="button" class="hb-quick" ' + q + '="every" aria-label="Every day' + name + '">Every day</button>' +
-      '<button type="button" class="hb-quick" ' + q + '="weekdays" aria-label="Weekdays only' + name + '">Weekdays</button></span>';
+    return html + '<span class="hb-quicks"><button type="button" class="hb-quick" ' + q + '="every" aria-pressed="' + sameDays(on, EVERY_DAY) + '" aria-label="Every day' + name + '">Every day</button>' +
+      '<button type="button" class="hb-quick" ' + q + '="weekdays" aria-pressed="' + sameDays(on, [1, 2, 3, 4, 5]) + '" aria-label="Weekdays only' + name + '">Weekdays</button></span>';
   }
   function sheetEl() {
     if (sheet) return sheet;
@@ -1913,9 +1920,10 @@
     sheet.setAttribute("aria-labelledby", "hb-title");
     sheet.innerHTML = '<div class="hb-in">' +
       '<div class="hb-head"><h2 class="hb-title" id="hb-title">Your daily list</h2>' +
+      '<button type="button" class="hb-jump" data-hb-jump aria-controls="hb-add-title">Add task</button>' +
       '<button type="button" class="hb-x" data-hb-close aria-label="Close">' + HB_ICON.close + '</button></div>' +
       '<div class="hb-body">' +
-      '<p class="hb-intro">Pick a time of day and repeat days for each habit. The arrows reorder habits within that time. Changes save automatically.</p>' +
+      '<p class="hb-intro">Open a habit to change its time, days or order. Changes save automatically.</p>' +
       '<div class="hb-ro" role="status"' + (readOnly ? '' : ' hidden') + '><span>Open in another tab, so changes can’t be saved here.</span><button type="button" class="btn-ghost glass-chip" data-hb-usehere>Use here</button></div>' +
       '<p class="hb-status" role="status" aria-live="polite"></p>' +
       '<ol class="hb-list" aria-label="Daily list"></ol>' +
@@ -1959,6 +1967,7 @@
     fieldDrafts = Object.create(null); fieldSnaps = Object.create(null);
     settleUnsaved();
     dlg.querySelector(".hb-list").innerHTML = "";
+    dlg.querySelector(".hb-body").scrollTop = 0;
     renderSheet();
     sheetStatus("");
     var lost = lostRestores.filter(function (id) { var it = itemOf(id); return it && it.del; });
@@ -2000,6 +2009,9 @@
       if (!node || node._hbSig !== html) {
         tpl.innerHTML = html;
         var fresh = tpl.content.firstChild;
+        // A disclosure belongs to this sheet, never to the synced habit.
+        // Preserve it even when a schedule change moves the row to another group.
+        if (node && node.firstElementChild.open) fresh.firstElementChild.open = true;
         // Updated in place whenever the row keeps its shape (it always does for the same habit), so its inputs stay
         // the same elements: focus, the caret and anything typed survive a save made as focus moves between fields.
         if (node && sameShape(node, fresh)) patchNode(node, fresh);
@@ -2023,7 +2035,7 @@
     Array.prototype.forEach.call(listEl.children, function (r) { if (r.getAttribute("data-id") === focus.id) row = r; });
     if (!row) return;
     var target = null;
-    row.querySelectorAll("button, input").forEach(function (el) {
+    row.querySelectorAll("summary, button, input").forEach(function (el) {
       if (target) return;
       if (focus.f ? el.getAttribute("data-hb-field") === focus.f : el.getAttribute("data-hb") === focus.hb && el.getAttribute("data-d") === focus.d) target = el;
     });
@@ -2070,19 +2082,22 @@
   }
   function rowHTML(h, first, last) {
     var m = habitMeta(h.id), name = escAttr(m.label), id = escAttr(h.id), html = "";
-    html += '<li class="hb-row' + (h.hidden ? " is-hidden" : "") + '" data-id="' + id + '"><div class="hb-main">';
-    if (h.builtin) html += '<span class="hb-emoji" aria-hidden="true">' + esc(m.emoji) + '</span><span class="hb-name">' + esc(m.label) + '</span>';
-    else html += '<input class="hb-in-emoji" data-hb-field="emoji" value="' + escAttr(draftOf(h.id, "emoji") !== null ? draftOf(h.id, "emoji") : m.emoji) + '" maxlength="16" autocomplete="off" aria-label="Emoji for ' + name + '">' +
-      '<input class="hb-in-label" data-hb-field="label" value="' + escAttr(draftOf(h.id, "label") !== null ? draftOf(h.id, "label") : m.label) + '" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="Name of ' + name + '">';
-    html += '<span class="hb-when">' + (h.hidden ? "Hidden" : esc(daysText(h.days))) + '</span></div>' +
-      periodButtons(h.slot, name, false) +
+    var schedule = ROUTINE[h.slot].name + " · " + daysText(h.days);
+    html += '<li class="hb-row' + (h.hidden ? " is-hidden" : "") + '" data-id="' + id + '"><details>' +
+      '<summary class="hb-summary"><span class="hb-emoji" aria-hidden="true">' + activityGlyph(h.id, m.emoji) + '</span>' +
+      '<span><span class="hb-name">' + esc(m.label) + '</span>' +
+      '<span class="hb-when">' + (h.hidden ? "Hidden · " : "") + esc(schedule) + '</span></span></summary>' +
+      '<div class="hb-settings">';
+    if (!h.builtin) html += '<div class="hb-main"><input class="hb-in-emoji" data-hb-field="emoji" value="' + escAttr(draftOf(h.id, "emoji") !== null ? draftOf(h.id, "emoji") : m.emoji) + '" maxlength="16" autocomplete="off" aria-label="Emoji for ' + name + '">' +
+      '<input class="hb-in-label" data-hb-field="label" value="' + escAttr(draftOf(h.id, "label") !== null ? draftOf(h.id, "label") : m.label) + '" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="Name of ' + name + '"></div>';
+    html += periodButtons(h.slot, name, false) +
       '<div class="hb-days" role="group" aria-label="Days for ' + name + '">' + dayButtons(h.days, 'data-hb="day"', " for " + name) + '</div>' +
       '<div class="hb-acts">' +
       '<button type="button" class="hb-icon" data-hb="up" aria-label="Move ' + name + ' up"' + (first ? " disabled" : "") + '>' + HB_ICON.up + '</button>' +
       '<button type="button" class="hb-icon" data-hb="down" aria-label="Move ' + name + ' down"' + (last ? " disabled" : "") + '>' + HB_ICON.down + '</button>' +
       '<button type="button" class="hb-act" data-hb="hide" aria-label="' + (h.hidden ? "Show " + name + " on Today" : "Hide " + name + " from Today") + '">' + (h.hidden ? "Show" : "Hide") + '</button>' +
       (h.builtin ? "" : '<button type="button" class="hb-act is-danger" data-hb="delete" aria-label="Delete ' + name + '">Delete</button>') +
-      '</div></li>';
+      '</div></div></details></li>';
     return html;
   }
   function paintAddDays() {
@@ -2094,6 +2109,12 @@
     if (e.target === sheet) { closeSheet(); return; }                  // the backdrop
     var t = e.target && e.target.closest ? e.target.closest("button") : null;
     if (!t || !sheet.contains(t)) return;
+    if (t.hasAttribute("data-hb-jump")) {
+      var addForm=sheet.querySelector(".hb-add");
+      addForm.elements.namedItem("hbLabel").focus({preventScroll:true});
+      addForm.scrollIntoView({block:"nearest"});
+      return;
+    }
     if (t.hasAttribute("data-hb-close")) { closeSheet(); return; }
     if (t.hasAttribute("data-hb-usehere")) { useHere(t); return; }
     if (t.hasAttribute("data-hb-undo")) {
@@ -2108,7 +2129,7 @@
         sheetStatus("Restored “" + it.label + "”.");
         // The Undo button is gone with the status text: the focus goes to the restored task's name.
         Array.prototype.forEach.call(sheet.querySelectorAll(".hb-list .hb-row"), function (r) {
-          if (r.getAttribute("data-id") === uid) { var f = r.querySelector(".hb-in-label"); try { if (f) f.focus(); } catch (e3) {} }
+          if (r.getAttribute("data-id") === uid) { r.querySelector("details").open = true; var f = r.querySelector(".hb-in-label"); try { if (f) f.focus(); } catch (e3) {} }
         });
       } else {
         // Refused: the message stays with an Undo button beside it (the only way back to this task), focused.
@@ -3413,20 +3434,23 @@
       host.hidden = !list.length;
       if (!list.length) { strip.hidden = true; return; }
       var doneN = list.filter(function (s) { return s.done(); }).length;
+      var progress = '<span class="fifteen-count" aria-hidden="true">' + doneN + ' / ' + list.length + '</span>' +
+        '<span class="sr">' + doneN + ' of ' + list.length + ' steps complete</span>';
       var current = run ? STEPS[run.i] : null;
-      if (allDone() && !run) {
+      var next = list.find(function (s) { return !s.done(); });
+      if (doneN === list.length && !run) {
         host.innerHTML = '<div class="fifteen-card is-done' + (justFinished ? " is-fresh" : "") + '" role="status">' +
           '<span class="fifteen-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.8 3.8 7.2-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
           '<span class="fifteen-text"><strong>Done for today</strong><span>' + list.map(function (s, i) { return i ? s.label.toLowerCase() : s.label; }).join(", ").replace(/, ([^,]*)$/, " and $1") + ': all finished. See you tomorrow.</span></span>' +
-          DOTS(list, null) + '</div>';
+          progress + '</div>';
       } else {
         var sub = run && current
           ? "Step " + (list.indexOf(current) + 1) + " of " + list.length + " · " + current.label + ". Tap to go back to it."
-          : doneN ? doneN + " of " + list.length + " done. Pick up where you left off."
-          : "French story, a lesson and a psalm.";
+          : doneN && next ? "Up next · " + next.label
+          : list.map(function (s) { return s.id==="story" ? "French story" : s.label; }).join(" · ");
         host.innerHTML = '<button type="button" class="fifteen-card fifteen-btn">' +
           '<span class="fifteen-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.8v10.4l8.2-5.2z" fill="currentColor"/></svg></span>' +
-          '<span class="fifteen-text"><strong>Today’s 15 minutes</strong><span>' + sub + '</span></span>' + DOTS(list, current) + '</button>';
+          '<span class="fifteen-text"><strong>Today’s 15 minutes</strong><span>' + sub + '</span></span>' + progress + '</button>';
         host.querySelector(".fifteen-btn").addEventListener("click", function () {
           if (run && current) go(current.href()); else { run = null; advance(); }
         });

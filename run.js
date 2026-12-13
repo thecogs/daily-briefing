@@ -129,7 +129,7 @@
         item.setAttribute("aria-label",description);
         item.prepend(mark);days.append(item);
       }
-      strip.querySelector("#runSummary").textContent=run ? summary(run) : count ? count+" of the last 7 days at 5 km or more" : "Log today’s distance, however far you went.";
+      strip.querySelector("#runSummary").textContent=run ? summary(run) : count ? count+" of the last 7 days at 5 km or more" : "Add distance and optional time.";
       open.hidden=!form.hidden;
       open.textContent = run ? "Edit run" : "Log run";
       open.setAttribute("aria-expanded",String(!form.hidden));
