@@ -281,3 +281,19 @@ test('Opening an edition retrieved earlier in this tab still works after disconn
     f.desk.clear();assert.equal(f.reader.tree.length,1);assert.ok(f.home.hidden);
   } finally {f.desk.clear();}
 });
+test('Global Finder searches only loaded Dispatch data and returns the exact story without a query or request',async()=>{
+  const client=archiveDB(),f=fixture(null,()=>client);
+  try {
+    await ready();await f.desk.show('archive');
+    const match=text=>text.normalize("NFD").replace(/\p{M}/gu,"").includes("cafe");
+    assert.equal(f.desk.findEditions(match).length,0);
+    byText(f.reader,'Load older editions').tap();await ready();
+    const before=client.log.length, results=f.desk.findEditions(match);
+    assert.equal(results.length,1);
+    assert.equal(results[0].href,'#dispatch/'+issues[10].issue_date+'/a');
+    assert.equal(f.location.hash,'');
+    assert.equal(client.log.length,before);
+    f.detach();
+    assert.equal(f.desk.findEditions(match).length,0);
+  } finally { f.desk.clear(); }
+});

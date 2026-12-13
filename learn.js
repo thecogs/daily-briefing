@@ -29,7 +29,8 @@
   var opts = null;
   var status = "idle";       // idle | loading | ready | failed
   var courses = [];
-  var byId = {};
+  var byId = Object.create(null);
+  const stories = new Map();
   var route = null;          // path parts while the Learn tab is showing, null otherwise
   var routeKey = null;
   var lastReading = null;  // In this session only. The stored history remains course-level.
@@ -270,7 +271,7 @@
     var c = {
       id: id, title: raw.title, emoji: str(raw.emoji) ? raw.emoji : "📘",
       tagline: str(raw.tagline) ? raw.tagline : "", description: str(raw.description) ? raw.description : "",
-      level: str(raw.level) ? raw.level : "", units: [], lessons: [], lessonById: {},
+      level: str(raw.level) ? raw.level : "", units: [], lessons: [], lessonById: Object.create(null),
       sources: cleanSources(raw.sources),
       color: SUBJECT_COLORS.indexOf(raw.color) !== -1 ? raw.color : ""
     };
@@ -318,14 +319,14 @@
       })
       .then(function (list) {
         courses = list.filter(Boolean);
-        byId = {};
+        byId = Object.create(null);
         courses.forEach(function (c) { byId[c.id] = c; });
         status = "ready";
       })
-      .catch(function () { courses = []; byId = {}; status = "failed"; })
+      .catch(function () { courses = []; byId = Object.create(null); status = "failed"; })
       .then(function () {
         refreshOutside();
-        if (route && !(route[0]==="markets" && opts.view.querySelector(".mk-page"))) render(false);
+        if (route && !opts.view.querySelector(".kv-page,.mk-page")) render(false);
         if (opts.onReady) { try { opts.onReady(); } catch (e) { console.error(e); } }
       });
   }
@@ -344,7 +345,16 @@
     var s = allDays();
     // 1970-01-01 is the row that holds AppState (state.js), never a day.
     var days = Object.keys(s).filter(function (k) { return DAY_RE.test(k) && k !== "1970-01-01"; }).sort();
-    var lessons = {}, qstate = {}, active = {}, answered = 0, correct = 0;
+    var lessons = Object.create(null), qstate = Object.create(null), active = {}, answered = 0, correct = 0;
+    const misses=new Map();
+    function attempt(id,r,day,quiz) {
+      const missed=Array.isArray(r.m) ? r.m : [];
+      for (const q of quiz) {
+        const key=id+"#"+q.i;
+        qstate[key]=missed.includes(q.i);
+        if (qstate[key]) misses.set(key,{day,at:Number.isSafeInteger(r.at) && r.at>0 && r.at<=2**51 ? r.at : Date.parse(day+"T12:00:00Z")});
+      }
+    }
     days.forEach(function (k) {
       var day = s[k] || {}, l = learnOf(day);
       if(day._cases && cases.some(c=>caseEntry(day,c))) active[k]=true;
@@ -360,35 +370,61 @@
         answered += t; correct += sc;
         active[k] = true;
         // Every question asked in this attempt is an event: missed ones go into review, the rest leave it.
-        var missed = Array.isArray(r.m) ? r.m : [];
-        var les = lessonFromKey(id);
-        var idx = les ? les.quiz.map(function (q) { return q.i; }) : [];
-        if (!les) for (var i = 0; i < t; i++) idx.push(i);
-        idx.forEach(function (qi) { qstate[id + "#" + qi] = missed.indexOf(qi) !== -1; });
-        missed.forEach(function (qi) { if (typeof qi === "number") qstate[id + "#" + qi] = true; });
+        const les=lessonFromKey(id);
+        if (les) attempt(id,r,k,les.quiz);
       });
+      const story=stories.get(day._story?.id);
+      if (story && validRec(day._story)) attempt("story/"+story.id,day._story,k,story.quiz);
       var cleared = clearedOf(day);
       cleared.forEach(function (q) { if (typeof q === "string") qstate[q] = false; });
       if (cleared.length) active[k] = true;
     });
-    return { lessons: lessons, qstate: qstate, active: active, answered: answered, correct: correct };
+    return { lessons, qstate, misses, active, answered, correct };
   }
   function learningStreak(p) {
+    if (window.Vault) for (const d of window.Vault.read().activity) p.active[d]=true;
     var d = new Date(opts.today() + "T00:00:00"), n = 0;
     if (!p.active[opts.dayKey(d)]) d.setDate(d.getDate() - 1);
     while (p.active[opts.dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
+  function subject(c) { return SPINES[c.id]?.label || c.title; }
+  function question(key) {
+    const hash=key.lastIndexOf("#"), path=key.slice(0,hash), index=Number(key.slice(hash+1));
+    const story=path.startsWith("story/") && stories.get(path.slice(6));
+    const lesson=story || lessonFromKey(path);
+    const q=lesson?.quiz.find(row=>row.i===index);
+    if (!q) return null;
+    return {key,q,lesson,course:lesson.course,subject:subject(lesson.course),
+      source:plain(lesson.title),href:story ? "#story/"+story.id : lessonHref(lesson)};
+  }
+  // A previous client may have cleared a miss in _review. Only unsolved
+  // misses or already-scheduled questions enter the daily queue.
+  function knowledge(data,p=progress()) {
+    const questions=[];
+    for (const key of new Set([...p.misses.keys(),...Object.keys(data.reviews)])) {
+      if (!key.includes("#")) continue;
+      const r=data.reviews[key], miss=p.misses.get(key);
+      if (!r && !p.qstate[key]) continue;
+      const item=question(key);
+      if (item) questions.push({...item,basis:p.qstate[key] && miss ? miss.at : r.basis,
+        day:miss?.day || r.due,review:r});
+    }
+    const subjects=courses.map(c=>({name:subject(c),color:c.color,href:courseHref(c),length:c.lessons.length,
+      done:c.lessons.filter(l=>p.lessons[c.id+"/"+l.id]).length}));
+    if (window.MarketStudy) subjects.push({name:"Markets",href:"#learn/markets",length:window.MarketStudy.readings.length,
+      done:window.MarketStudy.done(allDays()).size});
+    const plan=casePlan();
+    return {today:opts.today(),subjects,questions,cases:plan.due,caseHref:plan.due ? caseLink(plan.pick.c) : "#learn/cases"};
+  }
   function reviewPool(p) {
-    var out = [];
-    Object.keys(p.qstate).forEach(function (k) {
-      if (!p.qstate[k]) return;
-      var hash = k.lastIndexOf("#");
-      var les = lessonFromKey(k.slice(0, hash));
-      var qi = +k.slice(hash + 1);
-      var q = les && les.quiz.filter(function (x) { return x.i === qi; })[0];
-      if (q) out.push({ key: k, q: q, lesson: les, course: les.course });
-    });
+    const out=[], reviews=window.Vault?.read().reviews || {};
+    for (const [key,miss] of p.misses) {
+      const r=reviews[key];
+      if (!p.qstate[key] || (r?.basis===miss.at && r.passed)) continue;
+      const item=question(key);
+      if (item) out.push({...item,basis:miss.at,day:miss.day,review:r});
+    }
     out.sort(function (a, b) {
       return courses.indexOf(a.course) - courses.indexOf(b.course) || a.lesson.n - b.lesson.n || a.q.i - b.q.i;
     });
@@ -422,7 +458,8 @@
     var learn = learnOf(day) || (day._learn = {});
     var id = l.course.id + "/" + l.id;
     var prev = validRec(learn[id]) ? learn[id] : null;
-    var rec = { s: score, t: total, m: missed, at: Date.now() };
+    const last=prev?.at;
+    var rec = { s: score, t: total, m: missed, at: Math.max(Date.now(), Number.isSafeInteger(last) && last < 2**51 ? last + 1 : 0) };
     var prevBest = prev ? Math.max(prev.s, isFinite(prev.b) ? prev.b : 0) : 0;
     if (prevBest > score) rec.b = prevBest;
     learn[id] = rec;
@@ -431,7 +468,7 @@
       day._review.cleared = day._review.cleared.filter(function (q) { return String(q).indexOf(id + "#") !== 0; });
     }
     // Refused because another tab writes (the stored day is put back on screen): report it, record nothing more.
-    if (opts.persist(t.key) === false && window.Writer && !window.Writer.isWriter()) return false;
+    if (opts.persist(t.key) === false) return false;
     opts.setTaskDone("fact", true);
     if (l.course.id === FRENCH_ID) opts.setTaskDone("french", true);
     touch(l.course.id);
@@ -440,19 +477,22 @@
     return true;
   }
   // Under the button that couldn't save: why, and what to do.
-  function refusedNote(where) {
+  function refusedNote(where,message) {
     if (!where) return;
     var note = where.querySelector(".ln-ro");
     if (!note) { note = document.createElement("p"); note.className = "ln-ro"; note.setAttribute("role", "status"); where.appendChild(note); }
-    note.textContent = "Not saved: Daily Briefing is open in another tab. Press “Use here”, then try again.";
+    note.textContent = message || (window.Writer && !window.Writer.isWriter()
+      ? "Not saved. Daily Briefing is open in another tab. Press “Use here”, then try again."
+      : "Not saved. Check storage on this device, then try again.");
   }
   function recordCleared(key) {
     var t = todayRecord(), day = t.day;
     var r = day._review && typeof day._review === "object" && !Array.isArray(day._review) ? day._review : (day._review = {});
     if (!Array.isArray(r.cleared)) r.cleared = [];
     if (r.cleared.indexOf(key) === -1) r.cleared.push(key);
-    opts.persist(t.key);
+    if (!opts.persist(t.key) || opts.unsaved()) return false;
     refreshOutside();
+    return true;
   }
 
   // ---------------------------------------------------------------- speech
@@ -532,7 +572,7 @@
   function readingParts(root) {
     const parts = [];
     const content = ".ln-lesson-title,.ln-hook,.ln-p,.ln-h,.ln-list li,.ln-prose p,.ln-vl,.ln-cite," +
-      ".ln-callout-label,.ln-callout p,.ln-term dt,.ln-term dd,.ln-pair-orig,.ln-pair-tr,.ln-say-text,.ln-takeaways li";
+      ".ln-callout-label,.ln-callout p,.ln-term dt,.ln-term dd,.ln-pair-orig,.ln-pair-tr,.ln-say-text,.ln-takeaways li > span";
     root.querySelectorAll(content).forEach(node => {
       if (node.closest("[hidden],.is-omit")) return;
       // Keep utterances short, preferring sentence breaks to a mid-sentence cut.
@@ -789,8 +829,10 @@
     }
     html += pool
       ? '<a class="ln-today-review" href="#learn/review">' + ICON.review + '<span><strong>' + plural(pool, "question", "questions") + '</strong> waiting in Review</span>' + ICON.next + '</a>'
-      : '<p class="ln-today-review quiet">' + ICON.review + '<span>Nothing waiting in Review</span></p>';
+      : '<p class="ln-today-review quiet">' + ICON.review + '<span>No missed questions to drill</span></p>';
+    if (window.Recall) html+='<div class="kv-today"></div>';
     el.innerHTML = html;
+    window.Recall?.refresh();
     animateFills(el);
   }
   function paintMount(m) {
@@ -1110,8 +1152,26 @@
         const notes=x.past.filter(date=>caseEntry(days[date],c).note);
         return '<article class="cb-card"><a href="'+caseLink(c)+'"><span class="cb-label">'+caseNo(x.i)+' · '+esc(c.topic)+'</span><h3>'+esc(c.title)+'</h3>'+
           '<span class="cb-tag">'+caseBadge(x)+' →</span></a>'+
-          (notes.length?'<details><summary>'+plural(notes.length,"field note","field notes")+'</summary>'+notes.map(k=>'<p><b>'+esc(k)+'</b> '+esc(caseEntry(days[k],c).note)+'</p>').join("")+'</details>':"")+'</article>';
+          (notes.length?'<details><summary>'+plural(notes.length,"field note","field notes")+'</summary>'+notes.map(k=>'<p data-case-note="'+c.id+'/'+k+'"><b>'+esc(k)+'</b> <span>'+esc(caseEntry(days[k],c).note)+'</span></p>').join("")+'</details>':"")+'</article>';
       }).join("")+'</div></main>';
+  }
+  function showCases(root,id,date,fresh) {
+    root.innerHTML=caseIndex();
+    let target;
+    for (const row of root.querySelectorAll("[data-case-note]")) {
+      const [key,day]=row.dataset.caseNote.split("/");
+      const c=cases.find(x=>x.id===key);
+      if (window.Vault) row.append(document.createElement("br"),window.Vault.captureButton({
+        source:c.title+" · "+day,href:caseLink(c)+"/"+day,subject:SPINES[c.course]?.label || "Casebook",
+        text:row.querySelector("span").textContent,tags:["Casebook"]
+      },row,"Copy to Notes"));
+      if (key===id && day===date) {
+        row.closest("details").open=true;
+        row.tabIndex=-1; target=row;
+      }
+    }
+    after(fresh,true);
+    if (target) { target.focus({preventScroll:true}); target.scrollIntoView({block:"center"}); }
   }
   function caseHistory(day) {
     const saved=cases.filter(c=>caseEntry(day,c));
@@ -1228,9 +1288,15 @@
     const includes=s=>words.every(w=>norm(s).includes(w));
     const books=courses.filter(c=>includes(c.title)).map(c=>({label:c.title,detail:"Course",href:courseHref(c)}));
     const worked=cases.filter(c=>includes(c.topic+" "+c.title+" "+c.lead)).map(c=>({label:c.title,detail:"Casebook",href:caseLink(c)}));
+    const days=allDays(), fields=[];
+    for (const {c,past} of casePlan().list) for (const date of past) {
+      const text=caseEntry(days[date],c).note;
+      if (text && includes(text)) fields.push({label:c.title,detail:"Field note · "+date,href:caseLink(c)+"/"+date});
+    }
     const reading=searchLessons(words).map(({l,c})=>({label:plain(l.title),detail:c.title+" · "+l.minutes+" min",href:lessonHref(l)}));
     const market=(window.MarketStudy?.readings||[]).filter(r=>includes(r.title+" "+r.source+" "+r.publisher)).map(r=>({label:r.title,detail:"Markets · "+r.publisher,href:"#learn/markets/"+r.id}));
-    return books.concat(worked,market,reading);
+    const story=[...stories.values()].filter(s=>includes(s.title)).map(s=>({label:plain(s.title),detail:"French story",href:"#story/"+s.id}));
+    return books.concat(fields,worked,market,story,reading);
   }
   function bindSearch(root) {
     const field=root.querySelector(".cb-search input"), results=root.querySelector(".cb-results");
@@ -1387,6 +1453,7 @@
       (p.answered ? '<strong>'+Math.round(p.correct/p.answered*100)+'%</strong> accuracy' : '<strong>0</strong> quizzes taken')+'</span>' : '')+'<a href="#learn/study" class="study-link">'+(study ? 'My study session' : 'Plan a study session')+'</a>'+
       '<button type="button" data-shelf>All courses ↓</button></div>';
 
+    if (window.Recall) html+='<section class="kv-dashboard glass-thick" aria-label="Locked in"></section>';
     // Prefer the unfinished lesson the reader actually opened in this tab.
     // After a completion, use the next outstanding lesson in course order.
     const open = states.filter(x=>x.st.next);
@@ -1413,7 +1480,7 @@
     }
     html += pool
       ? '<a class="ln-today-review" href="#learn/review">' + ICON.review + '<span><strong>Review ' + plural(pool, "missed question", "missed questions") + '</strong> · Correct answers leave the pile.</span>' + ICON.next + '</a>'
-      : '<p class="ln-today-review quiet">' + ICON.review + '<span>Nothing to review. Questions you miss in a quiz will appear here.</span></p>';
+      : '<p class="ln-today-review quiet">' + ICON.review + '<span>No missed questions. Quiz mistakes also join your daily Recall queue.</span></p>';
     html += shelfFilters(states) + '<div class="ln-catalogue">';
     states.forEach(({c,st,stage,resume}) => {
       const cta = resume ? "Resume" : { started:"Continue", new:"Start", complete:"Review course" }[stage];
@@ -1597,18 +1664,30 @@
       var nextWrap = el.querySelector(".ln-qnext");
       nextWrap.hidden = false;
       paintProgress();
-      if (cfg.onAnswer) cfg.onAnswer(st.item, ok);
+      if (cfg.onAnswer) {
+        const saveAnswer=()=>{
+          const result=cfg.onAnswer(st.item,ok);
+          if (result===true) return true;
+          refusedNote(nextWrap,result);
+          return false;
+        };
+        if (!saveAnswer()) st.retry=saveAnswer;
+      }
       var btn = nextWrap.querySelector("[data-next]");
       try { btn.focus({ preventScroll: true }); } catch (e) {}
       nextWrap.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
     }
     function advance(st, velocity) {
       if (st !== current || st.leaving || !st.answered) return;
+      if (st.retry && st.retry()===false) return;
       st.leaving = true;
       if (st.anim) { st.anim.stop(); st.anim = null; }
       if (i + 1 >= items.length) {
         // A finish that couldn't be saved (another tab writes) keeps this card and its results for another try.
-        if (cfg.onDone(results) === false) { st.leaving = false; refusedNote(st.el.querySelector(".ln-qnext")); }
+        if (cfg.onDone(results) === false) {
+          st.leaving=false;
+          if (!cfg.handlesError) refusedNote(st.el.querySelector(".ln-qnext"));
+        }
         return;
       }
       i++;
@@ -1794,7 +1873,13 @@
       '<div class="ln-quiz-host"></div></div></div>';
     runQuiz(root.querySelector(".ln-quiz-host"), round, {
       context: true,
-      onAnswer: function (item, ok) { if (ok) recordCleared(item.key); },
+      onAnswer: function (item, ok) {
+        if (!window.Recall) return !ok || recordCleared(item.key);
+        const error=window.Recall.grade(item,ok ? 3 : 1,true);
+        if (error) return error;
+        refreshOutside();
+        return true;
+      },
       onDone: function (results) {
         var cleared = results.filter(function (r) { return r.ok; }).length;
         var left = reviewPool(progress()).length;
@@ -1826,7 +1911,15 @@
     // A course, its lessons, quiz and result take the course's subject colour (crumb included).
     var subj = status === "ready" && route.length && byId[route[0]] ? byId[route[0]].color : "";
     if (subj) root.setAttribute("data-subj", subj); else root.removeAttribute("data-subj");
-    if(route[0]==="markets" && route.length<=2 && window.MarketStudy) {
+    if (route[0]==="notes" && route.length<=2 && window.Vault) {
+      root.innerHTML=crumb("#learn","Learn");
+      window.Vault.notes(root,route[1]);
+    }
+    else if (route[0]==="recall" && route.length===1 && window.Recall && status!=="loading") {
+      root.innerHTML=crumb("#learn","Learn");
+      window.Recall.show(root);
+    }
+    else if(route[0]==="markets" && route.length<=2 && window.MarketStudy) {
       if(route[1] && !window.MarketStudy.readings.some(r=>r.id===route[1])) root.innerHTML=notFoundHTML("That reading");
       else window.MarketStudy.show(root,route[1],opts);
     }
@@ -1835,9 +1928,12 @@
       root.innerHTML=homeHTML();
       bindSearch(root);
       bindShelf(root);
+      window.Recall?.refresh();
     }
     else if(route[0]==="study" && route.length===1) studyPage(root);
-    else if(route[0]==="cases" && route.length===1) root.innerHTML=caseIndex();
+    else if(route[0]==="cases" && (route.length===1 || route.length===3)) {
+      showCases(root,route[1],route[2],fresh); return;
+    }
     else if(route[0]==="cases" && route.length===2) runCase(root,route[1]);
     else if (route[0] === "review" && route.length === 1) { startReview(); after(fresh, false); return; }
     else {
@@ -1845,7 +1941,12 @@
       if (!cl.c) root.innerHTML = notFoundHTML("That course");
       else if (route.length === 1) root.innerHTML = courseHTML(cl.c);
       else if (!cl.l) root.innerHTML = notFoundHTML("That lesson");
-      else { root.innerHTML = lessonHTML(cl.c, cl.l); bindNarration(root); lastReading = cl.l; touch(cl.c.id); }
+      else {
+        root.innerHTML=lessonHTML(cl.c,cl.l);
+        bindNarration(root);
+        window.Vault?.lesson(root,{source:plain(cl.l.title),subject:subject(cl.c),href:lessonHref(cl.l)});
+        lastReading=cl.l; touch(cl.c.id);
+      }
     }
     after(fresh, true);
   }
@@ -1882,6 +1983,16 @@
   // ---------------------------------------------------------------- public interface
   window.Learn = {
     findStudy: findStudy,
+    subjects: ()=>courses.map(subject),
+    reloadRoute: ()=>{ if (route && !opts.view.querySelector(".kv-page,.mk-page,.kv-recall")) render(false); },
+    knowledge,
+    stories(list) {
+      stories.clear();
+      for (const s of list) stories.set(s.id,{id:s.id,title:s.title,n:stories.size+1,
+        course:{id:FRENCH_ID,title:"French",emoji:"",color:"navy"},quiz:s.quiz.map(cleanQuestion).filter(Boolean)});
+      if (opts && status==="ready") refreshOutside();
+      window.BriefFinder?.refreshStudy?.();
+    },
     /*
      * options:
      *   view        element the Learn routes render into
@@ -1959,6 +2070,7 @@
       var qs = (Array.isArray(questions) ? questions : []).map(cleanQuestion).filter(Boolean);
       if (!host || !qs.length) return false;
       runQuiz(host, qs.map(function (q) { return { q: q }; }), {
+        handlesError: cfg?.handlesError,
         onDone: function (results) {
           var score = results.filter(function (r) { return r.ok; }).length;
           var missed = results.filter(function (r) { return !r.ok; }).map(function (r) { return r.item.q.i; });

@@ -404,6 +404,7 @@
     let editionSeq = 0, archiveSeq = 0, lastSync = 0, toastTimer, editing = null;
     let mainController, archiveController;
     // Session memory only. The URL carries a date or the word "archive"/"preview", never a search or file.
+    let targetStory, lastOpened;
     let preview = null, fileSeq = 0, query = "", returnDate = "", archive = [], more = true;
     const agenda = () => model.merge(state.get("agenda"));
     const board = $("div","dp-board");
@@ -1008,6 +1009,7 @@
           if (!current()) return;
           archive=(reset ? [] : archive).concat(page.issues.map(e=>({e,index:searchText(e)})));
           more=page.more;
+          root.BriefFinder?.refreshStudy?.();
         } catch { failed=reset ? "reset" : "page"; }
         finally { clearTimeout(timeout); }
         if (current()) {busy=false; paint();}
@@ -1058,7 +1060,7 @@
         bar.append($("h2","dp-sub",label),up);sec.append(bar);
         jumps.append(button(label,"dp-jump",()=>goTo(sec)));sheet.append(sec);return sec;
       }
-      let forecast=null;
+      let forecast=null, target=null;
       if (e.drive_file_id || e.attachments?.length || e.page_url) {
         const files=$("details","dp-menu dp-files"),links=$("div","dp-sources");
         files.append($("summary","","Originals and attachments"));
@@ -1083,6 +1085,10 @@
           for (const source of item.sources) foot.append(link(source.label+" ↗",source.url));
           if (s.id==="french") foot.append(link("Open French deck →","#deck"));
           if (!local) foot.append(action(e,"s-"+item.id,"+ Add to today",item.title));
+          if (!local && root.Vault) foot.append(root.Vault.captureButton({
+            source:item.title,subject:s.id==="french" ? "French" : "Dispatch",href:"#dispatch/"+e.issue_date+"/"+item.id
+          },story));
+          if (item.id===targetStory) target=story;
           story.append(foot); sec.append(story);
         }
       });
@@ -1098,6 +1104,8 @@
       if (!opts.sampleDate) end.append(local ? previewControl() : link("Browse archive","#dispatch/archive"));
       dateForecast(sheet,e);
       sheet.append(end); reader.append(sheet); updateActions(); focusHeading(heading);
+      if (!local) lastOpened=e;
+      if (target) {target.tabIndex=-1;goTo(target);}
       if (window.BriefMotion) window.BriefMotion.enter(sheet,".dp-lead,.dp-intro,.dp-window");
     }
     // A cold deep link can open the reader before the poem, verse and
@@ -1189,7 +1197,7 @@
       try {
         const edition = await fetchDate(day,false,mainController);
         if (!active() || seq!==editionSeq) return;
-        latest=edition; issueError=false;
+        latest=edition; issueError=false; root.BriefFinder?.refreshStudy?.();
       } catch {
         if (!active() || seq!==editionSeq) return;
         issueError=true;
@@ -1204,7 +1212,8 @@
         else if (readerStatus) editionStatus(readerStatus,viewing);
       }
     }
-    async function show(date) {
+    async function show(date,storyId) {
+      targetStory=storyId;
       if (!active()) return;
       readingWatch?.disconnect();
       const seq=++archiveSeq;
@@ -1230,7 +1239,7 @@
       }
       archiveController = new AbortController();
       readerNav(date); reader.append($("p","dp-empty","Opening the archive…"));
-      const cached=archive.find(entry=>entry.e.issue_date===date);
+      const cached=archive.find(entry=>entry.e.issue_date===date) || (lastOpened?.issue_date===date ? {e:lastOpened} : null);
       try {
         const e=await fetchDate(date,true,archiveController);
         if (!active() || seq!==archiveSeq) return;
@@ -1276,10 +1285,21 @@
         }
       })));
     }
-    return {show,refresh,findTasks,hasDraft:()=>!!editing || !!input.value.trim(),clear() {
+    function findEditions(match) {
+      if (!active()) return [];
+      const rows=new Map(archive.map(row=>[row.e.issue_date,row]));
+      for (const e of [lastOpened,latest,viewing]) if (e) rows.set(e.issue_date,{e,index:searchText(e)});
+      return [...rows.values()].filter(({e,index})=>match(e.issue_date+" "+index))
+        .sort((a,b)=>b.e.issue_date.localeCompare(a.e.issue_date)).map(({e})=>{
+          const story=e.sections.flatMap(s=>s.items).find(i=>match(i.title+" "+i.body));
+          return {label:story?.title || e.headline,detail:"Dispatch · "+e.issue_date,
+            href:"#dispatch/"+e.issue_date+(story ? "/"+story.id : "")};
+        });
+    }
+    return {show,refresh,findTasks,findEditions,hasDraft:()=>!!editing || !!input.value.trim(),clear() {
       readingWatch?.disconnect();
       destroyed=true; mainController?.abort(); archiveController?.abort(); clearInterval(pulse);
-      archive=[]; preview=null; query=returnDate="";
+      archive=[]; preview=lastOpened=null; query=returnDate="";
       clearTimeout(toastTimer);unsubscribe(); window.removeEventListener("online",refresh);
       window.removeEventListener("focus",onFocus);document.removeEventListener("visibilitychange",onFocus);
       feedback.remove(); home.replaceChildren(); home.hidden=true; reader.replaceChildren(); latest=viewing=readerStatus=null;
@@ -1290,7 +1310,8 @@
     init(opts) { view?.clear(); view = mount(opts); },
     findTasks(match) { return view?.findTasks(match) || []; },
     hasDraft() { return !!view?.hasDraft(); },
-    show(date) { return view?.show(date); }, refresh() { return view?.refresh(); },
+    findEditions(match) { return view?.findEditions(match) || []; },
+    show(date,storyId) { return view?.show(date,storyId); }, refresh() { return view?.refresh(); },
     clear() { view?.clear(); view=undefined; }
   };
   if (typeof module !== "undefined" && module.exports) module.exports = { validIssue, actionID, requestEdition, archivePage, driveURL, readPreview, searchText };

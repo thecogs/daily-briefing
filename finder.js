@@ -2,6 +2,10 @@
 (function () {
   "use strict";
   const clean = v => String(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").toLowerCase().trim();
+  const matcher = query => {
+    const tokens=clean(query).split(/\s+/).filter(Boolean);
+    return value=>{const text=clean(value);return tokens.every(w=>text.includes(w));};
+  };
   const byId = id => document.getElementById(id);
   const node = (tag,text,cls) => {
     const el=document.createElement(tag);
@@ -24,6 +28,8 @@
       ["French conversation","Today","tile-french","français play words language"],
       ["Crossword","Today","tile-crossword","puzzle games"],
       ["Learn","#learn","","library lessons courses"],
+      ...(window.Vault ? [["Notes","#learn/notes","","vault knowledge tags tutors takeaways"]] : []),
+      ...(window.Recall ? [["Recall","#learn/recall","","review due cards questions"]] : []),
       ...(window.MarketStudy ? [["Markets","#learn/markets","","finance investing index funds bonds inflation"]] : []),
       ["Study session","#learn/study","","5 10 15 30 minutes study plan course"],
       ["Casebook","#learn/cases","","systems field notes"],
@@ -58,7 +64,7 @@
     function paint(expandFrom=0) {
       const actionsOnly=field.value.trimStart().startsWith(">");
       const words=clean(field.value.trimStart().replace(/^>/,"")).split(/\s+/).filter(Boolean);
-      const match=s=>words.every(w=>clean(s).includes(w));
+      const match=matcher(words.join(" "));
       list.replaceChildren();
       let total=0, firstNew;
       function group(heading,items) {
@@ -131,11 +137,19 @@
           target.scrollIntoView({block:"center"});
         } else control.click();
       }}));
+      if (window.Vault && match("new note capture save takeaway")) {
+        actions.unshift({label:"New note",detail:"Action",action:()=>window.Vault.quick()});
+      }
       if (!words.length || !links.length) group("Actions",actions);
       if (!actionsOnly) group("Today’s reading",(opts.readings?.()||[]).filter(item=>match(item.label+" "+item.detail)));
       group(words.length?"Sections":"Quick access",links);
       if (words.length && links.length) group("Actions",actions);
-      if (words.length && !actionsOnly) group("Study",window.Learn?.findStudy?.(field.value)||[]);
+      if (words.length && !actionsOnly) {
+        group("Notes",window.Vault?.find(match)||[]);
+        group("Bible",window.Bible?.findRefs?.(field.value)||[]);
+        group("Dispatch",window.DispatchDesk?.findEditions?.(match)||[]);
+        group("Study",window.Learn?.findStudy?.(field.value)||[]);
+      }
       const count=list.querySelectorAll(".find-row").length;
       if (!count) {
         list.append(node("p","No matches. Try a task name, a subject or a section.","find-empty"));
@@ -213,6 +227,9 @@
         e.preventDefault();
         if (dialog.open) dialog.close(); else launch();
       }
+      // A native search field can swallow Escape to clear itself. The palette
+      // promises Escape closes it, including when the query has a value.
+      if (dialog.open && e.key==="Escape" && !composing) { e.preventDefault(); dialog.close(); return; }
       if (!dialog.open || !["ArrowDown","ArrowUp"].includes(e.key)) return;
       const choices=[field,...list.querySelectorAll("button")];
       const i=Math.max(0,choices.indexOf(document.activeElement));
@@ -224,5 +241,5 @@
       if (dialog.open && location.hash!==openedHash) dialog.close();
     });
   }
-  window.BriefFinder={init};
+  window.BriefFinder={init,matcher};
 })();

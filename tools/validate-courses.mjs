@@ -63,7 +63,7 @@ function checkQuestion(w, q) {
 }
 
 for (const id of ids) {
-  if (["study", "markets", "cases", "review"].includes(id)) err(id, "id is reserved by a Learn route");
+  if (["study", "markets", "cases", "review", "notes", "recall"].includes(id)) err(id, "id is reserved by a Learn route");
   const file = join(root, `${id}.json`);
   if (!existsSync(file)) { err(id, "file missing"); continue; }
   let c;

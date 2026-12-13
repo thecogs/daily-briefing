@@ -124,6 +124,7 @@
     paint();
     const article=add(page,"article","","mk-article");
     add(article,"h3",selected.title);
+    if (root.Vault) article.append(root.Vault.captureButton({subject:"Markets",source:selected.title,href:"#learn/markets/"+selected.id},article));
     add(article,"p","Read the source online or try the question here.","mk-intro");
     const source=add(article,"a",selected.publisher+"  ·  "+selected.source+" ↗","mk-source");
     source.href=selected.url;source.target="_blank";source.rel="noopener noreferrer";

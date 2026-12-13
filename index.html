@@ -491,6 +491,8 @@
         </nav>
         <nav class="study-links" aria-label="Study shortcuts">
           <strong class="study-heading">Study</strong>
+          <a href="#learn/notes" id="notesShortcut" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4M2 6h4M2 10h4M2 14h4M2 18h4M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>Notes</a>
+          <a href="#learn/recall" id="recallShortcut" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg>Recall<span id="sideRecall"></span></a>
           <a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></svg>French story</a>
           <a href="#deck"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>Word deck<span id="sideDue" hidden></span></a>
           <a href="#learn/cases"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></svg>Casebook</a>
@@ -638,13 +640,14 @@
 <dialog class="find-sheet" id="finder" aria-label="Search Daily Briefing">
   <form method="dialog" class="find-head">
     <svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg>
-    <input type="search" id="finderField" name="query" aria-label="Search tasks, lessons and sections" placeholder="Search Daily Briefing" autocomplete="off" maxlength="90" enterkeyhint="search" autofocus>
+    <input type="search" id="finderField" name="query" aria-label="Search tasks, lessons, notes, Bible references and Dispatch" placeholder="Search Daily Briefing" autocomplete="off" maxlength="90" enterkeyhint="search" autofocus>
     <button class="bar-control" type="button" aria-label="Cancel search">Cancel</button>
   </form>
   <div id="findResults"></div>
   <div class="find-help"><kbd>↑ ↓</kbd> Select <kbd id="openKey">Return</kbd> Open <kbd>Esc</kbd> Close <kbd>&gt;</kbd> Actions</div><span class="sr" id="findStatus" role="status"></span>
 </dialog>
 <div class="fifteen-strip glass-thick" id="fifteenStrip" role="region" aria-label="Today’s 15 minutes" hidden></div>
+<div class="shell-toast glass-thick" id="noteStatus" role="status" hidden></div>
 <div class="shell-toast glass-thick" id="updateToast" role="status" hidden><span>Updated. Reload to use the new version.</span><button class="btn primary" type="button" id="updateReload">Reload</button></div>
 
 <script src="motion.js"></script>
@@ -656,6 +659,8 @@
 <script defer src="dispatch.js"></script>
 <script defer src="french-play.js"></script>
 <script defer src="finder.js"></script>
+<script defer src="vault.js"></script>
+<script defer src="recall.js"></script>
 <script defer src="history.js"></script>
 <script defer src="practice.js"></script>
 <script defer src="run.js"></script>
@@ -873,7 +878,7 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
-    "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
+    "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
@@ -883,7 +888,7 @@
     '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button",   // word deck
     ".hb-dialog [data-hb]", ".hb-in-label", ".hb-in-emoji", ".hb-add button", "[data-hb-undo]"                 // the daily list
   ].join(",");
-  var WRITE_FORMS = "#runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
+  var WRITE_FORMS = "#noteForm, #runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
   var readOnly = false;
   (function () {
     var s = document.createElement("style");
@@ -1211,6 +1216,8 @@
     if (event === "SIGNED_OUT" || (session && bootedAs && bootedAs !== session.user.id)) {
       window.BriefPractice?.reset?.();
       window.Learn?.stopSpeech?.();
+      window.Vault?.clear();
+      document.getElementById("finder")?.close();
     }
     if (!session) {
       if (event === "SIGNED_OUT") {
@@ -2436,7 +2443,7 @@
 
   // ---- French story of the day: data/french-stories.json, one story a day with a short quiz ----
   // The file is optional. If it is missing or malformed, the French tile shows what it had before.
-  // Finishing the quiz records today's tasks._story = { id, s: score, t: total, at: ms } ("_" keys are
+  // Finishing the quiz records today's tasks._story = { id, s: score, t: total, m: missed, at: ms } ("_" keys are
   // never counted as habits) and ticks French, the same as finishing a French lesson.
   function strOK(v) { return typeof v === "string" && v.trim().length > 0; }
   function escAttr(s) { return esc(s).replace(/"/g, "&quot;"); }
@@ -2470,26 +2477,28 @@
   }
   // Today's story, or null if the file is missing or has none. Fetched once, shared by the French tile
   // and the #story page (the first step of "Today's 15 minutes").
-  var storyPromise = null, storySlots = [];
+  var storyPromise = null, storySlots = [], storyLibrary = [];
   function todayStory() {
     return storyPromise || (storyPromise = fetch("data/french-stories.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("stories " + r.status); return r.json(); })
-      .then(function (list) { var stories = cleanStories(list); return stories.length ? pickStory(stories) : null; })
+      .then(function (list) { storyLibrary = cleanStories(list);
+        whenModules(()=>callModule(window.Learn,"stories",[storyLibrary]));
+        return storyLibrary.length ? pickStory(storyLibrary) : null; })
       .catch(function () { return null; }));
   }
   function mountFrenchStory(slot, onShown) {
-    todayStory().then(function (s) {
+    todayStory().then(s=>whenModules(function () {
       if (!s) return;
       renderStory(slot, s);
       slot.hidden = false;
       onShown();
       if (fifteen) fifteen.paint();
-    });
+    }));
   }
-  function renderStory(slot, s) {
+  function renderStory(slot, s, archive) {
     var L = window.Learn && Learn.quiz ? Learn : null;
     var fmt = L ? L.fmt : function (t) { return esc(String(t).replace(/\*/g, "")); };
-    var html = '<div class="fs-eyebrow"><span>Story of the day</span>' + (s.when ? '<span>' + esc(s.when) + '</span>' : '') + '</div>' +
+    var html = '<div class="fs-eyebrow"><span>' + (archive ? 'French story' : 'Story of the day') + '</span>' + (s.when ? '<span>' + esc(s.when) + '</span>' : '') + '</div>' +
       '<h3 class="fs-title" lang="fr">' + fmt(s.title) + '</h3>';
     var listenAll = L ? L.listenHTML("Listen") : "";
     if (listenAll) html += '<div class="fs-tools">' + listenAll +
@@ -2506,14 +2515,17 @@
           return '<div class="fs-term"><dt lang="fr">' + fmt(g[0]) + '</dt><dd>' + fmt(g[1]) + '</dd></div>';
         }).join("") + '</dl></details>';
     }
-    if (L && s.quiz.length) html += '<div class="fs-quiz"></div>';
+    if (!archive && L && s.quiz.length) html += '<div class="fs-quiz"></div>';
     if (s.source) {
       html += '<div class="fs-source"><a class="btn-link" href="' + escAttr(s.source.url) + '" target="_blank" rel="noopener">Read the original ↗</a>' +
         (s.source.name ? '<span class="note">' + esc(s.source.name) + '</span>' : '') +
         s.further.map(row=>'<a class="btn-link" href="' + escAttr(row.url) + '" target="_blank" rel="noopener">' + esc(row.name) + ' ↗</a>').join("") + '</div>';
     }
     slot.innerHTML = html;
-    if (storySlots.indexOf(slot) === -1) storySlots.push(slot);
+    const add = callModule(window.Vault,"captureButton",[{subject:"French",source:s.title,href:"#story/"+s.id},slot]);
+    if (add) (slot.querySelector(".fs-tools") || slot.querySelector(".fs-eyebrow")).append(add);
+    storySlots = storySlots.filter(other=>other.isConnected);
+    if (!archive && storySlots.indexOf(slot) === -1) storySlots.push(slot);
 
     // Listen without a transcript, then compare one paragraph at a time.
     var mode = slot.querySelector(".fs-hide"), speed = slot.querySelector(".fs-speed");
@@ -2583,15 +2595,17 @@
     function start() {
       quizEl.innerHTML = '<div class="fs-quiz-host"></div>';
       var ok = L.quiz(quizEl.firstChild, s.quiz, {
-        onDone: function (score, total) {
+        onDone: function (score, total, missed) {
           ensureToday();
           // The score and the French tick are saved together, at once; only the tile folding away waits,
           // so closing the app during that beat loses nothing.
           var tick = !todayState.french;
-          todayState._story = { id: s.id, s: score, t: total, at: Date.now() };
+          const prev = todayState._story?.at;
+          todayState._story = { id: s.id, s: score, t: total, m: missed, at: Math.max(Date.now(), Number.isSafeInteger(prev) && prev < 2**51 ? prev + 1 : 0) };
           if (tick) todayState.french = true;
           // Refused because another tab writes: the quiz keeps its result for another try ("Use here" first).
-          if (persistDay(key) === false && window.Writer && !Writer.isWriter()) return false;
+          if (persistDay(key) === false) return false;
+          callModule(window.Learn,"refresh");
           paintCTA(true);
           storySlots.forEach(function (other) { if (other !== slot && other.isConnected) renderStory(other, s); });
           try { quizEl.scrollIntoView({ block: "nearest", behavior: reduceMotionMQ.matches ? "auto" : "smooth" }); } catch (e) {}
@@ -2675,7 +2689,7 @@
         try {
           window.speechSynthesis.cancel();
           var u = new SpeechSynthesisUtterance(f.fr);
-          const voice = window.Learn?.voiceFor("fr-CA");
+          const voice = window.Learn?.voiceFor?.("fr-CA");
           u.lang = voice?.lang || "fr-CA"; u.rate = 0.9;
           if (voice) u.voice = voice;
           window.speechSynthesis.speak(u);
@@ -3209,6 +3223,7 @@
     }
   }
   function showDue(due) {
+    window.Recall?.refresh();
     var badge = document.getElementById("sideDue");
     badge.hidden = !(due > 0);
     badge.textContent = due > 0 ? due + " due" : "";
@@ -3274,9 +3289,9 @@
     }
     if ((entered || force) && r.view === "history") renderHistoryTab();
     if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
-    if ((entered || force) && r.view === "story") showStory();
+    if (r.view === "story") showStory(parts[1]);
     if (r.view === "dispatch" || prevView === "dispatch") {
-      callModule(window.DispatchDesk, "show", [r.view === "dispatch" ? (parts[1] || "") : null]);
+      callModule(window.DispatchDesk, "show", [r.view === "dispatch" ? (parts[1] || "") : null, parts[2]]);
     }
     if (window.Learn) Learn.show(r.view === "learn" ? parts.slice(1) : null);
     refreshShortcuts();
@@ -3292,15 +3307,17 @@
   }
 
   // ---- #story: today's French story on its own page (same renderer as the French tile) ----
-  function showStory() {
+  function showStory(id) {
     var v = views.story;
     v.innerHTML = '<nav class="ln-crumb" aria-label="Back"><a class="ln-back glass-chip" href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span></a></nav>' +
       '<div class="ln-page narrow"><article class="story-page glass-thick" data-subj="navy"><section class="fs" aria-label="French story of the day"><p class="note">Loading today’s story…</p></section></article></div>';
     var slot = v.querySelector(".fs");
-    todayStory().then(function (s) {
+    todayStory().then(function (pick) {
       if (!slot.isConnected) return;
+      const s = id ? storyLibrary.find(row=>row.id===id) : pick;
+      if (id && !s) { slot.textContent="This story is unavailable."; return; }
       if (!s) { slot.innerHTML = '<p class="note">Today’s story couldn’t load. Check your connection, then try again.</p>'; return; }
-      renderStory(slot, s);
+      renderStory(slot, s, s!==pick);
     });
   }
 
@@ -3515,7 +3532,7 @@
   // verse, story, fact, Mass readings) when that interrupts nothing: on Today or History, nothing being
   // typed, no active puzzle. Otherwise the reload waits for the next visit to Today or History (route above).
   function sessionInProgress() {
-    return window.BriefPractice?.busy?.() || window.BriefRun?.busy?.() || window.DispatchDesk?.hasDraft?.();
+    return window.Vault?.busy?.() || window.BriefPractice?.busy?.() || window.BriefRun?.busy?.() || window.DispatchDesk?.hasDraft?.();
   }
   function newDayCheck() {
     if (!ensureToday() && !rolledOver) return false;
@@ -3539,6 +3556,10 @@
   reconcileToday();
 
   whenModules(function () {
+    document.getElementById("notesShortcut").hidden=!window.Vault;
+    document.getElementById("recallShortcut").hidden=!window.Recall;
+    callModule(window.Vault,"init",[{today:function () { ensureToday(); return key; }}]);
+    callModule(window.Learn,"refresh");
     if (window.DispatchDesk) {
       callModule(window.DispatchDesk, "init", [{
         home: document.getElementById("dayDesk"), reader: views.dispatch, readings: readingsToday,
@@ -3574,6 +3595,7 @@
     }]);
     if (window.BriefFinder) callModule(window.BriefFinder,"init",[{today:goToday,visit:visitActivity,readings:readingsToday}]);
     refreshShortcuts();
+    if (currentView === "learn") callModule(window.Learn,"reloadRoute");
     if (currentView) route(true);
     else if (fifteen) fifteen.paint();
   });

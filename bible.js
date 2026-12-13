@@ -345,6 +345,7 @@
         books.forEach(function (b) { byId[b.id] = b; });
         keyIndex = null; planCache = {};
         idxStatus = "ready";
+        window.BriefFinder?.refreshStudy?.();
       })
       .catch(function (e) { idxStatus = "failed"; idxPromise = null; throw e; });
     return idxPromise;
@@ -1289,6 +1290,11 @@
       '<button type="button" class="bb-vbtn" data-act="v-link">' + ICON.link + 'Copy link</button>' +
       (navigator.share ? '<button type="button" class="bb-vbtn" data-act="v-share">' + ICON.share + 'Share</button>' : "") +
       '<button type="button" class="bb-vbtn bb-vclose" data-act="v-close" aria-label="Close">' + ICON.close + '</button>';
+    if (window.Vault) {
+      const button = window.Vault.captureButton({subject:"Scripture",source:ref(b,R.c,v),href:href(R.b,R.c,v)},p);
+      button.className="bb-vbtn";
+      bar.insertBefore(button,bar.querySelector(".bb-vclose"));
+    }
     p.insertAdjacentElement("afterend", bar);
     p.classList.add("is-active");
     var n = p.querySelector(".bb-n");
@@ -1850,6 +1856,9 @@
       el.hidden = false;
       paintMount(el);
       return true;
+    },
+    findRefs: function (query) {
+      return idxStatus === "ready" ? parseJump(query).filter(r=>r.ok).map(r=>({label:r.label,detail:"Bible",href:r.href})) : [];
     },
     nextPsalmRoute: nextPsalmRoute,
     loadBook: loadBook

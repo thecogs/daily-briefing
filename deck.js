@@ -1491,7 +1491,7 @@
     return tallyOf(cards, st, dayNum()).toReview;
   }
 
-  window.Deck = { init: init, mountTile: mountTile, show: show, addStory: addStory, dueCount: dueCount };
+  window.Deck = { init: init, mountTile: mountTile, show: show, addStory: addStory, dueCount: dueCount, schedule: schedule, dayFromKey: dayFromKey };
 
   // Test hook: only when a test page sets window.__DECK_TEST__ before loading this file. window.Deck stays as above.
   if (window.__DECK_TEST__) {

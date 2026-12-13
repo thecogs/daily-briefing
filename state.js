@@ -1452,6 +1452,7 @@
     const line = (s,n) => typeof s === "string" && s.length <= n && !/[\x00-\x1f]/.test(s);
     function validLink(s) {
       if (!line(s,1024)) return false;
+      if (/^#learn\/cases\/[a-z0-9-]+\/\d{4}-\d\d-\d\d$/.test(s)) return day(s.slice(-10));
       if (!s || /^#(?:learn\/[a-z0-9-]+\/[a-z0-9-]+|story\/[a-z0-9-]+|bible\/[a-z0-9-]+\/\d{1,3}(?:\/\d{1,3})?|dispatch\/\d{4}-\d\d-\d\d(?:\/[a-z0-9-]+)?)$/.test(s)) return true;
       if (!/^https:\/\/[^/]/i.test(s) || /[\s\\<>"`]/.test(s)) return false;
       try {
