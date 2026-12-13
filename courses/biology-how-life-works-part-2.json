@@ -527,7 +527,7 @@
             },
             {
               "type": "p",
-              "text": "Other long studies point the same way. In bighorn sheep at Ram Mountain in Alberta, David Coltman and colleagues found in 2005 that the traits most closely tied to lifetime reproductive success had the lowest heritabilities, mainly because those traits carry large amounts of non-genetic variation. The Galápagos finches, followed for thirty years, showed selection that changed direction with the weather, so the end state could not have been predicted at the start."
+              "text": "Other long studies point the same way. In bighorn sheep at Ram Mountain in Alberta, David Coltman and colleagues found in 2005 that the traits most closely tied to lifetime reproductive success had the lowest heritabilities. Those traits also had high residual variance. This variation left unexplained by the model helped account for the low ratios. The Galápagos finches, followed for thirty years, showed selection that changed direction with the weather, so the end state could not have been predicted at the start."
             },
             {
               "type": "p",
@@ -624,9 +624,9 @@
             },
             {
               "type": "mcq",
-              "q": "In bighorn sheep, traits most closely tied to lifetime reproductive success had the lowest heritabilities. What was the main reason identified?",
+              "q": "In bighorn sheep, traits most closely tied to lifetime reproductive success had the lowest heritabilities. Which finding helped explain that pattern?",
               "options": [
-                "More non-genetic variation in those traits",
+                "Greater residual variation in those traits",
                 "Those traits had no genes affecting them",
                 "The traits were measured with no error",
                 "Selection had added genetic variance to them"
@@ -2055,7 +2055,7 @@
           "body": [
             {
               "type": "p",
-              "text": "The mouse was in one place. The rustling was in another. In an experiment reported in 1958 by Roger Payne and William Drury, a mouse towed a wad of paper through a darkened room. A barn owl struck the paper. The difference between the two targets matters. Darkness removed the visible outline of the mouse, and the strike followed the sound even when it came from behind the animal. How can two ears locate a sound both horizontally and vertically?"
+              "text": "The mouse was in one place. The rustling was in another. In an experiment reported in 1958 by Roger Payne and William Drury, a mouse towed a wad of paper through a darkened room. In the dark, a barn owl struck the rustling paper trailing behind the mouse, just where the sound came from. How can two ears locate a sound both horizontally and vertically?"
             },
             {
               "type": "p",

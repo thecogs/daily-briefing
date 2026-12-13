@@ -1603,7 +1603,7 @@
             {
               "type": "callout",
               "label": "The quiet service problem",
-              "text": "The workbook's example is a service with 10 requests an hour. One failure in ten requests gives a 10 percent error rate. Divide 10 percent by the allowed 0.1 percent and the burn rate is 100. At steady traffic the service gets 7,200 requests in 30 days. One failure spends about 13.9 percent of its budget of 7.2 failures. Options include synthetic probe traffic, grouping related small services, adding retries with backoff and jitter, or a product decision to lower the objective."
+              "text": "The workbook's example is a service with 10 requests an hour. One failure in ten requests gives a 10 percent error rate. Divide 10 percent by the allowed 0.1 percent and the burn rate is 100. The workbook’s prose gives 1,000 here. Its own Table 5-4 shows that a rate of 1,000 would require every request to fail. At steady traffic the service gets 7,200 requests in 30 days. One failure spends about 13.9 percent of its budget of 7.2 failures. Options include synthetic probe traffic, grouping related small services, adding retries with backoff and jitter, or a product decision to lower the objective."
             },
             {
               "type": "p",

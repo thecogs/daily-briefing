@@ -14,6 +14,10 @@ When the owner says what they want to learn:
 
 To extend a course, append units or lessons. Never change or reuse an existing lesson `id`: progress is stored against `<course id>/<lesson id>`.
 
+For a second volume, append `-part-2` to the original course id and list it immediately after the first volume in `courses/index.json`. Learn uses this suffix to link the volumes and tracks progress separately.
+
+For Markets Mental Models and courses ending in `-part-2`, put each lesson’s sources in `data/lesson-sources.json` under `<course id>/<lesson id>` as an array of `{ "work": "...", "url": "https://..." }` entries. To use the lesson sources panel on another course, include its id in the panel condition in `learn.js`. Anthologies keep their own course-level sources.
+
 ## Course format
 
 ```json
@@ -53,7 +57,7 @@ To extend a course, append units or lessons. Never change or reuse an existing l
 
 | Colour | Use for |
 |---|---|
-| `navy` | French and other languages |
+| `navy` | French and other languages, Markets Mental Models |
 | `plum` | Poetry and literature |
 | `gold` | Scripture, prayer, the Bible |
 | `forest` | History, politics, ideas |
