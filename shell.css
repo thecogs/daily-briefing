@@ -1047,7 +1047,7 @@ body:not([data-tab="today"]) .front #dayDesk { display: none; }
 .dp-board .dp-editor .dp-link { min-height:44px; padding:0 .3rem; }
 .dp-board .dp-editor .dp-remove { margin-left:auto; }
 .dp-board .dp-period {--picker-inset:.68rem; padding-block:.45rem; padding-inline-start:.68rem}
-.dp-capture .dp-period {--picker-inset:.32rem; padding-inline-start:.25rem}
+.dp-capture .dp-period {--picker-inset:.32rem}
 @media (max-width:25rem) { .dp-board .dp-editor {column-gap:.42rem;} }
 /* A small railway ticket for the day's French conversation. */
 .fr-play:empty,.fr-play [hidden],.fr-play .voy-row:empty,.fr-play .voy-feedback:empty {display:none}

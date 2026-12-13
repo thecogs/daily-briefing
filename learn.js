@@ -1330,7 +1330,7 @@
       '<div class="study-pickers"><div role="group" aria-label="Time available">'+
       [5,10,15,30].map(n=>'<button type="button" data-budget="'+n+'">'+n+' min</button>').join("")+
       '</div><select aria-label="Study subject"><option value="">Mix subjects</option>'+
-      courses.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.title)+'</option>').join("")+'</select></div>'+
+      courses.map(c=>'<option value="'+esc(c.id)+'" title="'+esc(c.title)+'">'+esc(SPINES[c.id]?.label || c.title)+'</option>').join("")+'</select></div>'+
       '<div role="status" class="study-count"></div><div class="study-queue"></div>'+
       '<div class="study-footer"><button type="button" class="ln-btn">Build a new session</button><span>Saved lessons sync. This list stays in this tab.</span></div></div>';
     const subject=host.querySelector(".study-pickers select");
