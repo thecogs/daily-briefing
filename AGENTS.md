@@ -184,3 +184,5 @@ Scripture, poetry and literature courses (`scripture-study`, `poetry-and-literat
 Run `node --test tests/*.mjs tools/test-dispatch.mjs`, `node tools/test-state.mjs` and `NO_LOCKS=1 node tools/test-state.mjs`. Use the course, story and Mass validators above for content changes. On localhost, check a second tab is read-only until **Use here**, then test a reload offline. Cache counts in Account reflect the current scoped cache. A worker update should offer Reload without interrupting a draft.
 
 Check both themes with top tabs, a sidebar and the floating phone tabs. Almanac uses the sidebar automatically from 1280 CSS pixels and supports pinning it from 1024. Test tablet rotation, keyboard access, touch targets, reduced motion and Desk as well. Keep a control that only opens a sheet or disclosure available in a read-only tab. Fence the actions that save.
+
+Measure the rendered sizes of single-choice menus in WebKit and Chromium. WebKit can shrink a native menu to 21–23 pixels despite a 44-pixel CSS minimum. Keep the native `select` and the shared arrow in `shell.css`. Use `background-color` for selected states so they retain that arrow.
