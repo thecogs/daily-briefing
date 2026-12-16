@@ -2249,6 +2249,10 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
   [data-workspace][data-design]:not([data-navigation="top"]) #pageRoot .folio-bar :is(.tab-btn,.study-links a) svg {color:inherit;width:1.1rem}
   [data-workspace][data-design]:not([data-navigation="top"]) #pageRoot .folio-bar #finderOpen,
   [data-workspace][data-design]:not([data-navigation="top"]) #sideLesson {background:var(--bg);border:1px solid var(--hairline)}
+  [data-workspace][data-design]:not([data-navigation="top"]) #pageRoot .tabbar,
+  [data-workspace][data-design]:not([data-navigation="top"]) .study-links {gap:0}
+  [data-workspace][data-design]:not([data-navigation="top"]) .study-links {padding-block:.55rem 0;margin-top:.35rem}
+  [data-workspace][data-design]:not([data-navigation="top"]) #sideLesson {margin-top:.55rem;padding:.72rem;gap:.2rem}
   [data-workspace] #sideLesson strong {font:620 .95rem/1.35 var(--font-ui)}
 }
 [data-workspace][data-design] body[data-tab="today"] #pageRoot .front {
