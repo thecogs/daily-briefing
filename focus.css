@@ -57,6 +57,8 @@
 }
 .fc-event::before {content:"";position:absolute;inset:.15rem auto .15rem 0;width:.25rem;border-radius:1rem;background:var(--accent)}
 .fc-event small,.fc-name small {display:block;font-size:.85rem;color:var(--ink-soft);font-weight:500}
+.fc-timeline {list-style:none;margin:0;padding:0}
+.fc-at {display:none}
 .fc-event small {color:var(--accent);margin-bottom:.18rem}
 #view-focus .fc-event svg {grid-area:1/2/3/3;color:var(--ink-faint);width:1rem}
 .fc-task {display:flex;align-items:center;gap:.25rem;padding:.35rem 0;margin-inline:-.65rem}
@@ -193,4 +195,54 @@
   .fc-editor label:has(input[type=date]),.ft-row > :first-child {grid-column:1/-1}
   .ft-row {grid-template-columns:44px 44px 1fr;padding-top:.5rem}
   .ft-row > :last-child {justify-self:end}
+}
+
+/* Workspace schedule: the day's events in a time column of tinted blocks, each with its own coloured rule.
+   Tones come from the subject palette (data-tone), so light, dark and every scene keep checked contrast. */
+html[data-workspace] .fc-grid {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+html[data-workspace] .fc-timeline {display:grid;gap:.6rem;margin-top:1rem}
+html[data-workspace] .fc-slot {display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.8rem;align-items:start}
+html[data-workspace] .fc-at {
+  display:block;padding-top:.78rem;font-size:.8rem;line-height:1.3;font-weight:580;
+  color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+html[data-workspace] :is(.fc-all-day,.fc-continues) .fc-at {font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+html[data-workspace] .fc-block {
+  --tone:var(--accent);min-width:0;border-radius:.65rem;
+  background:color-mix(in srgb,var(--tone) 12%,var(--solid));box-shadow:inset .22rem 0 var(--tone);
+}
+html[data-workspace] .fc-block[data-tone="navy"] {--tone:var(--navy)}
+html[data-workspace] .fc-block[data-tone="teal"] {--tone:var(--teal)}
+html[data-workspace] .fc-block[data-tone="plum"] {--tone:var(--plum)}
+html[data-workspace] .fc-block[data-tone="forest"] {--tone:var(--forest)}
+html[data-workspace] .fc-block[data-tone="gold"] {--tone:var(--gold)}
+html[data-workspace] .fc-block[data-tone="brick"] {--tone:var(--brick)}
+html[data-workspace] .fc-continues .fc-block {
+  background:color-mix(in srgb,var(--tone) 7%,var(--solid));
+  box-shadow:inset .22rem 0 color-mix(in srgb,var(--tone) 50%,var(--solid));
+}
+html[data-workspace] #view-focus .fc-event {
+  margin:0;padding:.72rem .6rem .78rem 1.05rem;border-radius:inherit;grid-template-columns:minmax(0,1fr) auto;
+}
+html[data-workspace] #view-focus .fc-event::before {content:none}
+html[data-workspace] #view-focus .fc-event small {color:var(--tone);font-size:.78rem;font-weight:640;margin-bottom:.22rem}
+html[data-workspace] .fc-length {color:var(--ink-soft);font-weight:540;white-space:nowrap}
+html[data-workspace] .fc-what {font-weight:600;line-height:1.3}
+html[data-workspace] #view-focus .fc-event svg {color:var(--ink-faint);opacity:.75}
+html[data-workspace] .fc-block .ft-chips {margin:-.35rem .6rem .2rem 1.05rem}
+html[data-workspace] .ft-results .fc-block {margin-top:.6rem}
+@media (hover:hover) {
+  html[data-workspace] .fc-block:has(> .fc-event:hover) {background:color-mix(in srgb,var(--tone) 19%,var(--solid))}
+}
+@media (forced-colors:active) {
+  html[data-workspace] .fc-block {border:1px solid CanvasText;border-left-width:.22rem}
+}
+@media (max-width:48rem) {
+  html[data-workspace] .fc-slot {grid-template-columns:3.6rem minmax(0,1fr);gap:.6rem}
+  html[data-workspace] .fc-at {font-size:.76rem}
+  html[data-workspace] :is(.fc-all-day,.fc-continues) .fc-at {font-size:.66rem;letter-spacing:.04em}
+}
+@media (max-width:23rem) {
+  html[data-workspace] .fc-slot {grid-template-columns:minmax(0,1fr);gap:.2rem}
+  html[data-workspace] .fc-at {padding-top:0}
 }
