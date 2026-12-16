@@ -1599,9 +1599,319 @@
       return live(src).filter(function (r) { return r.day <= to && r.last >= from; })
         .sort(function (a, b) { return a.day.localeCompare(b.day) || byTime(a.day)(a, b); });
     }
+    // ---- contexts and smart filters (AGENTS.md, "Contexts and filters").
+    // The parts of the Eastern day, by start time: morning from 00:00, daytime from DAYTIME_START, evening from
+    // EVENING_START to midnight. "HH:MM" compares as plain text. Used only by the "can do now" rule.
+    var DAYTIME_START = "12:00", EVENING_START = "17:00";
+    function periodAt(time) {
+      if (typeof time !== "string" || !timeRE.test(time)) return "";
+      return time >= EVENING_START ? "evening" : time >= DAYTIME_START ? "daytime" : "morning";
+    }
+    // A filter spec: a closed, plain object. Every key is optional and every key narrows (they combine with AND):
+    //   any, all, none  tag lists (any order, repeats dropped, at most TAGS_MAX each): has at least one of / every
+    //                   one of / none of these tags
+    //   untagged        true: only items without tags
+    //   kind            "all" (default) | "task" | "event"
+    //   status          "open" (default: tasks not done, events not yet over) | "done" (completed tasks) | "all"
+    //   star            true: only starred tasks (after the three-star cap)
+    //   when            "any" (default) | "overdue" | "today" | "due" (today and overdue) | "week" (today and the
+    //                   next 6 days). A completed task is placed by the day it was completed instead of its span.
+    //   periods         subset of "morning", "daytime", "evening", "anytime" (no period)
+    //   now             true: "can do now" (see canDoNow)
+    // validSpec(spec) returns the cleaned spec with defaults and empty lists left out, so equal filters compare
+    // equal. Unknown keys are dropped (a spec from a newer release runs here without them); a known key with a
+    // bad value makes the whole spec invalid (null), as does anything that is not a plain object. Never throws.
+    var SPEC_KINDS = ["all", "task", "event"], SPEC_STATUS = ["open", "done", "all"];
+    var SPEC_WHEN = ["any", "overdue", "today", "due", "week"], SPEC_PERIODS = ["morning", "daytime", "evening", "anytime"];
+    function validSpec(spec) {
+      try {
+        if (!isObj(spec)) return null;
+        var out = {}, bad = false;
+        var get = function (k) { var v = has(spec, k) ? spec[k] : undefined; return v === null ? undefined : v; };
+        ["any", "all", "none"].forEach(function (k) {
+          var v = get(k);
+          if (v === undefined) return;
+          var t = cleanTags(v);
+          if (!t) bad = true; else if (t.length) out[k] = t;
+        });
+        ["untagged", "star", "now"].forEach(function (k) {
+          var v = get(k);
+          if (v === undefined || v === false) return;
+          if (v === true) out[k] = true; else bad = true;
+        });
+        [["kind", SPEC_KINDS], ["status", SPEC_STATUS], ["when", SPEC_WHEN]].forEach(function (p) {
+          var v = get(p[0]);
+          if (v === undefined) return;
+          if (typeof v !== "string" || p[1].indexOf(v) === -1) bad = true;
+          else if (v !== p[1][0]) out[p[0]] = v;
+        });
+        var ps = get("periods");
+        if (ps !== undefined) {
+          if (!Array.isArray(ps) || ps.length > SPEC_PERIODS.length * 2 || !ps.every(function (x) { return SPEC_PERIODS.indexOf(x) !== -1; })) bad = true;
+          else {
+            var keep = SPEC_PERIODS.filter(function (x) { return ps.indexOf(x) !== -1; });
+            if (keep.length) out.periods = keep;
+          }
+        }
+        return bad ? null : out;
+      } catch (e) { return null; }
+    }
+    // "Can do now": an open task (never an event) whose day has arrived (today or earlier, so overdue and
+    // multi-day tasks through and past their end count), whose start time, on its start day, is not later than
+    // now.time (on a later day it has passed), and whose period, if any, is the current one or earlier. The
+    // period is read on each day the task is due (day through last); an overdue task's period was on an earlier
+    // day, so it has already come and the task counts whatever the time.
+    function canDoNow(r, today, time) {
+      if (isEvent(r) || r.done || r.day > today) return false;
+      if (r.time && r.day === today && r.time > time) return false;
+      if (!r.period || r.last < today) return true;
+      return periods.indexOf(r.period) <= periods.indexOf(periodAt(time));
+    }
+    function hasTag(r, t) { return (r.tags || []).indexOf(t) !== -1; }
+    function inWhen(r, when, today, weekEnd) {
+      if (when === "any") return true;
+      if (!isEvent(r) && r.done) return when === "week" ? r.done >= today && r.done <= weekEnd : when !== "overdue" && r.done === today;
+      var overdue = !isEvent(r) && r.last < today, covers = r.day <= today && today <= r.last;
+      if (when === "overdue") return overdue;
+      if (when === "today") return covers;
+      if (when === "due") return covers || overdue;
+      return r.day <= weekEnd && r.last >= today;                // week
+    }
+    function matches(r, s, today, time, weekEnd) {
+      var tags = r.tags || [], ev = isEvent(r), done = !ev && !!r.done;
+      if (s.any && !s.any.some(function (t) { return hasTag(r, t); })) return false;
+      if (s.all && !s.all.every(function (t) { return hasTag(r, t); })) return false;
+      if (s.none && s.none.some(function (t) { return hasTag(r, t); })) return false;
+      if (s.untagged && tags.length) return false;
+      if ((s.kind === "task" && ev) || (s.kind === "event" && !ev)) return false;
+      var status = s.status || "open";
+      if (status === "open" && (done || (ev && r.last < today))) return false;
+      if (status === "done" && !done) return false;
+      if (s.star && (ev || !r.star)) return false;
+      if (s.periods && s.periods.indexOf(r.period || "anytime") === -1) return false;
+      if (!inWhen(r, s.when || "any", today, weekEnd)) return false;
+      return !s.now || canDoNow(r, today, time);
+    }
+    // Where a row sits relative to today, which sets its place in the result.
+    var BUCKETS = ["event", "due", "overdue", "later", "past", "done"];
+    function bucketOf(r, today) {
+      if (isEvent(r)) return r.last < today ? "past" : r.day > today ? "later" : "event";
+      if (r.done) return "done";
+      if (r.day > today) return "later";
+      return r.last < today ? "overdue" : "due";
+    }
+    // filter(src, spec, now): the live items matching spec, as copies with id, last and bucket. now = { today:
+    // "YYYY-MM-DD", time: "HH:MM" }, the Eastern day and time from the caller (this never reads the clock; time
+    // is needed only by now: true). Stars follow the same three-star cap as focus(). Order, by bucket:
+    //   event    events covering today, as focus() (all-day first, then start time; with allDay and continues)
+    //   due      open tasks covering today, as focus()
+    //   overdue  open tasks past their last day, oldest first, as focus()
+    //   later    tasks and events starting after today, as between()
+    //   past     events that are over (status "all" only), most recent first
+    //   done     completed tasks, latest completion day first, then as focus()
+    // An invalid spec or now gives [].
+    function filter(src, spec, now) {
+      var s = validSpec(spec);
+      if (!s || !isObj(now) || !dateOK(now.today)) return [];
+      var today = now.today, time = typeof now.time === "string" && timeRE.test(now.time) ? now.time : "";
+      if (s.now && !time) return [];
+      var weekEnd = shift(today, 6), rows = live(src);
+      capStars(rows.filter(function (r) { return !r.done && r.day <= today; }));
+      var out = rows.filter(function (r) { return matches(r, s, today, time, weekEnd); });
+      out.forEach(function (r) {
+        r.bucket = bucketOf(r, today);
+        if (r.bucket === "event") { r.allDay = !clockOn(r, today); r.continues = r.day < today; }
+      });
+      var events = byTime(today);
+      return out.sort(function (a, b) {
+        var d = BUCKETS.indexOf(a.bucket) - BUCKETS.indexOf(b.bucket);
+        if (d) return d;
+        switch (a.bucket) {
+          case "event": return events(a, b);
+          case "due": return taskOrder(a, b);
+          case "overdue": return a.last.localeCompare(b.last) || taskOrder(a, b);
+          case "later": return a.day.localeCompare(b.day) || byTime(a.day)(a, b);
+          case "past": return b.last.localeCompare(a.last) || a.day.localeCompare(b.day) || byTime(a.day)(a, b);
+          default: return b.done.localeCompare(a.done) || num(b.doneAt) - num(a.doneAt) || a.id.localeCompare(b.id);
+        }
+      });
+    }
+    // tagCounts(src, today): [{ tag, count }] for every tag on live open items (tasks not done, events not yet
+    // over), most used first, then by name. An invalid today gives [].
+    function tagCounts(src, today) {
+      if (!dateOK(today)) return [];
+      var n = dict();
+      live(src).forEach(function (r) {
+        if (isEvent(r) ? r.last < today : r.done) return;
+        (r.tags || []).forEach(function (t) { n[t] = (n[t] || 0) + 1; });
+      });
+      return Object.keys(n).map(function (t) { return { tag: t, count: n[t] }; })
+        .sort(function (a, b) { return b.count - a.count || (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0); });
+    }
     return { merge: merge, edit: edit, groups: groups, eastern: eastern, shift: shift, dateOK: dateOK,
-      focus: focus, between: between, span: span, cleanTags: cleanTags, TAGS_MAX: TAGS_MAX, TAG_RE: tagRE, TIME_RE: timeRE };
+      focus: focus, between: between, span: span, cleanTags: cleanTags, TAGS_MAX: TAGS_MAX, TAG_RE: tagRE, TIME_RE: timeRE,
+      filter: filter, validSpec: validSpec, tagCounts: tagCounts, periodAt: periodAt,
+      DAYTIME_START: DAYTIME_START, EVENING_START: EVENING_START };
   })();
+
+  /*
+   * "filters" (saved smart filters over the agenda). Shape:
+   *   items { <id>: { name, spec, order, hidden, del, t } }
+   *     id      a built-in id (FILTER_BUILTINS) or a saved filter "f-" + 12 of [a-f0-9]
+   *     name    1 to 40 characters of plain text (trimmed, no control characters); required on a saved filter.
+   *             Built-ins keep the name in code.
+   *     spec    a filter spec (Agenda.validSpec) whose known keys are valid; required on a saved filter. Keys a
+   *             newer release added are kept as stored (bounded to 1000 characters of JSON), so this release
+   *             never erases them; filter() ignores them. Built-ins keep their spec in code.
+   *     order   a number from -1e9 to 1e9; sorted by order, then built-in position, then id; a built-in without
+   *             one keeps its place in FILTER_BUILTINS, a saved filter without one goes to 1000
+   *     hidden  true: kept but off the chip row (the way to remove a built-in)
+   *     del     true: a deleted saved filter (a tombstone; name and spec stay for undo). Built-ins are never deleted.
+   *     t       ms (a whole number up to 2^51); every change stamps the item, at least one past its previous t
+   * A built-in with no item is shown with its defaults. Per id the newest t wins, equal stamps pick by content;
+   * the merge is commutative, associative and idempotent. Anything invalid is dropped. The app refuses to add a
+   * saved filter once the map holds FILTERS_LIMIT items (tombstones included); FILTERS_HARD only bounds hostile
+   * data, keeping the built-ins and the lowest saved ids, a choice that depends on the ids alone.
+   */
+  var FILTERS_LIMIT = 60, FILTERS_HARD = 300, FILTER_RE = /^f-[a-f0-9]{12}$/;
+  var FILTER_BUILTINS = [
+    { id: "do-now", name: "Do now", spec: { now: true } },
+    { id: "overdue", name: "Overdue", spec: { kind: "task", when: "overdue" } },
+    { id: "calls", name: "Calls", spec: { any: ["calls"] } },
+    { id: "errands", name: "Errands", spec: { any: ["errands"] } },
+    { id: "study", name: "Study", spec: { any: ["study"] } },
+    { id: "training", name: "Training", spec: { any: ["training"] } }
+  ];
+  var FILTER_BUILTIN_IDS = FILTER_BUILTINS.map(function (b) { return b.id; });
+  function isBuiltinFilter(id) { return FILTER_BUILTIN_IDS.indexOf(id) !== -1; }
+  function isFilterId(id) { return typeof id === "string" && (isBuiltinFilter(id) || FILTER_RE.test(id)); }
+  function cleanFilterName(v) {
+    if (typeof v !== "string" || /[\u0000-\u001f\u007f]/.test(v)) return "";
+    var s = v.trim();
+    return s.length <= 40 ? s : "";
+  }
+  // A spec as stored: known keys cleaned by validSpec, unknown keys kept (sanitized). null if invalid or too big.
+  function storeSpec(v) {
+    var s = Agenda.validSpec(v);
+    if (!s) return null;
+    var out = sanitize(v), known = ["any", "all", "none", "untagged", "kind", "status", "star", "when", "periods", "now"];
+    known.forEach(function (k) { if (has(s, k)) out[k] = s[k]; else delete out[k]; });
+    return canon(out).length <= 1000 ? out : null;
+  }
+  function cleanFilter(id, e) {
+    if (!safeKey(id) || !isObj(e) || !isFilterId(id)) return null;
+    var builtin = isBuiltinFilter(id), out = {};
+    if (!builtin) {
+      var name = cleanFilterName(e.name), spec = storeSpec(e.spec);
+      if (name) out.name = name;
+      if (spec) out.spec = spec;
+      if (e.del === true) out.del = true;
+      else if (!name || !spec) return null;
+    }
+    if (typeof e.order === "number" && isFinite(e.order) && Math.abs(e.order) <= 1e9) out.order = e.order;
+    if (e.hidden === true) out.hidden = true;
+    out.t = typeof e.t === "number" && e.t > 0 && e.t <= HABIT_T_MAX ? Math.floor(e.t) : 0;
+    return out;
+  }
+  function boundFilters(byId) {
+    var ids = Object.keys(byId);
+    var keep = ids.filter(isBuiltinFilter).concat(ids.filter(function (id) { return !isBuiltinFilter(id); }).sort())
+      .slice(0, FILTERS_HARD).sort();
+    var out = { items: {} };
+    keep.forEach(function (id) { out.items[id] = byId[id]; });
+    return out;
+  }
+  function cleanFilters(v) {
+    var items = obj(obj(v).items), byId = dict();
+    keysOf(items).forEach(function (id) { var e = cleanFilter(id, items[id]); if (e) byId[id] = e; });
+    return boundFilters(byId);
+  }
+  function mergeFilters(a, b) {
+    var ia = cleanFilters(a).items, ib = cleanFilters(b).items, byId = dict();
+    keysOf(ia).concat(keysOf(ib)).forEach(function (id) {
+      if (byId[id]) return;
+      var x = has(ia, id) ? ia[id] : undefined, y = has(ib, id) ? ib[id] : undefined;
+      byId[id] = clone(x === undefined ? y : y === undefined ? x : newest(x, y, x.t, y.t));
+    });
+    return boundFilters(byId);
+  }
+  // Every filter that is not deleted, built-ins first by default, in chip order:
+  // [{ id, builtin, name, spec, order, hidden }] (hidden ones included, flagged; spec as validSpec cleans it).
+  // items: a cleaned "filters" value's items. The objects are fresh copies.
+  function filterList(items) {
+    items = obj(items);
+    var out = [];
+    FILTER_BUILTINS.forEach(function (b, i) {
+      var it = has(items, b.id) && isObj(items[b.id]) ? items[b.id] : {};
+      out.push({ id: b.id, builtin: true, idx: i, name: b.name, spec: clone(b.spec),
+        order: typeof it.order === "number" ? it.order : i, hidden: !!it.hidden });
+    });
+    keysOf(items).forEach(function (id) {
+      var it = items[id];
+      if (!FILTER_RE.test(id) || !isObj(it) || it.del) return;
+      var spec = Agenda.validSpec(it.spec), name = cleanFilterName(it.name);
+      if (!spec || !name) return;
+      out.push({ id: id, builtin: false, idx: FILTER_BUILTINS.length, name: name, spec: spec,
+        order: typeof it.order === "number" ? it.order : 1000, hidden: !!it.hidden });
+    });
+    return out.sort(function (a, b) { return a.order - b.order || a.idx - b.idx || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+  }
+  // items with changes applied: patches { id: { field: value } } (undefined, null or false removes a field; a
+  // built-in takes only hidden and order). Each changed item is stamped t = max(now, previous t + 1). Undo of a
+  // delete is { del: false }. Returns a new map (the input is not changed), or null if any patch is refused: an
+  // unknown id, a field a built-in does not take, a saved filter left without a valid name and spec, deleting a
+  // built-in, or a stamp past 2^51. A new saved filter also needs canAdd (the caller checks it).
+  function editFilters(items, patches, now) {
+    var ok = true, out = {};
+    keysOf(obj(items)).forEach(function (id) { out[id] = items[id]; });
+    keysOf(obj(patches)).forEach(function (id) {
+      if (!ok) return;
+      var p = patches[id];
+      if (!isFilterId(id) || !isObj(p)) { ok = false; return; }
+      var prev = has(out, id) && isObj(out[id]) ? out[id] : {}, next = {};
+      Object.keys(prev).forEach(function (k) { next[k] = prev[k]; });
+      keysOf(p).forEach(function (k) {
+        var v = p[k];
+        if (isBuiltinFilter(id) && k !== "hidden" && k !== "order") { ok = false; return; }
+        if (k === "name") v = typeof v === "string" ? v.trim() : v;
+        if (k === "spec" && v !== undefined && v !== null) { v = storeSpec(v); if (!v) { ok = false; return; } }
+        if (v === undefined || v === null || v === false) delete next[k]; else next[k] = v;
+      });
+      next.t = Math.max(Math.floor(num(now)), num(prev.t) + 1);
+      if (next.t > HABIT_T_MAX) { ok = false; return; }
+      var clean = cleanFilter(id, next);
+      // Every field given must survive validation as given (nothing dropped silently).
+      if (!clean || keysOf(p).some(function (k) { return has(next, k) ? !same(clean[k], next[k]) : has(clean, k); })) { ok = false; return; }
+      out[id] = clean;
+    });
+    return ok ? out : null;
+  }
+  // May filter id be saved as a new filter (see FILTERS_LIMIT)? An id that already is an item, or a built-in,
+  // always may.
+  function canAddFilter(items, id) {
+    items = obj(items);
+    if (typeof id === "string" && (isBuiltinFilter(id) || (has(items, id) && isObj(items[id])))) return true;
+    return keysOf(items).length < FILTERS_LIMIT;
+  }
+  // A fresh saved-filter id. rand: optional function returning 6 random bytes (tests).
+  function newFilterId(rand) {
+    var bytes = null;
+    if (typeof rand === "function") bytes = rand();
+    else {
+      try { if (typeof crypto !== "undefined" && crypto.getRandomValues) bytes = crypto.getRandomValues(new Uint8Array(6)); } catch (e) {}
+    }
+    var s = "";
+    for (var i = 0; i < 6; i++) {
+      var b = bytes && typeof bytes[i] === "number" ? bytes[i] & 255 : Math.floor(Math.random() * 256);
+      s += (b < 16 ? "0" : "") + b.toString(16);
+    }
+    return "f-" + s;
+  }
+  var Filters = {
+    BUILTINS: FILTER_BUILTINS.map(function (b) { return clone(b); }), ID_RE: FILTER_RE, LIMIT: FILTERS_LIMIT, HARD: FILTERS_HARD,
+    clean: cleanFilters, merge: mergeFilters, list: filterList, isId: isFilterId, isBuiltin: isBuiltinFilter,
+    edit: editFilters, move: moveHabit, canAdd: canAddFilter, newId: newFilterId, cleanName: cleanFilterName
+  };
 
   // Notes and schedules share one AppState key. Text never enters a day log or
   // a review record. A deletion permanently retires its random id, even when a
@@ -1965,8 +2275,10 @@
     api.registerMerge("habits", mergeHabits);
     api.registerMerge("agenda", Agenda.merge);
     api.registerMerge("vault", Vault.merge);
+    api.registerMerge("filters", mergeFilters);
     api.vault = Vault;
     api.agenda = Agenda;
+    api.filters = Filters;
     api.cleanHabits = cleanHabits;
     api.habits = Habits;
     api._merges = { bible: mergeBible, srs: mergeSrs, habits: mergeHabits };   // for tests
