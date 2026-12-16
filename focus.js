@@ -1,0 +1,389 @@
+// One Eastern day. Only the agenda, the launch preference and the selected place persist.
+(function () {
+  "use strict";
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function button(text, cls, action, write = false) {
+    const b = el("button", cls, text);
+    b.type = "button";
+    b.onclick = action;
+    if (write) b.dataset.focusWrite = "";
+    return b;
+  }
+  function dateLabel(day, long = false, year = false) {
+    return new Date(day + "T12:00:00Z").toLocaleDateString("en-US", {
+      timeZone:"UTC", day:"numeric", month:long ? "long" : "short",
+      weekday:long ? "long" : undefined, year:year ? "numeric" : undefined
+    });
+  }
+  function clock(time) {
+    const h = Number(time.slice(0,2));
+    return (h % 12 || 12) + time.slice(2) + (h < 12 ? " AM" : " PM");
+  }
+  function timing(row, day) {
+    const last = row.end > row.day ? row.end : row.day;
+    if (last !== row.day) {
+      const start = day > row.day ? "Continuing" : (row.time ? clock(row.time) : "All day");
+      return start + " · Through " + dateLabel(last) + (row.endTime ? " at " + clock(row.endTime) : "");
+    }
+    if (!row.time) return "All day";
+    const a = clock(row.time);
+    if (!row.endTime || row.endTime <= row.time) return a;
+    const b = clock(row.endTime);
+    return (a.endsWith(b.slice(-2)) ? a.slice(0,-3) : a) + " – " + b;
+  }
+
+  // All geometry is fixed here. Never interpret a forecast or a task as markup.
+  const cloud = "M6 15a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1.5A3.3 3.3 0 1 1 18 15Z";
+  const paths = {
+    clear:"M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+    partly:"M4 11a4 4 0 1 1 7-4M7 1v1M2 3l1 1m10-1-1 1M1 8h1M7 20a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1.5A3.3 3.3 0 1 1 19 20Z",
+    cloud, fog:cloud+"M3 18h14m-10 3h14",
+    drizzle:cloud+"M8 18v.5M16 18v.5M12 21v.5",
+    rain:cloud+"M8 18l-2 4m7-4-2 4m7-4-2 4",
+    freezing:cloud+"M7 18l-1 2m10-3v6m-3-3h6",
+    snow:cloud+"M6 19h.1m5.9-2v6m-2.6-1.5 5.2-3m-5.2 0 5.2 3M18 19h.1",
+    showers:cloud+"M8 18l-1 2m5-1-1 3m6-4-1 2",
+    storm:cloud+"M13 15l-4 4h5l-3 4",
+    unknown:"M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1",
+    star:"M12 2.5l3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1Z",
+    check:"M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0",
+    done:"M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M7 12l3 3 7-7",
+    plus:"M5 12h14M12 5v14", arrow:"M9 6l6 6-6 6",
+    pin:"M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"
+  };
+  function icon(name) {
+    const make = tag => document.createElementNS("http://www.w3.org/2000/svg",tag);
+    const svg = make("svg"), path = make("path");
+    svg.setAttribute("viewBox","0 0 24 24");
+    svg.setAttribute("aria-hidden","true");
+    path.setAttribute("d",Object.hasOwn(paths,name) ? paths[name] : paths.unknown);
+    svg.append(path);
+    return svg;
+  }
+
+  function mount({view,state,weather,useHere,onEdit}) {
+    const model = state.agenda, account = state.account();
+    const active = () => state.account() === account;
+    const agenda = () => state.get("agenda");
+    let visible = false, day, timer, sequence = 0, lastFetch = 0;
+    const date = el("p","fc-date"), heading = el("div");
+    const titleLine = el("div","fc-title-line");
+    const jump = button("","fc-jump",()=>{
+      const late = document.getElementById("fc-overdue");
+      late.focus({preventScroll:true});
+      late.scrollIntoView({block:"center"});
+    });
+    titleLine.append(el("h1","","Focus"),jump);
+    heading.append(date,titleLine);
+    const add = button("","fc-primary",()=>editor());
+    add.append(icon("plus"),el("span","","Add item"));
+    const head = el("header","fc-head");
+    head.append(heading,add);
+    const sky = el("section","fc-sky");
+    sky.setAttribute("aria-label","Weather");
+    const events = el("section","fc-card fc-events");
+    const tasks = el("div","fc-tasks");
+    const grid = el("div","fc-grid");
+    const status = el("div","fc-status");
+    status.setAttribute("role","status");
+    const home = button("Open Focus at launch","fc-home",()=>{
+      const next = state.get("home")==="focus" ? "today" : "focus";
+      if (!active() || !stored("home",state.set("home",next)!==undefined)) return;
+      reflectHome();
+      notify(next==="focus" ? "Focus will open first." : "Today will open first.");
+    },true);
+    home.setAttribute("role","switch");
+    function reflectHome() { home.setAttribute("aria-checked",String(state.get("home")==="focus")); }
+    grid.append(events,tasks,home);
+    const sheet = el("dialog","fc-sheet");
+    sheet.setAttribute("aria-labelledby","fc-sheet-title");
+    const error = el("p","fc-error");
+    error.setAttribute("role","alert");
+    view.replaceChildren(head,sky,status,grid,sheet);
+
+    function notify(message, undo) {
+      clearTimeout(timer);
+      status.replaceChildren(el("span","",message));
+      if (undo) status.append(button("Undo","fc-link",undo,true));
+      timer = setTimeout(()=>status.replaceChildren(),8000);
+    }
+    function warn(message) {
+      if (sheet.open) error.textContent = message;
+      else notify(message);
+      return false;
+    }
+    function stored(key, ok) {
+      if (!ok) return warn("Choose Use here to save in this tab.");
+      if (state.isSaved()) return true;
+      state.revert(key);
+      return warn("Couldn’t save on this device. Free some space and try again.");
+    }
+    function save(row, patch) {
+      if (!active()) return warn("Reopen the app to continue.");
+      const id = row?.id || "p-" + Array.from(crypto.getRandomValues(new Uint8Array(12)), n=>n.toString(16).padStart(2,"0")).join("");
+      const next = model.edit(agenda(),id,patch,row || 0,Date.now());
+      if (!next) return warn("This item changed. Check the latest version and try again.");
+      if (!stored("agenda",state.set("agenda",next)!==undefined)) return false;
+      onEdit();
+      paint();
+      return {...next[id],id};
+    }
+    function openSheet(title, ...content) {
+      const bar = el("div","fc-head"), label = el("h2","",title);
+      label.id = "fc-sheet-title";
+      bar.append(label,button("Cancel","fc-link",()=>sheet.close()));
+      const lease = el("div","fc-lease","This tab is read-only. ");
+      lease.append(button("Use here","fc-link",e=>useHere(e.currentTarget)));
+      error.textContent = "";
+      sheet.replaceChildren(bar,lease,...content,error);
+      sheet.showModal();
+    }
+    function editor(row) {
+      const form = el("form","fc-editor");
+      function field(name,type,value,wide=false) {
+        const label = el("label",wide ? "fc-wide" : "",name);
+        const input = el(type==="select" ? "select" : "input");
+        if (type==="select") {
+          for (const [v,text] of [["","Task"],["event","Event"]]) {
+            const opt = el("option","",text);
+            opt.value = v;
+            input.append(opt);
+          }
+        } else input.type = type;
+        if (type==="date") { input.min="1900-01-01"; input.max="9999-12-31"; }
+        input.value = value || "";
+        label.append(input);
+        form.append(label);
+        return input;
+      }
+      const title = field("Title","text",row?.title,true);
+      title.maxLength = 180;
+      title.required = true;
+      const kind = field("Type","select",row?.kind,true);
+      const start = field("Date","date",row?.day || model.eastern());
+      start.required = true;
+      const end = field("End date","date",row?.end);
+      const time = field("Start time","time",row?.time);
+      const until = field("End time","time",row?.endTime);
+      let previous = start.value;
+      start.onchange = ()=>{
+        if (previous && start.value && end.value >= previous) {
+          end.value = model.shift(end.value,(Date.parse(start.value)-Date.parse(previous))/86400000);
+        }
+        previous = start.value;
+      };
+      const submit = button(row ? "Save" : "Add item","fc-wide fc-primary",null,true);
+      submit.type = "submit";
+      form.append(el("small","fc-wide","Eastern time · Leave times blank for all day."),submit);
+      form.onsubmit = e=>{
+        e.preventDefault();
+        if (!title.value.trim()) return warn("Enter a title.");
+        if (end.value && end.value < start.value) return warn("Choose an end date on or after the start date.");
+        if (until.value && !time.value) return warn("Choose a start time first.");
+        if (until.value && end.value <= start.value && until.value <= time.value) return warn("Choose a later end time or a later end date.");
+        const patch = {title:title.value.trim(),kind:kind.value,day:start.value,end:end.value,time:time.value,endTime:until.value};
+        if (patch.kind==="event" || patch.day>model.eastern()) patch.star=false;
+        if (!save(row,patch)) return;
+        sheet.close();
+        notify((row ? "Saved" : "Added") + " for " + dateLabel(patch.day) + ".");
+      };
+      openSheet(row ? "Edit item" : "New item",form);
+      title.focus();
+    }
+
+    function task(row,late) {
+      const item = el("div","fc-task");
+      const complete = button("","fc-icon",()=>{
+        const updated = save(row,{done:row.done ? "" : model.eastern(),star:false});
+        if (updated) {
+          notify(row.done ? "Task reopened." : "Task completed.",()=>{
+            if (save(updated,{done:row.done,star:row.star})) notify("Change undone.");
+          });
+          status.querySelector("button").focus({preventScroll:true});
+        }
+      },true);
+      complete.setAttribute("aria-label",(row.done ? "Reopen " : "Finish ")+row.title);
+      complete.append(icon(row.done ? "done" : "check"));
+      item.append(complete);
+      if (row.done) {
+        item.append(el("s","fc-name",row.title));
+        return item;
+      }
+      const title = button("","fc-name",()=>editor(row));
+      title.append(el("span","",row.title));
+      title.setAttribute("aria-label","Edit "+row.title);
+      if (late) {
+        const n = (Date.parse(day)-Date.parse(row.last))/86400000;
+        const original = dateLabel(row.day,false,row.day.slice(0,4)!==day.slice(0,4));
+        title.append(el("small","",n+(n===1 ? " day" : " days")+" overdue · "+original+
+          (row.day!==row.last ? " – "+dateLabel(row.last) : "")));
+      } else if (row.time || row.end>row.day) title.append(el("small","",timing(row,day)));
+      else if (row.period) title.append(el("small","",row.period[0].toUpperCase()+row.period.slice(1)));
+      const star = button("","fc-icon",()=>{
+        if (!row.star && model.groups(agenda(),model.eastern()).today.filter(r=>r.star).length>=3)
+          return warn("Three tasks are starred. Unstar one to make room.");
+        if (save(row,{star:!row.star})) document.getElementById(star.id)?.focus({preventScroll:true});
+      },true);
+      star.id = "fc-star-"+row.id;
+      star.setAttribute("aria-pressed",String(row.star));
+      star.setAttribute("aria-label",(row.star ? "Unstar " : "Star ")+row.title);
+      star.append(icon("star"));
+      item.append(title,star);
+      return item;
+    }
+    function paint() {
+      day = model.eastern();
+      date.textContent = dateLabel(day,true) + " · ET";
+      const list = model.focus(agenda(),day);
+      function section(card,name,rows,empty,render) {
+        const h = el("h2","",name);
+        h.append(el("span","fc-count",String(rows.length)));
+        card.replaceChildren(h);
+        if (!rows.length) card.append(el("p","fc-empty",empty));
+        for (const row of rows) card.append(render(row));
+      }
+      section(events,"Events",list.events,"No events scheduled today.",row=>{
+        const b = button("","fc-event",()=>editor(row));
+        b.append(el("small","",timing(row,day)),el("span","",row.title),icon("arrow"));
+        b.setAttribute("aria-label","Edit "+row.title+", "+timing(row,day));
+        return b;
+      });
+      const due = el("section","fc-card"), late = el("section","fc-card fc-late");
+      late.id = "fc-overdue";
+      late.tabIndex = -1;
+      jump.hidden = !list.overdue.length;
+      jump.textContent = list.overdue.length+" overdue";
+      section(due,"Due today",list.due,"You’re clear for today.",row=>task(row,false));
+      section(late,"Overdue",list.overdue,"Nothing overdue.",row=>task(row,true));
+      const done = el("details","fc-card fc-done");
+      done.open = !!tasks.querySelector("details")?.open;
+      done.append(el("summary","",list.done.length+" done today"));
+      if (!list.done.length) done.append(el("p","fc-empty","Finished tasks appear here."));
+      for (const row of list.done) done.append(task(row,false));
+      tasks.replaceChildren(due,late,done);
+    }
+
+    function failure(reason) {
+      if (reason==="offline") return "You’re offline. Reconnect and try again.";
+      if (reason==="timeout") return "Weather request timed out.";
+      if (reason==="empty") return "Enter at least two letters.";
+      return "Weather is unavailable right now.";
+    }
+    function choosePlace() {
+      const form = el("form","fc-search"), field = el("input");
+      field.type = "search";
+      field.placeholder = "City or town";
+      field.setAttribute("aria-label","City or town");
+      field.maxLength = 80;
+      field.required = true;
+      const submit = button("Search","fc-primary");
+      submit.type = "submit";
+      form.append(field,submit);
+      const results = el("div","fc-results");
+      results.setAttribute("aria-live","polite");
+      function select(place) {
+        if (!active()) return;
+        const result = place ? weather.setLocation(place) : weather.clearLocation();
+        if (!result.ok && result.reason==="invalid") return warn("That place can’t be saved. Choose another result.");
+        if (!stored("weather",result.ok)) return;
+        sheet.close();
+        forecast();
+      }
+      let request;
+      field.oninput = ()=>{
+        request?.abort();
+        results.replaceChildren();
+        error.textContent = "";
+      };
+      form.onsubmit = async e=>{
+        e.preventDefault();
+        request?.abort();
+        request = new AbortController();
+        const signal = request.signal;
+        error.textContent = "";
+        results.replaceChildren(el("p","","Searching…"));
+        const response = await weather.search(field.value,{signal});
+        if (signal.aborted || !sheet.open) return;
+        results.replaceChildren();
+        if (!response.ok) return warn(failure(response.reason));
+        if (!response.results.length) return warn("No places found. Try a nearby town.");
+        for (const place of response.results) results.append(button(place.label,"fc-link",()=>select(place),true));
+      };
+      openSheet("Weather location",form,results);
+      sheet.addEventListener("close",()=>request?.abort(),{once:true});
+      if (weather.location()) sheet.append(button("Clear location","fc-link",()=>select(null),true));
+      field.focus();
+    }
+    async function forecast(force=false) {
+      const seq = ++sequence;
+      lastFetch = Date.now();
+      if (!weather) {
+        sky.replaceChildren(el("p","",failure()),button("Reload","fc-link",()=>location.reload()));
+        return;
+      }
+      const place = weather.location();
+      const name = button("","fc-place",choosePlace);
+      name.setAttribute("aria-label",place ? "Change weather location, "+place.name : "Set weather location");
+      name.append(icon("pin"),el("span","",place?.name || "Set weather location"),icon("arrow"));
+      const source = el("a","","Open-Meteo");
+      source.href = "https://open-meteo.com/";
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      const content = el("div","fc-forecast");
+      content.setAttribute("role","status");
+      sky.replaceChildren(name,content,source);
+      if (place) content.append(el("p","","Updating weather…"));
+      const data = await weather.today({today:day,force});
+      if (seq!==sequence || !visible || !active()) return;
+      content.replaceChildren();
+      if (data.status==="unset") {
+        content.append(el("p","","Choose a city for today’s forecast."));
+        return;
+      }
+      if (data.status==="ok") {
+        const conditions = el("div"), range = el("p","","High "+data.high+"° · Low "+data.low+"°");
+        if (data.precip!=null) range.append(el("span","fc-precip",data.precip+"% precipitation"));
+        conditions.append(el("strong","",data.current.label),range);
+        content.append(icon(data.current.icon),el("b","",data.current.temp+"°F"),conditions);
+        if (data.stale) conditions.append(el("small","","Saved forecast · Out of date"));
+      } else content.append(el("p","",failure(data.reason || data.status)));
+      if (data.stale || data.status!=="ok") content.append(button("Retry","fc-link",()=>forecast(true)));
+    }
+    function tick() {
+      if (!visible || document.hidden || !active()) return;
+      const changed = model.eastern()!==day;
+      if (changed) paint();
+      if (changed || Date.now()-lastFetch>=1800000) forecast();
+    }
+    state.subscribe(key=>{
+      if (!visible || !active()) return;
+      if (key==="agenda") paint();
+      if (key==="weather") forecast();
+      if (key==="home") reflectHome();
+    });
+    window.addEventListener("online",()=>{ if (visible && active()) forecast(true); });
+    document.addEventListener("visibilitychange",tick);
+    setInterval(tick,15000);
+    return show=>{
+      visible = show;
+      if (!visible) {
+        if (sheet.open) sheet.close();
+        return;
+      }
+      reflectHome();
+      paint();
+      forecast();
+    };
+  }
+  let display;
+  window.Focus = {
+    init(options) { display = mount(options); },
+    show(visible) { display?.(visible); },
+    timing
+  };
+})();

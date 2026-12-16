@@ -24,6 +24,7 @@
     const destinations=[
       ["Checklist","Today","tile-checklist","habits routine"],
       ["The Dispatch","#dispatch","","news morning weather forecast"],
+      ["Focus","#focus","","planner events tasks due overdue weather"],
       ["My day","Today","dayDesk","tasks schedule to do"],
       ["French conversation","Today","tile-french","français play words language"],
       ["Crossword","Today","tile-crossword","puzzle games"],

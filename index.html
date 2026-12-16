@@ -456,6 +456,7 @@
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="folio.css">
 <link rel="stylesheet" href="history.css">
+<link rel="stylesheet" href="focus.css">
 </head>
 <body data-tab="today">
 
@@ -482,8 +483,9 @@
       <a class="brand" href="#" aria-label="Daily Briefing home"><svg class="quill" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M3 40c4-10 14-22 27-32C18 15 12 22 8 28 8 13 20 5 37 2c-1 6-3 11-6 15l-8 2 6 1a29 29 0 0 1-10 7l-4-.2 2.5 1.7-8 3.5-5 9z"/><path d="M7 39h25v1H7z"/></svg>Daily Briefing</a>
       <button id="sidebarSwitch" type="button" aria-label="Use top tabs" title="Use top tabs" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg></button>
       <div class="tab-dock">
-        <nav class="tabbar" aria-label="Sections" data-tabs="5">
+        <nav class="tabbar" aria-label="Sections" data-tabs="6">
           <button class="tab-btn active" id="tabToday" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m8.4 12.3 2.5 2.5 4.8-5.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span><i class="nav-line" aria-hidden="true"></i></button>
+          <button class="tab-btn" id="tabFocus" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3"/><circle cx="12" cy="12" r="4"/></svg><span>Focus</span><i class="nav-line" aria-hidden="true"></i></button>
           <button class="tab-btn" id="tabDispatch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18h-5" /><path d="M18 14h-8" /><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /><rect width="8" height="4" x="10" y="6" rx="1" /></svg><span>Dispatch</span><i class="nav-line" aria-hidden="true"></i></button>
           <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span><i class="nav-line" aria-hidden="true"></i></button>
           <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span><i class="nav-line" aria-hidden="true"></i></button>
@@ -627,6 +629,7 @@
 
   <div id="view-deck" class="deck-view" style="display:none;"></div>
 
+  <div id="view-focus" style="display:none;"></div>
   <div id="view-dispatch" class="dp-reader" style="display:none;"></div>
   <div id="view-story" class="story-view" style="display:none;"></div>
 
@@ -657,6 +660,8 @@
 <script defer src="mass.js"></script>
 <script defer src="deck.js"></script>
 <script defer src="dispatch.js"></script>
+<script defer src="weather.js"></script>
+<script defer src="focus.js"></script>
 <script defer src="french-play.js"></script>
 <script defer src="finder.js"></script>
 <script defer src="vault.js"></script>
@@ -878,7 +883,7 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
-    "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
+    "[data-focus-write]", "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
@@ -888,11 +893,13 @@
     '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button",   // word deck
     ".hb-dialog [data-hb]", ".hb-in-label", ".hb-in-emoji", ".hb-add button", "[data-hb-undo]"                 // the daily list
   ].join(",");
-  var WRITE_FORMS = "#noteForm, #runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
+  var WRITE_FORMS = ".fc-editor, #noteForm, #runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
   var readOnly = false;
   (function () {
     var s = document.createElement("style");
-    s.textContent = "body.is-readonly :is(" + WRITE_CONTROLS + ") { opacity: 0.45; cursor: not-allowed; }";
+    s.textContent = "body.is-readonly :is(" + WRITE_CONTROLS + ") { opacity: 0.45; cursor: not-allowed; }" +
+      " .fc-lease.is-flash { animation: readonly-flash 900ms var(--ease-out); }" +
+      " @media (prefers-reduced-motion: reduce) { .fc-lease.is-flash { animation: none; outline: 2px solid var(--warm); outline-offset: -2px; } }";
     document.head.appendChild(s);
   })();
   function paintWriter() {
@@ -904,8 +911,12 @@
     if (inSheet) inSheet.hidden = !readOnly;
   }
   var flashTimer = null;
+  // The bar, and the same note inside an open sheet ("Edit list", or the Focus sheet's .fc-lease).
+  function readOnlyNotes() {
+    return [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro"), document.querySelector(".fc-lease")];
+  }
   function flashReadOnly() {
-    [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro")].forEach(function (bar) {
+    readOnlyNotes().forEach(function (bar) {
       if (!bar || bar.hidden) return;
       bar.classList.remove("is-flash");
       void bar.offsetWidth;
@@ -913,7 +924,7 @@
     });
     clearTimeout(flashTimer);
     flashTimer = setTimeout(function () {
-      [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro")].forEach(function (bar) { if (bar) bar.classList.remove("is-flash"); });
+      readOnlyNotes().forEach(function (bar) { if (bar) bar.classList.remove("is-flash"); });
     }, 1200);
   }
   ["click", "keydown", "submit"].forEach(function (type) {
@@ -3187,20 +3198,20 @@
   };
 
   // ---- Tabs and routes ----
-  // No hash = Today. #learn[/course[/lesson]] or #learn/review, #bible[/book/chapter] or #bible/plans,
+  // Start on Today unless the owner chose Focus. #learn[/course[/lesson]] or #learn/review, #bible[/book/chapter] or #bible/plans,
   // #history, #deck (French word review) and #story (today's French story); both open from Today.
-  var TABS = ["today", "dispatch", "learn", "bible", "history"];
+  var TABS = ["today", "focus", "dispatch", "learn", "bible", "history"];
   var views = {
     today: document.getElementById("view-today"), learn: document.getElementById("view-learn"),
     bible: document.getElementById("view-bible"), history: document.getElementById("view-history"),
-    dispatch: document.getElementById("view-dispatch"),
+    focus: document.getElementById("view-focus"), dispatch: document.getElementById("view-dispatch"),
     deck: document.getElementById("view-deck"), story: document.getElementById("view-story")
   };
-  var tabBtns = { dispatch: document.getElementById("tabDispatch"), today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
+  var tabBtns = { focus: document.getElementById("tabFocus"), dispatch: document.getElementById("tabDispatch"), today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
   var currentTab = null, currentView = null, routedHash = null;
   function routeOf(parts) {
     var p = parts[0];
-    if (p === "learn" || p === "bible" || p === "history") return { view: p, tab: p };
+    if (p === "focus" || p === "learn" || p === "bible" || p === "history") return { view: p, tab: p };
     if (p === "deck") return { view: "deck", tab: "today" };
     if (p === "dispatch") return { view: "dispatch", tab: "dispatch" };
     if (p === "story") return { view: "story", tab: "today" };
@@ -3289,6 +3300,7 @@
     }
     if ((entered || force) && r.view === "history") renderHistoryTab();
     if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
+    if (r.view === "focus" || prevView === "focus") callModule(window.Focus, "show", [r.view === "focus"]);
     if (r.view === "story") showStory(parts[1]);
     if (r.view === "dispatch" || prevView === "dispatch") {
       callModule(window.DispatchDesk, "show", [r.view === "dispatch" ? (parts[1] || "") : null, parts[2]]);
@@ -3560,8 +3572,15 @@
     document.getElementById("recallShortcut").hidden=!window.Recall;
     callModule(window.Vault,"init",[{today:function () { ensureToday(); return key; }}]);
     callModule(window.Learn,"refresh");
+    if (window.Focus) {
+      callModule(window.Focus, "init", [{
+        view: views.focus, state: window.AppState, weather: window.Weather, useHere: useHere,
+        onEdit: function () { callModule(window.DispatchDesk, "refreshAgenda"); }
+      }]);
+    } else views.focus.innerHTML = moduleMissing("Focus");
     if (window.DispatchDesk) {
       callModule(window.DispatchDesk, "init", [{
+        timing: function (row, day) { return callModule(window.Focus, "timing", [row, day]); },
         home: document.getElementById("dayDesk"), reader: views.dispatch, readings: readingsToday,
         state: window.AppState, account: bootedAs, today: goToday,
         driveAccount: function () { return currentUser && currentUser.id === bootedAs ? currentUser.email : ""; },
@@ -3599,6 +3618,8 @@
     if (currentView) route(true);
     else if (fifteen) fifteen.paint();
   });
+  // Resolve the launch preference once. Existing links back to Today still use "#".
+  if (!location.hash && window.AppState?.get("home") === "focus") history.replaceState(null, "", "#focus");
   route();
   }
 })();

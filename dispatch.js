@@ -499,8 +499,11 @@
       let start = model.shift(planned,-offset);
       if (!model.dateOK(model.shift(start,6))) start=model.shift("9999-12-31",-6);
       const end = model.shift(start,6);
-      const totals = new Map([[day,all.today.length]]);
-      for (const r of all.later) totals.set(r.day,(totals.get(r.day)||0)+1);
+      const totals = new Map();
+      for (let i=0; i<7; i++) {
+        const date=model.shift(start,i);
+        totals.set(date,rowsOn(all,date).length);
+      }
       reset.hidden = planned===day;
       reset.textContent = reset.hidden ? "" : "Today";
       previousWeek.disabled = start===day;
@@ -529,8 +532,19 @@
       add.title = "Add for "+format(planned,true);
       suggestSchedule();
     }
+    function deskGroups() {
+      const all = model.groups(agenda(),day);
+      // A past event never carries over as unfinished work.
+      all.today = all.today.filter(r=>r.kind!=="event" || model.span(r).last>=day);
+      return all;
+    }
     function dayRows(all) {
-      return planned===day ? all.today : all.later.filter(r=>r.day===planned);
+      return rowsOn(all,planned);
+    }
+    function rowsOn(all,date) {
+      if (date===day) return all.today;
+      const continues = r=>r.kind==="event" && r.day<date && model.span(r).last>=date;
+      return all.today.filter(continues).concat(all.later.filter(r=>r.day===date || continues(r)));
     }
     const periods={"":"Anytime",morning:"Morning",daytime:"Daytime",evening:"Evening"};
     function timePicker(value,label) {
@@ -546,7 +560,7 @@
     }
     function revealTask(id) {
       // A move into a later period may put this row below the first five.
-      const all = model.groups(agenda(),day);
+      const all = deskGroups();
       const rows = tab==="today" ? dayRows(all) : all[tab];
       expanded=Math.max(expanded,rows.findIndex(r=>r.id===id)+1);
       paintTasks();
@@ -681,13 +695,15 @@
     function taskRow(r) {
       const row = $("div","dp-row" + (r.done ? " dp-finished" : ""));
       row.dataset.motionKey=r.id;
-      const complete = button(r.done ? "✓" : "","dp-check",()=>{
+      const event = r.kind==="event";
+      const complete = event ? $("span","dp-event-mark","◷") : button(r.done ? "✓" : "","dp-check",()=>{
         if (change(r,{done:r.done ? "" : today(),star:false})) {
           const updated = {...agenda()[r.id],id:r.id};
           notify(r.done ? "Task reopened." : "Task completed.",()=>{if(change(updated,{done:r.done,star:r.star})) notify("Change undone.");});
         }
       },true);
-      complete.setAttribute("aria-label",(r.done ? "Reopen " : "Finish ")+r.title);
+      if (event) complete.setAttribute("aria-hidden","true");               // decorative: the row says "Event"
+      else complete.setAttribute("aria-label",(r.done ? "Reopen " : "Finish ")+r.title);
       const content = $("div","dp-task");
       const edit = button(r.title,"dp-title",()=>{
         if (editing) {notify("Save or cancel your edit first.");return;}
@@ -696,16 +712,20 @@
         form?.querySelector("input")?.focus({preventScroll:true});
         form?.scrollIntoView({block:"nearest"});
       },true);
-      edit.title = "Edit task, date or time of day"; content.append(edit);
+      edit.title = event ? "Edit event or date" : "Edit task, date or time of day"; content.append(edit);
       const meta = $("div","dp-meta");
+      if (event || r.time) {
+        const timing=opts.timing?.(r,tab==="today" ? planned : day) || r.time || "All day";
+        meta.append($("span","dp-period-name",(event ? "Event · " : "")+timing));
+      }
       if (r.period) meta.append($("span","dp-period-name",periods[r.period]));
       if (r.done) meta.append($("span","",format(r.done)));
-      else if (r.day < day) meta.append($("span","dp-carry","From "+format(r.day)));
+      else if (!event && r.day < day) meta.append($("span","dp-carry","From "+format(r.day)));
       else if (tab==="later") meta.append($("span","",r.day === model.shift(day,1) ? "Tomorrow" : format(r.day)));
       if (r.issue) meta.append(link("Dispatch · "+format(r.issue),"#dispatch/"+r.issue));
       if (meta.childNodes.length) content.append(meta);
       row.append(complete,content);
-      if (!r.done) {
+      if (!r.done && !event) {
         const star = button(r.star?"★":"☆","dp-ico" + (r.star ? " dp-star":""),()=>{
           const g = model.groups(agenda(),today());
           if (!r.star && g.today.filter(x=>x.star).length >= 3) {notify("Three tasks are in focus. Unstar one to make room.");return;}
@@ -731,22 +751,20 @@
     // work belongs to today once, and completed tasks remain in Done.
     function paintOverview(all) {
       const focused=document.activeElement?.closest(".dp-week-entry")?.dataset.date;
-      const byDate=new Map(dates.map(b=>[b.dataset.date,[]]));
-      if (byDate.has(day)) byDate.set(day,all.today);
-      for (const task of all.later) byDate.get(task.day)?.push(task);
-      const counts=Array.from(byDate.values(),rows=>rows.length);
-      const total=counts.reduce((sum,x)=>sum+x,0);
-      const carried=byDate.has(day) ? all.today.filter(t=>t.day<day).length : 0;
+      const byDate=new Map(dates.map(b=>[b.dataset.date,rowsOn(all,b.dataset.date)]));
+      const total=new Set(Array.from(byDate.values()).flat().map(r=>r.id)).size;
+      const carried=byDate.has(day) ? all.today.filter(t=>t.kind!=="event" && t.day<day).length : 0;
       list.replaceChildren();footer.replaceChildren();
       const plan=$("section","dp-overview");
       plan.setAttribute("aria-label","Week overview");
-      const summary=$("p","dp-week-count",total+" open "+(total===1?"task":"tasks")+
+      const hasEvents=Array.from(byDate.values()).some(rows=>rows.some(r=>r.kind==="event"));
+      const summary=$("p","dp-week-count",total+(hasEvents ? (total===1?" item":" items") : " open "+(total===1?"task":"tasks"))+
         (carried?" · "+carried+" carried over":"")+" · Eastern time");
       plan.append(summary);
       for (const [date,rows] of byDate) {
         const b=button("","dp-week-entry",()=>{
           selectDate(date,true);
-          if (!editing && planned===date && !dayRows(model.groups(agenda(),day)).length) input.focus();
+          if (!editing && planned===date && !dayRows(deskGroups()).length) input.focus();
         });
         const weekday=date===day ? "Today" : new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",timeZone:"UTC"});
         const name=$("span","dp-when",weekday);
@@ -769,7 +787,7 @@
     }
     function paintTasks(completed) {
       if (!active()) return;
-      const all = model.groups(agenda(),day);
+      const all = deskGroups();
       paintWeek(all);
       const selected = dayRows(all);
       const focused = all.today.filter(r=>r.star).length;
@@ -780,7 +798,8 @@
         const label = ({today:planned===day ? "Today" : format(planned),later:"Later",done:"Done"})[k];
         const total = (k==="today" ? selected : all[k]).length;
         item.textContent=label+(k==="today" && planned!==day ? " · " : "  ")+total;
-        item.setAttribute("aria-label",label+" "+total+(total===1 ? " task" : " tasks"));
+        const mixed=(k==="today" ? selected : all[k]).some(r=>r.kind==="event");
+        item.setAttribute("aria-label",label+" "+total+(mixed ? (total===1?" item":" items") : (total===1?" task":" tasks")));
       }
       if (tab==="week") {
         paintOverview(all);
@@ -1251,10 +1270,12 @@
         else missing("Couldn’t retrieve this edition.");
       }
     }
-    const unsubscribe = state.subscribe(k=>{
-      if (k!=="agenda" || !active()) return;
-      if (!editing) paintTasks(); updateActions();
-    });
+    function refreshAgenda() {
+      if (!active()) return;
+      if (!editing) paintTasks();
+      updateActions();
+    }
+    const unsubscribe = state.subscribe(k=>{ if (k==="agenda") refreshAgenda(); });
     function onFocus() {
       if (!active() || document.hidden) return;
       updateDay();
@@ -1270,13 +1291,13 @@
     paintTasks(); refresh();
     function findTasks(match) {
       if (!active()) return [];
-      const groups=model.groups(agenda(),day);
+      const groups=deskGroups();
       return ["today","later","done"].flatMap(k=>groups[k].filter(r=>match(r.title)).map(r=>({
         label:r.title, priority:k==="today" && r.star, detail:({today:"Today",later:"Later",done:"Done"})[k],
         jump() {
           if (!active()) return null;
           if (editing) { notify("Save or cancel your edit first."); return list.querySelector(".dp-editor"); }
-          const now=model.groups(agenda(),day);
+          const now=deskGroups();
           const group=["today","later","done"].find(t=>now[t].some(item=>item.id===r.id));
           if (!group) { notify("This task is no longer available.");return board; }
           if (group==="today") planned=day;
@@ -1296,7 +1317,7 @@
             href:"#dispatch/"+e.issue_date+(story ? "/"+story.id : "")};
         });
     }
-    return {show,refresh,findTasks,findEditions,hasDraft:()=>!!editing || !!input.value.trim(),clear() {
+    return {show,refresh,refreshAgenda,findTasks,findEditions,hasDraft:()=>!!editing || !!input.value.trim(),clear() {
       readingWatch?.disconnect();
       destroyed=true; mainController?.abort(); archiveController?.abort(); clearInterval(pulse);
       archive=[]; preview=lastOpened=null; query=returnDate="";
@@ -1308,6 +1329,7 @@
   let view;
   root.DispatchDesk = {
     init(opts) { view?.clear(); view = mount(opts); },
+    refreshAgenda() { view?.refreshAgenda(); },
     findTasks(match) { return view?.findTasks(match) || []; },
     hasDraft() { return !!view?.hasDraft(); },
     findEditions(match) { return view?.findEditions(match) || []; },
