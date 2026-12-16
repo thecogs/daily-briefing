@@ -126,7 +126,7 @@
       const id = inside && was.dataset.id, close = inside && was.classList?.contains?.("mo-close");
       fillDay(openDate);
       if (!inside) return;
-      const target = (id && dialog.querySelectorAll(".mo-detail").find(b=>b.dataset.id===id)) ||
+      const target = (id && [...dialog.querySelectorAll(".mo-detail")].find(b=>b.dataset.id===id)) ||
         dialog.querySelector(close ? ".mo-close" : ".mo-add");
       target.focus();
     }

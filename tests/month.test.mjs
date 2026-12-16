@@ -270,6 +270,9 @@ test('An open day keeps focus through unrelated changes and re-renders its own c
   assert.equal(a.document.activeElement,add);
   const keep=dialog.querySelectorAll('.mo-detail').find(b=>b.text.includes('Keep'));
   keep.focus();
+  // A browser NodeList is iterable but has no Array.prototype.find.
+  const query=dialog.querySelectorAll.bind(dialog);
+  dialog.querySelectorAll=s=>new Set(query(s));
   a.add({title:'Arrival'});
   assert.match(dialog.text,/Arrival/);
   assert.notEqual(dialog.querySelector('.mo-detail'),keep);
