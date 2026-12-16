@@ -42,11 +42,24 @@
     if (!row.time) return "All day";
     return clock(row.time).replace(":00 "," ");
   }
+  // Agenda stores Eastern wall times without offsets. Check both possible
+  // instants against New York's clock. A skipped or repeated hour has no
+  // unique answer, so show just the range in that case.
+  const easternClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone:"America/New_York", hourCycle:"h23", hour:"2-digit", minute:"2-digit"
+  });
+  function easternInstant(day, time) {
+    const local = day + "T" + time;
+    const matches = ["-04:00","-05:00"].map(offset => Date.parse(local + offset))
+      .filter(at => easternClock.format(at) === time);
+    return matches.length === 1 ? matches[0] : NaN;
+  }
   // How long a one-day timed event runs: "45 min", "1 hour", "1 hr 30 min". Empty when unknown.
   function duration(row) {
     if (!row.time || !row.endTime || row.endTime <= row.time || row.end > row.day) return "";
-    const mins = t => Number(t.slice(0,2))*60 + Number(t.slice(3,5));
-    const n = mins(row.endTime) - mins(row.time), h = Math.floor(n/60), m = n%60;
+    const n = (easternInstant(row.day,row.endTime) - easternInstant(row.day,row.time)) / 60000;
+    if (!(n > 0)) return "";
+    const h = Math.floor(n/60), m = n%60;
     if (!m) return h + (h===1 ? " hour" : " hours");
     return (h ? h + " hr " : "") + m + " min";
   }
@@ -299,7 +312,8 @@
       const when = (outside ? dateLabel(row.day,false,row.day.slice(0,4)!==day.slice(0,4))+" · " : "")+
         timing(row,on);
       const extra = [duration(row),spanDay(row,on)].filter(Boolean).join(" · ");
-      const range = el("small","",when);
+      const hasRange = row.time && row.endTime > row.time;
+      const range = el("small",extra || hasRange ? "" : "fc-start-only",when);
       if (extra) range.append(el("span","fc-length"," · "+extra));
       b.append(range,el("span","fc-what",row.title),icon("arrow"));
       b.setAttribute("aria-label","Edit "+row.title+", "+when+(extra ? ", "+extra : ""));

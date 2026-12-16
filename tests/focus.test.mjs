@@ -20,7 +20,7 @@ class Element {
   get text() { return [this.textContent,...this.childNodes.map(n=>n.text)].filter(Boolean).join(" "); }
 }
 const day='2026-03-08', submit={preventDefault(){}};
-function app(rows=[], weather) {
+function app(rows=[], weather, today=day) {
   const view=new Element('main'), window=new Element('window');
   const document={createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag),
     getElementById:id=>view.nodes.find(n=>n.id===id),addEventListener(){}};
@@ -28,12 +28,12 @@ function app(rows=[], weather) {
   const env=vm.createContext({window,document,crypto,AbortController,setTimeout(){},clearTimeout(){},setInterval:fn=>tick=fn});
   for (const name of ['state.js','focus.js']) vm.runInContext(readFileSync(new URL('../'+name,import.meta.url),'utf8'),env);
   const data={agenda:{}}, state={
-    agenda:{...window.AppState.agenda,eastern:()=>day}, account:()=>1,
+    agenda:{...window.AppState.agenda,eastern:()=>today}, account:()=>1,
     get:key=>data[key], set:(key,value)=>data[key]=value, isSaved:()=>true,
     subscribe:fn=>notify=fn
   };
   rows.forEach((row,i)=>{
-    data.agenda=state.agenda.edit(data.agenda,'p-'+String(i).padStart(24,'0'),{day,...row},0,100+i);
+    data.agenda=state.agenda.edit(data.agenda,'p-'+String(i).padStart(24,'0'),{day:today,...row},0,100+i);
     assert.ok(data.agenda);
   });
   const focus=window.Focus;
@@ -316,6 +316,21 @@ test('The schedule lists each event with its start, range, length and a stable t
   // A block still opens the editor and its title stays text.
   a.label('Edit Lunch, 12:00 – 1:00 PM, 1 hour').onclick();
   assert.equal(a.first('fc-editor').querySelector('input').value,'Lunch');
+});
+
+test('Schedule measures elapsed Eastern hours across clock changes and keeps uncertain ranges visible',()=>{
+  for (const [date,hours,uncertain] of [['2026-03-08',2,'02:15'],['2026-11-01',4,'01:15']]) {
+    const a=app([
+      {title:'Shift',kind:'event',time:'00:30',endTime:'03:30'},
+      {title:'Uncertain',kind:'event',time:uncertain,endTime:'03:30'},
+      {title:'Start only',kind:'event',time:'12:30'}
+    ],undefined,date);
+    assert.deepEqual(a.all('fc-length').map(n=>n.textContent),[' · '+hours+' hours']);
+    assert.ok(a.label('Edit Shift, 12:30 – 3:30 AM, '+hours+' hours'));
+    assert.equal(a.all('fc-start-only').length,1);
+    assert.equal(a.first('fc-start-only').textContent,'12:30 PM');
+    assert.match(a.all('fc-event')[1].querySelector('small').textContent,/ – 3:30 AM$/);
+  }
 });
 
 test('An empty day shows the empty note and no timeline',()=>{

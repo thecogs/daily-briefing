@@ -936,20 +936,19 @@ a.ln-hist-chip:hover { text-decoration: underline; }
 }
 :root[data-workspace] .ln-seal svg { width: 1.55rem; height: 1.55rem; }
 :root[data-workspace] .ln-library > .cb-heading {
-  align-items: flex-end; padding-top: 1.1rem; padding-bottom: .9rem;
+  padding-top: 1.1rem; padding-bottom: .9rem;
   border-bottom: 1px solid var(--hairline);
 }
 :root[data-workspace] #pageRoot .ln-library .page-title {
   font-family: var(--display, var(--font-read)); font-weight: 400;
   font-size: clamp(2.3rem, 3.6vw, 3rem); letter-spacing: -.032em; line-height: 1;
 }
-@media (max-width: 42rem) {
-  :root[data-workspace] .ln-library > .cb-heading { align-items: stretch; }
-}
 /* Full bleed on phones: the banner runs to the screen edges, under the safe areas. */
 @media (max-width: 34rem) {
   :root[data-workspace] .ln-banner {
-    margin-inline: calc(50% - 50vw); border-radius: 0; box-shadow: none;
+    margin-left: calc(-1 * max(var(--frame), env(safe-area-inset-left)));
+    margin-right: calc(-1 * max(var(--frame), env(safe-area-inset-right)));
+    border-radius: 0; box-shadow: none;
     height: clamp(6.5rem, 30vw, 8.5rem);
   }
   :root[data-workspace] .ln-seal { left: max(.75rem, env(safe-area-inset-left)); }

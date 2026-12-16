@@ -576,7 +576,7 @@
         <button type="button" class="quick-crossword" id="jumpPuzzle" hidden aria-controls="tile-crossword">
           <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="none" stroke="currentColor" d="M1.5 1.5h15v15h-15zM6.5 1.5v15m5 0v-15m-10 5h15m0 5h-15"/><path fill="currentColor" d="M12 2h4v4h-4zM7 7h4v4H7zM2 12h4v4H2z"/></svg>Crossword
         </button>
-        <button type="button" id="moreToday" aria-expanded="false" aria-controls="todayLinks">More</button>
+        <button type="button" id="moreToday" hidden aria-expanded="false" aria-controls="todayLinks">More</button>
       </div>
       <nav id="todayLinks" aria-label="Today shortcuts" hidden></nav>
     </div>
@@ -3346,8 +3346,7 @@
   var fixedNavigation=false;
   try { fixedNavigation=["top","side"].includes(localStorage.getItem("daily-briefing-navigation")); } catch (_) {}
   function autoNavigation() {
-    if (fixedNavigation) return;
-    document.documentElement.dataset.navigation=(workspace()?tabletNavigation:wideNavigation).matches?"side":"top";
+    if (!fixedNavigation) document.documentElement.dataset.navigation=(workspace()?tabletNavigation:wideNavigation).matches?"side":"top";
     reflectSidebar();
   }
   wideNavigation.addEventListener("change",autoNavigation);
@@ -3361,6 +3360,8 @@
   };
   function reflectSidebar() {
     var shown = document.documentElement.dataset.navigation !== "top";
+    moreToday.hidden = !workspace() || (shown && tabletNavigation.matches);
+    if (moreToday.hidden) closeShortcuts();
     sidebarSwitch.setAttribute("aria-pressed", String(shown));
     sidebarSwitch.title = shown ? "Use top tabs" : "Show sidebar";
     sidebarSwitch.setAttribute("aria-label", sidebarSwitch.title);

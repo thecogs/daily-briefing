@@ -2230,7 +2230,7 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
 :root[data-workspace] {--radius:.84rem;--card-depth:none}
 [data-workspace] #pageRoot .brand {font:680 1rem var(--font-ui);letter-spacing:-.035em}
 [data-workspace] #pageRoot .brand .quill {
-  box-sizing:border-box;width:1.9rem;height:1.9rem;padding:.32rem;border-radius:.5rem;
+  box-sizing:border-box;width:1.9rem;height:1.9rem;max-width:none;flex:none;padding:.32rem;border-radius:.5rem;
   background:var(--action);color:var(--action-ink)
 }
 @media(min-width:64rem) {
@@ -2261,6 +2261,7 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
   max-width:46rem;padding-block:clamp(.4rem,2vw,2.25rem) 1.5rem
 }
 [data-workspace][data-design] #pageRoot .front .mast-main {
+  min-height:0;align-content:start;
   display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.22rem 1rem;
   background:none;color:var(--ink);border-radius:0;padding:0;overflow:visible
 }
@@ -2326,6 +2327,7 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
 [data-workspace] #dayDesk .dp-board .dp-empty {text-align:start;color:var(--ink-soft);padding:.85rem 0}
 [data-workspace] #pageRoot #tile-checklist .hb-tile-head {margin:0;flex-wrap:wrap;gap:.25rem}
 [data-workspace] #tile-checklist .hb-tile-head h2 {margin-right:auto}
+[data-workspace] #tile-checklist #routineNow {margin-left:0}
 [data-workspace] #tile-checklist #checklist-rows {display:block}
 [data-workspace] #tile-checklist .routine-part {display:block}
 [data-workspace] #pageRoot #tile-checklist .routine-part h3 {padding:0;border-color:var(--hairline)}
@@ -2358,12 +2360,11 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
 [data-workspace] #pageRoot .front .mast-main #navSub {background:none;padding:0}
 [data-workspace] #pageRoot .front .mast-main #openFocus {background:none;color:var(--ink-soft)}
 [data-workspace] #pageRoot .front .mast-main #openFocus:hover {background:var(--inner)}
-[data-workspace] #pageRoot .front .dp-board {margin-top:-.65rem}
 [data-workspace] #pageRoot .front .mast-main #navSub .folio-dial {width:1.65rem}
 #appearanceMenu .look-panel .modes:has([data-design-choice]) {display:grid;grid-template-columns:1fr 1fr}
 #appearanceMenu [data-design-choice="workspace"] {grid-column:1/-1}
 
-#moreToday,.habit-bar {display:none}
+.habit-bar {display:none}
 [data-workspace] #pageRoot .front #moreToday {display:inline-flex;color:var(--accent)}
 [data-workspace] #pageRoot #todayLinks {
   grid-area:4/1/5/-1;display:flex;flex-wrap:wrap;align-items:center;background:var(--inner);border-radius:.6rem
@@ -2380,6 +2381,3 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
 .habit-bar i::after {content:"";display:block;width:var(--completed);height:100%;background:var(--success)}
 @media(max-width:31rem) {.habit-bar i {display:none}}
 @media(max-width:23rem) {[data-workspace] .habit-bar {display:none}}
-@media(min-width:64rem) {
-  [data-workspace]:not([data-navigation="top"]) #pageRoot .front :is(#moreToday,#todayLinks) {display:none}
-}
