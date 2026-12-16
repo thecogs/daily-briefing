@@ -330,3 +330,19 @@ test("Q is blocked by any open dialog except a collapsed Finder frame",()=>{
   a.document.keydown(event);
   assert.equal(intercepted,2);
 });
+
+test("Workspace exposes empty quick entry immediately and shares its draft with Focus",()=>{
+  const a = app();
+  a.document.documentElement = {hasAttribute:key=>key==="data-workspace"};
+  a.view.show("today");
+  assert.equal(a.desk.open,true);
+  assert.equal(a.input.placeholder,"Add a task or event…");
+  a.type("Lunch today noon");
+  a.view.show("focus");
+  assert.equal(a.input.value,"Lunch today noon");
+  a.view.show("today");
+  a.submit();
+  assert.equal(a.rows().length,1);
+  assert.equal(a.rows()[0].kind,"event");
+  assert.equal(a.rows()[0].time,"12:00");
+});

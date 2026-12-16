@@ -36,6 +36,46 @@
     const b = clock(row.endTime);
     return (a.endsWith(b.slice(-2)) ? a.slice(0,-3) : a) + " – " + b;
   }
+  // The schedule's time column: "9 AM", "2:30 PM", "All day" or "Ongoing" (started before today).
+  function startLabel(row, day) {
+    if (row.day < day) return "Ongoing";
+    if (!row.time) return "All day";
+    return clock(row.time).replace(":00 "," ");
+  }
+  // Agenda stores Eastern wall times without offsets. Check both possible
+  // instants against New York's clock. A skipped or repeated hour has no
+  // unique answer, so show just the range in that case.
+  const easternClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone:"America/New_York", hourCycle:"h23", hour:"2-digit", minute:"2-digit"
+  });
+  function easternInstant(day, time) {
+    const local = day + "T" + time;
+    const matches = ["-04:00","-05:00"].map(offset => Date.parse(local + offset))
+      .filter(at => easternClock.format(at) === time);
+    return matches.length === 1 ? matches[0] : NaN;
+  }
+  // How long a one-day timed event runs: "45 min", "1 hour", "1 hr 30 min". Empty when unknown.
+  function duration(row) {
+    if (!row.time || !row.endTime || row.endTime <= row.time || row.end > row.day) return "";
+    const n = (easternInstant(row.day,row.endTime) - easternInstant(row.day,row.time)) / 60000;
+    if (!(n > 0)) return "";
+    const h = Math.floor(n/60), m = n%60;
+    if (!m) return h + (h===1 ? " hour" : " hours");
+    return (h ? h + " hr " : "") + m + " min";
+  }
+  // "Day 2 of 4" for an event spanning several days; empty for a one-day event.
+  function spanDay(row, day) {
+    if (!(row.end > row.day)) return "";
+    const days = (a,b) => Math.round((Date.parse(b)-Date.parse(a))/86400000);
+    return "Day " + (days(row.day,day)+1) + " of " + (days(row.day,row.end)+1);
+  }
+  // A stable colour per event, from the subject palette, so a block keeps its tone across repaints.
+  const TONES = ["navy","teal","plum","forest","gold","brick"];
+  function tone(id) {
+    let h = 0;
+    for (const c of String(id)) h = (h*31 + c.charCodeAt(0)) >>> 0;
+    return TONES[h % TONES.length];
+  }
 
   // All geometry is fixed here. Never interpret a forecast or a task as markup.
   const cloud = "M6 15a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1.5A3.3 3.3 0 1 1 18 15Z";
@@ -271,15 +311,29 @@
     function eventRow(row) {
       const b = button("","fc-event",()=>editor(row));
       const outside = row.bucket==="later" || row.bucket==="past";
+      const on = outside ? row.day : day;
       const when = (outside ? dateLabel(row.day,false,row.day.slice(0,4)!==day.slice(0,4))+" · " : "")+
-        timing(row,outside ? row.day : day);
-      b.append(el("small","",when),el("span","",row.title),icon("arrow"));
-      b.setAttribute("aria-label","Edit "+row.title+", "+when);
-      if (!row.tags?.length) return b;
-      const block = el("div","fc-event-wrap");
+        timing(row,on);
+      const extra = [duration(row),spanDay(row,on)].filter(Boolean).join(" · ");
+      const hasRange = row.time && row.endTime > row.time;
+      const range = el("small",extra || hasRange ? "" : "fc-start-only",when);
+      if (extra) range.append(el("span","fc-length"," · "+extra));
+      b.append(range,el("span","fc-what",row.title),icon("arrow"));
+      b.setAttribute("aria-label","Edit "+row.title+", "+when+(extra ? ", "+extra : ""));
+      const block = el("div","fc-block"+(row.tags?.length ? " fc-event-wrap" : ""));
+      block.dataset.tone = tone(row.id);
       block.append(b);
-      window.Filters?.chips(block,row.tags);
+      if (row.tags?.length) window.Filters?.chips(block,row.tags);
       return block;
+    }
+    // One line of the day's schedule: the start in its own column, then the tinted block.
+    function slot(row) {
+      const item = el("li","fc-slot"+(row.continues ? " fc-continues" : row.allDay ? " fc-all-day" : ""));
+      const at = el("time","fc-at",startLabel(row,day));
+      at.setAttribute("datetime",row.time && row.day===day ? day+"T"+row.time : day);
+      at.setAttribute("aria-hidden","true");          // the block's label already says when
+      item.append(at,eventRow(row));
+      return item;
     }
     function paint() {
       const at = Date.now();
@@ -296,14 +350,17 @@
       grid.className = "fc-grid";
       grid.replaceChildren(events,tasks,home);
       const list = model.focus(src,day);
-      function section(card,name,rows,empty,render) {
+      function section(card,name,rows,empty,render,into=card) {
         const h = el("h2","",name);
         h.append(el("span","fc-count",String(rows.length)));
         card.replaceChildren(h);
         if (!rows.length) card.append(el("p","fc-empty",empty));
-        for (const row of rows) card.append(render(row));
+        else if (into!==card) card.append(into);
+        for (const row of rows) into.append(render(row));
       }
-      section(events,"Events",list.events,"No events scheduled today.",eventRow);
+      const timeline = el("ol","fc-timeline");
+      timeline.setAttribute("aria-label","Today’s events");
+      section(events,"Schedule",list.events,"No events scheduled today.",slot,timeline);
       const due = el("section","fc-card"), late = el("section","fc-card fc-late");
       late.id = "fc-overdue";
       late.tabIndex = -1;

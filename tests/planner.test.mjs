@@ -11,14 +11,15 @@ class Element {
   addEventListener(name,fn) { this['on'+name]=fn; }
   setAttribute(name,value) { this[name]=value; }
   focus() { this.focused=true; }
+  getAttribute(name) { return this[name] ?? null; }
   get nodes() { return [this,...this.childNodes.flatMap(node=>node.nodes||[])]; }
   querySelectorAll() { return []; }
   querySelector(tag) { return this.nodes.find(node=>node.tag===tag); }
 }
 
-function planner(day) {
+function planner(day,workspace=false) {
   const home=new Element('section'), body=new Element('body'), window=new Element('window');
-  const document={body,createElement:tag=>new Element(tag),createTextNode:s=>s,addEventListener(){}};
+  const document={body,documentElement:{hasAttribute:name=>workspace && name==='data-workspace'},createElement:tag=>new Element(tag),createTextNode:s=>s,addEventListener(){}};
   const noop=()=>{};
   const env=vm.createContext({window,document,AbortController,crypto,setTimeout:noop,clearTimeout:noop,setInterval:noop});
   for (const name of ['state.js','dispatch.js']) vm.runInContext(readFileSync(new URL('../'+name,import.meta.url),'utf8'),env);
@@ -184,4 +185,37 @@ test('Week identifies remaining tasks on a busy date without counting finished w
   assert.equal(p.find('dp-more-tasks')[0].textContent,'+1 more');
   assert.match(p.find('dp-week-entry')[0]['aria-label'],/2 open/);
   assert.match(p.find('dp-week-count')[0].textContent,/2 open tasks/);
+});
+
+test('Workspace puts quick entry first and keeps the date picker available for future tasks',()=>{
+  const {find,records}=planner('2026-12-16',true);
+  const quick=find('dp-quick')[0], plan=find('dp-plan')[0];
+  assert.equal(find('dp-board')[0].childNodes[0],quick);
+  assert.equal(quick.open,true);
+  assert.equal(plan.getAttribute('aria-expanded'),'false');
+  plan.onclick();
+  assert.equal(plan.getAttribute('aria-expanded'),'true');
+  const form=find('dp-form dp-capture')[0];
+  form.querySelector('input').value='Library';
+  find('dp-week-day')[1].onclick();
+  form.onsubmit({preventDefault(){}});
+  assert.equal(records()[0].day,'2026-12-17');
+  assert.equal(records()[0].title,'Library');
+  assert.equal(find('dp-quick')[0],quick);
+});
+
+test('A collapsed date picker identifies its draft and stays folded when the task list refreshes',()=>{
+  const {find}=planner('2026-12-16',true);
+  const plan=find('dp-plan')[0], input=find('dp-form dp-capture')[0].querySelector('input');
+  plan.onclick();
+  find('dp-week-day')[1].onclick();
+  input.value='Library';
+  plan.onclick();
+  assert.equal(plan.textContent,'Resume draft · Dec 17');
+  find('dp-filter')[2].onclick();
+  assert.equal(plan.getAttribute('aria-expanded'),'false');
+  assert.equal(input.value,'Library');
+  plan.onclick();
+  assert.equal(plan.getAttribute('aria-expanded'),'true');
+  assert.equal(find('dp-week-day')[1].getAttribute('aria-pressed'),'true');
 });

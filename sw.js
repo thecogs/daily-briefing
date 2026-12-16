@@ -16,7 +16,7 @@
  */
 "use strict";
 
-var VERSION = "2026-12-16.month-3";
+var VERSION = "2026-12-16.workspace-5";
 var BIBLE_VERSION = "1";
 // Cache names carry this app's scope, so clean-up can never touch another app's caches on the same origin
 // (GitHub Pages serves several project sites from one origin).

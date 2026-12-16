@@ -20,7 +20,7 @@ class Element {
   get text() { return [this.textContent,...this.childNodes.map(n=>n.text)].filter(Boolean).join(" "); }
 }
 const day='2026-03-08', submit={preventDefault(){}};
-function app(rows=[], weather) {
+function app(rows=[], weather, today=day) {
   const view=new Element('main'), window=new Element('window');
   const document={createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag),
     getElementById:id=>view.nodes.find(n=>n.id===id),addEventListener(){}};
@@ -28,12 +28,12 @@ function app(rows=[], weather) {
   const env=vm.createContext({window,document,crypto,AbortController,setTimeout(){},clearTimeout(){},setInterval:fn=>tick=fn});
   for (const name of ['state.js','focus.js']) vm.runInContext(readFileSync(new URL('../'+name,import.meta.url),'utf8'),env);
   const data={agenda:{}}, state={
-    agenda:{...window.AppState.agenda,eastern:()=>day}, account:()=>1,
+    agenda:{...window.AppState.agenda,eastern:()=>today}, account:()=>1,
     get:key=>data[key], set:(key,value)=>data[key]=value, isSaved:()=>true,
     subscribe:fn=>notify=fn
   };
   rows.forEach((row,i)=>{
-    data.agenda=state.agenda.edit(data.agenda,'p-'+String(i).padStart(24,'0'),{day,...row},0,100+i);
+    data.agenda=state.agenda.edit(data.agenda,'p-'+String(i).padStart(24,'0'),{day:today,...row},0,100+i);
     assert.ok(data.agenda);
   });
   const focus=window.Focus;
@@ -53,8 +53,8 @@ test('Focus separates continuing and timed events from tasks and renders titles 
     {title:'<b>task</b>'},{title:'Late',day:'2026-03-05',end:'2026-03-07'},
     {title:'Finished',done:day}
   ]);
-  assert.deepEqual(a.all('fc-event').map(n=>n.text),[
-    'Continuing · Through Mar 10 Trip','2:00 – 3:30 PM Show','7:00 PM Concert'
+  assert.deepEqual(a.all('fc-event').map(n=>n.text.replace(/\s+/g,' ')),[
+    'Continuing · Through Mar 10 · Day 2 of 4 Trip','2:00 – 3:30 PM · 1 hr 30 min Show','7:00 PM Concert'
   ]);
   assert.equal(a.label('Finish Trip'),undefined);
   assert.equal(a.first('fc-name').querySelector('span').textContent,'<b>task</b>');
@@ -276,4 +276,82 @@ test('Edit details hands a quick-entry draft to the Focus sheet',()=>{
   assert.equal(a.first('fc-error').text,'Shorten the title to 180 characters.');
   assert.equal(a.first('fc-sheet').open,true);
   assert.equal(a.records().length,3);
+});
+
+test('The schedule lists each event with its start, range, length and a stable tone',()=>{
+  const a=app([
+    {title:'Standup',kind:'event',time:'09:00',endTime:'09:30'},
+    {title:'Lunch',kind:'event',time:'12:00',endTime:'13:00'},
+    {title:'Review',kind:'event',time:'14:15',endTime:'16:45'},
+    {title:'Holiday',kind:'event'},
+    {title:'Trip',kind:'event',day:'2026-03-07',end:'2026-03-09',time:'08:00',endTime:'11:00'},
+    {title:'Flight',kind:'event',time:'22:00',end:'2026-03-09'},
+    {title:'Call Mom'}
+  ]);
+  const card=a.first('fc-events'), list=card.querySelector('ol');
+  assert.equal(card.querySelector('h2').text.replace(/\s+/g,' '),'Schedule 6');
+  assert.equal(list.className,'fc-timeline');
+  assert.equal(list['aria-label'],'Today’s events');
+  const slots=a.all('fc-slot');
+  assert.equal(slots.length,6,'tasks never enter the schedule');
+  assert.ok(slots.every(s=>s.tag==='li'));
+  // All-day and continuing first, then by start time; the column is decorative, the block's label says when.
+  assert.deepEqual(a.all('fc-at').map(n=>n.textContent),['All day','Ongoing','9 AM','12 PM','2:15 PM','10 PM']);
+  assert.ok(a.all('fc-at').every(n=>n['aria-hidden']==='true' && n.tag==='time'));
+  assert.equal(a.all('fc-at')[2].datetime,'2026-03-08T09:00');
+  assert.equal(a.all('fc-at')[0].datetime,'2026-03-08');
+  assert.deepEqual(slots.map(s=>s.className),
+    ['fc-slot fc-all-day','fc-slot fc-continues','fc-slot','fc-slot','fc-slot','fc-slot']);
+  assert.deepEqual(a.all('fc-length').map(n=>n.textContent),
+    [' · Day 2 of 3',' · 30 min',' · 1 hour',' · 2 hr 30 min',' · Day 1 of 2']);
+  assert.ok(a.label('Edit Standup, 9:00 – 9:30 AM, 30 min'));
+  assert.ok(a.label('Edit Trip, Continuing · Through Mar 9 at 11:00 AM, Day 2 of 3'));
+  assert.ok(a.label('Edit Holiday, All day'));
+  // Every block carries a palette tone, and a repaint keeps it.
+  const tones=()=>a.all('fc-block').map(n=>n.dataset.tone);
+  const before=tones();
+  assert.ok(before.every(t=>['navy','teal','plum','forest','gold','brick'].includes(t)));
+  a.notify('agenda');
+  assert.deepEqual(tones(),before);
+  // A block still opens the editor and its title stays text.
+  a.label('Edit Lunch, 12:00 – 1:00 PM, 1 hour').onclick();
+  assert.equal(a.first('fc-editor').querySelector('input').value,'Lunch');
+});
+
+test('Schedule measures elapsed Eastern hours across clock changes and keeps uncertain ranges visible',()=>{
+  for (const [date,hours,uncertain] of [['2026-03-08',2,'02:15'],['2026-11-01',4,'01:15']]) {
+    const a=app([
+      {title:'Shift',kind:'event',time:'00:30',endTime:'03:30'},
+      {title:'Uncertain',kind:'event',time:uncertain,endTime:'03:30'},
+      {title:'Start only',kind:'event',time:'12:30'}
+    ],undefined,date);
+    assert.deepEqual(a.all('fc-length').map(n=>n.textContent),[' · '+hours+' hours']);
+    assert.ok(a.label('Edit Shift, 12:30 – 3:30 AM, '+hours+' hours'));
+    assert.equal(a.all('fc-start-only').length,1);
+    assert.equal(a.first('fc-start-only').textContent,'12:30 PM');
+    assert.match(a.all('fc-event')[1].querySelector('small').textContent,/ – 3:30 AM$/);
+  }
+});
+
+test('An empty day shows the empty note and no timeline',()=>{
+  const a=app([{title:'Only a task'}]);
+  assert.equal(a.first('fc-timeline'),undefined);
+  assert.equal(a.first('fc-events').querySelector('p').textContent,'No events scheduled today.');
+  assert.ok(a.first('fc-tasks'));
+});
+
+test('The schedule styles are scoped to the workspace design and use theme tokens only',()=>{
+  const css=readFileSync(new URL('../focus.css',import.meta.url),'utf8');
+  const block=css.slice(css.indexOf('/* Workspace schedule'));
+  assert.ok(block.length>0 && css.includes('/* Workspace schedule'));
+  const rules=block.replace(/\/\*[\s\S]*?\*\//g,'').split('}').map(r=>r.split('{')).filter(p=>p.length>1);
+  assert.ok(rules.length>20);
+  for (const parts of rules) {
+    const selector=parts[parts.length-2].trim();
+    for (const one of selector.split(/,(?![^(]*\))/)) assert.match(one,/^html\[data-workspace\]/,'unscoped rule: '+one);
+  }
+  assert.doesNotMatch(block,/#[0-9a-f]{3,8}\b/i,'no hard-coded colours');
+  for (const t of ['navy','teal','plum','forest','gold','brick']) assert.match(block,new RegExp('data-tone="'+t+'"\\]\\s*\\{--tone:var\\(--'+t+'\\)'));
+  // Outside the workspace design the time column stays hidden, so other designs keep their look.
+  assert.match(css,/\.fc-at \{display:none\}/);
 });
