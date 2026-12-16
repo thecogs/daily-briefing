@@ -187,6 +187,10 @@ One-off tasks and events are rows in the `AppState` key `agenda` (`AppState.agen
 
 `#focus` uses `focus.js` and `focus.css`. The `home` AppState preference is `"focus"` or `"today"` (default). Only a launch with no hash uses it. Focus and My day share `agenda`. After a local edit, refresh the desk through `DispatchDesk.refreshAgenda()` without interrupting its editor. Focus uses `agenda.focus()` with the Eastern day, keeps drafts in its dialog and fences saves with `data-focus-write`. Its sheet carries its own read-only note (`.fc-lease`), which flashes with the bar when a write control is blocked. A refused place (`setLocation` reason `invalid`) is reported as a bad place, not as a read-only tab. Run `node --test tests/focus.test.mjs` for the view and its controls.
 
+## Quick entry
+
+`quickentry.js` parses one line locally with `QuickEntry.parse(text, {today: AppState.agenda.eastern()})`. Keep the parser deterministic. Its `matches` are offsets into the original line. Show every `ambiguous` note and offer its alternative where present. `quickadd.js` moves one form between Focus and the My day disclosure. Its draft and choices stay in the tab. Press Q outside an editor to focus it. Keep the desk’s original capture form and picker independent. Quick entry uses the agenda model for both creation and Undo, which checks the complete saved row. Edit details opens the Focus sheet as a new item. Run `node --test tests/quickentry.test.mjs tests/quickadd.test.mjs tests/focus.test.mjs`.
+
 ## Rules for code changes
 
 - Keep it a static site: no build step, no new dependencies.

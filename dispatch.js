@@ -658,7 +658,10 @@
       if (key==="week") b.dataset.overview="";
       filterButtons[key] = b; filters.append(b);
     }
-    board.append(heading,week,form,hint,filters,list,footer);
+    const quick = $("details","dp-quick");
+    quick.hidden = true;
+    quick.append($("summary","","Quick entry"));
+    board.append(heading,week,form,hint,quick,filters,list,footer);
     home.replaceChildren(board,cover); home.hidden = false;
     document.body.append(feedback);
     function editor(r) {

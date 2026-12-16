@@ -2137,3 +2137,78 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
   .page .ln-library .cb-stats .study-link {grid-column:1/5;justify-self:start}
   .page .ln-library .cb-stats [data-shelf] {grid-column:5/-1;justify-self:end;font-size:.84rem;padding-inline:.48rem}
 }
+
+/* Quick entry keeps one draft while moving between Focus and My day. */
+.fc-quick:not(:empty) {margin-top:var(--fc-gap)}
+.dp-quick summary {
+  display:flex;align-items:center;gap:.45rem;min-height:44px;cursor:pointer;
+  color:var(--accent);font:600 .9rem var(--font-ui);list-style:none;
+}
+.dp-quick summary::-webkit-details-marker {display:none}
+.dp-quick summary::before {
+  content:"";width:.43rem;height:.43rem;border:solid currentColor;
+  border-width:0 2px 2px 0;transform:rotate(-45deg);margin-inline:.2rem;
+}
+.dp-quick[open] summary::before {transform:rotate(45deg)}
+.qa-form {
+  container-type:inline-size;min-width:0;padding:.8rem 1rem;border:1px solid var(--hairline);
+  border-radius:1.25rem;background:var(--solid);color:var(--ink);box-shadow:var(--card-depth,var(--shadow-md));
+  font:450 .92rem/1.4 var(--font-ui);overflow-wrap:anywhere;
+}
+.dp-quick .qa-form {box-shadow:none;background:var(--inner);padding:.65rem .75rem}
+.qa-line,.qa-top,.qa-note,.qa-phrases,.qa-status:not(:empty) {display:flex;gap:.65rem;align-items:center}
+.qa-line {display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.dp-quick .qa-line {grid-template-columns:minmax(0,1fr) auto}
+.dp-quick .qa-label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.qa-label kbd {display:none}
+@media (hover:hover) and (min-width:48rem) {
+  .qa-label kbd {display:inline-block;margin-left:.5rem;padding:.1rem .35rem;border:1px solid var(--hairline-strong);border-radius:.3rem;color:var(--ink-soft);font:550 .8rem var(--font-ui)}
+}
+.qa-label {font-weight:650;font-size:1rem;letter-spacing:-.02em}
+:is(#view-focus,#dayDesk) .qa-form .qa-input {
+  width:100%;min-width:0;min-height:44px;box-sizing:border-box;
+  border:1px solid var(--hairline-strong);border-radius:.8rem;background:var(--inner);
+  font:450 max(16px,1rem) var(--font-ui);color:var(--ink);padding:.5rem .75rem;
+}
+.qa-input::placeholder {color:var(--ink-soft)}
+:is(#view-focus,#dayDesk) .qa-form button {
+  min-height:44px;min-width:44px;cursor:pointer;box-sizing:border-box;overflow-wrap:anywhere;
+  color:var(--accent);border:none;background:none;font:620 .9rem/1.3 var(--font-ui);padding:0 .25rem;
+}
+:is(#view-focus,#dayDesk) .qa-form .qa-add {
+  padding:0 1.2rem;border-radius:.8rem;color:var(--action-ink);background:var(--action);
+}
+.qa-hint {display:block;color:var(--ink-soft);font-size:.84rem;margin-top:.5rem}
+.qa-top,.qa-status {justify-content:space-between}
+.qa-summary {display:grid;gap:.12rem;min-width:0;color:var(--ink-soft)}
+.qa-summary strong {color:var(--ink);font-size:1rem}
+.qa-top {margin-top:.65rem}
+.qa-edit,.qa-undo {flex:none}
+.qa-note,.qa-phrases {flex-wrap:wrap;column-gap:.5rem;row-gap:.1rem;font-size:.84rem}
+.qa-note {margin-top:.35rem;border-top:1px solid var(--hairline)}
+.qa-note span {padding:.5rem 0}
+.qa-phrases {color:var(--ink-soft);margin-top:.25rem}
+:is(#view-focus,#dayDesk) .qa-form .qa-match {
+  background:var(--accent-wash);border-radius:.85rem;padding:.35rem .8rem;
+}
+.qa-error:not(:empty) {color:var(--oxblood);margin-top:.55rem;font-weight:600}
+.qa-status:not(:empty) {margin-top:.6rem;font-size:.88rem;border-top:1px solid var(--hairline)}
+.qa-form :focus-visible,.dp-quick summary:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+@media (hover:hover) {
+  :is(#view-focus,#dayDesk) .qa-form .qa-add:hover {background:var(--action-hover)}
+  .qa-form button:not(.qa-add):hover,.dp-quick summary:hover {text-decoration:underline}
+}
+@container (max-width:32rem) {
+  .qa-line {grid-template-columns:minmax(0,1fr) auto;gap:.4rem}
+  .qa-label {grid-column:1/-1;font-size:.92rem}
+  .qa-summary {font-size:.85rem}
+  .qa-top {align-items:flex-start}
+}
+@container (min-width:46rem) {
+  .qa-preview {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem 1rem}
+  .qa-top {grid-column:1/-1}
+  .qa-note {border:0;margin:0}
+  .qa-phrases {justify-content:flex-end;align-self:start;margin:0}
+  .qa-choices:empty,.qa-phrases:empty {display:none}
+  .qa-choices:empty + .qa-phrases {grid-column:1/-1;justify-content:flex-start}
+}

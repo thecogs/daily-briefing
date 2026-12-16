@@ -104,7 +104,7 @@
     sheet.setAttribute("aria-labelledby","fc-sheet-title");
     const error = el("p","fc-error");
     error.setAttribute("role","alert");
-    view.replaceChildren(head,sky,status,grid,sheet);
+    view.replaceChildren(head,el("div","fc-quick"),sky,status,grid,sheet);
 
     function notify(message, undo) {
       clearTimeout(timer);
@@ -143,7 +143,7 @@
       sheet.replaceChildren(bar,lease,...content,error);
       sheet.showModal();
     }
-    function editor(row) {
+    function editor(row, draft = row, added) {
       const form = el("form","fc-editor");
       function field(name,type,value,wide=false) {
         const label = el("label",wide ? "fc-wide" : "",name);
@@ -161,15 +161,15 @@
         form.append(label);
         return input;
       }
-      const title = field("Title","text",row?.title,true);
+      const title = field("Title","text",draft?.title,true);
       title.maxLength = 180;
       title.required = true;
-      const kind = field("Type","select",row?.kind,true);
-      const start = field("Date","date",row?.day || model.eastern());
+      const kind = field("Type","select",draft?.kind,true);
+      const start = field("Date","date",draft?.day || model.eastern());
       start.required = true;
-      const end = field("End date","date",row?.end);
-      const time = field("Start time","time",row?.time);
-      const until = field("End time","time",row?.endTime);
+      const end = field("End date","date",draft?.end);
+      const time = field("Start time","time",draft?.time);
+      const until = field("End time","time",draft?.endTime);
       let previous = start.value;
       start.onchange = ()=>{
         if (previous && start.value && end.value >= previous) {
@@ -188,8 +188,14 @@
         if (until.value && end.value <= start.value && until.value <= time.value) return warn("Choose a later end time or a later end date.");
         const patch = {title:title.value.trim(),kind:kind.value,day:start.value,end:end.value,time:time.value,endTime:until.value};
         if (patch.kind==="event" || patch.day>model.eastern()) patch.star=false;
-        if (!save(row,patch)) return;
+        if (added) {
+          patch.tags = draft.tags;
+          patch.period = draft.period;
+        }
+        const saved = save(row,patch);
+        if (!saved) return;
         sheet.close();
+        if (added) return added(saved);
         notify((row ? "Saved" : "Added") + " for " + dateLabel(patch.day) + ".");
       };
       openSheet(row ? "Edit item" : "New item",form);
@@ -369,7 +375,16 @@
     window.addEventListener("online",()=>{ if (visible && active()) forecast(true); });
     document.addEventListener("visibilitychange",tick);
     setInterval(tick,15000);
-    return show=>{
+    function prefill(draft, added) {
+      if (!active()) return;
+      // The Focus view is hidden on My day. Give its modal a visible parent.
+      if (!visible) {
+        document.body.append(sheet);
+        sheet.addEventListener("close",()=>view.append(sheet),{once:true});
+      }
+      editor(null,draft,added);
+    }
+    function showView(show) {
       visible = show;
       if (!visible) {
         if (sheet.open) sheet.close();
@@ -378,12 +393,15 @@
       reflectHome();
       paint();
       forecast();
-    };
+    }
+    return {show:showView,prefill,refresh() { if (visible && active()) paint(); }};
   }
   let display;
   window.Focus = {
     init(options) { display = mount(options); },
-    show(visible) { display?.(visible); },
+    show(visible) { display?.show(visible); },
+    refresh() { display?.refresh(); },
+    prefill(draft,added) { display?.prefill(draft,added); },
     timing
   };
 })();
