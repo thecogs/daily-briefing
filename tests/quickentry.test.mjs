@@ -1,0 +1,561 @@
+// QuickEntry: deterministic plain-English parser for the capture form.
+// Loads quickentry.js the way the browser does (a plain script that sets
+// window.QuickEntry) inside a node vm sandbox, then checks it table by table.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+
+const sandbox = {window: {}};
+vm.runInNewContext(readFileSync(new URL('../quickentry.js', import.meta.url), 'utf8'), sandbox);
+const QE = sandbox.window.QuickEntry;
+// Objects come from another realm; JSON round trip gives plain local objects.
+const parse = (text, today = '2026-12-16') => JSON.parse(JSON.stringify(QE.parse(text, {today})));
+const kinds = r => r.ambiguous.map(a => a.kind);
+const T = '2026-12-16'; // a Wednesday
+
+function check(input, expect, today = T) {
+  const r = parse(input, today);
+  for (const [k, v] of Object.entries(expect)) {
+    if (k === 'flags') {
+      for (const f of v) assert.ok(kinds(r).includes(f), `${JSON.stringify(input)}: expected flag ${f}, got ${JSON.stringify(r.ambiguous)}`);
+    } else if (k === 'noFlags') {
+      for (const f of v) assert.ok(!kinds(r).includes(f), `${JSON.stringify(input)}: unexpected flag ${f} in ${JSON.stringify(r.ambiguous)}`);
+    } else {
+      assert.deepEqual(r[k], v, `${JSON.stringify(input)} (today ${today}): field ${k}; got ${JSON.stringify(r)}`);
+    }
+  }
+  return r;
+}
+
+const iso = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s + 'T12:00:00Z').toISOString().slice(0, 10) === s;
+const wday = s => new Date(s + 'T12:00:00Z').getUTCDay();
+const add = (s, n) => new Date(Date.parse(s + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const diff = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+
+test('API shape and exported surface', () => {
+  assert.equal(typeof QE.parse, 'function');
+  const r = parse('buy milk');
+  assert.deepEqual(Object.keys(r).sort(), ['ambiguous', 'day', 'end', 'endTime', 'kind', 'matches', 'period', 'tags', 'time', 'title'].sort());
+  assert.deepEqual(r, {title: 'buy milk', day: T, end: '', time: '', endTime: '', kind: '', tags: [], period: '', matches: [], ambiguous: []});
+});
+
+test('Required examples', () => {
+  check('run Thursday noon', {title: 'run', day: '2026-12-17', time: '12:00', kind: 'event', end: '', endTime: ''});
+  check('French lesson tomorrow 7pm', {title: 'French lesson', day: '2026-12-17', time: '19:00', kind: 'event'});
+});
+
+const DAY_CASES = [
+  ['call mom today', 'call mom', '2026-12-16'],
+  ['pay rent tomorrow', 'pay rent', '2026-12-17'],
+  ['pay rent tmrw', 'pay rent', '2026-12-17'],
+  ['TOMORROW buy eggs', 'buy eggs', '2026-12-17'],
+  ['dentist day after tomorrow', 'dentist', '2026-12-18'],
+  ['dentist the day after tomorrow', 'dentist', '2026-12-18'],
+  ['gym Friday', 'gym', '2026-12-18'],
+  ['gym fri', 'gym', '2026-12-18'],
+  ['gym Fri.', 'gym', '2026-12-18'],
+  ['gym Mon', 'gym', '2026-12-21'],
+  ['gym monday', 'gym', '2026-12-21'],
+  ['gym tues', 'gym', '2026-12-22'],
+  ['gym tue', 'gym', '2026-12-22'],
+  ['gym thurs', 'gym', '2026-12-17'],
+  ['gym thur', 'gym', '2026-12-17'],
+  ['gym thu', 'gym', '2026-12-17'],
+  ['gym Saturday', 'gym', '2026-12-19'],
+  ['gym Sunday', 'gym', '2026-12-20'],
+  ['gym Sat', 'gym', '2026-12-19'],
+  ['GYM SAT', 'GYM', '2026-12-19'],
+  ['gym on sat', 'gym', '2026-12-19'],
+  ['brunch this sun', 'brunch', '2026-12-20'],
+  ['this Friday dinner', 'dinner', '2026-12-18'],
+  ['dinner this coming Friday', 'dinner', '2026-12-18'],
+  ['next Thursday review', 'review', '2026-12-24'],
+  ['next Friday party', 'party', '2026-12-25'],
+  ['next Monday standup', 'standup', '2026-12-21'],
+  ['next week plan trip', 'plan trip', '2026-12-21'],
+  ['call back in 3 days', 'call back', '2026-12-19'],
+  ['call back in three days', 'call back', '2026-12-19'],
+  ['call back in 1 day', 'call back', '2026-12-17'],
+  ['renew in 2 weeks', 'renew', '2026-12-30'],
+  ['renew in a week', 'renew', '2026-12-23'],
+  ['party Dec 20', 'party', '2026-12-20'],
+  ['party Dec. 20', 'party', '2026-12-20'],
+  ['party December 20th', 'party', '2026-12-20'],
+  ['party 20 Dec', 'party', '2026-12-20'],
+  ['party 20th of December', 'party', '2026-12-20'],
+  ['party 12/20', 'party', '2026-12-20'],
+  ['party 12/20/2027', 'party', '2027-12-20'],
+  ['party 12/20/27', 'party', '2027-12-20'],
+  ['party 2026-12-20', 'party', '2026-12-20'],
+  ['party Dec 20, 2027', 'party', '2027-12-20'],
+  ['party Dec 20 2027', 'party', '2027-12-20'],
+  ['party the 20th', 'party', '2026-12-20'],
+  ['party on the 20th', 'party', '2026-12-20'],
+  ['party on Dec 20', 'party', '2026-12-20'],
+  ['pay rent by Friday', 'pay rent', '2026-12-18'],
+  ['taxes due Friday', 'taxes', '2026-12-18'],
+  ['Dec 16 recital', 'recital', '2026-12-16'],
+];
+
+test('Date phrases land on the right day and leave the right title', () => {
+  for (const [input, title, day] of DAY_CASES) check(input, {title, day, kind: '', time: ''});
+  assert.ok(DAY_CASES.length >= 50);
+});
+
+test('Year and month rollover is applied and flagged', () => {
+  check('party Dec 10', {day: '2027-12-10', flags: ['next-year']});
+  check('party Jan 5', {day: '2027-01-05', flags: ['next-year']});
+  check('pay the 10th', {day: '2027-01-10', flags: ['next-month']});
+  check('pay the 31st', {day: '2026-12-31', noFlags: ['next-month']});
+  check('pay the 31st', {day: '2026-12-31', flags: ['next-month']}, '2026-11-05'); // November has no 31st
+  check('leap Feb 29', {day: '2028-02-29', flags: ['next-year']});
+  check('party Dec 20', {noFlags: ['next-year']});
+  const r = parse('party Dec 10');
+  const note = r.ambiguous.find(a => a.kind === 'next-year');
+  assert.equal(note.assumed, '2027-12-10');
+});
+
+test('Explicit past dates and yesterday are allowed but flagged', () => {
+  check('log run yesterday', {title: 'log run', day: '2026-12-15', flags: ['past']});
+  check('log 2026-12-01', {day: '2026-12-01', flags: ['past']});
+  check('log 12/1/2026', {day: '2026-12-01', flags: ['past']});
+});
+
+test('Weekday ambiguity rules', () => {
+  // A bare weekday that is today means today; the UI is offered next week.
+  const r = check('gym Wednesday', {title: 'gym', day: '2026-12-16', flags: ['weekday-is-today']});
+  const n = r.ambiguous.find(a => a.kind === 'weekday-is-today');
+  assert.equal(n.assumed, '2026-12-16');
+  assert.equal(n.alternative, '2026-12-23');
+  // "this" names the same day without a flag.
+  check('gym this Wednesday', {day: '2026-12-16', noFlags: ['weekday-is-today']});
+  // "next X" is X in next week (weeks start Monday); flagged when it skips the nearest X.
+  const nf = check('next Friday', {day: '2026-12-25', flags: ['next-weekday']});
+  assert.equal(nf.ambiguous.find(a => a.kind === 'next-weekday').alternative, '2026-12-18');
+  check('next Monday', {day: '2026-12-21', noFlags: ['next-weekday']});
+  check('next Wednesday', {day: '2026-12-23'});
+  // On a Sunday "next Monday" is tomorrow (next week starts tomorrow).
+  check('next Monday', {day: '2026-12-21'}, '2026-12-20');
+  check('next Sunday', {day: '2026-12-27'}, '2026-12-20');
+  check('next week', {day: '2026-12-21', flags: ['next-week']});
+});
+
+test('Times', () => {
+  const cases = [
+    ['call 7pm', '19:00'], ['call 7 pm', '19:00'], ['call 7:30 pm', '19:30'], ['call 7:30pm', '19:30'],
+    ['call 7 p.m.', '19:00'], ['call 7 P.M.', '19:00'], ['call 6:45am', '06:45'], ['call 10am', '10:00'],
+    ['call 19:00', '19:00'], ['call 09:00', '09:00'], ['call 00:30', '00:30'], ['call noon', '12:00'],
+    ['call at noon', '12:00'], ['call midday', '12:00'], ['call 12am', '00:00'], ['call 12pm', '12:00'],
+    ['call 12:30am', '00:30'], ['call @7pm', '19:00'], ['call @ 7pm', '19:00'], ['call at 7pm', '19:00'],
+    ['call at 7 tonight', '19:00'], ['call at 8 tomorrow morning', '08:00'], ['call at 2 in the afternoon', '14:00'],
+    ['call at 9 in the evening', '21:00'], ['call half past 7 pm', '19:30'],
+  ];
+  for (const [input, time] of cases) check(input, {title: 'call', time, kind: 'event', period: ''});
+});
+
+test('Bare hours use a predictable default and are flagged', () => {
+  const r = check('call at 7', {title: 'call', time: '19:00', flags: ['bare-hour']});
+  assert.deepEqual(r.ambiguous.find(a => a.kind === 'bare-hour'), {kind: 'bare-hour', text: 'at 7', assumed: '19:00', start: 5, end: 9});
+  check('call at 1', {time: '13:00', flags: ['bare-hour']});
+  check('call at 8', {time: '08:00', flags: ['bare-hour']});
+  check('call at 11', {time: '11:00', flags: ['bare-hour']});
+  check('call at 12', {time: '12:00', flags: ['bare-hour']}); // "12" means noon
+  check('call at 10:30', {time: '10:30', flags: ['bare-hour']});
+  check('call 9:00', {title: 'call', time: '09:00', flags: ['bare-hour']});
+  check('call 7 o\'clock', {title: 'call', time: '19:00', flags: ['bare-hour']});
+  check('call 7 o’clock', {title: 'call', time: '19:00', flags: ['bare-hour']});
+  check('call half past 7', {title: 'call', time: '19:30', flags: ['bare-hour']});
+  check('call quarter to 8', {title: 'call', time: '07:45', flags: ['bare-hour']});
+  check('call at 7 tonight', {noFlags: ['bare-hour']});
+  check('call at 7 in the morning', {time: '07:00', noFlags: ['bare-hour']});
+  check('call at 13', {time: '13:00', noFlags: ['bare-hour']});
+  check('call 09:00', {noFlags: ['bare-hour']});
+  check('party midnight', {time: '23:59', flags: ['midnight']});
+});
+
+test('Time ranges', () => {
+  check('meet 2-3pm', {title: 'meet', time: '14:00', endTime: '15:00', kind: 'event'});
+  check('meet 2–3pm', {time: '14:00', endTime: '15:00'});
+  check('meet 2pm to 3:30pm', {title: 'meet', time: '14:00', endTime: '15:30'});
+  check('meet 2pm - 3:30pm', {time: '14:00', endTime: '15:30'});
+  check('meet from 9 to 11', {title: 'meet', time: '09:00', endTime: '11:00', flags: ['bare-hour']});
+  check('meet from 2 to 4', {time: '14:00', endTime: '16:00', flags: ['bare-hour']});
+  check('meet 11-1pm', {time: '11:00', endTime: '13:00'});
+  check('meet 11am-1', {time: '11:00', endTime: '13:00'});
+  check('meet between 2 and 4pm', {title: 'meet', time: '14:00', endTime: '16:00'});
+  check('meet 10:00-11:30', {time: '10:00', endTime: '11:30'});
+  check('meet 9am-5pm Friday', {title: 'meet', day: '2026-12-18', time: '09:00', endTime: '17:00'});
+  // A bare "9-5" with no cue stays in the title.
+  check('9-5 shift', {title: '9-5 shift', time: '', kind: ''});
+});
+
+test('End time before start time runs past midnight; equal times drop the end', () => {
+  check('party 10pm-1am', {time: '22:00', endTime: '01:00', day: T, end: '2026-12-17', flags: ['overnight']});
+  check('shift 3pm-2pm Friday', {time: '15:00', endTime: '14:00', day: '2026-12-18', end: '2026-12-19', flags: ['overnight']});
+  check('call 2pm-2pm', {time: '14:00', endTime: '', flags: ['zero-length']});
+});
+
+test('Date ranges', () => {
+  check('trip Fri-Sun', {title: 'trip', day: '2026-12-18', end: '2026-12-20'});
+  check('trip Friday to Sunday', {title: 'trip', day: '2026-12-18', end: '2026-12-20'});
+  check('trip Fri through Sun', {day: '2026-12-18', end: '2026-12-20'});
+  check('trip sat-sun', {title: 'trip', day: '2026-12-19', end: '2026-12-20'});
+  check('work Mon-Fri', {day: '2026-12-21', end: '2026-12-25'});
+  check('work Mon–Mon', {day: '2026-12-21', end: '2026-12-28'});
+  check('trip Dec 20 to 23', {title: 'trip', day: '2026-12-20', end: '2026-12-23'});
+  check('trip Dec 20-23', {day: '2026-12-20', end: '2026-12-23'});
+  check('trip Dec 20 - Dec 23', {day: '2026-12-20', end: '2026-12-23'});
+  check('trip from Dec 20 to Dec 23', {title: 'trip', day: '2026-12-20', end: '2026-12-23'});
+  check('trip 20-23 Dec', {title: 'trip', day: '2026-12-20', end: '2026-12-23'});
+  check('trip Dec 30 - Jan 2', {title: 'trip', day: '2026-12-30', end: '2027-01-02', noFlags: ['next-year']});
+  check('trip Dec 30 to 2', {day: '2026-12-30', end: '2027-01-02'});
+  check('trip 12/20-12/23', {day: '2026-12-20', end: '2026-12-23'});
+  check('trip today to Friday', {day: T, end: '2026-12-18'});
+  // A range already under way keeps its start, flagged.
+  check('trip Dec 30 - Jan 2', {day: '2026-12-30', end: '2027-01-02', flags: ['started']}, '2027-01-01');
+  // A range wholly in the past rolls to next year.
+  check('trip Dec 1-3', {day: '2027-12-01', end: '2027-12-03', flags: ['next-year']});
+  // End before start with explicit dates keeps the start and drops the end.
+  check('trip Dec 20 to Dec 18 2026', {day: '2026-12-20', end: '', flags: ['end-before-start']});
+});
+
+test('Tags', () => {
+  check('@calls ring Bob #Study', {title: 'ring Bob', tags: ['calls', 'study']});
+  check('ring Bob #b #a #B', {title: 'ring Bob', tags: ['a', 'b']});
+  check('plan #study-group', {title: 'plan', tags: ['study-group']});
+  check('mail bob@example.com', {title: 'mail bob@example.com', tags: []});
+  check('issue#5 fix', {title: 'issue#5 fix', tags: []});
+  check('x #_bad', {title: 'x #_bad', tags: []});
+  const long = '#' + 'a'.repeat(30);
+  check('x ' + long, {title: 'x ' + long, tags: [], flags: ['bad-tag']});
+  const nine = 'x #i #h #g #f #e #d #c #b #a';
+  const r = check(nine, {flags: ['too-many-tags']});
+  assert.equal(r.tags.length, 8);
+  assert.deepEqual(r.tags, ['b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']); // first eight written
+  assert.equal(r.title, 'x #a');
+  for (const t of r.tags) assert.match(t, /^[a-z0-9][a-z0-9-]{0,23}$/);
+  check('#7pm practice', {tags: ['7pm'], time: ''});
+});
+
+test('Numbers that belong to the title stay there', () => {
+  for (const s of ['read 20 pages', 'chapter 7', 'call 555 1234', '5k run', 'run 5 miles', 'read John 3:16',
+    'Psalm 23', 'buy 2 dozen eggs', 'room 101', 'top 10 list', 'read 20 pages carefully', 'lift 3x10', '1st draft', 'v2.0 release']) {
+    check(s, {title: s, day: T, time: '', kind: '', end: '', matches: []});
+  }
+  check('read 20 pages tomorrow', {title: 'read 20 pages', day: '2026-12-17'});
+  check('chapter 7 at 9pm', {title: 'chapter 7', time: '21:00'});
+});
+
+test('Words that only look like dates stay in the title', () => {
+  for (const s of ['may the force be with you', 'March on', 'Saturn notes', 'Sun salutations', 'sit in the sun',
+    'gym sat', 'get wed', 'Mondays are rough', "finish today's report", 'Fridays off', 'sundae', 'monday-ish',
+    'movie night', 'decide', 'secondary', 'tomorrows', 'mon ami']) {
+    check(s, {title: s, day: T, end: '', time: '', matches: []});
+  }
+});
+
+test('A slash date without a year needs a cue; otherwise it is a fraction', () => {
+  // Cued: a word cue, a range of two full dates, or standing at the start or end.
+  check('dentist 12/20', {title: 'dentist', day: '2026-12-20', noFlags: ['fraction']});
+  check('12/20 dentist 3pm', {title: 'dentist', day: '2026-12-20', time: '15:00', noFlags: ['fraction']});
+  check('pay rent on 1/2', {title: 'pay rent', day: '2027-01-02', noFlags: ['fraction']});
+  check('report by 1/2', {title: 'report', day: '2027-01-02'});
+  check('taxes due 1/2', {title: 'taxes', day: '2027-01-02'});
+  check('stay home until 1/2', {title: 'stay home', day: '2027-01-02'});
+  check('trip from 12/20 to 12/23', {title: 'trip', day: '2026-12-20', end: '2026-12-23'});
+  check('trip 12/20 through 12/23 with kids', {title: 'trip with kids', day: '2026-12-20', end: '2026-12-23'});
+  check('dentist 12/20 3pm #health', {title: 'dentist', day: '2026-12-20', time: '15:00', tags: ['health']});
+  check('dentist 12/20 in the morning', {title: 'dentist', day: '2026-12-20', period: 'morning'});
+  check('#health 12/20 dentist', {title: 'dentist', day: '2026-12-20', tags: ['health']});
+  // Uncued: stays in the title, with the date reading offered.
+  const flour = check('add 1/2 cup flour', {title: 'add 1/2 cup flour', day: T, matches: [], flags: ['fraction']});
+  assert.deepEqual(flour.ambiguous, [{kind: 'fraction', text: '1/2', start: 4, end: 7, alternative: '2027-01-02'}]);
+  const score = check('score was 3/4 today', {title: 'score was 3/4', day: T, flags: ['fraction'], noFlags: ['extra-date']});
+  assert.equal(score.ambiguous.find(a => a.kind === 'fraction').alternative, '2027-03-04');
+  check('mix 2/3 water', {title: 'mix 2/3 water', day: T, flags: ['fraction']});
+  check('24/7 support', {title: '24/7 support', day: T, flags: ['fraction'], noFlags: ['day-month']});
+  check('mix 2/3 water tomorrow', {title: 'mix 2/3 water', day: '2026-12-17', flags: ['fraction']});
+  check('add 1/2-3 cups', {title: 'add 1/2-3 cups', day: T, end: ''});
+  check('bake 1/2 batch at 3pm', {title: 'bake 1/2 batch', time: '15:00', day: T, flags: ['fraction']});
+  // A day-first pair needs a word cue; position alone is not enough.
+  check('dentist 20/12', {title: 'dentist 20/12', day: T, flags: ['fraction']});
+  check('dentist on 20/12', {title: 'dentist', day: '2026-12-20', flags: ['day-month']});
+  // With a year it always parses, anywhere.
+  check('add 12/20/2027 cup flour', {title: 'add cup flour', day: '2027-12-20', noFlags: ['fraction']});
+  check('mix 2/3/27 water', {title: 'mix water', day: '2027-02-03'});
+  // No valid date reading: left alone with no fraction note.
+  check('score 99/100 nice', {title: 'score 99/100 nice', day: T, noFlags: ['fraction', 'invalid-date']});
+});
+
+test('Month names that are words need a day number, and lowercase ones are flagged', () => {
+  check('trip may 5', {title: 'trip', day: '2027-05-05', flags: ['month-word']});
+  check('trip May 5', {day: '2027-05-05', noFlags: ['month-word']});
+  check('trip March 3rd', {day: '2027-03-03'});
+});
+
+test('Invalid dates and times stay in the title and are flagged', () => {
+  check('party Feb 30', {title: 'party Feb 30', day: T, flags: ['invalid-date']});
+  check('code 13/45', {title: 'code 13/45', day: T, flags: ['invalid-date']});
+  check('party Dec 45', {title: 'party Dec 45', flags: ['invalid-date']});
+  check('leap 2027-02-29', {title: 'leap 2027-02-29', day: T, flags: ['invalid-date']});
+  check('launch 25:00', {title: 'launch 25:00', time: '', kind: '', flags: ['invalid-time']});
+  check('launch 13pm', {title: 'launch 13pm', time: '', flags: ['invalid-time']});
+  check('launch 7:75pm', {time: '', flags: ['invalid-time']});
+});
+
+test('Title rules: only a date phrase, punctuation, prepositions, casing', () => {
+  check('tomorrow', {title: '', day: '2026-12-17'});
+  check('Friday 7pm', {title: '', day: '2026-12-18', time: '19:00', kind: 'event'});
+  check('  tomorrow   at 7pm  ', {title: ''});
+  check('lunch with Sam, tomorrow', {title: 'lunch with Sam'});
+  check('dinner (Friday)', {title: 'dinner'});
+  check('Call Dr. Smith tomorrow at 3pm.', {title: 'Call Dr. Smith.', time: '15:00'});
+  check('meet on Dec 20 at 7pm', {title: 'meet', day: '2026-12-20', time: '19:00'});
+  check('Lunch   with    Sam', {title: 'Lunch with Sam'});
+  check('tomorrow - dentist', {title: 'dentist'});
+});
+
+test('Periods', () => {
+  check('morning run', {title: 'run', period: 'morning', time: '', kind: ''});
+  check('call afternoon', {title: 'call', period: 'daytime'});
+  check('call in the afternoon', {title: 'call', period: 'daytime'});
+  check('yoga this evening', {title: 'yoga', period: 'evening', day: T});
+  check('yoga tonight', {title: 'yoga', period: 'evening', day: T});
+  check('read at night', {title: 'read', period: 'evening'});
+  check('read tomorrow night', {title: 'read', period: 'evening', day: '2026-12-17'});
+  check('stretch in the morning tomorrow', {title: 'stretch', period: 'morning', day: '2026-12-17'});
+  check('yoga Friday evening', {title: 'yoga', period: 'evening', day: '2026-12-18'});
+  check('tomorrow morning at 8', {title: '', time: '08:00', period: '', kind: 'event'});
+});
+
+test('Several date or time phrases: the first wins, agreeing ones are absorbed, others are flagged', () => {
+  check('move Friday tomorrow', {title: 'move tomorrow', day: '2026-12-18', flags: ['extra-date']});
+  check('Thursday Dec 17 recital', {title: 'recital', day: '2026-12-17', noFlags: ['extra-date']});
+  check('call 7pm 8pm', {title: 'call 8pm', time: '19:00', flags: ['extra-time']});
+  check('Friday tonight', {day: '2026-12-18', period: 'evening', title: ''});
+});
+
+test('Matches report spans into the original text', () => {
+  const input = 'French lesson tomorrow 7pm #fr';
+  const r = parse(input);
+  assert.deepEqual(r.matches, [
+    {field: 'day', text: 'tomorrow', start: 14, end: 22},
+    {field: 'time', text: '7pm', start: 23, end: 26},
+    {field: 'tag', text: '#fr', start: 27, end: 30},
+  ]);
+  for (const m of r.matches) assert.equal(input.slice(m.start, m.end), m.text);
+  const r2 = parse('trip Fri-Sun morning at 9');
+  for (const m of r2.matches) assert.equal('trip Fri-Sun morning at 9'.slice(m.start, m.end), m.text);
+  assert.deepEqual(r2.matches.map(m => m.field), ['day', 'period', 'time']);
+});
+
+test('Control characters, odd whitespace, long and non-string input never throw', () => {
+  const input = 'buy\u0000 milk\ttomorrow\n';
+  const r = check(input, {title: 'buy milk', day: '2026-12-17'});
+  for (const m of r.matches) assert.equal(input.slice(m.start, m.end), m.text);
+  check('buy\u200bmilk\u2028tomorrow', {day: '2026-12-17'});
+  check('\u0007\u001b', {title: '', day: T});
+  for (const bad of [null, undefined, 42, {}, [], true, Symbol.iterator]) {
+    const out = QE.parse(bad, {today: T});
+    assert.equal(out.title, '');
+    assert.equal(out.day, T);
+  }
+  const big = 'x '.repeat(50000) + 'tomorrow';
+  const t0 = Date.now();
+  const rb = parse(big);
+  assert.ok(Date.now() - t0 < 2000, 'long input parses quickly');
+  assert.equal(rb.day, T); // past the parse window: left alone
+  assert.ok(kinds(rb).includes('truncated'));
+  assert.ok(rb.title.endsWith('tomorrow'));
+  const pathological = '1'.repeat(5000) + ' ' + '-'.repeat(5000) + ' ' + '@'.repeat(3000) + ' at '.repeat(500);
+  assert.doesNotThrow(() => parse(pathological));
+});
+
+test('Missing or invalid today never reads the clock', () => {
+  for (const opts of [undefined, null, {}, {today: ''}, {today: '2026-02-30'}, {today: '12/16/2026'}, {today: 20261216}]) {
+    const r = JSON.parse(JSON.stringify(QE.parse('dentist tomorrow 7pm #health', opts)));
+    assert.equal(r.day, '');
+    assert.equal(r.time, '19:00');
+    assert.deepEqual(r.tags, ['health']);
+    assert.equal(r.title, 'dentist tomorrow');
+    assert.ok(kinds(r).includes('bad-today'));
+  }
+  // Explicit dates with a year still need no "today" to be meaningful, but are left alone for predictability.
+  const r = QE.parse('x', {today: '2026-12-16'});
+  assert.equal(r.day, '2026-12-16');
+});
+
+test('The parser is pure: same input, same output; options are not touched', () => {
+  const opts = Object.freeze({today: T});
+  const a = JSON.stringify(QE.parse('next Friday 2-3pm #a', opts));
+  const b = JSON.stringify(QE.parse('next Friday 2-3pm #a', opts));
+  assert.equal(a, b);
+});
+
+// Property-style sweep over many "today" values: every weekday, every month end,
+// leap days, the year end, and the DST change days.
+const TODAYS = (() => {
+  const out = new Set();
+  let d = '2023-12-25';
+  while (d <= '2029-01-10') { out.add(d); d = add(d, 1); }
+  return [...out];
+})();
+const WD = [['sunday', 'sun'], ['monday', 'mon'], ['tuesday', 'tue'], ['wednesday', 'wed'], ['thursday', 'thurs'], ['friday', 'fri'], ['saturday', 'sat']];
+
+test('Property: across ~1,840 todays, weekday phrases land on the right weekday', () => {
+  assert.ok(TODAYS.includes('2024-02-29') && TODAYS.includes('2028-02-29') && TODAYS.includes('2026-03-08') && TODAYS.includes('2026-11-01'));
+  for (const today of TODAYS) {
+    const twd = wday(today);
+    for (let w = 0; w < 7; w++) {
+      const [full, abbr] = WD[w];
+      const bare = parse('task ' + full, today);
+      assert.ok(iso(bare.day), today + ' ' + full);
+      assert.equal(wday(bare.day), w);
+      const dl = diff(today, bare.day);
+      assert.ok(dl >= 0 && dl <= 6, `${today} ${full} -> ${bare.day}`);
+      const ab = parse('task on ' + abbr, today);
+      assert.equal(ab.day, bare.day, `${today} on ${abbr}`);
+      const thisW = parse('task this ' + full, today);
+      assert.equal(thisW.day, bare.day);
+      const nx = parse('task next ' + full, today);
+      assert.ok(iso(nx.day));
+      assert.equal(wday(nx.day), w);
+      const dn = diff(today, nx.day);
+      assert.ok(dn >= 1 && dn <= 13, `${today} next ${full} -> ${nx.day}`);
+      // It lies in the Monday-start week after today's week.
+      const mondayNext = add(today, 7 - ((twd + 6) % 7));
+      const k = diff(mondayNext, nx.day);
+      assert.ok(k >= 0 && k <= 6, `${today} next ${full} -> ${nx.day} not in week of ${mondayNext}`);
+      assert.equal(bare.title, 'task');
+    }
+  }
+});
+
+test('Property: relative and absolute dates are always valid and never before today unless flagged', () => {
+  for (const today of TODAYS) {
+    const tom = parse('x tomorrow', today);
+    assert.equal(tom.day, add(today, 1));
+    assert.equal(parse('x day after tomorrow', today).day, add(today, 2));
+    assert.equal(parse('x yesterday', today).day, add(today, -1));
+    assert.equal(parse('x in 10 days', today).day, add(today, 10));
+    assert.equal(parse('x in 3 weeks', today).day, add(today, 21));
+    const nw = parse('x next week', today);
+    assert.equal(wday(nw.day), 1);
+    assert.ok(diff(today, nw.day) >= 1 && diff(today, nw.day) <= 7);
+    for (const phrase of ['Dec 31', 'Jan 1', 'Feb 28', 'Feb 29', 'the 31st', 'the 1st', 'the 29th', '6/30', 'Fri-Sun', 'Dec 30 - Jan 2']) {
+      const r = parse('x ' + phrase, today);
+      assert.ok(iso(r.day), `${today} ${phrase}: ${JSON.stringify(r)}`);
+      if (!kinds(r).includes('started')) assert.ok(r.day >= today, `${today} ${phrase} -> ${r.day}`);
+      else assert.ok(r.end >= today, `${today} ${phrase} started but already over`);
+      if (r.end) { assert.ok(iso(r.end)); assert.ok(r.end > r.day); }
+      assert.equal(r.title, 'x', `${today} ${phrase}`);
+    }
+    const leap = parse('x Feb 29', today);
+    assert.equal(leap.day.slice(5), '02-29');
+    const th = parse('x the 31st', today);
+    assert.equal(th.day.slice(8), '31');
+  }
+});
+
+// ---------- review fixes ----------
+const parseWith = (text, opts) => JSON.parse(JSON.stringify(QE.parse(text, {today: T, ...opts})));
+const PROTO = Object.getOwnPropertyNames(Object.prototype).concat(['__proto__']);
+
+test('Object.prototype names are ordinary words everywhere', () => {
+  assert.ok(PROTO.includes('constructor') && PROTO.includes('hasOwnProperty') && PROTO.includes('toString'));
+  for (const w of PROTO) {
+    const W = w.charAt(0).toUpperCase() + w.slice(1);
+    const lc = w.toLowerCase();
+    check(`fix ${w} bug tomorrow 3pm`, {title: `fix ${w} bug`, day: '2026-12-17', time: '15:00', noFlags: ['error', 'invalid-date']});
+    check(`fix ${W} bug tomorrow 3pm`, {title: `fix ${W} bug`, day: '2026-12-17', time: '15:00', noFlags: ['error']});
+    check(`meet Monday ${w} Friday`, {title: `meet ${w} Friday`, day: '2026-12-21', end: '', flags: ['extra-date']});
+    check(`from Monday to ${w}`, {day: '2026-12-21', end: '', noFlags: ['error']});
+    for (const cue of ['this', 'next', 'on', 'in', 'in the', 'at']) {
+      check(`call ${cue} ${w} tomorrow at 3pm`, {title: `call ${cue} ${w}`, day: '2026-12-17', time: '15:00', noFlags: ['error']});
+    }
+    check(`${w} 5`, {title: `${w} 5`, day: T, noFlags: ['invalid-date', 'error']});
+    check(`5 ${w}`, {title: `5 ${w}`, day: T, noFlags: ['invalid-date', 'error']});
+    check(`in 3 ${w}`, {title: `in 3 ${w}`, day: T, noFlags: ['error']});
+    check(`2pm ${w} 3pm`, {time: '14:00', endTime: '', flags: ['extra-time'], noFlags: ['error']});
+    check(`at 2 ${w} 3`, {time: '14:00', endTime: '', noFlags: ['error']});
+    check(`${w} night`, {title: `${w} night`, period: '', noFlags: ['error']});
+    if (/^[a-z0-9]/i.test(w)) {
+      const r = check(`read #${w}`, {title: 'read', noFlags: ['error']});
+      assert.deepEqual(r.tags, [lc], `#${w}`);
+      check(`read #${w} #${w}`, {tags: [lc]});
+    }
+  }
+});
+
+test('Zero width joiners stay inside emoji and offsets stay exact', () => {
+  const runner = '\u{1F3C3}\u200D\u2642\uFE0F';
+  const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}';
+  const r = check(runner + ' run Thursday noon', {title: runner + ' run', day: '2026-12-17', time: '12:00'});
+  for (const m of r.matches) assert.equal((runner + ' run Thursday noon').slice(m.start, m.end), m.text);
+  const f = check('dinner ' + family + ' tomorrow 6pm', {title: 'dinner ' + family, day: '2026-12-17', time: '18:00'});
+  for (const m of f.matches) assert.equal(('dinner ' + family + ' tomorrow 6pm').slice(m.start, m.end), m.text);
+  // The other invisible marks are still spaces.
+  check('run\u200Btomorrow', {title: 'run', day: '2026-12-17'});
+  check('a\u200Cb\u200Ec\u200Fd', {title: 'a b c d'});
+});
+
+test('A same-day range has no end', () => {
+  check('trip Dec 20 to 20', {day: '2026-12-20', end: ''});
+  check('trip 12/20-12/20', {day: '2026-12-20', end: ''});
+  check('trip 20-20 Dec', {day: '2026-12-20', end: ''});
+  check('trip Dec 20 to Dec 20, 2026', {day: '2026-12-20', end: ''});
+});
+
+test('Fraction notes carry their span; a chosen span is a date', () => {
+  const flour = parse('add 1/2 cup and 1/2 tsp');
+  assert.deepEqual(flour.ambiguous, [
+    {kind: 'fraction', text: '1/2', start: 4, end: 7, alternative: '2027-01-02'},
+    {kind: 'fraction', text: '1/2', start: 16, end: 19, alternative: '2027-01-02'}
+  ]);
+  const second = parseWith('add 1/2 cup and 1/2 tsp', {dates: [{start: 16, end: 19}]});
+  assert.equal(second.title, 'add 1/2 cup and tsp');
+  assert.equal(second.day, '2027-01-02');
+  assert.deepEqual(second.ambiguous.map(a => [a.kind, a.start]), [['fraction', 4], ['next-year', 16], ['chosen-date', 16]]);
+  check('page 11/2 add 1/2 cup', {title: 'page 11/2 add 1/2 cup'});
+  assert.equal(parseWith('page 11/2 add 1/2 cup', {dates: [{start: 14, end: 17}]}).title, 'page 11/2 add cup');
+  assert.equal(parseWith('add (1/2) cup', {dates: [{start: 5, end: 8}]}).title, 'add cup');
+  // The explicit choice wins; the other date phrase returns to the title, flagged.
+  const trip = parseWith('trip 1/2 Fri-Sun', {dates: [{start: 5, end: 8}]});
+  assert.deepEqual([trip.title, trip.day, trip.end], ['trip Fri-Sun', '2027-01-02', '']);
+  assert.ok(kinds(trip).includes('extra-date'));
+  const before = parseWith('Fri-Sun trip 1/2', {dates: [{start: 13, end: 16}]});
+  assert.deepEqual([before.title, before.day, before.end], ['Fri-Sun trip', '2027-01-02', '']);
+  // A day-first pair can be chosen too.
+  assert.equal(parseWith('24/7 support', {dates: [{start: 0, end: 4}]}).day, '2027-07-24');
+  // Without the option nothing changes.
+  check('trip 1/2 Fri-Sun', {title: 'trip 1/2', day: '2026-12-18', end: '2026-12-20'});
+});
+
+test('Ignored spans are title words that keep their place', () => {
+  // "tomorrow" kept: 1/2 is no longer at the start, so it stays a fraction.
+  const r = parseWith('tomorrow 1/2 cup', {ignore: [{start: 0, end: 8}]});
+  assert.deepEqual([r.title, r.day], ['tomorrow 1/2 cup', T]);
+  assert.ok(kinds(r).includes('fraction'));
+  // "Tomorrow" kept: Sat is a capitalised abbreviation away from the start.
+  const s = parseWith('Tomorrow Sat', {ignore: [{start: 0, end: 8}]});
+  assert.deepEqual([s.title, s.day], ['Tomorrow', '2026-12-19']);
+  const w = parseWith('Plan Wed sat', {ignore: [{start: 5, end: 8}]});
+  assert.deepEqual([w.title, w.day], ['Plan Wed sat', T]);
+  // Ignoring part of a range leaves the whole range as text: "Fri-" alone is no date.
+  assert.deepEqual(pick(parseWith('trip Fri-Sun', {ignore: [{start: 9, end: 12}]})), ['trip Fri-Sun', T, '']);
+  assert.deepEqual(pick(parseWith('trip Fri-Sun Thursday', {ignore: [{start: 5, end: 12}]})), ['trip Fri-Sun', '2026-12-17', '']);
+  assert.deepEqual(pick(parseWith('read #work', {ignore: [{start: 5, end: 10}]})), ['read #work', T, '']);
+  assert.deepEqual(parseWith('call at 3pm', {ignore: [{start: 8, end: 11}]}).time, '');
+  // Bad options are ignored, never thrown on.
+  for (const bad of [null, 5, 'x', {}, [null], [{start: 3}], [{start: 5, end: 2}], [{start: -1, end: 4}], [{start: 0, end: 999}], [{start: 1.5, end: 3}]]) {
+    const b = parseWith('run tomorrow', {ignore: bad, dates: bad});
+    assert.deepEqual([b.title, b.day], ['run', '2026-12-17'], JSON.stringify(bad));
+  }
+  // Pure: same input and options, same output; options untouched.
+  const opts = {today: T, ignore: [{start: 0, end: 8}], dates: [{start: 9, end: 12}]};
+  const frozen = JSON.stringify(opts);
+  assert.deepEqual(QE.parse('tomorrow 1/2 cup', opts), QE.parse('tomorrow 1/2 cup', opts));
+  assert.equal(JSON.stringify(opts), frozen);
+});
+function pick(r) { return [r.title, r.day, r.end]; }

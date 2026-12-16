@@ -659,6 +659,8 @@
 <script defer src="bible.js"></script>
 <script defer src="mass.js"></script>
 <script defer src="deck.js"></script>
+<script defer src="quickentry.js"></script>
+<script defer src="quickadd.js"></script>
 <script defer src="dispatch.js"></script>
 <script defer src="weather.js"></script>
 <script defer src="focus.js"></script>
@@ -883,7 +885,7 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
-    "[data-focus-write]", "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
+    "[data-quick-write]", "[data-focus-write]", "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
@@ -893,7 +895,7 @@
     '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button",   // word deck
     ".hb-dialog [data-hb]", ".hb-in-label", ".hb-in-emoji", ".hb-add button", "[data-hb-undo]"                 // the daily list
   ].join(",");
-  var WRITE_FORMS = ".fc-editor, #noteForm, #runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
+  var WRITE_FORMS = ".qa-form, .fc-editor, #noteForm, #runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
   var readOnly = false;
   (function () {
     var s = document.createElement("style");
@@ -3301,6 +3303,7 @@
     if ((entered || force) && r.view === "history") renderHistoryTab();
     if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
     if (r.view === "focus" || prevView === "focus") callModule(window.Focus, "show", [r.view === "focus"]);
+    callModule(window.QuickAdd, "show", [r.view]);
     if (r.view === "story") showStory(parts[1]);
     if (r.view === "dispatch" || prevView === "dispatch") {
       callModule(window.DispatchDesk, "show", [r.view === "dispatch" ? (parts[1] || "") : null, parts[2]]);
@@ -3544,7 +3547,7 @@
   // verse, story, fact, Mass readings) when that interrupts nothing: on Today or History, nothing being
   // typed, no active puzzle. Otherwise the reload waits for the next visit to Today or History (route above).
   function sessionInProgress() {
-    return window.Vault?.busy?.() || window.BriefPractice?.busy?.() || window.BriefRun?.busy?.() || window.DispatchDesk?.hasDraft?.();
+    return window.QuickAdd?.busy?.() || window.Vault?.busy?.() || window.BriefPractice?.busy?.() || window.BriefRun?.busy?.() || window.DispatchDesk?.hasDraft?.();
   }
   function newDayCheck() {
     if (!ensureToday() && !rolledOver) return false;
@@ -3587,6 +3590,14 @@
         client: function () { return currentUser && currentUser.id === bootedAs ? supa : null; }
       }]);
     } else views.dispatch.innerHTML = moduleMissing("The Dispatch");
+    callModule(window.QuickAdd, "init", [{
+      state: window.AppState,
+      onEdit: function () {
+        callModule(window.Focus, "refresh");
+        callModule(window.DispatchDesk, "refreshAgenda");
+      },
+      details: window.Focus?.prefill
+    }]);
     if (window.Bible) {
       callModule(window.Bible, "init", [{ view: views.bible, today: function () { ensureToday(); return key; }, setTaskDone: setTaskDone }]);
       var bibleSlot = document.getElementById("tile-bible");
