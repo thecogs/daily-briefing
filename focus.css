@@ -197,6 +197,11 @@
   .ft-row > :last-child {justify-self:end}
 }
 
+.fc-planner {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.3rem}
+.fc-planner > a {display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:.9rem;font-weight:620;text-decoration:none}
+.fc-planner > a::after {content:"›";margin-left:.4rem;font-size:1.25rem}
+.fc-planner > a:hover {text-decoration:underline}
+
 /* Workspace schedule: the day's events in a time column of tinted blocks, each with its own coloured rule.
    Tones come from the subject palette (data-tone), so light, dark and every scene keep checked contrast. */
 html[data-workspace] #view-focus h1 {font:720 clamp(2rem,4vw,2.5rem)/1.1 var(--font-ui)}

@@ -2214,14 +2214,14 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
   .qa-choices:empty + .qa-phrases {grid-column:1/-1;justify-content:flex-start}
 }
 
-/* The six compact tabs share Focus's route. The sidebar has room for its own review link. */
-#pageRoot #reviewShortcut {display:none}
+/* The six compact tabs share Focus's route. The sidebar has room for its own planner links. */
+#pageRoot :is(#reviewShortcut,#monthShortcut) {display:none}
 @media (min-width:64rem) {
-  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #reviewShortcut {display:flex}
-  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #reviewShortcut[aria-current] {color:var(--accent);font-weight:690}
-  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #reviewShortcut[aria-current] .nav-line {visibility:visible}
-  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #tabFocus:has(+ #reviewShortcut[aria-current]) {color:var(--ink);font-weight:540}
-  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #tabFocus:has(+ #reviewShortcut[aria-current]) .nav-line {visibility:hidden}
+  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot :is(#reviewShortcut,#monthShortcut) {display:flex}
+  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot :is(#reviewShortcut,#monthShortcut)[aria-current] {color:var(--accent);font-weight:690}
+  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot :is(#reviewShortcut,#monthShortcut)[aria-current] .nav-line {visibility:visible}
+  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #tabFocus:has(~ :is(#reviewShortcut,#monthShortcut)[aria-current]) {color:var(--ink);font-weight:540}
+  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #tabFocus:has(~ :is(#reviewShortcut,#monthShortcut)[aria-current]) .nav-line {visibility:hidden}
 }
 
 /* Workspace shares the reader, toolbar and navigation breakpoints with Almanac.
@@ -2242,8 +2242,8 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
   [data-workspace][data-design]:not([data-navigation="top"]) #pageRoot .folio-bar :is(.tab-btn,.study-links a) {
     min-height:44px;border-radius:.5rem;font-size:.94rem;font-weight:480
   }
-  [data-workspace] #pageRoot #tabFocus:has(+ #reviewShortcut[aria-current]) {background:none}
-  [data-workspace] #pageRoot #reviewShortcut[aria-current],
+  [data-workspace] #pageRoot #tabFocus:has(~ :is(#reviewShortcut,#monthShortcut)[aria-current]) {background:none}
+  [data-workspace] #pageRoot :is(#reviewShortcut,#monthShortcut)[aria-current],
   [data-workspace][data-design]:not([data-navigation="top"]) #pageRoot .folio-bar .tab-btn.active {
     background:var(--accent-wash);color:var(--accent);font-weight:620
   }

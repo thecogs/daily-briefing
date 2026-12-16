@@ -25,6 +25,7 @@
       ["Checklist","Today","tile-checklist","habits routine"],
       ["The Dispatch","#dispatch","","news morning weather forecast"],
       ["Focus","#focus","","planner events tasks due overdue weather"],
+      ["Month","#month","","calendar schedule planner agenda"],
       ["Weekly review","#review","","planner last week ahead open loops habits"],
       ["My day","Today","dayDesk","tasks schedule to do"],
       ["French conversation","Today","tile-french","français play words language"],
