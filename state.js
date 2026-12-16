@@ -1355,11 +1355,16 @@
       return false;
     }
     function blank(key, v) { return key === "tags" ? v.length === 0 : v === ""; }
-    // A tag list as given in a patch: any order, repeats dropped; null if a tag is malformed or there are too many.
+    // A tag list as given in a patch: any order, repeats dropped; null if a tag is malformed, there are too many,
+    // the array has holes or more than TAGS_RAW entries before repeats are dropped. Never throws.
+    var TAGS_RAW = TAGS_MAX * 8;
     function cleanTags(v) {
-      if (!Array.isArray(v) || !v.every(function (x) { return typeof x === "string" && tagRE.test(x); })) return null;
-      var out = v.filter(function (x, i) { return v.indexOf(x) === i; }).sort();
-      return out.length <= TAGS_MAX ? out : null;
+      try {
+        if (!Array.isArray(v) || v.length > TAGS_RAW) return null;
+        for (var i = 0; i < v.length; i++) if (!(i in v) || typeof v[i] !== "string" || !tagRE.test(v[i])) return null;
+        var out = v.filter(function (x, i) { return v.indexOf(x) === i; }).sort();
+        return out.length <= TAGS_MAX ? out : null;
+      } catch (e) { return null; }
     }
     function valid(v) {
       if (!isObj(v) || !Number.isSafeInteger(v.t) || v.t < 1 || v.t > upper) return null;
@@ -1623,9 +1628,15 @@
     // bad value makes the whole spec invalid (null), as does anything that is not a plain object. Never throws.
     var SPEC_KINDS = ["all", "task", "event"], SPEC_STATUS = ["open", "done", "all"];
     var SPEC_WHEN = ["any", "overdue", "today", "due", "week"], SPEC_PERIODS = ["morning", "daytime", "evening", "anytime"];
+    // A plain object: no prototype, or one whose own prototype is null (Object.prototype of any realm).
+    function plainObj(v) {
+      if (!isObj(v) || Object.prototype.toString.call(v) !== "[object Object]") return false;
+      var p = Object.getPrototypeOf(v);
+      return p === null || Object.getPrototypeOf(p) === null;
+    }
     function validSpec(spec) {
       try {
-        if (!isObj(spec)) return null;
+        if (!plainObj(spec)) return null;
         var out = {}, bad = false;
         var get = function (k) { var v = has(spec, k) ? spec[k] : undefined; return v === null ? undefined : v; };
         ["any", "all", "none"].forEach(function (k) {
@@ -1647,7 +1658,9 @@
         });
         var ps = get("periods");
         if (ps !== undefined) {
-          if (!Array.isArray(ps) || ps.length > SPEC_PERIODS.length * 2 || !ps.every(function (x) { return SPEC_PERIODS.indexOf(x) !== -1; })) bad = true;
+          var okPs = Array.isArray(ps) && ps.length <= SPEC_PERIODS.length * 2;
+          for (var i = 0; okPs && i < ps.length; i++) okPs = i in ps && SPEC_PERIODS.indexOf(ps[i]) !== -1;
+          if (!okPs) bad = true;
           else {
             var keep = SPEC_PERIODS.filter(function (x) { return ps.indexOf(x) !== -1; });
             if (keep.length) out.periods = keep;
@@ -1687,7 +1700,9 @@
       var status = s.status || "open";
       if (status === "open" && (done || (ev && r.last < today))) return false;
       if (status === "done" && !done) return false;
-      if (s.star && (ev || !r.star)) return false;
+      // Only stars a star control can show and clear: open tasks on or before today that kept theirs after the
+      // cap. A merge can leave a star on a future or completed task; those have no star control.
+      if (s.star && (ev || done || r.day > today || !r.star)) return false;
       if (s.periods && s.periods.indexOf(r.period || "anytime") === -1) return false;
       if (!inWhen(r, s.when || "any", today, weekEnd)) return false;
       return !s.now || canDoNow(r, today, time);
@@ -1790,15 +1805,25 @@
     var s = v.trim();
     return s.length <= 40 ? s : "";
   }
-  // A spec as stored: known keys cleaned by validSpec, unknown keys kept (sanitized). null if invalid or too big.
+  // A spec as stored: known keys cleaned by validSpec, unknown keys kept (sanitized after a JSON round trip, so
+  // NaN and Infinity become null exactly as storage would make them). null if invalid, too big, cyclic or
+  // unreadable (a throwing getter or toJSON). Never throws.
+  var SPEC_KNOWN = ["any", "all", "none", "untagged", "kind", "status", "star", "when", "periods", "now"];
   function storeSpec(v) {
-    var s = Agenda.validSpec(v);
-    if (!s) return null;
-    var out = sanitize(v), known = ["any", "all", "none", "untagged", "kind", "status", "star", "when", "periods", "now"];
-    known.forEach(function (k) { if (has(s, k)) out[k] = s[k]; else delete out[k]; });
-    return canon(out).length <= 1000 ? out : null;
+    try {
+      var s = Agenda.validSpec(v);
+      if (!s) return null;
+      var json = JSON.parse(JSON.stringify(v));
+      if (!isObj(json)) return null;
+      var out = sanitize(json);
+      SPEC_KNOWN.forEach(function (k) { if (has(s, k)) out[k] = s[k]; else delete out[k]; });
+      return canon(out).length <= 1000 ? out : null;
+    } catch (e) { return null; }
   }
   function cleanFilter(id, e) {
+    try { return cleanFilterItem(id, e); } catch (err) { return null; }
+  }
+  function cleanFilterItem(id, e) {
     if (!safeKey(id) || !isObj(e) || !isFilterId(id)) return null;
     var builtin = isBuiltinFilter(id), out = {};
     if (!builtin) {
@@ -1862,6 +1887,9 @@
   // unknown id, a field a built-in does not take, a saved filter left without a valid name and spec, deleting a
   // built-in, or a stamp past 2^51. A new saved filter also needs canAdd (the caller checks it).
   function editFilters(items, patches, now) {
+    try { return editFilterItems(items, patches, now); } catch (e) { return null; }
+  }
+  function editFilterItems(items, patches, now) {
     var ok = true, out = {};
     keysOf(obj(items)).forEach(function (id) { out[id] = items[id]; });
     keysOf(obj(patches)).forEach(function (id) {

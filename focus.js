@@ -278,10 +278,11 @@
       return block;
     }
     function paint() {
-      day = model.eastern();
+      const at = Date.now();
+      day = model.eastern(at);
       date.textContent = dateLabel(day,true) + " · ET";
       const src = agenda();
-      if (filters?.paint(src,day,filterId)) {
+      if (filters?.paint(src,day,filterId,false,at)) {
         jump.hidden = true;
         grid.className = "fc-grid ft-filtered";
         grid.replaceChildren(filters.results,home);
@@ -409,10 +410,10 @@
     function tick() {
       scheduleMinute();
       if (!visible || document.hidden || !active()) return;
-      const changed = model.eastern()!==day;
+      const at = Date.now(), changed = model.eastern(at)!==day;
       if (changed) paint();
-      else filters?.paint(agenda(),day,filterId,true);
-      if (changed || Date.now()-lastFetch>=1800000) forecast();
+      else filters?.paint(agenda(),day,filterId,true,at);
+      if (changed || at-lastFetch>=1800000) forecast();
     }
     state.subscribe(key=>{
       if (!visible || !active()) return;

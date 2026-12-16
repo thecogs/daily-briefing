@@ -25,17 +25,24 @@
       (id?.startsWith("tag-") && tagPattern.test(id.slice(4)))) ? id : "";
   }
   function go(id) { location.hash = id ? "#focus/"+id : "#focus"; }
+  // The filter the current Focus route selects ("" anywhere else).
+  function selected() {
+    const parts = String(location.hash||"").replace(/^#/,"").split("/");
+    return parts[0]==="focus" ? route(parts) : "";
+  }
+  // Pressing the active filter clears it (back to the whole Focus day).
+  function toggle(id) { go(selected()===id ? "" : id); }
   function chips(parent,tags) {
     if (!tags?.length) return;
-    const group = el("div","ft-chips");
+    const group = el("div","ft-chips"), active = selected();
     for (const tag of tags) {
       if (!tagPattern.test(tag)) continue;
-      const b = button("","ft-tag",()=>{
-        const builtin = window.AppState.filters.BUILTINS.find(f=>f.spec.any?.[0]===tag);
-        go(builtin?.id || "tag-"+tag);
-      });
+      const builtin = window.AppState.filters.BUILTINS.find(f=>f.spec.any?.[0]===tag);
+      const id = builtin?.id || "tag-"+tag;
+      const b = button("","ft-tag",()=>toggle(id));
       b.append(el("span","","#"+tag));
       b.setAttribute("aria-label","Filter by #"+tag);
+      b.setAttribute("aria-pressed",String(active===id));
       group.append(b);
     }
     parent.append(group);
@@ -53,7 +60,8 @@
   function mount({state,active,openSheet,sheet,warn,stored,refresh,render}) {
     const model = state.filters, agenda = state.agenda;
     const items = ()=>model.clean(state.get("filters")).items;
-    const current = ()=>({today:agenda.eastern(),time:clock.format(Date.now())});
+    // One reading of the clock gives both the Eastern day and time, so they agree across midnight.
+    const current = (at=Date.now())=>({today:agenda.eastern(at),time:clock.format(at)});
     const host = el("div","ft-host"), bar = el("div","ft-bar"), results = el("div","ft-results");
     const tools = el("div","ft-tools");
     bar.setAttribute("role","group");
@@ -63,16 +71,17 @@
     let preview, lastId, keys, controls;
     sheet.addEventListener("close",()=>{ preview = null; });
 
-    function paint(src,today,id,minuteOnly=false) {
+    // at: the instant today was read from (Focus passes it), so the time matches the day.
+    function paint(src,today,id,minuteOnly=false,at=Date.now()) {
       const list = model.list(items()), visible = list.filter(f=>!f.hidden);
-      const now = {today,time:clock.format(Date.now())};
+      const now = {today,time:clock.format(at)};
       const selected = list.find(f=>f.id===id) || (id?.startsWith("tag-") && tagPattern.test(id.slice(4))
         ? {id,name:"#"+id.slice(4),spec:{any:[id.slice(4)]}} : null);
       const signature = JSON.stringify(visible.map(f=>[f.id,f.name]));
       if (signature!==keys) {
         keys = signature;
         controls = visible.map(f=>{
-          const b = button("","ft-option",()=>go(f.id));
+          const b = button("","ft-option",()=>toggle(f.id));
           b.append(el("span","ft-label",f.name));
           b.title = f.name;
           b.dataset.filterId = f.id;
@@ -304,11 +313,14 @@
       function update() {
         const value = {kind:fields.kind.value,status:fields.status.value,when:fields.when.value,
           periods:parts.filter(checked),star:checked("star"),now:checked("now"),untagged:checked("untagged")};
+        // Check every tag field, so none keeps a stale aria-invalid; show the first error.
+        let problem = "";
         for (const key of tags) {
           const parsed = parse(fields[key]);
-          if (parsed.error) { count.textContent = parsed.error; return null; }
+          problem ||= parsed.error;
           value[key] = parsed.tags;
         }
+        if (problem) { count.textContent = problem; return null; }
         const cleaned = agenda.validSpec(value);
         if (!cleaned) { count.textContent = "Check your filter."; return null; }
         const size = agenda.filter(state.get("agenda"),cleaned,current()).length;

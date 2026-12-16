@@ -295,3 +295,102 @@ test('Newest t wins per item; a tombstone wins over an older edit and loses to a
   assert.equal(F.merge(deleted,undone).items[a].del,undefined);
   assert.equal(F.merge(renamedOffline,undone).items[a].name,'X');
 });
+
+test('Starred only shows tasks that can carry a star on screen: open, on or before today, inside the cap',()=>{
+  let s={};
+  s=add(s,'kept',{star:true});
+  // One device starred it, another deferred it: a merge leaves a starred task in the future.
+  s=add(s,'future',{star:true});
+  s=model.edit(s,id('future'),{day:N},s[id('future')].t,++clock);
+  assert.equal(s[id('future')].star,true);
+  // A merge leaves a task both done and starred.
+  s=add(s,'finished',{star:true});
+  s=model.edit(s,id('finished'),{done:T},s[id('finished')].t,++clock);
+  assert.equal(s[id('finished')].star,true);
+  eq(run(s,{star:true}),['kept']);
+  eq(run(s,{star:true,status:'all'}),['kept']);
+  eq(run(s,{star:true,status:'done'}),[]);
+  eq(run(s,{star:true,when:'week'}),['kept']);
+  // Parity with focus(): the stars shown in Focus are exactly the starred-filter rows.
+  const f=model.focus(s,T);
+  eq(ids(f.due.concat(f.overdue).filter(r=>r.star)),run(s,{star:true}));
+  // A row from the filter round-trips through edit() as expected.
+  const row=model.filter(s,{star:true},{today:T,time:'10:00'})[0];
+  assert.ok(model.edit(s,row.id,{star:false},row,++clock));
+});
+
+test('Hostile specs never throw: cycles, throwing getters, non-plain objects, sparse and huge arrays',()=>{
+  const cyclic={any:['calls']}; cyclic.self=cyclic;
+  const deep={any:['calls'],z:{}}; deep.z.back=deep;
+  const getter={any:['calls']}; Object.defineProperty(getter,'boom',{enumerable:true,get(){ throw new Error('boom'); }});
+  const knownGetter={}; Object.defineProperty(knownGetter,'any',{enumerable:true,get(){ throw new Error('boom'); }});
+  const nan={any:['calls'],x:NaN,y:Infinity,z:[NaN]};
+  for (const spec of [cyclic,deep,getter,knownGetter]) {
+    assert.doesNotThrow(()=>model.validSpec(spec));
+    assert.doesNotThrow(()=>model.filter(S,spec,{today:T,time:'10:00'}));
+    assert.doesNotThrow(()=>F.clean({items:{[fid(1)]:{name:'x',spec,t:1}}}));
+    assert.doesNotThrow(()=>F.merge({items:{[fid(1)]:{name:'x',spec,t:1}}},{items:{}}));
+    assert.doesNotThrow(()=>F.edit({},{[fid(1)]:{name:'x',spec}},5));
+    assert.equal(F.edit({},{[fid(1)]:{name:'x',spec}},5),null,'refused');
+    eq(F.clean({items:{[fid(1)]:{name:'x',spec,t:1}}}).items,{},'dropped');
+  }
+  // NaN and Infinity in unknown keys become null, the same in clean and merge (and through a JSON round trip).
+  const stored=F.edit({},{[fid(2)]:{name:'x',spec:nan}},5);
+  assert.ok(stored);
+  eq(stored[fid(2)].spec,{any:['calls'],x:null,y:null,z:[null]});
+  const raw={items:{[fid(2)]:{name:'x',spec:nan,t:5}}};
+  eq(F.clean(raw),F.merge(raw,raw));
+  eq(F.clean(raw),F.clean(JSON.parse(JSON.stringify(raw))));
+  // Only plain objects (Object.prototype or a null prototype) are specs.
+  class Spec { constructor(){ this.any=['calls']; } }
+  const bare=Object.create(null); bare.any=['calls'];
+  for (const v of [new Date(),/x/,new Map([['any',['calls']]]),['calls'],new Spec()])
+    assert.equal(model.validSpec(v),null,String(v));
+  eq(model.validSpec(bare),{any:['calls']});
+  // Sparse arrays and oversized arrays are refused before they are scanned.
+  const sparse=['calls']; sparse[3]='study';
+  assert.equal(model.validSpec({any:sparse}),null);
+  assert.equal(model.validSpec({periods:[,'morning']}),null);
+  const many=new Array(1e7); many.fill('calls',0,2);
+  const t0=Date.now(); assert.equal(model.validSpec({any:many}),null); assert.ok(Date.now()-t0<200,'bounded');
+  assert.equal(model.validSpec({periods:new Array(1e7)}),null);
+});
+
+test('cleanTags keeps its behaviour for agenda rows',()=>{
+  const cases=[[],['b','a'],['a','a','b'],['x','y','z','w','v','u','t','s'],['a','a','a','a','a','a','a','a','a','b'],
+    ['A'],['ok','bad tag'],'calls',null,[1],new Array(9).fill(0).map((_,i)=>'t'+i)];
+  const expected=[[],['a','b'],['a','b'],['s','t','u','v','w','x','y','z'],['a','b'],null,null,null,null,null,null];
+  cases.forEach((c,i)=>eq(model.cleanTags(c),expected[i],JSON.stringify(c)));
+  // The agenda edit path still accepts the same tag patches.
+  let s=add({},'tagged',{tags:['b','a','a']});
+  eq(s[id('tagged')].tags,['a','b']);
+});
+
+test('The filters merge keeps its laws above the HARD cap',()=>{
+  const big=(from,n,t)=>{ const items={}; for (let i=from;i<from+n;i++) items[fid(i)]={name:'n'+i,spec:{},t}; return {items}; };
+  const a=big(0,F.HARD+20,1), b=big(150,F.HARD,2), c=big(400,F.HARD,3);
+  c.items.calls={hidden:true,t:9};
+  const s=v=>JSON.stringify(plain(v));
+  assert.equal(s(F.merge(a,b)),s(F.merge(b,a)),'commutative');
+  assert.equal(s(F.merge(F.merge(a,b),c)),s(F.merge(a,F.merge(b,c))),'associative');
+  assert.equal(s(F.merge(a,a)),s(F.clean(a)),'idempotent');
+  const m=F.merge(F.merge(a,b),c);
+  assert.equal(Object.keys(m.items).length,F.HARD);
+  assert.ok(m.items.calls,'built-ins survive the bound');
+});
+
+test('Can do now on a multi-day task with both a start time and a period',()=>{
+  let s={};
+  s=add(s,'multi',{day:Y,end:N,time:'14:00',period:'evening'});
+  // The start time was on its first day (Y), so today only the period gates it.
+  eq(run(s,{now:true},'10:00'),[]);
+  eq(run(s,{now:true},'16:59'),[]);
+  eq(run(s,{now:true},'17:00'),['multi']);
+  // On its start day the time gates it too.
+  eq(run(s,{now:true},'17:00',Y),['multi']);
+  let t=add({},'starts-today',{day:T,end:N,time:'18:00',period:'evening'});
+  eq(run(t,{now:true},'17:30'),[]);
+  eq(run(t,{now:true},'18:00'),['starts-today']);
+  // Past its end it is overdue and always counts.
+  eq(run(s,{now:true},'08:00','2026-12-18'),['multi']);
+});

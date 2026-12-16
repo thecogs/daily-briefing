@@ -23,18 +23,26 @@ class Element {
 }
 const today='2026-07-02';
 const task={title:'Call Sam',tags:['calls','work']};
-function app(rows=[task]) {
+function app(rows=[task],{quick=false}={}) {
   const view=new Element('main'), window=new Element('window'), location={hash:'#focus'};
   const document={createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag),
-    getElementById:id=>view.nodes.find(n=>n.id===id),addEventListener(name,fn){this[name]=fn;}};
-  let at=Date.parse(today+'T15:59:25Z'), timer, delay, sync;
-  class Clock extends Date { static now(){return at;} }
+    getElementById:id=>view.nodes.find(n=>n.id===id),addEventListener(name,fn){this[name]=fn;},
+    querySelector:s=>s.startsWith('.') ? view.nodes.find(n=>n.className?.split?.(' ').includes(s.slice(1))) || null : null};
+  // flip: every Date.now() alternates between two instants around the Eastern midnight, so two separate reads
+  // of the clock in one action always disagree.
+  let at=Date.parse(today+'T15:59:25Z'), timer, delay, sync, flip=null, nextId=1;
+  const pending=new Set(), cleared=[];
+  class Clock extends Date { static now(){ if (flip) { flip.push(flip.shift()); return flip[0]; } return at; } }
   const env=vm.createContext({window,document,location,crypto,Date:Clock,
-    setTimeout(fn,ms){ if(fn.name==='tick') {timer=fn;delay=ms;} },clearTimeout(){}});
-  for (const file of ['state.js','filters.js','focus.js']) vm.runInContext(read(file),env);
+    setTimeout(fn,ms){ const id=nextId++; if(fn.name==='tick') {timer=fn;delay=ms;pending.add(id);} return id; },
+    clearTimeout(id){ cleared.push(id); pending.delete(id); }});
+  const files=['state.js','filters.js','focus.js'].concat(quick ? ['quickentry.js','quickadd.js'] : []);
+  for (const file of files) vm.runInContext(read(file),env);
   const html=read('index.html');
   vm.runInContext(html.slice(html.indexOf('function routeOf('),html.indexOf('function refreshShortcuts(')),env);
-  const data={agenda:{}}, state={agenda:window.AppState.agenda, filters:window.AppState.filters,
+  const nows=[], base=window.AppState.agenda;
+  const agenda=Object.assign(Object.create(base),{filter(src,spec,now){ nows.push({...now}); return base.filter(src,spec,now); }});
+  const data={agenda:{}}, state={agenda, filters:window.AppState.filters,
     account:()=>1, get:key=>data[key], set:(key,value)=>data[key]=value, isSaved:()=>true,
     subscribe:fn=>sync=fn};
   rows.forEach((row,i)=>{
@@ -42,6 +50,10 @@ function app(rows=[task]) {
     assert.ok(data.agenda);
   });
   window.Focus.init({view,state,onEdit(){}});
+  if (quick) {
+    window.QuickAdd.init({state,onEdit(){},details:window.Focus.prefill});
+    window.QuickAdd.show('focus');
+  }
   function visit(hash=location.hash) {
     location.hash=hash;
     const route=env.routeOf(hash.slice(1).split('/'));
@@ -50,7 +62,8 @@ function app(rows=[task]) {
   visit();
   const all=cls=>view.nodes.filter(n=>n.className.split(' ').includes(cls));
   const first=cls=>all(cls)[0];
-  return {state,data,view,location,visit,all,first,document,
+  return {state,data,view,location,visit,all,first,document,window,nows,pending,cleared,
+    flip:list=>{flip=list;},tick:()=>timer(),
     field:key=>first('ft-editor').nodes.find(n=>n.name===key),
     button:text=>view.nodes.find(n=>n.tag==='button' && (n['aria-label']||n.text)===text),
     filter:id=>all('ft-option').find(n=>n.dataset.filterId===id),
@@ -184,4 +197,161 @@ test('A filter edited on another device does not overwrite or discard the draft'
   a.sync('filters');a.submit();
   assert.match(a.first('fc-sheet').text,/changed/);
   assert.equal(a.field('name').value,'Local');assert.equal(a.filter(id).text,'Remote 1');
+});
+
+test('Pressing the active filter clears it, for built-ins, saved filters and tag routes',()=>{
+  const a=app([task,{title:'Meet',kind:'event',tags:['work']}]);
+  a.filter('calls').onclick();a.visit();
+  assert.equal(a.location.hash,'#focus/calls');
+  assert.equal(a.filter('calls')['aria-pressed'],'true');
+  a.filter('calls').onclick();a.visit();
+  assert.equal(a.location.hash,'#focus');
+  assert.equal(a.filter('calls')['aria-pressed'],'false');
+  assert.ok(a.first('fc-tasks'));
+  // A saved filter.
+  const id='f-00000000000a';
+  a.data.filters={items:a.state.filters.edit({},{[id]:{name:'Mine',spec:{any:['work']}}},5)};
+  a.sync('filters');
+  a.filter(id).onclick();a.visit();
+  assert.equal(a.location.hash,'#focus/'+id);
+  a.filter(id).onclick();a.visit();
+  assert.equal(a.location.hash,'#focus');
+  // A tag route: its row chips show it is on and press it off.
+  a.visit('#focus/tag-work');
+  const chip=()=>a.all('ft-tag').find(b=>b['aria-label']==='Filter by #work');
+  assert.equal(chip()['aria-pressed'],'true');
+  chip().onclick();a.visit();
+  assert.equal(a.location.hash,'#focus');
+  assert.equal(chip()['aria-pressed'],'false');
+  chip().onclick();
+  assert.equal(a.location.hash,'#focus/tag-work');
+  // Clear filter still works.
+  a.visit('#focus/study');a.button('Clear filter').onclick();
+  assert.equal(a.location.hash,'#focus');
+});
+
+test('Today and time come from one reading of the clock, even across the Eastern midnight',()=>{
+  const a=app([{title:'Late',time:'23:30'},{title:'Early',period:'morning'}]);
+  const ok=n=>(n.today==='2026-07-02' && n.time==='23:59') || (n.today==='2026-07-03' && n.time==='00:00');
+  a.flip([Date.parse('2026-07-03T04:00:00.000Z'),Date.parse('2026-07-03T03:59:59.999Z')]);
+  a.nows.length=0;
+  a.visit('#focus/do-now');
+  a.button('New filter').onclick();a.field('name').value='Now';a.button('Can do now').onclick();
+  a.tick();a.tick();
+  assert.ok(a.nows.length>=10,'filter() was called');
+  for (const n of a.nows) assert.ok(ok(n),JSON.stringify(n));
+});
+
+test('The filter editor marks every bad tag field and shows the first error',()=>{
+  const a=app();
+  a.button('New filter').onclick();
+  const form=a.first('ft-editor');
+  a.field('none').value='&';form.oninput();
+  assert.equal(a.field('none')['aria-invalid'],'true');
+  a.field('any').value='%';a.field('none').value='ok';form.oninput();
+  assert.equal(a.field('any')['aria-invalid'],'true');
+  assert.equal(a.field('none')['aria-invalid'],'false','the later field is checked too');
+  assert.match(a.first('ft-footer').text,/letters/);
+  a.field('all').value='a b c d e f g h i';form.oninput();
+  assert.equal(a.field('all')['aria-invalid'],'true');
+  assert.match(a.first('ft-footer').text,/letters/,'the first error is shown');
+  a.field('any').value='';form.oninput();
+  assert.match(a.first('ft-footer').text,/eight tags/);
+  a.field('all').value='';form.oninput();
+  assert.match(a.first('ft-footer').text,/match/);
+});
+
+test('The minute timer stops when leaving Focus and while the tab is hidden',()=>{
+  const a=app();
+  a.visit('#focus/do-now');
+  assert.equal(a.pending.size,1);
+  const first=[...a.pending][0];
+  a.visit('#today');
+  assert.ok(a.cleared.includes(first),'cleared on leaving');
+  assert.equal(a.pending.size,0);
+  a.visit('#focus');
+  assert.equal(a.pending.size,1);
+  const second=[...a.pending][0];
+  a.document.hidden=true;a.document.visibilitychange();
+  assert.ok(a.cleared.includes(second),'cleared when hidden');
+  assert.equal(a.pending.size,0);
+  a.document.hidden=false;a.document.visibilitychange();
+  assert.equal(a.pending.size,1);
+});
+
+test('A deep link to a hidden built-in still shows its results',()=>{
+  const a=app();
+  a.button('Edit filters').onclick();a.button('Hide Calls').onclick();
+  a.first('fc-sheet').close();
+  assert.equal(a.filter('calls'),undefined);
+  a.visit('#focus/calls');
+  assert.match(a.first('ft-results').text,/Showing: Calls.*Call Sam/);
+  assert.equal(a.filter('calls'),undefined,'still off the bar');
+});
+
+test('The saved filter limit is explained and nothing is saved',()=>{
+  const a=app(), F=a.state.filters, items={};
+  for (let i=0;i<F.LIMIT;i++) items['f-'+i.toString(16).padStart(12,'0')]={name:'n'+i,spec:{},t:1};
+  a.data.filters=F.clean({items});
+  a.button('New filter').onclick();a.field('name').value='One more';a.submit();
+  assert.match(a.first('fc-sheet').text,/saved filter limit/);
+  assert.equal(Object.keys(a.data.filters.items).length,F.LIMIT);
+  assert.equal(a.field('name').value,'One more');
+});
+
+test('Undo of a delete is refused once another device changed the filter',()=>{
+  const a=app();
+  a.button('New filter').onclick();a.field('name').value='Calls';a.submit();a.visit();
+  const id=a.location.hash.split('/')[1];
+  a.button('Edit filters').onclick();a.button('Delete Calls').onclick();
+  assert.equal(a.data.filters.items[id].del,true);
+  a.data.filters={items:a.state.filters.edit(a.data.filters.items,{[id]:{name:'Remote'}},a.data.filters.items[id].t+10)};
+  a.sync('filters');
+  a.button('Undo').onclick();
+  assert.match(a.first('fc-sheet').text,/changed on another device/);
+  assert.equal(a.data.filters.items[id].del,true);
+  assert.equal(a.data.filters.items[id].name,'Remote');
+});
+
+test('Rules from a newer release survive an edit in this editor',()=>{
+  const a=app(), id='f-0000000000bb';
+  a.data.filters={items:a.state.filters.edit({},{[id]:{name:'Future',spec:{any:['calls'],future:{x:1},soon:[true]}}},5)};
+  a.sync('filters');
+  a.button('Edit filters').onclick();a.button('Edit Future').onclick();
+  assert.equal(a.field('any').value,'#calls');
+  a.field('name').value='Renamed';a.field('any').value='#calls #work';a.submit();
+  const spec=a.data.filters.items[id].spec;
+  assert.equal(a.data.filters.items[id].name,'Renamed');
+  assert.deepEqual(JSON.parse(JSON.stringify(spec)),{any:['calls','work'],future:{x:1},soon:[true]});
+});
+
+test('Quick entry Edit details carries its tags into the tag editor',()=>{
+  const a=app([],{quick:true});
+  const input=a.first('qa-input');
+  input.value='Ring the bank #calls #money';input.oninput?.();
+  a.first('qa-edit').onclick();
+  assert.equal(a.first('fc-sheet').open,true);
+  assert.ok(a.button('Remove #calls'));assert.ok(a.button('Remove #money'));
+  a.submit();
+  const row=Object.values(a.data.agenda)[0];
+  assert.deepEqual([...row.tags],['calls','money']);
+});
+
+test('Filters.chips on desk rows link to Focus with the same routes',()=>{
+  const home=new Element('section'), window=new Element('window'), location={hash:'#today'}, noop=()=>{};
+  const document={body:new Element('body'),createElement:tag=>new Element(tag),createTextNode:s=>s,addEventListener(){}};
+  const env=vm.createContext({window,document,location,AbortController,crypto,setTimeout:noop,clearTimeout:noop,setInterval:noop});
+  for (const file of ['state.js','filters.js','dispatch.js']) vm.runInContext(read(file),env);
+  let records={};
+  const model=window.AppState.agenda;
+  records=model.edit(records,'p-'+'0'.repeat(24),{title:'Call Sam',day:'2026-12-16',tags:['calls','work']},0,5);
+  const state={agenda:{...model,eastern:()=>'2026-12-16'},filters:window.AppState.filters,account:()=>1,
+    get:()=>records,set:(k,v)=>records=v,isSaved:()=>true,subscribe:noop};
+  window.DispatchDesk.init({home,reader:new Element('main'),state,account:1,client:()=>null});
+  const chips=home.nodes.filter(n=>n.className==='ft-tag');
+  assert.deepEqual(chips.map(c=>c['aria-label']),['Filter by #calls','Filter by #work']);
+  assert.ok(chips.every(c=>c['aria-pressed']==='false'));
+  chips[0].onclick();assert.equal(location.hash,'#focus/calls');
+  location.hash='#learn/study';
+  chips[1].onclick();assert.equal(location.hash,'#focus/tag-work','another view\'s route is not mistaken for a filter');
 });
