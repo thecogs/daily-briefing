@@ -224,6 +224,10 @@ Saved filters use the `AppState` key `filters`, which has the shape `{ items: { 
 
 Focus refreshes time-sensitive counts, results and the live preview on Eastern minute boundaries while visible, and checks again at visibility changes. Keep the quick-entry card and the shared dialog mounted through refreshes. Filter writes use `data-filter-write`, the existing `.fc-editor` form fence, and the dialog’s Use here notice. Exercise routes, the clock, editing, deletion and refusal with `node --test tests/filters-ui.test.mjs`.
 
+## Weekly review model
+
+`weekreview.js` (`window.WeekReview`, result shape documented at the top of the file) is a pure model for the weekly review page: `WeekReview.build(agendaSrc, today, opts)` with `today` from `AppState.agenda.eastern()`. It reads `AppState.agenda` (load it after `state.js`) and nothing else: no DOM, storage or clock. Weeks are whole UTC days and start on Monday unless `opts.weekStart` (0 Sunday to 6) says otherwise. The reviewed week (`last`) is the most recent full week, or the current week on its last day (`wrapUp`), so a Sunday-evening and a Monday-morning review look at the same week; `ahead` runs from today (tomorrow on the wrap-up day) to the end of next week. Each open task appears once in `openLoops` under its first reason in `REASONS` (overdue, missed, starred, untagged), with every reason listed. The completion rate's denominator is tasks whose span overlaps the reviewed week and that were not completed before it began. Habit counts come only from `opts.days`, which the page reads from the day store; without it `habits` is null. Run `node --test tests/weekreview.test.mjs`.
+
 ## Rules for code changes
 
 - Keep it a static site: no build step, no new dependencies.
