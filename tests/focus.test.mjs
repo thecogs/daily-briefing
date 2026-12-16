@@ -252,3 +252,28 @@ test('A blocked write inside the Focus sheet flashes its own read-only notice',(
   assert.match(flash,/querySelector\("\.fc-lease"\)/);
   assert.match(html,/\.fc-lease\.is-flash/);
 });
+
+test('Edit details hands a quick-entry draft to the Focus sheet',()=>{
+  const a=app();
+  let added=[];
+  const inputs=()=>a.first('fc-editor').nodes.filter(n=>n.tag==='input');
+  // A timed draft drops its period; an untimed task keeps it, with its tags.
+  a.focus.prefill({title:'Call',kind:'',day,time:'',period:'morning',tags:['calls']},row=>added.push(row));
+  inputs()[3].value='15:00';
+  a.first('fc-editor').onsubmit(submit);
+  a.focus.prefill({title:'Study',kind:'',day,time:'',period:'evening',tags:['study']},row=>added.push(row));
+  a.first('fc-editor').onsubmit(submit);
+  a.focus.prefill({title:'Gig',kind:'',day,time:'',period:'evening',tags:[]},row=>added.push(row));
+  a.first('fc-editor').querySelector('select').value='event';
+  a.first('fc-editor').onsubmit(submit);
+  const [call,study,gig]=added;
+  assert.deepEqual([call.time,call.period||'',[...call.tags]],['15:00','',['calls']]);
+  assert.deepEqual([study.period,[...study.tags]],['evening',['study']]);
+  assert.equal(gig.period||'','');
+  // An over-long title is reported as such, before any save.
+  a.focus.prefill({title:'a'.repeat(181),kind:'',day,tags:[]},row=>added.push(row));
+  a.first('fc-editor').onsubmit(submit);
+  assert.equal(a.first('fc-error').text,'Shorten the title to 180 characters.');
+  assert.equal(a.first('fc-sheet').open,true);
+  assert.equal(a.records().length,3);
+});

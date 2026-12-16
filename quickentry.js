@@ -1,7 +1,17 @@
 /* QuickEntry: a deterministic plain-English parser for the capture form.
  *
- * QuickEntry.parse(text, { today: "YYYY-MM-DD" }) returns
+ * QuickEntry.parse(text, { today: "YYYY-MM-DD", ignore?, dates? }) returns
  *   { title, day, end, time, endTime, kind, tags, period, matches, ambiguous }
+ *
+ * Options (spans are { start, end } integer offsets into text, 0 <= start <
+ * end <= text.length; malformed spans and any past the first 64 are skipped)
+ *   ignore    spans the user kept as title words. Every token touching one
+ *             stays an ordinary word: it is never read as part of a phrase,
+ *             but still counts for the start/end and capital-letter rules.
+ *   dates     spans of uncued slash pairs (the start/end of a "fraction"
+ *             note) to read as dates. A chosen date wins over every other
+ *             date phrase, which then stays in the title flagged "extra-date",
+ *             and adds a "chosen-date" note (assumed = the date).
  *
  * It is pure: no AI, no network, no storage, no clock. The caller passes
  * today's Eastern date. All date arithmetic is on whole UTC days (day numbers
@@ -24,7 +34,8 @@
  *   period    "morning" | "daytime" | "evening" | "" (only when no time).
  *   matches   [{ field: "day"|"time"|"period"|"tag", text, start, end }] spans
  *             into the original input, in input order.
- *   ambiguous [{ kind, text, assumed?, alternative? }] for every guess.
+ *   ambiguous [{ kind, text, start?, end?, assumed?, alternative? }] for every
+ *             guess; start/end span the phrase it is about, when there is one.
  *
  * Grammar (case-insensitive; every phrase must stand as whole words)
  *   DATE   today | tomorrow | tmrw | tmr | [the] day after tomorrow | yesterday
@@ -96,6 +107,10 @@
  *      whose end is before its start keeps the start ("end-before-start").
  *  10. Tags: duplicates collapse; past eight the rest stay in the title
  *      ("too-many-tags"); an over-long or malformed tag stays ("bad-tag").
+ *  11. Words are matched only against the tables here: "constructor" and the
+ *      other Object.prototype names are ordinary words. Zero width spaces and
+ *      direction marks read as spaces; the zero width joiner is kept, so
+ *      joined emoji stay whole.
  */
 (function (root) {
   'use strict';
@@ -106,26 +121,30 @@
   var CLOSE = ',.;:!?)]}"\'”’';
   var TAG_RE = /^[a-z0-9][a-z0-9-]{0,23}$/;
 
-  var WEEKDAYS = {
+  // Every lookup table has a null prototype, so words such as "constructor" or
+  // "__proto__" are never found in Object.prototype.
+  function table(o) { var t = Object.create(null); for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) t[k] = o[k]; return t; }
+  var WEEKDAYS = table({
     sunday: 0, sun: 0, monday: 1, mon: 1, tuesday: 2, tue: 2, tues: 2,
     wednesday: 3, wed: 3, weds: 3, thursday: 4, thu: 4, thur: 4, thurs: 4,
     friday: 5, fri: 5, saturday: 6, sat: 6
-  };
-  var FULL_WEEKDAYS = { sunday: 1, monday: 1, tuesday: 1, wednesday: 1, thursday: 1, friday: 1, saturday: 1 };
-  var WORDLIKE_WEEKDAYS = { sun: 1, mon: 1, wed: 1, sat: 1 };
-  var MONTHS = {
+  });
+  var FULL_WEEKDAYS = table({ sunday: 1, monday: 1, tuesday: 1, wednesday: 1, thursday: 1, friday: 1, saturday: 1 });
+  var WORDLIKE_WEEKDAYS = table({ sun: 1, mon: 1, wed: 1, sat: 1 });
+  var MONTHS = table({
     january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4,
     may: 5, june: 6, jun: 6, july: 7, jul: 7, august: 8, aug: 8,
     september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11,
     december: 12, dec: 12
-  };
-  var FULL_MONTHS = { january: 1, february: 1, march: 1, april: 1, may: 1, june: 1, july: 1, august: 1, september: 1, october: 1, november: 1, december: 1 };
-  var WORDLIKE_MONTHS = { may: 1, march: 1 };
-  var NUMBER_WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
-  var RANGE_WORDS = { to: 1, through: 1, thru: 1, till: 1, til: 1, until: 1 };
+  });
+  var FULL_MONTHS = table({ january: 1, february: 1, march: 1, april: 1, may: 1, june: 1, july: 1, august: 1, september: 1, october: 1, november: 1, december: 1 });
+  var WORDLIKE_MONTHS = table({ may: 1, march: 1 });
+  var NUMBER_WORDS = table({ a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 });
+  var RANGE_WORDS = table({ to: 1, through: 1, thru: 1, till: 1, til: 1, until: 1 });
+  var AND_WORD = table({ and: 1 });
   var DASHES = '-–—';
-  var PERIOD_WORDS = { morning: 'morning', afternoon: 'daytime', evening: 'evening' };
-  var NIGHT_AFTER = { today: 1, tomorrow: 1, tmrw: 1, tmr: 1, tonight: 1 };
+  var PERIOD_WORDS = table({ morning: 'morning', afternoon: 'daytime', evening: 'evening' });
+  var NIGHT_AFTER = table({ today: 1, tomorrow: 1, tmrw: 1, tmr: 1, tonight: 1 });
 
   // ---------- whole-day arithmetic (day numbers since 1970-01-01, UTC) ----------
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / DAY_MS); }
@@ -155,11 +174,13 @@
     return out;
   }
 
-  function Parser(tokens) { this.t = tokens; this.n = tokens.length; }
+  // blk[i] marks a token inside an ignored span: it stays a real token (for the
+  // start, end and adjacency rules) but never reads as part of a phrase.
+  function Parser(tokens, blk) { this.t = tokens; this.n = tokens.length; this.blk = blk || []; }
   var P = Parser.prototype;
-  P.w = function (i) { return i < this.n && this.t[i].k === 'w' ? this.t[i].v : ''; };
-  P.p = function (i) { return i < this.n && this.t[i].k === 'p' ? this.t[i].raw : ''; };
-  P.num = function (i) { return i < this.n && this.t[i].k === 'n' ? this.t[i].raw : ''; };
+  P.w = function (i) { return i < this.n && this.t[i].k === 'w' && !this.blk[i] ? this.t[i].v : ''; };
+  P.p = function (i) { return i < this.n && this.t[i].k === 'p' && !this.blk[i] ? this.t[i].raw : ''; };
+  P.num = function (i) { return i < this.n && this.t[i].k === 'n' && !this.blk[i] ? this.t[i].raw : ''; };
   P.glued = function (i) { return i < this.n && i > 0 && !this.t[i].sp; };
   P.spaced = function (i) { return i < this.n && (i === 0 || this.t[i].sp); };
   P.freeL = function (i) {
@@ -188,7 +209,7 @@
     if (!raw || raw.length > 2) return null;
     var j = i + 1, ord = false;
     if (this.glued(j) && this.t[j].k === 'w') {
-      if (!/^(st|nd|rd|th)$/.test(this.t[j].v)) return null;
+      if (this.blk[j] || !/^(st|nd|rd|th)$/.test(this.t[j].v)) return null;
       ord = true; j++;
     }
     if (needOrdinal && !ord) return null;
@@ -407,7 +428,7 @@
     if ((v === 'from' || v === 'between') && this.spaced(k + 1)) { cue = true; between = v === 'between'; k++; }
     var a = this.timeCore(k);
     if (!a) return null;
-    var s = this.sep(a.j, between ? { and: 1 } : RANGE_WORDS);
+    var s = this.sep(a.j, between ? AND_WORD : RANGE_WORDS);
     if (s < 0) return null;
     var b = this.timeCore(s);
     if (!b || !this.freeR(b.j)) return null;
@@ -434,7 +455,10 @@
     var p = this.p(i);
     if (p !== '#' && p !== '@') return null;
     var j = i + 1, body = '';
-    while (j < this.n && this.glued(j) && (this.t[j].k !== 'p' || this.t[j].raw === '-' || this.t[j].raw === '_')) { body += this.t[j].raw; j++; }
+    while (j < this.n && this.glued(j) && (this.t[j].k !== 'p' || this.t[j].raw === '-' || this.t[j].raw === '_')) {
+      if (this.blk[j]) return null;
+      body += this.t[j].raw; j++;
+    }
     if (!body || !this.freeR(j)) return null;
     return { body: body.toLowerCase(), j: j };
   };
@@ -540,7 +564,7 @@
         flags.push({ kind: 'end-before-start', text: text, assumed: isoOf(s0) });
         return { day: s0, end: null };
       }
-      return r ? { day: r[0], end: r[1] } : null;
+      return r ? { day: r[0], end: r[1] > r[0] ? r[1] : null } : null;
     }
     var s = resolveSingle(a, today, flags, text);
     if (s == null) return null;
@@ -615,13 +639,27 @@
     return { time: s, end: e };
   }
 
+  // Caller spans: [{ start, end }] integer offsets into the input, 0 <= start <
+  // end <= length. Anything else (and anything past the first 64) is ignored.
+  function spansOf(v, len) {
+    var out = [];
+    if (!Array.isArray(v)) return out;
+    for (var k = 0; k < v.length && out.length < 64; k++) {
+      var x = v[k];
+      if (!x || typeof x !== 'object') continue;
+      var a = x.start, b = x.end;
+      if (Number.isInteger(a) && Number.isInteger(b) && a >= 0 && a < b && b <= len) out.push({ start: a, end: b });
+    }
+    return out;
+  }
+
   function emptyResult(day) {
     return { title: '', day: day, end: '', time: '', endTime: '', kind: '', tags: [], period: '', matches: [], ambiguous: [] };
   }
 
   function run(text, opts) {
     var raw = typeof text === 'string' ? text : '';
-    var norm = raw.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028\u2029\u2060\ufeff]/g, ' ');
+    var norm = raw.replace(/[\u0000-\u001f\u007f-\u009f\u200b\u200c\u200e\u200f\u2028\u2029\u2060\ufeff]/g, ' ');
     var todayStr = opts && typeof opts === 'object' ? opts.today : undefined;
     var today = parseToday(todayStr);
     var res = emptyResult(today == null ? '' : isoOf(today));
@@ -635,10 +673,16 @@
       flags.push({ kind: 'truncated', text: '', assumed: String(scan.length) });
     }
 
+    var o = opts && typeof opts === 'object' ? opts : {};
+    var ignore = spansOf(o.ignore, raw.length), forced = spansOf(o.dates, raw.length);
+
     // 1. find candidate phrases, left to right
-    var ps = new Parser(tokenize(scan)), items = [], i = 0, r;
+    var tokens = tokenize(scan), blk = tokens.map(function (t) {
+      return ignore.some(function (g) { return t.s < g.end && t.e > g.start; });
+    });
+    var ps = new Parser(tokens, blk), items = [], i = 0, r;
     while (i < ps.n) {
-      if (!ps.freeL(i)) { i++; continue; }
+      if (blk[i] || !ps.freeL(i)) { i++; continue; }
       if ((r = ps.datePhrase(i))) items.push({ field: 'day', spec: r, i: i, j: r.j });
       else if ((r = ps.timePhrase(i))) items.push({ field: 'time', spec: r, i: i, j: r.j });
       else if ((r = ps.period(i)) && ps.freeR(r.j)) items.push({ field: 'period', spec: r, i: i, j: r.j });
@@ -649,14 +693,22 @@
     items.forEach(function (it) {
       it.start = ps.t[it.i].s; it.end = ps.t[it.j - 1].e; it.text = raw.slice(it.start, it.end);
     });
-    items = placeSlashDates(ps, items, today, flags);
+    items = placeSlashDates(ps, items, today, flags, forced);
+    // An explicitly chosen date wins over every other date phrase.
+    items = items.filter(function (it) { return it.forced; }).concat(items.filter(function (it) { return !it.forced; }));
 
     // 2. resolve
-    var absorbed = [], periodValue = '', dayWin = null, timeWin = null, tagSet = {}, tagCount = 0, tagOverflow = false;
+    var absorbed = [], periodValue = '', dayWin = null, timeWin = null, tagSet = Object.create(null), tagCount = 0, tagOverflow = false;
     items.forEach(function (it) {
       if (it.field === 'period') { if (!periodValue) periodValue = it.spec.value; absorbed.push(it); }
     });
     items.forEach(function (it) {
+      var before = flags.length;
+      resolveItem(it);
+      // Every note about a phrase carries that phrase's span.
+      for (var k = before; k < flags.length; k++) if (flags[k].start == null) { flags[k].start = it.start; flags[k].end = it.end; }
+    });
+    function resolveItem(it) {
       if (it.field === 'day') {
         if (today == null) return;
         var local = [], d = resolveDate(it.spec, today, local, it.text);
@@ -666,6 +718,7 @@
           if (wordlikeMonth(it.spec)) flags.push({ kind: 'month-word', text: it.text });
           if (it.spec.swapped) flags.push({ kind: 'day-month', text: it.text, assumed: isoOf(d.day) });
           Array.prototype.push.apply(flags, local);
+          if (it.forced) flags.push({ kind: 'chosen-date', text: it.text, assumed: isoOf(d.day) });
         } else if (d.day === dayWin.day && d.end === dayWin.end) absorbed.push(it);
         else flags.push({ kind: 'extra-date', text: it.text });
       } else if (it.field === 'time') {
@@ -680,7 +733,7 @@
         if (tagCount >= 8) { if (!tagOverflow) flags.push({ kind: 'too-many-tags', text: it.text }); tagOverflow = true; return; }
         tagSet[body] = true; tagCount++; absorbed.push(it);
       }
-    });
+    }
 
     if (dayWin) { res.day = isoOf(dayWin.day); if (dayWin.end != null) res.end = isoOf(dayWin.end); }
     if (timeWin) {
@@ -708,7 +761,7 @@
   // start or end of the text, with nothing but times, tags, periods and
   // punctuation between it and that edge, and is month first. Otherwise it
   // stays in the title, flagged "fraction" with the date reading as alternative.
-  function placeSlashDates(ps, items, today, flags) {
+  function placeSlashDates(ps, items, today, flags, forced) {
     var side = [];
     items.forEach(function (it) {
       if (it.field === 'time' || it.field === 'tag' || it.field === 'period') for (var k = it.i; k < it.j; k++) side[k] = true;
@@ -720,10 +773,11 @@
     return items.filter(function (it) {
       var sp = it.spec;
       if (it.field !== 'day' || !sp.needsPlace) return true;
+      if (forced.some(function (f) { return f.start === it.start && f.end === it.end; })) { it.forced = true; return true; }
       if (!sp.swapped && (clear(0, it.i) || clear(it.j, ps.n))) return true;
       if (today != null) {
         var n = resolveSingle(sp, today, [], it.text);
-        if (n != null) flags.push({ kind: 'fraction', text: it.text, alternative: isoOf(n) });
+        if (n != null) flags.push({ kind: 'fraction', text: it.text, start: it.start, end: it.end, alternative: isoOf(n) });
       }
       return false;
     });
@@ -734,9 +788,9 @@
     var a = ps.num(i);
     if (!a || !ps.freeL(i)) return;
     if (ps.p(i + 1) === ':' && ps.glued(i + 1) && ps.num(i + 2).length === 2 && a.length <= 2 && (+a > 23 || +ps.num(i + 2) > 59)) {
-      flags.push({ kind: 'invalid-time', text: raw.slice(ps.t[i].s, ps.t[i + 2].e) });
+      flags.push({ kind: 'invalid-time', text: raw.slice(ps.t[i].s, ps.t[i + 2].e), start: ps.t[i].s, end: ps.t[i + 2].e });
     } else if (a.length <= 2 && ps.glued(i + 1) && /^(am|pm)$/.test(ps.w(i + 1)) && (+a > 12 || +a === 0)) {
-      flags.push({ kind: 'invalid-time', text: raw.slice(ps.t[i].s, ps.t[i + 1].e) });
+      flags.push({ kind: 'invalid-time', text: raw.slice(ps.t[i].s, ps.t[i + 1].e), start: ps.t[i].s, end: ps.t[i + 1].e });
     }
   }
 

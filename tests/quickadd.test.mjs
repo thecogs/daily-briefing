@@ -20,6 +20,7 @@ class Element {
   }
   replaceChildren(...children) { this.children = []; this.append(...children); }
   setAttribute(k,v) { this[k] = v; }
+  addEventListener(event,fn) { this["on"+event] = fn; }
   querySelector(tag) { return this.nodes.find(n=>n.tag===tag); }
   getClientRects() { return [{}]; }
   focus() { this.focused = true; }
@@ -27,18 +28,33 @@ class Element {
   get text() { return [this.textContent,...this.children.map(n=>n.text)].filter(Boolean).join(" "); }
 }
 
+// Evaluates simple selector lists (tag, [attr], .class, :not(.class)) so the
+// real selector string in quickadd.js is what decides, not a canned answer.
+function matches(node,selector) {
+  return selector.split(",").some(part=>{
+    let rest = part.trim(), not = [];
+    rest = rest.replace(/:not\(([^)]*)\)/g,(_,inner)=>{ not.push(inner); return ""; });
+    const tag = rest.match(/^[a-z]+/)?.[0];
+    const attrs = [...rest.matchAll(/\[([a-z-]+)\]/g)].map(m=>m[1]);
+    const classes = [...rest.matchAll(/\.([\w-]+)/g)].map(m=>m[1]);
+    const cls = (node.className || "").split(" ");
+    return (!tag || node.tag===tag) && attrs.every(a=>node[a]) && classes.every(c=>cls.includes(c)) &&
+      !not.some(n=>matches(node,n));
+  });
+}
+
 function app() {
-  const focus = new Element("div"), desk = new Element("details"), window = {};
+  const focus = new Element("div"), desk = new Element("details"), window = {}, overlays = [];
   const document = {
     createElement:tag=>new Element(tag),
-    querySelector:s=>({".fc-quick":focus,".dp-quick":desk})[s],
+    querySelector:s=>({".fc-quick":focus,".dp-quick":desk})[s] || overlays.find(n=>matches(n,s)) || null,
     addEventListener(event,fn) { this[event] = fn; }
   };
   const env = vm.createContext({document,window,crypto,setTimeout(){}});
   for (const file of ["state.js","quickentry.js","quickadd.js"]) {
     vm.runInContext(readFileSync(new URL("../"+file,import.meta.url),"utf8"),env);
   }
-  const a = {desk,focus,window,document,day:"2026-12-16",data:{},changes:0};
+  const a = {desk,focus,window,document,overlays,day:"2026-12-16",data:{},changes:0};
   const state = a.state = {
     agenda:{...window.AppState.agenda,eastern:()=>a.day},
     account:()=>1, get:()=>a.data,
@@ -53,6 +69,7 @@ function app() {
   a.first = cls=>a.all(cls)[0];
   a.input = a.first("input");
   a.type = text=>{ a.input.value = text; a.input.oninput(); };
+  a.summary = ()=>a.first("summary").text;
   a.submit = ()=>a.form.onsubmit({preventDefault(){}});
   a.rows = ()=>Object.values(a.data);
   return a;
@@ -133,10 +150,10 @@ test("Task periods, sorted tags, event times and inclusive ends reach the agenda
 
 test("Enter refuses missing and oversized titles, then respects a new Eastern day",()=>{
   const a = app();
-  for (const text of ["","   ","tomorrow at 7","a".repeat(181)]) {
+  for (const text of ["","   ","tomorrow at 7","a".repeat(181),"a".repeat(181)+" tomorrow 3pm"]) {
     a.type(text);
     a.submit();
-    assert.match(a.first("error").text,/title/);
+    assert.match(a.first("error").text,text.length>180 ? /^Shorten the title to 180 characters\.$/ : /title/);
     assert.equal(a.input.value,text);
     assert.equal(a.rows().length,0);
   }
@@ -214,16 +231,102 @@ test("Q opens quick entry from the desk but never intercepts typing or Finder",(
   assert.ok(a.desk.open && a.input.focused);
 });
 
-test("An alternative without an assumed date keeps the fraction in the title until chosen",()=>{
+test("A fraction becomes a date by its own span, with the real parser",()=>{
   const a = app();
-  a.window.QuickEntry.parse = ()=>({
-    title:"Add 1/2 cup",day:a.day,period:"",matches:[],
-    ambiguous:[{kind:"fraction",text:"1/2",alternative:"2027-01-02"}]
-  });
-  a.type("Add 1/2 cup");
-  assert.match(a.first("summary").text,/Add 1\/2 cup/);
+  // Two identical fractions: only the chosen one moves.
+  a.type("add 1/2 cup and 1/2 tsp");
+  assert.deepEqual(a.all("switch").map(n=>n.text),["Use Sat, Jan 2, 2027","Use Sat, Jan 2, 2027"]);
+  a.all("switch")[1].onclick();
+  assert.equal(a.summary(),"add 1/2 cup and tsp Task · Sat, Jan 2, 2027");
+  assert.deepEqual(a.all("switch").map(n=>n.text),["Use Sat, Jan 2, 2027","Keep in title"]);
+  a.all("switch")[1].onclick();
+  assert.equal(a.summary(),"add 1/2 cup and 1/2 tsp Task · Wed, Dec 16");
+  // A fraction inside a longer number is never touched.
+  a.type("page 11/2 add 1/2 cup");
+  assert.deepEqual(a.all("switch").map(n=>n.text),["Use Tue, Nov 2, 2027","Use Sat, Jan 2, 2027"]);
+  a.all("switch")[1].onclick();
+  assert.equal(a.summary(),"page 11/2 add cup Task · Sat, Jan 2, 2027");
+  // Brackets go with it.
+  a.type("add (1/2) cup");
   a.first("switch").onclick();
-  assert.match(a.first("summary").text,/Add cup Task · Sat, Jan 2, 2027/);
+  assert.equal(a.summary(),"add cup Task · Sat, Jan 2, 2027");
+  // The chosen date wins; the other range returns to the title, unshifted.
+  a.type("trip 1/2 Fri-Sun");
+  assert.match(a.summary(),/Fri, Dec 18 – Sun, Dec 20/);
   a.first("switch").onclick();
-  assert.match(a.first("summary").text,/Add 1\/2 cup/);
+  assert.equal(a.summary(),"trip Fri-Sun Task · Sat, Jan 2, 2027");
+  assert.match(a.first("choices").text,/second date/);
+  a.submit();
+  assert.deepEqual([a.rows()[0].title,a.rows()[0].day,a.rows()[0].end || ""],["trip Fri-Sun","2027-01-02",""]);
+  // Editing the chosen pair away drops the choice.
+  a.type("add 1/2 cup");
+  a.first("switch").onclick();
+  a.type("add 1/3 cup");
+  assert.equal(a.summary(),"add 1/3 cup Task · Wed, Dec 16");
+  a.type("add 1/2 cup");
+  assert.equal(a.summary(),"add 1/2 cup Task · Wed, Dec 16");
+});
+
+test("Keep in title leaves neighbours parsed as if the word were still there",()=>{
+  const a = app();
+  a.type("tomorrow 1/2 cup");
+  assert.equal(a.summary(),"1/2 cup Task · Thu, Dec 17");
+  a.first("match").onclick();
+  assert.equal(a.summary(),"tomorrow 1/2 cup Task · Wed, Dec 16");
+  assert.match(a.first("choices").text,/“1\/2” stays in the title/);
+  a.type("Tomorrow Sat");
+  a.first("match").onclick();
+  assert.equal(a.summary(),"Tomorrow Task · Sat, Dec 19");
+  a.first("reset").onclick();
+  assert.equal(a.summary(),"Sat Task · Thu, Dec 17");
+  a.type("fix constructor bug tomorrow 3pm #constructor");
+  assert.equal(a.summary(),"fix constructor bug Event · Thu, Dec 17 · 3:00 PM · #constructor");
+});
+
+test("Composing or a held Enter never submits or flashes an error",()=>{
+  const a = app();
+  let prevented = 0;
+  const enter = extra=>a.input.onkeydown({key:"Enter",preventDefault:()=>prevented++,...extra});
+  a.type("Run tomorrow");
+  a.input.oncompositionstart();
+  enter({});
+  a.submit();
+  assert.equal(a.rows().length,0);
+  assert.equal(a.first("error").text,"");
+  a.input.oncompositionend();
+  enter({isComposing:true});
+  assert.equal(prevented,2);
+  a.submit();
+  assert.equal(a.rows().length,1);
+  enter({repeat:true});
+  assert.equal(prevented,3);
+  enter({});
+  assert.equal(prevented,3);
+  assert.match(a.first("status").text,/Added “Run”/);
+  assert.equal(a.first("error").text,"");
+});
+
+test("Q is blocked by any open dialog except a collapsed Finder frame",()=>{
+  const a = app();
+  a.view.show("today");
+  let intercepted = 0;
+  const event = {key:"q",target:{closest:()=>false},preventDefault:()=>intercepted++};
+  const dialog = new Element("dialog"), frame = new Element("dialog");
+  frame.className = "xw-frame";
+  a.overlays.push(dialog,frame);
+  frame.open = true;
+  a.document.keydown(event);
+  assert.equal(intercepted,1);
+  frame.className = "xw-frame is-expanded";
+  a.document.keydown(event);
+  assert.equal(intercepted,1);
+  frame.className = "xw-frame";
+  dialog.open = true;
+  a.document.keydown(event);
+  assert.equal(intercepted,1);
+  dialog.open = false;
+  a.document.keydown({...event,repeat:true});
+  assert.equal(intercepted,1);
+  a.document.keydown(event);
+  assert.equal(intercepted,2);
 });

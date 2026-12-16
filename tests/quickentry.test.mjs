@@ -156,7 +156,7 @@ test('Times', () => {
 
 test('Bare hours use a predictable default and are flagged', () => {
   const r = check('call at 7', {title: 'call', time: '19:00', flags: ['bare-hour']});
-  assert.deepEqual(r.ambiguous.find(a => a.kind === 'bare-hour'), {kind: 'bare-hour', text: 'at 7', assumed: '19:00'});
+  assert.deepEqual(r.ambiguous.find(a => a.kind === 'bare-hour'), {kind: 'bare-hour', text: 'at 7', assumed: '19:00', start: 5, end: 9});
   check('call at 1', {time: '13:00', flags: ['bare-hour']});
   check('call at 8', {time: '08:00', flags: ['bare-hour']});
   check('call at 11', {time: '11:00', flags: ['bare-hour']});
@@ -270,7 +270,7 @@ test('A slash date without a year needs a cue; otherwise it is a fraction', () =
   check('#health 12/20 dentist', {title: 'dentist', day: '2026-12-20', tags: ['health']});
   // Uncued: stays in the title, with the date reading offered.
   const flour = check('add 1/2 cup flour', {title: 'add 1/2 cup flour', day: T, matches: [], flags: ['fraction']});
-  assert.deepEqual(flour.ambiguous, [{kind: 'fraction', text: '1/2', alternative: '2027-01-02'}]);
+  assert.deepEqual(flour.ambiguous, [{kind: 'fraction', text: '1/2', start: 4, end: 7, alternative: '2027-01-02'}]);
   const score = check('score was 3/4 today', {title: 'score was 3/4', day: T, flags: ['fraction'], noFlags: ['extra-date']});
   assert.equal(score.ambiguous.find(a => a.kind === 'fraction').alternative, '2027-03-04');
   check('mix 2/3 water', {title: 'mix 2/3 water', day: T, flags: ['fraction']});
@@ -457,3 +457,105 @@ test('Property: relative and absolute dates are always valid and never before to
     assert.equal(th.day.slice(8), '31');
   }
 });
+
+// ---------- review fixes ----------
+const parseWith = (text, opts) => JSON.parse(JSON.stringify(QE.parse(text, {today: T, ...opts})));
+const PROTO = Object.getOwnPropertyNames(Object.prototype).concat(['__proto__']);
+
+test('Object.prototype names are ordinary words everywhere', () => {
+  assert.ok(PROTO.includes('constructor') && PROTO.includes('hasOwnProperty') && PROTO.includes('toString'));
+  for (const w of PROTO) {
+    const W = w.charAt(0).toUpperCase() + w.slice(1);
+    const lc = w.toLowerCase();
+    check(`fix ${w} bug tomorrow 3pm`, {title: `fix ${w} bug`, day: '2026-12-17', time: '15:00', noFlags: ['error', 'invalid-date']});
+    check(`fix ${W} bug tomorrow 3pm`, {title: `fix ${W} bug`, day: '2026-12-17', time: '15:00', noFlags: ['error']});
+    check(`meet Monday ${w} Friday`, {title: `meet ${w} Friday`, day: '2026-12-21', end: '', flags: ['extra-date']});
+    check(`from Monday to ${w}`, {day: '2026-12-21', end: '', noFlags: ['error']});
+    for (const cue of ['this', 'next', 'on', 'in', 'in the', 'at']) {
+      check(`call ${cue} ${w} tomorrow at 3pm`, {title: `call ${cue} ${w}`, day: '2026-12-17', time: '15:00', noFlags: ['error']});
+    }
+    check(`${w} 5`, {title: `${w} 5`, day: T, noFlags: ['invalid-date', 'error']});
+    check(`5 ${w}`, {title: `5 ${w}`, day: T, noFlags: ['invalid-date', 'error']});
+    check(`in 3 ${w}`, {title: `in 3 ${w}`, day: T, noFlags: ['error']});
+    check(`2pm ${w} 3pm`, {time: '14:00', endTime: '', flags: ['extra-time'], noFlags: ['error']});
+    check(`at 2 ${w} 3`, {time: '14:00', endTime: '', noFlags: ['error']});
+    check(`${w} night`, {title: `${w} night`, period: '', noFlags: ['error']});
+    if (/^[a-z0-9]/i.test(w)) {
+      const r = check(`read #${w}`, {title: 'read', noFlags: ['error']});
+      assert.deepEqual(r.tags, [lc], `#${w}`);
+      check(`read #${w} #${w}`, {tags: [lc]});
+    }
+  }
+});
+
+test('Zero width joiners stay inside emoji and offsets stay exact', () => {
+  const runner = '\u{1F3C3}\u200D\u2642\uFE0F';
+  const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}';
+  const r = check(runner + ' run Thursday noon', {title: runner + ' run', day: '2026-12-17', time: '12:00'});
+  for (const m of r.matches) assert.equal((runner + ' run Thursday noon').slice(m.start, m.end), m.text);
+  const f = check('dinner ' + family + ' tomorrow 6pm', {title: 'dinner ' + family, day: '2026-12-17', time: '18:00'});
+  for (const m of f.matches) assert.equal(('dinner ' + family + ' tomorrow 6pm').slice(m.start, m.end), m.text);
+  // The other invisible marks are still spaces.
+  check('run\u200Btomorrow', {title: 'run', day: '2026-12-17'});
+  check('a\u200Cb\u200Ec\u200Fd', {title: 'a b c d'});
+});
+
+test('A same-day range has no end', () => {
+  check('trip Dec 20 to 20', {day: '2026-12-20', end: ''});
+  check('trip 12/20-12/20', {day: '2026-12-20', end: ''});
+  check('trip 20-20 Dec', {day: '2026-12-20', end: ''});
+  check('trip Dec 20 to Dec 20, 2026', {day: '2026-12-20', end: ''});
+});
+
+test('Fraction notes carry their span; a chosen span is a date', () => {
+  const flour = parse('add 1/2 cup and 1/2 tsp');
+  assert.deepEqual(flour.ambiguous, [
+    {kind: 'fraction', text: '1/2', start: 4, end: 7, alternative: '2027-01-02'},
+    {kind: 'fraction', text: '1/2', start: 16, end: 19, alternative: '2027-01-02'}
+  ]);
+  const second = parseWith('add 1/2 cup and 1/2 tsp', {dates: [{start: 16, end: 19}]});
+  assert.equal(second.title, 'add 1/2 cup and tsp');
+  assert.equal(second.day, '2027-01-02');
+  assert.deepEqual(second.ambiguous.map(a => [a.kind, a.start]), [['fraction', 4], ['next-year', 16], ['chosen-date', 16]]);
+  check('page 11/2 add 1/2 cup', {title: 'page 11/2 add 1/2 cup'});
+  assert.equal(parseWith('page 11/2 add 1/2 cup', {dates: [{start: 14, end: 17}]}).title, 'page 11/2 add cup');
+  assert.equal(parseWith('add (1/2) cup', {dates: [{start: 5, end: 8}]}).title, 'add cup');
+  // The explicit choice wins; the other date phrase returns to the title, flagged.
+  const trip = parseWith('trip 1/2 Fri-Sun', {dates: [{start: 5, end: 8}]});
+  assert.deepEqual([trip.title, trip.day, trip.end], ['trip Fri-Sun', '2027-01-02', '']);
+  assert.ok(kinds(trip).includes('extra-date'));
+  const before = parseWith('Fri-Sun trip 1/2', {dates: [{start: 13, end: 16}]});
+  assert.deepEqual([before.title, before.day, before.end], ['Fri-Sun trip', '2027-01-02', '']);
+  // A day-first pair can be chosen too.
+  assert.equal(parseWith('24/7 support', {dates: [{start: 0, end: 4}]}).day, '2027-07-24');
+  // Without the option nothing changes.
+  check('trip 1/2 Fri-Sun', {title: 'trip 1/2', day: '2026-12-18', end: '2026-12-20'});
+});
+
+test('Ignored spans are title words that keep their place', () => {
+  // "tomorrow" kept: 1/2 is no longer at the start, so it stays a fraction.
+  const r = parseWith('tomorrow 1/2 cup', {ignore: [{start: 0, end: 8}]});
+  assert.deepEqual([r.title, r.day], ['tomorrow 1/2 cup', T]);
+  assert.ok(kinds(r).includes('fraction'));
+  // "Tomorrow" kept: Sat is a capitalised abbreviation away from the start.
+  const s = parseWith('Tomorrow Sat', {ignore: [{start: 0, end: 8}]});
+  assert.deepEqual([s.title, s.day], ['Tomorrow', '2026-12-19']);
+  const w = parseWith('Plan Wed sat', {ignore: [{start: 5, end: 8}]});
+  assert.deepEqual([w.title, w.day], ['Plan Wed sat', T]);
+  // Ignoring part of a range leaves the whole range as text: "Fri-" alone is no date.
+  assert.deepEqual(pick(parseWith('trip Fri-Sun', {ignore: [{start: 9, end: 12}]})), ['trip Fri-Sun', T, '']);
+  assert.deepEqual(pick(parseWith('trip Fri-Sun Thursday', {ignore: [{start: 5, end: 12}]})), ['trip Fri-Sun', '2026-12-17', '']);
+  assert.deepEqual(pick(parseWith('read #work', {ignore: [{start: 5, end: 10}]})), ['read #work', T, '']);
+  assert.deepEqual(parseWith('call at 3pm', {ignore: [{start: 8, end: 11}]}).time, '');
+  // Bad options are ignored, never thrown on.
+  for (const bad of [null, 5, 'x', {}, [null], [{start: 3}], [{start: 5, end: 2}], [{start: -1, end: 4}], [{start: 0, end: 999}], [{start: 1.5, end: 3}]]) {
+    const b = parseWith('run tomorrow', {ignore: bad, dates: bad});
+    assert.deepEqual([b.title, b.day], ['run', '2026-12-17'], JSON.stringify(bad));
+  }
+  // Pure: same input and options, same output; options untouched.
+  const opts = {today: T, ignore: [{start: 0, end: 8}], dates: [{start: 9, end: 12}]};
+  const frozen = JSON.stringify(opts);
+  assert.deepEqual(QE.parse('tomorrow 1/2 cup', opts), QE.parse('tomorrow 1/2 cup', opts));
+  assert.equal(JSON.stringify(opts), frozen);
+});
+function pick(r) { return [r.title, r.day, r.end]; }

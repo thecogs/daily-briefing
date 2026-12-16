@@ -183,6 +183,7 @@
       form.onsubmit = e=>{
         e.preventDefault();
         if (!title.value.trim()) return warn("Enter a title.");
+        if (title.value.trim().length>180) return warn("Shorten the title to 180 characters.");
         if (end.value && end.value < start.value) return warn("Choose an end date on or after the start date.");
         if (until.value && !time.value) return warn("Choose a start time first.");
         if (until.value && end.value <= start.value && until.value <= time.value) return warn("Choose a later end time or a later end date.");
@@ -190,7 +191,8 @@
         if (patch.kind==="event" || patch.day>model.eastern()) patch.star=false;
         if (added) {
           patch.tags = draft.tags;
-          patch.period = draft.period;
+          // A period only means something on an untimed task.
+          if (!patch.time && patch.kind!=="event") patch.period = draft.period;
         }
         const saved = save(row,patch);
         if (!saved) return;

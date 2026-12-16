@@ -51,25 +51,8 @@
     error:"Couldn’t read the schedule. Check the details before saving."
   };
 
-  // Protect literal words on another parse. A distinct, unused character per
-  // span keeps all original offsets, including repeated words and emoji.
-  function parse(text,today,literals) {
-    let source = text, code = 0xe000;
-    const masks = literals.map(match=>{
-      while (text.includes(String.fromCodePoint(code))) code++;
-      const mask = String.fromCodePoint(code++).repeat(match.end-match.start);
-      source = source.slice(0,match.start)+mask+source.slice(match.end);
-      return mask;
-    });
-    const result = window.QuickEntry.parse(source,{today});
-    // An invalid parser value must never silently remove words from the title.
-    if (typeof result.period!=="string" ||
-        result.matches.some(m=>m.field==="tag" && !result.tags.includes(m.text.slice(1).toLowerCase()))) {
-      return {...window.QuickEntry.parse("",{today}),title:text.trim(),ambiguous:[{kind:"error"}]};
-    }
-    masks.forEach((mask,i)=>{ result.title = result.title.replace(mask,()=>literals[i].text); });
-    return result;
-  }
+  const span = note=>({start:note.start,end:note.end,text:note.text});
+  const same = (a,b)=>a.start===b.start && a.end===b.end;
 
   function mount({state,onEdit,details}) {
     const model = state.agenda, account = state.account();
@@ -105,7 +88,9 @@
     preview.append(top,choices,phrases);
     form.append(line,hint,preview,error,status);
     if (desk) desk.hidden = false;
-    let host, previewDay, previous = "", literals = [], switched = {};
+    // literals: phrases kept as title words (the parser's ignore spans).
+    // dates: at most one uncued slash pair chosen as the date (its dates span).
+    let host, previewDay, previous = "", literals = [], dates = [], switched = {}, composing = false;
     function show(view) {
       host = view==="focus" ? focus : view==="today" ? desk : null;
       if (!host || state.account()!==account) return;
@@ -124,23 +109,22 @@
     document.addEventListener("keydown",shortcut);
 
     function read(today = model.eastern()) {
-      const row = parse(input.value,today,literals);
+      const row = window.QuickEntry.parse(input.value,{today,ignore:literals,dates});
+      // Drop a chosen date the parser no longer finds (its text was edited away).
+      dates = dates.filter(d=>row.ambiguous.some(n=>n.kind==="chosen-date" && same(n,d)));
       const current = {};
       for (const note of row.ambiguous) {
         // A single bare hour has exactly one other AM/PM reading.
         if (note.kind==="bare-hour" && !note.alternative && !row.endTime) {
           note.alternative = String((Number(note.assumed.slice(0,2))+12)%24).padStart(2,"0")+note.assumed.slice(2);
         }
-        if (!note.alternative) continue;
+        // A fraction becomes a date through the parser's dates option instead.
+        if (!note.alternative || note.kind==="fraction") continue;
         const field = note.alternative.includes(":") ? "time" : "day";
         if (switched[field]!==JSON.stringify(note) || current[field]) continue;
         current[field] = switched[field];
         if (field==="day" && row.end) {
           row.end = model.shift(row.end,(Date.parse(note.alternative)-Date.parse(row.day))/86400000);
-        }
-        // Uncued slash pairs stay in the title until a date is chosen.
-        if (note.kind==="fraction") {
-          row.title = row.title.replace(note.text," ").replace(/\s+/g," ").trim();
         }
         row[field] = note.alternative;
       }
@@ -160,7 +144,15 @@
       for (const note of row.ambiguous) {
         const line = el("div","qa-note");
         const phrase = note.text ? "“"+note.text+"” " : "";
-        if (note.alternative) {
+        if (note.kind==="fraction" || note.kind==="chosen-date") {
+          const chosen = note.kind==="chosen-date";
+          line.append(el("span","",phrase+(chosen ? "means "+date(note.assumed,today) : "stays in the title")+"."),
+            button("qa-switch",chosen ? "Keep in title" : "Use "+date(note.alternative,today),()=>{
+              dates = chosen ? [] : [span(note)];
+              render();
+              input.focus();
+            }));
+        } else if (note.alternative) {
           const field = note.alternative.includes(":") ? "time" : "day";
           const key = JSON.stringify(note), changed = switched[field]===key;
           const format = value=>field==="time" ? time(value) : date(value,today);
@@ -182,7 +174,7 @@
       if (row.matches.length) phrases.append(el("span","","Keep in title"));
       for (const match of row.matches) {
         const b = button("qa-match",match.text,()=>{
-          literals.push(match);
+          literals.push(span(match));
           render();
           input.focus();
         });
@@ -207,13 +199,15 @@
       while (left<previous.length && previous[left]===text[left]) left++;
       while (right<Math.min(previous.length,text.length)-left &&
              previous[previous.length-right-1]===text[text.length-right-1]) right++;
-      literals = literals.filter(m=>{
+      const moved = list=>list.filter(m=>{
         if (m.end<=left) return true;
         if (m.start<previous.length-right) return false;
         m.start += text.length-previous.length;
         m.end += text.length-previous.length;
         return true;
       });
+      literals = moved(literals);
+      dates = moved(dates);
       previous = text;
       render();
     };
@@ -235,6 +229,7 @@
     function added(row) {
       input.value = previous = "";
       literals = [];
+      dates = [];
       render();
       const undo = button("qa-undo","Undo",()=>{
         if (!save(row.id,{removed:true},row)) return;
@@ -246,8 +241,15 @@
       status.replaceChildren(el("span","","Added “"+row.title+"” · "+schedule(row,model.eastern())),undo);
       input.focus();
     }
+    // An IME composition or a held Enter never submits (as in finder.js).
+    input.addEventListener("compositionstart",()=>{ composing = true; });
+    input.addEventListener("compositionend",()=>{ composing = false; });
+    input.onkeydown = e=>{
+      if (e.key==="Enter" && (e.isComposing || e.repeat || composing)) e.preventDefault();
+    };
     form.onsubmit = e=>{
       e.preventDefault();
+      if (composing) return;
       const row = read();
       if (!row.title || row.title.length>180) {
         error.textContent = row.title ? "Shorten the title to 180 characters." : "Enter a title or keep a highlighted phrase in the title.";
