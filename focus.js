@@ -108,7 +108,8 @@
       state,active,openSheet,sheet,warn,stored,refresh:paint,
       render:row=>row.kind==="event" ? eventRow(row) : task(row,row.bucket==="overdue")
     });
-    view.replaceChildren(head,el("div","fc-quick"),sky,status);
+    const review = el("div","fc-review");
+    view.replaceChildren(head,review,el("div","fc-quick"),sky,status);
     if (filters) view.append(filters.host);
     view.append(grid,sheet);
 
@@ -150,7 +151,7 @@
       if (!sheet.open) sheet.showModal();
       sheet.scrollTop = 0;
     }
-    function editor(row, draft = row, added) {
+    function editor(row, draft = row, afterSave) {
       const form = el("form","fc-editor");
       function field(name,type,value,wide=false) {
         const label = el("label",wide ? "fc-wide" : "",name);
@@ -201,15 +202,15 @@
         if (readTags) {
           patch.tags = readTags();
           if (!patch.tags) return;
-        } else if (added) patch.tags = draft.tags;
-        if (added) {
+        } else if (afterSave && !row) patch.tags = draft.tags;
+        if (afterSave && !row) {
           // A period only means something on an untimed task.
           if (!patch.time && patch.kind!=="event") patch.period = draft.period;
         }
         const saved = save(row,patch);
         if (!saved) return;
         sheet.close();
-        if (added) return added(saved);
+        if (afterSave) return afterSave(saved);
         notify((row ? "Saved" : "Added") + " for " + dateLabel(patch.day) + ".");
       };
       openSheet(row ? "Edit item" : "New item",form);
@@ -280,6 +281,7 @@
     function paint() {
       const at = Date.now();
       day = model.eastern(at);
+      window.Review?.entry(review,day);
       date.textContent = dateLabel(day,true) + " · ET";
       const src = agenda();
       if (filters?.paint(src,day,filterId,false,at)) {
@@ -424,14 +426,15 @@
     window.addEventListener("online",()=>{ if (visible && active()) forecast(true); });
     document.addEventListener("visibilitychange",tick);
     if (!filters) setInterval(tick,15000);
-    function prefill(draft, added) {
+    function prefill(draft, afterSave, {existing=false,contexts=false}={}) {
       if (!active()) return;
-      // The Focus view is hidden on My day. Give its modal a visible parent.
+      // The Focus view is hidden on My day and Weekly review. Give its modal a visible parent.
       if (!visible) {
         document.body.append(sheet);
         sheet.addEventListener("close",()=>view.append(sheet),{once:true});
       }
-      editor(null,draft,added);
+      editor(existing ? draft : null,draft,afterSave);
+      if (contexts) sheet.querySelector(".ft-line input")?.focus();
     }
     function showView(show,id="") {
       const entering = !visible;
@@ -454,6 +457,7 @@
     show(visible,id) { display?.show(visible,id); },
     refresh() { display?.refresh(); },
     prefill(draft,added) { display?.prefill(draft,added); },
+    edit(row,contexts,afterSave) { display?.prefill(row,afterSave,{existing:true,contexts}); },
     timing
   };
 })();
