@@ -253,10 +253,14 @@ Focus refreshes time-sensitive counts, results and the live preview on Eastern m
 - `sw.js` is the offline cache. Bump its `VERSION` when shipping changed assets. Add required startup files to `CORE`, which must cache in full for a version to install. Best-effort content goes in `OPTIONAL`. Bump `BIBLE_VERSION` only if `data/bible/` changes. New styles for the shell go in `shell.css`, using the colour tokens defined in `index.html`, never hardcoded colours.
 - Third-party code is vendored and pinned in `vendor/` with its SHA-384 (see `vendor/README.md`); never load scripts from a CDN.
 
+## Workspace layout
+
+Workspace is the default when this device has no saved design. It uses `data-workspace` alongside `data-design="almanac"` on the root element. Keep the first paint and `autoNavigation()` in sync. On style changes, `layoutChecklist()` and `DispatchDesk.layout()` move the existing checklist, completed habits, quick entry and Dispatch cover to match their visual order. Preserve both task drafts and the selected date. Keep the Fuji illustration on the Learn home and the time column on the Focus schedule scoped to Workspace.
+
 ## Checking a release
 
 Run `node --test tests/*.mjs tools/test-dispatch.mjs`, `node tools/test-state.mjs` and `NO_LOCKS=1 node tools/test-state.mjs`. Use the course, story and Mass validators above for content changes. On localhost, check a second tab is read-only until **Use here**, then test a reload offline. Cache counts in Account reflect the current scoped cache. A worker update should offer Reload without interrupting a draft.
 
-Check both themes with top tabs, a sidebar and the floating phone tabs. Almanac uses the sidebar automatically from 1280 CSS pixels and supports pinning it from 1024. Test tablet rotation, keyboard access, touch targets, reduced motion and Desk as well. Keep a control that only opens a sheet or disclosure available in a read-only tab. Fence the actions that save.
+Check both themes with top tabs, a sidebar and the floating phone tabs. Workspace uses the sidebar automatically from 1024 CSS pixels and Almanac from 1280. Both support a manual choice from 1024. Test tablet rotation, keyboard access, touch targets, reduced motion and Desk as well. Keep a control that only opens a sheet or disclosure available in a read-only tab. Fence the actions that save.
 
 Measure the rendered sizes of single-choice menus in WebKit and Chromium. WebKit can shrink a native menu to 21–23 pixels despite a 44-pixel CSS minimum. Keep the native `select` and the shared arrow in `shell.css`. Use `background-color` for selected states so they retain that arrow.

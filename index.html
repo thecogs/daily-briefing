@@ -33,7 +33,7 @@
     var nav;
     try { nav=localStorage.getItem("daily-briefing-navigation"); } catch (_) {}
     if (nav==="top" || nav==="side") document.documentElement.dataset.navigation=nav;
-    else if (!matchMedia(design === "workspace" ? "(min-width:64rem)" : "(min-width:80rem)").matches) document.documentElement.dataset.navigation="top";
+    else document.documentElement.dataset.navigation = matchMedia(design === "workspace" ? "(min-width:64rem)" : "(min-width:80rem)").matches ? "side" : "top";
     try { if (localStorage.getItem("daily-briefing-scene") === "fuji") document.documentElement.dataset.scene = "fuji"; } catch (_) {}
     try { t = localStorage.getItem("morning-ledger-theme-v1"); } catch (e) {}
     var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -3322,7 +3322,7 @@
   moreToday.onclick = function () {
     if (!todayLinks.hidden) return closeShortcuts();
     todayLinks.replaceChildren();
-    document.querySelectorAll(".study-links a:not([hidden]), #sideLesson:not([hidden])").forEach(function (source) {
+    document.querySelectorAll("#reviewShortcut, .study-links a:not([hidden]), #sideLesson:not([hidden])").forEach(function (source) {
       var link = document.createElement("a");
       link.href = source.getAttribute("href");
       link.textContent = source.id === "sideLesson" ? "Next lesson" : source.getAttribute("href") === "#deck" ? "Word deck" : source.id === "recallShortcut" ? "Recall" : source.textContent.trim();
@@ -3701,7 +3701,8 @@
     if (window.DispatchDesk) {
       callModule(window.DispatchDesk, "init", [{
         timing: function (row, day) { return callModule(window.Focus, "timing", [row, day]); },
-        home: document.getElementById("dayDesk"), reader: views.dispatch, readings: readingsToday,
+        home: document.getElementById("dayDesk"), coverBefore: document.getElementById("runStrip"),
+        reader: views.dispatch, readings: readingsToday,
         state: window.AppState, account: bootedAs, today: goToday,
         driveAccount: function () { return currentUser && currentUser.id === bootedAs ? currentUser.email : ""; },
         client: function () { return currentUser && currentUser.id === bootedAs ? supa : null; }

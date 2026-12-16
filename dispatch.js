@@ -468,16 +468,23 @@
     const previousWeek = pageButton(-7,"Previous week");
     const nextWeek = pageButton(7,"Next week");
     nav.append(reset,range,previousWeek,nextWeek);
-    const plan = button("Plan by date","dp-plan",()=>{
-      plan.setAttribute("aria-expanded",String(plan.getAttribute("aria-expanded")!=="true"));
-    });
-    plan.setAttribute("aria-expanded","false");
+    let planOpen = false;
+    function showPlan(open) {
+      planOpen = open;
+      plan.setAttribute("aria-expanded", String(open));
+      const draft = input.value.trim() || when.value;
+      plan.textContent = !open && (draft || planned!==day)
+        ? (draft ? "Resume draft" : "Plan") + " · " + (planned===day ? "Today" : format(planned))
+        : "Plan by date";
+    }
+    const plan = button("Plan by date","dp-plan",()=>showPlan(!planOpen));
     heading.append($("h2","dp-h","My day"),count,plan,nav);
     function selectDate(date, focus=false, keepWeek=false) {
       if (editing) { notify("Save or cancel your edit first."); return; }
       updateDay();
       if (!model.dateOK(date)) return;
       planned=date < day ? day : date;
+      showPlan(true);
       if (!keepWeek || tab!=="week") tab="today";
       expanded=5; paintTasks();
       if (focus) dates.find(item=>item.dataset.date===planned).focus();
@@ -658,7 +665,7 @@
     const list = $("div","dp-list"), footer = $("div","dp-foot");
     const filterButtons = {};
     for (const [key,label] of [["today","Today"],["week","Week"],["later","Later"],["done","Done"]]) {
-      const b = button(label,"dp-filter",()=>{ if (editing) {notify("Save or cancel your edit first.");return;} tab=key; expanded=5; paintTasks(); });
+      const b = button(label,"dp-filter",()=>{ if (editing) {notify("Save or cancel your edit first.");return;} tab=key; if (key==="week") showPlan(true); expanded=5; paintTasks(); });
       if (key==="week") b.dataset.overview="";
       filterButtons[key] = b; filters.append(b);
     }
@@ -667,14 +674,28 @@
     quick.append($("summary","","Quick entry"));
     // Keep the keyboard order in sync with the selected layout. Neither
     // capture form is rebuilt, so switching designs keeps both drafts.
+    let workspaceLayout = false, previouslyOpen = false;
     function layout() {
-      if (document.documentElement?.hasAttribute("data-workspace")) {
+      const workspace = !!document.documentElement?.hasAttribute("data-workspace");
+      if (workspace) {
+        if (!workspaceLayout) previouslyOpen = quick.open;
         quick.open = true;
         board.append(quick,heading,week,form,hint,filters,list,footer);
-      } else board.append(heading,week,form,hint,quick,filters,list,footer);
+        // Place Dispatch after the habits and study controls in keyboard order.
+        opts.coverBefore?.before(cover);
+        if (input.value.trim() || when.value) showPlan(true);
+      } else {
+        if (workspaceLayout) {
+          quick.open = previouslyOpen || !!window.QuickAdd?.busy();
+          if (opts.coverBefore) home.append(cover);
+        }
+        board.append(heading,week,form,hint,quick,filters,list,footer);
+      }
+      workspaceLayout = workspace;
+      showPlan(planOpen);
     }
-    layout();
     home.replaceChildren(board,cover); home.hidden = false;
+    layout();
     document.body.append(feedback);
     function editor(r) {
       const f = $("form","dp-form dp-editor");
@@ -808,7 +829,7 @@
       const selected = dayRows(all);
       const focused = all.today.filter(r=>r.star).length;
       count.textContent = planned===day && focused ? focused + " in focus" : "";
-      if (tab==="week" || planned!==day) plan.setAttribute("aria-expanded","true");
+      showPlan(planOpen);
       for (const k of Object.keys(filterButtons)) {
         const item = filterButtons[k]; item.setAttribute("aria-pressed", String(tab===k));
         if (k==="week") {item.setAttribute("aria-label","Week overview");continue;}
@@ -860,7 +881,7 @@
     }
     function updateActions() {
       const rows = agenda();
-      [home,reader].forEach(container=>container.querySelectorAll("[data-dp-task]").forEach(b=>{
+      [cover,reader].forEach(container=>container.querySelectorAll("[data-dp-task]").forEach(b=>{
         const r = rows[b.dataset.dpTask];
         b.disabled = !!r && !r.removed;
         b.textContent = b.disabled ? (r.done ? "✓ Completed" : "✓ On your list") : b.dataset.dpLabel;
@@ -1340,6 +1361,7 @@
       archive=[]; preview=lastOpened=null; query=returnDate="";
       clearTimeout(toastTimer);unsubscribe(); window.removeEventListener("online",refresh);
       window.removeEventListener("focus",onFocus);document.removeEventListener("visibilitychange",onFocus);
+      if (opts.coverBefore) cover.remove();
       feedback.remove(); home.replaceChildren(); home.hidden=true; reader.replaceChildren(); latest=viewing=readerStatus=null;
     }};
   }

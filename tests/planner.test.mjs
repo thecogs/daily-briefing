@@ -203,3 +203,19 @@ test('Workspace puts quick entry first and keeps the date picker available for f
   assert.equal(records()[0].title,'Library');
   assert.equal(find('dp-quick')[0],quick);
 });
+
+test('A collapsed date picker identifies its draft and stays folded when the task list refreshes',()=>{
+  const {find}=planner('2026-12-16',true);
+  const plan=find('dp-plan')[0], input=find('dp-form dp-capture')[0].querySelector('input');
+  plan.onclick();
+  find('dp-week-day')[1].onclick();
+  input.value='Library';
+  plan.onclick();
+  assert.equal(plan.textContent,'Resume draft · Dec 17');
+  find('dp-filter')[2].onclick();
+  assert.equal(plan.getAttribute('aria-expanded'),'false');
+  assert.equal(input.value,'Library');
+  plan.onclick();
+  assert.equal(plan.getAttribute('aria-expanded'),'true');
+  assert.equal(find('dp-week-day')[1].getAttribute('aria-pressed'),'true');
+});
