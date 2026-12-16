@@ -1,0 +1,109 @@
+#view-month {
+  --lane:1.8rem;--columns:repeat(7,minmax(0,1fr));
+  font:1rem/1.35 var(--font-ui);color:var(--ink);padding-bottom:var(--chrome-bottom);
+  overflow-anchor:none;min-width:0;
+}
+#view-month :where(h1,h2,p) {margin:0}
+#view-month button {
+  appearance:none;display:flex;align-items:center;justify-content:center;gap:.35rem;
+  background:none;border:none;min-width:0;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;
+}
+#view-month :focus-visible {outline:3px solid var(--accent);outline-offset:-3px}
+.mo-head {
+  position:sticky;top:calc(var(--chrome-top) + var(--mo-lease,0px));z-index:10;background:var(--bg);
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;
+  padding-top:.8rem;border-bottom:1px solid var(--hairline-strong);
+}
+.mo-head::before {content:"";position:absolute;bottom:100%;width:100%;height:calc(var(--chrome-top) + var(--mo-lease,0px));background:var(--bg)}
+.mo-title {font:600 clamp(1.65rem,3.6vw,2.8rem)/1.12 var(--display);letter-spacing:-.045em}
+.mo-controls {display:flex;align-items:center;background:var(--solid);border-radius:2rem;box-shadow:var(--folio-edge),var(--folio-lift);color:var(--accent)}
+#view-month .mo-controls button {height:44px;min-width:44px;border-radius:2rem;font-weight:640;font-size:.93rem}
+#view-month .mo-controls .mo-step {font:400 1.65rem/1 var(--font-ui)}
+#view-month .mo-controls .mo-today {padding:0 .6rem}
+.mo-step:disabled {opacity:.4;cursor:default}
+.mo-weekdays,.mo-week,.mo-band {display:grid;grid-template-columns:var(--columns)}
+.mo-weekdays {grid-column:1/-1;text-align:center;letter-spacing:.035em;color:var(--ink-soft);font-size:.84rem;font-weight:650;padding:.5rem 0}
+.mo-last {min-height:100vh}
+.mo-month h2 {padding:1.55rem .15rem .7rem;font:590 1.65rem/1.2 var(--display);letter-spacing:-.035em}
+.mo-week {grid-template-rows:44px auto 1fr;position:relative;background:var(--inner);min-height:9.6rem;border-bottom:1px solid var(--hairline)}
+#view-month .mo-day {
+  grid-row:1/-1;align-items:flex-start;padding-top:6px;min-height:44px;position:relative;
+  background:var(--solid);box-shadow:inset 1px 0 var(--hairline);font-size:.96rem;font-weight:560;
+}
+#view-month .mo-day[aria-current] {background:color-mix(in srgb,var(--accent-wash) 45%,var(--solid))}
+.mo-day span {display:grid;place-content:center;width:32px;height:32px;border-radius:50%;font-variant-numeric:tabular-nums}
+.mo-day[aria-current] span {background:var(--action);color:var(--action-ink);font-weight:730}
+.mo-band,.mo-lines {pointer-events:none;z-index:1}
+.mo-band button,.mo-lines button {pointer-events:auto}
+.mo-band {grid-area:2/1/3/-1;row-gap:.18rem}
+.mo-legend {display:none}
+.mo-lines {
+  display:flex;flex-direction:column;align-self:start;min-width:0;grid-row:3;
+  gap:.21rem;padding:.15rem .28rem .45rem;
+}
+#view-month .mo-item {
+  text-align:left;justify-content:start;border-radius:.42rem;line-height:1.28;
+  font-size:clamp(.79rem,.86vw,.93rem);font-weight:540;padding:.28rem .36rem;overflow-wrap:anywhere;
+}
+#view-month .mo-single {align-items:baseline;flex-wrap:wrap;gap:.05rem .32rem}
+.mo-name {flex:1 1 5.4rem;min-width:0}
+.mo-time {font-weight:680;font-size:.92em;font-variant-numeric:tabular-nums}
+#view-month .mo-event {background:var(--navy-wash);color:var(--navy);box-shadow:inset 3px 0 var(--navy)}
+#view-month .mo-event .mo-time {margin-left:.14rem}
+#view-month .mo-task::before {content:"";width:.67rem;height:.67rem;border:1.5px solid var(--ink-soft);border-radius:50%;flex:none;align-self:baseline}
+#view-month .mo-done {color:var(--ink-soft)}
+.mo-done .mo-name,.mo-done strong {text-decoration:line-through}
+#view-month .mo-done::before {content:"✓";color:var(--forest);border-color:transparent;font-weight:740;line-height:1}
+#view-month .mo-bar {
+  background:var(--accent-wash);color:var(--accent);margin-inline:3px;padding:.15rem .52rem;
+  min-height:var(--lane);font-weight:620;
+}
+#view-month :is(.mo-bar,.mo-span).mo-event {background:var(--teal-wash);color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+.mo-bar .mo-name {flex-basis:auto}
+#view-month .mo-before {border-start-start-radius:0;border-end-start-radius:0;margin-left:0}
+#view-month .mo-after {border-start-end-radius:0;border-end-end-radius:0;margin-right:0}
+#view-month .mo-more {color:var(--accent);min-height:44px;font-weight:640;font-size:.87rem;border-radius:.62rem}
+.mo-dialog {
+  width:min(30rem,calc(100% - 2rem));max-height:85dvh;box-sizing:border-box;background:var(--solid);
+  color:var(--ink);padding:1.2rem;border:1px solid var(--hairline);border-radius:1.4rem;box-shadow:var(--shadow-lg);
+}
+.mo-dialog::backdrop {background:var(--edge-tint);backdrop-filter:blur(5px)}
+.mo-dialog-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.mo-dialog-head h2 {font:590 1.45rem/1.15 var(--display);letter-spacing:-.025em}
+#view-month .mo-close {min-width:44px;min-height:44px;color:var(--accent);font-weight:640}
+.mo-list {display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding:1rem 0}
+#view-month .mo-detail {display:grid;min-height:52px;gap:.25rem;font-size:1rem;padding:.65rem .85rem;background:var(--inner)}
+#view-month .mo-detail.mo-task::before {display:none}
+.mo-detail strong {font-weight:610}
+.mo-detail small {font-size:.84rem}
+#view-month .mo-add {min-height:46px;border-radius:2rem;background:var(--action);color:var(--action-ink);width:100%;font-weight:660}
+@media (hover:hover) {
+  #view-month :is(.mo-controls button,.mo-day,.mo-more):hover {background:var(--accent-wash)}
+  #view-month .mo-item:hover {outline:1px solid currentColor;outline-offset:-1px}
+}
+
+/* The seven dates and numbered spans align with the sticky weekdays.
+   A matching list gives even a one-day fragment room for the full name. */
+.mo-phone .mo-title {font-size:clamp(1.25rem,5.65vw,1.8rem)}
+.mo-phone .mo-head {gap:.35rem}
+.mo-phone .mo-controls {font-size:.86rem}
+#view-month.mo-phone .mo-today {padding-inline:.2rem}
+.mo-phone .mo-weekdays {font-size:.76rem}
+.mo-phone .mo-week {grid-template-rows:44px auto auto;min-height:0;border:none;margin-bottom:.88rem;box-shadow:var(--folio-edge);border-radius:.85rem;background:var(--solid);overflow:hidden}
+#view-month.mo-phone .mo-day {grid-row:1;box-shadow:none;padding-top:6px;min-height:44px}
+#view-month.mo-phone .mo-bar {height:44px;justify-content:center;font-size:.86rem}
+#view-month.mo-phone .mo-bar::before {display:none}
+.mo-phone .mo-legend {display:grid;grid-area:3/1/4/-1;gap:.2rem}
+.mo-phone .mo-legend:not(:empty) {padding:.3rem .45rem}
+#view-month.mo-phone .mo-span {min-height:44px;font-size:.93rem;padding:.45rem .65rem;background:var(--accent-wash);color:var(--accent)}
+#view-month.mo-phone .mo-span.mo-event {background:var(--teal-wash);color:var(--teal)}
+.mo-key {font-variant-numeric:tabular-nums;font-weight:740}
+.mo-span .mo-key {order:-1;min-width:1.3rem}
+.mo-phone .mo-lines {
+  display:grid;grid-column:1/-1;grid-row:auto;grid-template-columns:4.5rem minmax(0,1fr);
+  border-top:1px solid var(--hairline);padding:.32rem .45rem;gap:.2rem;
+}
+#view-month.mo-phone .mo-single,.mo-phone .mo-more {grid-column:2;min-height:44px;font-size:.94rem}
+#view-month.mo-phone .mo-single {align-items:center;padding:.42rem .55rem}
+#view-month.mo-phone .mo-task::before {align-self:center}
+#view-month .mo-stamp {align-self:start;min-height:44px;color:var(--ink-soft);font-size:.83rem;font-weight:640}

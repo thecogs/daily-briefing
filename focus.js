@@ -109,7 +109,10 @@
       render:row=>row.kind==="event" ? eventRow(row) : task(row,row.bucket==="overdue")
     });
     const review = el("div","fc-review");
-    view.replaceChildren(head,review,el("div","fc-quick"),sky,status);
+    const links = el("div","fc-planner"), month = el("a","","Month");
+    month.href = "#month";
+    links.append(review,month);
+    view.replaceChildren(head,links,el("div","fc-quick"),sky,status);
     if (filters) view.append(filters.host);
     view.append(grid,sheet);
 
