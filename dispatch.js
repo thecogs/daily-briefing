@@ -727,6 +727,7 @@
       else if (tab==="later") meta.append($("span","",r.day === model.shift(day,1) ? "Tomorrow" : format(r.day)));
       if (r.issue) meta.append(link("Dispatch · "+format(r.issue),"#dispatch/"+r.issue));
       if (meta.childNodes.length) content.append(meta);
+      window.Filters?.chips(content,r.tags);
       row.append(complete,content);
       if (!r.done && !event) {
         const star = button(r.star?"★":"☆","dp-ico" + (r.star ? " dp-star":""),()=>{

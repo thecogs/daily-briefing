@@ -1,4 +1,4 @@
-// One Eastern day. Only the agenda, the launch preference and the selected place persist.
+// One Eastern day or a filtered view of the shared agenda.
 (function () {
   "use strict";
   function el(tag, cls, text) {
@@ -99,12 +99,18 @@
     },true);
     home.setAttribute("role","switch");
     function reflectHome() { home.setAttribute("aria-checked",String(state.get("home")==="focus")); }
-    grid.append(events,tasks,home);
+    let filterId = "", minuteTimer;
     const sheet = el("dialog","fc-sheet");
     sheet.setAttribute("aria-labelledby","fc-sheet-title");
     const error = el("p","fc-error");
     error.setAttribute("role","alert");
-    view.replaceChildren(head,el("div","fc-quick"),sky,status,grid,sheet);
+    const filters = state.filters && window.Filters?.mount({
+      state,active,openSheet,sheet,warn,stored,refresh:paint,
+      render:row=>row.kind==="event" ? eventRow(row) : task(row,row.bucket==="overdue")
+    });
+    view.replaceChildren(head,el("div","fc-quick"),sky,status);
+    if (filters) view.append(filters.host);
+    view.append(grid,sheet);
 
     function notify(message, undo) {
       clearTimeout(timer);
@@ -133,15 +139,16 @@
       paint();
       return {...next[id],id};
     }
-    function openSheet(title, ...content) {
+    function openSheet(title, content, closeLabel="Cancel") {
       const bar = el("div","fc-head"), label = el("h2","",title);
       label.id = "fc-sheet-title";
-      bar.append(label,button("Cancel","fc-link",()=>sheet.close()));
+      bar.append(label,button(closeLabel,"fc-link",()=>sheet.close()));
       const lease = el("div","fc-lease","This tab is read-only. ");
       lease.append(button("Use here","fc-link",e=>useHere(e.currentTarget)));
       error.textContent = "";
-      sheet.replaceChildren(bar,lease,...content,error);
-      sheet.showModal();
+      sheet.replaceChildren(bar,lease,content,error);
+      if (!sheet.open) sheet.showModal();
+      sheet.scrollTop = 0;
     }
     function editor(row, draft = row, added) {
       const form = el("form","fc-editor");
@@ -179,7 +186,9 @@
       };
       const submit = button(row ? "Save" : "Add item","fc-wide fc-primary",null,true);
       submit.type = "submit";
-      form.append(el("small","fc-wide","Eastern time · Leave times blank for all day."),submit);
+      form.append(el("small","fc-wide","Eastern time · Leave times blank for all day."));
+      const readTags = filters?.tagEditor(form,draft?.tags);
+      form.append(submit);
       form.onsubmit = e=>{
         e.preventDefault();
         if (!title.value.trim()) return warn("Enter a title.");
@@ -189,8 +198,11 @@
         if (until.value && end.value <= start.value && until.value <= time.value) return warn("Choose a later end time or a later end date.");
         const patch = {title:title.value.trim(),kind:kind.value,day:start.value,end:end.value,time:time.value,endTime:until.value};
         if (patch.kind==="event" || patch.day>model.eastern()) patch.star=false;
+        if (readTags) {
+          patch.tags = readTags();
+          if (!patch.tags) return;
+        } else if (added) patch.tags = draft.tags;
         if (added) {
-          patch.tags = draft.tags;
           // A period only means something on an untimed task.
           if (!patch.time && patch.kind!=="event") patch.period = draft.period;
         }
@@ -218,8 +230,12 @@
       complete.setAttribute("aria-label",(row.done ? "Reopen " : "Finish ")+row.title);
       complete.append(icon(row.done ? "done" : "check"));
       item.append(complete);
+      const body = el("div","fc-body");
+      item.append(body);
       if (row.done) {
-        item.append(el("s","fc-name",row.title));
+        body.append(el("s","fc-name",row.title));
+        if (row.bucket==="done") body.append(el("small","","Completed "+dateLabel(row.done)));
+        window.Filters?.chips(body,row.tags);
         return item;
       }
       const title = button("","fc-name",()=>editor(row));
@@ -232,6 +248,10 @@
           (row.day!==row.last ? " – "+dateLabel(row.last) : "")));
       } else if (row.time || row.end>row.day) title.append(el("small","",timing(row,day)));
       else if (row.period) title.append(el("small","",row.period[0].toUpperCase()+row.period.slice(1)));
+      if (row.bucket==="later") title.append(el("small","",dateLabel(row.day,false,row.day.slice(0,4)!==day.slice(0,4))));
+      body.append(title);
+      window.Filters?.chips(body,row.tags);
+      if (row.day>day) return item;
       const star = button("","fc-icon",()=>{
         if (!row.star && model.groups(agenda(),model.eastern()).today.filter(r=>r.star).length>=3)
           return warn("Three tasks are starred. Unstar one to make room.");
@@ -241,13 +261,36 @@
       star.setAttribute("aria-pressed",String(row.star));
       star.setAttribute("aria-label",(row.star ? "Unstar " : "Star ")+row.title);
       star.append(icon("star"));
-      item.append(title,star);
+      item.append(star);
       return item;
     }
+    function eventRow(row) {
+      const b = button("","fc-event",()=>editor(row));
+      const outside = row.bucket==="later" || row.bucket==="past";
+      const when = (outside ? dateLabel(row.day,false,row.day.slice(0,4)!==day.slice(0,4))+" · " : "")+
+        timing(row,outside ? row.day : day);
+      b.append(el("small","",when),el("span","",row.title),icon("arrow"));
+      b.setAttribute("aria-label","Edit "+row.title+", "+when);
+      if (!row.tags?.length) return b;
+      const block = el("div","fc-event-wrap");
+      block.append(b);
+      window.Filters?.chips(block,row.tags);
+      return block;
+    }
     function paint() {
-      day = model.eastern();
+      const at = Date.now();
+      day = model.eastern(at);
       date.textContent = dateLabel(day,true) + " · ET";
-      const list = model.focus(agenda(),day);
+      const src = agenda();
+      if (filters?.paint(src,day,filterId,false,at)) {
+        jump.hidden = true;
+        grid.className = "fc-grid ft-filtered";
+        grid.replaceChildren(filters.results,home);
+        return;
+      }
+      grid.className = "fc-grid";
+      grid.replaceChildren(events,tasks,home);
+      const list = model.focus(src,day);
       function section(card,name,rows,empty,render) {
         const h = el("h2","",name);
         h.append(el("span","fc-count",String(rows.length)));
@@ -255,12 +298,7 @@
         if (!rows.length) card.append(el("p","fc-empty",empty));
         for (const row of rows) card.append(render(row));
       }
-      section(events,"Events",list.events,"No events scheduled today.",row=>{
-        const b = button("","fc-event",()=>editor(row));
-        b.append(el("small","",timing(row,day)),el("span","",row.title),icon("arrow"));
-        b.setAttribute("aria-label","Edit "+row.title+", "+timing(row,day));
-        return b;
-      });
+      section(events,"Events",list.events,"No events scheduled today.",eventRow);
       const due = el("section","fc-card"), late = el("section","fc-card fc-late");
       late.id = "fc-overdue";
       late.tabIndex = -1;
@@ -322,7 +360,9 @@
         if (!response.results.length) return warn("No places found. Try a nearby town.");
         for (const place of response.results) results.append(button(place.label,"fc-link",()=>select(place),true));
       };
-      openSheet("Weather location",form,results);
+      const search = el("div");
+      search.append(form,results);
+      openSheet("Weather location",search);
       sheet.addEventListener("close",()=>request?.abort(),{once:true});
       if (weather.location()) sheet.append(button("Clear location","fc-link",()=>select(null),true));
       field.focus();
@@ -362,21 +402,28 @@
       } else content.append(el("p","",failure(data.reason || data.status)));
       if (data.stale || data.status!=="ok") content.append(button("Retry","fc-link",()=>forecast(true)));
     }
+    function scheduleMinute() {
+      clearTimeout(minuteTimer);
+      if (filters && visible && !document.hidden && active())
+        minuteTimer = setTimeout(tick,60000 - Date.now()%60000);
+    }
     function tick() {
+      scheduleMinute();
       if (!visible || document.hidden || !active()) return;
-      const changed = model.eastern()!==day;
+      const at = Date.now(), changed = model.eastern(at)!==day;
       if (changed) paint();
-      if (changed || Date.now()-lastFetch>=1800000) forecast();
+      else filters?.paint(agenda(),day,filterId,true,at);
+      if (changed || at-lastFetch>=1800000) forecast();
     }
     state.subscribe(key=>{
       if (!visible || !active()) return;
-      if (key==="agenda") paint();
+      if (key==="agenda" || key==="filters") paint();
       if (key==="weather") forecast();
       if (key==="home") reflectHome();
     });
     window.addEventListener("online",()=>{ if (visible && active()) forecast(true); });
     document.addEventListener("visibilitychange",tick);
-    setInterval(tick,15000);
+    if (!filters) setInterval(tick,15000);
     function prefill(draft, added) {
       if (!active()) return;
       // The Focus view is hidden on My day. Give its modal a visible parent.
@@ -386,22 +433,25 @@
       }
       editor(null,draft,added);
     }
-    function showView(show) {
+    function showView(show,id="") {
+      const entering = !visible;
+      filterId = id;
       visible = show;
+      scheduleMinute();
       if (!visible) {
         if (sheet.open) sheet.close();
         return;
       }
       reflectHome();
       paint();
-      forecast();
+      if (entering) forecast();
     }
     return {show:showView,prefill,refresh() { if (visible && active()) paint(); }};
   }
   let display;
   window.Focus = {
     init(options) { display = mount(options); },
-    show(visible) { display?.show(visible); },
+    show(visible,id) { display?.show(visible,id); },
     refresh() { display?.refresh(); },
     prefill(draft,added) { display?.prefill(draft,added); },
     timing

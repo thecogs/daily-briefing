@@ -2279,6 +2279,32 @@ await test("K2 vault: deleting a note purges its card through sync despite a lat
   eq(v.edit(first.S.get("vault"),noteA,start.notes[noteA],sampleNote,D3,400),null);
 });
 
+// Saved filters (AppState.filters) merge through the real AppState path, like habits.
+await test("FL1 filters: two devices editing saved filters at once both keep their changes through the server", async () => {
+  const srv = fakeServer();
+  const a = loadWindow(sharedStorage()).AppState, b = loadWindow(sharedStorage()).AppState, F = a.filters;
+  const f1 = "f-000000000001", f2 = "f-000000000002";
+  await a.connect(srv.client, "u1");
+  a.set("filters", { items: F.edit({}, { [f1]: { name: "Calls", spec: { any: ["calls"], future: { x: 1 } } } }, 100) }); await a.flush();
+  await b.connect(srv.client, "u1");
+  eq(b.get("filters").items[f1].spec, { any: ["calls"], future: { x: 1 } }, "unknown keys arrive intact");
+  srv.offline = true;
+  b.set("filters", { items: F.edit(F.clean(b.get("filters")).items, { calls: { hidden: true }, [f2]: { name: "Errands", spec: { any: ["errands"] } } }, 300) });
+  srv.offline = false;
+  a.set("filters", { items: F.edit(F.clean(a.get("filters")).items, { [f1]: { name: "Phone calls" } }, 200) });
+  await a.flush();
+  await b.sync(); await b.flush(); await a.sync();
+  for (const S of [a, b]) {
+    const v = S.get("filters").items;
+    eq(v[f1].name, "Phone calls", "the laptop's rename survived");
+    eq(v[f1].spec.future, { x: 1 }, "the future key survived");
+    eq(v.calls.hidden, true, "the phone's hide survived");
+    eq(v[f2].name, "Errands", "the phone's new filter survived");
+  }
+  eq(a.get("filters"), b.get("filters"));
+  eq(srv.get("u1", "1970-01-01").tasks._state.filters.v, a.get("filters"));
+});
+
 console.log(`\n${passed} passed, ${failed} failed` + (skipped ? `, ${skipped} skipped` : ""));
 // Retries the app schedules after a failed upload (with backoff) would otherwise keep the process alive.
 process.exit(failed ? 1 : 0);
