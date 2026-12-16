@@ -33,3 +33,5 @@ jobs:
         run: node tools/validate-courses.mjs
       - name: French stories
         run: node tools/validate-stories.mjs
+      - name: Mass readings
+        run: node tools/check-mass.mjs

@@ -702,7 +702,8 @@
           notify(r.done ? "Task reopened." : "Task completed.",()=>{if(change(updated,{done:r.done,star:r.star})) notify("Change undone.");});
         }
       },true);
-      if (!event) complete.setAttribute("aria-label",(r.done ? "Reopen " : "Finish ")+r.title);
+      if (event) complete.setAttribute("aria-hidden","true");               // decorative: the row says "Event"
+      else complete.setAttribute("aria-label",(r.done ? "Reopen " : "Finish ")+r.title);
       const content = $("div","dp-task");
       const edit = button(r.title,"dp-title",()=>{
         if (editing) {notify("Save or cancel your edit first.");return;}

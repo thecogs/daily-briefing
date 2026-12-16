@@ -897,7 +897,9 @@
   var readOnly = false;
   (function () {
     var s = document.createElement("style");
-    s.textContent = "body.is-readonly :is(" + WRITE_CONTROLS + ") { opacity: 0.45; cursor: not-allowed; }";
+    s.textContent = "body.is-readonly :is(" + WRITE_CONTROLS + ") { opacity: 0.45; cursor: not-allowed; }" +
+      " .fc-lease.is-flash { animation: readonly-flash 900ms var(--ease-out); }" +
+      " @media (prefers-reduced-motion: reduce) { .fc-lease.is-flash { animation: none; outline: 2px solid var(--warm); outline-offset: -2px; } }";
     document.head.appendChild(s);
   })();
   function paintWriter() {
@@ -909,8 +911,12 @@
     if (inSheet) inSheet.hidden = !readOnly;
   }
   var flashTimer = null;
+  // The bar, and the same note inside an open sheet ("Edit list", or the Focus sheet's .fc-lease).
+  function readOnlyNotes() {
+    return [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro"), document.querySelector(".fc-lease")];
+  }
   function flashReadOnly() {
-    [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro")].forEach(function (bar) {
+    readOnlyNotes().forEach(function (bar) {
       if (!bar || bar.hidden) return;
       bar.classList.remove("is-flash");
       void bar.offsetWidth;
@@ -918,7 +924,7 @@
     });
     clearTimeout(flashTimer);
     flashTimer = setTimeout(function () {
-      [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro")].forEach(function (bar) { if (bar) bar.classList.remove("is-flash"); });
+      readOnlyNotes().forEach(function (bar) { if (bar) bar.classList.remove("is-flash"); });
     }, 1200);
   }
   ["click", "keydown", "submit"].forEach(function (type) {

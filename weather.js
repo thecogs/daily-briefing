@@ -248,6 +248,11 @@
       return out;
     }
 
+    // The card follows the app's day: the Eastern date. It shows that date's forecast in the place's own calendar
+    // (timezone=auto), so high and low cover a whole local day there. A place's date is at most one day either
+    // side of the Eastern date (UTC-12 to UTC+14 against UTC-5/-4), so asking for the place's yesterday, today and
+    // tomorrow (past_days=1, forecast_days=2) always includes it: east of Eastern after the place's midnight, the
+    // card shows the place's previous day; west of Eastern after Eastern midnight, the place's next day.
     function today(opts) {
       opts = opts || {};
       var loc = location();
@@ -262,7 +267,7 @@
       var url = FORECAST + "?latitude=" + loc.lat + "&longitude=" + loc.lon +
         "&current=temperature_2m,weather_code,is_day" +
         "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
-        "&timezone=auto&forecast_days=2&temperature_unit=fahrenheit";
+        "&timezone=auto&past_days=1&forecast_days=2&temperature_unit=fahrenheit";
       var run = getJSON(url, opts.signal).then(function (r) {
         var data = r.ok ? parseForecast(r.body, day) : null;
         var reason = r.ok ? "error" : r.reason;

@@ -1450,32 +1450,69 @@
       if (restoring) row.restoredAt = stamp;
       // Undo supplies the previous completion. Choosing "Add to today" on a
       // removed story supplies only title/day/issue, intentionally reopening it.
-      // Moving a multi-day item keeps its length unless the patch sets end itself.
-      if (has(patch,"day") && !has(patch,"end") && row.end && dateOK(patch.day) && dateOK(row.day) && row.end >= row.day) {
-        patch = Object.assign({}, patch, { end: shift(row.end, Math.round((Date.parse(patch.day) - Date.parse(row.day)) / 86400000)) });
+      var gaveEnd = has(patch, "end");
+      // Moving a multi-day item keeps its length unless the patch sets end itself. An end before the day (a
+      // merge can leave one) already reads as a one-day span, so a move clears it.
+      if (has(patch,"day") && !has(patch,"end") && row.end && dateOK(patch.day) && dateOK(row.day) && patch.day !== row.day) {
+        patch = Object.assign({}, patch, { end: row.end < row.day ? "" :
+          shift(row.end, Math.round((Date.parse(patch.day) - Date.parse(row.day)) / 86400000)) });
       }
+      // changed: the fields this patch really changes. Editors submit whole forms, so a field merely present
+      // with its current value is not a change. On a new or restored row every field given counts.
+      var fresh = !old || restoring, changed = {};
       fields.forEach(function (key) {
         if (!has(patch,key)) return;
         var was = OPTIONAL[key] && !has(row, key) ? (key === "tags" ? [] : "") : row[key];
-        if (old && !restoring && !same(patch[key], was)) row[key + "At"] = stamp;
+        if (fresh || !same(patch[key], was)) {
+          changed[key] = true;
+          if (!fresh) row[key + "At"] = stamp;
+        }
         row[key] = key === "tags" ? patch[key].slice() : patch[key];
       });
-      if (!rulesOK(row, patch)) return null;
+      // Saving an event (a patch that gives kind) clears a star it carries, and, when it already was an event,
+      // a completion a merge or an old client left on it. Turning a completed task into an event is refused below.
+      if (row.kind === "event" && has(patch, "kind")) {
+        ["done", "star"].forEach(function (key) {
+          var none = key === "star" ? false : "";
+          if (changed[key] || row[key] === none || (key === "done" && changed.kind)) return;
+          row[key] = none;
+          if (!fresh) row[key + "At"] = stamp;
+        });
+      }
+      if (gaveEnd && changed.end) changed.span = true;   // end set by the patch, not just carried along by a move
+      if (!rulesOK(row, changed, fresh)) return null;
       var v = valid(row);
       if (!v) return null;
       out[id] = v;
       return out;
     }
-    // Rules between fields, checked only where the patch touched one of them, so a combination a merge produced
-    // never blocks an unrelated edit (marking it done, renaming it).
-    function rulesOK(r, patch) {
-      var touched = function () { return Array.prototype.some.call(arguments, function (k) { return has(patch, k); }); };
+    // Rules between fields, checked only where the patch changed one of them (every rule on a new or restored
+    // row), so a combination a merge produced never blocks an unrelated edit or a whole-form save that leaves
+    // those fields as they are (marking it done, renaming it). Events are never completed or starred.
+    function rulesOK(r, changed, fresh) {
+      var touched = function () { return fresh || Array.prototype.some.call(arguments, function (k) { return changed[k]; }); };
       var time = r.time || "", endTime = r.endTime || "", end = r.end || "";
       if (touched("endTime", "time") && endTime && !time) return false;
       if (touched("end", "day") && end && end < r.day) return false;
-      if (touched("endTime", "time", "end", "day") && endTime && time && (!end || end === r.day) && endTime <= time) return false;
+      // A day change alone moves end with it (or clears a bad end, already read as one day), so it never turns
+      // a span into one day: only an end the patch sets counts here.
+      if (touched("endTime", "time", "span") && endTime && time && (!end || end <= r.day) && endTime <= time) return false;
       if (touched("done", "kind") && r.kind === "event" && r.done) return false;
+      if (touched("star", "kind") && r.kind === "event" && r.star) return false;
       return true;
+    }
+    // The three-star focus cap, shared by groups() and focus() so the desk and Focus agree. rows: open items
+    // planned on or before the day, as copies. Events never hold a star (a merge can leave one: one device
+    // stars a task while another makes it an event). Two disconnected devices can both fill the last slot, so
+    // in the view only the three most recently starred tasks keep it, deterministically. A row that loses its
+    // star here gets focusOverflow, which edit() reads back when the row is passed as `expected`.
+    function capStars(rows) {
+      var keep = rows.filter(function (r) { return r.star && r.kind !== "event"; })
+        .sort(function (a,b) { return num(b.starAt)-num(a.starAt) || a.id.localeCompare(b.id); }).slice(0,3);
+      rows.forEach(function (r) {
+        if (r.star && keep.indexOf(r) === -1) { r.focusOverflow = true; r.star = false; }
+      });
+      return rows;
     }
     function periodOrder(a,b) {
       return periods.indexOf(a.period || "") - periods.indexOf(b.period || "");
@@ -1484,14 +1521,7 @@
       var cleaned = merge(src);
       var rows = Object.keys(cleaned).map(function (id) { return Object.assign({ id: id }, cleaned[id]); })
         .filter(function (v) { return !v.removed; });
-      var today = rows.filter(function (v) { return !v.done && v.day <= day; });
-      // Two disconnected devices can both fill the last focus slot. In the
-      // view only, show the three most recently starred choices, deterministically.
-      var focus = today.filter(function (r) { return r.star; })
-        .sort(function (a,b) { return b.starAt-a.starAt || a.id.localeCompare(b.id); }).slice(0,3);
-      today.forEach(function (r) {
-        if (r.star && focus.indexOf(r) === -1) { r.focusOverflow = true; r.star = false; }
-      });
+      var today = capStars(rows.filter(function (v) { return !v.done && v.day <= day; }));
       return {
         today: today.sort(function (a,b) { return Number(b.star)-Number(a.star) || periodOrder(a,b) || a.day.localeCompare(b.day) || a.t-b.t || a.id.localeCompare(b.id); }),
         later: rows.filter(function (v) { return !v.done && v.day > day; })
@@ -1521,8 +1551,14 @@
           a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
       };
     }
+    // Timed tasks first, by start time ("HH:MM" compares as plain text), then untimed ones.
+    function clockOrder(a, b) {
+      var ta = a.time || "", tb = b.time || "";
+      if (!ta !== !tb) return ta ? -1 : 1;
+      return ta < tb ? -1 : ta > tb ? 1 : 0;
+    }
     function taskOrder(a, b) {
-      return Number(b.star) - Number(a.star) || periodOrder(a, b) || (a.time || "~").localeCompare(b.time || "~") ||
+      return Number(b.star) - Number(a.star) || periodOrder(a, b) || clockOrder(a, b) ||
         a.day.localeCompare(b.day) || a.t - b.t || a.id.localeCompare(b.id);
     }
     // focus(src, today): what matters on one day.
@@ -1531,11 +1567,14 @@
     //   due:     open tasks whose span covers today (a task without end is due on its day).
     //   overdue: open tasks whose last day is before today, oldest first.
     //   done:    tasks completed today, newest first.
-    // Events are never due, overdue or done. An invalid today gives empty lists.
+    // Events are never due, overdue or done, and never starred. Stars on due and overdue tasks follow the same
+    // three-star cap as groups(). An invalid today gives empty lists.
     function focus(src, today) {
       var out = { events: [], due: [], overdue: [], done: [] };
       if (!dateOK(today)) return out;
-      live(src).forEach(function (r) {
+      var rows = live(src);
+      capStars(rows.filter(function (r) { return !r.done && r.day <= today; }));
+      rows.forEach(function (r) {
         if (isEvent(r)) {
           if (r.day <= today && today <= r.last) {
             r.allDay = !clockOn(r, today); r.continues = r.day < today;

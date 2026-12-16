@@ -189,3 +189,49 @@ test('Concurrent today() calls share one request; the cache is kept per account'
   await w.today(); acct='u2'; await w.today();
   assert.equal(fetched,2,'a second account does not read the first account’s cache');
 });
+
+// Open-Meteo stand-in that follows the real daily-window rules (checked live on 2026-12-16 for Tokyo with
+// timezone=America/New_York&past_days=1&forecast_days=2: daily.time ran from the day before to the day after
+// the requested zone's date). With timezone=auto the window is in the place's own zone.
+function openMeteo(offsetHours,clock) {
+  return url=>{
+    const q=new URL(url).searchParams;
+    const tz=q.get('timezone'), past=Number(q.get('past_days')||0), days=Number(q.get('forecast_days')||7);
+    const offset=tz==='auto' ? offsetHours : -5;                    // December: Eastern is UTC-5
+    const local=new Date(clock()+offset*3600e3).toISOString().slice(0,10);
+    const time=Array.from({length:past+days},(_,i)=>new Date(Date.parse(local+'T12:00:00Z')+(i-past)*864e5).toISOString().slice(0,10));
+    const n=time.length, fill=v=>Array(n).fill(v);
+    return reply({timezone:tz==='auto'?'Local':tz,utc_offset_seconds:offset*3600,
+      current:{time:'x',interval:900,temperature_2m:50,weather_code:3,is_day:1},
+      daily:{time,weather_code:fill(3),temperature_2m_max:time.map((_,i)=>60+i),temperature_2m_min:fill(30),precipitation_probability_max:fill(10)}});
+  };
+}
+const CITIES={Tokyo:[35.68,139.69,9],London:[51.51,-0.13,0],Honolulu:[21.31,-157.86,-10],'Los Angeles':[34.05,-118.24,-8]};
+// UTC instants on either side of Eastern midnight and each city's midnight.
+const INSTANTS=['2026-12-16T14:30:00Z','2026-12-16T15:30:00Z','2026-12-16T23:30:00Z','2026-12-17T00:30:00Z',
+  '2026-12-17T04:30:00Z','2026-12-17T05:30:00Z','2026-12-17T07:30:00Z','2026-12-17T08:30:00Z',
+  '2026-12-17T09:30:00Z','2026-12-17T10:30:00Z'];
+
+test('today() always finds the Eastern day for places east and west of Eastern time',async()=>{
+  for (const [name,[lat,lon,off]] of Object.entries(CITIES)) for (const at of INSTANTS) {
+    let clock=Date.parse(at);
+    const state=fakeState(), writer=fakeWriter(), urls=[];
+    const server=openMeteo(off,()=>clock);
+    const w=W.create({fetch:u=>{urls.push(u); return server(u);},state,writer,storage:writer.storage,now:()=>clock,online:()=>true});
+    w.setLocation({name,lat,lon});
+    const r=await w.today();
+    const day=new Date(clock-5*3600e3).toISOString().slice(0,10);
+    assert.equal(r.status,'ok',`${name} at ${at}: ${JSON.stringify(r)}`);
+    assert.equal(r.date,day,`${name} at ${at}`);
+    assert.match(urls[0],/past_days=1/);
+  }
+});
+
+test('today() picks the high and low for the Eastern day out of the window',async()=>{
+  const clock=Date.parse('2026-12-16T15:30:00Z');                         // 10:30 am Eastern; already the 17th in Tokyo
+  const state=fakeState(), writer=fakeWriter();
+  const w=W.create({fetch:openMeteo(9,()=>clock),state,writer,storage:writer.storage,now:()=>clock,online:()=>true});
+  w.setLocation({name:'Tokyo',lat:35.68,lon:139.69});
+  const r=await w.today();
+  assert.equal(r.date,'2026-12-16'); assert.equal(r.high,60,'index 0 of [16,17,18]');
+});

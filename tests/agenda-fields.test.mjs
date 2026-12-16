@@ -87,7 +87,9 @@ test('Rules between fields only block the fields a patch touches',()=>{
   assert.equal(both[id('m')].endTime,'10:00'); assert.equal(both[id('m')].time,'');
   assert.ok(model.edit(both,id('m'),{title:'Still editable'},120,130),'an unrelated edit still works');
   assert.ok(model.edit(both,id('m'),{done:T},120,130),'completion still works');
-  assert.equal(model.edit(both,id('m'),{time:''},120,130),null,'a patch touching the conflict must resolve it');
+  // A whole-form save that leaves time as it is does not trip the rule; changing time must resolve it.
+  assert.ok(model.edit(both,id('m'),{time:''},120,130),'an unchanged field is not a change');
+  assert.equal(model.edit(both,id('m'),{time:'11:00'},120,130),null,'a patch changing the conflict must resolve it');
   assert.ok(model.edit(both,id('m'),{time:'',endTime:''},120,130));
 });
 
@@ -160,7 +162,7 @@ test('focus() splits events, due, overdue and done for one day',()=>{
   const f=model.focus(s,T), names=l=>l.map(r=>r.title);
   eq(names(f.events),['conf','holiday','early','standup']);
   eq(f.events.map(r=>[r.allDay,r.continues]),[[true,true],[true,false],[false,false],[false,false]]);
-  eq(names(f.due),['pay','window','call']);
+  eq(names(f.due),['pay','call','window']);              // timed before untimed
   eq(names(f.overdue),['late','missed-window','later']);
   eq(names(f.done),['finished']);
   assert.equal(f.due.find(r=>r.title==='window').last,'2026-12-18');
@@ -213,4 +215,90 @@ test('groups() is unchanged by the new selectors',()=>{
   const g=model.groups(s,T);
   eq(g.today.map(r=>r.title),['a']); eq(g.later.map(r=>r.title),['b']);
   assert.equal('last' in g.today[0],false);
+});
+
+// ---- review fixes (PR #7)
+
+// One device stars a task while another turns it into an event; the merge keeps both.
+function starredEvent(n,at=200) {
+  const k=id(n);
+  const base=add({},n,{},100);
+  const a=model.edit(base,k,{star:true},100,at);
+  const b=model.edit(base,k,{kind:'event'},100,at+10);
+  const m=model.merge(a,b);
+  assert.equal(m[k].kind,'event'); assert.equal(m[k].star,true);
+  return m;
+}
+
+test('A merged event that is still starred never takes a focus slot',()=>{
+  // The event's star is the newest, so a starAt-only cap would push a real star out.
+  let s={};
+  for (const n of ['a','b','c']) { s=add(s,n,{},100); s=model.edit(s,id(n),{star:true},100,150); }
+  s=model.merge(s,starredEvent('ev',1000));
+  const g=model.groups(s,T);
+  eq(g.today.filter(r=>r.star).map(r=>r.title).sort(),['a','b','c'],'all three real stars kept');
+  const ev=g.today.find(r=>r.title==='ev');
+  assert.equal(ev.star,false);
+  // The event row from groups() is still usable as `expected`.
+  assert.ok(model.edit(s,ev.id,{title:'renamed'},ev,500));
+  assert.equal(model.focus(s,T).due.filter(r=>r.star).length,3);
+});
+
+test('edit() never stars an event, and saving an event clears a stray star',()=>{
+  let s=add({},'party',{kind:'event'});
+  assert.equal(model.edit(s,id('party'),{star:true},100,200),null,'starring an event is refused');
+  assert.equal(add({},'x',{kind:'event',star:true}),null,'a new starred event is refused');
+  s=add({},'job',{});
+  s=model.edit(s,id('job'),{star:true},100,200);
+  const next=model.edit(s,id('job'),{kind:'event'},200,300);
+  assert.equal(next[id('job')].star,false,'becoming an event clears the star');
+  const m=starredEvent('ev2'), k=id('ev2');
+  const healed=model.edit(m,k,{title:'ev2',kind:'event'},m[k].t,500);
+  assert.equal(healed[k].star,false,'saving the event form heals the merged star');
+});
+
+test('focus() applies the same three-star cap as groups()',()=>{
+  let s={};
+  for (const [n,at] of [['w',200],['x',210],['y',220],['z',230]]) { s=add(s,n,{}); s=model.edit(s,id(n),{star:true},100,at); }
+  const f=model.focus(s,T), g=model.groups(s,T);
+  eq(f.due.filter(r=>r.star).map(r=>r.title).sort(),g.today.filter(r=>r.star).map(r=>r.title).sort());
+  assert.equal(f.due.filter(r=>r.star).length,3);
+  const w=f.due.find(r=>r.title==='w');
+  assert.equal(w.focusOverflow,true);
+  assert.ok(model.edit(s,w.id,{done:T,star:false},w,500),'an overflow row works as expected');
+  // Overdue starred tasks share the cap too.
+  s=add(s,'old',{day:'2026-12-10'}); s=model.edit(s,id('old'),{star:true},100,240);
+  const f2=model.focus(s,T), g2=model.groups(s,T);
+  eq([...f2.due,...f2.overdue].filter(r=>r.star).map(r=>r.title).sort(),g2.today.filter(r=>r.star).map(r=>r.title).sort());
+});
+
+test('Cross-field rules apply only to fields a whole-form save actually changes',()=>{
+  // (a) An event an old client marked done can still be edited; saving it clears the stray done.
+  const k=id('ev');
+  const bad={[k]:{title:'ev',day:T,done:T,star:false,issue:'',t:10,kind:'event',kindAt:10,doneAt:10}};
+  const form={title:'ev renamed',kind:'event',day:T,end:'',time:'',endTime:'',star:false};
+  const next=model.edit(bad,k,form,10,100);
+  assert.ok(next,'the Focus form save is accepted');
+  assert.equal(next[k].done,''); assert.equal(next[k].title,'ev renamed');
+  // A form that really sets done on an event is still refused.
+  assert.equal(model.edit(model.merge({[k]:{...bad[k],done:'',doneAt:5}}),k,{done:T},10,100),null);
+  // (b) A merged row with end before day, or endTime not after time, still takes a desk rename.
+  const r=id('odd');
+  const odd={[r]:{title:'odd',day:T,done:'',star:false,issue:'',t:10,end:'2026-12-10',endAt:10,time:'10:00',timeAt:10,endTime:'09:00',endTimeAt:10}};
+  const renamed=model.edit(odd,r,{title:'renamed',day:T,period:''},10,100);
+  assert.ok(renamed,'desk rename accepted'); assert.equal(renamed[r].title,'renamed');
+  // Changing one of the fields involved still enforces the rule.
+  assert.equal(model.edit(odd,r,{endTime:'09:30'},10,100),null);
+  // Moving it treats the bad end as a one-day span (as span() does) and clears it.
+  const moved=model.edit(odd,r,{day:'2026-12-17'},10,100);
+  assert.ok(moved,'move accepted'); assert.equal(moved[r].end,'');
+  // A new row is checked in full.
+  assert.equal(add({},'new',{end:'2026-12-10'}),null);
+  assert.equal(add({},'new2',{time:'10:00',endTime:'09:00'}),null);
+});
+
+test('Timed tasks come first in time order, then untimed, without locale collation',()=>{
+  let s={};
+  s=add(s,'none',{}); s=add(s,'late',{time:'21:00'}); s=add(s,'early',{time:'08:05'}); s=add(s,'noon',{time:'12:00'});
+  eq(model.focus(s,T).due.map(r=>r.title),['early','noon','late','none']);
 });

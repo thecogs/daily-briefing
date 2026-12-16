@@ -187,6 +187,7 @@ test('The desk shows ongoing events on each date, without checkboxes or past car
   const find=cls=>home.nodes.filter(n=>n.className===cls);
   assert.equal(find('dp-check').length,1);
   assert.equal(find('dp-event-mark').length,1);
+  assert.equal(find('dp-event-mark')[0]['aria-hidden'],'true','the event glyph is decorative');
   assert.match(find('dp-list')[0].text,/9:30 AM/);
   assert.doesNotMatch(find('dp-list')[0].text,/Ended/);
   find('dp-week-day')[1].onclick();
@@ -194,4 +195,60 @@ test('The desk shows ongoing events on each date, without checkboxes or past car
   assert.equal(find('dp-check').length,0);
   find('dp-week-day')[2].onclick();
   assert.equal(find('dp-event-mark').length,0);
+});
+
+test('An event an old client marked done opens and saves in Focus, clearing the stray completion',()=>{
+  const a=app([{title:'Recital',kind:'event',time:'18:00'}]);
+  const [id]=Object.keys(a.data.agenda), row=a.data.agenda[id];
+  a.data.agenda={[id]:{...row,done:day,doneAt:row.t+1,t:row.t+1}};      // as an earlier release could leave it
+  a.notify?.('agenda');
+  a.focus.show(true);
+  const ev=a.all('fc-event').find(n=>n.text.includes('Recital'));
+  ev.onclick();
+  const form=a.first('fc-editor');
+  form.nodes.find(n=>n.tag==='input').value='Recital (moved)';
+  form.onsubmit(submit);
+  assert.equal(a.first('fc-sheet').open,false,a.first('fc-error')?.text);
+  assert.equal(a.records()[0].title,'Recital (moved)');
+  assert.equal(a.records()[0].done,'');
+});
+
+test('Four merged stars: Focus and the desk agree on three, and a merged starred event takes no slot',()=>{
+  const a=app(['A','B','C','D','Party'].map(title=>({title})));
+  const ids=Object.keys(a.data.agenda);
+  // Simulate merges: every task starred on some device, and "Party" became an event elsewhere.
+  a.data.agenda=Object.fromEntries(ids.map((id,i)=>{
+    const r=a.data.agenda[id], t=r.t+10+i;
+    return [id,{...r,star:true,starAt:t,t,...(r.title==='Party'?{kind:'event',kindAt:t}:{})}];
+  }));
+  a.focus.show(true);
+  const starred=a.all('fc-task').filter(n=>n.nodes.some(x=>x['aria-pressed']==='true'));
+  const groups=a.state.agenda.groups(a.data.agenda,day).today.filter(r=>r.star);
+  assert.equal(starred.length,3);
+  assert.equal(groups.length,3);
+  assert.ok(!groups.some(r=>r.title==='Party'));
+  assert.deepEqual(starred.map(n=>n.text.split(' ')[0]).sort(),Array.from(groups,r=>r.title).sort());
+});
+
+test('An invalid place is reported as such, not as a read-only tab',async()=>{
+  const weather={location:()=>null,search:async()=>({ok:true,results:[{label:'Nowhere'}]}),
+    setLocation:()=>({ok:false,reason:'invalid'}),clearLocation:()=>({ok:true}),today:async()=>({status:'unset'})};
+  const a=app([],weather);
+  await new Promise(setImmediate);
+  a.first('fc-place').onclick();
+  const form=a.first('fc-search');
+  form.querySelector('input').value='Nowhere';
+  await form.onsubmit(submit);
+  a.first('fc-results').querySelector('button').onclick();
+  const msg=a.first('fc-error').text;
+  assert.doesNotMatch(msg,/Use here/);
+  assert.match(msg,/place/i);
+});
+
+test('A blocked write inside the Focus sheet flashes its own read-only notice',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const start=html.indexOf('function readOnlyNotes'), flash=html.slice(start,html.indexOf('["click", "keydown", "submit"]',start));
+  assert.match(flash,/function flashReadOnly/);
+  assert.match(flash,/querySelector\("\.fc-lease"\)/);
+  assert.match(html,/\.fc-lease\.is-flash/);
 });

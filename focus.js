@@ -289,6 +289,7 @@
       function select(place) {
         if (!active()) return;
         const result = place ? weather.setLocation(place) : weather.clearLocation();
+        if (!result.ok && result.reason==="invalid") return warn("That place can’t be saved. Choose another result.");
         if (!stored("weather",result.ok)) return;
         sheet.close();
         forecast();
