@@ -142,7 +142,9 @@ test('ahead: open tasks and events from today to the end of next week, all-day f
   const r=WR.build(s,T);
   const by=Object.fromEntries(r.ahead.days.map(d=>[d.date,d]));
   assert.deepEqual(ids(by['2026-12-17'].events),['AllDay','Early','Late']);
-  assert.deepEqual(ids(by['2026-12-17'].tasks),['Starred17','Task17']);
+  // A future task never holds a star, so a stored one does not lift it above its day's other tasks.
+  assert.deepEqual(ids(by['2026-12-17'].tasks),['Task17','Starred17']);
+  assert.equal(by['2026-12-17'].tasks[1].star,false);
   assert.deepEqual(ids(by[T].tasks),['Spanning']);
   assert.equal(by[T].tasks[0].startsBefore,true);
   assert.deepEqual(ids(by['2026-12-27'].tasks),['Edge']);
@@ -165,7 +167,8 @@ test('open loops: one entry per task under its most important reason, others lis
     {title:'Old',day:'2026-12-01',tags:['calls']},                       // overdue 15 days
     {title:'Recent',day:'2026-12-08',end:'2026-12-14',star:true},          // overdue 2 days, missed and starred too
     {title:'Missed',day:'2026-12-12',end:'2026-12-20',tags:['study']},     // due last week, still running
-    {title:'Star',day:'2026-12-22',star:true,tags:['calls']},              // starred, ahead
+    {title:'Star',day:'2026-12-16',star:true,tags:['calls']},              // starred, due today
+    {title:'FutureStar',day:'2026-12-22',star:true,tags:['calls']},        // a future task holds no star
     {title:'Bare',day:'2026-12-18'},                                        // untagged (tags exist somewhere)
     {title:'Far',day:'2027-03-01'},                                         // beyond the ahead window: not untagged
     {title:'DoneOld',day:'2026-12-01',done:'2026-12-02'},
@@ -183,6 +186,67 @@ test('open loops: one entry per task under its most important reason, others lis
   assert.equal(r.openLoops[1].daysOverdue,2);
   assert.equal(r.openLoops[2].daysOverdue,0);
   assert.deepEqual(plain(r.loopCounts),{overdue:2,missed:1,starred:1,untagged:1});
+});
+
+test('stars: only open tasks on or before today, after the three-star cap; rows still match edit()',()=>{
+  const model=sandbox.window.AppState.agenda;
+  const s=src(
+    {id:'d-20261216-s1',title:'S1',day:'2026-12-16',star:true,starAt:11,t:11,tags:['calls']},
+    {id:'d-20261216-s2',title:'S2',day:'2026-12-15',star:true,starAt:12,t:12,tags:['calls']},
+    {id:'d-20261216-s3',title:'S3',day:'2026-12-16',star:true,starAt:13,t:13,tags:['calls']},
+    {id:'d-20261216-s4',title:'S4',day:'2026-12-16',star:true,starAt:14,t:14,tags:['calls']},
+    {id:'d-20261216-s5',title:'S5',day:'2026-12-16',star:true,starAt:15,t:15,tags:['calls']},
+    {id:'d-20261216-fut',title:'Future',day:'2026-12-22',star:true,tags:['calls']},
+    {id:'d-20261216-ev',title:'Gala',day:'2026-12-18',kind:'event',star:true},
+    {id:'d-20261216-dn',title:'DoneStar',day:'2026-12-09',done:'2026-12-10',star:true},
+  );
+  const r=WR.build(s,T);
+  // Three most recently starred keep it, the other two overflow, as in Focus and filter({star:true}).
+  assert.deepEqual(plain(r.openLoops.filter(l=>l.reasons.includes('starred')).map(l=>l.title)).sort(),['S3','S4','S5']);
+  const filtered=model.filter(s,{star:true},{today:T,time:'12:00'}).map(x=>x.title).sort();
+  assert.deepEqual(plain(filtered),['S3','S4','S5']);
+  const s1=r.openLoops.find(l=>l.title==='S1');
+  assert.equal(s1,undefined,'S1 lost its star and has no other reason');
+  assert.equal(r.loopCounts.starred,3);
+  const s2=r.openLoops.find(l=>l.title==='S2');
+  assert.equal(s2.star,false); assert.deepEqual(plain(s2.reasons),['overdue']);
+  const aheadRows=r.ahead.days.flatMap(d=>[...d.tasks,...d.events]);
+  const fut=aheadRows.find(x=>x.title==='Future'), ev=aheadRows.find(x=>x.title==='Gala');
+  assert.equal(fut.star,false); assert.equal(fut.focusOverflow,true);
+  assert.equal(ev.star,false); assert.equal(ev.focusOverflow,true);
+  const done=r.completed.days.flatMap(d=>d.tasks).find(x=>x.title==='DoneStar');
+  assert.equal(done.star,false);
+  // Every overflow row is still accepted as `expected` and carries the stored star.
+  const today=r.ahead.days[0].tasks;
+  const over=today.find(x=>x.title==='S1');
+  assert.equal(over.focusOverflow,true);
+  for (const [row,patch] of [[over,{star:false}],[fut,{day:'2026-12-23'}],[ev,{title:'Gala night'}],[done,{done:''}]]) {
+    const next=model.edit(s,row.id,patch,row,99);
+    assert.ok(next,row.title);
+  }
+  const unstarred=model.edit(s,over.id,{star:false},over,99);
+  assert.equal(unstarred[over.id].star,false);
+});
+
+test('edge rows: an end before the day, a future task completed early, the lowest accepted date',()=>{
+  const s=src(
+    {title:'BadEnd',day:'2026-12-10',end:'2026-12-08'},                 // a merge left end before day: one day
+    {title:'Early',day:'2026-12-20',done:'2026-12-09'},                  // planned ahead, finished in the reviewed week
+  );
+  const r=WR.build(s,T);
+  const bad=r.openLoops.find(l=>l.title==='BadEnd');
+  assert.equal(bad.last,'2026-12-10'); assert.equal(bad.daysOverdue,6);
+  assert.deepEqual(plain(bad.reasons),['overdue','missed']);
+  assert.deepEqual(ids(r.completed.days.find(d=>d.date==='2026-12-09').tasks),['Early']);
+  assert.equal(r.stats.completed,1);
+  assert.equal(r.stats.due,1,'Early is not due in the reviewed week');
+  const ahead=r.ahead.days.flatMap(d=>d.tasks).map(x=>x.title);
+  assert.ok(!ahead.includes('Early'));
+  // The earliest day whose weeks all stay four-digit years is Sunday 0000-01-09 (a wrap-up day).
+  const low=WR.build({},'0000-01-09');
+  assert.ok(low); assert.equal(low.wrapUp,true);
+  assert.deepEqual(plain(low.last),{from:'0000-01-03',to:'0000-01-09'});
+  assert.equal(WR.build({},'0000-01-08'),null);
 });
 
 test('no tags anywhere: untagged is not a reason',()=>{

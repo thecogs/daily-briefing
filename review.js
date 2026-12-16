@@ -24,7 +24,10 @@
       ? String(+to.slice(-2))+(year ? ", "+to.slice(0,4) : "") : label(to,cross || year));
   }
   const count = (n,word) => n+" "+word+(n===1 ? "" : "s");
-  const names = {overdue:"Overdue",missed:"Missed last week",starred:"Starred",untagged:"Untagged"};
+  const names = {overdue:"Overdue",starred:"Starred",untagged:"Untagged"};
+  // Anchors outside these dates are refused; paging stops at them.
+  const FIRST = "1900-01-01", LAST = "2200-12-31";
+  const inBounds = day=>day>=FIRST && day<=LAST;
   const dismissed = new Set();
   function entry(host,day) {
     const link = el("a","","Weekly review");
@@ -67,7 +70,7 @@
       }
       box.append(week);
     }
-    const tags = Object.entries(s.byTag);
+    const tags = Object.entries(s.byTag).filter(([,values])=>values.completed>0);
     if (tags.length) {
       const list = el("div","rv-contexts");
       list.append(el("b","","Completed by context"));
@@ -75,6 +78,11 @@
       box.append(list);
     }
     return box;
+  }
+  function rows() {
+    const list = el("ul","rv-list");
+    list.setAttribute("role","list");
+    return list;
   }
   function timeline(section,finished,today,heading) {
     const card = el("section","rv-card "+(finished ? "rv-past" : "rv-ahead"));
@@ -89,9 +97,11 @@
       if (day.date===today) title.append(el("span","rv-today","Today"));
       group.append(title);
       if (!day.count) group.append(el("p","rv-empty","Nothing scheduled today."));
+      const list = rows();
+      if (day.count) group.append(list);
       for (const row of day.events.concat(day.tasks)) {
         const event = row.kind==="event";
-        const item = el("div",event ? "rv-item rv-event" : "rv-item rv-task");
+        const item = el("li",event ? "rv-item rv-event" : "rv-item rv-task");
         const mark = el("span","rv-mark",event ? "" : finished ? "✓" : row.star ? "★" : "");
         mark.setAttribute("aria-hidden","true");
         const body = el("div");
@@ -100,7 +110,7 @@
           body.append(el("small","",window.Focus?.timing(row,day.date) || row.time || "All day"));
         } else if (!finished && row.period) body.append(el("small","",row.period[0].toUpperCase()+row.period.slice(1)));
         item.append(mark,body);
-        group.append(item);
+        list.append(item);
       }
       card.append(group);
     }
@@ -112,8 +122,13 @@
     const active = ()=>state.account()===account;
     const content = el("div","rv-content"), status = el("div","rv-status");
     status.setAttribute("role","status");
-    view.replaceChildren(content,status);
-    let visible = false, anchor, today, timer, clearNotice, moving, picked;
+    // One live region that stays mounted, so paging to another week is announced.
+    const announce = el("p","rv-sr rv-announce");
+    announce.setAttribute("aria-live","polite");
+    view.replaceChildren(content,status,announce);
+    let visible = false, anchor, today, timer, clearNotice, moving, picked, refreshMove, shown = "";
+    // A star belongs only to open tasks on or before the real Eastern today, after the shared three-star cap.
+    const starred = (src,id)=>model.groups(src,model.eastern()).today.some(r=>r.id===id && r.star);
     function notice(message,undo) {
       clearTimeout(clearNotice);
       status.replaceChildren(el("span","",message));
@@ -130,7 +145,7 @@
       target?.focus({preventScroll:true});
     }
     function save(row,patch,message,undo) {
-      // A completion is the only edit here that can be undone. Keep a refused Undo retryable.
+      // A completion is the only edit here that can be undone. Keep an Undo this tab couldn't save retryable.
       function warn(text) {
         if (row.done && status.querySelector(".rv-undo")) status.querySelector("span").textContent = text;
         else notice(text);
@@ -139,13 +154,18 @@
       const src = state.get("agenda");
       const now = model.eastern();
       // Undo should still reopen the task if other devices filled all three places.
-      if (patch.star && !row.star && model.groups(src,row.day>now ? row.day : now).today.filter(r=>r.star).length>=3) {
+      if (patch.star && !starred(src,row.id) && model.groups(src,now).today.filter(r=>r.star).length>=3) {
         if (!row.done) return warn("Three tasks are starred. Unstar one to make room.");
         patch = {...patch,star:false};
         message = "Task reopened without a star. Three tasks are already starred.";
       }
       const next = model.edit(src,row.id,patch,row,Date.now());
-      if (!next) return warn("This item changed or the date is invalid. Check it and try again.");
+      if (!next) {
+        // Changed elsewhere: retrying this snapshot can never succeed, so drop Undo and show the current row.
+        notice("This item changed or the date is invalid. Check it and try again.");
+        if (moving?.id===row.id) { refreshMove = row.id; paint(); }
+        return;
+      }
       if (state.set("agenda",next)===undefined) return warn("Choose Use here to save in this tab.");
       if (!state.isSaved()) {
         state.revert("agenda");
@@ -183,11 +203,12 @@
       pane.append(input,button("Move","",()=>move(input.value),null,true));
       return pane;
     }
-    function loop(row,group) {
-      const item = el("div","rv-loop"), body = el("div","rv-body");
+    function loop(row,group,on) {
+      const item = el("li","rv-loop"), body = el("div","rv-body");
       item.id = "rv-"+row.id;
+      if (refreshMove===row.id && moving?.id===row.id) moving = row;
       const finish = button("","rv-finish",()=>{
-        save(row,{done:model.eastern(),star:false},"Task completed.",{done:"",star:row.star});
+        save(row,{done:model.eastern(),star:false},"Task completed.",{done:"",star:on});
       },"Finish "+row.title,true);
       const edit = contexts=>{
         if (!window.Focus?.edit) return notice("Reload to open the item editor.");
@@ -218,16 +239,19 @@
       move.setAttribute("aria-expanded",String(moving?.id===row.id));
       actions.append(context,move);
       item.append(finish,body,actions);
-      const star = button(row.star ? "★" : "☆","rv-star",()=>{
-        save(row,{star:!row.star},row.star ? "Star removed." : "Task starred.");
-      },(row.star ? "Unstar " : "Star ")+row.title,true);
-      star.setAttribute("aria-pressed",String(row.star));
-      star.id = "rv-star-"+row.id;
-      item.append(star);
+      // A task planned after today has no star to give: Focus would not show one.
+      if (row.day<=today) {
+        const star = button(on ? "★" : "☆","rv-star",()=>{
+          save(row,{star:!on},on ? "Star removed." : "Task starred.");
+        },(on ? "Unstar " : "Star ")+row.title,true);
+        star.setAttribute("aria-pressed",String(on));
+        star.id = "rv-star-"+row.id;
+        item.append(star);
+      }
       if (moving?.id===row.id) item.append(reschedule(moving));
       group.append(item);
     }
-    function loops(report) {
+    function loops(report,pinned) {
       const box = el("section","rv-card rv-loops"), title = el("h2","","Open loops");
       title.tabIndex = -1;
       title.id = "rv-loops";
@@ -235,30 +259,34 @@
       box.append(title);
       if (report.today!==today) box.append(el("p","rv-caption","Dates relative to "+label(report.today,true)+". Changes apply to your current agenda."));
       if (!report.openLoops.length) box.append(el("p","rv-empty","No open loops. You’re all caught up."));
-      let reason, group;
+      const missed = pinned ? "Missed that week" : report.wrapUp ? "Unfinished this week" : "Missed last week";
+      const src = state.get("agenda"), on = new Set(model.groups(src,today).today.filter(r=>r.star).map(r=>r.id));
+      let reason, list;
       for (const row of report.openLoops) {
         if (row.reason!==reason) {
           reason = row.reason;
-          group = el("div","rv-group");
-          group.append(el("h3","",names[reason]+" · "+report.loopCounts[reason]));
+          const group = el("div","rv-group");
+          group.append(el("h3","",(reason==="missed" ? missed : names[reason])+" · "+report.loopCounts[reason]));
+          list = rows();
+          group.append(list);
           box.append(group);
         }
-        loop(row,group);
+        loop(row,list,on.has(row.id));
       }
       return box;
     }
     function header(report) {
       const head = el("header","rv-head"), intro = el("div");
-      const dates = el("p","rv-range",range(report.last,true));
-      dates.setAttribute("aria-live","polite");
-      intro.append(dates,el("h1","","Weekly review"));
+      intro.append(el("p","rv-range",range(report.last,true)),el("h1","","Weekly review"));
       const nav = el("nav","rv-week");
       nav.setAttribute("aria-label","Review weeks");
       for (const [text,amount,name] of [["‹",-7,"Previous week"],["This week",0,"This week"],["›",7,"Next week"]]) {
-        const link = el("a","",text);
+        const link = el("a","",text), day = model.shift(report.today,amount);
         link.setAttribute("aria-label",name);
-        link.href = amount ? "#review/"+model.shift(report.today,amount) : "#review";
         link.id = "rv-page-"+amount;
+        if (!amount) link.href = "#review";
+        else if (inBounds(day)) link.href = "#review/"+day;
+        else link.setAttribute("aria-disabled","true");
         nav.append(link);
       }
       const jump = button(count(report.openLoops.length,"open loop")+" ↓","rv-jump",()=>{
@@ -280,14 +308,18 @@
         if (counts) days[stamp] = counts;
       }
       const report = window.WeekReview.build(state.get("agenda"),at,{days});
-      if (!report && anchor) { anchor = ""; return paint(); }
+      if (!report && anchor) { anchor = ""; home(); return paint(); }
       if (!report) return content.replaceChildren(el("p","","Weekly review is unavailable."));
-      const pair = el("div","rv-pair");
-      const past = anchor && anchor!==today ? "Week in review" : report.wrapUp ? "This week" : "Last week";
+      const pair = el("div","rv-pair"), pinned = !!anchor && anchor!==today;
+      const past = pinned ? "Week in review" : report.wrapUp ? "This week" : "Last week";
       pair.append(timeline(report.completed,true,today,past),timeline(report.ahead,false,today,"The week ahead"));
       const focused = document.activeElement?.id;
       const y = window.scrollY;
-      content.replaceChildren(header(report),summary(report),pair,loops(report));
+      content.replaceChildren(header(report),summary(report),pair,loops(report,pinned));
+      refreshMove = null;
+      const dates = range(report.last,true);
+      if (shown && shown!==dates) announce.textContent = "Reviewing "+dates+".";
+      shown = dates;
       if (focused?.startsWith("rv-")) document.getElementById(focused)?.focus({preventScroll:true});
       if (y && window.scrollY!==y) window.scrollTo(0,y);
     }
@@ -299,9 +331,15 @@
     }
     document.addEventListener("visibilitychange",tick);
     state.subscribe(key=>{ if (key==="agenda" || key==="habits") paint(); });
+    // A refused anchor shows this week's review; make the address say so too.
+    function home() {
+      if (location.hash!=="#review" && location.hash.startsWith("#review")) location.replace("#review");
+    }
     return {refresh:paint, show(show,day) {
       visible = show;
-      anchor = day;
+      anchor = day && inBounds(day) ? day : "";
+      if (!show) shown = "";
+      else if (!anchor) home();
       moving = null;
       status.replaceChildren();
       paint();

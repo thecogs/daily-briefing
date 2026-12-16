@@ -37,7 +37,9 @@
  *     its most important reason; reasons lists every reason that applies, in REASONS order:
  *       overdue   its last day is before today (daysOverdue = whole days since its last day; else 0)
  *       missed    its span overlaps the reviewed week and it is not done
- *       starred   it holds a star (stars on tasks planned up to today follow agenda.focus()'s three-star cap)
+ *       starred   it holds a star: only open tasks planned on or before today do, after agenda.focus()'s
+ *                 three-star cap. Any other star (a future or completed task, an event) reads as false, with
+ *                 focusOverflow set so edit() still accepts the row as `expected`. This holds for every Row.
  *       untagged  it has no tags, some live item has tags, and its first day is no later than ahead.to
  *     There is no "undated" concept in the agenda (every item has a day), so there is no such reason.
  *     Sorted by reason, then last day (oldest first), first day, title, id.
@@ -148,14 +150,20 @@
     if (!bounds.every(model.dateOK)) return null;
 
     var weekOf = function (d) { return d < cur.from ? "last" : d > cur.to ? "next" : "current"; };
-    // Stars on tasks planned up to today follow the three-star cap that Focus shows.
+    // Only open tasks planned on or before today hold a star, after the three-star cap that Focus shows. A star a
+    // merge left anywhere else (a future or completed task, an event) reads as none, with focusOverflow so the
+    // row still matches the stored one when it is handed back to edit() as `expected`.
     var capped = {}, f = model.focus(src, today);
     f.due.concat(f.overdue).forEach(function (r) { capped[r.id] = r; });
+    function stars(r) {
+      if (capped[r.id]) return Object.assign({}, capped[r.id], { last: r.last });
+      return r.star ? Object.assign({}, r, { star: false, focusOverflow: true }) : r;
+    }
     var rows = model.between(src, last.from < ahead.from ? last.from : ahead.from, ahead.to);
     var all = live(model, src);
     var tagged = all.some(function (r) { return r.tags && r.tags.length; });
-    all = all.map(function (r) { return capped[r.id] || r; });
-    rows = rows.map(function (r) { return capped[r.id] || r; });
+    all = all.map(stars);
+    rows = rows.map(stars);
 
     // ---- completed
     var cDays = days(model, last.from, last.to, today, weekOf), cTasks = 0, cEvents = 0;

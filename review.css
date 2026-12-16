@@ -30,6 +30,8 @@
 .rv-week {display:flex;align-items:center;border-radius:2rem}
 .rv-week a {display:grid;place-content:center;font-size:.91rem;border-radius:2rem;padding-inline:.3rem}
 #view-review .rv-week a:not(:nth-child(2)) {font:400 1.55rem/1 var(--font-ui)}
+#view-review .rv-week a[aria-disabled] {color:var(--ink-faint);cursor:default}
+.rv-list {list-style:none;margin:0;padding:0}
 #view-review .rv-jump {background:var(--accent-wash);font-size:.91rem;padding:.4rem 1rem;border-radius:2rem}
 .rv-summary,.rv-card {padding:var(--rv-pad);min-width:0}
 .rv-summary {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:1.1rem var(--rv-pad)}
@@ -78,7 +80,7 @@
 .rv-status {display:flex;align-items:center;gap:.6rem;position:fixed;bottom:var(--chrome-bottom);left:50%;transform:translateX(-50%);padding:.45rem .5rem .45rem 1.2rem;max-width:calc(100vw - 2rem);width:max-content;box-sizing:border-box;box-shadow:var(--shadow-lg);z-index:12;font-size:.94rem}
 #view-review .rv-status button:last-child {font-size:1.3rem}
 @media (hover:hover) {
-  .fc-review a:hover,#view-review :is(.rv-edit,.rv-actions button,.rv-week a):hover {text-decoration:underline}
+  .fc-review a:hover,#view-review :is(.rv-edit,.rv-actions button,.rv-week a[href]):hover {text-decoration:underline}
   .rv-finish:hover::before {background:var(--accent-wash);border-color:var(--accent)}
 }
 @media (max-width:52rem) {

@@ -2218,7 +2218,7 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
 @media (min-width:64rem) {
   [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #reviewShortcut {display:flex}
   [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #reviewShortcut[aria-current] {color:var(--accent);font-weight:690}
-  #reviewShortcut[aria-current] .nav-line {visibility:visible}
+  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #reviewShortcut[aria-current] .nav-line {visibility:visible}
   [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #tabFocus:has(+ #reviewShortcut[aria-current]) {color:var(--ink);font-weight:540}
-  #tabFocus:has(+ #reviewShortcut[aria-current]) .nav-line {visibility:hidden}
+  [data-design="almanac"]:not([data-navigation="top"]) #pageRoot #tabFocus:has(+ #reviewShortcut[aria-current]) .nav-line {visibility:hidden}
 }

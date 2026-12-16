@@ -30,7 +30,7 @@ const today='2026-12-16';
 const late={title:'Book a table',day:'2026-12-09',tags:['calls']};
 function app(rows=[late]) {
   const window=new Element('window'), view=new Element('main'), focus=new Element('main'), body=new Element('body');
-  const location={hash:'#review'}, listeners=[], timers=new Map();
+  const location={hash:'#review',replace(h){this.hash=h;this.replaced=(this.replaced||0)+1;}}, listeners=[], timers=new Map();
   const document={body,createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t),
     getElementById:id=>view.nodes.find(n=>n.id===id),addEventListener(){}};
   let now=Date.parse(today+'T20:00:00Z'), seq=0, edits=0;
@@ -57,7 +57,7 @@ function app(rows=[late]) {
     return route;
   }
   visit('#review');
-  return {state,data,view,visit,focus,window,location,
+  return {state,data,view,visit,focus,window,location,timers,
     get edits(){return edits;},
     first:cls=>view.find(cls), row:()=>Object.values(data.agenda)[0],
     control:name=>view.nodes.find(n=>(n['aria-label']||n.textContent)===name),
@@ -73,7 +73,10 @@ test('Completed, ahead and open loops share one agenda and count habit days only
     {title:'Run',star:true},{title:'Gift'}]);
   assert.match(a.first('rv-past').text,/Tuesday, Dec 8.*Read <chapter>.*Friday, Dec 11.*Choir.*7:00 PM/);
   assert.match(a.first('rv-ahead').text,/Today.*Run.*Trip.*Through Dec 21/);
-  assert.match(a.first('rv-summary').text,/33%.*1 of 3 tasks due.*4 of 5 across 1 logged day.*#study · 1/);
+  // Only contexts with a completion: #calls has none this week.
+  assert.match(a.first('rv-summary').text,/33%.*1 of 3 tasks due.*4 of 5 across 1 logged day.* Completed by context #study · 1$/);
+  assert.equal(a.first('rv-loops').find('rv-list').role,'list');
+  assert.equal(a.first('rv-loop').tag,'li');
   assert.match(a.first('rv-loops').text,/Overdue · 1.*Book a table.*Missed last week · 1.*Course.*Starred · 1.*Run.*Untagged · 1.*Gift/);
   assert.equal(a.control('Finish Choir'),undefined);
   a.control('Filter by #calls').onclick();
@@ -91,9 +94,10 @@ test('Week links shift the anchor seven days and invalid routes return to this r
   a.visit('#review/2027-01-04');
   assert.equal(a.first('rv-range').text,'Dec 28, 2026 – Jan 3, 2027');
   assert.equal(a.control('This week').href,'#review');
-  for (const bad of ['2026-02-29','2026-12-16/extra','constructor','<script>','9999-12-31']) {
+  for (const bad of ['2026-02-29','2026-12-16/extra','constructor','<script>','9999-12-31','9999-12-15','2201-01-01','1899-12-31']) {
     a.visit('#review/'+bad);
     assert.equal(a.first('rv-range').text,'Dec 7 – 13, 2026');
+    assert.equal(a.location.hash,'#review',bad);
   }
   assert.equal(a.visit('#learn/review').view,'learn');
 });
@@ -186,6 +190,10 @@ test('Sunday prompt stays dismissed on Monday, returns the following Sunday and 
   assert.match(show('2026-12-27T12:00:00Z').text,/Review your week/);
   assert.match(show('2026-12-28T12:00:00Z').text,/Review your week/);
   assert.equal(show('2026-12-29T12:00:00Z').text,'Weekly review');
+  // Following the reminder's own link dismisses it for that Sunday too.
+  show('2027-01-03T12:00:00Z').nodes.find(n=>n.textContent==='Review your week').onclick();
+  assert.equal(show('2027-01-03T13:00:00Z').text,'Weekly review');
+  assert.equal(show('2027-01-04T12:00:00Z').text,'Weekly review');
 });
 
 test('An open review rolls forward on Eastern Sunday without moving a pinned date',()=>{
@@ -204,9 +212,108 @@ test('Undo stays available after a refused save and a future priority keeps its 
   assert.match(a.first('rv-status').text,/Use here.*Undo/);
   a.state.set=set;a.control('Undo').onclick();
   assert.equal(a.row().done,'');
-  a.control('Star Gifts').onclick();
-  const future=Object.values(a.data.agenda)[1];
-  assert.ok(future.star);assert.equal(future.day,'2026-12-22');
+  // A task planned after today has no star control (Focus would not show its star).
+  assert.equal(a.control('Star Gifts'),undefined);
+  assert.equal(a.view.nodes.find(n=>n.id==='rv-star-'+Object.keys(a.data.agenda)[1]),undefined);
+});
+
+test('A stored star on a future task is not shown, and paging ahead does not offer one',()=>{
+  const a=app([late,{title:'Gifts',day:'2026-12-22',star:true}]);
+  assert.equal(a.control('Unstar Gifts'),undefined);
+  assert.equal(a.control('Star Gifts'),undefined);
+  assert.doesNotMatch(a.first('rv-ahead').text,/Starred task Gifts/);
+  a.visit('#review/2026-12-27');
+  assert.equal(a.control('Unstar Gifts'),undefined);assert.equal(a.control('Star Gifts'),undefined);
+  // Finishing it and undoing never puts a star back on a future task.
+  a.control('Finish Gifts').onclick();a.control('Undo').onclick();
+  assert.equal(Object.values(a.data.agenda)[1].star,false);
+});
+
+test('Starring is refused when three others were starred meanwhile on another device',()=>{
+  const a=app([late,{title:'One'},{title:'Two'},{title:'Three'}]);
+  const star=a.control('Star Book a table');
+  for (const [id,row] of Object.entries(a.data.agenda)) if (row.title!=='Book a table')
+    a.data.agenda=a.state.agenda.edit(a.data.agenda,id,{star:true},row.t,600);
+  star.onclick();
+  assert.match(a.first('rv-status').text,/Three tasks are starred/);
+  assert.equal(a.row().star,false);assert.equal(a.edits,0);
+});
+
+test('Undo refused after a remote edit drops the Undo button and dismisses itself',()=>{
+  const a=app();
+  a.control('Finish Book a table').onclick();
+  const undo=a.control('Undo'), [id]=Object.keys(a.data.agenda);
+  a.data.agenda=a.state.agenda.edit(a.data.agenda,id,{title:'Booked'},a.row().t,900);
+  undo.onclick();
+  assert.match(a.first('rv-status').text,/changed/);
+  assert.equal(a.control('Undo'),undefined);
+  assert.equal(a.row().done,today);
+  a.advance(today+'T20:01:00Z');
+  for (const fn of [...a.timers.values()]) if (fn.name!=='tick') fn();
+  assert.equal(a.first('rv-status').childNodes.length,0);
+});
+
+test('After a conflict the open Reschedule pane uses the current row, so the next try saves',()=>{
+  const a=app();
+  a.control('Reschedule Book a table').onclick();
+  const [id]=Object.keys(a.data.agenda);
+  a.data.agenda=a.state.agenda.edit(a.data.agenda,id,{title:'Table booked'},a.row().t,500);
+  a.sync();
+  a.control('Tomorrow').onclick();
+  assert.match(a.first('rv-status').text,/changed/);
+  assert.ok(a.first('rv-move'),'pane stays open');
+  a.control('Tomorrow').onclick();
+  assert.equal(a.row().day,'2026-12-17');
+});
+
+test('Next week moves to the coming Monday from Saturday, Sunday and Monday',()=>{
+  for (const [iso,monday] of [['2026-12-19T17:00:00Z','2026-12-21'],['2026-12-20T17:00:00Z','2026-12-21'],['2026-12-21T17:00:00Z','2026-12-28']]) {
+    const a=app([{...late,day:'2026-12-01'}]);
+    a.advance(iso);a.visit('#review');
+    a.control('Reschedule Book a table').onclick();
+    a.first('rv-move').nodes.find(n=>n.textContent==='Next week').onclick();
+    assert.equal(a.row().day,monday,iso);
+  }
+});
+
+test('Reschedule from a pinned past week uses the real today',()=>{
+  const a=app([{...late,day:'2026-11-20',star:true}]);
+  a.visit('#review/2026-12-02');
+  assert.match(a.first('rv-loops').text,/Dates relative to Dec 2, 2026/);
+  a.control('Reschedule Book a table').onclick();
+  a.control('Today').onclick();
+  assert.equal(a.row().day,today);assert.equal(a.row().star,true);
+});
+
+test('The unfinished group is named for the week under review',()=>{
+  const a=app([{title:'Plan',day:'2026-12-15',end:'2026-12-27',tags:['calls']}]);
+  assert.doesNotMatch(a.first('rv-loops').text,/Missed/);
+  a.advance('2026-12-20T17:00:00Z');
+  assert.match(a.first('rv-past').text,/^This week/);
+  assert.match(a.first('rv-loops').text,/Unfinished this week · 1.*Plan/);
+  a.visit('#review/2026-12-23');
+  assert.match(a.first('rv-past').text,/^Week in review/);
+  assert.match(a.first('rv-loops').text,/Missed that week · 1.*Plan/);
+  a.advance('2026-12-21T17:00:00Z');a.visit('#review');
+  assert.match(a.first('rv-loops').text,/Missed last week · 1.*Plan/);
+});
+
+test('Paging is announced through one mounted live region and stops at the date bounds',()=>{
+  const a=app([]);
+  const live=a.view.find('rv-announce');
+  assert.equal(live['aria-live'],'polite');
+  assert.equal(a.first('rv-range')['aria-live'],undefined);
+  a.visit(a.control('Previous week').href);
+  assert.equal(a.view.find('rv-announce'),live);
+  assert.equal(live.textContent,'Reviewing Nov 30 – Dec 6, 2026.');
+  a.visit('#review/2200-12-31');
+  assert.equal(a.location.hash,'#review/2200-12-31');
+  assert.equal(a.control('Next week').href,undefined);
+  assert.equal(a.control('Next week')['aria-disabled'],'true');
+  assert.ok(a.control('Previous week').href);
+  a.visit('#review/1900-01-06');
+  assert.equal(a.control('Previous week').href,undefined);
+  assert.equal(a.control('Next week').href,'#review/1900-01-13');
 });
 
 test('Shell counts only recorded, planned habits and caches every review asset',()=>{
