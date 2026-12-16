@@ -199,6 +199,7 @@
 
 /* Workspace schedule: the day's events in a time column of tinted blocks, each with its own coloured rule.
    Tones come from the subject palette (data-tone), so light, dark and every scene keep checked contrast. */
+html[data-workspace] #view-focus h1 {font:720 clamp(2rem,4vw,2.5rem)/1.1 var(--font-ui)}
 html[data-workspace] .fc-grid {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
 html[data-workspace] .fc-timeline {display:grid;gap:.6rem;margin-top:1rem}
 html[data-workspace] .fc-slot {display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.8rem;align-items:start}
@@ -226,6 +227,9 @@ html[data-workspace] #view-focus .fc-event {
 }
 html[data-workspace] #view-focus .fc-event::before {content:none}
 html[data-workspace] #view-focus .fc-event small {color:var(--tone);font-size:.78rem;font-weight:640;margin-bottom:.22rem}
+/* A single start time or all-day label is already in the time column.
+   Keep ranges and durations, and always show the time in filtered lists. */
+html[data-workspace] .fc-slot .fc-event small:not(:has(.fc-length)) {display:none}
 html[data-workspace] .fc-length {color:var(--ink-soft);font-weight:540;white-space:nowrap}
 html[data-workspace] .fc-what {font-weight:600;line-height:1.3}
 html[data-workspace] #view-focus .fc-event svg {color:var(--ink-faint);opacity:.75}

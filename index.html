@@ -22,13 +22,18 @@
   // Apply a saved Light/Dark choice before first paint so there is no flash. "Auto" follows the system.
   (function () {
     var t = null;
-    var design = "almanac";
-    try { if (localStorage.getItem("daily-briefing-design") === "desk") design = "desk"; } catch (e) {}
-    document.documentElement.dataset.design = design;
+    var design = "workspace";
+    try {
+      var savedStyle = localStorage.getItem("daily-briefing-design");
+      if (savedStyle === "desk" || savedStyle === "almanac") design = savedStyle;
+    } catch (e) {}
+    // Workspace shares Almanac's responsive navigation and reader styles.
+    document.documentElement.dataset.design = design === "desk" ? "desk" : "almanac";
+    document.documentElement.toggleAttribute("data-workspace", design === "workspace");
     var nav;
     try { nav=localStorage.getItem("daily-briefing-navigation"); } catch (_) {}
     if (nav==="top" || nav==="side") document.documentElement.dataset.navigation=nav;
-    else if (!matchMedia("(min-width:80rem)").matches) document.documentElement.dataset.navigation="top";
+    else if (!matchMedia(design === "workspace" ? "(min-width:64rem)" : "(min-width:80rem)").matches) document.documentElement.dataset.navigation="top";
     try { if (localStorage.getItem("daily-briefing-scene") === "fuji") document.documentElement.dataset.scene = "fuji"; } catch (_) {}
     try { t = localStorage.getItem("morning-ledger-theme-v1"); } catch (e) {}
     var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -36,7 +41,7 @@
     document.documentElement.setAttribute("data-appearance", selected ? t : (systemDark ? "dark" : "light"));
     if (selected) document.documentElement.setAttribute("data-theme", t);
     var metas = document.querySelectorAll('meta[name="theme-color"]');
-    var colors = design === "desk" ? ["#f6efde","#0b1914"] : ["#f4f5f2","#10191f"];
+    var colors = design === "workspace" ? ["#ffffff","#171a21"] : design === "desk" ? ["#f6efde","#0b1914"] : ["#f4f5f2","#10191f"];
     for (var i = 0; i < metas.length; i++) metas[i].content = colors[(selected ? t === "dark" : metas[i].media.includes("dark")) ? 1 : 0];
   })();
 </script>
@@ -172,6 +177,20 @@
   :root[data-design="almanac"][data-scene="fuji"][data-appearance="dark"] {
     --sky:#2d223e; --accent:#ffb2c8; --action:#ffb2c8; --action-hover:#ffd7df; --accent-wash:#492b42;
     --hero-a:#743857; --hero-b:#49283d;
+  }
+  :root[data-design="almanac"][data-workspace][data-appearance="light"] {
+    --bg:#fff; --ink:#302e2c; --ink-soft:#625e59; --ink-faint:#716c66;
+    --inner:#faf9f7; --inner-2:#f3f1ee; --hairline:#ebe8e4; --hairline-strong:#d7d3ce;
+    --accent:#b63f2b; --accent-fill:#bc422d; --accent-hover:#93331f; --accent-wash:#fceee9;
+    --action:var(--accent-fill); --action-hover:var(--accent-hover); --action-ink:#fff;
+    --hero-a:#93331f; --hero-b:#6f271c; --hero-ink:#70281e; --track:#edeae6;
+  }
+  :root[data-design="almanac"][data-workspace][data-appearance="dark"] {
+    --bg:#171a21; --ink:#f6f7fa; --ink-soft:#bfc5d2; --ink-faint:#acb6c6;
+    --solid:#20242d; --lens:#302f36; --inner:#20242d; --inner-2:#2c323d; --hairline:#343a47; --hairline-strong:#505869;
+    --accent:#ffab90; --accent-fill:#9b402c; --accent-hover:#ae513c; --accent-wash:#432e2c;
+    --action:var(--accent); --action-hover:#ffc2b0; --action-ink:#321d16;
+    --hero-a:#763727; --hero-b:#482922; --track:#343a47;
   }
   /* ---------- subject colour ----------
      Put data-subj="navy" (oxblood, navy, plum, gold, forest, teal or brick) on any container and everything inside it that uses
@@ -517,6 +536,7 @@
         </div>
             <strong>Style</strong>
             <div class="modes" role="group" aria-label="Style">
+              <button type="button" data-design-choice="workspace">Workspace</button>
               <button type="button" data-design-choice="almanac">Almanac</button>
               <button type="button" data-design-choice="desk">Desk</button>
             </div>
@@ -551,12 +571,14 @@
         <span class="next-copy"><span id="navCaption">Checklist</span><strong id="navNext"></strong></span><svg class="ink-icon chev" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg>
       </button>
       <div class="daily-links">
-        <button type="button" id="openFocus" hidden aria-haspopup="dialog"><svg class="ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8.2"/><path d="M10 2h4m-2 0v3m6.4 2.8 1.7-1.7M12 14l3-4"/></svg>Focus</button>
+        <button type="button" id="openFocus" title="Focus timer" hidden aria-haspopup="dialog"><svg class="ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8.2"/><path d="M10 2h4m-2 0v3m6.4 2.8 1.7-1.7M12 14l3-4"/></svg>Timer</button>
         <button type="button" id="jumpFrench" hidden aria-controls="tile-french"><svg class="ink-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M18 15.5a3.5 3.5 0 0 0 3.5-3.5V7A3.5 3.5 0 0 0 18 3.5H6A3.5 3.5 0 0 0 2.5 7v5A3.5 3.5 0 0 0 6 15.5h1V21l6-5.5H18ZM7 8h10M7 11.5h6"/></svg>French</button>
         <button type="button" class="quick-crossword" id="jumpPuzzle" hidden aria-controls="tile-crossword">
           <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="none" stroke="currentColor" d="M1.5 1.5h15v15h-15zM6.5 1.5v15m5 0v-15m-10 5h15m0 5h-15"/><path fill="currentColor" d="M12 2h4v4h-4zM7 7h4v4H7zM2 12h4v4H2z"/></svg>Crossword
         </button>
+        <button type="button" id="moreToday" aria-expanded="false" aria-controls="todayLinks">More</button>
       </div>
+      <nav id="todayLinks" aria-label="Today shortcuts" hidden></nav>
     </div>
     <section class="dp-home" id="dayDesk" aria-label="Daily plan and Dispatch" hidden></section>
     <div class="fifteen" id="fifteen"></div>
@@ -1035,7 +1057,7 @@
 
   // ==================== Appearance: Auto / Light / Dark ====================
   var THEME_KEY = "morning-ledger-theme-v1";
-  var DESIGN_COLORS = { desk: {light:"#f6efde", dark:"#0b1914"}, almanac: {light:"#f4f5f2", dark:"#10191f"} };
+  var DESIGN_COLORS = { workspace: {light:"#ffffff",dark:"#171a21"}, desk: {light:"#f6efde", dark:"#0b1914"}, almanac: {light:"#f4f5f2", dark:"#10191f"} };
   var systemAppearance = window.matchMedia("(prefers-color-scheme: dark)");
   var reduceMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Crossfade the visible page once, never the colors and shadows of every descendant.
@@ -1060,18 +1082,21 @@
     }
     paintTheme(mode);
   }
+  var onStyleChange;
+  function workspace() { return document.documentElement.hasAttribute("data-workspace"); }
   function paintTheme(mode) {
     var root = document.documentElement;
     var forced = mode === "light" || mode === "dark";
     root.setAttribute("data-appearance", forced ? mode : (systemAppearance.matches ? "dark" : "light"));
     if (forced) root.setAttribute("data-theme", mode); else root.removeAttribute("data-theme");
-    document.getElementById("sceneTitle").textContent = root.dataset.design === "desk" ? "Focus landscape" : "Landscape";
+    document.getElementById("sceneTitle").textContent = workspace() || root.dataset.design === "desk" ? "Focus landscape" : "Landscape";
     document.querySelectorAll("[data-scene-choice]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.sceneChoice === (root.dataset.scene || "alps")));
     });
-    var THEME_COLORS = DESIGN_COLORS[root.dataset.design];
+    var style = workspace() ? "workspace" : root.dataset.design;
+    var THEME_COLORS = DESIGN_COLORS[style];
     document.querySelectorAll("[data-design-choice]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.designChoice === root.dataset.design));
+      b.setAttribute("aria-pressed", String(b.dataset.designChoice === style));
     });
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
       var media = m.getAttribute("media") || "";
@@ -1088,7 +1113,9 @@
     document.querySelectorAll("[data-design-choice]").forEach(function (b) {
       b.onclick = function () {
         var style = b.dataset.designChoice;
-        document.documentElement.dataset.design = style;
+        document.documentElement.dataset.design = style === "desk" ? "desk" : "almanac";
+        document.documentElement.toggleAttribute("data-workspace", style === "workspace");
+        if (onStyleChange) onStyleChange();
         try { localStorage.setItem("daily-briefing-design",style); } catch (_) {}
         applyTheme(document.documentElement.dataset.theme || "auto",false);
       };
@@ -1114,7 +1141,7 @@
       });
     });
   })();
-  // Keep the five sections within reach from the top bar or compact dock.
+  // Keep the main sections within reach from the top bar or compact dock.
   var appearanceMenu = document.getElementById("appearanceMenu");
   document.addEventListener("click",function(e) {
     if (!appearanceMenu.contains(e.target)) appearanceMenu.open=false;
@@ -1185,7 +1212,7 @@
     var hour = new Date().getHours();
     document.getElementById("pageRoot").classList.toggle("after-dusk",hour>=18 || hour<5);
     var salutation = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-    document.getElementById("greeting").textContent = salutation + (first ? ", " + first : "") + ".";
+    document.getElementById("greeting").textContent = workspace() ? "Today" : salutation + (first ? ", " + first : "") + ".";
   }
   function buzz(pattern) {
     try {
@@ -1558,7 +1585,7 @@
     if (!!todayState[id] !== nowDone) return;
     var plan = plannedToday();
     var before = motion && plan[id] && !!chipOf(id) !== nowDone &&
-      motion.measure(document.getElementById("view-today"),layoutRows);
+      motion.measure(document.getElementById(workspace() ? "pageRoot" : "view-today"),layoutRows);
     if (id === "crossword" && crossword) crossword.sync();
     paintChecklist(plan);
     var reg = registry[id];
@@ -1593,10 +1620,21 @@
   // The checklist is a second view, never a second registration of an activity tile.
   var checklistEl = document.getElementById("tile-checklist");
   checklistEl.innerHTML = '<div class="hb-tile-head"><h2 id="checklist-label">Checklist</h2>' +
+    '<span class="habit-bar" aria-hidden="true"><i></i><span></span></span>' +
     '<button type="button" id="routineNow" aria-pressed="false" title="Show this time of day and anytime habits">Now</button>' +
     '<button type="button" class="hb-open btn-ghost glass-chip" aria-haspopup="dialog">Edit list</button></div>' +
     '<div id="checklist-rows" role="group" aria-labelledby="checklist-label"></div>' +
     '<p class="routine-empty" hidden></p>';
+  // Move the live controls together. Their handlers, focus targets and single
+  // copy of the day's data stay the same across style switches.
+  function layoutChecklist() {
+    var anchor = document.getElementById(workspace() ? "fifteen" : "tile-progress");
+    anchor.before(checklistEl, completedTile);
+    document.getElementById("checklist-label").textContent = workspace() ? "Daily habits" : "Checklist";
+    callModule(window.DispatchDesk, "layout");
+  }
+  layoutChecklist();
+  var foldedPeriods = new Set();
   var checklistRows = checklistEl.querySelector("#checklist-rows");
   var nowFilter = document.getElementById("routineNow");
   nowFilter.onclick = function () {
@@ -1629,13 +1667,16 @@
       var dest = detailTiles[h.id];
       sections[slot] += '<div class="routine-row" data-id="' + escAttr(h.id) + '">' +
         '<div class="chk-row" role="checkbox" tabindex="0" aria-checked="' + !!todayState[h.id] + '">' +
-        checkboxHTML(h.id) + '<span class="chk-text">' + esc(m.label) + '</span></div>' +
+        checkboxHTML(h.id) + '<span class="chk-text">' + esc(m.label) + '</span>' +
+        (workspace() ? '<span class="habit-symbol" aria-hidden="true">' + activityGlyph(h.id,m.emoji) + '</span>' : '') + '</div>' +
         (dest ? '<button type="button" class="routine-open' + (h.id === "french" ? ' routine-play' : '') + '" aria-controls="tile-' + dest + '" aria-label="Open ' + escAttr(m.label) + '" title="Open ' + escAttr(m.label) + '"><span aria-hidden="true">' + (h.id === "french" ? "Play" : "") + '<svg class="ink-icon chev" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m9 5 7 7-7 7"/></svg>' + '</span></button>' : '') + '</div>';
     });
     checklistRows.innerHTML = sections.map(function (rows, i) {
       if (!rows) return "";
-      return '<section class="routine-part" data-period="' + i + '"><h3><span class="routine-sun" aria-hidden="true">' + ROUTINE[i].mark + '</span>' +
-        ROUTINE[i].name + '<span class="part-count"></span></h3>' + rows + '</section>';
+      var label = '<span class="routine-sun" aria-hidden="true">' + ROUTINE[i].mark + '</span>' +
+        ROUTINE[i].name + '<span class="part-count"></span>';
+      if (workspace()) label = '<button type="button" class="period-toggle" aria-expanded="' + !foldedPeriods.has(i) + '">' + label + '</button>';
+      return '<section class="routine-part" data-period="' + i + '"><h3>' + label + '</h3>' + rows + '</section>';
     }).join("");
     checklistRows.querySelectorAll(".routine-row").forEach(function (row) {
       shortRows[row.getAttribute("data-id")] = row;
@@ -1705,6 +1746,8 @@
   function visitActivity(target) {
     if (!target || target.hidden) return;
     if (target.closest(".routine-part[hidden]") && nowFilter.getAttribute("aria-pressed") === "true") nowFilter.click();
+    var folded = target.closest(".routine-part")?.querySelector('.period-toggle[aria-expanded="false"]');
+    if (folded) folded.click();
     target.tabIndex = -1;
     target.focus({ preventScroll:true });
     target.scrollIntoView({ block:"start", behavior:reduceMotionMQ.matches ? "auto" : "smooth" });
@@ -1721,6 +1764,13 @@
     visitActivity(french);
   });
   function onChecklist(e) {
+    var toggle = e.target.closest(".period-toggle");
+    if (toggle && e.type === "click") {
+      var slot = +toggle.closest(".routine-part").dataset.period;
+      if (foldedPeriods.has(slot)) foldedPeriods.delete(slot); else foldedPeriods.add(slot);
+      toggle.setAttribute("aria-expanded", String(!foldedPeriods.has(slot)));
+      return;
+    }
     var row = e.target.closest(".routine-row");
     if (!row || row.hidden) return;
     var id = row.getAttribute("data-id");
@@ -1737,7 +1787,9 @@
       e.preventDefault();
       if (e.repeat) return;
     }
-    var rows = Array.from(checklistRows.querySelectorAll(".routine-part:not([hidden]) .routine-row:not([hidden])"));
+    var rows = Array.from(checklistRows.querySelectorAll(".routine-part:not([hidden]) .routine-row:not([hidden])")).filter(function (item) {
+      return !item.parentElement.querySelector('.period-toggle[aria-expanded="false"]');
+    });
     var next = rows[rows.indexOf(row)+1] || rows[rows.indexOf(row)-1];
     toggleTask(id);
     if (row.hidden && e.type === "keydown") (next ? next.querySelector(".chk-row") : checklistEl.querySelector(".hb-open")).focus();
@@ -3003,6 +3055,9 @@
     var c = countDay(key, todayState), done = c.done;
     document.getElementById("doneCount").textContent = done;
     document.getElementById("totalCount").textContent = c.total;
+    var meter = checklistEl.querySelector(".habit-bar");
+    meter.querySelector("span").textContent = done + " / " + c.total;
+    meter.style.setProperty("--completed", (c.total ? 100 * done / c.total : 0) + "%");
     document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - (c.total ? done / c.total : 0))).toFixed(2);
     document.getElementById("habitMeter").style.strokeDashoffset = String(c.total ? 100 - 100 * Math.min(1,done/c.total) : 100);
     document.getElementById("navCaption").textContent = c.total ? "Checklist · " + done + " of " + c.total : "Checklist";
@@ -3256,15 +3311,54 @@
     badge.hidden = !(due > 0);
     badge.textContent = due > 0 ? due + " due" : "";
   }
+  // Build these links from the available sidebar actions, including on phones
+  // where the sidebar itself is hidden. Never duplicate their IDs or badges.
+  var moreToday = document.getElementById("moreToday");
+  var todayLinks = document.getElementById("todayLinks");
+  function closeShortcuts() {
+    todayLinks.hidden = true;
+    moreToday.setAttribute("aria-expanded", "false");
+  }
+  moreToday.onclick = function () {
+    if (!todayLinks.hidden) return closeShortcuts();
+    todayLinks.replaceChildren();
+    document.querySelectorAll(".study-links a:not([hidden]), #sideLesson:not([hidden])").forEach(function (source) {
+      var link = document.createElement("a");
+      link.href = source.getAttribute("href");
+      link.textContent = source.id === "sideLesson" ? "Next lesson" : source.getAttribute("href") === "#deck" ? "Word deck" : source.id === "recallShortcut" ? "Recall" : source.textContent.trim();
+      todayLinks.append(link);
+    });
+    var run = document.getElementById("runStrip");
+    if (!run.hidden) {
+      var log = document.createElement("button");
+      log.type = "button";
+      log.textContent = "Daily 5K";
+      log.onclick = function () { visitActivity(run); };
+      todayLinks.append(log);
+    }
+    todayLinks.hidden = false;
+    moreToday.setAttribute("aria-expanded", "true");
+  };
+  todayLinks.addEventListener("click", closeShortcuts);
   var sidebarSwitch = document.getElementById("sidebarSwitch");
   var wideNavigation=matchMedia("(min-width:80rem)");
+  var tabletNavigation=matchMedia("(min-width:64rem)");
   var fixedNavigation=false;
   try { fixedNavigation=["top","side"].includes(localStorage.getItem("daily-briefing-navigation")); } catch (_) {}
-  wideNavigation.addEventListener("change",function () {
+  function autoNavigation() {
     if (fixedNavigation) return;
-    document.documentElement.dataset.navigation=wideNavigation.matches?"side":"top";
+    document.documentElement.dataset.navigation=(workspace()?tabletNavigation:wideNavigation).matches?"side":"top";
     reflectSidebar();
-  });
+  }
+  wideNavigation.addEventListener("change",autoNavigation);
+  tabletNavigation.addEventListener("change",autoNavigation);
+  onStyleChange = function () {
+    autoNavigation();
+    closeShortcuts();
+    layoutChecklist();
+    renderChecklist();
+    greet();
+  };
   function reflectSidebar() {
     var shown = document.documentElement.dataset.navigation !== "top";
     sidebarSwitch.setAttribute("aria-pressed", String(shown));

@@ -54,7 +54,9 @@
       opts.today();
       const target=entry.jump();
       if (!target || !target.isConnected) return;
-      if (!target.getClientRects().length && !target.closest(".routine-part[hidden]")) return;
+      // A habit can be in a folded period or outside the Now filter.
+      // visitActivity reveals either before moving focus.
+      if (!target.getClientRects().length && !target.closest(".routine-part")) return;
       opts.visit(target);
       target.classList.add("found-target");
       clearTimeout(target._findTimer);
@@ -135,6 +137,9 @@
           document.querySelector("#runForm input")?.focus();
         } else if (control.matches("input")) {
           const target=document.querySelector(".dp-editor input") || control;
+          if (target.closest(".dp-capture") && !target.getClientRects().length) {
+            document.querySelector('.dp-plan[aria-expanded="false"]')?.click();
+          }
           target.focus({preventScroll:true});
           target.scrollIntoView({block:"center"});
         } else control.click();

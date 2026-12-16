@@ -468,7 +468,11 @@
     const previousWeek = pageButton(-7,"Previous week");
     const nextWeek = pageButton(7,"Next week");
     nav.append(reset,range,previousWeek,nextWeek);
-    heading.append($("h2","dp-h","My day"),count,nav);
+    const plan = button("Plan by date","dp-plan",()=>{
+      plan.setAttribute("aria-expanded",String(plan.getAttribute("aria-expanded")!=="true"));
+    });
+    plan.setAttribute("aria-expanded","false");
+    heading.append($("h2","dp-h","My day"),count,plan,nav);
     function selectDate(date, focus=false, keepWeek=false) {
       if (editing) { notify("Save or cancel your edit first."); return; }
       updateDay();
@@ -661,7 +665,15 @@
     const quick = $("details","dp-quick");
     quick.hidden = true;
     quick.append($("summary","","Quick entry"));
-    board.append(heading,week,form,hint,quick,filters,list,footer);
+    // Keep the keyboard order in sync with the selected layout. Neither
+    // capture form is rebuilt, so switching designs keeps both drafts.
+    function layout() {
+      if (document.documentElement?.hasAttribute("data-workspace")) {
+        quick.open = true;
+        board.append(quick,heading,week,form,hint,filters,list,footer);
+      } else board.append(heading,week,form,hint,quick,filters,list,footer);
+    }
+    layout();
     home.replaceChildren(board,cover); home.hidden = false;
     document.body.append(feedback);
     function editor(r) {
@@ -796,6 +808,7 @@
       const selected = dayRows(all);
       const focused = all.today.filter(r=>r.star).length;
       count.textContent = planned===day && focused ? focused + " in focus" : "";
+      if (tab==="week" || planned!==day) plan.setAttribute("aria-expanded","true");
       for (const k of Object.keys(filterButtons)) {
         const item = filterButtons[k]; item.setAttribute("aria-pressed", String(tab===k));
         if (k==="week") {item.setAttribute("aria-label","Week overview");continue;}
@@ -1321,7 +1334,7 @@
             href:"#dispatch/"+e.issue_date+(story ? "/"+story.id : "")};
         });
     }
-    return {show,refresh,refreshAgenda,findTasks,findEditions,hasDraft:()=>!!editing || !!input.value.trim(),clear() {
+    return {show,layout,refresh,refreshAgenda,findTasks,findEditions,hasDraft:()=>!!editing || !!input.value.trim(),clear() {
       readingWatch?.disconnect();
       destroyed=true; mainController?.abort(); archiveController?.abort(); clearInterval(pulse);
       archive=[]; preview=lastOpened=null; query=returnDate="";
@@ -1333,6 +1346,7 @@
   let view;
   root.DispatchDesk = {
     init(opts) { view?.clear(); view = mount(opts); },
+    layout() { view?.layout(); },
     refreshAgenda() { view?.refreshAgenda(); },
     findTasks(match) { return view?.findTasks(match) || []; },
     hasDraft() { return !!view?.hasDraft(); },

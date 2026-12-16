@@ -95,7 +95,8 @@
       host = view==="focus" ? focus : view==="today" ? desk : null;
       if (!host || state.account()!==account) return;
       if (form.parentNode!==host) host.append(form);
-      if (host===desk && input.value) desk.open = true;
+      if (host===desk && (input.value || document.documentElement?.hasAttribute?.("data-workspace"))) desk.open = true;
+      input.placeholder = host===desk ? "Add a task or event…" : "Run Thursday noon";
       render();
     }
     function shortcut(e) {
