@@ -194,3 +194,8 @@
   .ft-row {grid-template-columns:44px 44px 1fr;padding-top:.5rem}
   .ft-row > :last-child {justify-self:end}
 }
+
+.fc-planner {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.3rem}
+.fc-planner > a {display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:.9rem;font-weight:620;text-decoration:none}
+.fc-planner > a::after {content:"›";margin-left:.4rem;font-size:1.25rem}
+.fc-planner > a:hover {text-decoration:underline}
