@@ -1623,13 +1623,16 @@ body:has(.practice-sheet[open]) {overflow:hidden}
   [data-design="almanac"] #pageRoot .ln-library .cb-search input {font-size:max(1rem,16px)}
 }
 
-/* One navigation tree. Five labelled destinations in compact widths, a rail
+/* One navigation tree. Six labelled destinations in compact widths, a rail
    for the library and practice tools when there is room beside the page. */
 #sidebarSwitch, #sideLesson, .study-links, #finderOpen :is(span,kbd) {display:none}
-#pageRoot .folio-bar .tabbar[data-tabs="5"] {grid-template-columns:repeat(5,minmax(0,1fr))}
+#pageRoot .folio-bar .tabbar[data-tabs="6"] {grid-template-columns:repeat(6,minmax(0,1fr))}
 #pageRoot .folio-bar .tab-btn svg {flex:none}
 #pageRoot .folio-bar .tab-btn .nav-line {transform-origin:center left}
-@media (min-width:58rem) and (max-width:70rem) {
+@media (min-width:48rem) and (max-width:63.99rem) {
+  #pageRoot .folio-bar .tab-btn {padding-inline:.46rem}
+}
+@media (min-width:64rem) and (max-width:73rem) {
   #pageRoot .folio-bar .tab-btn svg {display:block}
   #pageRoot .folio-bar .tab-btn {padding-inline:.62rem;gap:.3rem}
 }

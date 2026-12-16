@@ -1,0 +1,197 @@
+// Exercise the actual Focus controls against the real agenda model. No network or browser dependencies.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+class Element {
+  constructor(tag) {
+    this.tag=tag; this.value=""; this.dataset={}; this.childNodes=[]; this.className="";
+  }
+  append(...children) { this.childNodes.push(...children); }
+  replaceChildren(...children) { this.childNodes=children; }
+  setAttribute(name,value) { this[name]=value; }
+  addEventListener(name,fn) { this['on'+name]=fn; }
+  showModal() { this.open=true; }
+  close() { this.open=false; this.onclose?.(); }
+  focus() { this.focused=true; }
+  get nodes() { return [this,...this.childNodes.flatMap(node=>node.nodes||[])]; }
+  querySelector(tag) { return this.nodes.find(n=>n.tag===tag); }
+  get text() { return [this.textContent,...this.childNodes.map(n=>n.text)].filter(Boolean).join(" "); }
+}
+const day='2026-03-08', submit={preventDefault(){}};
+function app(rows=[], weather) {
+  const view=new Element('main'), window=new Element('window');
+  const document={createElement:tag=>new Element(tag),createElementNS:(_,tag)=>new Element(tag),
+    getElementById:id=>view.nodes.find(n=>n.id===id),addEventListener(){}};
+  let tick, notify;
+  const env=vm.createContext({window,document,crypto,AbortController,setTimeout(){},clearTimeout(){},setInterval:fn=>tick=fn});
+  for (const name of ['state.js','focus.js']) vm.runInContext(readFileSync(new URL('../'+name,import.meta.url),'utf8'),env);
+  const data={agenda:{}}, state={
+    agenda:{...window.AppState.agenda,eastern:()=>day}, account:()=>1,
+    get:key=>data[key], set:(key,value)=>data[key]=value, isSaved:()=>true,
+    subscribe:fn=>notify=fn
+  };
+  rows.forEach((row,i)=>{
+    data.agenda=state.agenda.edit(data.agenda,'p-'+String(i).padStart(24,'0'),{day,...row},0,100+i);
+    assert.ok(data.agenda);
+  });
+  const focus=window.Focus;
+  focus.init({view,state,weather,onEdit(){}});
+  focus.show(true);
+  const all=cls=>view.nodes.filter(n=>n.className.split(' ').includes(cls));
+  return {view,state,data,all,first:cls=>all(cls)[0],label:text=>view.nodes.find(n=>n['aria-label']===text),
+    records:()=>Object.values(data.agenda),tick,notify,focus};
+}
+
+test('Focus separates continuing and timed events from tasks and renders titles as text',()=>{
+  const a=app([
+    {title:'Concert',kind:'event',time:'19:00'},
+    {title:'Show',kind:'event',time:'14:00',endTime:'15:30'},
+    {title:'Trip',kind:'event',day:'2026-03-07',end:'2026-03-10'},
+    {title:'Old',kind:'event',day:'2026-03-05'},
+    {title:'<b>task</b>'},{title:'Late',day:'2026-03-05',end:'2026-03-07'},
+    {title:'Finished',done:day}
+  ]);
+  assert.deepEqual(a.all('fc-event').map(n=>n.text),[
+    'Continuing · Through Mar 10 Trip','2:00 – 3:30 PM Show','7:00 PM Concert'
+  ]);
+  assert.equal(a.label('Finish Trip'),undefined);
+  assert.equal(a.first('fc-name').querySelector('span').textContent,'<b>task</b>');
+  assert.match(a.first('fc-late').text,/1 day overdue · Mar 5 – Mar 7/);
+  assert.match(a.first('fc-done').text,/1 done today Finished/);
+  assert.equal(a.focus.timing({time:'11:45',endTime:'12:15',day},day),'11:45 AM – 12:15 PM');
+});
+
+test('Star, finish and undo preserve priority and refuse stale actions',()=>{
+  const a=app([{title:'Read'}]);
+  const stale=a.label('Finish Read');
+  a.label('Star Read').onclick();
+  stale.onclick();
+  assert.match(a.first('fc-status').text,/changed/);
+  assert.equal(a.records()[0].done,'');
+  a.label('Finish Read').onclick();
+  assert.equal(a.records()[0].done,day);
+  assert.equal(a.records()[0].star,false);
+  const undo=a.first('fc-status').querySelector('button');
+  assert.ok('focusWrite' in undo.dataset);
+  undo.onclick();
+  assert.equal(a.records()[0].done,'');
+  assert.equal(a.records()[0].star,true);
+});
+
+test('A fourth priority is refused and the launch choice can be reversed',()=>{
+  const a=app(['A','B','C','D'].map(title=>({title})));
+  for (const name of ['A','B','C','D']) a.label('Star '+name).onclick();
+  assert.equal(a.records().filter(r=>r.star).length,3);
+  const home=a.first('fc-home');
+  assert.equal(home['aria-checked'],'false');
+  home.onclick(); assert.equal(a.data.home,'focus');
+  home.onclick(); assert.equal(a.data.home,'today');
+});
+
+test('A refused or invalid submission keeps the structured event draft for retry',()=>{
+  const a=app();
+  a.first('fc-primary').onclick();
+  const form=a.first('fc-editor'), dialog=a.first('fc-sheet');
+  const [title,start,end,time,until]=form.nodes.filter(n=>n.tag==='input');
+  title.value='Evening shift';
+  form.querySelector('select').value='event';
+  time.value='21:00'; until.value='02:00';
+  form.onsubmit(submit);
+  assert.match(a.first('fc-error').text,/later/);
+  end.value='2026-03-09';
+  const set=a.state.set;
+  a.state.set=()=>undefined;
+  form.onsubmit(submit);
+  assert.equal(dialog.open,true);
+  assert.equal(title.value,'Evening shift');
+  assert.match(a.first('fc-error').text,/Use here/);
+  a.state.set=set;
+  form.onsubmit(submit);
+  assert.equal(dialog.open,false);
+  assert.equal(a.records()[0].day,start.value);
+  assert.equal(a.records()[0].endTime,'02:00');
+  a.first('fc-event').onclick();
+  const edit=a.first('fc-editor');
+  const date=edit.nodes.find(n=>n.type==='date');
+  date.value='2026-03-10'; date.onchange(); edit.onsubmit(submit);
+  assert.equal(a.records()[0].end,'2026-03-11');
+  assert.equal(a.all('fc-event').length,0);
+});
+
+test('A failed local save reverts before reporting progress',()=>{
+  const a=app([{title:'Walk'}]), original=a.data.agenda;
+  a.state.isSaved=()=>false;
+  a.state.revert=k=>{assert.equal(k,'agenda');a.data[k]=original;};
+  a.label('Finish Walk').onclick();
+  assert.equal(a.records()[0].done,'');
+  assert.match(a.first('fc-status').text,/Free some space/);
+});
+
+test('Eastern rollover updates the agenda while preserving a draft',()=>{
+  const a=app([{title:'Read'},{title:'Lunch',kind:'event'}]);
+  a.label('Edit Read').onclick();
+  const title=a.first('fc-editor').querySelector('input');
+  title.value='My draft';
+  a.state.agenda.eastern=()=>'2026-03-09';
+  a.tick();
+  assert.match(a.first('fc-late').text,/1 day overdue/);
+  assert.equal(a.all('fc-event').length,0);
+  assert.equal(a.first('fc-editor').querySelector('input').value,'My draft');
+});
+
+test('Weather search, selection, stale data, retries and clearing',async()=>{
+  let place, status='unset', forced;
+  const weather={
+    location:()=>place,search:async()=>({ok:true,results:[{label:'Boston, Massachusetts'}]}),
+    setLocation:r=>{place={name:r.label}; status='ok'; return {ok:true};},
+    clearLocation:()=>{place=null;status='unset';return {ok:true};},
+    today:async opts=>{
+      forced=opts.force;
+      return {status,stale:status==='ok',current:{icon:'snow',label:'Snow',temp:30},high:34,low:25,precip:0};
+    }
+  };
+  const a=app([],weather);
+  await new Promise(setImmediate);
+  assert.match(a.first('fc-sky').text,/Choose a city/);
+  a.first('fc-place').onclick();
+  const form=a.first('fc-search');
+  form.querySelector('input').value='Boston';
+  await form.onsubmit(submit);
+  const result=a.first('fc-results').querySelector('button');
+  assert.ok('focusWrite' in result.dataset);
+  result.onclick(); await new Promise(setImmediate);
+  assert.match(a.first('fc-sky').text,/Boston.*30°F Snow.*0% precipitation.*Out of date/);
+  assert.ok(a.first('fc-forecast').querySelector('svg'));
+  for (const [key,message] of [['offline',/offline/],['timeout',/timed out/],['error',/unavailable/]]) {
+    status=key;
+    await a.first('fc-forecast').querySelector('button').onclick();
+    assert.equal(forced,true);
+    assert.match(a.first('fc-sky').text,message);
+  }
+  a.first('fc-place').onclick();
+  a.view.nodes.find(n=>n.textContent==='Clear location').onclick();
+  await new Promise(setImmediate);
+  assert.match(a.first('fc-sky').text,/Choose a city/);
+});
+
+test('The desk shows ongoing events on each date, without checkboxes or past carryover',()=>{
+  const home=new Element('section'), window=new Element('window');
+  const document={body:new Element('body'),createElement:tag=>new Element(tag),createTextNode:s=>s,addEventListener(){}};
+  const env=vm.createContext({window,document,crypto,AbortController,setInterval(){},setTimeout(){},clearTimeout(){}});
+  for (const name of ['state.js','dispatch.js','focus.js']) vm.runInContext(readFileSync(new URL('../'+name,import.meta.url),'utf8'),env);
+  const a=app([{title:'Conference',kind:'event',time:'09:30',end:'2026-03-09'},
+    {title:'Ended',kind:'event',day:'2026-03-07'},{title:'Email'}]);
+  window.DispatchDesk.init({home,reader:new Element('main'),state:a.state,account:1,client:()=>null,timing:window.Focus.timing});
+  const find=cls=>home.nodes.filter(n=>n.className===cls);
+  assert.equal(find('dp-check').length,1);
+  assert.equal(find('dp-event-mark').length,1);
+  assert.match(find('dp-list')[0].text,/9:30 AM/);
+  assert.doesNotMatch(find('dp-list')[0].text,/Ended/);
+  find('dp-week-day')[1].onclick();
+  assert.match(find('dp-list')[0].text,/Conference.*Continuing/);
+  assert.equal(find('dp-check').length,0);
+  find('dp-week-day')[2].onclick();
+  assert.equal(find('dp-event-mark').length,0);
+});

@@ -181,6 +181,10 @@ One-off tasks and events are rows in the `AppState` key `agenda` (`AppState.agen
 
 `weather.js` (`window.Weather`, API documented at the top of the file) loads today's forecast from Open-Meteo (no key) for one saved place, `AppState` key `weather` = `{ name, lat, lon, t }` (lat and lon rounded to 2 decimals) or `{ cleared: true, t }`; newest `t` wins. It never asks for the device's position. Every call returns data, never throws: `today()` resolves `{ status: "unset" | "ok" | "offline" | "timeout" | "error" | "aborted", ... }`. The forecast cache goes through `Writer.setItem`; a control that calls `setLocation` or `clearLocation` belongs in `WRITE_CONTROLS`. Tests inject `fetch` (`Weather.create`) and never use the network: `tests/weather.test.mjs`, `tests/agenda-fields.test.mjs`.
 
+## Focus
+
+`#focus` uses `focus.js` and `focus.css`. The `home` AppState preference is `"focus"` or `"today"` (default). Only a launch with no hash uses it. Focus and My day share `agenda`. After a local edit, refresh the desk through `DispatchDesk.refreshAgenda()` without interrupting its editor. Focus uses `agenda.focus()` with the Eastern day, keeps drafts in its dialog and fences saves with `data-focus-write`. Run `node --test tests/focus.test.mjs` for the view and its controls.
+
 ## Rules for code changes
 
 - Keep it a static site: no build step, no new dependencies.
