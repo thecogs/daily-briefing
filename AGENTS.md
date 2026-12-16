@@ -220,6 +220,10 @@ Saved filters use the `AppState` key `filters`, which has the shape `{ items: { 
 - Per item, the newest `t` wins, and equal stamps pick by content. The merge is commutative, associative and idempotent. `canAdd` refuses a new saved filter once the map holds `LIMIT` (60) items, tombstones included. `HARD` (300) only bounds hostile data, keeping the built-ins and the lowest ids. `__proto__`, `constructor` and `prototype` are never accepted, and lookups use null-prototype maps.
 - A control that saves `filters` belongs in `WRITE_CONTROLS`. Tests: `node --test tests/filters.test.mjs`.
 
+`filters.js` mounts inside Focus. The bar shows counts for visible filters in saved order. `#focus/<id>` selects a filter, `#focus/tag-<tag>` selects a context without a built-in, and an unknown filter falls back to the full day. Hiding a built-in removes it from the bar but keeps its links working. Never store the active selection or a draft in AppState. Focus and My day use the same `Filters.chips` for links, and the item editor includes pending tag text when saving. Contexts display with a leading #.
+
+Focus refreshes time-sensitive counts, results and the live preview on Eastern minute boundaries while visible, and checks again at visibility changes. Keep the quick-entry card and the shared dialog mounted through refreshes. Filter writes use `data-filter-write`, the existing `.fc-editor` form fence, and the dialog’s Use here notice. Exercise routes, the clock, editing, deletion and refusal with `node --test tests/filters-ui.test.mjs`.
+
 ## Rules for code changes
 
 - Keep it a static site: no build step, no new dependencies.
