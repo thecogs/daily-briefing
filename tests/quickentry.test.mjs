@@ -255,6 +255,39 @@ test('Words that only look like dates stay in the title', () => {
   }
 });
 
+test('A slash date without a year needs a cue; otherwise it is a fraction', () => {
+  // Cued: a word cue, a range of two full dates, or standing at the start or end.
+  check('dentist 12/20', {title: 'dentist', day: '2026-12-20', noFlags: ['fraction']});
+  check('12/20 dentist 3pm', {title: 'dentist', day: '2026-12-20', time: '15:00', noFlags: ['fraction']});
+  check('pay rent on 1/2', {title: 'pay rent', day: '2027-01-02', noFlags: ['fraction']});
+  check('report by 1/2', {title: 'report', day: '2027-01-02'});
+  check('taxes due 1/2', {title: 'taxes', day: '2027-01-02'});
+  check('stay home until 1/2', {title: 'stay home', day: '2027-01-02'});
+  check('trip from 12/20 to 12/23', {title: 'trip', day: '2026-12-20', end: '2026-12-23'});
+  check('trip 12/20 through 12/23 with kids', {title: 'trip with kids', day: '2026-12-20', end: '2026-12-23'});
+  check('dentist 12/20 3pm #health', {title: 'dentist', day: '2026-12-20', time: '15:00', tags: ['health']});
+  check('dentist 12/20 in the morning', {title: 'dentist', day: '2026-12-20', period: 'morning'});
+  check('#health 12/20 dentist', {title: 'dentist', day: '2026-12-20', tags: ['health']});
+  // Uncued: stays in the title, with the date reading offered.
+  const flour = check('add 1/2 cup flour', {title: 'add 1/2 cup flour', day: T, matches: [], flags: ['fraction']});
+  assert.deepEqual(flour.ambiguous, [{kind: 'fraction', text: '1/2', alternative: '2027-01-02'}]);
+  const score = check('score was 3/4 today', {title: 'score was 3/4', day: T, flags: ['fraction'], noFlags: ['extra-date']});
+  assert.equal(score.ambiguous.find(a => a.kind === 'fraction').alternative, '2027-03-04');
+  check('mix 2/3 water', {title: 'mix 2/3 water', day: T, flags: ['fraction']});
+  check('24/7 support', {title: '24/7 support', day: T, flags: ['fraction'], noFlags: ['day-month']});
+  check('mix 2/3 water tomorrow', {title: 'mix 2/3 water', day: '2026-12-17', flags: ['fraction']});
+  check('add 1/2-3 cups', {title: 'add 1/2-3 cups', day: T, end: ''});
+  check('bake 1/2 batch at 3pm', {title: 'bake 1/2 batch', time: '15:00', day: T, flags: ['fraction']});
+  // A day-first pair needs a word cue; position alone is not enough.
+  check('dentist 20/12', {title: 'dentist 20/12', day: T, flags: ['fraction']});
+  check('dentist on 20/12', {title: 'dentist', day: '2026-12-20', flags: ['day-month']});
+  // With a year it always parses, anywhere.
+  check('add 12/20/2027 cup flour', {title: 'add cup flour', day: '2027-12-20', noFlags: ['fraction']});
+  check('mix 2/3/27 water', {title: 'mix water', day: '2027-02-03'});
+  // No valid date reading: left alone with no fraction note.
+  check('score 99/100 nice', {title: 'score 99/100 nice', day: T, noFlags: ['fraction', 'invalid-date']});
+});
+
 test('Month names that are words need a day number, and lowercase ones are flagged', () => {
   check('trip may 5', {title: 'trip', day: '2027-05-05', flags: ['month-word']});
   check('trip May 5', {day: '2027-05-05', noFlags: ['month-word']});

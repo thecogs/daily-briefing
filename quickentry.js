@@ -33,7 +33,8 @@
  *        | [this [coming] | coming | next] WEEKDAY
  *        | MONTH DAY[st|nd|rd|th] [[,] YYYY]   | DAY[th] [of] MONTH [[,] YYYY]
  *        | the DAYth [of MONTH [YYYY]]       | M/D | M/D/YY | M/D/YYYY | YYYY-MM-DD
- *          optionally preceded by "on", "by" or "due" (absorbed).
+ *          optionally preceded by "on", "by" or "due" (absorbed); "until" is
+ *          absorbed only before M/D (see rule 6).
  *   DATE RANGE  [from] DATE SEP DATE, SEP = - – — to through thru till until:
  *          WEEKDAY-WEEKDAY, MONTH-DAY to MONTH-DAY or to a bare DAY ("Dec 20 to 23",
  *          "Dec 30 to 2"), "20-23 Dec", "M/D-M/D", and today/tomorrow to a date.
@@ -72,8 +73,15 @@
  *      "chapter 7", "call 555 1234", "5k run", "9-5 shift" stay in the title.
  *      An unmarked H:MM below 13 counts only on the quarter hour (verse guard:
  *      "John 3:16" stays, "call 9:00" is a time). M/D is month first; a first
- *      number over 12 is read day first (flag "day-month"). Fractions such as
- *      "1/2" do read as dates; the matches let the UI show it.
+ *      number over 12 is read day first (flag "day-month"). A slash pair with
+ *      a year (M/D/YY, M/D/YYYY) is always a date. Without a year, M/D is a
+ *      date only with a cue: "on", "by", "due" or "until" before it; a range
+ *      whose other end is also a slash date ("12/20-12/23", "from 12/20 to
+ *      12/23"); or, month first only, standing at the very start or very end
+ *      of the text with nothing but times, tags, periods and punctuation
+ *      between it and that edge ("dentist 12/20", "12/20 dentist 3pm").
+ *      Otherwise it stays in the title ("add 1/2 cup flour", "24/7 support")
+ *      with flag "fraction", whose alternative is the date reading.
  *   7. Month names need a day number ("may the force", "March on" stay text);
  *      lower-case "may 5"/"march 3" parse with flag "month-word". The
  *      abbreviations that are also words (sun, mon, wed, sat) need a cue
@@ -248,7 +256,7 @@
     }
     var m = +a, d = +b, swapped = false;
     if (m > 12 && d <= 12) { swapped = true; var x = m; m = d; d = x; }
-    return { type: 'md', m: m, d: d, y: y, j: j, swapped: swapped, explicit: true };
+    return { type: 'md', m: m, d: d, y: y, j: j, swapped: swapped, explicit: true, slash: true };
   };
 
   P.relative = function (i) {
@@ -294,17 +302,22 @@
     return this.numericDate(i) || this.relative(i) || this.monthDay(i) || this.weekday(i, ctx);
   };
 
-  // [on|by|due|from] DATE [SEP DATE]
+  // [on|by|due|from] DATE [SEP DATE] | until M/D
   P.datePhrase = function (i) {
-    var k = i, cue = false, from = false, v = this.w(i);
+    var k = i, cue = false, from = false, until = false, v = this.w(i);
     if ((v === 'on' || v === 'by' || v === 'due') && this.spaced(i + 1)) { k = i + 1; cue = true; }
     else if (v === 'from' && this.spaced(i + 1)) { k = i + 1; from = true; }
-    var range = this.dateRange(k);
+    else if (v === 'until' && this.spaced(i + 1)) { k = i + 1; cue = until = true; }
+    var range = until ? null : this.dateRange(k);
     if (range && this.freeR(range.j)) return range;
     if (from) return null;
     var a = this.dateAtom(k, { cue: cue });
-    if (a && this.freeR(a.j)) { a.start = i; return a; }
-    return null;
+    if (!a || !this.freeR(a.j)) return null;
+    var yearless = a.slash && a.y == null;
+    if (until && !yearless) return null;            // "until" is a cue for slash dates only
+    if (yearless && !cue) a.needsPlace = true;      // rule 6: start or end of the text
+    a.start = i;
+    return a;
   };
 
   P.dateRange = function (k) {
@@ -317,7 +330,9 @@
     var a = this.dateAtom(k, { range: true });
     if (!a || (s = this.sep(a.j)) < 0 || !this.spaced(s) && DASHES.indexOf(this.p(a.j)) < 0) return null;
     var b = null;
-    if (a.type === 'md') {
+    if (a.type === 'md' && a.slash && a.y == null) {
+      b = this.numericDate(s);                       // "1/2-3 cups" is not a range
+    } else if (a.type === 'md') {
       b = this.numericDate(s) || this.monthDay(s);
       if (!b) { var dn = this.dayNumber(s); if (dn) b = { type: 'daynum', d: dn.d, j: dn.j }; }
       if (b && b.type !== 'md' && b.type !== 'daynum') b = null;
@@ -634,6 +649,7 @@
     items.forEach(function (it) {
       it.start = ps.t[it.i].s; it.end = ps.t[it.j - 1].e; it.text = raw.slice(it.start, it.end);
     });
+    items = placeSlashDates(ps, items, today, flags);
 
     // 2. resolve
     var absorbed = [], periodValue = '', dayWin = null, timeWin = null, tagSet = {}, tagCount = 0, tagOverflow = false;
@@ -686,6 +702,31 @@
     res.matches = absorbed.map(function (it) { return { field: it.field, text: it.text, start: it.start, end: it.end }; });
     res.title = buildTitle(norm, absorbed);
     return res;
+  }
+
+  // Rule 6: a yearless M/D with no word cue is a date only when it stands at the
+  // start or end of the text, with nothing but times, tags, periods and
+  // punctuation between it and that edge, and is month first. Otherwise it
+  // stays in the title, flagged "fraction" with the date reading as alternative.
+  function placeSlashDates(ps, items, today, flags) {
+    var side = [];
+    items.forEach(function (it) {
+      if (it.field === 'time' || it.field === 'tag' || it.field === 'period') for (var k = it.i; k < it.j; k++) side[k] = true;
+    });
+    function clear(from, to) {
+      for (var k = from; k < to; k++) if (!side[k] && ps.t[k].k !== 'p') return false;
+      return true;
+    }
+    return items.filter(function (it) {
+      var sp = it.spec;
+      if (it.field !== 'day' || !sp.needsPlace) return true;
+      if (!sp.swapped && (clear(0, it.i) || clear(it.j, ps.n))) return true;
+      if (today != null) {
+        var n = resolveSingle(sp, today, [], it.text);
+        if (n != null) flags.push({ kind: 'fraction', text: it.text, alternative: isoOf(n) });
+      }
+      return false;
+    });
   }
 
   // Report obviously impossible dates and times that no rule accepted.
