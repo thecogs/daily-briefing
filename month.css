@@ -45,9 +45,12 @@
   text-align:left;justify-content:start;border-radius:.42rem;line-height:1.28;
   font-size:clamp(.79rem,.86vw,.93rem);font-weight:540;padding:.28rem .36rem;overflow-wrap:anywhere;
 }
-#view-month .mo-single {align-items:baseline;flex-wrap:wrap;gap:.05rem .32rem}
+/* The time stays on the first line and a wrapped title stays left-aligned with its own first line. */
+#view-month .mo-single {align-items:baseline;flex-wrap:nowrap;gap:.32rem}
 .mo-name {flex:1 1 5.4rem;min-width:0}
+#view-month .mo-single .mo-name {flex:1 1 0;text-align:left}
 .mo-time {font-weight:680;font-size:.92em;font-variant-numeric:tabular-nums}
+#view-month .mo-single .mo-time {flex:none}
 #view-month .mo-event {background:var(--navy-wash);color:var(--navy);box-shadow:inset 3px 0 var(--navy)}
 #view-month .mo-event .mo-time {margin-left:.14rem}
 #view-month .mo-task::before {content:"";width:.67rem;height:.67rem;border:1.5px solid var(--ink-soft);border-radius:50%;flex:none;align-self:baseline}
@@ -77,6 +80,11 @@
 .mo-detail strong {font-weight:610}
 .mo-detail small {font-size:.84rem}
 #view-month .mo-add {min-height:46px;border-radius:2rem;background:var(--action);color:var(--action-ink);width:100%;font-weight:660}
+/* Touch tablets: grid bars and single-day items are 44px targets too. Desktop pointers keep the compact grid. */
+@media (pointer:coarse) {
+  #view-month:not(.mo-phone) {--lane:44px}
+  #view-month:not(.mo-phone) .mo-single {min-height:44px}
+}
 @media (hover:hover) {
   #view-month :is(.mo-controls button,.mo-day,.mo-more):hover {background:var(--accent-wash)}
   #view-month .mo-item:hover {outline:1px solid currentColor;outline-offset:-1px}

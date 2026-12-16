@@ -1,7 +1,7 @@
 // A moving window of Monday-first months. Only the shared Focus sheet writes the agenda.
 (function () {
   "use strict";
-  const WEEK_START = 1, FIRST = "1900-01", LAST = "2200-12";
+  const WEEK_START = 1, FIRST = "1900-01", LAST = "2200-12", FIRST_DAY = FIRST+"-01", LAST_DAY = LAST+"-31";
   const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   const ym = date=>date.slice(0,7);
   const valid = m=>/^\d{4}-(0[1-9]|1[012])$/.test(m) && m>=FIRST && m<=LAST;
@@ -45,7 +45,8 @@
     const stack = el("div","mo-stack"), dialog = el("dialog","mo-dialog");
     dialog.setAttribute("aria-labelledby","mo-day-title");
     view.replaceChildren(header,stack,dialog);
-    let visible = false, current, today, selected, source, phone, limit, timer, pending, openDate;
+    let visible = false, current, today, selected, source, phone, limit, timer, openDate, dayRows, handoff = false;
+    let scrollFrame = 0, sizeFrame = 0, listening = false;
     const nodes = new Map();
     const cell = date=>stack.querySelector('[data-date="'+date+'"]');
     function select(date) {
@@ -54,8 +55,28 @@
       selected = date;
       cell(date).tabIndex = 0;
     }
+    // The cell is the roving tab stop and outlives any redraw of its items.
+    function home(date) {
+      const target = date && cell(date);
+      if (!target) return;
+      select(date);
+      target.focus({preventScroll:true});
+    }
+    // The shared editor's sheet returns focus to its invoker on Cancel, so hand it
+    // a live cell. A save redraws the month first; put focus back on that cell.
+    function open(date,start) {
+      if (dialog.open) {
+        handoff = true;
+        dialog.close();
+      }
+      home(date);
+      if (active()) start(()=>{
+        refresh();
+        if (active()) home(selected);
+      });
+    }
 
-    function item(row,cls,continuation=false) {
+    function item(row,cls,continuation=false,date=row.day) {
       const event = row.kind==="event", done = !event && !!row.done;
       const type = event ? (row.time ? "Event" : "All-day event") : done ? "Completed task" : "Task";
       const span = row.day!==row.last;
@@ -63,9 +84,9 @@
       const timing = clock(row.time)+(row.endTime ? " – "+clock(row.endTime) : "");
       const description = [type,timing,row.title,range].filter(Boolean).join(" · ");
       const b = button("mo-item "+cls+(event ? " mo-event" : " mo-task")+(done ? " mo-done" : ""),"",()=>{
-        if (dialog.open) dialog.close();
-        if (active()) window.Focus.edit(row,false,refresh);
+        open(date,after=>window.Focus.edit(row,false,after));
       },description);
+      b.dataset.id = row.id;
       b.title = description;
       if (cls!=="mo-detail") b.tabIndex = -1;
       if (cls==="mo-detail") {
@@ -76,24 +97,46 @@
       }
       return b;
     }
-    function showDay(date) {
-      if (!active()) return;
-      select(date);
-      openDate = date;
+    function fillDay(date) {
       const heading = el("h2","",label(dayName,date));
       heading.id = "mo-day-title";
       const bar = el("div","mo-dialog-head");
       bar.append(heading,button("mo-close","Done",()=>dialog.close()));
       const rows = model.between(source,date,date);
+      dayRows = JSON.stringify(rows);
       const list = el("div","mo-list");
-      for (const row of rows) list.append(item(row,"mo-detail"));
+      for (const row of rows) list.append(item(row,"mo-detail",false,date));
       if (!rows.length) list.append(el("p","","Nothing scheduled."));
       dialog.replaceChildren(bar,list,button("mo-add","Add item",()=>{
-        dialog.close();
-        if (active()) window.Focus.prefill({day:date,period:"",tags:[]},refresh);
+        open(date,after=>window.Focus.prefill({day:date,period:"",tags:[]},after));
       }));
+    }
+    function showDay(date) {
+      if (!active()) return;
+      select(date);
+      openDate = date;
+      fillDay(date);
       if (!dialog.open) dialog.showModal();
     }
+    // Redraw an open day only when its own rows changed, keeping focus on the
+    // same item, else on Close if it was there, else on Add item.
+    function redrawDay() {
+      if (JSON.stringify(model.between(source,openDate,openDate))===dayRows) return;
+      const was = document.activeElement, inside = dialog.contains(was);
+      const id = inside && was.dataset.id, close = inside && was.classList?.contains?.("mo-close");
+      fillDay(openDate);
+      if (!inside) return;
+      const target = (id && dialog.querySelectorAll(".mo-detail").find(b=>b.dataset.id===id)) ||
+        dialog.querySelector(close ? ".mo-close" : ".mo-add");
+      target.focus();
+    }
+    dialog.addEventListener("close",()=>{
+      const date = openDate, editing = handoff;
+      openDate = null;
+      handoff = false;
+      // A redraw may have replaced the button that opened the day.
+      if (!editing && active()) home(date);
+    });
 
     function week(w) {
       const block = el("div","mo-week");
@@ -104,7 +147,8 @@
       let number = 0;
       for (const s of w.segments) {
         if (s.hidden) continue;
-        const bar = item(s.row,"mo-bar",s.startsBefore);
+        const first = w.days[s.startCol].date;
+        const bar = item(s.row,"mo-bar",s.startsBefore,first);
         bar.style.gridColumn = (s.startCol+1)+" / span "+s.span;
         bar.style.gridRow = String(s.lane+1);
         if (s.startsBefore) bar.className += " mo-before";
@@ -113,7 +157,7 @@
           // Even a one-column continuation has a legible key and a full-width title.
           const key = String(++number);
           bar.replaceChildren(el("span","mo-key",key));
-          const line = item(s.row,"mo-span",s.startsBefore);
+          const line = item(s.row,"mo-span",s.startsBefore,first);
           line.prepend(el("span","mo-key",key));
           legend.append(line);
         }
@@ -139,7 +183,7 @@
           day.tabIndex = -1;
           lines.append(day);
         } else lines.style.gridColumn = String(i+1);
-        for (const row of d.items.slice(0,d.shown)) lines.append(item(row,"mo-single"));
+        for (const row of d.items.slice(0,d.shown)) lines.append(item(row,"mo-single",false,date));
         if (d.more) {
           const more = button("mo-more","+"+d.more+" more",()=>showDay(date),"Show all "+name);
           more.tabIndex = -1;
@@ -195,7 +239,7 @@
       if (!cell(selected) || (!stack.contains(document.activeElement) && ym(selected)!==m)) select(m+"-01");
     }
     function scroll() {
-      pending = false;
+      scrollFrame = 0;
       if (!active() || !current || dialog.open) return;
       const edge = header.getBoundingClientRect().bottom+2;
       const bounds = [...nodes.keys()].sort().map(m=>[m,position(nodes.get(m))]);
@@ -204,11 +248,10 @@
       center(m);
       restore(top,nodes.get(m));
     }
-    window.addEventListener("scroll",()=>{
-      if (!active() || pending) return;
-      pending = true;
-      window.requestAnimationFrame(scroll);
-    },{passive:true});
+    function onScroll() {
+      if (!active() || scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(scroll);
+    }
     function jump(m,date,focus=false) {
       if (!valid(m)) return;
       center(m);
@@ -236,7 +279,7 @@
       } else if (Object.hasOwn(shifts,e.key)) dest = model.shift(date,shifts[e.key]);
       else return; // Enter and Space activate the native day button.
       e.preventDefault();
-      if (!valid(ym(dest))) return;
+      dest = dest<FIRST_DAY ? FIRST_DAY : dest>LAST_DAY ? LAST_DAY : dest;
       if (ym(dest)!==current) return jump(ym(dest),dest,true);
       select(dest);
       const target = cell(dest);
@@ -267,7 +310,8 @@
       const anchor = [...nodes.get(current).querySelectorAll(".mo-week")].find(w=>w.getBoundingClientRect().bottom>edge);
       const date = anchor?.querySelector(".mo-day").dataset.date;
       const top = anchor && position(anchor);
-      const focused = document.activeElement?.dataset.date;
+      const active_ = document.activeElement;
+      const focused = active_ && stack.contains(active_) ? active_.dataset.date : null;
       source = state.get("agenda");
       today = model.eastern();
       density();
@@ -286,7 +330,7 @@
       }
       if (anchor) restore(top,cell(date).closest(".mo-week"));
       if (focused) cell(focused)?.focus({preventScroll:true});
-      if (dialog.open) showDay(openDate);
+      if (dialog.open && openDate) redrawDay();
     }
     function tick() {
       clearTimeout(timer);
@@ -295,21 +339,41 @@
       timer = setTimeout(tick,60000-Date.now()%60000);
     }
     state.subscribe(key=>{ if (key==="agenda") refresh(); });
-    document.addEventListener("visibilitychange",tick);
-    if (window.ResizeObserver) {
-      // Delay layout writes until after the browser finishes the resize batch.
-      const size = new window.ResizeObserver(()=>window.requestAnimationFrame(()=>{
+    // Delay layout writes until after the browser finishes the resize batch.
+    const size = window.ResizeObserver && new window.ResizeObserver(()=>{
+      if (sizeFrame) return;
+      sizeFrame = window.requestAnimationFrame(()=>{
+        sizeFrame = 0;
         if (!active()) return;
         if (phone!==(view.clientWidth<700) || (limit===5)!==(view.clientWidth>=1100)) refresh();
         else fitLease();
-      }));
-      size.observe(weekdays);
-      if (lease) size.observe(lease);
+      });
+    });
+    // Window, document and resize listeners live only while Month is shown.
+    function listen(on) {
+      if (on===listening) return;
+      listening = on;
+      if (on) {
+        window.addEventListener("scroll",onScroll,{passive:true});
+        document.addEventListener("visibilitychange",tick);
+        if (size) {
+          size.observe(weekdays);
+          if (lease) size.observe(lease);
+        }
+        return;
+      }
+      window.removeEventListener("scroll",onScroll,{passive:true});
+      document.removeEventListener("visibilitychange",tick);
+      size?.disconnect();
+      for (const frame of [scrollFrame,sizeFrame]) if (frame) window.cancelAnimationFrame(frame);
+      scrollFrame = sizeFrame = 0;
     }
     return function show(on,anchor) {
       visible = on;
       clearTimeout(timer);
+      openDate = null;
       if (dialog.open) dialog.close();
+      listen(active());
       if (!active()) {
         stack.replaceChildren();
         nodes.clear();
