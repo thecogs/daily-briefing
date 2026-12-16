@@ -1487,6 +1487,10 @@
     draw();
   }
 
+  // Decorative: Lake Kawaguchi and Fuji (fuji.svg, #night in dark) with the app's quill as a seal.
+  const BANNER = '<div class="ln-banner" aria-hidden="true"><span class="ln-seal">' +
+    '<svg viewBox="0 0 40 44" fill="currentColor" focusable="false"><path d="M3 40c4-10 14-22 27-32C18 15 12 22 8 28 8 13 20 5 37 2c-1 6-3 11-6 15l-8 2 6 1a29 29 0 0 1-10 7l-4-.2 2.5 1.7-8 3.5-5 9z"/><path d="M7 39h25v1H7z"/></svg>' +
+    '</span></div>';
   function homeHTML() {
     const p = progress(), rec = recent();
     const done = Object.keys(p.lessons).length, streak = learningStreak(p), pool = reviewPool(p).length;
@@ -1499,7 +1503,9 @@
       const stage = !st.next ? "complete" : st.done || st.touched || resume ? "started" : "new";
       return {c, st, stage, resume};
     });
-    let html = '<div class="ln-page ln-library"><header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>'+
+    // The illustrated banner is always in the markup but only shows in the workspace style
+    // (learn.css), so switching styles takes effect without a re-render.
+    let html = '<div class="ln-page ln-library">' + BANNER + '<header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>'+
       '<div class="cb-search"><input type="search" maxlength="80" placeholder="Search lessons…" aria-label="Search lessons"><div class="cb-results" hidden aria-live="polite"></div></div></header>' +
       '<div class="cb-stats">'+(done || p.answered || streak ? '<span><strong>'+done+'</strong> '+(done === 1 ? "lesson" : "lessons")+' finished</span>' +
       '<span><strong>'+streak+'</strong> day streak</span><span>'+
