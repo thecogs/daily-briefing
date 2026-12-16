@@ -164,6 +164,23 @@ Scripture, poetry and literature courses (`scripture-study`, `poetry-and-literat
 - `node tools/check-mass.mjs` must pass with no errors. After a rebuild, also run the text checks (`--semantic --kjv <file>` and `--usccb`) and read every reading they flag before accepting the data.
 - Extend to a new year by adding that year's USCCB calendar to the build and rebuilding.
 
+## Planner data and weather
+
+One-off tasks and events are rows in the `AppState` key `agenda` (`AppState.agenda` in `state.js`; the desk in `dispatch.js` draws them). A row is `{ title, day, star, done, period, issue, t }`, each user-changed field with its own clock (`titleAt`, `dayAt`, ...), plus these optional planner fields, each with its own clock:
+
+| Field | Values | Meaning |
+|---|---|---|
+| `kind` | `""` (task) or `"event"` | Events are never due, overdue or completed. |
+| `time`, `endTime` | `""` or `"HH:MM"` (24-hour Eastern) | Start time; end time (only with `time`; after `time` on a one-day item). |
+| `end` | `""` or `YYYY-MM-DD` | Inclusive last day of a multi-day item, not before `day`. A task with `end` is due through it. |
+| `tags` | sorted, unique, at most 8, each `^[a-z0-9][a-z0-9-]{0,23}$` | Contexts (calls, errands, study). One clock for the whole list. |
+
+- A field at its default with no clock is left out, so rows from earlier releases are unchanged. A non-default value always has a clock, so a copy from an older release (which drops fields it doesn't know) never wins over it, and the next sync from a current device puts the fields back. Ship a `sw.js` `VERSION` bump with any change here so old tabs update.
+- `edit()` refuses malformed planner values and the rules between fields, but only for fields the patch touches, so a combination that a merge produced never blocks marking a task done. Moving `day` without `end` moves `end` by the same number of days. Readers use `span(row)` (`{ first, last }`), which treats a bad `end` as one day.
+- Selectors (pure, rows are copies with `id` and `last` added, safe to pass back to `edit()` as `expected`): `focus(src, today)` gives `{ events, due, overdue, done }` for one Eastern day (events carry `allDay` and `continues`); `between(src, from, to)` gives every live item overlapping the range (at most 400 days). `groups()` is unchanged. Always compute `today` with `AppState.agenda.eastern()`.
+
+`weather.js` (`window.Weather`, API documented at the top of the file) loads today's forecast from Open-Meteo (no key) for one saved place, `AppState` key `weather` = `{ name, lat, lon, t }` (lat and lon rounded to 2 decimals) or `{ cleared: true, t }`; newest `t` wins. It never asks for the device's position. Every call returns data, never throws: `today()` resolves `{ status: "unset" | "ok" | "offline" | "timeout" | "error" | "aborted", ... }`. The forecast cache goes through `Writer.setItem`; a control that calls `setLocation` or `clearLocation` belongs in `WRITE_CONTROLS`. Tests inject `fetch` (`Weather.create`) and never use the network: `tests/weather.test.mjs`, `tests/agenda-fields.test.mjs`.
+
 ## Rules for code changes
 
 - Keep it a static site: no build step, no new dependencies.
