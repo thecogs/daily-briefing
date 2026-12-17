@@ -6,8 +6,8 @@
 <title>Daily Briefing</title>
 <meta name="description" content="Your morning Dispatch, daily tasks, habits, reading and short courses in one personal journal.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10191f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3ddba" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#123f6b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Daily Briefing">
 <meta property="og:description" content="Your morning Dispatch, daily tasks, habits, reading and short courses in one personal journal.">
 <meta property="og:type" content="website">
@@ -22,18 +22,21 @@
   // Apply a saved Light/Dark choice before first paint so there is no flash. "Auto" follows the system.
   (function () {
     var t = null;
-    var design = "workspace";
+    var design = "riviera";
     try {
       var savedStyle = localStorage.getItem("daily-briefing-design");
-      if (savedStyle === "desk" || savedStyle === "almanac") design = savedStyle;
+      if (["workspace","desk","almanac"].includes(savedStyle)) design = savedStyle;
     } catch (e) {}
-    // Workspace shares Almanac's responsive navigation and reader styles.
+    // Riviera reuses Workspace's planner with top navigation by default.
     document.documentElement.dataset.design = design === "desk" ? "desk" : "almanac";
-    document.documentElement.toggleAttribute("data-workspace", design === "workspace");
+    document.documentElement.toggleAttribute("data-workspace", design === "workspace" || design === "riviera");
+    document.documentElement.toggleAttribute("data-riviera", design === "riviera");
     var nav;
     try { nav=localStorage.getItem("daily-briefing-navigation"); } catch (_) {}
     if (nav==="top" || nav==="side") document.documentElement.dataset.navigation=nav;
-    else document.documentElement.dataset.navigation = matchMedia(design === "workspace" ? "(min-width:64rem)" : "(min-width:80rem)").matches ? "side" : "top";
+    else document.documentElement.dataset.navigation = design !== "riviera" && matchMedia(design === "workspace" ? "(min-width:64rem)" : "(min-width:80rem)").matches ? "side" : "top";
+    document.documentElement.toggleAttribute("data-riviera-top", design === "riviera" &&
+      (nav !== "side" || !matchMedia("(min-width:64rem)").matches));
     try { if (localStorage.getItem("daily-briefing-scene") === "fuji") document.documentElement.dataset.scene = "fuji"; } catch (_) {}
     try { t = localStorage.getItem("morning-ledger-theme-v1"); } catch (e) {}
     var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -41,7 +44,7 @@
     document.documentElement.setAttribute("data-appearance", selected ? t : (systemDark ? "dark" : "light"));
     if (selected) document.documentElement.setAttribute("data-theme", t);
     var metas = document.querySelectorAll('meta[name="theme-color"]');
-    var colors = design === "workspace" ? ["#ffffff","#171a21"] : design === "desk" ? ["#f6efde","#0b1914"] : ["#f4f5f2","#10191f"];
+    var colors = design === "riviera" ? ["#f3ddba","#123f6b"] : design === "workspace" ? ["#ffffff","#171a21"] : design === "desk" ? ["#f6efde","#0b1914"] : ["#f4f5f2","#10191f"];
     for (var i = 0; i < metas.length; i++) metas[i].content = colors[(selected ? t === "dark" : metas[i].media.includes("dark")) ? 1 : 0];
   })();
 </script>
@@ -191,6 +194,24 @@
     --accent:#ffab90; --accent-fill:#9b402c; --accent-hover:#ae513c; --accent-wash:#432e2c;
     --action:var(--accent); --action-hover:#ffc2b0; --action-ink:#321d16;
     --hero-a:#763727; --hero-b:#482922; --track:#343a47;
+  }
+  :root[data-design][data-workspace][data-riviera][data-appearance] {
+    --marine:#123f6b; --cream:#f3ddba; --bg:var(--cream); --ink:var(--marine);
+    --font-ui:"DM Sans",system-ui,sans-serif; --display:"Instrument Serif",Georgia,serif;
+    --ink-soft:color-mix(in srgb,var(--ink) 90%,var(--bg)); --ink-faint:color-mix(in srgb,var(--ink) 84%,var(--bg));
+    --solid:var(--bg); --inner:color-mix(in srgb,var(--bg) 76%,white); --inner-2:var(--accent-wash);
+    --glass:var(--solid); --glass-thick:var(--solid); --glass-chip:var(--inner); --lens:var(--inner);
+    --hairline:color-mix(in srgb,var(--ink) 23%,var(--bg)); --hairline-strong:color-mix(in srgb,var(--ink) 50%,var(--bg));
+    --accent:var(--ink); --accent-wash:color-mix(in srgb,var(--ink) 9%,var(--bg)); --accent-fill:var(--marine);
+    --accent-hover:#092c50; --action:var(--ink); --action-hover:var(--ink-soft); --action-ink:var(--bg);
+    --hero-a:var(--marine); --hero-b:#0a2a48; --hero-ink:var(--marine);
+    --success:var(--ink); --success-fill:var(--marine); --success-wash:var(--accent-wash); --track:var(--hairline);
+    --on-accent:var(--cream); --on-status:var(--cream); --card-depth:none; --shadow-sm:none;
+    --folio-edge:0 0 0 1px var(--hairline);
+  }
+  :root[data-design][data-workspace][data-riviera][data-appearance="dark"] {
+    --bg:var(--marine); --ink:var(--cream); --inner:#194973;
+    --accent-fill:#0b3154; --accent-hover:#092c50; --success-fill:#0b3154;
   }
   /* ---------- subject colour ----------
      Put data-subj="navy" (oxblood, navy, plum, gold, forest, teal or brick) on any container and everything inside it that uses
@@ -501,7 +522,7 @@
 <div class="page" id="pageRoot" style="display:none;">
   <div class="readonly-bar glass-thick" id="readOnlyBar" role="status" hidden><span>Daily Briefing is open in another tab. This one is read-only.</span><button class="btn-ghost glass-chip" id="useHereBtn" type="button">Use here</button></div>
   <header class="masthead folio-bar">
-      <a class="brand" href="#" aria-label="Daily Briefing home"><svg class="quill" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M3 40c4-10 14-22 27-32C18 15 12 22 8 28 8 13 20 5 37 2c-1 6-3 11-6 15l-8 2 6 1a29 29 0 0 1-10 7l-4-.2 2.5 1.7-8 3.5-5 9z"/><path d="M7 39h25v1H7z"/></svg>Daily Briefing</a>
+      <a class="brand" href="#" aria-label="Daily Briefing home"><svg class="quill" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M3 40c4-10 14-22 27-32C18 15 12 22 8 28 8 13 20 5 37 2c-1 6-3 11-6 15l-8 2 6 1a29 29 0 0 1-10 7l-4-.2 2.5 1.7-8 3.5-5 9z"/><path d="M7 39h25v1H7z"/></svg><span class="classic-title">Daily Briefing</span><span class="riviera-brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path transform="rotate(-90 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(-81 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(-72 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(-63 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(-54 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(-45 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(-36 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(-27 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(-18 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(-9 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(0 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(9 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(18 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(27 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(36 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(45 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(54 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(63 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(72 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path transform="rotate(81 32 36)" d="M30.7 21 32 9 33.3 21Z"/><path transform="rotate(90 32 36)" d="M30.7 21 32 2 33.3 21Z"/><path d="M19 36a13 13 0 0 1 26 0Z"/><path fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" d="M3 42q7-4 14 0t15 0t15 0t14 0M9 49q4-2 9 0t14 0t14 0t9 0M19 56q6 3 13 0t13 0"/></svg><span>Daily <i>Briefing</i></span></span></a>
       <button id="sidebarSwitch" type="button" aria-label="Use top tabs" title="Use top tabs" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg></button>
       <div class="tab-dock">
         <nav class="tabbar" aria-label="Sections" data-tabs="6">
@@ -513,6 +534,10 @@
           <button class="tab-btn" id="tabLearn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C10.2 5.3 7.9 4.7 4.4 4.9v12.6c3.5-.2 5.8.4 7.6 1.7 1.8-1.3 4.1-1.9 7.6-1.7V4.9c-3.5-.2-5.8.4-7.6 1.7Zm0 0v12.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Learn</span><i class="nav-line" aria-hidden="true"></i></button>
           <button class="tab-btn" id="tabBible" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.4h10.4v15.2H7.2a1.6 1.6 0 0 1-1.6-1.6V6a1.6 1.6 0 0 1 1.6-1.6Zm-1.6 13.6a1.6 1.6 0 0 1 1.6-1.6h10.4M11.6 7.6v6M9.4 9.8h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bible</span><i class="nav-line" aria-hidden="true"></i></button>
           <button class="tab-btn" id="tabHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25M4.6 4.6v3.6h3.6M12 8.1v4.2l2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span><i class="nav-line" aria-hidden="true"></i></button>
+          <details id="rivieraMore">
+            <summary aria-label="More sections" title="More sections">•••</summary>
+            <div><a href="#review">Weekly review</a><a href="#dispatch">Dispatch</a><a href="#bible">Bible</a><a href="#history">History</a></div>
+          </details>
         </nav>
         <nav class="study-links" aria-label="Study shortcuts">
           <strong class="study-heading">Study</strong>
@@ -538,6 +563,7 @@
         </div>
             <strong>Style</strong>
             <div class="modes" role="group" aria-label="Style">
+              <button type="button" data-design-choice="riviera">Riviera</button>
               <button type="button" data-design-choice="workspace">Workspace</button>
               <button type="button" data-design-choice="almanac">Almanac</button>
               <button type="button" data-design-choice="desk">Desk</button>
@@ -560,6 +586,8 @@
       </div>
       <div class="account-row"><span class="net-pill is-warn" id="saveWarning" role="alert" title="This device’s storage is full or blocked, so your latest change may not be kept. Free some space or leave private browsing." hidden>Not saved on this device</span><span class="net-pill is-quiet" id="syncStatus" role="status" hidden>Saved on this device · sync pending</span><span class="net-pill" id="netStatus" role="status" title="Changes are saved on this device and sync when you’re back online." hidden>Offline</span></div>
   </header>
+  <section id="rivieraHero" hidden></section>
+  <dialog id="rivieraGallery" aria-label="Riviera scenes"></dialog>
   <div class="front">
     <div class="mast-main">
       <div class="folio-date"><span class="daylight" aria-hidden="true"><svg class="ink-icon sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.3M12 20v2.2M1.8 12H4m16 0h2.2M4.8 4.8l1.6 1.6m11.2 11.2 1.6 1.6m0-14.4-1.6 1.6M6.4 17.6l-1.6 1.6"/></svg><svg class="ink-icon moon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M21 14A9.1 9.1 0 1 1 10 3a7.7 7.7 0 0 0 11 11Z"/></svg></span><div id="dateLine"></div></div>
@@ -681,6 +709,7 @@
 <div class="shell-toast glass-thick" id="noteStatus" role="status" hidden></div>
 <div class="shell-toast glass-thick" id="updateToast" role="status" hidden><span>Updated. Reload to use the new version.</span><button class="btn primary" type="button" id="updateReload">Reload</button></div>
 
+<script defer src="riviera.js"></script>
 <script src="motion.js"></script>
 <script src="learn.js"></script>
 <!-- Feature modules. Each is optional: every call into them is guarded, so a missing file never breaks the page. -->
@@ -1062,7 +1091,7 @@
 
   // ==================== Appearance: Auto / Light / Dark ====================
   var THEME_KEY = "morning-ledger-theme-v1";
-  var DESIGN_COLORS = { workspace: {light:"#ffffff",dark:"#171a21"}, desk: {light:"#f6efde", dark:"#0b1914"}, almanac: {light:"#f4f5f2", dark:"#10191f"} };
+  var DESIGN_COLORS = { riviera: {light:"#f3ddba",dark:"#123f6b"}, workspace: {light:"#ffffff",dark:"#171a21"}, desk: {light:"#f6efde", dark:"#0b1914"}, almanac: {light:"#f4f5f2", dark:"#10191f"} };
   var systemAppearance = window.matchMedia("(prefers-color-scheme: dark)");
   var reduceMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Crossfade the visible page once, never the colors and shadows of every descendant.
@@ -1088,6 +1117,7 @@
     paintTheme(mode);
   }
   var onStyleChange;
+  function riviera() { return document.documentElement.hasAttribute("data-riviera"); }
   function workspace() { return document.documentElement.hasAttribute("data-workspace"); }
   function paintTheme(mode) {
     var root = document.documentElement;
@@ -1098,7 +1128,7 @@
     document.querySelectorAll("[data-scene-choice]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.sceneChoice === (root.dataset.scene || "alps")));
     });
-    var style = workspace() ? "workspace" : root.dataset.design;
+    var style = riviera() ? "riviera" : workspace() ? "workspace" : root.dataset.design;
     var THEME_COLORS = DESIGN_COLORS[style];
     document.querySelectorAll("[data-design-choice]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.designChoice === style));
@@ -1119,7 +1149,8 @@
       b.onclick = function () {
         var style = b.dataset.designChoice;
         document.documentElement.dataset.design = style === "desk" ? "desk" : "almanac";
-        document.documentElement.toggleAttribute("data-workspace", style === "workspace");
+        document.documentElement.toggleAttribute("data-workspace", style === "workspace" || style === "riviera");
+        document.documentElement.toggleAttribute("data-riviera", style === "riviera");
         if (onStyleChange) onStyleChange();
         try { localStorage.setItem("daily-briefing-design",style); } catch (_) {}
         applyTheme(document.documentElement.dataset.theme || "auto",false);
@@ -1205,6 +1236,7 @@
     }
   });
   // A name is only displayed from the active sign-in, never inferred from a mailbox or cached.
+  var firstName = "", updateRiviera;
   function greet() {
     document.getElementById("dateLine").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
     var meta = (currentUser && currentUser.user_metadata) || {};
@@ -1213,6 +1245,8 @@
     var first = (typeof meta.given_name === "string" && meta.given_name.trim()) || parts[0] || "";
     var last = (typeof meta.family_name === "string" && meta.family_name.trim()) || (parts.length > 1 ? parts[parts.length - 1] : "");
     if (first.length > 32 || first.includes("@")) first = "";
+    firstName = first;
+    if (updateRiviera) updateRiviera();
     if (first) document.getElementById("monogram").textContent = (first.slice(0,1) + last.slice(0,1)).toLocaleUpperCase();
     var hour = new Date().getHours();
     document.getElementById("pageRoot").classList.toggle("after-dusk",hour>=18 || hour<5);
@@ -1639,10 +1673,23 @@
     callModule(window.DispatchDesk, "layout");
   }
   layoutChecklist();
-  var foldedPeriods = new Set();
+  // In Riviera start with the current period and Anytime open. Keep manual
+  // choices in this tab, separately from the Workspace checklist.
+  var workspaceFolds = new Set(), rivieraFolds = new Set([0,1,2]);
+  rivieraFolds.delete(activePeriod());
+  function foldedPeriods() { return riviera() ? rivieraFolds : workspaceFolds; }
+  function revealPeriod(slot) {
+    rivieraFolds.delete(slot);
+    var toggle = checklistRows.querySelector('[data-period="' + slot + '"] .period-toggle');
+    if (toggle && riviera()) toggle.setAttribute("aria-expanded", "true");
+  }
   var checklistRows = checklistEl.querySelector("#checklist-rows");
   var nowFilter = document.getElementById("routineNow");
   nowFilter.onclick = function () {
+    if (riviera() && nowFilter.getAttribute("aria-pressed") !== "true") {
+      revealPeriod(activePeriod());
+      revealPeriod(3);
+    }
     nowFilter.setAttribute("aria-pressed", String(nowFilter.getAttribute("aria-pressed") !== "true"));
     paintChecklist(plannedToday());
   };
@@ -1655,6 +1702,7 @@
   function updatePeriod() {
     if (document.hidden || observedPeriod === activePeriod()) return;
     observedPeriod = activePeriod();
+    revealPeriod(observedPeriod);
     greet();
     paintChecklist(plannedToday());
   }
@@ -1680,7 +1728,7 @@
       if (!rows) return "";
       var label = '<span class="routine-sun" aria-hidden="true">' + ROUTINE[i].mark + '</span>' +
         ROUTINE[i].name + '<span class="part-count"></span>';
-      if (workspace()) label = '<button type="button" class="period-toggle" aria-expanded="' + !foldedPeriods.has(i) + '">' + label + '</button>';
+      if (workspace()) label = '<button type="button" class="period-toggle" aria-expanded="' + !foldedPeriods().has(i) + '">' + label + '</button>';
       return '<section class="routine-part" data-period="' + i + '"><h3>' + label + '</h3>' + rows + '</section>';
     }).join("");
     checklistRows.querySelectorAll(".routine-row").forEach(function (row) {
@@ -1772,8 +1820,9 @@
     var toggle = e.target.closest(".period-toggle");
     if (toggle && e.type === "click") {
       var slot = +toggle.closest(".routine-part").dataset.period;
-      if (foldedPeriods.has(slot)) foldedPeriods.delete(slot); else foldedPeriods.add(slot);
-      toggle.setAttribute("aria-expanded", String(!foldedPeriods.has(slot)));
+      var folded = foldedPeriods();
+      if (folded.has(slot)) folded.delete(slot); else folded.add(slot);
+      toggle.setAttribute("aria-expanded", String(!folded.has(slot)));
       return;
     }
     var row = e.target.closest(".routine-row");
@@ -3062,6 +3111,7 @@
     document.getElementById("totalCount").textContent = c.total;
     var meter = checklistEl.querySelector(".habit-bar");
     meter.querySelector("span").textContent = done + " / " + c.total;
+    meter.style.setProperty("--segments", Math.min(30, Math.max(1,c.total)));
     meter.style.setProperty("--completed", (c.total ? 100 * done / c.total : 0) + "%");
     document.getElementById("progressRing").style.strokeDashoffset = (RING_C * (1 - (c.total ? done / c.total : 0))).toFixed(2);
     document.getElementById("habitMeter").style.strokeDashoffset = String(c.total ? 100 - 100 * Math.min(1,done/c.total) : 100);
@@ -3353,11 +3403,29 @@
   var fixedNavigation=false;
   try { fixedNavigation=["top","side"].includes(localStorage.getItem("daily-briefing-navigation")); } catch (_) {}
   function autoNavigation() {
-    if (!fixedNavigation) document.documentElement.dataset.navigation=(workspace()?tabletNavigation:wideNavigation).matches?"side":"top";
+    if (!fixedNavigation) document.documentElement.dataset.navigation=!riviera() && (workspace()?tabletNavigation:wideNavigation).matches?"side":"top";
     reflectSidebar();
   }
   wideNavigation.addEventListener("change",autoNavigation);
   tabletNavigation.addEventListener("change",autoNavigation);
+  var sectionMenu = document.getElementById("rivieraMore");
+  document.addEventListener("click", function (event) {
+    if (!sectionMenu.contains(event.target) || event.target.closest("a")) sectionMenu.open = false;
+  });
+  sectionMenu.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") { sectionMenu.open = false; sectionMenu.querySelector("summary").focus(); }
+  });
+  updateRiviera = function () {
+    if (!domReady) return;
+    var hero = document.getElementById("rivieraHero");
+    // Month scrolls through several months above the selected one. Keep the
+    // banner with its controls so the initial jump doesn't scroll it away.
+    var calendar = currentView === "month" && riviera() && document.querySelector("#view-month .mo-head");
+    if (calendar && hero.parentElement !== calendar) calendar.prepend(hero);
+    if (!calendar && hero.parentElement.id !== "pageRoot") sectionMenu.closest("header").after(hero);
+    var view = currentView === "learn" && hashParts().length > 1 ? "other" : currentView;
+    callModule(window.Riviera, "update", [view, firstName]);
+  };
   onStyleChange = function () {
     autoNavigation();
     closeShortcuts();
@@ -3367,6 +3435,7 @@
   };
   function reflectSidebar() {
     var shown = document.documentElement.dataset.navigation !== "top";
+    document.documentElement.toggleAttribute("data-riviera-top", riviera() && !(shown && tabletNavigation.matches));
     moreToday.hidden = !workspace() || (shown && tabletNavigation.matches);
     if (moreToday.hidden) closeShortcuts();
     sidebarSwitch.setAttribute("aria-pressed", String(shown));
@@ -3395,7 +3464,7 @@
     if (!force && currentView && location.hash === routedHash) return;
     routedHash = location.hash;
     var parts = hashParts(), r = routeOf(parts), prevView = currentView;
-    document.querySelectorAll(".study-links a, #reviewShortcut, #monthShortcut").forEach(function (link) {
+    document.querySelectorAll(".study-links a, #rivieraMore a, #reviewShortcut, #monthShortcut").forEach(function (link) {
       if (link.hash === location.hash || location.hash.startsWith(link.hash + "/")) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
@@ -3417,6 +3486,8 @@
       if (crossword) crossword.sync();
       if (prevView !== null) window.scrollTo(0, 0);
     }
+    sectionMenu.open = false;
+    updateRiviera();
     if ((entered || force) && r.view === "history") renderHistoryTab();
     if ((entered || force) && r.view === "deck") callModule(window.Deck, "show", [views.deck]);
     if (r.view === "focus" || prevView === "focus") callModule(window.Focus, "show", [r.view === "focus", r.filter]);
@@ -3647,6 +3718,7 @@
         mountFrenchCourse();
         callModule(window.BriefFinder,"refreshStudy");
         refreshShortcuts();
+        if (currentView === "learn") updateRiviera();
         if (currentView === "history") renderHistoryTab();
         if (fifteen) fifteen.paint();
       }
@@ -3673,7 +3745,7 @@
     var a = document.activeElement;
     var busy = sessionInProgress() || (currentView !== "today" && currentView !== "history") ||
       (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) ||
-      (crossword && crossword.busy()) || !!document.querySelector(".hb-dialog[open], #finder[open]");
+      (crossword && crossword.busy()) || !!document.querySelector(".hb-dialog[open], #finder[open], #rivieraGallery[open]");
     if (busy) return false;
     location.reload();
     return true;

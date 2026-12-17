@@ -680,7 +680,8 @@
       if (workspace) {
         if (!workspaceLayout) previouslyOpen = quick.open;
         quick.open = true;
-        board.append(quick,heading,week,form,hint,filters,list,footer);
+        if (document.documentElement.hasAttribute("data-riviera")) board.append(heading,quick,week,form,hint,filters,list,footer);
+        else board.append(quick,heading,week,form,hint,filters,list,footer);
         // Place Dispatch after the habits and study controls in keyboard order.
         opts.coverBefore?.before(cover);
         if (input.value.trim() || when.value) showPlan(true);

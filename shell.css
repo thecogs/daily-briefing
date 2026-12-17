@@ -2362,7 +2362,7 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
 [data-workspace] #pageRoot .front .mast-main #openFocus:hover {background:var(--inner)}
 [data-workspace] #pageRoot .front .mast-main #navSub .folio-dial {width:1.65rem}
 #appearanceMenu .look-panel .modes:has([data-design-choice]) {display:grid;grid-template-columns:1fr 1fr}
-#appearanceMenu [data-design-choice="workspace"] {grid-column:1/-1}
+#appearanceMenu .look-panel .modes [data-design-choice] {min-height:44px}
 
 .habit-bar {display:none}
 [data-workspace] #pageRoot .front #moreToday {display:inline-flex;color:var(--accent)}
@@ -2381,3 +2381,197 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
 .habit-bar i::after {content:"";display:block;width:var(--completed);height:100%;background:var(--success)}
 @media(max-width:31rem) {.habit-bar i {display:none}}
 @media(max-width:23rem) {[data-workspace] .habit-bar {display:none}}
+
+/* Riviera. Reuse the live planner and the same compact sidebar as Workspace. */
+@font-face {font-family:"DM Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url("vendor/dm-sans.woff2") format("woff2")}
+@font-face {font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("vendor/instrument-serif.woff2") format("woff2")}
+@font-face {font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("vendor/instrument-serif-italic.woff2") format("woff2")}
+.riviera-brand,#rivieraMore {display:none}
+:root[data-riviera] {--book:95rem;--rv-pad:clamp(1rem,5vw,4.8rem)}
+:root[data-riviera] #pageRoot .brand :is(.classic-title,.quill) {display:none}
+:root[data-riviera] #pageRoot .riviera-brand {
+  display:flex;align-items:center;gap:.33em;font:400 1.5rem/1.1 var(--display);
+  letter-spacing:-.025em;white-space:nowrap;color:var(--ink)
+}
+:root[data-riviera] #pageRoot .riviera-brand svg {width:1.1em;height:1.1em}
+:root[data-riviera-top] {--frame:var(--rv-pad);--chrome-top:calc(5.8rem + env(safe-area-inset-top))}
+:root[data-riviera-top] body[data-tab] {
+  padding:env(safe-area-inset-top) max(var(--rv-pad),env(safe-area-inset-right)) var(--chrome-bottom) max(var(--rv-pad),env(safe-area-inset-left))
+}
+:root[data-riviera-top] #pageRoot > header.masthead.folio-bar {
+  grid-template-columns:1fr auto 1fr;top:env(safe-area-inset-top);margin:0;gap:0 .6rem;
+  padding:clamp(.6rem,1.25vw,1.15rem) 0;min-height:4.2rem;border-radius:0;background:var(--bg);border:none
+}
+:root[data-riviera-top] #pageRoot > header.folio-bar::before {
+  display:block;inset:calc(-1 * env(safe-area-inset-top)) calc(-1 * var(--rv-pad)) 0;
+  background:var(--bg);border-radius:0;box-shadow:none;backdrop-filter:none
+}
+:root[data-riviera-top] #pageRoot .riviera-brand {font-size:clamp(1.75rem,2.85vw,2.65rem)}
+:root[data-riviera-top] #pageRoot .folio-bar .tabbar {
+  position:static;display:flex;gap:clamp(.3rem,1.65vw,2rem);align-items:center;justify-content:space-between;
+  margin:0;padding:0;width:100%;max-width:none;box-shadow:none;border-radius:0;background:none;backdrop-filter:none
+}
+:root[data-riviera-top] #pageRoot .folio-bar .tab-btn {
+  display:flex;min-height:44px;padding:0 .25rem;border-radius:0;font:600 clamp(.88rem,1.22vw,1.125rem)/1.25 var(--font-ui);color:var(--ink)
+}
+:root[data-riviera-top] #pageRoot .folio-bar :is(.tab-btn svg,.tab-btn .nav-line,#tabBible,#tabDispatch,#tabHistory,#reviewShortcut) {display:none}
+:root[data-riviera-top] #pageRoot .folio-bar #monthShortcut {display:flex;text-decoration:none}
+:root[data-riviera-top] #pageRoot .folio-bar .tab-btn[aria-current],
+:root[data-riviera-top] #pageRoot #rivieraMore:has([aria-current]) summary {box-shadow:inset 0 -2px var(--ink)}
+:root[data-riviera-top] #pageRoot #accountMenu summary {color:var(--bg);background:var(--ink)}
+:root[data-riviera-top] #rivieraMore {display:block;position:relative}
+#rivieraMore summary {display:grid;place-items:center;width:44px;height:44px;cursor:pointer;list-style:none;letter-spacing:.15em}
+#rivieraMore div {position:absolute;right:0;top:100%;width:12rem;padding:.4rem;background:var(--bg);border:1px solid var(--hairline);border-radius:.7rem;box-shadow:var(--shadow-lg)}
+#rivieraMore a {display:flex;align-items:center;min-height:44px;padding:0 .7rem;color:var(--ink);text-decoration:none}
+#rivieraMore a:is(:hover,[aria-current]) {background:var(--accent-wash)}
+@media (max-width:63.999rem) {
+  :root[data-riviera-top] #pageRoot > header.masthead.folio-bar {grid-template-columns:auto 1fr auto}
+  :root[data-riviera-top] #pageRoot .folio-bar .tab-dock {justify-self:center}
+  :root[data-riviera-top] #pageRoot .folio-bar .mast-side {grid-column:3;gap:0}
+}
+@media (max-width:47.999rem) {
+  :root[data-riviera-top] {--chrome-top:calc(6rem + env(safe-area-inset-top));--chrome-bottom:calc(2rem + env(safe-area-inset-bottom))}
+  :root[data-riviera-top] #pageRoot > header.masthead.folio-bar {position:sticky;top:env(safe-area-inset-top);grid-template-columns:1fr auto;padding:.35rem 0 0;gap:0}
+  :root[data-riviera-top] #pageRoot .folio-bar .tab-dock {display:block;grid-area:2/1/3/-1;width:100%}
+  :root[data-riviera-top] #pageRoot .folio-bar .tab-dock::before {display:none}
+  :root[data-riviera-top] #pageRoot .folio-bar .mast-side {grid-area:1/2;margin-right:-.35rem}
+  :root[data-riviera-top] #pageRoot .folio-bar .account-row {grid-row:3}
+  :root[data-riviera-top] #pageRoot .folio-bar .riviera-brand {font-size:clamp(1.45rem,7vw,1.85rem)}
+  :root[data-riviera-top] #pageRoot .folio-bar .tab-btn {font-size:.9rem}
+}
+@media (max-width:22rem) {
+  :root[data-riviera-top] #pageRoot .folio-bar .riviera-brand {font-size:1.34rem}
+  :root[data-riviera-top] #pageRoot .folio-bar .tab-btn {font-size:.8rem}
+}
+
+/* One daily photograph strip, including inside the scrolling month header. */
+#rivieraHero {
+  display:grid;grid-template-columns:46% 54%;container-type:inline-size;
+  margin:0 calc(-1 * var(--rv-pad));background:var(--ink);color:var(--bg);min-width:0
+}
+:root:not([data-riviera-top]) #rivieraHero {margin:0;border-radius:var(--radius);overflow:hidden}
+#rivieraHero .heroText {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  min-height:28cqw;padding:2.5cqw 1cqw 2.5cqw 5cqw;min-width:0;overflow-wrap:anywhere
+}
+#rivieraHero .tag {display:flex;align-items:center;gap:.7em;font:700 clamp(.66rem,1cqw,.88rem)/1.3 var(--font-ui);letter-spacing:.15em;text-transform:uppercase}
+#rivieraHero .tag svg {width:1.8em;height:1.8em;flex:none}
+#rivieraHero h1 {margin:1.3cqw 0 0;color:inherit;font:400 8.45cqw/.96 var(--display);letter-spacing:-.03em}
+#rivieraHero h1 i:not(.inline) {display:block}
+#rivieraHero.compact h1 {font-size:7cqw}
+#rivieraHero.compact .heroText {min-height:18cqw}
+#rivieraHero button.strips {
+  display:grid;position:relative;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch;
+  background:none;min-width:0;border:none;padding:0;cursor:pointer
+}
+#rivieraHero .strips:focus-visible {outline:3px solid var(--cream);outline-offset:-5px}
+#rivieraHero .picture,#rivieraGallery .picture {
+  display:block;background-size:cover;background-position:center;background-repeat:no-repeat
+}
+#rivieraHero .photoIcon {
+  display:grid;place-items:center;position:absolute;bottom:clamp(9px,1.3cqw,24px);right:clamp(9px,1.3cqw,24px);
+  width:36px;height:36px;border-radius:50%;color:var(--cream);background:var(--marine)
+}
+#rivieraHero .photoIcon svg {width:18px;height:18px}
+#rivieraHero .strips:hover .photoIcon {background:var(--cream);color:var(--marine)}
+@container (max-width:40rem) {
+  #rivieraHero .heroText {min-height:45cqw;padding-left:4.5cqw}
+  #rivieraHero.compact .heroText {min-height:35cqw}
+  #rivieraHero .tag {font-size:clamp(.58rem,2.45cqw,.8rem);letter-spacing:.08em}
+  #rivieraHero h1 {font-size:8.95cqw;margin-top:3cqw}
+  #rivieraHero.compact h1 {font-size:8.5cqw}
+  #rivieraHero button.strips {grid-template-columns:repeat(2,1fr)}
+  #rivieraHero .picture:nth-child(n+3) {display:none}
+  #rivieraHero .photoIcon {width:30px;height:30px}
+}
+@media(max-width:40rem){#rivieraHero {grid-template-columns:51% 49%}}
+#view-month #rivieraHero {grid-column:1/-1;margin:0}
+#view-month #rivieraHero .heroText {min-height:clamp(4rem,12cqw,7.5rem);padding-block:.55rem}
+#view-month #rivieraHero h1 {margin:.25rem 0 0;font-size:clamp(1.8rem,5cqw,4rem)}
+@media(max-height:34rem){#view-month #rivieraHero {display:none}}
+#rivieraGallery {
+  width:min(620px,94vw);max-height:min(740px,92dvh);overflow:auto;overscroll-behavior:contain;
+  padding:20px 24px;background:var(--bg);color:var(--ink);border:1px solid var(--hairline-strong);
+  border-radius:1rem;font:500 .94rem/1.4 var(--font-ui)
+}
+#rivieraGallery::backdrop {background:color-mix(in srgb,var(--marine) 70%,transparent)}
+#rivieraGallery button {border:none;cursor:pointer;color:inherit;font:inherit;background-color:transparent}
+#rivieraGallery .spread,#rivieraGallery .actionsRow {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#rivieraGallery h3 {margin:0;font:400 2rem/1.15 var(--display)}
+#rivieraGallery .small {font-size:.875rem}
+#rivieraGallery svg {width:20px;height:20px}
+#rivieraGallery .icon {display:grid;place-items:center;width:44px;height:44px}
+#rivieraGallery .sets {display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:14px 0 20px}
+#rivieraGallery .setName {margin:0 0 6px;font-weight:650;font-size:14px}
+#rivieraGallery .previews {display:grid;grid-template-columns:repeat(4,1fr);aspect-ratio:2.15;gap:1px}
+#rivieraGallery .picture {border-radius:0;min-width:0;position:relative}
+#rivieraGallery .picture:is(:hover,:focus-visible) {outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+#rivieraGallery .picture[aria-pressed=true]::after {
+  content:"1";color:var(--cream);background:var(--marine);position:absolute;top:4px;left:4px;border-radius:50%;
+  font-size:12px;line-height:22px;width:22px;font-weight:700;border:1px solid var(--cream)
+}
+#rivieraGallery .pill {display:flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border-radius:2rem;border:1px solid var(--hairline-strong)}
+#rivieraGallery .solid {color:var(--bg);background:var(--ink)}
+@media (max-width:32rem) {
+  #rivieraGallery {padding:14px 16px}
+  #rivieraGallery .sets {grid-template-columns:1fr;gap:13px}
+  #rivieraGallery .previews {aspect-ratio:2.45}
+  #rivieraGallery .actionsRow {position:sticky;bottom:-14px;background:var(--bg);z-index:3;padding:9px 0}
+}
+
+/* Today keeps one copy of each live task, draft and habit. */
+:root[data-riviera] body[data-tab="today"] #pageRoot .front {width:100%;max-width:none;padding-top:.5rem}
+:root[data-riviera] #pageRoot:has(#rivieraHero:not([hidden])) .front .mast-main {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+:root[data-riviera] #pageRoot:has(#rivieraHero:not([hidden])) .front :is(.folio-date,#greeting) {display:none}
+:root[data-riviera] #pageRoot .front #navSub {max-width:none;gap:.4rem}
+:root[data-riviera] #pageRoot .front #navNext {display:none}
+:root[data-riviera] #pageRoot #todayLinks {flex-basis:100%}
+:root[data-riviera] #pageRoot :is(#dayDesk .dp-h,#checklist-label) {font:400 clamp(2.2rem,4vw,3.65rem)/1.12 var(--display);letter-spacing:-.025em}
+:root[data-riviera] #dayDesk .dp-planner-head {margin:0 0 1.2rem}
+:root[data-riviera] #dayDesk .dp-plan {border:1px solid var(--hairline);border-radius:2rem;padding:0 .8rem}
+:root[data-riviera] #dayDesk .qa-line {border:1px solid var(--hairline-strong);border-radius:.6rem;padding:.28rem;background:var(--inner)}
+:root[data-riviera] #dayDesk .qa-form .qa-input {border:none;background:none;box-shadow:none}
+:root[data-riviera] #dayDesk .qa-form .qa-input:focus {outline:2px solid var(--accent);outline-offset:-2px}
+:root[data-riviera] #dayDesk .dp-board .dp-filter {background:none;color:var(--ink)}
+:root[data-riviera] #pageRoot #tile-checklist .hb-tile-head {position:relative;padding-bottom:1.6rem}
+:root[data-riviera] #pageRoot .habit-bar {display:flex;font-weight:650}
+:root[data-riviera] .habit-bar i {
+  display:block;position:absolute;bottom:.25rem;left:0;height:.42rem;width:100%;border-radius:0;
+  mask:linear-gradient(to right,black calc(100% - 3px),transparent 0) left/ calc(100% / var(--segments,14)) 100%
+}
+:root[data-riviera] .habit-bar i::after {border-radius:0}
+:root[data-riviera] #pageRoot .front .routine-row {min-height:3.2rem}
+.ln-library-heading {display:none}
+:root[data-riviera] #pageRoot :is(.ln-banner,.ln-library .ln-heading) {display:none}
+:root[data-riviera] #pageRoot .ln-library-heading {display:inline}
+:root[data-riviera] #pageRoot .ln-catalogue .ln-card {border-top:1px solid var(--hairline-strong);padding-top:1rem}
+:root[data-riviera] #pageRoot .ln-card-main .ln-cover {display:none}
+:root[data-riviera] #pageRoot .ln-card-title {font:400 clamp(1.8rem,2.45vw,2.3rem)/1.1 var(--display);letter-spacing:-.018em}
+:root[data-riviera] #pageRoot .ln-library > .cb-heading {margin-top:1rem}
+@media (min-width:48rem) {
+  :root[data-riviera] body[data-tab="today"] #pageRoot .front:not(:has(.dp-overview,.dp-editor)) {
+    display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-rows:auto auto;
+    column-gap:4vw;align-items:start
+  }
+  :root[data-riviera] body[data-tab="today"] #pageRoot .front > :is(.dp-cover,#fifteen,#tile-completed,#runStrip) {grid-area:auto/1/auto/-1}
+  :root[data-riviera] #pageRoot .front:is(:has(.dp-overview),:has(.dp-editor)) #tile-checklist {padding-left:0;border:none}
+  :root[data-riviera] #pageRoot .front #dayDesk .dp-board {grid-area:2/1}
+  :root[data-riviera] #pageRoot .front #tile-checklist {grid-area:2/2;border-left:1px solid var(--hairline);padding-left:3vw}
+}
+@media(max-width:47.999rem) {
+  :root[data-riviera] #pageRoot .front #tile-checklist {padding-top:1.35rem;border-top:1px solid var(--hairline-strong)}
+  :root[data-riviera] #pageRoot .front .mast-main #navSub {font-size:.8rem;width:44px;min-width:44px;justify-content:center;margin:0}
+  :root[data-riviera] #pageRoot .front .mast-main #navSub .chev {display:none}
+  :root[data-riviera] #pageRoot .front .mast-main .daily-links button {font-size:.8rem;padding-inline:.32rem;gap:.22rem}
+  :root[data-riviera] #pageRoot .front .mast-main .daily-links {flex:1;justify-content:space-between}
+  :root[data-riviera] #pageRoot .front #navSub .next-copy {display:none}
+  :root[data-riviera] #pageRoot .front .daily-links {flex-wrap:wrap;gap:0}
+}
+
+:root[data-riviera] #pageRoot:has(#rivieraHero:not([hidden])) #view-focus > .fc-head :is(h1,.fc-date) {display:none}
+:root[data-riviera] #pageRoot #view-month .mo-title {font-weight:400;letter-spacing:-.015em}
+:root[data-riviera] #pageRoot #tile-checklist .period-toggle .part-count {margin-left:auto}
+:root[data-riviera] .period-toggle::after {margin-left:.4rem}
+@media(max-width:23rem){
+  :root[data-riviera] #pageRoot .front .mast-main .daily-links svg {display:none}
+}

@@ -1505,7 +1505,7 @@
     });
     // The illustrated banner is always in the markup but only shows in the workspace style
     // (learn.css), so switching styles takes effect without a re-render.
-    let html = '<div class="ln-page ln-library">' + BANNER + '<header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus>Learn</h2>'+
+    let html = '<div class="ln-page ln-library">' + BANNER + '<header class="cb-heading"><h2 class="page-title" tabindex="-1" data-focus><span class="ln-heading">Learn</span><span class="ln-library-heading">Course library</span></h2>'+
       '<div class="cb-search"><input type="search" maxlength="80" placeholder="Search lessons…" aria-label="Search lessons"><div class="cb-results" hidden aria-live="polite"></div></div></header>' +
       '<div class="cb-stats">'+(done || p.answered || streak ? '<span><strong>'+done+'</strong> '+(done === 1 ? "lesson" : "lessons")+' finished</span>' +
       '<span><strong>'+streak+'</strong> day streak</span><span>'+

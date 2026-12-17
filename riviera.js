@@ -68,7 +68,7 @@
     return !isNaN(t) && new Date(t).toISOString().slice(0, 10) === day;
   }
   function defaultSet(view, day) {
-    if (!(view in GROUP) || !validDay(day)) return null;
+    if (!Object.hasOwn(GROUP, view) || !validDay(day)) return null;
     var d = Date.parse(day + "T00:00:00Z") / 864e5 - EPOCH;
     var group = mod(GROUP[view] + d, 6), phase = mod(Math.floor(d / 6), 2);
     return setFor(group * 4 + phase * 2);
@@ -138,7 +138,7 @@
     }
     function enabled() {
       var root = doc && doc.documentElement;
-      return !!(root && root.hasAttribute && root.hasAttribute("data-riviera")) && (view in VIEWS);
+      return !!(root && root.hasAttribute && root.hasAttribute("data-riviera")) && Object.hasOwn(VIEWS, view);
     }
     function today() {
       var e = eastern(now());
@@ -212,7 +212,11 @@
       p.hero.hidden = false;
       shownKey = key(e);
       if (hadFocus) s.focus({ preventScroll: true });
-      if (p.dialog && p.dialog.open) fillPicker(p.dialog);
+      if (p.dialog && p.dialog.open) {
+        var action = doc.activeElement?.getAttribute("data-riviera");
+        fillPicker(p.dialog);
+        (find(p.dialog, action || "close") || find(p.dialog, "close")).focus({ preventScroll: true });
+      }
       schedule();
     }
     function key(e) { return view + "|" + first + "|" + e.day + "|" + salutation(e.hour); }
@@ -249,7 +253,7 @@
       mix.appendChild(doc.createTextNode("Shuffle"));
       row.appendChild(reset); row.appendChild(mix);
       dialog.setAttribute("aria-labelledby", "rivieraGalleryTitle");
-      dialog.replaceChildren(head, el("div", "small", "Pick the first scene for " + VIEWS[view] + ". The rest of its set follows."), sets, row);
+      dialog.replaceChildren(head, el("div", "small", "Pick the first scene for " + VIEWS[view] + ". Your choice lasts until reload or midnight Eastern."), sets, row);
       if (!dialog.rivieraBound) {
         dialog.rivieraBound = true;
         dialog.addEventListener("click", onPicker);
@@ -325,7 +329,7 @@
 
     function update(nextView, firstName) {
       try {
-        view = typeof nextView === "string" && nextView in VIEWS ? nextView : "other";
+        view = typeof nextView === "string" && Object.hasOwn(VIEWS, nextView) ? nextView : "other";
         first = cleanName(firstName);
         if (!doc) return;
         listen();

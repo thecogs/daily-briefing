@@ -55,6 +55,7 @@ test('on 2026-12-17 each view shows the mockup set',()=>{
   assert.deepEqual(plain(Riv.defaultSet('month','2026-12-17')),[4,5,6,7]);
   assert.deepEqual(plain(Riv.defaultSet('learn','2026-12-17')),[16,17,18,19]);
   assert.equal(Riv.defaultSet('other','2026-12-17'),null);
+  assert.equal(Riv.defaultSet('constructor','2026-12-17'),null);
   assert.equal(Riv.defaultSet('today','2026-02-30'),null);
 });
 
@@ -168,6 +169,16 @@ test('picker: pick, shuffle and reset last for the view until Eastern midnight',
   s.advance('2026-12-18T05:00:30Z');
   assert.deepEqual(s.pics(),[4,5,6,7],'override dropped and next day shown at midnight');
   assert.equal(s.hero.byClass('tag')[0].textContent,'Good morning, Ian');
+});
+
+test('an open picker keeps keyboard focus as the daily set changes',()=>{
+  const s=setup({at:'2026-12-18T04:59:00Z'});
+  s.R.update('today','Ian');
+  s.hero.act('photos').click();
+  s.dialog.act('pick:9').focus();
+  s.advance('2026-12-18T05:00:30Z');
+  assert.equal(s.doc.activeElement,s.dialog.act('pick:9'));
+  assert.equal(s.dialog.act('pick:4').getAttribute('aria-pressed'),'true');
 });
 
 test('deterministic across instances (reload)',()=>{
