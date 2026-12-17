@@ -6,7 +6,7 @@ import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html",import.meta.url),"utf8");
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-function boot(width, design, navigation) {
+function boot(width, design, navigation, expectedRiviera = !design || design === "riviera") {
   const flags = new Set();
   const root = {
     dataset:{},
@@ -20,13 +20,21 @@ function boot(width, design, navigation) {
     window:{matchMedia:()=>({matches:false})},
     matchMedia(query) { return {matches:width>=Number(query.match(/(\d+)rem/)[1])*16}; }
   });
+  assert.equal(flags.has("data-riviera"),expectedRiviera);
   return [flags.has("data-workspace"),root.dataset.design,root.dataset.navigation];
 }
 
 test("Workspace starts with the tablet sidebar, including the narrow rail at 1024",()=>{
-  assert.deepEqual(boot(1023),[true,"almanac","top"]);
-  assert.deepEqual(boot(1024),[true,"almanac","side"]);
+  assert.deepEqual(boot(1023,"workspace"),[true,"almanac","top"]);
+  assert.deepEqual(boot(1024,"workspace"),[true,"almanac","side"]);
   assert.deepEqual(boot(1100,"workspace"),[true,"almanac","side"]);
+});
+
+test("Riviera defaults to top navigation and shares Workspace planner controls",()=>{
+  assert.deepEqual(boot(390),[true,"almanac","top"]);
+  assert.deepEqual(boot(1440),[true,"almanac","top"]);
+  assert.deepEqual(boot(1440,"riviera","side"),[true,"almanac","side"]);
+  assert.deepEqual(boot(1440,"unknown",null,true),[true,"almanac","top"]);
 });
 
 test("First paint respects the saved design and navigation overrides",()=>{

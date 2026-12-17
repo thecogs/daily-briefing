@@ -16,7 +16,7 @@
  */
 "use strict";
 
-var VERSION = "2026-12-16.workspace-5";
+var VERSION = "2026-12-17.riviera-1";
 var BIBLE_VERSION = "1";
 // Cache names carry this app's scope, so clean-up can never touch another app's caches on the same origin
 // (GitHub Pages serves several project sites from one origin).
@@ -29,12 +29,14 @@ var NETWORK_TIMEOUT = 4000;
 // install at all and the previous one (with its complete cache) stays in charge.
 var CORE = [
   "./", "index.html", "state.js", "motion.js", "folio.css", "history.css", "history.js", "practice.js", "run.js", "markets.js", "alpine.svg", "fuji.svg", "finder.js", "vault.js", "recall.js", "dispatch.js", "quickentry.js", "quickadd.js", "weather.js", "filters.js", "focus.js", "focus.css", "weekreview.js", "review.js", "review.css", "monthgrid.js", "month.js", "month.css", "french-play.js", "learn.js", "learn.css", "today-extras.css", "shell.css",
+  "riviera.js", "vendor/dm-sans.woff2", "vendor/instrument-serif.woff2", "vendor/instrument-serif-italic.woff2",
   "vendor/supabase-js-2.117.2.js", "manifest.webmanifest",
   "bible.js", "bible.css", "mass.js", "mass.css", "deck.js", "deck.css"
 ];
 // Content worth having offline from the first visit, best effort: anything missed is cached the first
 // time the app fetches it.
 var OPTIONAL = [
+  ...Array.from({length:24}, (_,i) => "riviera/" + i + ".webp"),
   "study-lamp.jpg", "harbor-day.jpg", "harbor-night.jpg", "walnut.jpg",
   "icons/almanac.svg", "icons/almanac-192.png", "icons/almanac-512.png", "icons/almanac-touch.png",
   "data/verses.json", "data/french-stories.json", "data/poems.json", "data/facts.json", "data/lesson-sources.json"
