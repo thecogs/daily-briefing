@@ -26,7 +26,7 @@ const idToken = email => 'x.' + Buffer.from(JSON.stringify({email})).toString('b
 function world(over = {}) {
   const w = {
     now: Date.parse('2026-12-17T15:00:00Z'),
-    calls: [], states: new Map(), link: null, vault: null, revoked: [], forgets: [],
+    calls: [], states: new Map(), link: null, vault: null, revoked: [], forgets: [], reconciles: [],
     calendars: [
       {id: 'me@example.com', summary: 'Me', primary: true, backgroundColor: '#9FC6E7'},
       {id: 'work@group.calendar.google.com', summary: 'Work', summaryOverride: 'Work stuff', backgroundColor: 'javascript:x'}
@@ -57,11 +57,27 @@ function world(over = {}) {
       if (w.dbFail) return new Response('boom', {status: 500});
       const path = url.pathname.replace('/rest/v1/', '');
       const data = body ? JSON.parse(body) : undefined;
-      if (path === 'rpc/gcal_save_token') {
+      if (path === 'rpc/gcal_connect') {
+        // One transaction: save the token, scope, account and time; a new account starts from primary.
         assert.equal(data.p_user, OWNER);
+        assert.deepEqual(Object.keys(data).sort(), ['p_account', 'p_scope', 'p_token', 'p_user']);
+        if (w.connectFail) return new Response('boom', {status: 500});
+        const before = w.link;
+        const previous = before?.secret_id ? w.vault : null;
+        const changed = (before?.account ?? '') !== (data.p_account ?? '');
         w.vault = data.p_token;
-        w.link = {calendars: ['primary'], ...w.link, secret_id: 'sid'};
-        return new Response(null, {status: 204});
+        w.link = {calendars: ['primary'], ...before, secret_id: 'sid', scope: data.p_scope, account: data.p_account,
+          connected_at: new Date(w.now).toISOString(), ...(changed ? {calendars: ['primary']} : {})};
+        return Response.json(changed && previous && previous !== data.p_token ? previous : null);
+      }
+      if (path === 'rpc/gcal_reconcile') {
+        // Compare-and-set: only while the stored choice and account are still what the caller read.
+        assert.equal(data.p_user, OWNER);
+        w.reconciles.push(data);
+        if (!w.link) return Response.json(null);
+        if (JSON.stringify(w.link.calendars) === JSON.stringify(data.p_from) && (w.link.account ?? null) === (data.p_account ?? null))
+          w.link = {...w.link, calendars: data.p_to};
+        return Response.json(w.link.calendars);
       }
       if (path === 'rpc/gcal_read_token') { assert.equal(data.p_user, OWNER); return Response.json(w.link?.secret_id ? w.vault : null); }
       if (path === 'rpc/gcal_forget') {
@@ -83,6 +99,11 @@ function world(over = {}) {
         if (method === 'POST') { w.states.set(data.state_hash, data); return new Response(null, {status: 201}); }
         if (method === 'DELETE') {
           const exp = url.searchParams.get('expires_at');
+          const user = url.searchParams.get('user_id');
+          if (user) {
+            for (const [k, v] of w.states) if ('eq.' + v.user_id === user) w.states.delete(k);
+            return new Response(null, {status: 204});
+          }
           if (exp) {
             const cut = Date.parse(exp.slice(3));
             for (const [k, v] of w.states) if (Date.parse(v.expires_at) < cut) w.states.delete(k);
@@ -213,7 +234,7 @@ test('server-side callers without an Origin still need the owner token', async (
 
 // --- connect and callback ------------------------------------------------------
 
-test('connect builds the Google URL and stores only a hash of the state', async () => {
+test('connect asks for exactly the three read-only scopes, without include_granted_scopes, and stores only a hash of the state', async () => {
   const w = world();
   w.states.set('0'.repeat(64), {state_hash: '0'.repeat(64), user_id: OWNER, expires_at: '2026-01-01T00:00:00Z'});
   const {body} = await w.act({action: 'connect'});
@@ -223,10 +244,11 @@ test('connect builds the Google URL and stores only a hash of the state', async 
   assert.equal(p.get('client_id'), cfg.clientId);
   assert.equal(p.get('redirect_uri'), cfg.redirectUri);
   assert.equal(p.get('response_type'), 'code');
-  assert.deepEqual(p.get('scope').split(' ').sort(), ['email', 'openid', SCOPE_READ].sort());
+  // Exactly these three scopes, and never folded together with other grants to this Google project.
+  assert.equal(p.get('scope'), 'openid email https://www.googleapis.com/auth/calendar.readonly');
   assert.equal(p.get('access_type'), 'offline');
   assert.equal(p.get('prompt'), 'consent');
-  assert.equal(p.get('include_granted_scopes'), 'true');
+  assert.equal(p.has('include_granted_scopes'), false);
   const state = p.get('state');
   assert.match(state, /^[A-Za-z0-9_-]{43}$/);
   assert.equal(w.states.size, 1, 'expired states are cleaned up');
@@ -562,9 +584,12 @@ test('events: DST days map wall times correctly', () => {
   // March 8 2026: 01:30 EST then 03:30 EDT (the clock skips 02:00 to 03:00).
   assert.deepEqual((({day, time, endTime, end}) => ({day, time, endTime, end}))(m('2026-03-08T06:30:00Z', '2026-03-08T07:30:00Z')),
     {day: '2026-03-08', time: '01:30', endTime: '03:30', end: ''});
-  // November 1 2026: 01:30 EDT then 01:30 EST.
+  // November 1 2026: 01:30 EDT then 01:30 EST. An end that is not after the start on the same day is dropped.
   assert.deepEqual((({day, time, endTime}) => ({day, time, endTime}))(m('2026-11-01T05:30:00Z', '2026-11-01T06:30:00Z')),
-    {day: '2026-11-01', time: '01:30', endTime: '01:30'});
+    {day: '2026-11-01', time: '01:30', endTime: ''});
+  assert.deepEqual((({day, end, time, endTime}) => ({day, end, time, endTime}))(m('2026-11-01T05:45:00Z', '2026-11-01T06:15:00Z')),
+    {day: '2026-11-01', end: '', time: '01:45', endTime: ''}, '01:45 EDT to 01:15 EST never ends before it starts');
+  assert.equal(m('2026-11-01T05:15:00Z', '2026-11-01T06:45:00Z').endTime, '01:45', 'an end after the start is kept');
   // Midnight-to-midnight on the 25-hour day is one day.
   assert.deepEqual((({day, end, time, endTime}) => ({day, end, time, endTime}))(m('2026-11-01T04:00:00Z', '2026-11-02T05:00:00Z')),
     {day: '2026-11-01', end: '', time: '00:00', endTime: '23:59'});
@@ -574,9 +599,9 @@ test('events: DST days map wall times correctly', () => {
   // Ending at midnight after more than one day ends late on the previous day, not 24 hours early.
   assert.deepEqual((({day, end, time, endTime}) => ({day, end, time, endTime}))(m('2026-12-18T23:00:00-05:00', '2026-12-20T00:00:00-05:00')),
     {day: '2026-12-18', end: '2026-12-19', time: '23:00', endTime: '23:59'});
-  // A zero-length event at midnight is left alone.
+  // A zero-length event has a start time only.
   assert.deepEqual((({end, time, endTime}) => ({end, time, endTime}))(m('2026-12-18T00:00:00-05:00', '2026-12-18T00:00:00-05:00')),
-    {end: '', time: '00:00', endTime: '00:00'});
+    {end: '', time: '00:00', endTime: ''});
   // All-day across the change.
   assert.equal(mapEvent('c', {id: 'y', start: {date: '2026-03-07'}, end: {date: '2026-03-10'}}).end, '2026-03-09');
   assert.equal(mapEvent('c', {id: 'z', status: 'cancelled', start: {date: '2026-03-07'}, end: {date: '2026-03-08'}}), null);
@@ -776,4 +801,160 @@ test('no response body, header or redirect leaks a secret across a full session'
   for (const b of [{action: 'status'}, {action: 'select', calendars: ['me@example.com']},
     {action: 'events', from: '2026-12-01', to: '2026-12-31'}, {action: 'disconnect'}]) await keep(await w.post(b));
   noSecrets(w, texts.join('\n'));
+});
+
+// --- second review round -------------------------------------------------------------
+
+const dbWrites = w => w.calls.filter(c => c.url.startsWith(PROJECT + '/rest/v1/') && c.method !== 'GET')
+  .map(c => c.method + ' ' + new URL(c.url).pathname.replace('/rest/v1/', ''));
+
+test('R2: the callback saves token, scope, account and time in one database call', async () => {
+  const w = world();
+  w.connected({account: 'old@example.com', calendars: ['work@group.calendar.google.com']});
+  const state = await startConnect(w);
+  const before = w.calls.length;
+  const r = await w.callback({state, code: 'c'});
+  assert.equal(r.headers.get('Location'), cfg.appUrl + '#calendar/connected');
+  const writes = dbWrites({calls: w.calls.slice(before)});
+  assert.deepEqual(writes, ['DELETE gcal_oauth_states', 'POST rpc/gcal_connect'], 'no separate PATCH after the token');
+  const save = w.calls.find(c => c.url.endsWith('/rpc/gcal_connect'));
+  assert.deepEqual(JSON.parse(save.body), {p_user: OWNER, p_token: REFRESH, p_scope: FULL_SCOPE, p_account: 'me@example.com'});
+  assert.deepEqual([w.vault, w.link.account, w.link.calendars], [REFRESH, 'me@example.com', ['primary']]);
+});
+
+test('R2: a failed save leaves the previous token, label and calendars together', async () => {
+  const w = world();
+  w.connected({account: 'old@example.com', calendars: ['work@group.calendar.google.com']});
+  const before = structuredClone(w.link);
+  const state = await startConnect(w);
+  w.connectFail = true;
+  assert.equal((await w.callback({state, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/failed/server');
+  assert.deepEqual([w.vault, w.link], [REFRESH, before]);
+  assert.deepEqual(w.revoked, [], 'nothing is revoked: on the same account that would end the stored grant too');
+});
+
+test('R3: switching Google accounts revokes the previous token after the new one is stored; same account never does', async () => {
+  const OLD = '1//old-' + randomBytes(12).toString('hex');
+  const w = world();
+  w.connected({account: 'old@example.com'});
+  w.vault = OLD;
+  let state = await startConnect(w);
+  assert.equal((await w.callback({state, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/connected');
+  assert.deepEqual(w.revoked, [OLD]);
+  const urls = w.calls.map(c => c.url);
+  assert.ok(urls.lastIndexOf('https://oauth2.googleapis.com/revoke') > urls.indexOf(PROJECT + '/rest/v1/rpc/gcal_connect'), 'revoked after saving');
+  assert.equal(w.vault, REFRESH);
+  // Same account again: Google may hand back the same grant, so revoking would kill the new token.
+  state = await startConnect(w);
+  await w.callback({state, code: 'c'});
+  assert.deepEqual(w.revoked, [OLD]);
+  // A revoke that fails never fails the connection.
+  const v = world({revoke: () => { throw new TypeError('offline'); }});
+  v.connected({account: 'old@example.com'});
+  v.vault = OLD;
+  state = await startConnect(v);
+  assert.equal((await v.callback({state, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/connected');
+  assert.equal(v.vault, REFRESH);
+});
+
+test('R4: disconnect cancels pending Connects, so an earlier consent cannot restore the connection', async () => {
+  const w = world();
+  w.connected();
+  const state = await startConnect(w);
+  w.states.set('f'.repeat(64), {state_hash: 'f'.repeat(64), user_id: randomUUID(), expires_at: new Date(w.now + 60000).toISOString()});
+  assert.deepEqual((await w.act({action: 'disconnect'})).body, {connected: false});
+  assert.deepEqual([...w.states.keys()], ['f'.repeat(64)], 'only this user\'s pending states are removed');
+  const del = w.calls.find(c => c.method === 'DELETE' && c.url.includes('gcal_oauth_states?user_id='));
+  assert.equal(new URL(del.url).searchParams.get('user_id'), 'eq.' + OWNER);
+  assert.equal((await w.callback({state, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/failed/state');
+  assert.equal(w.link, null);
+  assert.equal(w.vault, null);
+});
+
+test('R5: a slow status never overwrites a calendar choice saved meanwhile', async () => {
+  const w = world();
+  w.connected({calendars: ['gone@example.com', 'work@group.calendar.google.com']});
+  // While this status waits on Google, a select saves a new choice.
+  w.list = () => { w.link = {...w.link, calendars: ['me@example.com']}; return Response.json({items: w.calendars}); };
+  const st = await w.act({action: 'status'});
+  assert.equal(st.status, 200);
+  assert.deepEqual(w.link.calendars, ['me@example.com'], 'the newer choice survives');
+  assert.deepEqual(st.body.calendars.map(c => c.selected), [true, false], 'and is what status reports');
+  assert.deepEqual(w.reconciles.at(-1), {p_user: OWNER, p_account: 'me@example.com',
+    p_from: ['gone@example.com', 'work@group.calendar.google.com'], p_to: ['work@group.calendar.google.com']});
+  assert.ok(!w.calls.some(c => c.method === 'PATCH'), 'no unconditional PATCH');
+  // Without a race the cleaned choice is saved as before.
+  const v = world();
+  v.connected({calendars: ['gone@example.com', 'work@group.calendar.google.com']});
+  await v.act({action: 'status'});
+  assert.deepEqual(v.link.calendars, ['work@group.calendar.google.com']);
+  // Events after a racing select fetch the newer choice.
+  const e = world();
+  e.connected({calendars: ['gone@example.com']});
+  e.list = () => { e.link = {...e.link, calendars: ['work@group.calendar.google.com']}; return Response.json({items: e.calendars}); };
+  await e.act({action: 'events', from: '2026-12-17', to: '2026-12-17'});
+  assert.deepEqual(e.link.calendars, ['work@group.calendar.google.com']);
+  assert.ok(e.calls.some(c => c.url.includes('/calendars/' + encodeURIComponent('work@group.calendar.google.com') + '/events')));
+  assert.ok(!e.calls.some(c => c.url.includes('/calendars/me%40example.com/events')));
+});
+
+test('R6: a calendar list with unusable entries or no usable calendars is upstream and never resets the choice', async () => {
+  for (const pages of [[[null, {}]], [[]], [[{id: 'me@example.com', primary: true}, null]], [[{id: ''}]],
+    [[{id: 'me@example.com', primary: true}], [{summary: 'no id'}]], [[{id: 'x'.repeat(1025)}]]]) {
+    const w = world();
+    w.connected({calendars: ['work@group.calendar.google.com']});
+    w.list = url => {
+      const i = Number(url.searchParams.get('pageToken') || 0);
+      return Response.json({items: pages[i], ...(i + 1 < pages.length ? {nextPageToken: String(i + 1)} : {})});
+    };
+    assert.deepEqual(await w.act({action: 'status'}).then(x => [x.status, x.body]), [502, {error: 'upstream'}], JSON.stringify(pages));
+    assert.equal((await w.act({action: 'select', calendars: ['work@group.calendar.google.com']})).status, 502);
+    const r = await w.act({action: 'events', from: '2026-12-17', to: '2026-12-17'});
+    assert.equal(r.status, 200, 'events still fetch the stored choice');
+    assert.deepEqual(w.link.calendars, ['work@group.calendar.google.com'], 'never reconciled from a bad list');
+    assert.equal(w.reconciles.length, 0);
+  }
+  // Deleted entries are skipped quietly, as before.
+  const w = world();
+  w.connected();
+  w.list = () => Response.json({items: [{id: 'old@example.com', deleted: true}, ...w.calendars]});
+  assert.equal((await w.act({action: 'status'})).body.calendars.length, 2);
+});
+
+test('R6: an incomplete calendar list (too many pages) never drops chosen calendars', async () => {
+  const w = world();
+  w.connected({calendars: ['late@example.com']});
+  w.list = url => {
+    const i = Number(url.searchParams.get('pageToken') || 0);
+    return Response.json({items: [{id: 'c' + i + '@example.com', primary: i === 0}], nextPageToken: String(i + 1)});
+  };
+  assert.equal((await w.act({action: 'status'})).status, 200);
+  assert.deepEqual(w.link.calendars, ['late@example.com']);
+  assert.equal(w.reconciles.length, 0);
+});
+
+test('R8: working-location entries are not events; other types are kept', () => {
+  const base = {start: {date: '2026-12-17'}, end: {date: '2026-12-18'}};
+  assert.equal(mapEvent('c', {id: 'w', eventType: 'workingLocation', ...base}), null);
+  for (const eventType of ['default', 'outOfOffice', 'focusTime', 'birthday', 'fromGmail', undefined])
+    assert.ok(mapEvent('c', {id: 'k', eventType, ...base}), String(eventType));
+});
+
+test('R14: a malformed state is refused before any database call', async () => {
+  const w = world();
+  for (const state of ['', 'short', 'a'.repeat(42), 'a'.repeat(44), 'a'.repeat(42) + '=', 'a'.repeat(42) + '/', sha('x')]) {
+    const before = w.calls.length;
+    assert.equal((await w.callback({state, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/failed/state', state);
+    assert.equal(w.calls.length, before, 'no lookup for ' + JSON.stringify(state));
+  }
+});
+
+test('R14: a valid JSON body over 16 KB is refused, with or without Content-Length', async () => {
+  const w = world();
+  w.connected();
+  const big = JSON.stringify({action: 'status', pad: 'x'.repeat(17000)});
+  assert.deepEqual(await w.act(big).then(x => [x.status, x.body]), [400, {error: 'bad_request'}]);
+  const declared = await w.act({action: 'status'}, {headers: {'Content-Length': '20000'}}).catch(() => null);
+  if (declared) assert.deepEqual([declared.status, declared.body], [400, {error: 'bad_request'}]);
+  assert.equal((await w.act({action: 'status', pad: 'x'.repeat(15000)})).status, 200, 'under the cap still works');
 });

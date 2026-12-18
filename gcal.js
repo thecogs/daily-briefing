@@ -4,7 +4,8 @@
  * clean keeps only the displayed fields, drops declined and unusable events and keeps at most LIMIT.
  * GCal.create({account,writer,storage,fetch,url,now,online,signedIn,local}) uses a session-bound
  * fetch supplied by the shell. No Google credentials or AppState writes. snapshot() is synchronous.
- * refresh(force), select(ids), disconnect(), connect() resolve {status, ...}, never reject.
+ * refresh(force), select(ids), disconnect(), connect() resolve {status, ...}, never reject. refresh("explicit") is the
+ * owner's own Refresh: only it re-checks a function that answered 404 (not_set_up) within the last hour.
  * init(options) mounts settings and the Focus prompt. rows() returns validated display rows.
  * detail(row) opens a separate dialog. callback(parts) consumes the calendar return route.
  * window() gives the fetched Eastern range {from,to} while connected, else null (Month notes months outside it).
@@ -13,7 +14,11 @@
 (function () {
   "use strict";
   // LIMIT matches the server's cap. BUDGET bounds the cached JSON so it never crowds out the app's own saves.
-  const TTL = 15*60000, LIMIT = 5000, CALENDARS = 1000, BUDGET = 1500000;
+  // HEADROOM is what the cache must leave free in shared storage for the app's own saves.
+  const TTL = 15*60000, LIMIT = 5000, CALENDARS = 1000, BUDGET = 1500000, HEADROOM = 256*1024, HOUR = 3600000;
+  // Failures kept with the cache, so a reload still warns and checks again rather than looking fresh.
+  const REMEMBER = ["unauthenticated","forbidden","not_connected","scope_missing","reconnect_required",
+    "rate_limited","bad_request","upstream","not_set_up"];
   const errors = {
     unauthenticated:"Sign in to Daily Briefing to refresh your calendar.",
     forbidden:"This account can’t access Google Calendar.",
@@ -24,6 +29,7 @@
     selection:"Choose between 1 and 20 calendars.",
     bad_request:"Google Calendar couldn’t apply that change.",
     upstream:"Couldn’t reach Google Calendar. Try again.",
+    not_set_up:"Google Calendar isn’t set up yet.",
     offline:"Offline. Your calendar will refresh when you’re back online.",
     readonly:"Choose Use here to update Google Calendar.",
     storage:"Couldn’t save the calendar on this device. Free some space and retry.",
@@ -111,8 +117,9 @@
 
   function create(options={}) {
     const {writer,account,now=Date.now,online=()=>true,signedIn=()=>true,local=false} = options;
-    const key = "daily-briefing:gcal:v1:"+account;
-    let info=null, data=null, rows=[], failure="", checked=0, retryAt=0, pending=false, generation=0;
+    const key = "daily-briefing:gcal:v1:"+account, raw=()=>options.storage || window.localStorage;
+    let info=null, data=null, rows=[], failure="", failedAt=0, checked=0, retryAt=0, pending=false, generation=0;
+    const whole=n=>Number.isSafeInteger(n) && n>0 ? n : 0;
     function install(next) {
       data=next;
       if (data) {
@@ -123,13 +130,17 @@
     }
     function load() {
       try {
-        const raw=JSON.parse((options.storage || window.localStorage).getItem(key));
-        const saved=connection(raw?.info), events=clean(raw?.data);
+        const stored=JSON.parse(raw().getItem(key));
+        const saved=connection(stored?.info), events=clean(stored?.data);
         info=saved;
         install(saved?.connected ? events : null);
-        failure=data?.partial.length ? "partial" : "";
+        // A remembered failure keeps the copy out of date and makes the next check ask the server.
+        const remembered=REMEMBER.includes(stored?.failure);
+        failure=remembered ? stored.failure : data?.partial.length ? "partial" : "";
+        failedAt=remembered ? whole(stored.failedAt) : 0;
+        retryAt=Math.min(whole(stored?.retryAt),now()+86400000);
         // Age is measured on this device's clock (when it fetched), never from the server's fetched_at.
-        checked=!data ? 0 : Number.isSafeInteger(raw.checked) && raw.checked>0 ? raw.checked : Date.parse(data.fetched_at);
+        checked=!data ? 0 : whole(stored.checked) || Date.parse(data.fetched_at);
         generation++;
       } catch { /* Blocked storage must not prevent an online refresh. */ }
     }
@@ -142,32 +153,67 @@
           window:info?.connected && data ? {from:data.from,to:data.to} : null};
       } catch { return {info:null,rows:[],stale:true,updated:"",checked:0,status:"upstream",window:null}; }
     }
-    // The JSON to cache, within BUDGET: when too large, keep the events nearest today and mark it trimmed.
-    function fit() {
-      let json=JSON.stringify({info,data,checked});
-      if (json.length<=BUDGET || !data) return json;
+    const record=()=>JSON.stringify({info,data,checked,retryAt,
+      ...(REMEMBER.includes(failure) ? {failure,failedAt} : {})});
+    // The JSON to cache, within budget: when too large, keep the events nearest today and mark it trimmed.
+    // Null when even the nearest events don't fit; with no events left it is the empty copy.
+    function fit(budget) {
+      let json=record();
+      if (json.length<=budget || !data?.events.length) return json;
       const today=window.AppState.agenda.eastern(now()), at=Date.parse(today);
       const far=e=>e.day>today ? Date.parse(e.day)-at : (e.end || e.day)<today ? at-Date.parse(e.end || e.day) : 0;
       const ranked=data.events.map((e,i)=>({e,i,far:far(e)})).sort((a,b)=>a.far-b.far || a.i-b.i);
-      let size=JSON.stringify({info,data:{...data,events:[],trimmed:true},checked}).length;
+      const base=data;
+      data={...data,events:[],trimmed:true};
+      let size=record().length;
+      data=base;
       const keep=new Set();
       for (const r of ranked) {
         size+=JSON.stringify(r.e).length+1;
-        if (size>BUDGET) break;
+        if (size>budget) break;
         keep.add(r.e);
       }
       install({...data,events:data.events.filter(e=>keep.has(e)),trimmed:true});
-      json=JSON.stringify({info,data,checked});
-      return json.length<=BUDGET ? json : null;
+      json=record();
+      return json.length<=budget || !keep.size ? json : null;
     }
     const allowed=()=>writer.account()===account && writer.isWriter() && (!writer.canWrite || writer.canWrite(account));
+    const forget=()=>{ try { raw().removeItem(key); } catch {} };
+    // Is HEADROOM still free after the cache? Write and remove a probe through the same fenced storage.
+    function roomy() {
+      const probe=key+":probe";
+      let ok=false;
+      try { ok=writer.setItem(probe," ".repeat(HEADROOM))===true; } catch {}
+      try { raw().removeItem(probe); } catch {}
+      return ok;
+    }
+    // Save the copy, leaving HEADROOM. If it doesn't fit, keep fewer events (nearest today first); if
+    // not even an empty copy leaves room, store none and report storage. This tab keeps its rows.
     function store() {
       if (!allowed()) return "readonly";
+      const full=data;
       try {
-        const json=fit();
-        if (json!==null && writer.setItem(key,json) === true) return data?.partial.length ? "partial" : data?.trimmed ? "trimmed" : "ok";
+        let last="";
+        for (let budget=BUDGET; budget>=0; budget=budget>BUDGET/64 ? Math.floor(budget/2) : budget ? 0 : -1) {
+          const json=fit(budget);
+          if (json===null || json===last) continue;
+          last=json;
+          if (writer.setItem(key,json)===true && roomy()) return data?.partial.length ? "partial" : data?.trimmed ? "trimmed" : "ok";
+          if (!allowed()) return "readonly";
+        }
       } catch {}
-      return allowed() ? "storage" : "readonly";
+      if (!allowed()) return "readonly";
+      forget();
+      install(full);
+      return "storage";
+    }
+    // Keep a failure with the cache. If even that write fails, drop the copy rather than leave one
+    // that looks fresh after a reload.
+    function remember() {
+      if (!allowed()) return;
+      let ok=false;
+      try { const json=record(); ok=json.length<=BUDGET && writer.setItem(key,json)===true; } catch {}
+      if (!ok && allowed()) forget();
     }
     async function request(action,fields,version) {
       if (!allowed() || version!==generation) throw "readonly";
@@ -177,6 +223,11 @@
           method:"POST",headers:{"Content-Type":"application/json"},redirect:"error",cache:"no-store",
           body:JSON.stringify({action,...fields}),signal:controller.signal
         });
+        // Nothing answers at the function's address until it is deployed.
+        if (response.status===404) {
+          if (!allowed() || version!==generation || !signedIn()) throw "readonly";
+          throw "not_set_up";
+        }
         const result=await response.json();
         if (!allowed() || version!==generation || !signedIn()) throw "readonly";
         if (!response.ok || result?.error) {
@@ -195,8 +246,14 @@
         if (!allowed()) return {status:"readonly"};
         if (action==="status" && !force && checked && !failure && now()>=checked && now()-checked<TTL &&
             (!data || data.from===range(now()).from)) return {status:"cached"};
+        // Until the function is deployed, check at most hourly, or when the owner presses Refresh.
+        if (action==="status" && failure==="not_set_up" && force!=="explicit" && now()>=failedAt &&
+            now()-failedAt<HOUR) return {status:"not_set_up"};
         // Google's rate limit is for reading calendars. Connecting and disconnecting never wait on it.
-        if ((action==="status" || action==="select") && now()<retryAt) throw "rate_limited";
+        if ((action==="status" || action==="select") && now()<retryAt) {
+          failure="rate_limited";
+          return {status:"rate_limited",retryAt};
+        }
         if (action==="select" && Array.isArray(ids) && (!ids.length || ids.length>20)) return {status:"selection"};
         if (action==="select" && (!Array.isArray(ids) ||
             !ids.every(x=>id(x) && info?.calendars?.some(c=>c.id===x)))) throw "bad_request";
@@ -210,7 +267,7 @@
         const next=connection(reply);
         if (!next || (action==="disconnect" && next.connected)) throw "upstream";
         if (!next.connected) {
-          const save=info?.connected!==false || action==="disconnect";
+          const save=info?.connected!==false || action==="disconnect" || !!failure;
           info=next;
           checked=now();
           install(null);
@@ -224,17 +281,19 @@
         }
         const changed=info?.connected && (next.account!==info.account || next.connected_at!==info.connected_at);
         info=next;
+        // Trimmed and partial copies are saved copies: only a real failure stops the sequence.
+        const saved=status=>["ok","partial","trimmed"].includes(status);
         if (changed) {
           install(null);
           const status=store();
-          if (status!=="ok") throw status;
+          if (!saved(status)) throw status;
         }
         if (!next.scope_ok) throw "scope_missing";
         const selected=new Set(info.calendars.filter(c=>c.selected).map(c=>c.id));
         if (data && data.events.some(e=>!selected.has(e.calendar))) {
           install({...data});
           const status=store();
-          if (status!=="ok" && status!=="partial") throw status;
+          if (!saved(status)) throw status;
         }
         const span=range(now());
         const incoming=clean(await request("events",span,version));
@@ -259,13 +318,17 @@
         }
         install(incoming);
         checked=now();
+        failure="";
         const status=store();
         if (status!=="ok" && status!=="trimmed") throw status;
-        failure="";
         return {status};
       } catch (e) {
         const status=typeof e==="string" && Object.hasOwn(errors,e) ? e : "upstream";
-        if (status!=="readonly") failure=status;
+        if (status!=="readonly") {
+          failure=status;
+          failedAt=now();
+          if (REMEMBER.includes(status)) remember();
+        }
         return {status,retryAt};
       } finally { pending=false; }
     }
@@ -404,8 +467,10 @@
     function schedule() {
       clearTimeout(refreshTimer);
       if (local || !active() || document.hidden) return;
-      const s=api.snapshot(), age=Date.now()-s.checked;
-      const delay=!s.stale && age>=0 && age<TTL ? TTL-age : TTL;
+      const s=api.snapshot(), at=Date.now(), age=at-s.checked;
+      let delay=!s.stale && age>=0 && age<TTL ? TTL-age : TTL;
+      // After a rate limit, check again once Google's retry time has passed.
+      if (s.retryAt>at) delay=Math.min(delay,s.retryAt-at+1000);
       refreshTimer=setTimeout(()=>resume(),delay);
     }
     async function act(action,ids,automatic=false) {
@@ -418,7 +483,8 @@
       working=true;
       try {
         if (!automatic) status.textContent=action==="refresh" ? "Refreshing…" : "Working…";
-        const reply=action==="refresh" ? await api.refresh(!automatic || forceNext) : await api[action](ids);
+        // Only the owner's own Refresh is "explicit": it may re-check a function that isn't set up yet.
+        const reply=action==="refresh" ? await api.refresh(automatic ? forceNext : "explicit") : await api[action](ids);
         if (reply.status!=="readonly" && reply.status!=="offline") forceNext=false;
         if (!active()) return;
         if (reply.url) {

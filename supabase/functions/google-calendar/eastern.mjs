@@ -63,7 +63,8 @@ const instant = s => {
 
 // Map one Google event to the app's shape, or null to skip it.
 export function mapEvent(calendar, ev, self) {
-  if (!ev || typeof ev !== 'object' || ev.status === 'cancelled') return null;
+  // Working-location entries ("Home", "Office") are a status, not an event.
+  if (!ev || typeof ev !== 'object' || ev.status === 'cancelled' || ev.eventType === 'workingLocation') return null;
   if (typeof ev.id !== 'string' || !ev.id || ev.id.length > 1024) return null;
   const start = ev.start || {}, finish = ev.end || {};
   let day, end = '', time = '', endTime = '', allDay;
@@ -92,6 +93,9 @@ export function mapEvent(calendar, ev, self) {
       endTime = '23:59';
     }
     if (last > day) end = last;
+    // A one-day event must end after it starts. Across the autumn change (01:45 EDT to 01:15 EST) or
+    // with zero length it would not, so it keeps its start time only.
+    else if (endTime <= time) endTime = '';
   }
   const me = Array.isArray(ev.attendees) ? ev.attendees.find(x => x && x.self === true) : null;
   return {

@@ -134,6 +134,8 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     return body.access_token;
   }
 
+  // The owner's calendars. Any unusable entry, or a complete list without one usable calendar, means
+  // the reply is broken (upstream), never an empty choice. `complete` is false when paging was cut short.
   async function calendarList(token) {
     const out = [];
     let page = '';
@@ -142,12 +144,17 @@ export function createHandler(env, send = fetch, clock = Date.now) {
       if (page) q.set('pageToken', page);
       const body = await google(API + '/users/me/calendarList?' + q, token);
       if (!Array.isArray(body.items)) throw new Fail(502, 'upstream');
-      for (const c of body.items)
-        if (isObj(c) && typeof c.id === 'string' && c.id && c.id.length <= 1024 && !c.deleted) out.push(c);
+      for (const c of body.items) {
+        if (!isObj(c) || typeof c.id !== 'string' || !c.id || c.id.length > 1024) throw new Fail(502, 'upstream');
+        if (!c.deleted) out.push(c);
+      }
       page = typeof body.nextPageToken === 'string' ? body.nextPageToken : '';
-      if (!page) break;
+      if (!page) {
+        if (!out.length) throw new Fail(502, 'upstream');
+        return Object.assign(out, {complete: true});
+      }
     }
-    return out;
+    return Object.assign(out, {complete: false});
   }
 
   function statusShape(link, list) {
@@ -167,15 +174,21 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     };
   }
 
-  // Drop chosen calendars that are no longer in the list (unsubscribed or deleted), falling back to
-  // the primary calendar, so they never fail every refresh. Saving the cleaned choice is best effort.
+  // Drop chosen calendars that are no longer in a complete list (unsubscribed or deleted), falling back
+  // to the primary calendar, so they never fail every refresh. The save is compare-and-set: only while
+  // the stored choice and account are still the ones this request read, so a slow request never
+  // overwrites a newer selection; then the stored value wins. Saving is best effort.
   async function reconcile(link, list) {
+    if (!list.complete) return link;
     const known = new Set(list.map(c => c.id));
     const stored = Array.isArray(link.calendars) ? link.calendars : ['primary'];
     let kept = stored.filter(id => id === 'primary' || known.has(id));
     if (!kept.length) kept = ['primary'];
     if (kept.length !== stored.length || kept.some((id, i) => id !== stored[i])) {
-      try { await dbCall('gcal_links?' + userFilter, 'PATCH', {calendars: kept}, 'return=minimal'); } catch { /* next time */ }
+      try {
+        const now = await rpc('gcal_reconcile', {p_user: owner, p_account: link.account ?? null, p_from: stored, p_to: kept});
+        if (Array.isArray(now) && now.length && now.every(x => typeof x === 'string')) kept = now;
+      } catch { /* next time */ }
     }
     return {...link, calendars: kept};
   }
@@ -265,11 +278,13 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     await dbCall('gcal_oauth_states', 'POST', {state_hash: await sha256(state), user_id: owner,
       expires_at: new Date(now + STATE_TTL).toISOString()}, 'return=minimal');
     const q = new URLSearchParams({client_id: clientId, redirect_uri: redirectUri, response_type: 'code',
-      scope: SCOPES.join(' '), access_type: 'offline', prompt: 'consent', include_granted_scopes: 'true', state});
+      scope: SCOPES.join(' '), access_type: 'offline', prompt: 'consent', state});
     return {url: AUTH_URL + '?' + q};
   }
 
   async function disconnect() {
+    // Pending Connects first, so a consent screen still open cannot finish and restore the connection.
+    await dbCall('gcal_oauth_states?user_id=eq.' + owner, 'DELETE', undefined, 'return=minimal');
     let refresh = null;
     try { refresh = await rpc('gcal_read_token', {p_user: owner}); } catch { /* forget it anyway */ }
     if (typeof refresh === 'string' && refresh) {
@@ -323,15 +338,18 @@ export function createHandler(env, send = fetch, clock = Date.now) {
         if (typeof info.email === 'string') account = info.email;
       } catch { /* the connection still works without the label */ }
     }
+    let previous;
     try {
-      // Another Google account's calendar ids mean nothing here: start again from its primary calendar.
-      const before = await readLink();
-      const label = clip(account, 320);
-      const fresh = !before || (before.account || '') !== label ? {calendars: ['primary']} : {};
-      await rpc('gcal_save_token', {p_user: owner, p_token: body.refresh_token});
-      await dbCall('gcal_links?' + userFilter, 'PATCH', {scope: granted.join(' '), account: label,
-        connected_at: new Date(clock()).toISOString(), ...fresh}, 'return=minimal');
+      // One transaction saves the token with its scope and account. Another Google account's calendar
+      // ids mean nothing here, so it starts again from that account's primary calendar, and the
+      // database hands back the previous account's token (only then) for revoking.
+      previous = await rpc('gcal_connect', {p_user: owner, p_token: body.refresh_token,
+        p_scope: granted.join(' '), p_account: clip(account, 320)});
     } catch { return 'server'; }
+    // Never on a same-account reconnect: Google may return the same grant, and revoking would end it.
+    if (typeof previous === 'string' && previous && previous !== body.refresh_token) {
+      try { await call(REVOKE_URL, form({token: previous})); } catch { /* best effort */ }
+    }
     return '';
   }
 

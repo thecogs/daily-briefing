@@ -44,7 +44,8 @@ class Element {
   showModal(){this.open=true;this.modal=true;}
   button(label){return this.querySelectorAll('button').find(b=>b.text===label);}
 }
-async function app({held=true,connected=true,local=false,seed=false,store=new Map(),eventsAt=now,dialogs=[]}={}) {
+async function app({held=true,connected=true,local=false,seed=false,store=new Map(),eventsAt=now,dialogs=[],respond}={}) {
+  const lease={held};
   const window=Object.assign(new Element('window'),{scrollBy(){},innerHeight:900,navigator:{onLine:true}});
   const document=Object.assign(new Element('document'),{createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t),
     getElementById:id=>document.nodes.find(n=>n.id===id),body:new Element('body')});
@@ -57,7 +58,7 @@ async function app({held=true,connected=true,local=false,seed=false,store=new Ma
   class Clock extends Date { static now(){return now;} }
   for (const d of dialogs) document.body.append(d);
   const history={state:{kept:true},replaced:[],replaceState(state,_,hash){this.replaced.push([state,hash]);}};
-  const env=vm.createContext({window,document,crypto,URL,AbortController,Date:Clock,getComputedStyle:()=>({top:'0px'}),
+  const env=vm.createContext({window,document,crypto,URL,AbortController,Response,Date:Clock,getComputedStyle:()=>({top:'0px'}),
     setInterval(){},setTimeout(){},clearTimeout(){},history,sessionInProgress:()=>false,crossword:{busy:()=>false}});
   for(const file of ['state.js','weekreview.js','gcal.js','monthgrid.js','month.js','focus.js']) vm.runInContext(read(file),env);
   vm.runInContext(shell.slice(shell.indexOf('function routeOf('),shell.indexOf('function refreshShortcuts(')),env);
@@ -72,17 +73,19 @@ async function app({held=true,connected=true,local=false,seed=false,store=new Ma
   const replies={status:connected?info:{connected:false},events,disconnect:{connected:false},select:info,
     connect:{url:'https://accounts.google.com/consent'}};
   if (seed) store.set('daily-briefing:gcal:v1:'+account,JSON.stringify({info,data:events}));
-  const writer={isWriter:()=>held,account:()=>account,canWrite:()=>held,onChange(){},settled:()=>Promise.resolve(held),
-    setItem(k,v){if(!held)return false;writes.push(k);store.set(k,v);return true;}};
-  const options={writer,account,local,busy:()=>false,signedIn:()=>true,storage:{getItem:k=>store.get(k) ?? null},
+  const writer={isWriter:()=>lease.held,account:()=>account,canWrite:()=>lease.held,onChange(){},settled:()=>Promise.resolve(lease.held),
+    setItem(k,v){if(!lease.held)return false;writes.push(k);store.set(k,v);return true;}};
+  const options={writer,account,local,busy:()=>false,signedIn:()=>true,
+    storage:{getItem:k=>store.get(k) ?? null,removeItem:k=>store.delete(k)},
     update(){window.Focus.refresh();window.Month.refresh();},
     fetch:async(_,init)=>{const body=JSON.parse(init.body);calls.push(body);
+      if (respond) return respond(body);
       const result=replies[body.action];return {ok:!result.error,json:()=>result};}};
   window.location={assign:url=>window.assigned=url};
   window.GCal.init(options);
   window.Focus.show(true);
   await new Promise(resolve=>setImmediate(resolve));
-  return {window,document,focus,month,controls,calls,writes,src,replies,env,options,store,history,
+  return {window,document,focus,month,controls,calls,writes,src,replies,env,options,store,history,lease,
     prompt:focus.querySelector('.gc-prompt'),result:document.getElementById('gc-result')};
 }
 
@@ -272,7 +275,7 @@ test('A revoked token keeps the events, offers Connect and never says disconnect
   assert.match(a.prompt.text,/out of date/);
 });
 
-test('Events ending at midnight show their real end in Focus and in the detail dialog',async()=>{
+test('An event ending at midnight shows 11:59 PM in Focus and in the detail dialog',async()=>{
   const a=await app();
   a.replies.events={...a.replies.events,events:[
     {...sample,id:'one/late',title:'Late show',time:'22:00',endTime:'23:59'},
@@ -321,4 +324,79 @@ test('Month says when the visible month lies outside the Google Calendar window'
   const off=await app({connected:false});
   off.window.Month.show(true,'2028-06');
   assert.equal(off.month.querySelector('.gc-range').text || '','','nothing to say when not connected');
+});
+
+// --- second review round -----------------------------------------------------------------
+
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+test('R12: before the function is deployed, Account says so quietly, with no prompt, banner or repeat',async()=>{
+  const missing=()=>({ok:false,status:404,json:async()=>{ throw new Error('not JSON'); }});
+  const a=await app({respond:missing});
+  const status=a.document.getElementById('gc-status');
+  assert.equal(status.textContent,'Google Calendar isn’t set up yet.');
+  assert.equal(a.calls.length,1);
+  assert.equal(a.prompt.children.length,0,'no Focus prompt');
+  assert.equal(a.result.text || '','','no banner');
+  assert.equal(a.controls.button('Connect Google Calendar'),undefined);
+  assert.doesNotMatch(a.controls.text+status.textContent,/Couldn’t reach/);
+  a.document.onvisibilitychange();
+  a.window.ononline();
+  await settle();
+  assert.equal(a.calls.length,1,'returning to the tab does not ask again within the hour');
+  await a.controls.button('Refresh').onclick();
+  assert.equal(a.calls.length,2,'Refresh asks again');
+  assert.equal(status.textContent,'Google Calendar isn’t set up yet.');
+});
+
+test('R14: losing the lease during Connect stops the trip to Google',async()=>{
+  const a=await app({connected:false});
+  let asked=0;
+  a.options.busy=()=>{ if (++asked===2) a.lease.held=false; return false; };
+  a.window.GCal.init(a.options);
+  await settle();
+  await a.controls.button('Connect Google Calendar').onclick();
+  assert.equal(a.calls.at(-1).action,'connect');
+  assert.equal(asked,2);
+  assert.equal(a.window.assigned,undefined);
+});
+
+test('R14: Focus.edit never opens the editor for a Google Calendar row',async()=>{
+  const a=await app();
+  const row=a.window.GCal.rows()[0];
+  assert.equal(row.readonly,true);
+  a.window.Focus.edit(row,false,()=>assert.fail('saved'));
+  assert.ok(!a.focus.querySelector('.fc-sheet').open);
+  a.window.Focus.edit({...row,readonly:false,id:'p-'+'a'.repeat(24)},false,()=>{});
+  assert.equal(a.focus.querySelector('.fc-sheet').open,true,'the same call opens the editor for a manual row');
+});
+
+test('R14: calendar calls carry the session only for the booted account, and only from the writing tab',async()=>{
+  const {env,window:w}=await app();
+  const sent=[];
+  const me={id:'user-a'}, other={id:'user-b'};
+  let session={user:me,access_token:'session-token'}, held=true;
+  Object.assign(env,{bootedAs:'user-a',currentUser:me,SUPABASE_ANON_KEY:'anon-key',
+    supa:{auth:{getSession:async()=>({data:{session}})}},fetch:async(url,init)=>{ sent.push([url,init]); return 'sent'; }});
+  w.Writer={canWrite:id=>held && id==='user-a'};
+  const go=()=>env.calendarFetch('/fn',{headers:{'Content-Type':'application/json'}});
+  assert.equal(await go(),'sent');
+  assert.deepEqual(sent[0][1].headers,{'Content-Type':'application/json',Authorization:'Bearer session-token',apikey:'anon-key'});
+  for (const [name,change] of [['another session',()=>{session={user:other,access_token:'t'};}],['no session',()=>{session=null;}],
+    ['signed out here',()=>{env.currentUser=null;}],['another current user',()=>{env.currentUser=other;}]]) {
+    session={user:me,access_token:'session-token'}; env.currentUser=me;
+    change();
+    const r=await go();
+    assert.equal(r.status,401,name);
+    assert.deepEqual(await r.json(),{error:'unauthenticated'});
+  }
+  session={user:me,access_token:'session-token'}; env.currentUser=me; held=false;
+  await assert.rejects(go(),x=>x==='readonly');
+  assert.equal(sent.length,1,'nothing else was sent');
+});
+
+test('R14: the offline cache installs the calendar script and styles',()=>{
+  const sw=read('sw.js');
+  const core=vm.runInNewContext(sw.slice(sw.indexOf('var CORE = ['),sw.indexOf('];',sw.indexOf('var CORE = ['))+2)+';CORE');
+  for (const file of ['gcal.js','gcal.css']) assert.ok(core.includes(file),file);
+  assert.match(sw,/var VERSION = "2026-12-17\.calendar-3";/);
 });

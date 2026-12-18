@@ -3385,6 +3385,17 @@
     var fields = document.querySelectorAll(".ln-fill input, .dk-add input, .dk-type input, .dp-capture select");
     return Array.from(fields).some(function (field) { return !!field.value.trim(); });
   }
+  // Calendar calls carry the session only for the account the page was started for, and only from the
+  // tab that may write: a different or signed-out account gets unauthenticated, a read-only tab nothing.
+  async function calendarFetch(url, init) {
+    var session = (await supa.auth.getSession()).data?.session;
+    if (!session || session.user.id !== bootedAs || !currentUser || currentUser.id !== bootedAs)
+      return new Response('{"error":"unauthenticated"}', { status:401 });
+    if (!window.Writer?.canWrite(bootedAs)) throw "readonly";
+    init.headers.Authorization = "Bearer " + session.access_token;
+    init.headers.apikey = SUPABASE_ANON_KEY;
+    return fetch(url, init);
+  }
   // The return from Google's consent screen: report it once, then show the saved home under its own address.
   function calendarReturn(parts, r) {
     callModule(window.GCal, "callback", [parts]);
@@ -3830,15 +3841,7 @@
       signedIn: function () { return !!currentUser && currentUser.id === bootedAs; },
       busy: calendarBusy,
       update: function () { callModule(window.Focus, "refresh"); callModule(window.Month, "refresh"); },
-      fetch: async function (url, init) {
-        var session = (await supa.auth.getSession()).data?.session;
-        if (!session || session.user.id !== bootedAs || !currentUser || currentUser.id !== bootedAs)
-          return new Response('{"error":"unauthenticated"}', { status:401 });
-        if (!window.Writer?.canWrite(bootedAs)) throw "readonly";
-        init.headers.Authorization = "Bearer " + session.access_token;
-        init.headers.apikey = SUPABASE_ANON_KEY;
-        return fetch(url, init);
-      },
+      fetch: calendarFetch,
       url: SUPABASE_URL + "/functions/v1/google-calendar"
     }]);
     if (window.Review && window.WeekReview) {

@@ -18,9 +18,14 @@ function setup(opts={}) {
   let clock=now, held=true, online=true;
   const calls=[],store=opts.store || new Map(),account=opts.account || 'fixture';
   const writer={account:()=>account,isWriter:()=>held,canWrite:()=>held,
-    setItem(key,value) { assert.equal(key,'daily-briefing:gcal:v1:'+account); store.set(key,value); return true; }};
+    setItem(key,value) {
+      const own='daily-briefing:gcal:v1:'+account;
+      assert.ok(key===own || key===own+':probe',key);
+      store.set(key,value);
+      return true;
+    }};
   const replies={status:info,events:payload,disconnect:{connected:false},connect:{url:'https://accounts.google.com/consent'}};
-  const api=G.create({account,writer,now:()=>clock,online:()=>online,storage:{getItem:k=>store.get(k)},url:'/calendar',
+  const api=G.create({account,writer,now:()=>clock,online:()=>online,storage:{getItem:k=>store.get(k),removeItem:k=>store.delete(k)},url:'/calendar',
     fetch:async(url,init)=>{
       assert.equal(url,'/calendar');
       assert.equal(init.method,'POST');
@@ -111,7 +116,9 @@ test('Refresh failures keep good data and surface each server code and retry del
     assert.equal(result.status,error);
     assert.equal(a.api.snapshot().stale,true);
     assert.equal(a.api.snapshot().rows.length,1);
-    assert.equal(a.store.get(a.api.key),saved);
+    const kept=JSON.parse(a.store.get(a.api.key)), before=JSON.parse(saved);
+    assert.deepEqual([kept.info,kept.data,kept.checked],[before.info,before.data,before.checked],'the cached copy is unchanged');
+    assert.equal(kept.failure,error,'and the failure is remembered beside it');
     if (error==='rate_limited') {
       assert.equal(result.retryAt,now+42000);
       await a.api.refresh(true);
@@ -282,7 +289,7 @@ test('reconnect_required keeps the cached rows; only a real disconnect clears th
   assert.equal(a.api.snapshot().rows.length,1);
   assert.equal(a.api.snapshot().stale,true);
   assert.equal(a.api.snapshot().info.connected,true);
-  assert.equal(a.store.get(a.api.key),saved);
+  assert.deepEqual(JSON.parse(a.store.get(a.api.key)).data,JSON.parse(saved).data);
   a.replies.status={connected:false};
   assert.equal((await a.api.refresh(true)).status,'disconnected');
   assert.equal(a.api.snapshot().rows.length,0);
@@ -315,4 +322,148 @@ test('Only read-only events from the overlay reach Focus and Month, and manual r
   assert.deepEqual(plain(model.between(src,'2026-03-01','2026-03-31',overlay).filter(r=>!r.readonly)),plain(plainRows));
   assert.equal(JSON.stringify(src),copy);
   assert.deepEqual(ids(model.focus(src,'2026-03-08',[{...good,readonly:false}]).events),['p-'+'b'.repeat(24)]);
+});
+
+// --- second review round -----------------------------------------------------------------
+
+test('R9: a failed refresh is remembered with the cache, so a reload re-checks and still warns',async()=>{
+  for (const error of ['reconnect_required','scope_missing','upstream']) {
+    const a=setup();
+    await a.api.refresh();
+    a.replies.status={error};
+    assert.equal((await a.api.refresh(true)).status,error);
+    // A reload one minute later: still out of date, still the same message, and it asks the server again.
+    const b=setup({store:a.store});
+    b.advance(60000);
+    const s=b.api.snapshot();
+    assert.deepEqual([s.status,s.stale,s.rows.length],[error,true,1],error);
+    b.replies.status=info;
+    assert.equal((await b.api.refresh()).status,'ok');
+    assert.deepEqual(b.calls.map(c=>c.action),['status','events'],'re-checked without being forced');
+    // Success clears the remembered failure for the next reload.
+    const c=setup({store:b.store});
+    c.advance(60000);
+    assert.deepEqual([c.api.snapshot().status,c.api.snapshot().stale],['ok',false]);
+    assert.equal((await c.api.refresh()).status,'cached');
+  }
+});
+
+test('R9: a remembered rate limit is respected after a reload, then re-checked',async()=>{
+  const a=setup();
+  await a.api.refresh();
+  a.replies.status={error:'rate_limited',retry_after:60};
+  await a.api.refresh(true);
+  const b=setup({store:a.store});
+  assert.equal(b.api.snapshot().status,'rate_limited');
+  assert.equal(b.api.snapshot().retryAt,now+60000);
+  assert.equal((await b.api.refresh()).status,'rate_limited');
+  assert.equal(b.calls.length,0,'nothing sent before the retry time');
+  b.advance(60000);
+  assert.equal((await b.api.refresh()).status,'ok');
+  assert.equal(b.calls.length,2);
+  // A hostile retry time is capped at a day.
+  const raw=JSON.parse(a.store.get(a.api.key));
+  const c=setup({store:new Map([[a.api.key,JSON.stringify({...raw,retryAt:Number.MAX_SAFE_INTEGER})]])});
+  assert.ok(c.api.snapshot().retryAt<=now+86400000);
+});
+
+test('R9: an outcome write that fails never leaves a copy that looks fresh',async()=>{
+  const removed=[], store=new Map();
+  const a=setup({store,storage:{getItem:k=>store.get(k),removeItem:k=>{removed.push(k);store.delete(k);}}});
+  await a.api.refresh();
+  removed.length=0;
+  a.replies.status={error:'upstream'};
+  a.writer.setItem=()=>false;
+  assert.equal((await a.api.refresh(true)).status,'upstream','the failure is reported, not storage');
+  assert.deepEqual(removed,[a.api.key]);
+  assert.equal(a.store.has(a.api.key),false);
+  assert.equal(a.api.snapshot().rows.length,1,'this tab keeps showing what it had');
+});
+
+test('R10: unticking a calendar with a trimmed cache still fetches events and keeps the other calendar',async()=>{
+  const two={...info,calendars:info.calendars.map(c=>({...c,selected:true}))};
+  const a=setup();
+  a.replies.status=two;
+  a.replies.events={...payload,trimmed:true,events:[event,{...event,id:'school/1',calendar:'school'}]};
+  assert.equal((await a.api.refresh()).status,'trimmed');
+  assert.equal(a.api.snapshot().rows.length,2);
+  a.replies.select=info;
+  a.replies.events={...payload,trimmed:true,events:[event]};
+  const result=await a.api.select(['home']);
+  assert.equal(result.status,'trimmed');
+  assert.deepEqual(a.calls.slice(-2).map(c=>c.action),['select','events'],'the events request was not aborted');
+  assert.deepEqual(plain(a.api.snapshot().rows.map(r=>r.id)),['gcal:home/a']);
+  // A failed events step leaves the remaining rows in place.
+  a.replies.select=two;
+  a.replies.events={error:'upstream'};
+  assert.equal((await a.api.select(['home','school'])).status,'upstream');
+  assert.deepEqual(plain(a.api.snapshot().rows.map(r=>r.id)),['gcal:home/a']);
+});
+
+// A localStorage stand-in with a quota, like a browser's (UTF-16: two bytes a character).
+function quota(limit,seed=[]) {
+  const map=new Map(seed), used=()=>[...map].reduce((n,[k,v])=>n+2*(k.length+v.length),0);
+  return {map,used,getItem:k=>map.has(k)?map.get(k):null,removeItem:k=>map.delete(k),
+    setItem(k,v){const old=map.get(k);map.set(k,v);if(used()>limit){old===undefined?map.delete(k):map.set(k,old);throw new Error('QuotaExceededError');}}};
+}
+test('R11: the cache leaves 256 KB of headroom for the app, trimming further or storing nothing',async()=>{
+  const today=window.AppState.agenda.eastern(now);
+  const big=Array.from({length:3000},(_,i)=>({...event,id:'home/x'+i,title:'T'.repeat(100),location:'',
+    day:model.shift(today,(i%2 ? 1 : -1)*Math.floor(i/60)),end:''}));
+  const run=async limit=>{
+    const ls=quota(limit,[['daily-briefing:other','k'.repeat(1000)]]);
+    const a=setup({store:ls.map,storage:ls});
+    a.writer.setItem=(k,v)=>{ try { ls.setItem(k,v); return true; } catch { return false; } };
+    a.replies.events={...payload,events:big};
+    const result=await a.api.refresh();
+    assert.deepEqual([...ls.map.keys()].filter(k=>k!==a.api.key),['daily-briefing:other'],'no probe left, other keys untouched');
+    assert.equal(ls.map.get('daily-briefing:other'),'k'.repeat(1000));
+    return {a,ls,result};
+  };
+  // Plenty of room: everything is kept.
+  const roomy=await run(20e6);
+  assert.equal(roomy.result.status,'ok');
+  assert.equal(JSON.parse(roomy.ls.map.get(roomy.a.api.key)).data.events.length,3000);
+  const full=roomy.ls.used();
+  // The whole cache fits, but not with 256 KB to spare: trimmed further, nearest today kept.
+  const tight=await run(full+300000);
+  assert.equal(tight.result.status,'trimmed');
+  const kept=JSON.parse(tight.ls.map.get(tight.a.api.key)).data.events;
+  assert.ok(kept.length>0 && kept.length<3000,String(kept.length));
+  assert.ok(tight.ls.used()+2*256*1024<=full+300000,'headroom left');
+  const far=e=>Math.abs(Date.parse(e.day)-Date.parse(today));
+  const dropped=big.filter(e=>!kept.some(k=>k.id===e.id));
+  assert.ok(Math.max(...kept.map(far))<=Math.min(...dropped.map(far)),'nearest days kept');
+  // Not even an empty cache leaves room: nothing is stored and storage is reported.
+  const none=await run(2*256*1024);
+  assert.equal(none.result.status,'storage');
+  assert.equal(none.ls.map.has(none.a.api.key),false);
+  assert.equal(none.a.api.snapshot().rows.length,3000,'this tab still shows the events');
+});
+
+test('R12: a 404 from the function means not set up: quiet, no repeat within the hour unless asked',async()=>{
+  const sent=[];
+  const fetch404=async(url,init)=>{ sent.push(JSON.parse(init.body)); return {ok:false,status:404,json:async()=>{ throw new Error('html'); }}; };
+  const a={calls:sent}, b=setup({fetch:fetch404});
+  assert.equal((await b.api.refresh()).status,'not_set_up');
+  assert.equal(b.api.snapshot().status,'not_set_up');
+  assert.equal(a.calls.length,1);
+  assert.equal((await b.api.refresh(true)).status,'not_set_up','an automatic forced check waits');
+  b.advance(59*60000);
+  const c=setup({store:b.store,fetch:fetch404});
+  assert.equal((await c.api.refresh(true)).status,'not_set_up');
+  assert.equal(a.calls.length,1,'a reload within the hour does not ask again');
+  assert.equal((await b.api.refresh('explicit')).status,'not_set_up');
+  assert.equal(a.calls.length,2,'an explicit Refresh asks again');
+  b.advance(61*60000);
+  await b.api.refresh();
+  assert.equal(a.calls.length,3,'and so does the next check after an hour');
+});
+
+test('R14: a device clock that went backwards marks the cache out of date',async()=>{
+  const a=setup();
+  await a.api.refresh();
+  assert.equal(a.api.snapshot().stale,false);
+  a.advance(-60000);
+  assert.equal(a.api.snapshot().stale,true);
 });
