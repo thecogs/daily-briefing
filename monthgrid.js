@@ -5,6 +5,7 @@
  *
  * window.MonthGrid.build(agendaSrc, year, month, opts) -> Month, or null for an invalid year (1..9999) or month
  *   (1..12, January = 1), or when the agenda model is missing. Never throws.
+ *   opts.overlay   optional array of validated read-only events (never pass these to edit)
  *   opts.weekStart  0 (Sunday, default) .. 6
  *   opts.today      "YYYY-MM-DD" (pass AppState.agenda.eastern()) to mark today
  *   opts.maxPerDay  whole number 0..100: how many rows a day cell shows (bars and items); absent = no limit
@@ -64,6 +65,7 @@
     opts = isObj(opts) ? opts : {};
     var ag = model();
     return {
+      overlay: opts.overlay,
       weekStart: Number.isInteger(opts.weekStart) && opts.weekStart >= 0 && opts.weekStart <= 6 ? opts.weekStart : 0,
       today: ag && ag.dateOK(opts.today) ? opts.today : "",
       max: Number.isInteger(opts.maxPerDay) && opts.maxPerDay >= 0 && opts.maxPerDay <= 100 ? opts.maxPerDay : -1
@@ -92,7 +94,7 @@
       weeks.push({ from: from, to: ag.shift(from, 6), days: days, segments: [], lanes: 0, visibleLanes: 0 });
     }
 
-    ag.between(src, first, last).forEach(function (r) {
+    ag.between(src, first, last, o.overlay).forEach(function (r) {
       if (r.last === r.day) {
         var cell = weeks[Math.floor(diff(start, r.day) / 7)].days[diff(start, r.day) % 7];
         cell.items.push(Object.assign({}, r, { event: ev(r), allDay: !r.time, completed: !ev(r) && !!r.done }));

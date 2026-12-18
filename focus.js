@@ -154,6 +154,7 @@
     links.append(review,month);
     view.replaceChildren(head,links,el("div","fc-quick"),sky,status);
     if (filters) view.append(filters.host);
+    view.append(el("div","gc-prompt"));
     view.append(grid,sheet);
 
     function notify(message, undo) {
@@ -309,17 +310,18 @@
       return item;
     }
     function eventRow(row) {
-      const b = button("","fc-event",()=>editor(row));
+      const b = button("","fc-event",()=>row.readonly ? window.GCal?.detail(row) : editor(row));
+      if (row.readonly) b.className+=" gc-event";
       const outside = row.bucket==="later" || row.bucket==="past";
       const on = outside ? row.day : day;
       const when = (outside ? dateLabel(row.day,false,row.day.slice(0,4)!==day.slice(0,4))+" · " : "")+
         timing(row,on);
-      const extra = [duration(row),spanDay(row,on)].filter(Boolean).join(" · ");
+      const extra = [duration(row),spanDay(row,on),row.readonly && "Google Calendar"].filter(Boolean).join(" · ");
       const hasRange = row.time && row.endTime > row.time;
       const range = el("small",extra || hasRange ? "" : "fc-start-only",when);
       if (extra) range.append(el("span","fc-length"," · "+extra));
       b.append(range,el("span","fc-what",row.title),icon("arrow"));
-      b.setAttribute("aria-label","Edit "+row.title+", "+when+(extra ? ", "+extra : ""));
+      b.setAttribute("aria-label",(row.readonly ? "View " : "Edit ")+row.title+", "+when+(extra ? ", "+extra : ""));
       const block = el("div","fc-block"+(row.tags?.length ? " fc-event-wrap" : ""));
       block.dataset.tone = tone(row.id);
       block.append(b);
@@ -349,7 +351,7 @@
       }
       grid.className = "fc-grid";
       grid.replaceChildren(events,tasks,home);
-      const list = model.focus(src,day);
+      const list = model.focus(src,day,window.GCal?.rows());
       function section(card,name,rows,empty,render,into=card) {
         const h = el("h2","",name);
         h.append(el("span","fc-count",String(rows.length)));
@@ -517,7 +519,7 @@
     show(visible,id) { display?.show(visible,id); },
     refresh() { display?.refresh(); },
     prefill(draft,added) { display?.prefill(draft,added); },
-    edit(row,contexts,afterSave) { display?.prefill(row,afterSave,{existing:true,contexts}); },
+    edit(row,contexts,afterSave) { if (row?.readonly) return; display?.prefill(row,afterSave,{existing:true,contexts}); },
     timing
   };
 })();
