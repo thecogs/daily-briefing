@@ -90,9 +90,9 @@ test('Cache is immediate, account-local, 15 minutes old at expiry and fenced on 
   const c=setup({now:()=>Date.parse('2026-03-08T19:30:00Z')});
   c.replies.events={...payload,fetched_at:'2026-03-08T19:15:00Z'};
   await c.api.refresh();
-  assert.equal(c.api.snapshot().stale,true);
-  await c.api.refresh();
-  assert.equal(c.calls.length,4);
+  assert.equal(c.api.snapshot().stale,false,'age counts from this device’s own fetch, not the server clock');
+  assert.equal((await c.api.refresh()).status,'cached');
+  assert.equal(c.calls.length,2);
   b.advance(-60000);
   b.replies.events=()=>{b.hold(false); return {...payload,events:[]};};
   assert.equal((await b.api.refresh(true)).status,'readonly');
@@ -195,4 +195,124 @@ test('Calendar data from a different selection cannot reappear from storage',()=
   const store=new Map([[key,JSON.stringify({info,data})]]);
   const a=setup({store});
   assert.deepEqual(plain(a.api.snapshot().rows.map(e=>e.calendar)),['home']);
+});
+
+test('A server clock ahead of the device never makes a fresh refresh look out of date',async()=>{
+  for (const ahead of [2000,5*60000]) {
+    const a=setup();
+    a.replies.events={...payload,fetched_at:new Date(now+ahead).toISOString()};
+    assert.equal((await a.api.refresh()).status,'ok');
+    const s=a.api.snapshot();
+    assert.equal(s.stale,false,ahead+' ms ahead');
+    assert.equal(s.updated,new Date(now+ahead).toISOString(),'the server time is still shown');
+    assert.equal(setup({store:a.store}).api.snapshot().stale,false,'another tab reads the same age');
+    assert.equal((await a.api.refresh()).status,'cached');
+    a.advance(15*60000);
+    assert.equal(a.api.snapshot().stale,true);
+  }
+});
+
+test('The cache keeps only displayed fields and stays within its storage budget',async()=>{
+  const a=setup();
+  await a.api.refresh();
+  const saved=JSON.parse(a.store.get(a.api.key));
+  assert.deepEqual(Object.keys(saved.data.events[0]).sort(),['calendar','day','end','endTime','id','link','location','time','title']);
+  assert.ok(a.store.get(a.api.key).length<1500000);
+  // 5,000 events with long text would be about 4 MB: keep the ones nearest today and say so.
+  const today=window.AppState.agenda.eastern(now);
+  const big=Array.from({length:5000},(_,i)=>({...event,id:'home/x'+i,title:'T'.repeat(300),location:'L'.repeat(300),
+    link:'https://example.org/'+'p'.repeat(200),day:model.shift(today,(i%2 ? 1 : -1)*Math.floor(i/40)),end:''}));
+  const b=setup();
+  b.replies.events={...payload,events:big};
+  const result=await b.api.refresh();
+  assert.equal(result.status,'trimmed');
+  const raw=b.store.get(b.api.key);
+  assert.ok(raw.length<=1500000,'stored '+raw.length);
+  const kept=JSON.parse(raw).data.events;
+  assert.ok(kept.length>1000 && kept.length<5000);
+  const far=e=>Math.abs(Date.parse(e.day)-Date.parse(today));
+  const dropped=big.filter(e=>!kept.some(k=>k.id===e.id));
+  assert.ok(Math.max(...kept.map(far))<=Math.min(...dropped.map(far)),'nearest days kept');
+  const snap=b.api.snapshot();
+  assert.equal(snap.status,'trimmed');
+  assert.equal(snap.stale,false);
+  assert.equal(snap.rows.length,kept.length);
+  assert.equal(setup({store:b.store}).api.snapshot().status,'trimmed');
+});
+
+test('A refused or failed cache write never reports success or touches other keys',async()=>{
+  const store=new Map([['daily-briefing:other','keep']]);
+  const a=setup({store});
+  a.writer.setItem=()=>false;
+  assert.equal((await a.api.refresh()).status,'storage');
+  assert.equal(a.api.snapshot().stale,true);
+  assert.deepEqual([...store],[['daily-briefing:other','keep']]);
+  const b=setup({store});
+  b.writer.setItem=()=>{ throw new Error('QuotaExceededError'); };
+  assert.equal((await b.api.refresh()).status,'storage');
+  assert.deepEqual([...store],[['daily-briefing:other','keep']]);
+});
+
+test('More than 5,000 events keep the first 5,000 instead of rejecting the reply',async()=>{
+  const many=Array.from({length:5001},(_,i)=>({...event,id:'home/m'+i}));
+  const data=G.clean({...payload,events:many});
+  assert.equal(data.events.length,5000);
+  assert.equal(data.events.at(-1).id,'home/m4999');
+  assert.equal(data.trimmed,true);
+});
+
+test('An empty calendar is a success, even when every event was declined or unusable',async()=>{
+  const a=setup();
+  a.replies.events={...payload,events:[{...event,id:'home/z',day:'2026-02-30'},{...event,id:'home/y',time:'25:00'}]};
+  assert.equal((await a.api.refresh()).status,'ok');
+  assert.equal(a.api.snapshot().rows.length,0);
+  a.replies.events={...payload,events:[{...event,declined:true}]};
+  assert.equal((await a.api.refresh(true)).status,'ok');
+  assert.equal(a.api.snapshot().rows.length,0);
+  assert.equal(a.api.snapshot().stale,false);
+  assert.equal(G.clean({...payload,events:[null]}),null,'a non-object entry is still a broken reply');
+});
+
+test('reconnect_required keeps the cached rows; only a real disconnect clears them',async()=>{
+  const a=setup();
+  await a.api.refresh();
+  const saved=a.store.get(a.api.key);
+  a.replies.status={error:'reconnect_required'};
+  assert.equal((await a.api.refresh(true)).status,'reconnect_required');
+  assert.equal(a.api.snapshot().rows.length,1);
+  assert.equal(a.api.snapshot().stale,true);
+  assert.equal(a.api.snapshot().info.connected,true);
+  assert.equal(a.store.get(a.api.key),saved);
+  a.replies.status={connected:false};
+  assert.equal((await a.api.refresh(true)).status,'disconnected');
+  assert.equal(a.api.snapshot().rows.length,0);
+});
+
+test('A rate limit delays refresh and select but never connect or disconnect',async()=>{
+  const a=setup();
+  await a.api.refresh();
+  a.replies.status={error:'rate_limited',retry_after:600};
+  await a.api.refresh(true);
+  const before=a.calls.length;
+  assert.equal((await a.api.refresh(true)).status,'rate_limited');
+  assert.equal((await a.api.select(['home'])).status,'rate_limited');
+  assert.equal(a.calls.length,before);
+  assert.equal((await a.api.connect()).url,a.replies.connect.url);
+  assert.equal((await a.api.disconnect()).status,'disconnected');
+  assert.deepEqual(a.calls.slice(before).map(c=>c.action),['connect','disconnect']);
+});
+
+test('Only read-only events from the overlay reach Focus and Month, and manual rows are unchanged',()=>{
+  const src=model.edit({},'p-'+'b'.repeat(24),{day:'2026-03-08',title:'Mine',kind:'event',time:'12:00'},0,100);
+  const copy=JSON.stringify(src);
+  const good={id:'gcal:home/a',kind:'event',readonly:true,title:'Google',day:'2026-03-08',end:'',time:'09:00',endTime:''};
+  const overlay=[good,{...good,id:'gcal:x1',readonly:false},{...good,id:'gcal:x2',readonly:undefined},
+    {...good,id:'gcal:x3',kind:'task'},{...good,id:'gcal:x4',kind:undefined},{...good,id:'gcal:x5',day:'2026-02-30'},null];
+  const ids=list=>plain(list.map(r=>r.id));
+  assert.deepEqual(ids(model.focus(src,'2026-03-08',overlay).events),['gcal:home/a','p-'+'b'.repeat(24)]);
+  assert.deepEqual(ids(model.between(src,'2026-03-01','2026-03-31',overlay)),['gcal:home/a','p-'+'b'.repeat(24)]);
+  const plainRows=model.between(src,'2026-03-01','2026-03-31');
+  assert.deepEqual(plain(model.between(src,'2026-03-01','2026-03-31',overlay).filter(r=>!r.readonly)),plain(plainRows));
+  assert.equal(JSON.stringify(src),copy);
+  assert.deepEqual(ids(model.focus(src,'2026-03-08',[{...good,readonly:false}]).events),['p-'+'b'.repeat(24)]);
 });

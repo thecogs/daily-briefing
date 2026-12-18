@@ -31,6 +31,8 @@ class Element {
     if(s.startsWith('.'))return this.className.split(' ').includes(s.slice(1));
     if(s.startsWith('[data-date'))return this.dataset.date===s.split('"')[1];
     if(s==='[data-gc-control]')return 'gcControl' in this.dataset;
+    if(s==='dialog[open]')return this.tag==='dialog'&&!!this.open;
+    if(s===':modal')return !!this.modal;
     return this.tag===s;
   }
   closest(s){return this.matches(s)?this:this.parent.closest(s);}
@@ -38,11 +40,11 @@ class Element {
   querySelector(s){return this.nodes.find(n=>n.matches(s));}
   getBoundingClientRect(){return {top:0,bottom:200};}
   focus(){this.focused=true;}
-  close(){this.open=false;this.onclose?.();}
-  showModal(){this.open=true;}
+  close(){this.open=false;this.modal=false;this.onclose?.();}
+  showModal(){this.open=true;this.modal=true;}
   button(label){return this.querySelectorAll('button').find(b=>b.text===label);}
 }
-async function app({held=true,connected=true,local=false,seed=false}={}) {
+async function app({held=true,connected=true,local=false,seed=false,store=new Map(),eventsAt=now,dialogs=[]}={}) {
   const window=Object.assign(new Element('window'),{scrollBy(){},innerHeight:900,navigator:{onLine:true}});
   const document=Object.assign(new Element('document'),{createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t),
     getElementById:id=>document.nodes.find(n=>n.id===id),body:new Element('body')});
@@ -53,8 +55,10 @@ async function app({held=true,connected=true,local=false,seed=false}={}) {
   controls.id='gc-controls';
   for (const id of ['gc-settings','gc-status','gc-result','accountMenu']) document.body.append(Object.assign(new Element('div'),{id}));
   class Clock extends Date { static now(){return now;} }
+  for (const d of dialogs) document.body.append(d);
+  const history={state:{kept:true},replaced:[],replaceState(state,_,hash){this.replaced.push([state,hash]);}};
   const env=vm.createContext({window,document,crypto,URL,AbortController,Date:Clock,getComputedStyle:()=>({top:'0px'}),
-    setInterval(){},setTimeout(){},clearTimeout(){}});
+    setInterval(){},setTimeout(){},clearTimeout(){},history,sessionInProgress:()=>false,crossword:{busy:()=>false}});
   for(const file of ['state.js','weekreview.js','gcal.js','monthgrid.js','month.js','focus.js']) vm.runInContext(read(file),env);
   vm.runInContext(shell.slice(shell.indexOf('function routeOf('),shell.indexOf('function refreshShortcuts(')),env);
   const agenda=window.AppState.agenda;
@@ -62,15 +66,15 @@ async function app({held=true,connected=true,local=false,seed=false}={}) {
   const state={account:()=>account,agenda,get:k=>k==='agenda'?src:null,subscribe(){},set:()=>assert.fail('agenda write')};
   window.Focus.init({view:focus,state,onEdit(){}});
   window.Month.init({view:month,state,setMonth(){}});
-  const events={...window.GCal.range(now),fetched_at:new Date(now).toISOString(),partial:[],events:[
+  const events={...window.GCal.range(now),fetched_at:new Date(eventsAt).toISOString(),partial:[],events:[
     sample,{...sample,id:'one/2',title:'Later',time:'16:00',endTime:''},
     {...sample,id:'one/3',title:'Trip',day:'2026-12-15',end:'2026-12-23',all_day:true,time:'',endTime:''}]};
   const replies={status:connected?info:{connected:false},events,disconnect:{connected:false},select:info,
     connect:{url:'https://accounts.google.com/consent'}};
-  let cache=seed?JSON.stringify({info,data:events}):null;
+  if (seed) store.set('daily-briefing:gcal:v1:'+account,JSON.stringify({info,data:events}));
   const writer={isWriter:()=>held,account:()=>account,canWrite:()=>held,onChange(){},settled:()=>Promise.resolve(held),
-    setItem(k,v){writes.push(k);cache=v;return true;}};
-  const options={writer,account,local,busy:()=>false,signedIn:()=>true,storage:{getItem:()=>cache},
+    setItem(k,v){if(!held)return false;writes.push(k);store.set(k,v);return true;}};
+  const options={writer,account,local,busy:()=>false,signedIn:()=>true,storage:{getItem:k=>store.get(k) ?? null},
     update(){window.Focus.refresh();window.Month.refresh();},
     fetch:async(_,init)=>{const body=JSON.parse(init.body);calls.push(body);
       const result=replies[body.action];return {ok:!result.error,json:()=>result};}};
@@ -78,7 +82,7 @@ async function app({held=true,connected=true,local=false,seed=false}={}) {
   window.GCal.init(options);
   window.Focus.show(true);
   await new Promise(resolve=>setImmediate(resolve));
-  return {window,document,focus,month,controls,calls,writes,src,replies,env,options,
+  return {window,document,focus,month,controls,calls,writes,src,replies,env,options,store,history,
     prompt:focus.querySelector('.gc-prompt'),result:document.getElementById('gc-result')};
 }
 
@@ -187,18 +191,134 @@ test('Readonly tab and local preview paint cache without network or writes',asyn
 });
 
 test('Calendar return uses the saved home, replaces the hash and only renders known messages',async()=>{
-  const {env,window:w,result,calls}=await app();
+  const {env,window:w,result,calls,history}=await app();
   w.AppState.get=()=> 'focus';
-  const route=env.routeOf(['calendar','connected']);
+  const parts=['calendar','connected'], route=env.routeOf(parts);
   assert.equal(route.tab,'focus');
   assert.equal(route.view,'focus');
-  assert.match(shell,/if \(r.calendar && domReady\)[\s\S]*?history.replaceState\(history.state, "", routedHash\)/);
-  await w.GCal.callback(route.calendar);
-  assert.match(result.text,/connected/);
+  assert.equal(env.calendarReturn(parts,route),'#focus');
+  assert.deepEqual(history.replaced,[[{kept:true},'#focus']],'the callback address is replaced, keeping history state');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(result.text,'Google Calendar connected.');
   assert.equal(calls.at(-1).action,'events');
+  w.AppState.get=()=>null;
+  assert.equal(env.calendarReturn(['calendar','failed','denied'],env.routeOf(['calendar','failed','denied'])),'#today');
+  assert.deepEqual(history.replaced.at(-1),[{kept:true},'#today']);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(result.text,/didn’t connect\. Access was declined/);
   for(const code of ['denied','state','scope','exchange','server','constructor','<b>bad</b>']) {
     await w.GCal.callback(['calendar','failed',code]);
     assert.match(result.text,/didn’t connect/);
     assert.doesNotMatch(result.text,/constructor|<b>/);
   }
+});
+
+const xwFrame=(modal=false)=>Object.assign(new Element('dialog'),{className:'xw-frame',open:true,modal});
+test('Connect starts with the crossword panel open; only a modal draft dialog blocks it',async()=>{
+  const label='Connect Google Calendar';
+  for (const modal of [false,true]) {
+    const a=await app({connected:false,dialogs:[xwFrame(modal)]});
+    a.options.busy=a.env.calendarBusy;
+    a.window.GCal.init(a.options);
+    await new Promise(resolve=>setImmediate(resolve));
+    await a.prompt.button(label).onclick();
+    assert.equal(a.window.assigned,a.replies.connect.url,'Focus prompt, crossword modal='+modal);
+    assert.equal(a.calls.at(-1).action,'connect');
+    a.window.assigned=undefined;
+    await a.controls.button(label).onclick();
+    assert.equal(a.window.assigned,a.replies.connect.url,'Account');
+    assert.doesNotMatch(a.result.text || '',/draft/);
+  }
+  const b=await app({connected:false,dialogs:[xwFrame()]});
+  b.options.busy=b.env.calendarBusy;
+  b.window.GCal.init(b.options);
+  await new Promise(resolve=>setImmediate(resolve));
+  const detail=Object.assign(new Element('dialog'),{className:'gc-detail'});
+  b.document.body.append(detail);
+  detail.showModal();
+  assert.equal(b.env.calendarBusy(),false,'the calendar’s own detail dialog holds no draft');
+  const sheet=Object.assign(new Element('dialog'),{className:'fc-sheet'});
+  b.document.body.append(sheet);
+  sheet.showModal();
+  const before=b.calls.length;
+  await b.controls.button(label).onclick();
+  assert.equal(b.window.assigned,undefined);
+  assert.equal(b.calls.length,before);
+  assert.match(b.result.text,/draft/);
+  b.env.crossword.busy=()=>true;
+  sheet.close();
+  assert.equal(b.env.calendarBusy(),true,'an active crossword still counts');
+});
+
+test('A server clock ahead of the device still reports a fresh connection',async()=>{
+  for (const ahead of [2000,5*60000]) {
+    const a=await app({eventsAt:now+ahead});
+    await a.window.GCal.callback(['calendar','connected']);
+    assert.equal(a.result.text,'Google Calendar connected.',ahead+' ms ahead');
+    assert.doesNotMatch(a.prompt.text || '',/out of date/);
+    assert.doesNotMatch(a.month.querySelector('.gc-month').text || '',/out of date/);
+  }
+});
+
+test('A revoked token keeps the events, offers Connect and never says disconnected',async()=>{
+  const a=await app();
+  a.replies.status={error:'reconnect_required'};
+  await a.controls.button('Refresh').onclick();
+  assert.equal(a.focus.querySelectorAll('.gc-event').length,3);
+  assert.ok(a.prompt.button('Connect Google Calendar'));
+  assert.ok(a.controls.button('Connect Google Calendar'));
+  assert.match(a.result.text,/Connect Google Calendar again/);
+  assert.doesNotMatch(a.result.text+a.controls.text,/disconnected/i);
+  assert.match(a.prompt.text,/out of date/);
+});
+
+test('Events ending at midnight show their real end in Focus and in the detail dialog',async()=>{
+  const a=await app();
+  a.replies.events={...a.replies.events,events:[
+    {...sample,id:'one/late',title:'Late show',time:'22:00',endTime:'23:59'},
+    {...sample,id:'one/night',title:'Night shift',day,end:'2026-12-17',time:'23:00',endTime:'23:59'}]};
+  await a.controls.button('Refresh').onclick();
+  const rows=a.focus.querySelectorAll('.gc-event');
+  const by=t=>rows.find(n=>n.querySelector('.fc-what').text===t);
+  assert.match(by('Late show').text,/10:00 – 11:59 PM/);
+  assert.match(by('Night shift').text,/Through Dec 17 at 11:59 PM/);
+  by('Night shift').onclick();
+  assert.match(a.document.querySelector('.gc-detail').text,/Dec 16, 2026 at 11:00 PM – Dec 17, 2026 at 11:59 PM ET/);
+  a.document.querySelector('.gc-detail').close();
+  by('Late show').onclick();
+  assert.match(a.document.querySelector('.gc-detail').text,/Dec 16, 2026 at 10:00 PM – 11:59 PM ET/);
+});
+
+test('Dismissing the Focus prompt is remembered on this device; Account still offers Connect',async()=>{
+  const store=new Map();
+  const a=await app({connected:false,store});
+  a.prompt.button('Dismiss').onclick();
+  assert.equal(a.prompt.button('Connect Google Calendar'),undefined);
+  assert.ok(a.writes.includes('daily-briefing:gcal-prompt:v1:'+account));
+  const b=await app({connected:false,store});
+  assert.equal(b.prompt.button('Connect Google Calendar'),undefined,'still dismissed after a reload');
+  assert.ok(b.controls.button('Connect Google Calendar'));
+  const other=await app({connected:false,store:new Map()});
+  assert.ok(other.prompt.button('Connect Google Calendar'));
+  const reader=await app({connected:false,held:false,
+    store:new Map([['daily-briefing:gcal:v1:'+account,JSON.stringify({info:{connected:false},data:null})]])});
+  assert.ok(reader.prompt.button('Connect Google Calendar'));
+  reader.prompt.button('Dismiss').onclick();
+  assert.equal(reader.prompt.button('Connect Google Calendar'),undefined,'a read-only tab still hides it for now');
+});
+
+test('Month says when the visible month lies outside the Google Calendar window',async()=>{
+  const a=await app();
+  const line=()=>a.month.querySelector('.gc-range').text || '';
+  a.window.Month.show(true);
+  assert.equal(line(),'');
+  a.window.Month.show(true,'2028-06');
+  assert.match(line(),/Google Calendar events are shown only from Oct 17, 2026 to Jan 20, 2028\./);
+  a.window.Month.show(true,'2026-08');
+  assert.match(line(),/shown only from/);
+  a.window.Month.show(true,'2027-06');
+  assert.equal(line(),'');
+  const off=await app({connected:false});
+  off.window.Month.show(true,'2028-06');
+  assert.equal(off.month.querySelector('.gc-range').text || '','','nothing to say when not connected');
 });

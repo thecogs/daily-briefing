@@ -32,15 +32,17 @@ How it works:
 
 ### 2. Supabase
 
-1. **Database → Extensions**: check that `supabase_vault` is enabled (it is on new projects; the migration also enables it).
-2. Apply the migration from this repo:
+1. **Database → Extensions**: search for `supabase_vault` and check that it is enabled. If it isn't, enable it there. (The migration also runs `create extension if not exists supabase_vault`, but checking first tells you whether Vault is available on your project.)
+2. Apply the migration by hand. Don't use `supabase db push`: this repo applies its SQL by hand (see `supabase/schema.sql` and `docs/DISPATCH.md`), and `db push` would also try to run the Dispatch migration, which is not safe to run twice.
+   - Open **SQL Editor → New query**, paste the whole of `supabase/migrations/20261217000000_google_calendar.sql`, and press **Run** once.
+   - It creates `gcal_links`, `gcal_oauth_states`, the token functions and a trigger that removes the Vault secret whenever a link is deleted, all reachable only by the service role. Running it again is harmless.
+3. Link the CLI to the project (once per computer), so the next two commands reach the right project:
 
    ```sh
-   supabase db push
+   supabase link --project-ref hppgdbhadeqzmocqlybw
    ```
 
-   It creates `gcal_links`, `gcal_oauth_states` and the token functions, all reachable only by the service role.
-3. Set the five secrets (replace each `<...>`; paste real values only into your terminal):
+4. Set the five secrets (replace each `<...>`; paste real values only into your terminal):
 
    ```sh
    supabase secrets set \
@@ -52,7 +54,7 @@ How it works:
    ```
 
    Your user id is in the Supabase dashboard under **Authentication → Users** (the **UID** column on your row). It is the same value as `DISPATCH_OWNER_ID`.
-4. Deploy the function (the `--no-verify-jwt` flag matches `supabase/config.toml`; Google's callback carries no Supabase token, so the function checks your session itself):
+5. Deploy the function (the `--no-verify-jwt` flag matches `supabase/config.toml`; Google's callback carries no Supabase token, so the function checks your session itself):
 
    ```sh
    supabase functions deploy google-calendar --no-verify-jwt
@@ -60,11 +62,15 @@ How it works:
 
 ### 3. In the app
 
-Press **Connect Google Calendar**, choose the calendar's Google account, allow read access, and you land back in the app on `#calendar/connected`. Then pick which calendars to show (up to 20; your main calendar is chosen to start with).
+Press **Connect Google Calendar**, choose the calendar's Google account, allow read access, and you land back in the app on `#calendar/connected`. Then pick which calendars to show (up to 20; your main calendar is chosen to start with). Connecting as a different Google account starts again from that account's main calendar.
+
+The app fetches 60 days back through 400 days ahead, at most 5,000 events. Month says so on a month outside that window. A calendar you unsubscribe from in Google drops out of your choice by itself.
+
+**Dismiss** on the Focus prompt hides it on that device; Connect stays in Account.
 
 ## Disconnecting
 
-Press **Disconnect** in the app. The function asks Google to revoke the token, deletes it from Vault and removes the link. If Google can't be reached, it is still removed on our side; you can also remove access yourself at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+Press **Disconnect** in the app. The function asks Google to revoke the token, deletes it from Vault and removes the link. Deleting your Supabase user also deletes the link and its Vault secret. If Google can't be reached, it is still removed on our side; you can also remove access yourself at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
 ## Troubleshooting
 
@@ -84,16 +90,25 @@ From the app's calls (`{error: "<code>"}`):
 |---|---|---|
 | `unauthenticated` (401) | Not signed in, or the session expired. | Sign in again. |
 | `forbidden` (403) | Signed in as someone other than `GCAL_OWNER_ID`. | Use the owner account, or fix `GCAL_OWNER_ID`. |
-| `not_connected` (409) | No calendar connected yet. | Press Connect. |
-| `reconnect_required` (409) | Google no longer accepts the token (revoked, password changed, or the app was in Testing for over 7 days). The stored token has been deleted. | Press Connect again; if it keeps happening weekly, publish the Google app to In production. |
+| `not_connected` (409) | No calendar connected yet, or you disconnected. | Press Connect. |
+| `reconnect_required` (409) | Google no longer accepts the token (revoked, password changed, or the app was in Testing for over 7 days). The stored token has been deleted, but the connection and your calendar choice are kept, and the app keeps showing the last events it had, marked out of date. | Press Connect again; if it keeps happening weekly, publish the Google app to In production. |
 | `scope_missing` (403) | The token doesn't include calendar read access. | Disconnect, then connect again. |
-| `rate_limited` (429) | Google asked us to slow down. `retry_after` says how many seconds to wait. | Wait and retry. |
+| `rate_limited` (429) | Google asked us to slow down. `retry_after` says how many seconds to wait. Refresh waits; Connect and Disconnect don't. | Wait and retry. |
 | `bad_request` (400) | Bad action, dates or calendar ids (ranges are at most 460 days). | A bug in the caller. |
-| `upstream` (502) | Google or the database didn't answer properly. | Retry; check the function's logs in Supabase (they never contain tokens). |
+| `upstream` (502) | Google or the database didn't answer properly, including a Google reply without its list of calendars or events. | Retry; check the function's logs in Supabase (they never contain tokens). |
 
-If only some calendars fail, `events` still returns the rest and lists the failed calendar ids in `partial`.
+If only some calendars fail (an error, a malformed reply, too many pages, or events cut by the 5,000 cap), `events` still returns the rest and lists those calendar ids in `partial`. The app keeps the last events it had for them and marks the calendar out of date.
+
+In the app:
+
+| Message | Meaning |
+|---|---|
+| Google Calendar is out of date. | The last refresh failed or is over 15 minutes old. The events shown are the last ones fetched. |
+| Only events nearest today are kept on this device. | The events didn't fit in this device's 1.5 MB calendar budget, so the farthest ones were left out. |
+| Couldn’t save the calendar on this device. | Browser storage is full or blocked. Nothing else was changed. |
+| Finish your draft or activity before connecting. | A dialog with a draft, a typed answer or an activity is open. Connecting leaves the page, so finish or close it first. |
 
 ## Checks
 
 - `node --test tests/google-calendar-fn.test.mjs` tests the function with fake Google and Supabase responses (no network).
-- `tests/gcal-rls.sql` checks the database privileges on a disposable local Supabase database (instructions at the top of the file).
+- `tests/gcal-rls.sql` checks the database privileges, the conditional forget and the secret clean-up on a disposable local Supabase database (instructions at the top of the file).

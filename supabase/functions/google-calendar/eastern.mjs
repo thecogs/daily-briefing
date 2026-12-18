@@ -85,8 +85,12 @@ export function mapEvent(calendar, ev, self) {
     time = s.time;
     endTime = e.time;
     let last = e.day;
-    // A timed event ending exactly at midnight ends on the previous day.
-    if (b > a && e.time === '00:00' && e.second === '00') last = addDays(e.day, -1);
+    // A timed event ending exactly at midnight ends at 23:59 on the previous day: agenda times run
+    // 00:00 to 23:59 and have no 24:00, and 00:00 there would read as the start of that day.
+    if (b > a && e.time === '00:00' && e.second === '00') {
+      last = addDays(e.day, -1);
+      endTime = '23:59';
+    }
     if (last > day) end = last;
   }
   const me = Array.isArray(ev.attendees) ? ev.attendees.find(x => x && x.self === true) : null;

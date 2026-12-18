@@ -3372,6 +3372,26 @@
     try { if (mod && typeof mod[name] === "function") return mod[name].apply(mod, args || []); }
     catch (e) { console.error(name + " failed:", e); }
   }
+  // Connecting Google Calendar leaves the page, so it waits while a draft or activity is open. Only a modal
+  // dialog can hold a draft: the crossword panel is a dialog that is always open (crossword.busy() covers a
+  // puzzle in progress), and the calendar's own detail dialog holds nothing.
+  function calendarBusy() {
+    if (sessionInProgress() || crossword?.busy()) return true;
+    var modal = Array.prototype.some.call(document.querySelectorAll("dialog[open]"), function (d) {
+      if (d.matches(".xw-frame") || d.matches(".gc-detail")) return false;
+      try { return d.matches(":modal"); } catch (_) { return true; }
+    });
+    if (modal) return true;
+    var fields = document.querySelectorAll(".ln-fill input, .dk-add input, .dk-type input, .dp-capture select");
+    return Array.from(fields).some(function (field) { return !!field.value.trim(); });
+  }
+  // The return from Google's consent screen: report it once, then show the saved home under its own address.
+  function calendarReturn(parts, r) {
+    callModule(window.GCal, "callback", [parts]);
+    var hash = "#" + r.view;
+    history.replaceState(history.state, "", hash);
+    return hash;
+  }
   // Read through the modules, so a private title or word count never needs another cache.
   function refreshShortcuts() {
     var next = callModule(window.Learn, "suggestNext");
@@ -3485,11 +3505,7 @@
     if (!force && currentView && location.hash === routedHash) return;
     routedHash = location.hash;
     var parts = hashParts(), r = routeOf(parts), prevView = currentView;
-    if (r.calendar && domReady) {
-      callModule(window.GCal, "callback", [parts]);
-      routedHash = "#" + r.view;
-      history.replaceState(history.state, "", routedHash);
-    }
+    if (r.calendar && domReady) routedHash = calendarReturn(parts, r);
     document.querySelectorAll(".study-links a, #rivieraMore a, #reviewShortcut, #monthShortcut").forEach(function (link) {
       if (link.hash === location.hash || location.hash.startsWith(link.hash + "/")) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -3812,11 +3828,7 @@
     callModule(window.GCal, "init", [{
       account: bootedAs, local: !USE_AUTH, writer: window.Writer,
       signedIn: function () { return !!currentUser && currentUser.id === bootedAs; },
-      busy: function () {
-        if (sessionInProgress() || crossword?.busy() || document.querySelector("dialog[open]")) return true;
-        var fields = document.querySelectorAll(".ln-fill input, .dk-add input, .dk-type input, .dp-capture select");
-        return Array.from(fields).some(function (field) { return !!field.value.trim(); });
-      },
+      busy: calendarBusy,
       update: function () { callModule(window.Focus, "refresh"); callModule(window.Month, "refresh"); },
       fetch: async function (url, init) {
         var session = (await supa.auth.getSession()).data?.session;

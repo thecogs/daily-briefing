@@ -1,7 +1,7 @@
 /* Calendar uses the account panel's paper, type and spacing in every design. */
 #gc-settings {min-width:0;overflow-wrap:anywhere}
 #gc-settings :is(p,small) {display:block;line-height:1.4}
-#gc-settings p:empty,.gc-prompt:empty,.gc-month:empty,#gc-result:empty {display:none}
+#gc-settings p:empty,.gc-prompt:empty,.gc-month:empty,.gc-range:empty,#gc-result:empty {display:none}
 #gc-settings label {
   display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;font-size:.9rem;
 }
@@ -18,7 +18,7 @@
   font:500 .86rem/1.45 var(--font-ui);color:var(--ink-soft);
 }
 .gc-prompt button:last-child {margin-left:auto}
-.gc-month {grid-column:1/-1;color:var(--ink-soft);font-size:.85rem}
+.gc-month,.gc-range {grid-column:1/-1;color:var(--ink-soft);font-size:.85rem}
 .gc-mark {font-size:.8em;font-weight:700}
 .gc-detail {
   width:min(28rem,calc(100% - 2rem));box-sizing:border-box;max-height:85dvh;overflow-wrap:anywhere;

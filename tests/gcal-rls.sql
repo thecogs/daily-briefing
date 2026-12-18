@@ -20,9 +20,19 @@ begin
     raise exception 'Calendar tables must have no policies';
   end if;
   if exists (select from pg_proc p where p.oid in ('public.gcal_save_token(uuid,text)'::regprocedure,
-      'public.gcal_read_token(uuid)'::regprocedure, 'public.gcal_forget(uuid)'::regprocedure)
+      'public.gcal_read_token(uuid)'::regprocedure, 'public.gcal_forget(uuid,text)'::regprocedure,
+      'public.gcal_links_drop_secret()'::regprocedure)
       and (not p.prosecdef or not ('search_path=""' = any(p.proconfig)))) then
     raise exception 'Token functions must be security definer with an empty search_path';
+  end if;
+  if to_regprocedure('public.gcal_forget(uuid)') is not null then
+    raise exception 'The old one-argument gcal_forget is still installed';
+  end if;
+  if has_table_privilege('service_role', 'public.gcal_links', 'TRUNCATE,REFERENCES,TRIGGER')
+    or has_table_privilege('service_role', 'public.gcal_oauth_states', 'TRUNCATE,REFERENCES,TRIGGER')
+    or not has_table_privilege('service_role', 'public.gcal_links', 'SELECT,INSERT,UPDATE,DELETE')
+    or has_function_privilege('service_role', 'public.gcal_links_drop_secret()', 'EXECUTE') then
+    raise exception 'The service role must hold exactly select, insert, update and delete';
   end if;
   perform set_config('gcal_test.a', gen_random_uuid()::text, true);
   perform set_config('gcal_test.b', gen_random_uuid()::text, true);
@@ -74,13 +84,16 @@ begin
   exception when invalid_parameter_value then null;
   end;
 
-  perform public.gcal_forget(a);
+  if public.gcal_forget(a, 'refresh-token-one') then raise exception 'Forgot a newer token'; end if;
+  if public.gcal_read_token(a) is distinct from 'refresh-token-two' then raise exception 'A stale forget removed the token'; end if;
+  if not public.gcal_forget(a, 'refresh-token-two') then raise exception 'Matching forget refused'; end if;
   if public.gcal_read_token(a) is not null
     or (select secret_id from public.gcal_links where user_id = a) is not null
     or (select calendars from public.gcal_links where user_id = a) is distinct from '{x@example.com}'::text[] then
     raise exception 'Forget failed';
   end if;
   if public.gcal_read_token(b) is distinct from 'refresh-token-bee' then raise exception 'Forget touched another user'; end if;
+  if not public.gcal_forget(a) then raise exception 'Unconditional forget refused'; end if;
   perform public.gcal_save_token(a, 'refresh-token-three');
   if public.gcal_read_token(a) is distinct from 'refresh-token-three' then raise exception 'Reconnect failed'; end if;
 end;
@@ -92,8 +105,29 @@ begin
   if (select count(*) from vault.secrets where name like 'gcal_refresh_%') <> 2 then
     raise exception 'Expected exactly one Vault secret per connected user';
   end if;
+  -- Deleting the auth user cascades to the link, and the link takes its secret with it.
+  delete from auth.users where id = current_setting('gcal_test.b')::uuid;
+  if exists (select from public.gcal_links where user_id = current_setting('gcal_test.b')::uuid)
+    or exists (select from vault.secrets where name = 'gcal_refresh_' || current_setting('gcal_test.b')) then
+    raise exception 'Deleting the user left a link or a Vault secret';
+  end if;
 end;
 $vault$;
+
+set local role service_role;
+do $disconnect$
+begin
+  delete from public.gcal_links where user_id = current_setting('gcal_test.a')::uuid;
+end;
+$disconnect$;
+reset role;
+do $orphans$
+begin
+  if exists (select from vault.secrets where name like 'gcal_refresh_%') then
+    raise exception 'Deleting a link left its Vault secret';
+  end if;
+end;
+$orphans$;
 
 set local role authenticated;
 do $browser$
@@ -105,7 +139,7 @@ begin
     or has_table_privilege(current_user, 'public.gcal_oauth_states', 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
     or has_function_privilege(current_user, 'public.gcal_save_token(uuid,text)', 'EXECUTE')
     or has_function_privilege(current_user, 'public.gcal_read_token(uuid)', 'EXECUTE')
-    or has_function_privilege(current_user, 'public.gcal_forget(uuid)', 'EXECUTE') then
+    or has_function_privilege(current_user, 'public.gcal_forget(uuid,text)', 'EXECUTE') then
     raise exception 'A signed-in browser has a calendar privilege';
   end if;
   begin
@@ -132,7 +166,7 @@ begin
     raise exception 'Anonymous role has a calendar privilege';
   end if;
   begin
-    perform public.gcal_forget(gen_random_uuid());
+    perform public.gcal_forget(gen_random_uuid(), null);
     raise exception 'Anonymous caller reached gcal_forget';
   exception when insufficient_privilege then null;
   end;

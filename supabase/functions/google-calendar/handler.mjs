@@ -18,6 +18,7 @@ const MAX_RANGE = 460;
 const MAX_SELECTED = 20;
 const EVENT_PAGES = 8;
 const LIST_PAGES = 4;
+const MAX_EVENTS = 5000;
 const UUID = /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i;
 const FAIL_CODES = ['denied', 'state', 'scope', 'exchange', 'server'];
 
@@ -71,10 +72,17 @@ export function createHandler(env, send = fetch, clock = Date.now) {
   }
   const rpc = (name, args) => dbCall('rpc/' + name, 'POST', args);
   const userFilter = 'user_id=eq.' + owner;
+  // The owner's link row, or null when never connected (or disconnected).
   async function readLink() {
     const rows = await dbCall('gcal_links?select=secret_id,scope,account,calendars,connected_at&' + userFilter, 'GET');
-    const row = Array.isArray(rows) ? rows[0] : null;
-    return row && row.secret_id ? row : null;
+    return Array.isArray(rows) && isObj(rows[0]) ? rows[0] : null;
+  }
+  // A row without a token means Google revoked it: the client keeps its copy and offers Connect.
+  async function linked() {
+    const link = await readLink();
+    if (!link) throw new Fail(409, 'not_connected');
+    if (!link.secret_id) throw new Fail(409, 'reconnect_required');
+    return link;
   }
 
   // Google helpers.
@@ -104,17 +112,18 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     return body;
   }
 
-  async function accessToken(link) {
-    let refresh;
-    refresh = await rpc('gcal_read_token', {p_user: owner});
-    if (typeof refresh !== 'string' || !refresh) throw new Fail(409, 'not_connected');
+  async function accessToken(link, retried = false) {
+    const refresh = await rpc('gcal_read_token', {p_user: owner});
+    if (typeof refresh !== 'string' || !refresh) throw new Fail(409, 'reconnect_required');
     let r;
     try { r = await call(TOKEN_URL, form({grant_type: 'refresh_token', refresh_token: refresh, client_id: clientId, client_secret: clientSecret})); }
     catch { throw new Fail(502, 'upstream'); }
     const body = await readJson(r);
     if (!r.ok || !body || typeof body.access_token !== 'string') {
       if (body?.error === 'invalid_grant') {
-        await rpc('gcal_forget', {p_user: owner});
+        // Forget only the token Google refused. A callback may have stored a newer one meanwhile: use it.
+        const forgot = await rpc('gcal_forget', {p_user: owner, p_token: refresh});
+        if (forgot === false && !retried) return accessToken(link, true);
         throw new Fail(409, 'reconnect_required');
       }
       if (r.status === 429) throw new Fail(429, 'rate_limited', {retry_after: retryAfter(r)});
@@ -132,7 +141,8 @@ export function createHandler(env, send = fetch, clock = Date.now) {
       const q = new URLSearchParams({maxResults: '250', showHidden: 'false'});
       if (page) q.set('pageToken', page);
       const body = await google(API + '/users/me/calendarList?' + q, token);
-      for (const c of Array.isArray(body.items) ? body.items : [])
+      if (!Array.isArray(body.items)) throw new Fail(502, 'upstream');
+      for (const c of body.items)
         if (isObj(c) && typeof c.id === 'string' && c.id && c.id.length <= 1024 && !c.deleted) out.push(c);
       page = typeof body.nextPageToken === 'string' ? body.nextPageToken : '';
       if (!page) break;
@@ -157,11 +167,26 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     };
   }
 
+  // Drop chosen calendars that are no longer in the list (unsubscribed or deleted), falling back to
+  // the primary calendar, so they never fail every refresh. Saving the cleaned choice is best effort.
+  async function reconcile(link, list) {
+    const known = new Set(list.map(c => c.id));
+    const stored = Array.isArray(link.calendars) ? link.calendars : ['primary'];
+    let kept = stored.filter(id => id === 'primary' || known.has(id));
+    if (!kept.length) kept = ['primary'];
+    if (kept.length !== stored.length || kept.some((id, i) => id !== stored[i])) {
+      try { await dbCall('gcal_links?' + userFilter, 'PATCH', {calendars: kept}, 'return=minimal'); } catch { /* next time */ }
+    }
+    return {...link, calendars: kept};
+  }
+
   async function status() {
     const link = await readLink();
     if (!link) return {connected: false};
+    if (!link.secret_id) throw new Fail(409, 'reconnect_required');
     const token = await accessToken(link);
-    return statusShape(link, await calendarList(token));
+    const list = await calendarList(token);
+    return statusShape(await reconcile(link, list), list);
   }
 
   async function select(input) {
@@ -169,8 +194,7 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     if (!Array.isArray(ids) || ids.length < 1 || ids.length > MAX_SELECTED ||
         ids.some(x => typeof x !== 'string' || !x || x.length > 1024)) throw new Fail(400, 'bad_request');
     const unique = [...new Set(ids)];
-    const link = await readLink();
-    if (!link) throw new Fail(409, 'not_connected');
+    const link = await linked();
     const token = await accessToken(link);
     const list = await calendarList(token);
     const known = new Set(list.map(c => c.id));
@@ -187,7 +211,8 @@ export function createHandler(env, send = fetch, clock = Date.now) {
         timeZone: ZONE, maxResults: '2500', showDeleted: 'false'});
       if (page) q.set('pageToken', page);
       const body = await google(API + '/calendars/' + encodeURIComponent(calendarId) + '/events?' + q, token);
-      if (Array.isArray(body.items)) events.push(...body.items);
+      if (!Array.isArray(body.items)) throw new Fail(502, 'upstream');
+      events.push(...body.items);
       page = typeof body.nextPageToken === 'string' ? body.nextPageToken : '';
       if (!page) return {events, complete: true};
     }
@@ -198,18 +223,18 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     const {from, to} = input;
     if (parseDay(from) === null || parseDay(to) === null || from > to || daysBetween(from, to) > MAX_RANGE)
       throw new Fail(400, 'bad_request');
-    const link = await readLink();
-    if (!link) throw new Fail(409, 'not_connected');
+    let link = await linked();
     const token = await accessToken(link);
-    let chosen = (Array.isArray(link.calendars) && link.calendars.length ? link.calendars : ['primary'])
-      .filter(x => typeof x === 'string' && x).slice(0, MAX_SELECTED);
-    if (chosen.includes('primary')) {
-      // Report the primary calendar under its real id, as status does.
-      let real = 'primary';
-      try { const c = await google(API + '/calendars/primary', token); if (typeof c.id === 'string' && c.id) real = c.id; }
-      catch (e) { if (e.code === 'rate_limited' || e.code === 'scope_missing') throw e; }
-      chosen = [...new Set(chosen.map(x => x === 'primary' ? real : x))];
-    }
+    // The list cleans the stored choice and gives the primary calendar's real id, as status reports it.
+    // If it fails for another reason, fetch the stored choice as it is (the client maps "primary").
+    let real = 'primary';
+    try {
+      const list = await calendarList(token);
+      link = await reconcile(link, list);
+      real = list.find(c => c.primary === true)?.id || real;
+    } catch (e) { if (e.code === 'rate_limited' || e.code === 'scope_missing') throw e; }
+    const chosen = [...new Set((Array.isArray(link.calendars) && link.calendars.length ? link.calendars : ['primary'])
+      .filter(x => typeof x === 'string' && x).slice(0, MAX_SELECTED).map(x => x === 'primary' ? real : x))];
     const timeMin = new Date(startOfDay(from)).toISOString();
     const timeMax = new Date(startOfDay(addDays(to, 1))).toISOString();
     const results = await Promise.all(chosen.map(id =>
@@ -223,10 +248,14 @@ export function createHandler(env, send = fetch, clock = Date.now) {
       if (r.error || !r.complete) partial.push(r.id);
       for (const ev of r.events || []) {
         const m = mapEvent(r.id, ev);
-        if (m && !seen.has(m.id)) seen.set(m.id, m);
+        // Only what overlaps the requested days, so the reply matches its from and to.
+        if (m && !seen.has(m.id) && m.day <= to && (m.end || m.day) >= from) seen.set(m.id, m);
       }
     }
-    return {fetched_at: new Date(clock()).toISOString(), from, to, events: [...seen.values()].sort(compareEvents), partial};
+    const sorted = [...seen.values()].sort(compareEvents);
+    // Bound the reply. Calendars that lost events to the cap are reported as partial.
+    for (const m of sorted.slice(MAX_EVENTS)) if (!partial.includes(m.calendar)) partial.push(m.calendar);
+    return {fetched_at: new Date(clock()).toISOString(), from, to, events: sorted.slice(0, MAX_EVENTS), partial};
   }
 
   async function connect() {
@@ -295,9 +324,13 @@ export function createHandler(env, send = fetch, clock = Date.now) {
       } catch { /* the connection still works without the label */ }
     }
     try {
+      // Another Google account's calendar ids mean nothing here: start again from its primary calendar.
+      const before = await readLink();
+      const label = clip(account, 320);
+      const fresh = !before || (before.account || '') !== label ? {calendars: ['primary']} : {};
       await rpc('gcal_save_token', {p_user: owner, p_token: body.refresh_token});
-      await dbCall('gcal_links?' + userFilter, 'PATCH', {scope: granted.join(' '), account: clip(account, 320),
-        connected_at: new Date(clock()).toISOString()}, 'return=minimal');
+      await dbCall('gcal_links?' + userFilter, 'PATCH', {scope: granted.join(' '), account: label,
+        connected_at: new Date(clock()).toISOString(), ...fresh}, 'return=minimal');
     } catch { return 'server'; }
     return '';
   }

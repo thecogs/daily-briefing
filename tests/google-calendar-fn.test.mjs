@@ -26,7 +26,7 @@ const idToken = email => 'x.' + Buffer.from(JSON.stringify({email})).toString('b
 function world(over = {}) {
   const w = {
     now: Date.parse('2026-12-17T15:00:00Z'),
-    calls: [], states: new Map(), link: null, vault: null, revoked: [],
+    calls: [], states: new Map(), link: null, vault: null, revoked: [], forgets: [],
     calendars: [
       {id: 'me@example.com', summary: 'Me', primary: true, backgroundColor: '#9FC6E7'},
       {id: 'work@group.calendar.google.com', summary: 'Work', summaryOverride: 'Work stuff', backgroundColor: 'javascript:x'}
@@ -66,9 +66,12 @@ function world(over = {}) {
       if (path === 'rpc/gcal_read_token') { assert.equal(data.p_user, OWNER); return Response.json(w.link?.secret_id ? w.vault : null); }
       if (path === 'rpc/gcal_forget') {
         assert.equal(data.p_user, OWNER);
+        w.forgets.push(data);
+        // With p_token, forget only while that exact token is still the stored one.
+        if (data.p_token !== undefined && data.p_token !== null && data.p_token !== w.vault) return Response.json(false);
         w.vault = null;
         if (w.link) w.link = {...w.link, secret_id: null};
-        return new Response(null, {status: 204});
+        return Response.json(true);
       }
       if (path === 'gcal_links') {
         assert.equal(url.searchParams.get('user_id'), 'eq.' + OWNER);
@@ -106,7 +109,7 @@ function world(over = {}) {
     if (url.origin === 'https://www.googleapis.com') {
       assert.equal(headers.Authorization, 'Bearer ya29.access');
       const p = url.pathname.replace('/calendar/v3', '');
-      if (p === '/users/me/calendarList') return Response.json({items: w.calendars});
+      if (p === '/users/me/calendarList') return w.list ? w.list(url) : Response.json({items: w.calendars});
       if (p === '/calendars/primary') return Response.json({id: w.calendars.find(c => c.primary).id});
       const m = /^\/calendars\/([^/]+)\/events$/.exec(p);
       if (m) {
@@ -381,8 +384,40 @@ test('invalid_grant forgets the token and asks to reconnect', async () => {
   assert.deepEqual([r.status, r.body], [409, {error: 'reconnect_required'}]);
   assert.equal(w.vault, null);
   assert.equal(w.link.secret_id, null);
+  assert.deepEqual(w.forgets.at(-1), {p_user: OWNER, p_token: REFRESH}, 'forgets only the token it tried');
+});
+
+test('a revoked token is reconnect_required, not a disconnect, until the owner disconnects', async () => {
+  const w = world();
+  w.connected({calendars: ['work@group.calendar.google.com']});
+  w.vault = null;
+  w.link.secret_id = null;
+  for (const body of [{action: 'status'}, {action: 'select', calendars: ['me@example.com']},
+    {action: 'events', from: '2026-12-01', to: '2026-12-01'}])
+    assert.deepEqual(await w.act(body).then(x => [x.status, x.body]), [409, {error: 'reconnect_required'}], body.action);
+  assert.deepEqual(w.link.calendars, ['work@group.calendar.google.com'], 'the choice is kept for the reconnect');
+  assert.deepEqual((await w.act({action: 'disconnect'})).body, {connected: false});
+  assert.equal(w.link, null);
   assert.deepEqual((await w.act({action: 'status'})).body, {connected: false});
   assert.deepEqual(await w.act({action: 'events', from: '2026-12-01', to: '2026-12-01'}).then(x => [x.status, x.body]), [409, {error: 'not_connected'}]);
+});
+
+test('a late invalid_grant keeps a token stored by a callback in the meantime', async () => {
+  const NEWER = '1//newer-' + randomBytes(12).toString('hex');
+  let w;
+  w = world({tokenGrant: p => {
+    if (p.get('refresh_token') === REFRESH) {
+      w.vault = NEWER; // the callback finished while Google was answering
+      return Response.json({error: 'invalid_grant'}, {status: 400});
+    }
+    return Response.json({access_token: 'ya29.access', scope: FULL_SCOPE});
+  }});
+  w.connected();
+  const r = await w.act({action: 'status'});
+  assert.equal(r.status, 200);
+  assert.equal(r.body.connected, true);
+  assert.equal(w.vault, NEWER);
+  assert.equal(w.link.secret_id, 'sid');
 });
 
 test('other token endpoint failures are upstream, and 429 is rate_limited', async () => {
@@ -503,7 +538,7 @@ test('events: mapping, paging, cancelled, declined, Busy, links, midnight end, a
   assert.equal(by.trip.end, '2026-12-22', 'exclusive all-day end');
   assert.equal(by.trip.location, 'Lisbon');
   assert.equal(by.trip.recurring, true);
-  assert.deepEqual([by.late.day, by.late.end, by.late.time, by.late.endTime], ['2026-12-17', '', '22:00', '00:00'], 'midnight end stays on the start day');
+  assert.deepEqual([by.late.day, by.late.end, by.late.time, by.late.endTime], ['2026-12-17', '', '22:00', '23:59'], 'midnight end stays on the start day');
   assert.equal(by.private.title, 'Busy');
   assert.deepEqual([by.private.time, by.private.endTime], ['09:30', '10:15']);
   assert.equal(by.declined.declined, true);
@@ -532,10 +567,16 @@ test('events: DST days map wall times correctly', () => {
     {day: '2026-11-01', time: '01:30', endTime: '01:30'});
   // Midnight-to-midnight on the 25-hour day is one day.
   assert.deepEqual((({day, end, time, endTime}) => ({day, end, time, endTime}))(m('2026-11-01T04:00:00Z', '2026-11-02T05:00:00Z')),
-    {day: '2026-11-01', end: '', time: '00:00', endTime: '00:00'});
+    {day: '2026-11-01', end: '', time: '00:00', endTime: '23:59'});
   // Midnight-to-midnight over two days on the 23-hour day.
-  assert.deepEqual((({day, end}) => ({day, end}))(m('2026-03-07T05:00:00Z', '2026-03-09T04:00:00Z')),
-    {day: '2026-03-07', end: '2026-03-08'});
+  assert.deepEqual((({day, end, endTime}) => ({day, end, endTime}))(m('2026-03-07T05:00:00Z', '2026-03-09T04:00:00Z')),
+    {day: '2026-03-07', end: '2026-03-08', endTime: '23:59'});
+  // Ending at midnight after more than one day ends late on the previous day, not 24 hours early.
+  assert.deepEqual((({day, end, time, endTime}) => ({day, end, time, endTime}))(m('2026-12-18T23:00:00-05:00', '2026-12-20T00:00:00-05:00')),
+    {day: '2026-12-18', end: '2026-12-19', time: '23:00', endTime: '23:59'});
+  // A zero-length event at midnight is left alone.
+  assert.deepEqual((({end, time, endTime}) => ({end, time, endTime}))(m('2026-12-18T00:00:00-05:00', '2026-12-18T00:00:00-05:00')),
+    {end: '', time: '00:00', endTime: '00:00'});
   // All-day across the change.
   assert.equal(mapEvent('c', {id: 'y', start: {date: '2026-03-07'}, end: {date: '2026-03-10'}}).end, '2026-03-09');
   assert.equal(mapEvent('c', {id: 'z', status: 'cancelled', start: {date: '2026-03-07'}, end: {date: '2026-03-08'}}), null);
@@ -551,7 +592,8 @@ test('events: primary alias resolves to the real id, partial calendars, bounded 
   const r = await w.act({action: 'events', from: '2026-12-17', to: '2026-12-17'});
   assert.equal(r.status, 200);
   assert.deepEqual(r.body.events.map(e => e.id), ['me@example.com/a']);
-  assert.deepEqual(r.body.partial.sort(), ['gone@example.com', 'work@group.calendar.google.com']);
+  assert.deepEqual(r.body.partial, ['work@group.calendar.google.com'], 'a calendar no longer listed is dropped, not partial');
+  assert.deepEqual(w.link.calendars, ['primary', 'work@group.calendar.google.com']);
 
   const big = world();
   big.connected();
@@ -601,6 +643,89 @@ test('calendarList 429 and scope errors on status map to the contract', async ()
   assert.deepEqual(await w.act({action: 'status'}).then(x => [x.status, x.body]), [403, {error: 'scope_missing'}]);
   reply = () => new Response('', {status: 500});
   assert.deepEqual(await w.act({action: 'status'}).then(x => [x.status, x.body]), [502, {error: 'upstream'}]);
+});
+
+test('a malformed calendarList reply is upstream, never an empty list', async () => {
+  for (const items of [undefined, null, 'x', {}]) {
+    const w = world();
+    w.connected();
+    w.list = () => Response.json({items});
+    assert.deepEqual(await w.act({action: 'status'}).then(x => [x.status, x.body]), [502, {error: 'upstream'}], JSON.stringify(items));
+    assert.equal((await w.act({action: 'select', calendars: ['me@example.com']})).status, 502);
+  }
+});
+
+test('a malformed events page fails that calendar instead of reading as empty', async () => {
+  const w = world();
+  w.connected({calendars: ['primary', 'work@group.calendar.google.com']});
+  w.events['me@example.com'] = [[ev('a', {date: '2026-12-17'}, {date: '2026-12-18'})]];
+  w.events['work@group.calendar.google.com'] = () => Response.json({kind: 'calendar#events'});
+  const r = await w.act({action: 'events', from: '2026-12-17', to: '2026-12-17'});
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.partial, ['work@group.calendar.google.com']);
+  assert.deepEqual(r.body.events.map(e => e.id), ['me@example.com/a']);
+  w.events['me@example.com'] = () => Response.json({items: 'nope'});
+  assert.deepEqual(await w.act({action: 'events', from: '2026-12-17', to: '2026-12-17'}).then(x => [x.status, x.body]), [502, {error: 'upstream'}]);
+  // A later malformed page fails the calendar too, rather than keeping a silent half.
+  w.events['me@example.com'] = url => url.searchParams.get('pageToken')
+    ? Response.json({items: {}}) : Response.json({items: [ev('b', {date: '2026-12-17'}, {date: '2026-12-18'})], nextPageToken: '1'});
+  w.events['work@group.calendar.google.com'] = [[]];
+  const half = await w.act({action: 'events', from: '2026-12-17', to: '2026-12-17'});
+  assert.deepEqual([half.status, half.body.partial], [200, ['me@example.com']]);
+});
+
+test('events outside the requested range are dropped', async () => {
+  const w = world();
+  w.connected();
+  w.events['me@example.com'] = [[
+    ev('before', {dateTime: '2026-12-16T09:00:00-05:00'}, {dateTime: '2026-12-16T10:00:00-05:00'}),
+    ev('endsAtStart', {dateTime: '2026-12-16T22:00:00-05:00'}, {dateTime: '2026-12-17T00:00:00-05:00'}),
+    ev('in', {dateTime: '2026-12-17T09:00:00-05:00'}, {dateTime: '2026-12-17T10:00:00-05:00'}),
+    ev('across', {date: '2026-12-15'}, {date: '2026-12-19'}),
+    ev('after', {date: '2026-12-19'}, {date: '2026-12-20'})
+  ]];
+  const r = await w.act({action: 'events', from: '2026-12-17', to: '2026-12-18'});
+  assert.deepEqual(r.body.events.map(e => e.id.split('/')[1]).sort(), ['across', 'in']);
+});
+
+test('reconnecting as a different Google account resets the calendar choice', async () => {
+  const w = world();
+  w.connected({account: 'old@example.com', calendars: ['work@group.calendar.google.com']});
+  let state = await startConnect(w);
+  await w.callback({state, code: 'c'});
+  assert.equal(w.link.account, 'me@example.com');
+  assert.deepEqual(w.link.calendars, ['primary']);
+  w.link.calendars = ['work@group.calendar.google.com'];
+  state = await startConnect(w);
+  await w.callback({state, code: 'c'});
+  assert.deepEqual(w.link.calendars, ['work@group.calendar.google.com'], 'same account keeps its choice');
+});
+
+test('calendars no longer in the list are dropped from the stored choice', async () => {
+  const w = world();
+  w.connected({calendars: ['gone@example.com', 'work@group.calendar.google.com']});
+  const st = await w.act({action: 'status'});
+  assert.equal(st.status, 200);
+  assert.deepEqual(st.body.calendars.map(c => c.selected), [false, true]);
+  assert.deepEqual(w.link.calendars, ['work@group.calendar.google.com']);
+  w.link.calendars = ['gone@example.com'];
+  const r = await w.act({action: 'events', from: '2026-12-17', to: '2026-12-17'});
+  assert.deepEqual([r.status, r.body.partial], [200, []]);
+  assert.deepEqual(w.link.calendars, ['primary']);
+  assert.ok(!w.calls.some(c => c.url.includes(encodeURIComponent('gone@example.com'))), 'never fetched');
+});
+
+test('the response holds at most 5,000 events and names the calendars that were cut', async () => {
+  const w = world();
+  w.connected({calendars: ['primary', 'work@group.calendar.google.com']});
+  const many = (prefix, day) => Array.from({length: 3000}, (_, i) => ev(prefix + i, {date: day}, {date: '2026-12-20'}));
+  w.events['me@example.com'] = [many('m', '2026-12-17')];
+  w.events['work@group.calendar.google.com'] = [many('w', '2026-12-18')];
+  const r = await w.act({action: 'events', from: '2026-12-17', to: '2026-12-18'});
+  assert.equal(r.status, 200);
+  assert.equal(r.body.events.length, 5000);
+  assert.deepEqual(r.body.partial, ['work@group.calendar.google.com']);
+  assert.equal(r.body.events.filter(e => e.calendar === 'me@example.com').length, 3000);
 });
 
 // --- disconnect -------------------------------------------------------------------

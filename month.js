@@ -8,6 +8,7 @@
   const monthName = new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric",timeZone:"UTC"});
   const dayName = new Intl.DateTimeFormat("en-US",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
   const label = (format,date)=>format.format(Date.parse(date+"T12:00:00Z"));
+  const shortDate = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
   function offset(m,n) {
     return new Date(Date.UTC(+m.slice(0,4),+m.slice(5)-1+n,1)).toISOString().slice(0,7);
   }
@@ -41,7 +42,15 @@
     controls.append(prev,button("mo-today","Today",()=>jump(ym(today),today)),next);
     const weekdays = el("div","mo-weekdays");
     for (const name of days) weekdays.append(el("span","",name));
-    header.append(title,controls,el("div","gc-month"),weekdays);
+    const range = el("div","gc-range");
+    header.append(title,controls,el("div","gc-month"),range,weekdays);
+    // Google Calendar is fetched for a fixed Eastern window. Say so on a month that reaches outside it.
+    function coverage() {
+      const w = window.GCal?.window?.();
+      const first = current+"-01", last = model.shift(offset(current,1)+"-01",-1);
+      range.textContent = w && (first<w.from || last>w.to) ?
+        "Google Calendar events are shown only from "+label(shortDate,w.from)+" to "+label(shortDate,w.to)+"." : "";
+    }
     const snapshot = ()=>({agenda:state.get("agenda"),overlay:window.GCal?.rows()});
     const between = (src,from,to)=>model.between(src.agenda,from,to,src.overlay);
     const stack = el("div","mo-stack"), dialog = el("dialog","mo-dialog");
@@ -215,8 +224,9 @@
     }
     function center(m) {
       setMonth(m);
-      if (m===current) return;
+      if (m===current) return coverage();
       current = m;
+      coverage();
       title.textContent = label(monthName,m+"-01");
       prev.disabled = m===FIRST;
       next.disabled = m===LAST;
@@ -333,6 +343,7 @@
         node.replaceWith(updated);
         nodes.set(m,updated);
       }
+      coverage();
       if (anchor) restore(top,cell(date).closest(".mo-week"));
       if (focused) cell(focused)?.focus({preventScroll:true});
       if (dialog.open && openDate) redrawDay();

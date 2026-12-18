@@ -1,15 +1,19 @@
 /*
  * Google Calendar is a read-only layer for Focus and Month. Load after state.js.
  * GCal.clean(payload), .rowsOf(payload), .range(now) are pure. Invalid input gives null or [].
+ * clean keeps only the displayed fields, drops declined and unusable events and keeps at most LIMIT.
  * GCal.create({account,writer,storage,fetch,url,now,online,signedIn,local}) uses a session-bound
  * fetch supplied by the shell. No Google credentials or AppState writes. snapshot() is synchronous.
  * refresh(force), select(ids), disconnect(), connect() resolve {status, ...}, never reject.
  * init(options) mounts settings and the Focus prompt. rows() returns validated display rows.
  * detail(row) opens a separate dialog. callback(parts) consumes the calendar return route.
+ * window() gives the fetched Eastern range {from,to} while connected, else null (Month notes months outside it).
+ * Dismissing the Focus prompt is remembered per account on this device (daily-briefing:gcal-prompt:v1:<account>).
  */
 (function () {
   "use strict";
-  const TTL = 15*60000, LIMIT = 10000, CALENDARS = 1000;
+  // LIMIT matches the server's cap. BUDGET bounds the cached JSON so it never crowds out the app's own saves.
+  const TTL = 15*60000, LIMIT = 5000, CALENDARS = 1000, BUDGET = 1500000;
   const errors = {
     unauthenticated:"Sign in to Daily Briefing to refresh your calendar.",
     forbidden:"This account can’t access Google Calendar.",
@@ -24,6 +28,7 @@
     readonly:"Choose Use here to update Google Calendar.",
     storage:"Couldn’t save the calendar on this device. Free some space and retry.",
     partial:"Some calendars couldn’t refresh.",
+    trimmed:"Only events nearest today are kept on this device.",
     draft:"Finish your draft or activity before connecting. It’s still here."
   };
   const reconnect = code=>["not_connected","scope_missing","reconnect_required"].includes(code);
@@ -49,31 +54,37 @@
       return url.href;
     } catch { return ""; }
   }
+  // Server fields that are never displayed (all_day, status, type, updated, recurring) are checked when
+  // present but not kept. Declined events are never shown, so they are dropped here.
   function cleanEvent(e,from,to) {
-    if (!e || !id(e.calendar) || typeof e.id!=="string" || !e.id.startsWith(e.calendar+"/") ||
+    if (!id(e.calendar) || typeof e.id!=="string" || !e.id.startsWith(e.calendar+"/") ||
         !id(e.id.slice(e.calendar.length+1)) || !date(e.day) || e.day>to ||
         (e.end!=="" && (!date(e.end) || e.end<e.day)) || (e.end || e.day)<from ||
-        typeof e.all_day!=="boolean" || typeof e.declined!=="boolean" ||
-        (e.all_day ? e.time!=="" || e.endTime!=="" : !time(e.time) || (e.endTime!=="" && !time(e.endTime))) ||
-        !["confirmed","tentative"].includes(e.status) || !text(e.title,300)) return null;
+        (e.all_day!==undefined && e.all_day!==(e.time==="")) ||
+        (e.declined!==undefined && typeof e.declined!=="boolean") || e.declined===true ||
+        (e.time==="" ? e.endTime!=="" : !time(e.time) || (e.endTime!=="" && !time(e.endTime))) ||
+        (e.status!==undefined && !["confirmed","tentative"].includes(e.status)) || !text(e.title,300)) return null;
     return {id:e.id,calendar:e.calendar,title:text(e.title,300),day:e.day,end:e.end,time:e.time,endTime:e.endTime,
-      all_day:e.all_day,status:e.status,declined:e.declined,type:text(e.type,48),location:text(e.location,500),
-      link:https(e.link),recurring:e.recurring===true,updated:stamp(e.updated) ? e.updated : ""};
+      location:text(e.location,500),link:https(e.link)};
   }
   function clean(data) {
     try {
       if (!data || !stamp(data.fetched_at) || !date(data.from) || !date(data.to) || data.to<data.from ||
           Date.parse(data.to)-Date.parse(data.from)>460*86400000 || !Array.isArray(data.events) ||
-          data.events.length>LIMIT || !Array.isArray(data.partial) || data.partial.length>CALENDARS) return null;
-      const seen = Object.create(null), events = [];
-      for (const raw of data.events) {
+          !Array.isArray(data.partial) || data.partial.length>CALENDARS) return null;
+      // Keep the first LIMIT (the server sends them in order) rather than rejecting the whole reply.
+      const seen = Object.create(null), events = [], list = data.events.slice(0,LIMIT);
+      for (const raw of list) {
+        // A non-object entry means the reply itself is broken; an object that fails the checks is skipped.
+        if (!raw || typeof raw!=="object" || Array.isArray(raw)) return null;
         const e = cleanEvent(raw,data.from,data.to);
         if (!e || seen[e.id]) continue;
         seen[e.id] = true;
         events.push(e);
       }
-      if (data.events.length && !events.length) return null;
-      return {fetched_at:data.fetched_at,from:data.from,to:data.to,events,partial:data.partial.filter(id)};
+      const out = {fetched_at:data.fetched_at,from:data.from,to:data.to,events,partial:data.partial.filter(id)};
+      if (data.trimmed===true || data.events.length>LIMIT) out.trimmed = true;
+      return out;
     } catch { return null; }
   }
   function connection(data) {
@@ -91,7 +102,7 @@
       connected_at:text(data.connected_at,48),calendars};
   }
   function mapRows(data) {
-    return data.events.filter(e=>!e.declined).map(e=>({
+    return data.events.map(e=>({
       id:"gcal:"+e.id,kind:"event",readonly:true,source:"gcal",title:e.title,day:e.day,end:e.end,
       time:e.time,endTime:e.endTime,link:e.link,location:e.location,calendar:e.calendar
     }));
@@ -117,7 +128,8 @@
         info=saved;
         install(saved?.connected ? events : null);
         failure=data?.partial.length ? "partial" : "";
-        checked=data ? Date.parse(data.fetched_at) : 0;
+        // Age is measured on this device's clock (when it fetched), never from the server's fetched_at.
+        checked=!data ? 0 : Number.isSafeInteger(raw.checked) && raw.checked>0 ? raw.checked : Date.parse(data.fetched_at);
         generation++;
       } catch { /* Blocked storage must not prevent an online refresh. */ }
     }
@@ -126,14 +138,34 @@
       try {
         const at=now(), age=at-checked;
         const stale=!!failure || !online() || age<0 || age>=TTL || !checked || (!!data && data.from!==range(at)?.from);
-        return {info,rows,stale,updated:data?.fetched_at || "",status:failure || "ok",retryAt};
-      } catch { return {info:null,rows:[],stale:true,updated:"",status:"upstream"}; }
+        return {info,rows,stale,updated:data?.fetched_at || "",checked,status:failure || (data?.trimmed ? "trimmed" : "ok"),retryAt,
+          window:info?.connected && data ? {from:data.from,to:data.to} : null};
+      } catch { return {info:null,rows:[],stale:true,updated:"",checked:0,status:"upstream",window:null}; }
+    }
+    // The JSON to cache, within BUDGET: when too large, keep the events nearest today and mark it trimmed.
+    function fit() {
+      let json=JSON.stringify({info,data,checked});
+      if (json.length<=BUDGET || !data) return json;
+      const today=window.AppState.agenda.eastern(now()), at=Date.parse(today);
+      const far=e=>e.day>today ? Date.parse(e.day)-at : (e.end || e.day)<today ? at-Date.parse(e.end || e.day) : 0;
+      const ranked=data.events.map((e,i)=>({e,i,far:far(e)})).sort((a,b)=>a.far-b.far || a.i-b.i);
+      let size=JSON.stringify({info,data:{...data,events:[],trimmed:true},checked}).length;
+      const keep=new Set();
+      for (const r of ranked) {
+        size+=JSON.stringify(r.e).length+1;
+        if (size>BUDGET) break;
+        keep.add(r.e);
+      }
+      install({...data,events:data.events.filter(e=>keep.has(e)),trimmed:true});
+      json=JSON.stringify({info,data,checked});
+      return json.length<=BUDGET ? json : null;
     }
     const allowed=()=>writer.account()===account && writer.isWriter() && (!writer.canWrite || writer.canWrite(account));
     function store() {
       if (!allowed()) return "readonly";
       try {
-        if (writer.setItem(key,JSON.stringify({info,data}))) return data?.partial.length ? "partial" : "ok";
+        const json=fit();
+        if (json!==null && writer.setItem(key,json) === true) return data?.partial.length ? "partial" : data?.trimmed ? "trimmed" : "ok";
       } catch {}
       return allowed() ? "storage" : "readonly";
     }
@@ -163,7 +195,8 @@
         if (!allowed()) return {status:"readonly"};
         if (action==="status" && !force && checked && !failure && now()>=checked && now()-checked<TTL &&
             (!data || data.from===range(now()).from)) return {status:"cached"};
-        if (now()<retryAt) throw "rate_limited";
+        // Google's rate limit is for reading calendars. Connecting and disconnecting never wait on it.
+        if ((action==="status" || action==="select") && now()<retryAt) throw "rate_limited";
         if (action==="select" && Array.isArray(ids) && (!ids.length || ids.length>20)) return {status:"selection"};
         if (action==="select" && (!Array.isArray(ids) ||
             !ids.every(x=>id(x) && info?.calendars?.some(c=>c.id===x)))) throw "bad_request";
@@ -182,6 +215,7 @@
           checked=now();
           install(null);
           failure="";
+          retryAt=0;
           if (save) {
             const status=store();
             if (status!=="ok") throw status;
@@ -224,11 +258,11 @@
           }
         }
         install(incoming);
-        checked=Date.parse(data.fetched_at);
+        checked=now();
         const status=store();
-        if (status!=="ok") throw status;
+        if (status!=="ok" && status!=="trimmed") throw status;
         failure="";
-        return {status:"ok"};
+        return {status};
       } catch (e) {
         const status=typeof e==="string" && Object.hasOwn(errors,e) ? e : "upstream";
         if (status!=="readonly") failure=status;
@@ -286,7 +320,11 @@
     const settings=document.getElementById("gc-settings"), controls=document.getElementById("gc-controls");
     const status=document.getElementById("gc-status"), result=document.getElementById("gc-result");
     const prompt=document.querySelector(".gc-prompt"), month=document.querySelector(".gc-month");
-    let dismissed=false, working=false, timer, lastRows, forceNext=false, callbackPending=false;
+    const promptKey="daily-briefing:gcal-prompt:v1:"+account;
+    const wasDismissed=()=>{
+      try { return (options.storage || window.localStorage).getItem(promptKey)==="dismissed"; } catch { return false; }
+    };
+    let dismissed=wasDismissed(), working=false, timer, lastRows, forceNext=false, callbackPending=false;
     const active=()=>writer.account()===account;
     const rows=()=>active() ? api.snapshot().rows : [];
     const calendar=id=>api.snapshot().info?.calendars?.find(c=>c.id===id)?.summary || id;
@@ -316,7 +354,12 @@
         if (stale) prompt.append(el("span",stale));
         if (connect && !dismissed && signedIn()) {
           prompt.append(button("Connect Google Calendar",start),el("span","Read only"),
-            button("Dismiss",()=>{ dismissed=true; paint(); },false));
+            button("Dismiss",()=>{
+              dismissed=true;
+              // Device-local and fenced like every write; a read-only tab still hides it until reload.
+              try { writer.setItem(promptKey,"dismissed"); } catch {}
+              paint();
+            },false));
         }
       }
       if (info?.account) controls.append(el("p",info.account));
@@ -361,7 +404,7 @@
     function schedule() {
       clearTimeout(refreshTimer);
       if (local || !active() || document.hidden) return;
-      const s=api.snapshot(), age=Date.now()-Date.parse(s.updated);
+      const s=api.snapshot(), age=Date.now()-s.checked;
       const delay=!s.stale && age>=0 && age<TTL ? TTL-age : TTL;
       refreshTimer=setTimeout(()=>resume(),delay);
     }
@@ -421,6 +464,7 @@
     if (!local) {
       window.addEventListener("storage",event=>{
         if (active() && (event.key===api.key || event.key===null)) { api.load(); paint(); schedule(); }
+        if (active() && (event.key===promptKey || event.key===null)) { dismissed=wasDismissed() || dismissed; paint(); }
       });
       window.addEventListener("online",()=>resume(true));
       window.addEventListener("offline",()=>paint());
@@ -428,12 +472,14 @@
       writer.onChange(on=>{ if (on && !callbackPending) resume(); });
       writer.settled().then(()=>{ if (!callbackPending) resume(); });
     }
-    return {rows,calendar,resume,callback};
+    const range=()=>active() ? api.snapshot().window : null;
+    return {rows,calendar,resume,callback,range};
   }
   let display;
   window.GCal={create,clean,rowsOf,range,detail,
     init(options) { display=mount(options); },
     rows:()=>display?.rows() || [],
+    window:()=>display?.range() || null,
     resume:()=>display?.resume(true),
     callback:parts=>display?.callback(parts)
   };
