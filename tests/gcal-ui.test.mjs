@@ -398,7 +398,8 @@ test('R14: the offline cache installs the calendar script and styles',()=>{
   const sw=read('sw.js');
   const core=vm.runInNewContext(sw.slice(sw.indexOf('var CORE = ['),sw.indexOf('];',sw.indexOf('var CORE = ['))+2)+';CORE');
   for (const file of ['gcal.js','gcal.css']) assert.ok(core.includes(file),file);
-  assert.match(sw,/var VERSION = "2026-12-17\.calendar-6";/);
+  const version=sw.match(/var VERSION = "([^"]+)";/)?.[1] || '';
+  assert.ok(version>='2026-12-17.calendar-6',version);
 });
 
 // --- third review round ------------------------------------------------------------------

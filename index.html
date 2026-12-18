@@ -505,6 +505,8 @@
 <link rel="stylesheet" href="review.css">
 <link rel="stylesheet" href="month.css">
 <link rel="stylesheet" href="gcal.css">
+<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="shutdown.css">
 </head>
 <body data-tab="today">
 
@@ -668,6 +670,8 @@
       <div class="tile-label">Streak</div>
       <div class="streak"><span class="flame" aria-hidden="true"><svg viewBox="0 0 24 28" width="24" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 2c.6 7-7 9-7 15a9 9 0 0 0 18 0c0-3-2-6-3-7 0 2-1 3-2 4 1-4-2-9-6-12Z"/><path d="M12 15c-.6 3-4 4-4 7a4 4 0 0 0 8 0c0-2-2-4-4-7Z"/></svg></span><span class="stat-num" id="streakNum">0</span></div>
       <div class="stat-sub">days complete</div>
+      <p class="streak-paused" id="streakPaused" hidden>Paused today</p>
+      <button type="button" class="streak-pause" id="streakPauseBtn" aria-haspopup="dialog" aria-label="Pause streak">Pause</button>
     </div>
     <div class="tile span-2">
       <div class="tile-label">Last 14 days</div>
@@ -702,7 +706,8 @@
   <div id="view-story" class="story-view" style="display:none;"></div>
 
   <div id="view-history" class="history-view" style="display:none;">
-    <header><h2 class="page-title">History</h2><p class="page-sub">Habits, running, lessons and field notes.</p></header>
+    <header><h2 class="page-title">History</h2><p class="page-sub">Habits, running, lessons and field notes.</p>
+      <button type="button" class="hist-pause" id="historyPauseBtn" aria-haspopup="dialog">Pause streak</button></header>
     <div id="historyWeek"></div>
     <div id="historyList"></div>
   </div>
@@ -734,6 +739,8 @@
 <script defer src="weather.js"></script>
 <script defer src="gcal.js"></script>
 <script defer src="filters.js"></script>
+<script defer src="planner-ui.js"></script>
+<script defer src="shutdown.js"></script>
 <script defer src="focus.js"></script>
 <script defer src="weekreview.js"></script>
 <script defer src="review.js"></script>
@@ -744,6 +751,7 @@
 <script defer src="vault.js"></script>
 <script defer src="recall.js"></script>
 <script defer src="history.js"></script>
+<script defer src="streak.js"></script>
 <script defer src="practice.js"></script>
 <script defer src="run.js"></script>
 <script defer src="markets.js"></script>
@@ -960,7 +968,7 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
-    "[data-review-write]", "[data-gcal-write]", "[data-filter-write]", "[data-quick-write]", "[data-focus-write]", "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
+    "[data-review-write]", "[data-gcal-write]", "[data-filter-write]", "[data-quick-write]", "[data-focus-write]", "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]", "[data-streak-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
@@ -970,13 +978,13 @@
     '[data-dk="toggle-suspend"]', '[data-dk="delete"]', '[data-dk="step"]', '[data-dk="open-add"]', ".dk-type button", ".dk-add button",   // word deck
     ".hb-dialog [data-hb]", ".hb-in-label", ".hb-in-emoji", ".hb-add button", "[data-hb-undo]"                 // the daily list
   ].join(",");
-  var WRITE_FORMS = ".qa-form, .fc-editor, #noteForm, #runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form";
+  var WRITE_FORMS = ".qa-form, .fc-editor, #noteForm, #runForm, .ln-fill, .dk-type, .dk-add, [data-custom-plan], .hb-add, .dp-form, .sk-form";
   var readOnly = false;
   (function () {
     var s = document.createElement("style");
     s.textContent = "body.is-readonly :is(" + WRITE_CONTROLS + ") { opacity: 0.45; cursor: not-allowed; }" +
-      " .fc-lease.is-flash { animation: readonly-flash 900ms var(--ease-out); }" +
-      " @media (prefers-reduced-motion: reduce) { .fc-lease.is-flash { animation: none; outline: 2px solid var(--warm); outline-offset: -2px; } }";
+      " .fc-lease.is-flash, .sk-lease.is-flash { animation: readonly-flash 900ms var(--ease-out); }" +
+      " @media (prefers-reduced-motion: reduce) { .fc-lease.is-flash, .sk-lease.is-flash { animation: none; outline: 2px solid var(--warm); outline-offset: -2px; } }";
     document.head.appendChild(s);
   })();
   function paintWriter() {
@@ -988,9 +996,10 @@
     if (inSheet) inSheet.hidden = !readOnly;
   }
   var flashTimer = null;
-  // The bar, and the same note inside an open sheet ("Edit list", or the Focus sheet's .fc-lease).
+  // The bar, and the same note inside an open sheet ("Edit list", the Focus sheet's .fc-lease, the Streak dialog's .sk-lease).
   function readOnlyNotes() {
-    return [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro"), document.querySelector(".fc-lease")];
+    return [document.getElementById("readOnlyBar"), document.querySelector(".hb-ro"), document.querySelector(".fc-lease"),
+      document.querySelector(".sk-lease")];
   }
   function flashReadOnly() {
     readOnlyNotes().forEach(function (bar) {
@@ -2036,6 +2045,31 @@
   onStoredAgain = function () { reconcileToday(); };
   // Becoming the writer (start-up, "Use here", coming back): the list may have changed while this tab only read.
   if (window.Writer) Writer.onChange(function (on) { if (on) setTimeout(reconcileToday, 0); });
+
+  // ---- Recurring tasks: heal (state.js, AppState.agenda.heal) ----
+  // A completion that arrived from elsewhere (an old release, the other device, a stale tab) may lack its next
+  // occurrence. The writer tab adds it: at start-up, on becoming the writer and whenever the agenda changes from
+  // elsewhere. heal reads no clock, so every device writes identical rows and it never ping-pongs.
+  var healing = false;
+  function healAgenda() {
+    if (healing || !window.AppState || !AppState.agenda || typeof AppState.agenda.heal !== "function") return;
+    if (!window.Writer || !Writer.isWriter() || !(AppState.canWrite && AppState.canWrite())) return;
+    healing = true;
+    try {
+      var next = AppState.agenda.heal(AppState.get("agenda"));
+      if (next && AppState.set("agenda", next) !== undefined) {
+        callModule(window.Focus, "refresh");
+        callModule(window.DispatchDesk, "refreshAgenda");
+        if (currentView === "month") callModule(window.Month, "refresh");
+        if (currentView === "review") callModule(window.Review, "refresh");
+      }
+    } catch (e) { console.error("heal failed:", e); }
+    finally { healing = false; }
+  }
+  if (window.AppState && AppState.ready && AppState.ready.then) AppState.ready.then(function () { setTimeout(healAgenda, 0); });
+  if (window.AppState && AppState.subscribe) AppState.subscribe(function (k) { if (k === "agenda") setTimeout(healAgenda, 0); });
+  if (window.AppState && AppState.onSave) AppState.onSave(function (k) { if (k === "agenda" && !healing) setTimeout(healAgenda, 0); });
+  if (window.Writer) Writer.onChange(function (on) { if (on) setTimeout(healAgenda, 0); });
 
   // ---- "Edit list": a sheet over Today to add, rename, schedule, hide, reorder and delete habits ----
   var sheet = null, addDays = EVERY_DAY.slice();
@@ -3139,7 +3173,30 @@
     if (allDone && wasAllDone === false) buzz([20, 80, 30]);   // same frame the ring turns green
     wasAllDone = allDone;
   }
-  function computeStreak() {
+  // The streak pause (AppState key "streak", state.js): a paused day neither breaks the streak nor counts toward
+  // it; a completed day still counts. Read once per paint; anything unreadable reads as nothing paused.
+  function streakRules() { return window.AppState && AppState.streak ? AppState.streak : null; }
+  function cleanStreakState() {
+    var S = streakRules();
+    try { return S ? S.clean(AppState.get("streak")) : null; } catch (e) { return null; }
+  }
+  function pausedOn(clean, k) {
+    var S = streakRules();
+    try { return !!(S && clean && S.isPaused(clean, k)); } catch (e) { return false; }
+  }
+  function computeStreak(clean) {
+    var S = streakRules();
+    if (S && typeof S.compute === "function") {
+      // floor: the earliest recorded day (or paused day, if earlier); today when there is none.
+      var floor = key;
+      Object.keys(store).forEach(function (k) { if (isDayKey(k) && k < floor) floor = k; });
+      if (clean && clean.paused) Object.keys(clean.paused).forEach(function (k) { if (isDayKey(k) && k < floor) floor = k; });
+      return S.compute({
+        today: key, floor: floor,
+        done: function (k) { return !!store[k] && allTasksDone(k, store[k]); },
+        paused: function (k) { return pausedOn(clean, k); }
+      });
+    }
     var streak = 0;
     var d = new Date();
     if (!allTasksDone(key, todayState)) d.setDate(d.getDate() - 1);
@@ -3179,8 +3236,9 @@
         route();
       }]);
     });
-    var streak = computeStreak();
+    var streakState = cleanStreakState(), streak = computeStreak(streakState);
     document.getElementById("streakNum").textContent = streak;
+    document.getElementById("streakPaused").hidden = !pausedOn(streakState, key);
     document.getElementById("tile-streak").classList.toggle("is-hot", streak > 0);
     document.getElementById("navSub").title = "Go to checklist" + (streak ? " · " + streak + "-day streak" : "");
   }
@@ -3243,8 +3301,11 @@
       var b=e.target.closest("button[data-date]");
       if (b && !b.disabled) visitActivity(document.getElementById("entry-"+b.dataset.date));
     };
+    var cleanStreak = cleanStreakState();
     function showCalendar() {
-      callModule(window.BriefHistory, "render", [{store, todayKey, countDay, habitMeta, recordedDay}]);
+      callModule(window.BriefHistory, "render", [{store, todayKey, countDay, habitMeta, recordedDay,
+        journal: function (k) { return window.AppState && AppState.journal && store[k] ? AppState.journal.clean(store[k]._journal) : null; },
+        paused: function (k) { return pausedOn(cleanStreak, k); }}]);
     }
     if (dates.length === 0) {
       el.innerHTML = '<div class="hist-empty"><strong>Your week starts here.</strong><p>Check off a habit or finish a lesson to see it here.</p><a class="btn primary" href="#">Open Today</a></div>';
@@ -3351,7 +3412,7 @@
     deck: document.getElementById("view-deck"), story: document.getElementById("view-story")
   };
   var tabBtns = { focus: document.getElementById("tabFocus"), dispatch: document.getElementById("tabDispatch"), today: document.getElementById("tabToday"), learn: document.getElementById("tabLearn"), bible: document.getElementById("tabBible"), history: document.getElementById("tabHistory") };
-  var currentTab = null, currentView = null, routedHash = null;
+  var currentTab = null, currentView = null, routedHash = null, modulesLoaded = false;
   function routeOf(parts) {
     var p = parts[0];
     if (p === "calendar") {
@@ -3360,6 +3421,8 @@
     }
     if (p === "month") return { view:p, tab:"focus", anchor:callModule(window.Month, "route", [parts]) || "" };
     if (p === "review") return { view:p, tab:"focus", anchor:callModule(window.Review, "route", [parts]) || "" };
+    // #focus/add (the "Add task" shortcut): Focus with the quick-entry input focused, then the address becomes #focus.
+    if (p === "focus" && parts.length === 2 && parts[1] === "add") return { view:p, tab:p, filter:"", add:true };
     if (p === "focus") return { view:p, tab:p, filter:callModule(window.Filters, "route", [parts]) || "" };
     if (p === "learn" || p === "bible" || p === "history") return { view: p, tab: p };
     if (p === "deck") return { view: "deck", tab: "today" };
@@ -3511,6 +3574,19 @@
       try { return decodeURIComponent(p); } catch (e) { return p; }
     });
   }
+  // #focus/add: once the input has the cursor (or, without QuickAdd, the Focus sheet opened as a new item), the
+  // address becomes #focus, so a reload or Back doesn't fire it again and the next launch from the shortcut does.
+  // Before the modules have loaded it stays, and whenModules' route(true) comes back here.
+  function openQuickAdd() {
+    var opened = callModule(window.QuickAdd, "focus") === true;
+    if (!opened && modulesLoaded && window.Focus) {
+      callModule(window.Focus, "prefill", [{ day: AppState.agenda.eastern(), period: "", tags: [] }]);
+      opened = true;
+    }
+    if (!opened && !modulesLoaded) return;
+    history.replaceState(null, "", "#focus");
+    routedHash = "#focus";
+  }
   // force: render the current route again even if the hash hasn't changed (modules just loaded).
   function route(force) {
     if (!force && currentView && location.hash === routedHash) return;
@@ -3547,6 +3623,7 @@
     if (r.view === "month" || prevView === "month") callModule(window.Month, "show", [r.view === "month", r.anchor]);
     if (r.view === "review" || prevView === "review") callModule(window.Review, "show", [r.view === "review", r.anchor]);
     callModule(window.QuickAdd, "show", [r.view]);
+    if (r.add) openQuickAdd();
     if (r.view === "story") showStory(parts[1]);
     if (r.view === "dispatch" || prevView === "dispatch") {
       callModule(window.DispatchDesk, "show", [r.view === "dispatch" ? (parts[1] || "") : null, parts[2]]);
@@ -3781,6 +3858,71 @@
     views.learn.innerHTML = '<div class="tile"><p class="note">The learning center couldn’t load. Reload the page to try again.</p></div>';
   }
 
+  // ---- The evening reflection line (spec 8.3): tasks._journal in today's day row, saved through persistDay ----
+  // Focus's shutdown sheet calls these. The Journal habit is ticked only when the owner asks (tick) and it is on
+  // today's list and not yet done, in the same save as the line (the _run + Cardio pattern).
+  var journalHook = {
+    day: function () { ensureToday(); return key; },
+    read: function () {
+      ensureToday();
+      return window.AppState && AppState.journal ? AppState.journal.clean(todayState._journal) : null;
+    },
+    canTick: function () { return countDay(key, todayState).plan.indexOf("journal") !== -1 && !todayState.journal; },
+    save: function (text, tick, expectedDay) {
+      ensureToday();
+      if (expectedDay && expectedDay !== key) return "stale-day";
+      if (!daySync || !window.Writer || !Writer.isWriter() || readOnly) return "read-only";
+      if (typeof text !== "string" || !window.AppState || !AppState.journal) return "invalid";
+      var trimmed = text.trim(), raw = todayState._journal, next = null;
+      if (trimmed) {
+        var prevT = raw && typeof raw === "object" && Number.isSafeInteger(raw.t) && raw.t > 0 ? raw.t : 0;
+        next = AppState.journal.clean({ text: trimmed, t: Math.max(Date.now(), prevT + 1) });
+        if (!next) return "invalid";
+      }
+      var wasUnsaved = !!(daySync.isUnsaved && daySync.isUnsaved(key));
+      var hadLine = Object.prototype.hasOwnProperty.call(todayState, "_journal");
+      var hadTick = Object.prototype.hasOwnProperty.call(todayState, "journal"), oldTick = todayState.journal;
+      var ticking = tick === true && !!next && journalHook.canTick();
+      todayState._journal = next;
+      if (ticking) todayState.journal = true;
+      var saved = persistDay(key);
+      var unstored = !!(daySync.isUnsaved && daySync.isUnsaved(key));
+      if (!saved || unstored) {
+        if (hadLine) todayState._journal = raw; else delete todayState._journal;
+        if (ticking) { if (hadTick) todayState.journal = oldTick; else delete todayState.journal; }
+        if (unstored) {
+          if (!wasUnsaved && daySync.clearUnsaved) daySync.clearUnsaved(key);
+          else persistDay(key);
+          paintStatus();
+        }
+        return window.Writer.isWriter() ? "unstored" : "read-only";
+      }
+      reflectToday();
+      renderProgress();
+      renderHistory();
+      if (currentView === "history") renderHistoryTab();
+      return "ok";
+    },
+    onThisDay: function () {
+      if (!window.AppState || !AppState.journal) return [];
+      return callModule(window.BriefHistory, "onThisDay", [store, todayKey(), AppState.journal.clean]) || [];
+    }
+  };
+
+  // ---- The streak pause (streak.js): the Streak tile's and History's "Pause" open the dialog ----
+  // Opening works in a read-only tab; the dialog's saving controls carry data-streak-write.
+  function repaintStreak() {
+    renderHistory();
+    if (currentView === "history") renderHistoryTab();
+  }
+  ["streakPauseBtn", "historyPauseBtn"].forEach(function (id) {
+    var btn = document.getElementById(id);
+    btn.hidden = true;
+    whenModules(function () { btn.hidden = !window.Streak; });
+    btn.addEventListener("click", function () { callModule(window.Streak, "open", [btn]); });
+  });
+  if (window.AppState && AppState.subscribe) AppState.subscribe(function (k) { if (k === "streak") repaintStreak(); });
+
   // ---- Feature modules (bible.js, mass.js, deck.js), each optional ----
   // Mass mounts itself into the Pray tile (see the verse tile above). If a module didn't load, its
   // screen says so quietly and everything else carries on.
@@ -3822,7 +3964,8 @@
     if (window.Focus) {
       callModule(window.Focus, "init", [{
         view: views.focus, state: window.AppState, weather: window.Weather, useHere: useHere,
-        onEdit: function () { callModule(window.DispatchDesk, "refreshAgenda"); }
+        onEdit: function () { callModule(window.DispatchDesk, "refreshAgenda"); },
+        journal: journalHook
       }]);
     } else views.focus.innerHTML = moduleMissing("Focus");
     if (window.Month && window.MonthGrid && window.Focus) {
@@ -3879,6 +4022,10 @@
       var deckSlot = document.querySelector("#tile-french .fr-deck");
       if (deckSlot && typeof Deck.mountTile === "function") { callModule(window.Deck, "mountTile", [deckSlot]); deckSlot.hidden = false; }
     } else views.deck.innerHTML = moduleMissing("The word deck");
+    callModule(window.Streak, "init", [{
+      state: window.AppState, today: function () { return todayKey(); }, useHere: useHere,
+      onChange: repaintStreak
+    }]);
     callModule(window.BriefPractice,"init",[{moves:QIGONG_MOVES}]);
     callModule(window.BriefRun,"init",[{
       day: function () { return key; }, key: todayKey, store: store, roll: ensureToday,
@@ -3897,6 +4044,7 @@
     if (window.BriefFinder) callModule(window.BriefFinder,"init",[{today:goToday,visit:visitActivity,readings:readingsToday}]);
     refreshShortcuts();
     if (currentView === "learn") callModule(window.Learn,"reloadRoute");
+    modulesLoaded = true;
     if (currentView) route(true);
     else if (fifteen) fifteen.paint();
   });

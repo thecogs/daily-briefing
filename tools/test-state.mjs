@@ -2305,6 +2305,83 @@ await test("FL1 filters: two devices editing saved filters at once both keep the
   eq(srv.get("u1", "1970-01-01").tasks._state.filters.v, a.get("filters"));
 });
 
+// Planner release 2 (architecture spec sections 2, 8.2 and 9) through the real AppState and day sync paths.
+await test("PL1 recurring task: two devices complete the same occurrence offline and converge on one successor", async () => {
+  const srv = fakeServer();
+  const a = loadWindow(sharedStorage()).AppState, b = loadWindow(sharedStorage()).AppState, M = a.agenda;
+  const id = "d-20261214-water", S = M.occId(M.seriesOf(id), 1);
+  await a.connect(srv.client, "u1");
+  a.set("agenda", M.edit({}, id, { title: "Water plants", day: "2026-12-14", rec: M.rule({ unit: "week", days: [1, 4] }, "2026-12-14", id) }, 0, 100));
+  await a.flush();
+  await b.connect(srv.client, "u1");
+  eq(b.get("agenda"), a.get("agenda"));
+  srv.offline = true;
+  a.set("agenda", M.edit(a.get("agenda"), id, { done: "2026-12-14" }, 100, 200));       // laptop: Monday, next Thu 17th
+  b.set("agenda", M.edit(b.get("agenda"), id, { done: "2026-12-18" }, 100, 300));       // phone: Friday, next Mon 21st
+  await a.flush(); await b.flush();
+  srv.offline = false;
+  await a.sync(); await b.sync(); await a.sync();
+  const v = a.get("agenda");
+  eq(v, b.get("agenda"), "both devices hold the same agenda");
+  eq(Object.keys(v).sort(), [id, S].sort(), "one successor at the derived id");
+  eq(v[id].done, "2026-12-18"); eq(v[S].day, "2026-12-21", "the next day follows the completion that won");
+  eq(v[S].rec.g, v[S].t, "still pristine");
+  eq(M.heal(v), null, "nothing left to heal");
+  eq(srv.get("u1", "1970-01-01").tasks._state.agenda.v, v);
+});
+await test("PL2 recurring task: a completion from a device that only merged it is healed into the same row", async () => {
+  const srv = fakeServer();
+  const a = loadWindow(sharedStorage()).AppState, b = loadWindow(sharedStorage()).AppState, M = a.agenda;
+  const id = "d-20261216-bins", S = M.occId(M.seriesOf(id), 1);
+  await a.connect(srv.client, "u1");
+  a.set("agenda", M.edit({}, id, { title: "Bins", day: "2026-12-16", rec: M.rule({ unit: "day", every: 2 }, "2026-12-16", id) }, 0, 100));
+  await a.flush();
+  // An old release completes it: it writes the row without rec and without a successor.
+  const row = a.get("agenda")[id], old = { ...row, done: "2026-12-16", doneAt: 200, t: 200 };
+  delete old.rec; delete old.recAt;
+  await b.connect(srv.client, "u1");
+  b.set("agenda", { [id]: old }); await b.flush();
+  await a.sync();
+  const merged = a.get("agenda");
+  eq(merged[id].rec, row.rec, "the rule survives the old release");
+  eq(merged[S], undefined);
+  const healed = M.heal(merged);
+  a.set("agenda", healed); await a.flush(); await b.sync();
+  eq(b.get("agenda")[S].day, "2026-12-18");
+  eq(M.heal(b.get("agenda")), null, "the other device heals nothing more");
+  eq(M.heal(M.merge(merged)), healed, "a second device healing the same data writes the identical row");
+});
+await test("PL3 streak pause: two devices pause and resume days offline and converge through the server", async () => {
+  const srv = fakeServer();
+  const a = loadWindow(sharedStorage()).AppState, b = loadWindow(sharedStorage()).AppState, Z = a.streak;
+  await a.connect(srv.client, "u1");
+  a.set("streak", Z.set({}, "2026-12-20", "2026-12-24", true, 100)); await a.flush();
+  await b.connect(srv.client, "u1");
+  srv.offline = true;
+  a.set("streak", Z.set(Z.clean(a.get("streak")), "2026-12-22", "2026-12-22", false, 200));   // resume one day
+  b.set("streak", Z.set(Z.clean(b.get("streak")), "2026-12-30", "2026-12-31", true, 150));    // pause two more
+  await a.flush(); await b.flush();
+  srv.offline = false;
+  await a.sync(); await b.sync(); await a.sync();
+  eq(a.get("streak"), b.get("streak"));
+  eq(Z.ranges(a.get("streak")), [{ from: "2026-12-20", to: "2026-12-21", days: 2 }, { from: "2026-12-23", to: "2026-12-24", days: 2 }, { from: "2026-12-30", to: "2026-12-31", days: 2 }]);
+  eq(srv.get("u1", "1970-01-01").tasks._state.streak.v, a.get("streak"));
+});
+await test("PL4 journal line: saved in the day row as one whole value, read only through journal.clean", async () => {
+  const srv = fakeServer(), a = await device(srv);
+  const J = a.S.journal;
+  await a.edit(D2, (t) => { t._journal = { text: "Quiet, good day.", t: 100 }; t.journal = true; });
+  await a.sync.flush();
+  eq(srv.get("u1", D2).tasks._journal, { text: "Quiet, good day.", t: 100 });
+  const b = await device(srv);
+  eq(J.clean(b.store[D2]._journal), { text: "Quiet, good day.", t: 100 });
+  // Removed as _run is: null, which reads as no entry.
+  await b.edit(D2, (t) => { t._journal = null; });
+  await b.sync.flush(); await a.sync.pull();
+  eq(J.clean(a.store[D2]._journal), null);
+  eq(a.store[D2].journal, true, "the habit tick is a separate field and stays");
+});
+
 console.log(`\n${passed} passed, ${failed} failed` + (skipped ? `, ${skipped} skipped` : ""));
 // Retries the app schedules after a failed upload (with backoff) would otherwise keep the process alive.
 process.exit(failed ? 1 : 0);

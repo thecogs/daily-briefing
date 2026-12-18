@@ -12,6 +12,7 @@
   "lang": "en",
   "categories": ["education", "lifestyle", "productivity"],
   "shortcuts": [
+    { "name": "Add task", "short_name": "Add", "description": "Open quick entry in Focus", "url": "./#focus/add" },
     { "name": "The Dispatch", "url": "./#dispatch" },
     { "name": "Study session", "url": "./#learn/study" },
     { "name": "French word deck", "url": "./#deck" },

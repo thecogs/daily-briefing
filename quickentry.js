@@ -1,7 +1,8 @@
 /* QuickEntry: a deterministic plain-English parser for the capture form.
  *
  * QuickEntry.parse(text, { today: "YYYY-MM-DD", ignore?, dates? }) returns
- *   { title, day, end, time, endTime, kind, tags, period, matches, ambiguous }
+ *   { title, day, end, time, endTime, kind, tags, period, deadline, repeat,
+ *     someday, matches, ambiguous }
  *
  * Options (spans are { start, end } integer offsets into text, 0 <= start <
  * end <= text.length; malformed spans and any past the first 64 are skipped)
@@ -23,19 +24,32 @@
  *   title     the input minus every recognised phrase; casing kept, whitespace
  *             collapsed, stray separators (", - ( )") left by removals tidied.
  *             Never invented: "" when nothing remains.
- *   day       YYYY-MM-DD; today when no date phrase is found; "" when the
+ *   day       YYYY-MM-DD; today when no date phrase is found (a repeat's
+ *             first date, or "9999-12-31" for someday, rules 14 and 18); "" when the
  *             caller's today is missing or invalid (flag "bad-today"; date
  *             phrases are then left in the title, times and tags still parse).
  *   end       "" or the inclusive last day (> day) of a date range, or the
  *             next day when a time range runs past midnight.
- *   time, endTime  "" or 24-hour "HH:MM". kind is "event" when time is set.
+ *   time, endTime  "" or 24-hour "HH:MM". kind is "event" when time is set,
+ *             unless there is a deadline or a repeat (rule 16).
+ *   deadline  "" or YYYY-MM-DD, from a phrase in braces (rule 12).
+ *   repeat    null or { unit, every, days?, after?, until? }: unit "day" |
+ *             "week" | "month" | "year", every 1..999, days ascending weekday
+ *             numbers 0 (Sunday) to 6, after true for "every!", until
+ *             YYYY-MM-DD. It is a spec for AppState.agenda.rule(), not a row
+ *             field: callers convert it before saving.
+ *   someday   true when the item is filed under Someday (rule 18).
  *   tags      from "#study" or "@calls": lower-cased, sorted, unique, at most 8,
  *             each /^[a-z0-9][a-z0-9-]{0,23}$/.
  *   period    "morning" | "daytime" | "evening" | "" (only when no time).
- *   matches   [{ field: "day"|"time"|"period"|"tag", text, start, end }] spans
- *             into the original input, in input order.
+ *   matches   [{ field: "day"|"time"|"period"|"tag"|"deadline"|"repeat"|
+ *             "duration"|"someday", text, start, end }] spans into the original
+ *             input, in input order. A repeat's "until DATE" is its own
+ *             "repeat" match.
  *   ambiguous [{ kind, text, start?, end?, assumed?, alternative? }] for every
  *             guess; start/end span the phrase it is about, when there is one.
+ *             Notes about the deadline or the repeat's until carry
+ *             field: "deadline" | "repeat" and never an alternative.
  *
  * Grammar (case-insensitive; every phrase must stand as whole words)
  *   DATE   today | tomorrow | tmrw | tmr | [the] day after tomorrow | yesterday
@@ -57,6 +71,19 @@
  *   PERIOD morning | afternoon | evening | tonight | this morning/afternoon/evening
  *        | in the morning/afternoon/evening | at night | <day word> night.
  *   TAG    #word or @word at a word start ("bob@example.com", "issue#5" are text).
+ *   DEADLINE  { [on|by|due] DATE }          one single date, no range, no time
+ *   REPEAT    every[!] SPEC [until DATE]
+ *     SPEC    day | week | month | year                    every 1
+ *           | N day(s)|week(s)|month(s)|year(s)            N = 1..999 or a|an|one..twelve
+ *           | weekday | weekdays                           week, Mon to Fri
+ *           | WD { [,] [and|&] WD }                        weekday list, repeats collapse
+ *           | morning | afternoon | evening | night        every day, with that period
+ *   UNTIL     until DATE                 only once a repeat appears earlier
+ *   DURATION  for H HU [M MU] | for M MU | for a|an hour
+ *             HU h|hr|hrs|hour|hours, MU m|min|mins|minute|minutes
+ *   SOMEDAY   someday
+ *   At each token the order is: deadline (braces, read even when glued to the
+ *   word before), repeat, until, duration, date, time, period, tag, someday.
  *
  * Ambiguity rules (each has a test in tests/quickentry.test.mjs)
  *   1. A bare weekday is its next occurrence, today included; if it is today,
@@ -111,6 +138,37 @@
  *      other Object.prototype names are ordinary words. Zero width spaces and
  *      direction marks read as spaces; the zero width joiner is kept, so
  *      joined emoji stay whole.
+ *  12. Braces mean a deadline and nothing else: "{next Friday}" sets deadline,
+ *      never day. A slash date inside counts as cued. A "}" within 8 tokens
+ *      around anything but one single valid date leaves the whole phrase in
+ *      the title ("invalid-deadline"), with nothing inside read. An unclosed
+ *      "{" is punctuation. A second deadline stays ("extra-deadline"). "by"
+ *      and "due" outside braces still mean the planned day. A deadline before
+ *      the planned day is kept and flagged "deadline-before-day".
+ *  13. "!" must be glued to "every" and only takes the unit forms ("every!
+ *      week", "every! 3 days"); "every! mon" stays in the title
+ *      ("invalid-repeat"), as does an interval outside 1..999. After "every",
+ *      sun/mon/wed/sat need no capital. "every other", "daily" and "weekly"
+ *      are not read. A second repeat stays ("extra-repeat").
+ *  14. With no date phrase, day is the first rule date on or after today: the
+ *      first listed weekday (today included), else today. When that is not
+ *      today, flag "repeat-first" (assumed = the date). An explicit date
+ *      phrase always wins and is the first occurrence.
+ *  15. "until DATE" right after the repeat, or anywhere later once a repeat
+ *      was found, sets repeat.until; with no repeat before it, "until" reads
+ *      as before. An until before the first day is dropped
+ *      ("end-before-start").
+ *  16. A deadline or a repeat makes the item a task: kind is "" even with a
+ *      time (flag "task-only").
+ *  17. A duration needs exactly one start time and no end time: endTime =
+ *      start + length, past midnight sets end to the next day ("overnight").
+ *      With an end time already it stays ("extra-time"); 24 hours or more
+ *      stays ("invalid-time"); with no time it is ordinary title text.
+ *  18. "someday" counts only as the very first or very last word, with only
+ *      tags and punctuation between it and that edge: day "9999-12-31",
+ *      someday true. A date phrase or a repeat wins, and someday stays
+ *      ("someday-with-date"). A time next to an accepted someday stays
+ *      ("extra-time"); a period is kept. Elsewhere it is an ordinary word.
  */
 (function (root) {
   'use strict';
@@ -145,6 +203,14 @@
   var DASHES = '-–—';
   var PERIOD_WORDS = table({ morning: 'morning', afternoon: 'daytime', evening: 'evening' });
   var NIGHT_AFTER = table({ today: 1, tomorrow: 1, tmrw: 1, tmr: 1, tonight: 1 });
+  var SOMEDAY = '9999-12-31';
+  var DEADLINE_CUES = table({ on: 1, by: 1, due: 1 });
+  var REPEAT_UNITS = table({ day: 'day', days: 'day', week: 'week', weeks: 'week', month: 'month', months: 'month', year: 'year', years: 'year' });
+  var REPEAT_BARE = table({ day: 'day', week: 'week', month: 'month', year: 'year' });
+  var REPEAT_WEEKDAYS = table({ weekday: 1, weekdays: 1 });
+  var REPEAT_PERIODS = table({ morning: 'morning', afternoon: 'daytime', evening: 'evening', night: 'evening' });
+  var HOUR_UNITS = table({ h: 1, hr: 1, hrs: 1, hour: 1, hours: 1 });
+  var MIN_UNITS = table({ m: 1, min: 1, mins: 1, minute: 1, minutes: 1 });
 
   // ---------- whole-day arithmetic (day numbers since 1970-01-01, UTC) ----------
   function dayNum(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / DAY_MS); }
@@ -324,12 +390,12 @@
   };
 
   // [on|by|due|from] DATE [SEP DATE] | until M/D
-  P.datePhrase = function (i) {
+  P.datePhrase = function (i, noUntil) {
     var k = i, cue = false, from = false, until = false, v = this.w(i);
     if ((v === 'on' || v === 'by' || v === 'due') && this.spaced(i + 1)) { k = i + 1; cue = true; }
     else if (v === 'from' && this.spaced(i + 1)) { k = i + 1; from = true; }
     else if (v === 'until' && this.spaced(i + 1)) { k = i + 1; cue = until = true; }
-    var range = until ? null : this.dateRange(k);
+    var range = until ? null : this.dateRange(k, noUntil);
     if (range && this.freeR(range.j)) return range;
     if (from) return null;
     var a = this.dateAtom(k, { cue: cue });
@@ -341,15 +407,16 @@
     return a;
   };
 
-  P.dateRange = function (k) {
+  P.dateRange = function (k, noUntil) {
+    var rangeSep = function (self, pos) { return noUntil && self.w(pos) === 'until' ? -1 : self.sep(pos); };
     // "20-23 Dec"
     var d1 = this.dayNumber(k), s;
-    if (d1 && (s = this.sep(d1.j)) > 0) {
+    if (d1 && (s = rangeSep(this, d1.j)) > 0) {
       var md = this.monthDay(s, true);
       if (md && md.type === 'md') return { type: 'range', a: { type: 'md', m: md.m, d: d1.d, y: md.y }, b: md, start: k, j: md.j };
     }
     var a = this.dateAtom(k, { range: true });
-    if (!a || (s = this.sep(a.j)) < 0 || !this.spaced(s) && DASHES.indexOf(this.p(a.j)) < 0) return null;
+    if (!a || (s = rangeSep(this, a.j)) < 0 || !this.spaced(s) && DASHES.indexOf(this.p(a.j)) < 0) return null;
     var b = null;
     if (a.type === 'md' && a.slash && a.y == null) {
       b = this.numericDate(s);                       // "1/2-3 cups" is not a range
@@ -461,6 +528,108 @@
     }
     if (!body || !this.freeR(j)) return null;
     return { body: body.toLowerCase(), j: j };
+  };
+
+  // ---------- deadlines, repeats, durations, someday ----------
+  // { [on|by|due] DATE }: a "}" among the next 9 tokens (at most 8 inside).
+  // ok: one single date fills the braces; otherwise the whole phrase is text.
+  // quiet: a token inside is an ignored span, so the phrase is plain text.
+  P.brace = function (i) {
+    if (this.p(i) !== '{') return null;
+    var close = -1, k;
+    for (k = i + 1; k < this.n && k <= i + 9; k++) {
+      var t = this.t[k];
+      if (t.k === 'p' && t.raw === '{') return null;
+      if (t.k === 'p' && t.raw === '}') { close = k; break; }
+    }
+    if (close < 0) return null;                     // unclosed: ordinary punctuation
+    for (k = i + 1; k <= close; k++) if (this.blk[k]) return { quiet: true, j: close + 1 };
+    var c = i + 1;
+    if (DEADLINE_CUES[this.w(c)] && c + 1 < close && this.spaced(c + 1)) c++;
+    var a = c < close ? this.dateAtom(c, { cue: true }) : null;
+    return { ok: !!(a && a.j === close), atom: a, j: close + 1 };
+  };
+
+  // A weekday name after "every": short names need no capital.
+  P.repeatDay = function (k) {
+    var v = this.w(k);
+    if (!v || WEEKDAYS[v] === undefined) return null;
+    var j = k + 1;
+    if (!FULL_WEEKDAYS[v] && this.p(j) === '.' && this.glued(j)) j++;
+    if (this.glued(j) && this.t[j].k !== 'p') return null;
+    return { w: WEEKDAYS[v], j: j };
+  };
+  // SPEC after "every". unit: true for the N-unit forms (the only ones "!" takes).
+  P.repeatSpec = function (k) {
+    var v = this.w(k), raw = this.num(k);
+    if (REPEAT_BARE[v]) return { unit: REPEAT_BARE[v], every: 1, unitForm: true, j: k + 1 };
+    if (raw || NUMBER_WORDS[v]) {
+      var u = this.w(k + 1);
+      if (!REPEAT_UNITS[u] || !this.spaced(k + 1)) return null;
+      var n = raw ? (raw.length <= 4 ? +raw : 0) : NUMBER_WORDS[v];
+      return { unit: REPEAT_UNITS[u], every: n, unitForm: true, bad: !(n >= 1 && n <= 999), j: k + 2 };
+    }
+    if (REPEAT_WEEKDAYS[v]) return { unit: 'week', every: 1, days: [1, 2, 3, 4, 5], j: k + 1 };
+    if (REPEAT_PERIODS[v]) return { unit: 'day', every: 1, period: REPEAT_PERIODS[v], j: k + 1 };
+    var d = this.repeatDay(k);
+    if (!d) return null;
+    var seen = Object.create(null), days = [], j = d.j;
+    seen[d.w] = true; days.push(d.w);
+    for (var guard = 0; guard < 32; guard++) {
+      var m = j, sepd = false;
+      if (this.p(m) === ',') { m++; sepd = true; }
+      if (this.w(m) === 'and' && this.spaced(m)) { m++; sepd = false; }
+      else if (this.p(m) === '&') { m++; sepd = true; }
+      if (!(this.spaced(m) || sepd)) break;
+      var nx = this.repeatDay(m);
+      if (!nx) break;
+      if (!seen[nx.w]) { seen[nx.w] = true; days.push(nx.w); }
+      j = nx.j;
+    }
+    days.sort(function (x, y) { return x - y; });
+    return { unit: 'week', every: 1, days: days, j: j };
+  };
+  // until DATE (one single date; a slash date counts as cued).
+  P.untilPhrase = function (k) {
+    if (this.w(k) !== 'until' || !this.spaced(k + 1)) return null;
+    var a = this.dateAtom(k + 1, { cue: true });
+    if (!a || !this.freeR(a.j)) return null;
+    return { atom: a, i: k, j: a.j };
+  };
+  // every[!] SPEC [until DATE]. ok false: "!" with a form it does not take, or
+  // an interval outside 1..999; the phrase then stays in the title.
+  P.repeat = function (i) {
+    if (this.w(i) !== 'every') return null;
+    var k = i + 1, after = false;
+    if (this.p(k) === '!' && this.glued(k)) { after = true; k++; }
+    if (k >= this.n || !this.t[k].sp) return null;
+    var s = this.repeatSpec(k);
+    if (!s || !this.freeR(s.j)) return null;
+    var out = { ok: !s.bad && (!after || s.unitForm), unit: s.unit, every: s.every, days: s.days, after: after, period: s.period, j: s.j };
+    if (out.ok && s.j < this.n && this.t[s.j].sp) out.until = this.untilPhrase(s.j);
+    return out;
+  };
+  // for H HU [M MU] | for M MU | for a|an hour. len in minutes, -1 when malformed.
+  P.duration = function (i) {
+    if (this.w(i) !== 'for' || !this.spaced(i + 1)) return null;
+    var k = i + 1, v = this.w(k), len, j;
+    if ((v === 'a' || v === 'an') && this.w(k + 1) === 'hour' && this.spaced(k + 1)) { len = 60; j = k + 2; }
+    else {
+      var raw = this.num(k), u = this.w(k + 1);
+      if (!raw || raw.length > 4 || !u) return null;
+      if (HOUR_UNITS[u]) {
+        len = +raw * 60; j = k + 2;
+        var mr = this.num(j);
+        if (mr && mr.length <= 2 && MIN_UNITS[this.w(j + 1)]) { len = +mr > 59 ? -1 : len + +mr; j += 2; }
+      } else if (MIN_UNITS[u]) { len = +raw; j = k + 2; }
+      else return null;
+    }
+    if (this.glued(j) && this.t[j].k !== 'p') return null;
+    if (!this.freeR(j)) return null;
+    return { len: len, j: j };
+  };
+  P.someday = function (i) {
+    return this.w(i) === 'someday' && this.freeR(i + 1) ? { j: i + 1 } : null;
   };
 
   // ---------- resolution ----------
@@ -654,7 +823,7 @@
   }
 
   function emptyResult(day) {
-    return { title: '', day: day, end: '', time: '', endTime: '', kind: '', tags: [], period: '', matches: [], ambiguous: [] };
+    return { title: '', day: day, end: '', time: '', endTime: '', kind: '', tags: [], period: '', deadline: '', repeat: null, someday: false, matches: [], ambiguous: [] };
   }
 
   function run(text, opts) {
@@ -680,13 +849,28 @@
     var tokens = tokenize(scan), blk = tokens.map(function (t) {
       return ignore.some(function (g) { return t.s < g.end && t.e > g.start; });
     });
-    var ps = new Parser(tokens, blk), items = [], i = 0, r;
+    var ps = new Parser(tokens, blk), items = [], i = 0, r, seenRepeat = false;
     while (i < ps.n) {
-      if (blk[i] || !ps.freeL(i)) { i++; continue; }
-      if ((r = ps.datePhrase(i))) items.push({ field: 'day', spec: r, i: i, j: r.j });
+      if (blk[i]) { i++; continue; }
+      // Braces are read before the left-edge check, so "x{Fri}" is still a deadline phrase.
+      if ((r = ps.brace(i))) {
+        if (!r.quiet) items.push({ field: r.ok ? 'deadline' : 'baddeadline', spec: r, i: i, j: r.j });
+        i = r.j; continue;
+      }
+      if (!ps.freeL(i)) { i++; continue; }
+      if ((r = ps.repeat(i))) {
+        var rep = { field: 'repeat', spec: r, i: i, j: r.j };
+        items.push(rep);
+        if (r.ok) seenRepeat = true;
+        if (r.until) { items.push({ field: 'until', spec: r.until, i: r.until.i, j: r.until.j, owner: rep }); r = r.until; }
+      }
+      else if (seenRepeat && (r = ps.untilPhrase(i))) items.push({ field: 'until', spec: r, i: i, j: r.j });
+      else if ((r = ps.duration(i))) items.push({ field: 'duration', spec: r, i: i, j: r.j });
+      else if ((r = ps.datePhrase(i, seenRepeat))) items.push({ field: 'day', spec: r, i: i, j: r.j });
       else if ((r = ps.timePhrase(i))) items.push({ field: 'time', spec: r, i: i, j: r.j });
       else if ((r = ps.period(i)) && ps.freeR(r.j)) items.push({ field: 'period', spec: r, i: i, j: r.j });
       else if ((r = ps.tag(i))) items.push({ field: 'tag', spec: r, i: i, j: r.j });
+      else if ((r = ps.someday(i))) items.push({ field: 'someday', spec: r, i: i, j: r.j });
       else { flagLooseInvalid(ps, i, raw, flags); i++; continue; }
       i = r.j;
     }
@@ -694,25 +878,52 @@
       it.start = ps.t[it.i].s; it.end = ps.t[it.j - 1].e; it.text = raw.slice(it.start, it.end);
     });
     items = placeSlashDates(ps, items, today, flags, forced);
+    items = placeSomeday(ps, items);
     // An explicitly chosen date wins over every other date phrase.
     items = items.filter(function (it) { return it.forced; }).concat(items.filter(function (it) { return !it.forced; }));
 
     // 2. resolve
     var absorbed = [], periodValue = '', dayWin = null, timeWin = null, tagSet = Object.create(null), tagCount = 0, tagOverflow = false;
+    var timeItem = null, repeatWin = null, deadlineWin = null, deadlineItem = null, deferred = [];
     items.forEach(function (it) {
       if (it.field === 'period') { if (!periodValue) periodValue = it.spec.value; absorbed.push(it); }
+      else if (it.field === 'repeat' && it.spec.ok && !repeatWin) {
+        repeatWin = it;                                     // rule 13: the first repeat wins
+        if (it.spec.period && !periodValue) periodValue = it.spec.period;
+      }
     });
     items.forEach(function (it) {
       var before = flags.length;
+      it.notes = [];
       resolveItem(it);
       // Every note about a phrase carries that phrase's span.
-      for (var k = before; k < flags.length; k++) if (flags[k].start == null) { flags[k].start = it.start; flags[k].end = it.end; }
+      for (var k = before; k < flags.length; k++) {
+        if (flags[k].start == null) { flags[k].start = it.start; flags[k].end = it.end; }
+        it.notes.push(flags[k]);
+      }
     });
     function resolveItem(it) {
-      if (it.field === 'day') {
+      if (it.field === 'deadline') {
+        if (today == null) return;                           // like dates: left in the title
+        var dl = [], dn = resolveSingle(it.spec.atom, today, dl, it.text);
+        if (dn == null || dn >= dayNum(9999, 12, 31)) { flags.push({ kind: 'invalid-deadline', text: it.text }); return; }
+        if (deadlineWin != null) { flags.push({ kind: 'extra-deadline', text: it.text }); return; }
+        deadlineWin = dn; deadlineItem = it; absorbed.push(it);
+        if (wordlikeMonth(it.spec.atom)) dl.unshift({ kind: 'month-word', text: it.text });
+        if (it.spec.atom.swapped) dl.unshift({ kind: 'day-month', text: it.text, assumed: isoOf(dn) });
+        Array.prototype.push.apply(flags, dl.map(about('deadline')));
+      } else if (it.field === 'baddeadline') {
+        flags.push({ kind: 'invalid-deadline', text: it.text });
+      } else if (it.field === 'repeat') {
+        if (!it.spec.ok) flags.push({ kind: 'invalid-repeat', text: it.text });
+        else if (it === repeatWin) absorbed.push(it);
+        else flags.push({ kind: 'extra-repeat', text: it.text });
+      } else if (it.field === 'until' || it.field === 'duration' || it.field === 'someday') {
+        deferred.push(it);
+      } else if (it.field === 'day') {
         if (today == null) return;
         var local = [], d = resolveDate(it.spec, today, local, it.text);
-        if (!d) { flags.push({ kind: 'invalid-date', text: it.text }); return; }
+        if (!d || d.day >= dayNum(9999, 12, 31) || (d.end != null && d.end >= dayNum(9999, 12, 31))) { flags.push({ kind: 'invalid-date', text: it.text }); return; }
         if (!dayWin) {
           dayWin = d; absorbed.push(it);
           if (wordlikeMonth(it.spec)) flags.push({ kind: 'month-word', text: it.text });
@@ -724,7 +935,7 @@
       } else if (it.field === 'time') {
         var lf = [], t = resolveTime(it.spec, periodValue, lf, it.text);
         if (!t) { flags.push({ kind: 'invalid-time', text: it.text }); return; }
-        if (!timeWin) { timeWin = t; absorbed.push(it); Array.prototype.push.apply(flags, lf); }
+        if (!timeWin) { timeWin = t; timeItem = it; absorbed.push(it); Array.prototype.push.apply(flags, lf); }
         else flags.push({ kind: 'extra-time', text: it.text });
       } else if (it.field === 'tag') {
         var body = it.spec.body;
@@ -736,6 +947,79 @@
     }
 
     if (dayWin) { res.day = isoOf(dayWin.day); if (dayWin.end != null) res.end = isoOf(dayWin.end); }
+    function note(it, n) { n.start = it.start; n.end = it.end; flags.push(n); return n; }
+
+    // Rule 18: someday, only when no date phrase and no repeat was accepted.
+    var somedays = deferred.filter(function (it) { return it.field === 'someday'; });
+    if (somedays.length) {
+      if (dayWin || repeatWin) somedays.forEach(function (it) { note(it, { kind: 'someday-with-date', text: it.text }); });
+      else {
+        res.someday = true; res.day = SOMEDAY; res.end = '';
+        somedays.forEach(function (it) { absorbed.push(it); });
+        if (timeItem) {                                      // a time stays in the title
+          absorbed.splice(absorbed.indexOf(timeItem), 1);
+          for (var q = flags.length - 1; q >= 0; q--) if (timeItem.notes.indexOf(flags[q]) >= 0) flags.splice(q, 1);
+          note(timeItem, { kind: 'extra-time', text: timeItem.text });
+          timeWin = null; timeItem = null;
+        }
+      }
+    }
+
+    // Rule 14: with no date phrase the first occurrence is the first rule date
+    // on or after today.
+    if (repeatWin && !dayWin && today != null) {
+      var first = today, rs = repeatWin.spec;
+      if (rs.days && rs.days.length) {
+        var dw = weekdayOf(today), best = 7;
+        rs.days.forEach(function (d) { best = Math.min(best, (d - dw + 7) % 7); });
+        first = today + best;
+      }
+      res.day = isoOf(first);
+      if (first !== today) note(repeatWin, { kind: 'repeat-first', text: repeatWin.text, assumed: res.day });
+    }
+
+    // Rule 15: until, only for the winning repeat.
+    var untilWin = null;
+    deferred.forEach(function (it) {
+      if (it.field !== 'until' || !repeatWin || today == null) return;
+      if (it.owner && it.owner !== repeatWin) return;      // belongs to a repeat left in the title
+      var ul = [], un = resolveSingle(it.spec.atom, today, ul, it.text);
+      if (un == null) { note(it, { kind: 'invalid-date', text: it.text, field: 'repeat' }); return; }
+      if (untilWin != null) {
+        if (un === untilWin) absorbed.push(it); else note(it, { kind: 'extra-date', text: it.text, field: 'repeat' });
+        return;
+      }
+      absorbed.push(it);
+      if (res.day && un < parseToday(res.day)) { note(it, { kind: 'end-before-start', text: it.text, field: 'repeat', assumed: res.day }); return; }
+      untilWin = un;
+      if (wordlikeMonth(it.spec.atom)) ul.unshift({ kind: 'month-word', text: it.text });
+      if (it.spec.atom.swapped) ul.unshift({ kind: 'day-month', text: it.text, assumed: isoOf(un) });
+      ul.map(about('repeat')).forEach(function (n) { note(it, n); });
+    });
+
+    // Rule 17: a duration needs exactly one start time and no end time.
+    var durationDone = false;
+    deferred.forEach(function (it) {
+      if (it.field !== 'duration' || !timeWin) return;      // no time: ordinary title text
+      if (durationDone || timeWin.end != null) { note(it, { kind: 'extra-time', text: it.text }); return; }
+      var len = it.spec.len;
+      if (!(len >= 1 && len < 1440)) { note(it, { kind: 'invalid-time', text: it.text }); return; }
+      timeWin.end = (timeWin.time + len) % 1440;
+      durationDone = true; absorbed.push(it);
+    });
+
+    if (repeatWin) {
+      var sp = repeatWin.spec, rep = { unit: sp.unit, every: sp.every };
+      if (sp.days) rep.days = sp.days.slice();
+      if (sp.after) rep.after = true;
+      if (untilWin != null) rep.until = isoOf(untilWin);
+      res.repeat = rep;
+    }
+    if (deadlineWin != null) {
+      res.deadline = isoOf(deadlineWin);
+      if (res.day && !res.someday && res.deadline < res.day) note(deadlineItem, { kind: 'deadline-before-day', text: deadlineItem.text, field: 'deadline', assumed: res.deadline });
+    }
+
     if (timeWin) {
       res.time = hhmm(timeWin.time); res.kind = 'event';
       if (timeWin.end != null) {
@@ -749,10 +1033,15 @@
         }
       }
     } else res.period = periodValue;
+    // Rule 16: a deadline or a repeat makes it a task, even with a time.
+    if (timeWin && (repeatWin || deadlineWin != null)) {
+      res.kind = '';
+      note(timeItem, { kind: 'task-only', text: timeItem.text });
+    }
     res.tags = Object.keys(tagSet).sort();
 
     absorbed.sort(function (x, y) { return x.start - y.start; });
-    res.matches = absorbed.map(function (it) { return { field: it.field, text: it.text, start: it.start, end: it.end }; });
+    res.matches = absorbed.map(function (it) { return { field: it.field === 'until' ? 'repeat' : it.field, text: it.text, start: it.start, end: it.end }; });
     res.title = buildTitle(norm, absorbed);
     return res;
   }
@@ -764,7 +1053,7 @@
   function placeSlashDates(ps, items, today, flags, forced) {
     var side = [];
     items.forEach(function (it) {
-      if (it.field === 'time' || it.field === 'tag' || it.field === 'period') for (var k = it.i; k < it.j; k++) side[k] = true;
+      if (it.field === 'time' || it.field === 'tag' || it.field === 'period' || it.field === 'deadline') for (var k = it.i; k < it.j; k++) side[k] = true;
     });
     function clear(from, to) {
       for (var k = from; k < to; k++) if (!side[k] && ps.t[k].k !== 'p') return false;
@@ -781,6 +1070,29 @@
       }
       return false;
     });
+  }
+
+  // Rule 18: "someday" counts only as the very first or very last word, with
+  // nothing but tags and punctuation between it and that edge. Elsewhere it is
+  // an ordinary word, with no note.
+  function placeSomeday(ps, items) {
+    var side = [];
+    items.forEach(function (it) {
+      if (it.field === 'tag') for (var k = it.i; k < it.j; k++) side[k] = true;
+    });
+    function clear(from, to) {
+      for (var k = from; k < to; k++) if (!side[k] && ps.t[k].k !== 'p') return false;
+      return true;
+    }
+    return items.filter(function (it) {
+      return it.field !== 'someday' || clear(0, it.i) || clear(it.j, ps.n);
+    });
+  }
+
+  // Notes about the deadline or the repeat's end say which field they are
+  // about and carry no alternative: a switch offered there would move the day.
+  function about(field) {
+    return function (n) { var o = { kind: n.kind, text: n.text, field: field }; if (n.assumed) o.assumed = n.assumed; return o; };
   }
 
   // Report obviously impossible dates and times that no rule accepted.

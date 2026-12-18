@@ -22,7 +22,7 @@ const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 test('exports build and the reason order',()=>{
   assert.equal(typeof WR.build,'function');
-  assert.deepEqual(plain(WR.REASONS),['overdue','missed','starred','untagged']);
+  assert.deepEqual(plain(WR.REASONS),['overdue','deadline','missed','starred','untagged']);
 });
 
 // Week of Mon 2026-12-14 .. Sun 2026-12-20, Monday start. For every weekday of today:
@@ -185,7 +185,7 @@ test('open loops: one entry per task under its most important reason, others lis
   assert.equal(r.openLoops[0].daysOverdue,15);
   assert.equal(r.openLoops[1].daysOverdue,2);
   assert.equal(r.openLoops[2].daysOverdue,0);
-  assert.deepEqual(plain(r.loopCounts),{overdue:2,missed:1,starred:1,untagged:1});
+  assert.deepEqual(plain(r.loopCounts),{overdue:2,deadline:0,missed:1,starred:1,untagged:1});
 });
 
 test('stars: only open tasks on or before today, after the three-star cap; rows still match edit()',()=>{
@@ -311,7 +311,11 @@ test('property: every completed and ahead entry sits in its range and appears on
       const end=len?new Date(Date.parse(day)+len*864e5).toISOString().slice(0,10):'';
       const ev=rnd(3)===0;
       const done=!ev&&rnd(2)?new Date(Date.UTC(2026,11,1+rnd(40))).toISOString().slice(0,10):'';
-      rows.push({title:'x'+i,day,end,kind:ev?'event':'',done,star:!ev&&rnd(5)===0,tags:rnd(3)?[]:['t'+rnd(3)]});
+      const row={title:'x'+i,day,end,kind:ev?'event':'',done,star:!ev&&rnd(5)===0,tags:rnd(3)?[]:['t'+rnd(3)]};
+      if (!ev&&rnd(6)===0) { row.day='9999-12-31'; row.end=''; row.star=false; }
+      if (!ev&&rnd(4)===0) { row.deadline=new Date(Date.UTC(2026,11,1+rnd(40))).toISOString().slice(0,10); row.deadlineAt=10; }
+      if (done&&rnd(3)===0) { row.skip=true; row.skipAt=10; }
+      rows.push(row);
     }
     const today=new Date(Date.UTC(2026,11,5+rnd(25))).toISOString().slice(0,10);
     const r=WR.build(src(...rows),today,{weekStart:rnd(7)});
@@ -327,6 +331,127 @@ test('property: every completed and ahead entry sits in its range and appears on
     }
     const loops=new Set(r.openLoops.map(l=>l.id));
     assert.equal(loops.size,r.openLoops.length);
-    for (const l of r.openLoops) assert.equal(l.reason,l.reasons[0]);
+    for (const l of r.openLoops) { assert.equal(l.reason,l.reasons[0]); assert.notEqual(l.day,'9999-12-31'); }
+    for (const x of r.someday.rows) { assert.equal(x.day,'9999-12-31'); assert.ok(!x.done && !loops.has(x.id)); }
+    for (const d of r.completed.days) { for (const x of d.tasks) assert.ok(x.skip!==true); for (const x of d.skipped) assert.equal(x.skip,true); }
+    let marks=0;
+    for (const d of r.ahead.days) { for (const x of d.deadlines) { assert.equal(x.deadline,d.date); assert.ok(!x.done); marks++; }
+      for (const x of d.tasks) assert.notEqual(x.day,'9999-12-31'); }
+    assert.equal(marks,r.ahead.deadlines);
+    const tot=r.completed.days.reduce((n,d)=>n+d.skipped.length,0);
+    assert.equal(tot,r.completed.skipped);
   }
+});
+
+const SOMEDAY='9999-12-31';
+
+test('skipped occurrences are not completions: out of completed, due and doneOfDue, listed apart',()=>{
+  const s=src(
+    {title:'Done',day:'2026-12-08',done:'2026-12-08',tags:['calls'],doneAt:20,t:20},
+    {title:'Skip',day:'2026-12-09',done:'2026-12-09',skip:true,skipAt:21,doneAt:21,t:21,tags:['calls']},
+    {title:'SkipLate',day:'2026-12-01',done:'2026-12-10',skip:true,skipAt:22,doneAt:22,t:22},
+    {title:'Open',day:'2026-12-10'},
+  );
+  const r=WR.build(s,T);
+  assert.equal(r.completed.tasks,1);
+  assert.equal(r.completed.skipped,2);
+  assert.deepEqual(ids(r.completed.days.flatMap(d=>d.tasks)),['Done']);
+  const by=Object.fromEntries(r.completed.days.map(d=>[d.date,d]));
+  assert.deepEqual(ids(by['2026-12-09'].skipped),['Skip']);
+  assert.deepEqual(ids(by['2026-12-10'].skipped),['SkipLate']);
+  assert.equal(by['2026-12-09'].count,0,'count is tasks and events only');
+  assert.equal(r.stats.completed,1);
+  assert.equal(r.stats.due,2,'Done and Open; skipped rows are not due');
+  assert.equal(r.stats.doneOfDue,1);
+  assert.equal(r.stats.rate,0.5);
+  assert.equal(r.stats.untagged,1);
+  assert.deepEqual(plain(r.stats.byTag),{calls:{due:1,done:1,completed:1}});
+  // A skipped row is closed: never an open loop.
+  assert.deepEqual(ids(r.openLoops),['Open']);
+  // Ahead days never hold skipped rows, and completed days never hold deadlines.
+  assert.ok(r.ahead.days.every(d=>d.skipped.length===0));
+  assert.ok(r.completed.days.every(d=>d.deadlines.length===0));
+});
+
+test('Someday: never ahead or an open loop; triaged in someday, first 50 by title then id',()=>{
+  const rows=[
+    {title:'Learn the cello',day:SOMEDAY,tags:['study']},
+    {title:'Attic',day:SOMEDAY},
+    {title:'attic lower',day:SOMEDAY},
+    {title:'Late deadline',day:SOMEDAY,deadline:'2026-12-01'},        // past deadline: still Someday, not a loop
+    {title:'Starred',day:SOMEDAY,star:true,starAt:30,t:30},          // a merge left a star
+    {title:'Finished',day:SOMEDAY,done:'2026-12-08'},                // done: an ordinary completion
+    {title:'Gala',day:'2026-12-18',kind:'event'},
+    {title:'Bare',day:'2026-12-18'},
+  ];
+  const s=src(...rows);
+  const r=WR.build(s,T);
+  assert.equal(r.someday.total,5);
+  assert.deepEqual(ids(r.someday.rows),['Attic','Late deadline','Learn the cello','Starred','attic lower']);
+  const st=r.someday.rows.find(x=>x.title==='Starred');
+  assert.equal(st.star,false); assert.equal(st.focusOverflow,true);
+  const aheadTitles=r.ahead.days.flatMap(d=>[...d.tasks,...d.events]).map(x=>x.title);
+  for (const t of ['Attic','Learn the cello','Late deadline','Starred']) {
+    assert.ok(!aheadTitles.includes(t),t);
+    assert.ok(!r.openLoops.some(l=>l.title===t),t);
+  }
+  assert.deepEqual(ids(r.completed.days.flatMap(d=>d.tasks)),['Finished']);
+  // Untagged is about the plan ahead: Bare counts, Someday rows do not.
+  assert.deepEqual(plain(r.openLoops.map(l=>[l.title,l.reason])),[['Bare','untagged']]);
+  // Rows can go back to edit() as expected, e.g. Today from triage.
+  const model=sandbox.window.AppState.agenda;
+  for (const row of r.someday.rows) assert.ok(model.edit(s,row.id,{day:T},row,99),row.title);
+  // Only the first 50 rows are carried; total counts every one.
+  const many=src(...Array.from({length:60},(_,i)=>({title:'S'+String(i).padStart(2,'0'),day:SOMEDAY})));
+  const m=WR.build(many,T);
+  assert.equal(m.someday.total,60); assert.equal(m.someday.rows.length,50);
+  assert.equal(m.someday.rows[0].title,'S00'); assert.equal(m.someday.rows[49].title,'S49');
+  assert.deepEqual(plain(WR.build({},T).someday),{total:0,rows:[]});
+});
+
+test('deadline: a past deadline is the second reason; deadlines mark their day ahead without counting as tasks',()=>{
+  const s=src(
+    {title:'Report',day:'2026-12-20',deadline:'2026-12-14',tags:['calls']},       // planned ahead, deadline passed
+    {title:'Taxes',day:'2026-12-02',deadline:'2026-12-10',tags:['calls']},        // overdue and past deadline
+    {title:'Bill',day:'2026-12-18',deadline:'2026-12-11',tags:['calls']},
+    {title:'Due today',day:'2026-12-17',deadline:T,tags:['calls']},                // deadline today: not late
+    {title:'Form',day:'2026-12-17',deadline:'2026-12-22',tags:['calls']},
+    {title:'Visa',day:'2026-12-17',deadline:'2026-12-22',tags:['calls']},
+    {title:'Someday',day:SOMEDAY,deadline:'2026-12-23'},                          // Someday with a deadline
+    {title:'Paid',day:'2026-12-10',deadline:'2026-12-20',done:'2026-12-10'},      // done: no marker
+    {title:'Far',day:'2026-12-17',deadline:'2026-12-28',tags:['calls']},          // after ahead.to
+    {title:'Ev',day:'2026-12-21',kind:'event'},
+  );
+  const r=WR.build(s,T);
+  assert.deepEqual(plain(r.openLoops.map(l=>[l.title,l.reason,l.reasons])),[
+    ['Taxes','overdue',['overdue','deadline']],
+    ['Bill','deadline',['deadline']],      // deadline group: earliest deadline first
+    ['Report','deadline',['deadline']],
+  ]);
+  assert.equal(r.loopCounts.deadline,2);
+  const by=Object.fromEntries(r.ahead.days.map(d=>[d.date,d]));
+  assert.deepEqual(ids(by[T].deadlines),['Due today']);
+  assert.deepEqual(ids(by['2026-12-22'].deadlines),['Form','Visa']);
+  assert.deepEqual(ids(by['2026-12-23'].deadlines),['Someday']);
+  assert.equal(by['2026-12-22'].count,0,'deadlines are not tasks');
+  assert.equal(r.ahead.deadlines,4);
+  assert.equal(r.ahead.tasks,6,'Report, Bill, Due today, Form, Visa and Far are planned ahead; Someday is not');
+  // Every deadline row can be handed back to edit() as expected.
+  const model=sandbox.window.AppState.agenda;
+  for (const d of r.ahead.days) for (const row of d.deadlines) assert.ok(model.edit(s,row.id,{deadline:''},row,99),row.title);
+  // Without any deadline the shape is still there.
+  const none=WR.build({},T);
+  assert.equal(none.ahead.deadlines,0); assert.ok(none.ahead.days.every(d=>Array.isArray(d.deadlines)&&!d.deadlines.length));
+});
+
+test('Regression: retracted recurring successors never appear in WeekReview openLoops, ahead, or stats',()=>{
+  const model=sandbox.window.AppState.agenda;
+  const id='p-111111111111111111111111';
+  let s=model.edit({},id,{title:'Gym',day:'2026-12-10',rec:model.rule({unit:'day'},'2026-12-10',id)},0,100);
+  s=model.edit(s,'p-222222222222222222222222',{title:'Tagged',day:T,tags:['work']},0,110);
+  s=model.edit(s,id,{done:'2026-12-10'},100,200);
+  s=model.edit(s,id,{done:''},200,250);
+  const r=WR.build(s,T);
+  assert.equal(r.openLoops.filter(l=>l.title==='Gym').length,1,'only the original Gym appears, never its retracted successor');
+  assert.equal(r.stats.due,1,'retracted successor does not inflate stats.due');
 });

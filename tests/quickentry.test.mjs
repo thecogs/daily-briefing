@@ -36,8 +36,9 @@ const diff = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a +
 test('API shape and exported surface', () => {
   assert.equal(typeof QE.parse, 'function');
   const r = parse('buy milk');
-  assert.deepEqual(Object.keys(r).sort(), ['ambiguous', 'day', 'end', 'endTime', 'kind', 'matches', 'period', 'tags', 'time', 'title'].sort());
-  assert.deepEqual(r, {title: 'buy milk', day: T, end: '', time: '', endTime: '', kind: '', tags: [], period: '', matches: [], ambiguous: []});
+  // deadline, repeat and someday were added with rules 12-18.
+  assert.deepEqual(Object.keys(r).sort(), ['ambiguous', 'day', 'deadline', 'end', 'endTime', 'kind', 'matches', 'period', 'repeat', 'someday', 'tags', 'time', 'title'].sort());
+  assert.deepEqual(r, {title: 'buy milk', day: T, end: '', time: '', endTime: '', kind: '', tags: [], period: '', deadline: '', repeat: null, someday: false, matches: [], ambiguous: []});
 });
 
 test('Required examples', () => {
@@ -559,3 +560,375 @@ test('Ignored spans are title words that keep their place', () => {
   assert.equal(JSON.stringify(opts), frozen);
 });
 function pick(r) { return [r.title, r.day, r.end]; }
+
+// ---------- rules 12-18: deadline, repeat, until, duration, someday ----------
+const note = (r, kind) => r.ambiguous.find(a => a.kind === kind);
+const fields = r => r.matches.map(m => m.field + ':' + m.text);
+function spansExact(input, r) {
+  for (const m of r.matches) assert.equal(input.slice(m.start, m.end), m.text, `${input}: match ${m.field}`);
+  for (const a of r.ambiguous) if (a.start != null) assert.equal(input.slice(a.start, a.end), a.text, `${input}: note ${a.kind}`);
+}
+
+test('Rule 12: braces set the deadline, never the planned day', () => {
+  // {next Friday} used to set day; it now sets deadline only.
+  const r = check('taxes {next Friday}', {title: 'taxes', day: T, deadline: '2026-12-25', kind: '', repeat: null});
+  assert.deepEqual(r.matches, [{field: 'deadline', text: '{next Friday}', start: 6, end: 19}]);
+  // Its notes name the field and carry no alternative (a switch would move the day).
+  const nw = note(r, 'next-weekday');
+  assert.deepEqual(nw, {kind: 'next-weekday', text: '{next Friday}', field: 'deadline', assumed: '2026-12-25', start: 6, end: 19});
+  check('pay rent {Friday}', {title: 'pay rent', day: T, deadline: '2026-12-18'});
+  check('pay {by Dec 20, 2027} rent', {title: 'pay rent', day: T, deadline: '2027-12-20'});
+  check('report {on the 20th}', {deadline: '2026-12-20', day: T});
+  check('report {due tomorrow}', {deadline: '2026-12-17', day: T});
+  check('report {2027-01-05}', {deadline: '2027-01-05'});
+  check('report {next week}', {deadline: '2026-12-21'});
+  check('x x{Fri}', {title: 'x x', deadline: '2026-12-18'});
+  // A slash date inside braces counts as cued, even mid-text.
+  check('add {1/2} cup', {title: 'add cup', deadline: '2027-01-02', day: T, noFlags: ['fraction']});
+  // Short weekday words are cued inside braces.
+  check('gym {sat} later', {title: 'gym later', deadline: '2026-12-19'});
+  // A deadline with a planned day: both kept.
+  check('essay {Dec 20} tomorrow', {title: 'essay', day: '2026-12-17', deadline: '2026-12-20', noFlags: ['deadline-before-day']});
+  // by and due outside braces still mean the planned day.
+  check('pay rent by Friday', {day: '2026-12-18', deadline: ''});
+  check('taxes due Friday', {day: '2026-12-18', deadline: ''});
+});
+
+test('Rule 12: invalid, unclosed and extra deadlines', () => {
+  // Not one single valid date: the whole phrase stays and nothing inside is read.
+  for (const s of ['x {foo bar}', 'x {Fri-Sun}', 'x {Friday 3pm}', 'x {Feb 30}', 'x {tomorrow #a}', 'x {9999-12-31}', 'x {Friday and Saturday}']) {
+    const r = check(s, {title: s, day: T, deadline: '', time: '', tags: [], end: '', matches: [], flags: ['invalid-deadline']});
+    spansExact(s, r);
+    assert.deepEqual(note(r, 'invalid-deadline'), {kind: 'invalid-deadline', text: s.slice(2), start: 2, end: s.length});
+  }
+  // A brace that closes more than 8 tokens later is not a deadline phrase.
+  check('x {a b c d e f g h i} tomorrow', {deadline: '', day: '2026-12-17', noFlags: ['invalid-deadline']});
+  // An unclosed brace is ordinary punctuation: what follows reads as before.
+  check('x {next Friday', {day: '2026-12-25', deadline: '', noFlags: ['invalid-deadline']});
+  check('x {tomorrow', {day: '2026-12-17', deadline: ''});
+  // The first deadline wins; a second stays in the title, even when it agrees.
+  const two = check('a {Fri} b {Sat}', {title: 'a b {Sat}', deadline: '2026-12-18', flags: ['extra-deadline']});
+  assert.deepEqual(note(two, 'extra-deadline'), {kind: 'extra-deadline', text: '{Sat}', start: 10, end: 15});
+  check('a {Fri} b {Fri}', {title: 'a b {Fri}', deadline: '2026-12-18', flags: ['extra-deadline']});
+  // A missing today leaves the deadline in the title, like any date.
+  const bad = JSON.parse(JSON.stringify(QE.parse('x {Friday}', {today: ''})));
+  assert.deepEqual([bad.title, bad.deadline], ['x {Friday}', '']);
+});
+
+test('Rule 12: a deadline before the planned day is kept and flagged', () => {
+  const r = check('pay {Dec 18} Dec 20', {title: 'pay', day: '2026-12-20', deadline: '2026-12-18', flags: ['deadline-before-day']});
+  assert.deepEqual(note(r, 'deadline-before-day'), {kind: 'deadline-before-day', text: '{Dec 18}', field: 'deadline', assumed: '2026-12-18', start: 4, end: 12});
+  check('pay {Dec 20} Dec 20', {deadline: '2026-12-20', noFlags: ['deadline-before-day']});
+  // A past deadline is kept and flagged past.
+  check('log {yesterday}', {deadline: '2026-12-15', day: T, flags: ['past', 'deadline-before-day']});
+});
+
+test('Rule 13: repeat forms', () => {
+  const R = (unit, every, extra = {}) => ({unit, every, ...extra});
+  const cases = [
+    ['water plants every day', R('day', 1)],
+    ['review every week', R('week', 1)],
+    ['pay rent every month', R('month', 1)],
+    ['renew every year', R('year', 1)],
+    ['water every 3 days', R('day', 3)],
+    ['call every 2 weeks', R('week', 2)],
+    ['call every two weeks', R('week', 2)],
+    ['haircut every 6 weeks', R('week', 6)],
+    ['dentist every 6 months', R('month', 6)],
+    ['backup every a week', R('week', 1)],
+    ['check every 1 day', R('day', 1)],
+    ['check every 999 days', R('day', 999)],
+    ['standup every weekday', R('week', 1, {days: [1, 2, 3, 4, 5]})],
+    ['standup every weekdays', R('week', 1, {days: [1, 2, 3, 4, 5]})],
+    ['water every! 3 days', R('day', 3, {after: true})],
+    ['haircut every! 6 weeks', R('week', 6, {after: true})],
+    ['clean every! week', R('week', 1, {after: true})],
+    ['clean every! two months', R('month', 2, {after: true})],
+  ];
+  for (const [input, repeat] of cases) {
+    const r = check(input, {repeat, kind: ''});
+    assert.equal(r.matches.length, 1, input);
+    assert.equal(r.matches[0].field, 'repeat');
+    assert.ok(!r.title.toLowerCase().includes('every'), input + ' -> ' + r.title);
+  }
+  assert.deepEqual(parse('water every! 3 days').matches, [{field: 'repeat', text: 'every! 3 days', start: 6, end: 19}]);
+  // Key order is fixed: unit, every, days, after, until.
+  assert.deepEqual(Object.keys(parse('x every! 2 weeks until Jan 5').repeat), ['unit', 'every', 'after', 'until']);
+});
+
+test('Rule 13: weekday lists need no capitals and collapse repeats', () => {
+  const W = days => ({unit: 'week', every: 1, days});
+  check('gym every mon, wed and fri', {title: 'gym', repeat: W([1, 3, 5])});
+  check('gym every mon wed fri', {title: 'gym', repeat: W([1, 3, 5])});
+  check('gym every Mon & Thu', {title: 'gym', repeat: W([1, 4])});
+  check('gym every sat and sun', {title: 'gym', repeat: W([0, 6])});
+  check('gym every sun', {title: 'gym', repeat: W([0])});
+  check('gym every wed', {title: 'gym', repeat: W([3])});
+  check('gym every fri, mon, fri', {title: 'gym', repeat: W([1, 5])});
+  check('gym every Tues. and Thurs.', {repeat: W([2, 4])});
+  check('gym every monday tuesday wednesday thursday friday saturday sunday', {title: 'gym', repeat: W([0, 1, 2, 3, 4, 5, 6])});
+  // The list stops at the first word that is not a weekday; a dangling "and" stays.
+  check('call every mon and buy milk', {title: 'call and buy milk', repeat: W([1])});
+  check('call every mon, then sat', {title: 'call, then sat', repeat: W([1]), day: '2026-12-21'});
+});
+
+test('Rule 13: "every morning" is daily with a period', () => {
+  check('stretch every morning', {title: 'stretch', repeat: {unit: 'day', every: 1}, period: 'morning'});
+  check('walk every afternoon', {repeat: {unit: 'day', every: 1}, period: 'daytime'});
+  check('journal every evening', {repeat: {unit: 'day', every: 1}, period: 'evening'});
+  check('read every night', {repeat: {unit: 'day', every: 1}, period: 'evening'});
+  // A period decides a bare hour, as before; the time wins over the period.
+  check('stretch every morning at 7', {time: '07:00', period: '', kind: '', noFlags: ['bare-hour'], flags: ['task-only']});
+  // An earlier period phrase still wins.
+  check('tonight every morning read', {period: 'evening', repeat: {unit: 'day', every: 1}});
+});
+
+test('Rule 13: "every!" only with unit forms; invalid, unread and extra repeats', () => {
+  for (const s of ['x every! mon', 'x every! weekday', 'x every! morning', 'x every! mon, wed', 'x every 0 days', 'x every 1000 weeks']) {
+    const r = check(s, {title: s, repeat: null, day: T, matches: [], flags: ['invalid-repeat']});
+    assert.deepEqual(note(r, 'invalid-repeat'), {kind: 'invalid-repeat', text: s.slice(2), start: 2, end: s.length});
+  }
+  // Nothing inside an invalid repeat is read: "Mon" is not a date here.
+  check('x every! Mon', {title: 'x every! Mon', day: T});
+  // Spaced "!" or a missing spec: ordinary words, no note.
+  for (const s of ['x every ! week', 'every other day', 'daily standup', 'weekly review', 'every time', 'everyday', 'every', 'every 3days', 'every mondays', 'every!']) {
+    check(s, {title: s, repeat: null, day: T, matches: [], noFlags: ['invalid-repeat']});
+  }
+  // The first repeat wins; a second stays in the title.
+  const two = check('x every day every week', {title: 'x every week', repeat: {unit: 'day', every: 1}, flags: ['extra-repeat']});
+  assert.deepEqual(note(two, 'extra-repeat'), {kind: 'extra-repeat', text: 'every week', start: 12, end: 22});
+  // The period of a repeat left in the title is not used.
+  check('x every day every evening', {period: '', flags: ['extra-repeat']});
+});
+
+test('Rule 14: the first date of a repeat', () => {
+  // Today (Wednesday) is on the list: today, no note.
+  check('gym every wed', {day: T, noFlags: ['repeat-first']});
+  check('gym every mon, wed', {day: T, noFlags: ['repeat-first']});
+  check('x every day', {day: T, noFlags: ['repeat-first']});
+  check('x every 2 weeks', {day: T, noFlags: ['repeat-first']});
+  check('standup every weekday', {day: T, noFlags: ['repeat-first']});
+  // Otherwise the first listed weekday after today, flagged.
+  const r = check('gym every sat', {day: '2026-12-19', flags: ['repeat-first']});
+  assert.deepEqual(note(r, 'repeat-first'), {kind: 'repeat-first', text: 'every sat', assumed: '2026-12-19', start: 4, end: 13});
+  check('gym every mon and thu', {day: '2026-12-17', flags: ['repeat-first']});
+  check('gym every mon, tue', {day: '2026-12-21', flags: ['repeat-first']});
+  check('standup every weekday', {day: '2026-12-21', flags: ['repeat-first']}, '2026-12-19'); // Saturday
+  // An explicit date phrase always wins and is the first occurrence.
+  check('gym every sat starting Dec 26', {day: '2026-12-26', noFlags: ['repeat-first']});
+  check('gym every mon tomorrow', {title: 'gym', day: '2026-12-17', noFlags: ['repeat-first']});
+  check('x every 2 weeks on Friday', {title: 'x', day: '2026-12-18', repeat: {unit: 'week', every: 2}});
+  // A missing today: the repeat still parses, with no day.
+  const bad = JSON.parse(JSON.stringify(QE.parse('gym every sat', {today: 'nope'})));
+  assert.deepEqual([bad.title, bad.day, bad.repeat], ['gym', '', {unit: 'week', every: 1, days: [6]}]);
+  // Property: the first date is a listed weekday, within the next six days.
+  for (const today of TODAYS.slice(0, 60)) {
+    for (const [list, days] of [['mon', [1]], ['tue, sat', [2, 6]], ['sun and wed', [0, 3]], ['weekday', [1, 2, 3, 4, 5]]]) {
+      const p = parse('x every ' + list, today);
+      assert.ok(days.includes(wday(p.day)), `${today} every ${list} -> ${p.day}`);
+      const dd = diff(today, p.day);
+      assert.ok(dd >= 0 && dd <= 6);
+      assert.equal(kinds(p).includes('repeat-first'), dd > 0);
+    }
+  }
+});
+
+test('Rule 15: until after a repeat, and without one', () => {
+  const a = check('x every mon until Dec 28', {title: 'x', repeat: {unit: 'week', every: 1, days: [1], until: '2026-12-28'}});
+  assert.deepEqual(fields(a), ['repeat:every mon', 'repeat:until Dec 28']);
+  spansExact('x every mon until Dec 28', a);
+  // Later in the text once a repeat was found.
+  const b = check('every day 8pm read until Dec 31', {title: 'read', repeat: {unit: 'day', every: 1, until: '2026-12-31'}, time: '20:00'});
+  assert.deepEqual(fields(b), ['repeat:every day', 'time:8pm', 'repeat:until Dec 31']);
+  check('x every week until 1/2', {repeat: {unit: 'week', every: 1, until: '2027-01-02'}, day: T});
+  check('x every week until 2027-03-01', {repeat: {unit: 'week', every: 1, until: '2027-03-01'}});
+  check('x every day until sat', {repeat: {unit: 'day', every: 1, until: '2026-12-19'}});
+  check('x every day until today', {repeat: {unit: 'day', every: 1, until: T}, noFlags: ['end-before-start']});
+  // Notes on until name the repeat and carry no alternative.
+  const ny = check('x every week until Feb 1', {repeat: {unit: 'week', every: 1, until: '2027-02-01'}});
+  assert.deepEqual(note(ny, 'next-year'), {kind: 'next-year', text: 'until Feb 1', field: 'repeat', assumed: '2027-02-01', start: 13, end: 24});
+  // Without a repeat before it, until reads as it always has.
+  check('stay home until 1/2', {title: 'stay home', day: '2027-01-02', repeat: null});
+  // "until" before the repeat: Friday is the planned day, as before, and the repeat has no until.
+  check('work until Friday every day', {title: 'work until', day: '2026-12-18', repeat: {unit: 'day', every: 1}});
+  check('work until 5pm every day', {title: 'work until', time: '17:00', repeat: {unit: 'day', every: 1}});
+  // Not a date after until: ordinary words and existing rules.
+  check('x every day until 5pm', {title: 'x until', time: '17:00', repeat: {unit: 'day', every: 1}});
+  // An until before the first day is dropped.
+  const e = check('x every mon until Dec 1, 2026', {title: 'x', day: '2026-12-21', repeat: {unit: 'week', every: 1, days: [1]}, flags: ['end-before-start']});
+  assert.deepEqual(note(e, 'end-before-start'), {kind: 'end-before-start', text: 'until Dec 1, 2026', field: 'repeat', assumed: '2026-12-21', start: 12, end: 29});
+  check('x every day Dec 20 until Dec 18 2026', {day: '2026-12-20', repeat: {unit: 'day', every: 1}, flags: ['end-before-start']});
+  // A second until: the same day is absorbed, another stays.
+  check('x every day until Dec 31 until Dec 31', {title: 'x', repeat: {unit: 'day', every: 1, until: '2026-12-31'}});
+  check('x every day until Dec 31 until Jan 9', {title: 'x until Jan 9', repeat: {unit: 'day', every: 1, until: '2026-12-31'}, flags: ['extra-date']});
+  // An until after a repeat left in the title stays with it.
+  check('x every day every week until Dec 31', {title: 'x every week until Dec 31', repeat: {unit: 'day', every: 1}});
+  check('x every day until Feb 30', {title: 'x until Feb 30', repeat: {unit: 'day', every: 1}, flags: ['invalid-date']});
+});
+
+test('Rule 16: a deadline or a repeat makes the item a task', () => {
+  const r = check('standup every weekday 9am', {time: '09:00', kind: '', flags: ['task-only']});
+  assert.deepEqual(note(r, 'task-only'), {kind: 'task-only', text: '9am', start: 22, end: 25});
+  check('essay {Friday} at 3pm', {time: '15:00', kind: '', deadline: '2026-12-18', flags: ['task-only']});
+  check('call every day 2-3pm', {time: '14:00', endTime: '15:00', kind: '', flags: ['task-only']});
+  // No time: a task already, no note.
+  check('essay {Friday}', {kind: '', noFlags: ['task-only']});
+  check('x every day', {kind: '', noFlags: ['task-only']});
+  // Without a deadline or a repeat a time is still an event.
+  check('call 3pm', {kind: 'event', noFlags: ['task-only']});
+  // A repeat or deadline left in the title does not count.
+  check('call x every! mon 3pm', {kind: 'event', noFlags: ['task-only']});
+  check('call {nope} 3pm', {kind: 'event', noFlags: ['task-only']});
+});
+
+test('Rule 17: durations', () => {
+  const D = (input, time, endTime, extra = {}) => check(input, {title: 'meet', time, endTime, kind: 'event', ...extra});
+  D('meet 3pm for 45 min', '15:00', '15:45');
+  D('meet 3pm for 45min', '15:00', '15:45');
+  D('meet 3pm for 45 minutes', '15:00', '15:45');
+  D('meet 3pm for 90 mins', '15:00', '16:30');
+  D('meet 3pm for 1h 30m', '15:00', '16:30');
+  D('meet 3pm for 1h30m', '15:00', '16:30');
+  D('meet 3pm for 1 hour 30 minutes', '15:00', '16:30');
+  D('meet 3pm for 2 hours', '15:00', '17:00');
+  D('meet 3pm for 2 hrs', '15:00', '17:00');
+  D('meet 3pm for 1hr', '15:00', '16:00');
+  D('meet 3pm for an hour', '15:00', '16:00');
+  D('meet 3pm for a hour', '15:00', '16:00');
+  D('meet for 45 min at 3pm', '15:00', '15:45');
+  D('meet at 9 for 1h', '09:00', '10:00');
+  const r = parse('meet 3pm for 1h 30m');
+  assert.deepEqual(r.matches, [{field: 'time', text: '3pm', start: 5, end: 8}, {field: 'duration', text: 'for 1h 30m', start: 9, end: 19}]);
+  // Past midnight: end is the next day, flagged overnight.
+  D('meet 11pm for 2 hours', '23:00', '01:00', {end: '2026-12-17', flags: ['overnight']});
+  D('meet 23:59 for 1 min', '23:59', '00:00', {end: '2026-12-17', flags: ['overnight']});
+  D('meet Friday 11:30pm for 1h', '23:30', '00:30', {day: '2026-12-18', end: '2026-12-19'});
+  // With an end time already: the phrase stays.
+  check('meet 2-3pm for 1h', {title: 'meet for 1h', time: '14:00', endTime: '15:00', flags: ['extra-time']});
+  check('meet 3pm for 1h for 2h', {title: 'meet for 2h', endTime: '16:00', flags: ['extra-time']});
+  // 24 hours or more, or a malformed length, stays.
+  for (const s of ['meet 3pm for 24h', 'meet 3pm for 24 hours', 'meet 3pm for 1440 min', 'meet 3pm for 0 min', 'meet 3pm for 1h 75m']) {
+    const x = check(s, {time: '15:00', endTime: '', flags: ['invalid-time']});
+    assert.ok(x.title.startsWith('meet for'), s + ' -> ' + x.title);
+  }
+  D('meet 3pm for 23h 59m', '15:00', '14:59', {end: '2026-12-17'});
+  // No time at all: ordinary title text, no note.
+  for (const s of ['study for 2 hours', 'run for 30 min', 'nap for an hour', 'read for 1h 30m tomorrow']) {
+    const x = check(s, {time: '', endTime: '', kind: '', noFlags: ['extra-time', 'invalid-time']});
+    assert.ok(x.title.includes('for '), s);
+    assert.ok(!fields(x).some(f => f.startsWith('duration')));
+  }
+  // Not a duration: other phrases still read.
+  check('wait for 7pm', {title: 'wait for', time: '19:00', endTime: ''});
+  check('study for 2 days', {title: 'study for 2 days', time: ''});
+});
+
+test('Rule 18: someday at an edge only', () => {
+  const S = (input, title, extra = {}) => check(input, {title, day: '9999-12-31', someday: true, end: '', time: '', kind: '', ...extra});
+  S('someday learn piano', 'learn piano');
+  S('Someday learn piano', 'learn piano');
+  S('learn piano someday', 'learn piano');
+  S('learn piano someday.', 'learn piano.');
+  S('learn piano someday #music', 'learn piano', {tags: ['music']});
+  S('#music someday learn piano', 'learn piano', {tags: ['music']});
+  S('(someday) learn piano', 'learn piano');
+  S('learn piano, someday', 'learn piano');
+  const r = parse('learn piano someday #music');
+  assert.deepEqual(r.matches, [{field: 'someday', text: 'someday', start: 12, end: 19}, {field: 'tag', text: '#music', start: 20, end: 26}]);
+  // Anywhere else it is an ordinary word, with no note.
+  for (const s of ['I will someday learn', 'learn someday piano', 'someday-ish plan', 'somedays']) {
+    check(s, {title: s, day: T, someday: false, matches: [], ambiguous: []});
+  }
+  // A period is kept.
+  S('someday read tonight', 'read', {period: 'evening'});
+  S('someday morning run', 'run', {period: 'morning'});
+  // A deadline is allowed, and never flagged as before the Someday day.
+  S('someday essay {Dec 20}', 'essay', {deadline: '2026-12-20', noFlags: ['deadline-before-day']});
+  // A missing today still files it under Someday.
+  const bad = JSON.parse(JSON.stringify(QE.parse('someday trip', {})));
+  assert.deepEqual([bad.title, bad.day, bad.someday], ['trip', '9999-12-31', true]);
+});
+
+test('Rule 18: someday with a date, a repeat or a time', () => {
+  const d = check('someday trip tomorrow', {title: 'someday trip', day: '2026-12-17', someday: false, flags: ['someday-with-date']});
+  assert.deepEqual(note(d, 'someday-with-date'), {kind: 'someday-with-date', text: 'someday', start: 0, end: 7});
+  check('trip Dec 20 someday', {title: 'trip someday', day: '2026-12-20', someday: false, flags: ['someday-with-date']});
+  check('someday stretch every day', {title: 'someday stretch', day: T, someday: false, repeat: {unit: 'day', every: 1}, flags: ['someday-with-date']});
+  // A time next to an accepted someday stays in the title, with no other note about it.
+  const t = check('someday call at 7', {title: 'call at 7', day: '9999-12-31', someday: true, time: '', kind: '', flags: ['extra-time'], noFlags: ['bare-hour']});
+  assert.deepEqual(t.ambiguous, [{kind: 'extra-time', text: 'at 7', start: 13, end: 17}]);
+  check('someday call 2-3pm', {title: 'call 2-3pm', someday: true, time: '', endTime: '', flags: ['extra-time']});
+  // A duration whose time was left in the title is ordinary text.
+  check('someday call 3pm for 1h', {title: 'call 3pm for 1h', someday: true, endTime: ''});
+  // An invalid date phrase does not block it.
+  check('someday party Feb 30', {title: 'party Feb 30', someday: true, flags: ['invalid-date']});
+});
+
+test('Ignored spans keep every new phrase in the title', () => {
+  const cases = [
+    ['taxes {next Friday}', 6, 19, {title: 'taxes {next Friday}', deadline: '', day: T}],
+    ['taxes {next Friday}', 13, 18, {title: 'taxes {next Friday}', deadline: '', day: T}], // part of the braces
+    ['gym every mon', 4, 13, {title: 'gym every mon', repeat: null, day: T}],
+    ['gym every Friday', 4, 9, {title: 'gym every', repeat: null, day: '2026-12-18'}],  // "every" kept, Friday still a date
+    ['x every day until Dec 31', 12, 24, {title: 'x until Dec 31', repeat: {unit: 'day', every: 1}}],
+    ['meet 3pm for 1h', 9, 15, {title: 'meet for 1h', time: '15:00', endTime: ''}],
+    ['someday learn piano', 0, 7, {title: 'someday learn piano', someday: false, day: T}],
+    ['learn piano someday #music', 20, 26, {title: 'learn piano someday #music', someday: false, tags: []}], // the tag kept: no longer at the edge
+    ['x every! mon', 2, 12, {title: 'x every! mon', repeat: null, ambiguous: []}],
+    ['x {foo}', 2, 7, {title: 'x {foo}', ambiguous: []}],
+  ];
+  for (const [input, start, end, expect] of cases) {
+    const r = parseWith(input, {ignore: [{start, end}]});
+    for (const [k, v] of Object.entries(expect)) assert.deepEqual(r[k], v, `${input} ignoring ${input.slice(start, end)}: ${k} = ${JSON.stringify(r[k])}`);
+    spansExact(input, r);
+  }
+  // Pure with the new phrases too.
+  const opts = {today: T, ignore: [{start: 0, end: 3}]};
+  const s = 'gym every mon, wed until Jan 9 {Dec 20} 7am for 1h someday';
+  assert.deepEqual(QE.parse(s, opts), QE.parse(s, opts));
+});
+
+test('Spans stay exact and lookups ignore Object.prototype names in the new phrases', () => {
+  for (const s of ['taxes {next Friday} #a', 'gym every mon, wed and fri 7am for 45 min until Jan 9', 'x every! 3 days {Dec 20}',
+    'someday learn piano #music', 'a {Fri} b {Sat} c every day every week', 'meet 2-3pm for 1h']) spansExact(s, parse(s));
+  for (const w of PROTO) {
+    check(`x every ${w}`, {title: `x every ${w}`, repeat: null, noFlags: ['error', 'invalid-repeat']});
+    check(`x every 2 ${w}`, {title: `x every 2 ${w}`, repeat: null, noFlags: ['error']});
+    check(`x every mon and ${w}`, {repeat: {unit: 'week', every: 1, days: [1]}, noFlags: ['error']});
+    check(`x {${w}}`, {deadline: '', flags: ['invalid-deadline'], noFlags: ['error']});
+    check(`x {${w} Friday}`, {deadline: '', flags: ['invalid-deadline'], noFlags: ['error']});
+    check(`meet 3pm for 2 ${w}`, {endTime: '', noFlags: ['error']});
+    check(`${w} someday`, {someday: true, title: w, noFlags: ['error']});
+    check(`x every day until ${w}`, {repeat: {unit: 'day', every: 1}, noFlags: ['error']});
+  }
+});
+
+test('Regression: date followed by until after a repeat sets repeat.until rather than a multi-day range', () => {
+  check('Water plants every day tomorrow until Dec 31', {
+    title: 'Water plants',
+    day: '2026-12-17',
+    end: '',
+    repeat: {unit: 'day', every: 1, until: '2026-12-31'}
+  });
+  // Without a repeat, "tomorrow until Dec 31" remains a multi-day span.
+  check('Conference tomorrow until Dec 31', {
+    title: 'Conference',
+    day: '2026-12-17',
+    end: '2026-12-31',
+    repeat: null
+  });
+  // Explicit multi-day span ("from tomorrow to Dec 20") plus repeat until still both work.
+  check('Water plants every day from tomorrow to Dec 20 until Dec 31', {
+    title: 'Water plants',
+    day: '2026-12-17',
+    end: '2026-12-20',
+    repeat: {unit: 'day', every: 1, until: '2026-12-31'}
+  });
+  // Literal sentinel date 9999-12-31 is rejected as an invalid date rather than silently filing under Someday.
+  check('Pay rent 9999-12-31', {
+    title: 'Pay rent 9999-12-31',
+    day: T,
+    someday: false,
+    flags: ['invalid-date']
+  });
+});

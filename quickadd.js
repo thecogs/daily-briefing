@@ -23,11 +23,50 @@
     const hour = Number(value.slice(0,2));
     return (hour%12 || 12)+value.slice(2)+(hour<12 ? " AM" : " PM");
   }
+  const WEEKDAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const SOMEDAY = "9999-12-31";
+  // PlannerUI (planner-ui.js) is optional: every call is guarded and has a plain fallback.
+  function planner(name,...args) {
+    try {
+      const out = window.PlannerUI?.[name]?.(...args);
+      return typeof out==="string" && out ? out : "";
+    } catch { return ""; }
+  }
+  function short(day,today) {
+    return new Date(day+"T12:00:00Z").toLocaleDateString("en-US",{
+      timeZone:"UTC",month:"short",day:"numeric",
+      year:day.slice(0,4)===today.slice(0,4) ? undefined : "numeric"
+    });
+  }
+  function dayLabel(row,today) {
+    if (row.day===SOMEDAY && row.kind!=="event") return planner("dayLabel",row,today) || "Someday";
+    return date(row.day,today);
+  }
+  // A parser spec or a saved rule ({ unit, every, days?, after?, until? }).
+  function repeatLabel(rule,today) {
+    if (!rule || typeof rule!=="object") return "";
+    const own = planner("repeatLabel",rule);
+    if (own) return own;
+    const every = Number(rule.every) || 1, unit = rule.unit;
+    if (!["day","week","month","year"].includes(unit)) return "";
+    const days = Array.isArray(rule.days) ? rule.days.filter(d=>WEEKDAYS[d]) : [];
+    let text;
+    if (unit==="week" && days.length) {
+      const names = days.join()==="1,2,3,4,5" ? "weekday" : days.map(d=>WEEKDAYS[d]).join(", ");
+      text = every===1 ? "Every "+names : "Every "+every+" weeks on "+names;
+    } else text = every===1 ? "Every "+unit : "Every "+every+" "+unit+"s";
+    if (rule.after) text += " after completion";
+    if (rule.until) text += " until "+short(rule.until,today);
+    return text;
+  }
   function schedule(row,today) {
-    const start = date(row.day,today)+(row.time ? " · "+time(row.time) : "");
-    const end = [row.end && date(row.end,today),row.endTime && time(row.endTime)].filter(Boolean).join(" · ");
+    const someday = row.day===SOMEDAY && row.kind!=="event";
+    const start = dayLabel(row,today)+(row.time && !someday ? " · "+time(row.time) : "");
+    const end = someday ? "" : [row.end && date(row.end,today),row.endTime && time(row.endTime)].filter(Boolean).join(" · ");
     return [row.kind==="event" ? "Event" : "Task",start+(end ? " – "+end : ""),
       row.period && row.period[0].toUpperCase()+row.period.slice(1),
+      repeatLabel(row.repeat || row.rec,today),
+      row.deadline && row.kind!=="event" && "Deadline "+date(row.deadline,today)+(row.deadline<today ? " (passed)" : ""),
       row.tags?.map(tag=>"#"+tag).join(" ")].filter(Boolean).join(" · ");
   }
   const notes = {
@@ -48,8 +87,27 @@
     "bad-tag":"This tag stays in the title. Use up to 24 letters, numbers or hyphens.",
     truncated:"Only the beginning was checked for dates and times.",
     "bad-today":"Today’s date is unavailable.",
+    "invalid-deadline":"This deadline looks wrong. It stays in the title. Put one date in braces, like {Friday}.",
+    "extra-deadline":"Only one deadline fits. Keeping the second in the title.",
+    "invalid-repeat":"This repeat isn’t recognised. It stays in the title. Try “every 2 weeks” or “every Mon, Thu”; “every!” only goes with days, weeks, months or years.",
+    "extra-repeat":"Only one repeat fits. Keeping the second in the title.",
+    "task-only":"Repeats and deadlines are for tasks, so this is a task starting at this time.",
+    "someday-with-date":"The date wins, so “someday” stays in the title.",
     error:"Couldn’t read the schedule. Check the details before saving."
   };
+
+  // Notes the parser ties to the deadline or the repeat's end (note.field).
+  const fieldNames = {deadline:"Deadline",repeat:"Repeat end"};
+  function message(note,today) {
+    if (note.kind==="bare-hour") return "Starting at "+time(note.assumed)+". Add AM or PM to change it.";
+    if (note.kind==="deadline-before-day") return "The deadline"+(note.assumed ? ", "+date(note.assumed,today)+"," : "")+" comes before the planned day.";
+    if (note.kind==="repeat-first") return note.assumed ? "First on "+date(note.assumed,today)+"." : "The first date is the first one the repeat allows.";
+    if (note.field==="repeat" && note.kind==="end-before-start") return "The repeat would end before it starts, so it has no end date.";
+    const text = notes[note.kind];
+    if (!text) return "";
+    const name = fieldNames[note.field];
+    return name ? name+": "+text[0].toLowerCase()+text.slice(1) : text;
+  }
 
   const span = note=>({start:note.start,end:note.end,text:note.text});
   const same = (a,b)=>a.start===b.start && a.end===b.end;
@@ -84,7 +142,7 @@
     line.append(label,input,add);
     const top = el("div","qa-top");
     top.append(summary);
-    if (details) top.append(button("qa-edit","Edit details",()=>details(read(),added)));
+    if (details) top.append(button("qa-edit","Edit details",()=>details(draft(),added)));
     preview.append(top,choices,phrases);
     form.append(line,hint,preview,error,status);
     if (desk) desk.hidden = false;
@@ -115,6 +173,8 @@
       dates = dates.filter(d=>row.ambiguous.some(n=>n.kind==="chosen-date" && same(n,d)));
       const current = {};
       for (const note of row.ambiguous) {
+        // Deadline and repeat notes never switch the day or time.
+        if (note.field) continue;
         // A single bare hour has exactly one other AM/PM reading.
         if (note.kind==="bare-hour" && !note.alternative && !row.endTime) {
           note.alternative = String((Number(note.assumed.slice(0,2))+12)%24).padStart(2,"0")+note.assumed.slice(2);
@@ -126,11 +186,55 @@
         current[field] = switched[field];
         if (field==="day" && row.end) {
           row.end = model.shift(row.end,(Date.parse(note.alternative)-Date.parse(row.day))/86400000);
+        } else if (field==="time" && row.time && row.endTime) {
+          const mins = t => Number(t.slice(0,2))*60 + Number(t.slice(3,5));
+          const spanDays = row.end && row.end > row.day ? Math.round((Date.parse(row.end)-Date.parse(row.day))/86400000) : 0;
+          const dur = spanDays*1440 + mins(row.endTime) - mins(row.time);
+          if (dur > 0) {
+            const total = mins(note.alternative) + dur;
+            const extra = Math.floor(total / 1440);
+            const rem = total % 1440;
+            row.endTime = String(Math.floor(rem / 60)).padStart(2,"0") + ":" + String(rem % 60).padStart(2,"0");
+            row.end = extra ? model.shift(row.day, extra) : "";
+          }
         }
         row[field] = note.alternative;
       }
       switched = current;
+      if (current.day) recheck(row);
       return row;
+    }
+    // A switched day can pass the deadline or the repeat's end: say so as the parser would.
+    function recheck(row) {
+      row.ambiguous = row.ambiguous.filter(n=>n.kind!=="deadline-before-day");
+      if (row.deadline && row.day!==SOMEDAY && row.deadline<row.day) {
+        const m = row.matches.find(x=>x.field==="deadline");
+        row.ambiguous.push({kind:"deadline-before-day",text:m?.text || "",field:"deadline",assumed:row.deadline,...(m && {start:m.start,end:m.end})});
+      }
+      if (row.repeat?.until && row.repeat.until<row.day) {
+        const m = row.matches.filter(x=>x.field==="repeat")[1];
+        row.repeat = {...row.repeat};
+        delete row.repeat.until;
+        row.ambiguous.push({kind:"end-before-start",text:m?.text || "",field:"repeat",assumed:row.day,...(m && {start:m.start,end:m.end})});
+      }
+    }
+    // The parse result is not a row: repeat becomes rec (its series from this id) and someday is the day itself.
+    function patchOf(row,id) {
+      const patch = {title:row.title,day:row.day,end:row.end,time:row.time,endTime:row.endTime,
+        kind:row.kind,tags:row.tags,period:row.period};
+      if (row.deadline) patch.deadline = row.deadline;
+      if (row.repeat) {
+        const rec = model.rule?.(row.repeat,row.day,id);
+        if (!rec) return null;
+        patch.rec = rec;
+      }
+      return patch;
+    }
+    // What Edit details gets: the schedule, without the parser's notes and spans.
+    function draft() {
+      const row = read();
+      return {title:row.title,day:row.day,end:row.end,time:row.time,endTime:row.endTime,kind:row.kind,
+        tags:row.tags,period:row.period,deadline:row.deadline,repeat:row.repeat,someday:row.someday};
     }
     function render() {
       const empty = !input.value.trim();
@@ -153,7 +257,7 @@
               render();
               input.focus();
             }));
-        } else if (note.alternative) {
+        } else if (note.alternative && !note.field) {
           const field = note.alternative.includes(":") ? "time" : "day";
           const key = JSON.stringify(note), changed = switched[field]===key;
           const format = value=>field==="time" ? time(value) : date(value,today);
@@ -166,8 +270,7 @@
               input.focus();
             }));
         } else {
-          const message = note.kind==="bare-hour" ? "Starting at "+time(note.assumed)+". Add AM or PM to change it." : notes[note.kind];
-          line.append(el("span","",phrase+(message || "Check the schedule shown.")));
+          line.append(el("span","",phrase+(message(note,today) || "Check the schedule shown.")));
         }
         choices.append(line);
       }
@@ -258,15 +361,29 @@
         return;
       }
       const id = "p-"+Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,"0")).join("");
-      const saved = save(id,row,0);
+      const patch = patchOf(row,id);
+      if (!patch) {
+        error.textContent = "Check the repeat. It needs a planned date, and its end can’t come before the first day.";
+        input.focus();
+        return;
+      }
+      const saved = save(id,patch,0);
       if (saved) added(saved);
     };
-    return {show,busy:()=>!!input.value.trim(),clear:()=>document.removeEventListener("keydown",shortcut)};
+    // #focus/add: the form in Focus with the cursor in it. false when Focus can't hold it.
+    function open() {
+      show("focus");
+      if (!focus || host!==focus || form.parentNode!==focus || state.account()!==account) return false;
+      input.focus();
+      return true;
+    }
+    return {show,open,busy:()=>!!input.value.trim(),clear:()=>document.removeEventListener("keydown",shortcut)};
   }
   let view;
   window.QuickAdd = {
     init(options) { view?.clear(); view = window.QuickEntry?.parse && mount(options); },
     show(name) { view?.show(name); },
-    busy() { return !!view?.busy(); }
+    busy() { return !!view?.busy(); },
+    focus() { return !!view?.open(); }
   };
 })();

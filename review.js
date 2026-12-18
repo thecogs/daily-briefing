@@ -24,7 +24,11 @@
       ? String(+to.slice(-2))+(year ? ", "+to.slice(0,4) : "") : label(to,cross || year));
   }
   const count = (n,word) => n+" "+word+(n===1 ? "" : "s");
-  const names = {overdue:"Overdue",starred:"Starred",untagged:"Untagged"};
+  const names = {overdue:"Overdue",deadline:"Past deadline",starred:"Starred",untagged:"Untagged"};
+  const SOMEDAY = "9999-12-31", MAX_PICK = "9999-12-30";
+  // Someday rows print "Someday", never the sentinel date. PlannerUI is optional: a missing module never breaks the page.
+  const dayText = (day,today)=>day===SOMEDAY ? "Someday" : label(day,day.slice(0,4)!==today.slice(0,4));
+  const badges = (parent,row,today)=>window.PlannerUI?.badges?.(parent,row,today) || null;
   // Anchors outside these dates are refused; paging stops at them.
   const FIRST = "1900-01-01", LAST = "2200-12-31";
   const inBounds = day=>day>=FIRST && day<=LAST;
@@ -86,19 +90,23 @@
   }
   function timeline(section,finished,today,heading) {
     const card = el("section","rv-card "+(finished ? "rv-past" : "rv-ahead"));
-    card.append(el("h2","",heading),
-      el("p","rv-caption",range(section)+" · "+count(section.tasks,"task")+" · "+count(section.events,"event")));
+    const caption = [range(section),count(section.tasks,"task"),count(section.events,"event")];
+    if (finished && section.skipped) caption.push(section.skipped+" skipped");
+    if (!finished && section.deadlines) caption.push(count(section.deadlines,"deadline"));
+    card.append(el("h2","",heading),el("p","rv-caption",caption.join(" · ")));
     if (finished && !section.tasks) card.append(el("p","rv-empty","No tasks completed during these dates."));
     if (!finished && !section.tasks && !section.events) card.append(el("p","rv-empty","Nothing scheduled for these dates."));
     for (const day of section.days) {
-      if (!day.count && (day.date!==today || finished || (!section.tasks && !section.events))) continue;
+      const skipped = day.skipped || [], deadlines = day.deadlines || [];
+      const any = day.count || skipped.length || deadlines.length;
+      if (!any && (day.date!==today || finished || (!section.tasks && !section.events))) continue;
       const group = el("div","rv-day");
       const title = el("h3","",format(day.date,{weekday:"long",month:"short",day:"numeric"}));
       if (day.date===today) title.append(el("span","rv-today","Today"));
       group.append(title);
-      if (!day.count) group.append(el("p","rv-empty","Nothing scheduled today."));
+      if (!day.count && !deadlines.length && !finished) group.append(el("p","rv-empty","Nothing scheduled today."));
       const list = rows();
-      if (day.count) group.append(list);
+      if (any) group.append(list);
       for (const row of day.events.concat(day.tasks)) {
         const event = row.kind==="event";
         const item = el("li",event ? "rv-item rv-event" : "rv-item rv-task");
@@ -109,6 +117,25 @@
         if (event || !finished && (row.time || row.last>row.day)) {
           body.append(el("small","",window.Focus?.timing(row,day.date) || row.time || "All day"));
         } else if (!finished && row.period) body.append(el("small","",row.period[0].toUpperCase()+row.period.slice(1)));
+        badges(body,row,today);
+        item.append(mark,body);
+        list.append(item);
+      }
+      // A skipped occurrence was closed, not completed: listed after the completions, labelled, never counted.
+      for (const row of skipped) {
+        const item = el("li","rv-item rv-task rv-skipped"), mark = el("span","rv-mark","–"), body = el("div");
+        mark.setAttribute("aria-hidden","true");
+        body.append(el("span","rv-sr","Skipped "),el("span","",row.title));
+        if (!badges(body,row,today)) body.append(el("small","","Skipped"));
+        item.append(mark,body);
+        list.append(item);
+      }
+      // A deadline sits beside the plan: a marker on its day, with the day the task is planned for.
+      for (const row of deadlines) {
+        const item = el("li","rv-item rv-deadline"), mark = el("span","rv-mark","⚑"), body = el("div");
+        mark.setAttribute("aria-hidden","true");
+        const planned = window.PlannerUI?.dayLabel?.(row,today) || dayText(row.day,today);
+        body.append(el("span","rv-sr","Deadline "),el("span","",row.title),el("small","","Deadline · planned "+planned));
         item.append(mark,body);
         list.append(item);
       }
@@ -181,7 +208,7 @@
     function reschedule(row) {
       const pane = el("div","rv-move");
       const move = day=>{
-        if (!model.dateOK(day)) return notice("Choose a valid date.");
+        if (!model.dateOK(day) || day>MAX_PICK) return notice("Choose a valid date.");
         const patch = {day};
         if (day>model.eastern()) patch.star = false;
         save(row,patch,"Scheduled for "+label(day,true)+".");
@@ -196,7 +223,7 @@
       input.id = "rv-picked";
       input.type = "date";
       input.min = "1900-01-01";
-      input.max = "9999-12-31";
+      input.max = MAX_PICK;
       input.value = picked;
       input.setAttribute("aria-label","New date for "+row.title);
       input.oninput = ()=>{ picked = input.value; };
@@ -222,16 +249,17 @@
       };
       const title = button(row.title,"rv-edit",()=>edit(false),"Edit "+row.title);
       title.id = "rv-edit-"+row.id;
-      const details = [row.day===row.last ? label(row.day,row.day.slice(0,4)!==today.slice(0,4)) : range({from:row.day,to:row.last})];
+      const details = [row.day===row.last ? dayText(row.day,today) : range({from:row.day,to:row.last})];
       if (row.daysOverdue) details.push(count(row.daysOverdue,"day")+" overdue");
       title.append(el("small","",details.join(" · ")));
       body.append(title);
+      badges(body,row,today);
       window.Filters?.chips(body,row.tags);
       const actions = el("div","rv-actions");
       const context = button("Add context","",()=>edit(true),"Add context to "+row.title);
       const move = button("Reschedule","",()=>{
         moving = moving?.id===row.id ? null : row;
-        picked = row.day;
+        picked = row.day===SOMEDAY ? "" : row.day;
         paint();
         document.getElementById(move.id)?.focus({preventScroll:true});
       },"Reschedule "+row.title);
@@ -275,6 +303,24 @@
       }
       return box;
     }
+    // Triage for open Someday tasks: the same row controls as open loops (finish, edit, contexts, Reschedule).
+    function someday(report) {
+      const {total,rows:list} = report.someday || {total:0,rows:[]};
+      if (!total) return null;
+      const box = el("section","rv-card rv-someday"), title = el("h2","","Someday");
+      title.id = "rv-someday";
+      title.tabIndex = -1;
+      title.append(el("span","fc-count",total));
+      box.append(title,el("p","rv-caption",total>list.length
+        ? "Showing "+list.length+" of "+total+". Pick a day for anything that is ready."
+        : "Pick a day for anything that is ready."));
+      const group = rows();
+      for (const row of list) loop(row,group,false);
+      const all = el("a","rv-all","See all in Focus");
+      all.href = "#focus/someday";
+      box.append(group,all);
+      return box;
+    }
     function header(report) {
       const head = el("header","rv-head"), intro = el("div");
       intro.append(el("p","rv-range",range(report.last,true)),el("h1","","Weekly review"));
@@ -316,6 +362,8 @@
       const focused = document.activeElement?.id;
       const y = window.scrollY;
       content.replaceChildren(header(report),summary(report),pair,loops(report,pinned));
+      const triage = someday(report);
+      if (triage) content.append(triage);
       refreshMove = null;
       const dates = range(report.last,true);
       if (shown && shown!==dates) announce.textContent = "Reviewing "+dates+".";

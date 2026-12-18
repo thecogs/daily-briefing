@@ -1,0 +1,47 @@
+/* The evening shutdown (shutdown.js), inside Focus and its sheet. Theme tokens only (index.html), so both
+   themes and every subject colour follow; no colour is written here. */
+.fc-shutdown {display:grid;gap:.6rem;margin-block:var(--fc-gap,1rem)}
+.fc-shutdown:not(:has(.sd-card:not([hidden]))) {margin-block:0 var(--fc-gap,1rem)}
+.sd-card[hidden] {display:none}
+.sd-card {display:grid;gap:.55rem;background:var(--accent-wash);border-color:var(--hairline)}
+#view-focus .sd-summary {color:var(--ink-soft);font-size:.94rem}
+.sd-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem}
+#view-focus .sd-open {
+  justify-self:start;display:inline-flex;align-items:center;gap:.45rem;color:var(--ink-soft);
+  font-size:.94rem;font-weight:560;padding-inline:.15rem;
+}
+.sd-open::before {
+  content:"";width:.7rem;height:.7rem;border-radius:50%;flex:none;
+  box-shadow:inset .22rem -.18rem 0 0 var(--accent);
+}
+.sd-sheet {display:grid;gap:1.1rem;margin-top:.85rem}
+.sd-part {display:grid;gap:.55rem;padding-top:1rem;border-top:1px solid var(--hairline)}
+.sd-part:first-child {padding-top:0;border-top:0}
+.fc-sheet .sd-part h3 {margin:0;font:650 1.02rem/1.3 var(--font-ui);letter-spacing:-.015em}
+.fc-sheet .sd-part p {margin:0}
+.fc-sheet .sd-part .fc-empty {color:var(--ink-soft);font-size:.94rem}
+.sd-list,.sd-lines {list-style:none;margin:0;padding:0}
+.sd-pick + .sd-pick {border-top:1px solid var(--hairline)}
+.sd-pick label {display:flex;align-items:center;gap:.7rem;min-height:44px;padding-block:.3rem;cursor:pointer}
+:is(#view-focus,.fc-sheet) :is(.sd-pick,.sd-tick) input[type=checkbox] {
+  width:1.25rem;height:1.25rem;min-height:0;flex:none;margin:0;padding:0;border:0;
+  accent-color:var(--accent);background:none;
+}
+.sd-what {display:grid;min-width:0}
+.sd-name {font-weight:560;overflow-wrap:anywhere}
+.sd-what small {color:var(--ink-soft);font-size:.85rem}
+.fc-sheet .sd-hint,.fc-sheet .sd-under {color:var(--ink-soft);font-size:.85rem}
+.fc-sheet .sd-done {display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem;font-weight:560;color:var(--ink)}
+.fc-sheet .sd-move {justify-self:start}
+.fc-sheet .sd-move:disabled {opacity:.5;cursor:not-allowed}
+.sd-form {margin-block:0}
+.fc-editor .sd-tick {display:flex;align-items:center;gap:.65rem;min-height:44px;color:var(--ink);font-weight:560;cursor:pointer}
+.fc-sheet .sd-saved:empty {display:none}
+.fc-sheet .sd-saved {color:var(--ink-soft);font-size:.9rem}
+.sd-lines li {display:grid;grid-template-columns:auto 1fr;gap:.75rem;padding-block:.45rem;align-items:baseline}
+.sd-lines li + li {border-top:1px solid var(--hairline)}
+.sd-lines time {font:650 .82rem/1.4 var(--font-ui);color:var(--accent);font-variant-numeric:tabular-nums}
+.sd-lines span {overflow-wrap:anywhere;font-family:var(--font-read,inherit)}
+@media (hover:hover) {
+  #view-focus .sd-open:hover {color:var(--accent);text-decoration:underline}
+}

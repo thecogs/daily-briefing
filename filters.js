@@ -5,7 +5,7 @@
     timeZone:"America/New_York", hourCycle:"h23", hour:"2-digit", minute:"2-digit"
   });
   const tagPattern = /^[a-z0-9][a-z0-9-]{0,23}$/;
-  const buckets = {event:"Events today",due:"Due today",overdue:"Overdue",later:"Later",past:"Past events",done:"Completed"};
+  const buckets = {event:"Events today",due:"Due today",overdue:"Overdue",later:"Later",someday:"Someday",past:"Past events",done:"Completed"};
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -292,6 +292,9 @@
       field("kind","Type",{all:"All items",task:"Tasks",event:"Events"});
       field("status","Status",{open:"Open",done:"Completed",all:"All"});
       field("when","When",{any:"Any date",today:"Today",due:"Today or overdue",overdue:"Overdue",week:"Next 7 days"},true);
+      field("deadline","Deadline",{any:"Any",set:"Has a deadline",none:"No deadline",late:"Past deadline",
+        today:"Deadline today",week:"Deadline within 7 days"});
+      field("steps","Checklist",{any:"Any",has:"Has a checklist",open:"Steps left",none:"No checklist"});
       const tags = ["any","all","none"];
       field("any","Any of these contexts",null,true);
       field("all","All of these");
@@ -304,6 +307,8 @@
       check(flags,"star","Starred",spec.star);
       check(flags,"now","Can do now",spec.now);
       check(flags,"untagged","Untagged",spec.untagged);
+      check(flags,"someday","Someday",spec.someday);
+      check(flags,"repeat","Repeating",spec.repeat);
       const footer = el("div","fc-wide fc-head ft-footer"), count = el("span","");
       count.setAttribute("role","status");
       const submit = button("Save filter","fc-primary",null,true);
@@ -312,7 +317,9 @@
       form.append(footer);
       function update() {
         const value = {kind:fields.kind.value,status:fields.status.value,when:fields.when.value,
-          periods:parts.filter(checked),star:checked("star"),now:checked("now"),untagged:checked("untagged")};
+          deadline:fields.deadline.value,steps:fields.steps.value,periods:parts.filter(checked),
+          star:checked("star"),now:checked("now"),untagged:checked("untagged"),
+          someday:checked("someday"),repeat:checked("repeat")};
         // Check every tag field, so none keeps a stale aria-invalid; show the first error.
         let problem = "";
         for (const key of tags) {
