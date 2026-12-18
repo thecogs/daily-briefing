@@ -1,4 +1,16 @@
-/* History is read-only. countDay owns schedule rules, including old plans. */
+/*
+ * History is read-only. countDay owns schedule rules, including old plans.
+ *
+ * window.BriefHistory = { render, chart, onThisDay } (render's data: store, todayKey, countDay, habitMeta,
+ * recordedDay, and two optional callbacks):
+ *   journal(key)  that day's reflection line, { text, t } | null: AppState.journal.clean(store[key]?._journal).
+ *                 A plain string is accepted too. Each #entry-<key> shows it in one p.bh-journal.
+ *   paused(key)   true when the streak is paused that day. The Month calendar marks the day and says
+ *                 "streak paused" in its label.
+ * onThisDay(store, today, clean) -> [{ day, text }]: lines saved on today's month and day in earlier years, most
+ * recent first, at most 5 (Feb 29 matches only Feb 29). Pure; never throws. Week and Month show them above the
+ * list in section.bh-onthisday.
+ */
 (() => {
   "use strict";
 
@@ -46,8 +58,44 @@
     }
     return {days, habits, done, total, recorded};
   }
+  // A line as text: the journal callback's { text } (or a plain string), trimmed; "" when there is none.
+  function lineText(v) {
+    try {
+      const text = typeof v === "string" ? v : v && typeof v === "object" && typeof v.text === "string" ? v.text : "";
+      return text.trim();
+    } catch (e) { return ""; }
+  }
+  const realDay = key => typeof key === "string" && /^\d{4}-\d{2}-\d{2}$/.test(key) &&
+    !isNaN(date(key)) && keyOf(date(key)) === key;
+  const ON_THIS_DAY = 5;
+  // The same month and day in earlier years, most recent first, at most ON_THIS_DAY, each with lineOf(key).
+  function sameDay(store, today, lineOf) {
+    try {
+      if (!realDay(today) || !store || typeof store !== "object") return [];
+      const md = today.slice(4), out = [];
+      for (const key of Object.keys(store)) {
+        if (key.slice(4) !== md || key >= today || key === "1970-01-01" || !realDay(key)) continue;
+        let text = "";
+        try { text = lineText(lineOf(key)); } catch (e) { text = ""; }
+        if (text) out.push({day:key, text});
+      }
+      return out.sort((a, b) => a.day < b.day ? 1 : -1).slice(0, ON_THIS_DAY);
+    } catch (e) { return []; }
+  }
+  function onThisDay(store, today, clean) {
+    if (typeof clean !== "function") return [];
+    return sameDay(store, today, key => {
+      const day = store[key];
+      return day && typeof day === "object" ? clean(day._journal) : null;
+    });
+  }
+  // Optional callbacks from the shell; a failing one reads as nothing.
+  function ask(fn, key) {
+    try { return typeof fn === "function" ? fn(key) : undefined; } catch (e) { return undefined; }
+  }
+
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = {shift, nextMonth, period};
+    module.exports = {shift, nextMonth, period, onThisDay};
     return;
   }
 
@@ -98,11 +146,13 @@
     for (let i = 0; i < 7; i++) {
       add(grid, "span", "", label(shift(sunday, i), {weekday:"short"})).setAttribute("aria-hidden", "true");
     }
+    let pausedDays = 0;
     month.days.forEach(({key, counts}, i) => {
       const future = key > today;
       const status = future ? "Upcoming" : !counts ? "No record" :
         !counts.total ? "Nothing scheduled" : counts.done + " of " + counts.total + " completed";
-      const b = button(grid, longDay(key) + ", " + status, "", () => select(key));
+      const paused = ask(data.paused, key) === true;
+      const b = button(grid, longDay(key) + ", " + status + (paused ? ", streak paused" : ""), "", () => select(key));
       if (!i) b.style.gridColumnStart = String(date(key).getUTCDay() + 1);
       if (key === today) b.setAttribute("aria-current", "date");
       b.setAttribute("aria-controls", "historyList");
@@ -110,6 +160,11 @@
       b.disabled = future;
       b.tabIndex = selected === key ? 0 : -1;
       ring(b, counts, i + 1);
+      if (paused) {
+        pausedDays++;
+        b.classList.add("bh-paused");
+        add(b, "span", "bh-pause-mark").setAttribute("aria-hidden", "true");
+      }
     });
     grid.onkeydown = event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -129,6 +184,7 @@
       add(summary, "span", "", month.total ? month.done + " of " + month.total + " scheduled habits completed" : "No scheduled habits");
       add(summary, "span", "", month.recorded + (month.recorded === 1 ? " day recorded" : " days recorded"));
     }
+    if (pausedDays) add(summary, "span", "bh-paused-count", pausedDays + (pausedDays === 1 ? " day" : " days") + " with the streak paused");
   }
 
   function dayDetail(list, data, selected) {
@@ -198,6 +254,43 @@
     }
   }
 
+  // One p.bh-journal per #entry-<key>, right after the day's heading, from data.journal(key).
+  function journalLines(list, data) {
+    for (const entry of list.children) {
+      entry.querySelector(":scope > .bh-journal")?.remove();
+      const key = typeof entry.id === "string" && entry.id.startsWith("entry-") ? entry.id.slice(6) : "";
+      if (!realDay(key)) continue;
+      const text = lineText(ask(data.journal, key));
+      if (!text) continue;
+      const line = document.createElement("p");
+      line.className = "bh-journal";
+      line.textContent = text;
+      const head = entry.querySelector(":scope > .hist-day-head");
+      if (head) head.after(line); else entry.prepend(line);
+    }
+  }
+  // section.bh-onthisday, just above the list, read through the shell's journal callback. Hidden unless the
+  // mode is Week or Month and there is a line to show.
+  function onThisDaySection(list, data, today) {
+    document.getElementById("historyOnThisDay")?.remove();
+    if (typeof data.journal !== "function") return null;
+    const lines = sameDay(data.store, today, key => ask(data.journal, key));
+    if (!lines.length) return null;
+    const section = document.createElement("section");
+    section.id = "historyOnThisDay";
+    section.className = "bh-onthisday";
+    section.setAttribute("aria-labelledby", "historyOnThisDayTitle");
+    const title = add(section, "h3", "", "On this day");
+    title.id = "historyOnThisDayTitle";
+    const items = add(section, "ul");
+    for (const {day, text} of lines) {
+      const li = add(items, "li");
+      add(li, "span", "bh-otd-year", label(day, {year:"numeric"}));
+      add(li, "span", "bh-otd-text", text);
+    }
+    list.before(section);
+    return section;
+  }
   let mode = "Week", selected, lastToday, jumpToDay = false;
 
   function chart(el, days, focused, navigate) {
@@ -280,6 +373,8 @@
       for (const name of ["Week", "Month", "Trends"]) button(picker, name, name);
       if (window.BriefRun?.history) button(picker,"Running history","Runs");
     }
+    journalLines(list, data);
+    const memories = onThisDaySection(list, data, today);
     const draw = () => {
       for (const b of picker.children) {
         b.setAttribute("aria-pressed", String(b.textContent === mode));
@@ -290,6 +385,7 @@
       panel.hidden = mode === "Week";
       panel.replaceChildren();
       list.hidden = mode === "Trends" || mode === "Runs";
+      if (memories) memories.hidden = list.hidden;
       list.querySelector(".bh-empty")?.remove();
       list.querySelector(".bh-open-list")?.remove();
       for (const entry of list.children) entry.hidden = mode === "Month" && entry.id !== "entry-" + selected;
@@ -323,5 +419,5 @@
       });
     }
   }
-  window.BriefHistory = {render, chart};
+  window.BriefHistory = {render, chart, onThisDay};
 })();

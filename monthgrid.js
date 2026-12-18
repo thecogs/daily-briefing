@@ -15,12 +15,16 @@
  * Month = { year, month, first, last, weekStart, hasToday (today falls inside the month), items (count of
  *   single-day items in the month), weeks: [Week] } with 4, 5 or 6 weeks.
  * Week  = { from, to, days: [Day x7], segments: [Segment], lanes, visibleLanes }
- * Day   = { date, dow, inMonth, today, items: [Item], bars, shown, more }
+ * Day   = { date, dow, inMonth, today, items: [Item], deadlines: [Item], bars, shown, more }
  *   Days outside the month (leading and trailing cells) are marked inMonth: false and hold nothing: each month
- *   shows only its own days, so stacked months never repeat an item.
+ *   shows only its own days, so stacked months never repeat an item. Open Someday rows never appear as items or
+ *   segments (agenda.between() leaves them out).
  *   items: single-day items (first day = last day) in order: all-day first, then by start time, then end time,
  *   events before tasks, then title, id. Item = copy of the agenda row ({ id, ...fields, last }, safe to hand
  *   back to agenda.edit() as `expected`) + { event, allDay, completed } (completed: a task with a done date).
+ *   deadlines: open tasks whose deadline is this day (agenda.deadlinesBetween(), Someday tasks included), by
+ *   title then id; each is an Item like the ones above. They take no lane and never count toward items, shown,
+ *   more or the month's items: the view draws them as a flag on the day.
  *   bars: how many segments (hidden or not) cover this day.
  * Segment = one week's piece of a multi-day item, clipped to the month and the week:
  *   { id, title, event, completed, first, last (the item's whole span), from, to (this piece), startCol (0..6),
@@ -49,6 +53,8 @@
   function diff(a, b) { return Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / DAY); }
   function model() { var a = typeof window !== "undefined" && window.AppState; return a && a.agenda; }
   function ev(r) { return r.kind === "event"; }
+  function itemOf(r) { return Object.assign({}, r, { event: ev(r), allDay: !r.time, completed: !ev(r) && !!r.done }); }
+  function byTitle(a, b) { return cmp(a.title, b.title) || cmp(a.id, b.id); }
 
   function itemOrder(a, b) {
     var ta = a.time || "", tb = b.time || "";
@@ -89,7 +95,7 @@
       for (var c = 0; c < 7; c++) {
         var d = ag.shift(from, c);
         days.push({ date: d, dow: (o.weekStart + c) % 7, inMonth: d >= first && d <= last, today: d === o.today,
-          items: [], bars: 0, shown: 0, more: 0 });
+          items: [], deadlines: [], bars: 0, shown: 0, more: 0 });
       }
       weeks.push({ from: from, to: ag.shift(from, 6), days: days, segments: [], lanes: 0, visibleLanes: 0 });
     }
@@ -97,7 +103,7 @@
     ag.between(src, first, last, o.overlay).forEach(function (r) {
       if (r.last === r.day) {
         var cell = weeks[Math.floor(diff(start, r.day) / 7)].days[diff(start, r.day) % 7];
-        cell.items.push(Object.assign({}, r, { event: ev(r), allDay: !r.time, completed: !ev(r) && !!r.done }));
+        cell.items.push(itemOf(r));
         count++;
         return;
       }
@@ -109,6 +115,12 @@
           first: r.day, last: r.last, from: f, to: t, startCol: diff(wk.from, f), span: diff(f, t) + 1, lane: 0,
           startsBefore: r.day < f, continuesAfter: r.last > t, hidden: false, row: Object.assign({}, r) });
       });
+    });
+
+    // Deadlines sit on their day only; they take no lane and leave shown and more alone.
+    (ag.deadlinesBetween ? ag.deadlinesBetween(src, first, last) : []).forEach(function (r) {
+      var k = diff(start, r.deadline);
+      weeks[Math.floor(k / 7)].days[k % 7].deadlines.push(itemOf(r));
     });
 
     weeks.forEach(function (wk) {
@@ -129,6 +141,7 @@
       var room = o.max >= 0 ? Math.max(0, o.max - wk.visibleLanes) : Infinity;
       wk.days.forEach(function (d) {
         d.items.sort(itemOrder);
+        d.deadlines.sort(byTitle);
         d.shown = Math.min(d.items.length, room);
         d.more += d.items.length - d.shown;
       });

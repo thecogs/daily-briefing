@@ -866,6 +866,8 @@
         return { pending: acct && tracking() ? dirtyDates().length : 0, unsaved: Object.keys(unsaved).length, failing: fails, reason: reason,
           connected: !!(client && acct && tracking()), readOnly: !!acct && !writer.isWriter() };
       },
+      isUnsaved: function (d) { return has(unsaved, d); },
+      clearUnsaved: function (d) { if (has(unsaved, d)) { delete unsaved[d]; tell(o.onStatus); } },
       isConnected: function () { return !!(client && acct && tracking()); },
       account: function () { return acct; }
     };
@@ -1310,6 +1312,25 @@
 
   // ======================================================================================= AppState
   // env: { storage, win }
+  // Civil-day arithmetic on whole UTC days, with no Date object (so years 0 to 99 and 9999 are safe).
+  function civilNum(y, m, d) {
+    y -= m <= 2 ? 1 : 0;
+    var era = Math.floor(y / 400), yoe = y - era * 400;
+    var doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1;
+    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;
+  }
+  function dayNum(s) { return civilNum(+s.slice(0, 4), +s.slice(5, 7), +s.slice(8, 10)); }
+  function pad(n, w) { var s = String(n); while (s.length < w) s = "0" + s; return s; }
+  // A day number back to "YYYY-MM-DD", or "" outside the years 0000 to 9999.
+  function numDay(z) {
+    z += 719468;
+    var era = Math.floor(z / 146097), doe = z - era * 146097;
+    var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
+    var doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100)), mp = Math.floor((5 * doy + 2) / 153);
+    var d = doy - Math.floor((153 * mp + 2) / 5) + 1, m = mp + (mp < 10 ? 3 : -9), y = yoe + era * 400 + (m <= 2 ? 1 : 0);
+    return y < 0 || y > 9999 ? "" : pad(y, 4) + "-" + pad(m, 2) + "-" + pad(d, 2);
+  }
+  function monthLen(y, m) { return m === 2 ? (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 29 : 28) : [4, 6, 9, 11].indexOf(m) !== -1 ? 30 : 31; }
   // One-off plans live across dates. A change to a single item never overwrites
   // edits to other items. Order-independent ties make replays converge.
   var Agenda = (function () {
@@ -1326,24 +1347,42 @@
         .formatToParts(new Date(at === undefined ? Date.now() : at)).forEach(function (p) { m[p.type] = p.value; });
       return m.year + "-" + m.month + "-" + m.day;
     }
+    // The Someday sentinel: a task filed under Someday has this day and nothing else marks it (spec section 4).
+    var SOMEDAY = "9999-12-31", LAST_REAL = "9999-12-30", NOTE_MAX = 2000, DEADLINE_SOON = 3;
+    // n days after d. Past year 9999 the result is not a valid day (dateOK refuses it): edit() never shifts to
+    // or from SOMEDAY, and the new model code uses civil-day numbers (dayNum / numDay) instead.
     function shift(d, n) {
       return new Date(Date.parse(d + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
     }
+    // n (>= 0) days after a valid day d, for upper bounds: never past SOMEDAY, so it always compares correctly.
+    function upTo(d, n) { return numDay(dayNum(d) + n) || SOMEDAY; }
     // Each field changed by the user gets its own clock. A duplicate import
     // starts with zero clocks, so it cannot erase an edit from another device.
-    var fields = ["title", "day", "star", "done", "period", "kind", "time", "endTime", "end", "tags"];
+    var fields = ["title", "day", "star", "done", "period", "kind", "time", "endTime", "end", "tags", "note", "deadline", "skip", "rec"];
     // Anytime has no required field or clock on tasks from earlier releases.
     var periods = ["morning", "daytime", "evening", ""];
     // Planner fields (optional, each with its own clock, absent on rows from earlier releases):
-    //   kind "" (task) | "event"; time / endTime "" | "HH:MM" (24-hour Eastern); end "" | inclusive last day;
-    //   tags: sorted unique list of up to 8 context names. A field at its default with no clock is omitted, so
-    //   an old row stays byte-for-byte what it was. A non-default value always carries a clock (the row's t when
-    //   none was given), so a copy from a release that does not know the field (which drops it) never beats it.
+    //   kind      "" (task) | "event"
+    //   time, endTime  "" | "HH:MM" (24-hour Eastern)
+    //   end       "" | inclusive last day
+    //   tags      sorted unique list of up to 8 context names
+    //   note      a string of at most NOTE_MAX characters, newlines allowed, no other control characters
+    //   deadline  "" | a day other than SOMEDAY (tasks only; independent of day)
+    //   skip      false | true: a closed occurrence that was skipped rather than completed (read with done)
+    //   rec       null | a repeat rule (recOK, "Recurring tasks" below), one clocked unit
+    // A field at its default with no clock is omitted, so an old row stays byte-for-byte what it was. A
+    // non-default value always carries a clock (the row's t when none was given), so a copy from a release that
+    // does not know the field (which drops it) never beats it.
+    //   steps     { <sid>: { text, order, t, del?, on?, onAt? } }: a checklist merged step by step (mergeSteps),
+    //             not in `fields` and with no row-level clock: a union cannot be erased by a copy without it.
     // valid() checks each field on its own; rules between fields (endTime needs time, end not before day, events
     // are not completed) are checked by edit() for the fields a patch touches. Merging edits from two devices can
-    // still combine them, so readers use span() and the selectors below, which tolerate that.
-    var OPTIONAL = { period: 1, kind: 1, time: 1, endTime: 1, end: 1, tags: 1 };
+    // still combine them, so readers use span() and the selectors below, which tolerate that (they ignore
+    // deadline, rec and steps on events, and time and end on Someday rows).
+    var OPTIONAL = { period: 1, kind: 1, time: 1, endTime: 1, end: 1, tags: 1, note: 1, deadline: 1, skip: 1, rec: 1 };
+    var PLANNER = ["kind", "time", "endTime", "end", "tags", "note", "deadline", "skip", "rec"];
     var timeRE = /^(?:[01]\d|2[0-3]):[0-5]\d$/, tagRE = /^[a-z0-9][a-z0-9-]{0,23}$/, TAGS_MAX = 8;
+    var noteBadRE = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/, ctrlRE = /[\u0000-\u001f\u007f-\u009f]/;
     var KINDS = ["", "event"];
     function fieldOK(key, v) {
       if (key === "kind") return KINDS.indexOf(v) !== -1;
@@ -1352,9 +1391,15 @@
       if (key === "tags") return Array.isArray(v) && v.length <= TAGS_MAX && v.every(function (x, i) {
         return typeof x === "string" && tagRE.test(x) && (i === 0 || v[i - 1] < x);   // sorted, no repeats
       });
+      if (key === "note") return typeof v === "string" && v.length <= NOTE_MAX && !noteBadRE.test(v);
+      if (key === "deadline") return v === "" || (dateOK(v) && v !== SOMEDAY);
+      if (key === "skip") return v === true || v === false;
+      if (key === "rec") return v === null || !!recOK(v);
       return false;
     }
-    function blank(key, v) { return key === "tags" ? v.length === 0 : v === ""; }
+    // The value an absent optional field reads as.
+    function defaultOf(key) { return key === "tags" ? [] : key === "skip" ? false : key === "rec" ? null : ""; }
+    function blank(key, v) { return key === "tags" ? v.length === 0 : v === defaultOf(key); }
     // A tag list as given in a patch: any order, repeats dropped; null if a tag is malformed, there are too many,
     // the array has holes or more than TAGS_RAW entries before repeats are dropped. Never throws.
     var TAGS_RAW = TAGS_MAX * 8;
@@ -1366,18 +1411,333 @@
         return out.length <= TAGS_MAX ? out : null;
       } catch (e) { return null; }
     }
+    function wholeIn(v, lo, hi) { return typeof v === "number" && v % 1 === 0 && v >= lo && v <= hi; }
+
+    // ---- recurring tasks (spec section 2). One real row per occurrence; closing one (complete or skip) creates
+    // the next with a derived id, so two devices that both close it offline produce the same row.
+    //   rec = { s, n, at, unit, every, days?, dom?, month?, after?, until?, g? }
+    //     s      series id, 16 hex (seriesOf the first occurrence's id)
+    //     n      this occurrence's sequence, 0 to REC_N_MAX (the first is 0)
+    //     at     this occurrence's nominal date (moving day leaves it, so a one-off move never shifts the series)
+    //     unit   "day" | "week" | "month" | "year";  every  1 to 999
+    //     days   week only: 1 to 7 weekdays 0 (Sunday) to 6, strictly ascending; absent: the weekday of at
+    //     dom    anchor day of month 1 to 31 (month and year rules, required unless after)
+    //     month  anchor month 1 to 12 (year rules, required unless after)
+    //     after  true: count from the completion day; never with days, dom or month
+    //     until  inclusive last day an occurrence may fall on
+    //     g      the stamp the row was generated at; rec.g === t means it has not been edited since ("pristine")
+    var REC_UNITS = ["day", "week", "month", "year"], REC_N_MAX = 4294967294, serRE = /^[a-f0-9]{16}$/;
+    // A clean rule in key order, or null. Unknown keys are dropped; a known key with a bad value (null included)
+    // makes the whole rule invalid. Never throws.
+    function recOK(v) {
+      try {
+        if (!isObj(v)) return null;
+        var g = function (k) { return has(v, k) ? v[k] : undefined; };
+        var s = g("s"), n = g("n"), at = g("at"), unit = g("unit"), every = g("every");
+        if (typeof s !== "string" || !serRE.test(s) || !wholeIn(n, 0, REC_N_MAX) || !dateOK(at) || at === SOMEDAY ||
+            REC_UNITS.indexOf(unit) === -1 || !wholeIn(every, 1, 999)) return null;
+        var out = { s: s, n: n, at: at, unit: unit, every: every };
+        var days = g("days"), dom = g("dom"), month = g("month"), after = g("after"), until = g("until"), gen = g("g");
+        if (after !== undefined && after !== true) return null;
+        if (days !== undefined) {
+          if (unit !== "week" || after || !Array.isArray(days) || days.length < 1 || days.length > 7) return null;
+          for (var i = 0; i < days.length; i++) if (!(i in days) || !wholeIn(days[i], 0, 6) || (i && days[i] <= days[i - 1])) return null;
+          out.days = days.slice();
+        }
+        var monthly = unit === "month" || unit === "year";
+        if (dom !== undefined) { if (after || !monthly || !wholeIn(dom, 1, 31)) return null; out.dom = dom; }
+        else if (monthly && !after) return null;
+        if (month !== undefined) { if (after || unit !== "year" || !wholeIn(month, 1, 12)) return null; out.month = month; }
+        else if (unit === "year" && !after) return null;
+        if (after) out.after = true;
+        if (until !== undefined) { if (!dateOK(until)) return null; out.until = until; }
+        if (gen !== undefined) { if (!wholeIn(gen, 1, upper)) return null; out.g = gen; }
+        return out;
+      } catch (e) { return null; }
+    }
+    function fnv(str, h) {
+      for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+      return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+    }
+    // The series id of a row id: derived, never random, so two devices that add a repeat to the same task
+    // offline agree on the series.
+    function seriesOf(id) { return typeof id === "string" ? fnv(id, 0x811c9dc5) + fnv(id, 0x9e3779b9) : ""; }
+    // The id of occurrence n (n >= 1) of series s. It matches the existing idRE (a "p-" id).
+    function occId(s, n) {
+      if (typeof s !== "string" || !serRE.test(s) || !wholeIn(n, 1, REC_N_MAX + 1)) return "";
+      return "p-" + s + ("0000000" + n.toString(16)).slice(-8);
+    }
+    function weekday(z) { return ((z % 7) + 11) % 7; }          // day 0 (1970-01-01) was a Thursday
+    // The day number of y-m (month index y*12 + m - 1) on day dom, clamped to the month's length; Infinity past 9999.
+    function monthDay(idx, dom) {
+      var y = Math.floor(idx / 12), m = idx - y * 12 + 1;
+      return y > 9999 ? Infinity : civilNum(y, m, Math.min(dom, monthLen(y, m)));
+    }
+    // The next occurrence's day after the occurrence was closed on ref, or null (spec 2.3). Whole UTC days, O(1).
+    // A schedule rule keeps its phase when a task is done late or early, and never lands on a day already past.
+    function nextDay(rec, ref) {
+      var r = recOK(rec);
+      if (!r || !dateOK(ref) || ref === SOMEDAY) return null;
+      var at = dayNum(r.at), rf = dayNum(ref), lo = Math.max(at, rf), e = r.every, res = null, k;
+      if (r.after) {
+        if (r.unit === "day" || r.unit === "week") res = rf + e * (r.unit === "week" ? 7 : 1);
+        else res = monthDay(+ref.slice(0, 4) * 12 + (+ref.slice(5, 7) - 1) + e * (r.unit === "year" ? 12 : 1), +ref.slice(8, 10));
+      } else if (r.unit === "day" || (r.unit === "week" && !r.days)) {
+        var p = e * (r.unit === "week" ? 7 : 1);
+        res = at + p * (Math.floor((lo - at) / p) + 1);
+      } else if (r.unit === "week") {
+        var w0 = at - (weekday(at) + 6) % 7, per = 7 * e, j = Math.floor((lo - w0) / per);
+        var offs = r.days.map(function (d) { return (d + 6) % 7; }).sort(function (x, y) { return x - y; });
+        for (var jj = j; jj <= j + 1 && res === null; jj++) {
+          for (var i = 0; i < offs.length; i++) { var c = w0 + per * jj + offs[i]; if (c > lo) { res = c; break; } }
+        }
+      } else {
+        var loS = numDay(lo), ya = +r.at.slice(0, 4), yl = +loS.slice(0, 4);
+        if (r.unit === "month") {
+          var ma = ya * 12 + (+r.at.slice(5, 7) - 1), ml = yl * 12 + (+loS.slice(5, 7) - 1);
+          k = Math.max(1, Math.ceil((ml - ma) / e));
+          res = monthDay(ma + e * k, r.dom);
+          if (res <= lo) res = monthDay(ma + e * (k + 1), r.dom);
+        } else {
+          k = Math.max(1, Math.ceil((yl - ya) / e));
+          res = monthDay((ya + e * k) * 12 + r.month - 1, r.dom);
+          if (res <= lo) res = monthDay((ya + e * (k + 1)) * 12 + r.month - 1, r.dom);
+        }
+      }
+      if (res === null || !isFinite(res)) return null;
+      var out = numDay(res);
+      if (!out || out > LAST_REAL || (r.until && out > r.until)) return null;
+      return out;
+    }
+    // The row for the occurrence after P on day D, generated at stamp g (spec 2.4): a pure function of its inputs.
+    // Inherited fields keep P's own field clocks (<= g) so a second device generating this occurrence at a later
+    // completion stamp never overwrites genuine user edits made to the successor on another device. When regenerating
+    // over a retracted (void) copy prev, fields or steps cleared on P get explicit defaults/tombstones past prev's
+    // clocks so merging with an older copy of prev cannot bring them back.
+    function inheritAt(P, k, g) {
+      var c = num(P[k + "At"]);
+      return c > 0 && c <= g ? c : Math.min(g, num(P.t) || 1);
+    }
+    function successor(P, D, g, prev) {
+      var row = { title: P.title, day: D, done: "", star: false, issue: "", t: g, genDayAt: g };
+      var tat = num(P.titleAt) > 0 ? Math.min(g, num(P.titleAt)) : 0;
+      if (prev) {
+        var ptat = num(prev.titleAt);
+        if (prev.title !== P.title) tat = Math.min(g, Math.max(tat, ptat + 1));
+        else if (ptat > tat) tat = Math.min(g, ptat);
+      }
+      if (tat > 0) row.titleAt = tat;
+      ["period", "time", "endTime", "tags", "note"].forEach(function (k) {
+        var v = P[k];
+        var empty = v === undefined || v === null || blank(k, v);
+        if (!empty) {
+          var val = k === "tags" ? v.slice() : v;
+          var at = inheritAt(P, k, g);
+          if (prev && has(prev, k)) {
+            var pat = num(prev[k + "At"]);
+            at = !same(prev[k], val) ? Math.min(g, Math.max(at, pat + 1)) : Math.min(g, Math.max(at, pat));
+          }
+          row[k] = val;
+          row[k + "At"] = at;
+        } else if (num(P[k + "At"]) > 0 || (prev && has(prev, k))) {
+          var cat = num(P[k + "At"]) > 0 ? Math.min(g, num(P[k + "At"])) : 1;
+          if (prev && has(prev, k)) {
+            var pcat = num(prev[k + "At"]);
+            cat = !same(prev[k], defaultOf(k)) ? Math.min(g, Math.max(cat, pcat + 1)) : Math.min(g, Math.max(cat, pcat));
+          }
+          row[k] = defaultOf(k);
+          row[k + "At"] = cat;
+        }
+      });
+      var sp = span(P);
+      var end = sp.last > P.day ? numDay(dayNum(D) + dayNum(sp.last) - dayNum(P.day)) : "";
+      if (end) {
+        var eat = inheritAt(P, "end", g);
+        if (prev && has(prev, "end")) {
+          var peat = num(prev.endAt);
+          eat = prev.end !== end ? Math.min(g, Math.max(eat, peat + 1)) : Math.min(g, Math.max(eat, peat));
+        }
+        row.end = end; row.endAt = eat;
+      } else if (num(P.endAt) > 0 || (prev && has(prev, "end"))) {
+        var ceat = num(P.endAt) > 0 ? Math.min(g, num(P.endAt)) : 1;
+        if (prev && has(prev, "end")) {
+          var pceat = num(prev.endAt);
+          ceat = prev.end !== "" ? Math.min(g, Math.max(ceat, pceat + 1)) : Math.min(g, Math.max(ceat, pceat));
+        }
+        row.end = ""; row.endAt = ceat;
+      }
+      var dl = (P.deadline && dateOK(P.deadline)) ? numDay(dayNum(D) + dayNum(P.deadline) - dayNum(P.rec.at)) : "";
+      if (dl === SOMEDAY) dl = "";
+      if (dl) {
+        var dat = inheritAt(P, "deadline", g);
+        if (prev && has(prev, "deadline")) {
+          var pdat = num(prev.deadlineAt);
+          dat = prev.deadline !== dl ? Math.min(g, Math.max(dat, pdat + 1)) : Math.min(g, Math.max(dat, pdat));
+        }
+        row.deadline = dl; row.deadlineAt = dat; row.dlAuto = dat;
+      } else if (num(P.deadlineAt) > 0 || (prev && has(prev, "deadline"))) {
+        var cdat = num(P.deadlineAt) > 0 ? Math.min(g, num(P.deadlineAt)) : 1;
+        if (prev && has(prev, "deadline")) {
+          var pcdat = num(prev.deadlineAt);
+          cdat = prev.deadline !== "" ? Math.min(g, Math.max(cdat, pcdat + 1)) : Math.min(g, Math.max(cdat, pcdat));
+        }
+        row.deadline = ""; row.deadlineAt = cdat; row.dlAuto = cdat;
+      }
+      var st = {};
+      if (isObj(P.steps)) {
+        Object.keys(P.steps).sort().forEach(function (sid) {
+          var x = P.steps[sid];
+          if (!isObj(x) || x.del) return;
+          var sat = Math.min(g, num(x.t) || 1);
+          if (prev && isObj(prev.steps) && isObj(prev.steps[sid])) {
+            var ps = prev.steps[sid];
+            sat = (ps.text !== x.text || ps.order !== x.order || !!ps.del)
+              ? Math.min(g, Math.max(sat, num(ps.t) + 1))
+              : Math.min(g, Math.max(sat, num(ps.t)));
+          }
+          st[sid] = { text: x.text, order: x.order, t: sat };
+        });
+      }
+      if (prev && isObj(prev.steps)) {
+        Object.keys(prev.steps).sort().forEach(function (sid) {
+          if (has(st, sid)) return;
+          var px = prev.steps[sid];
+          if (!isObj(px)) return;
+          var pt = isObj(P.steps) && isObj(P.steps[sid]) ? num(P.steps[sid].t) : 0;
+          var dt = px.del ? Math.min(g, Math.max(pt || 1, num(px.t))) : Math.min(g, Math.max(pt || 1, num(px.t) + 1));
+          st[sid] = { text: px.text, order: px.order, del: true, t: dt };
+        });
+      }
+      if (Object.keys(st).length) row.steps = st;
+      row.rec = recOK(Object.assign({}, P.rec, { n: P.rec.n + 1, at: D, g: g }));
+      row.recAt = g;
+      var gc = null;
+      GC_FIELDS.forEach(function (k) {
+        var at = Math.max(num(row[k + "At"]), prev && isObj(prev.gc) ? Math.min(g, num(prev.gc[k])) : 0);
+        if (at > 0) { if (!gc) gc = {}; gc[k] = at; }
+      });
+      if (gc) row.gc = gc;
+      return row;
+    }
+
+    // ---- the checklist (spec section 3): steps { <sid>: { text, order, t, del?, on?, onAt? } }. Two registers per
+    // step: the definition (text, order, del) from the copy with the larger t, the tick (on) from the copy with the
+    // larger onAt (missing counts as 0; equal stamps: ticked wins).
+    var STEPS_LIMIT = 40, STEPS_HARD = 80, STEP_TEXT_MAX = 140, stepRE = /^s[a-f0-9]{8}$/;
+    function stepText(v) {
+      if (typeof v !== "string") return "";
+      var s = v.trim();
+      return s && s.length <= STEP_TEXT_MAX && !ctrlRE.test(s) ? s : "";
+    }
+    function orderOK(v) { return typeof v === "number" && isFinite(v) && Math.abs(v) <= 1e9; }
+    function stampIn(v, max) { return Number.isSafeInteger(v) && v >= 1 && v <= max; }
+    function cleanStep(e, rowT) {
+      if (!isObj(e)) return null;
+      var text = stepText(e.text);
+      if (!text || !orderOK(e.order) || !stampIn(e.t, rowT)) return null;
+      var out = { text: text, order: e.order, t: e.t };
+      if (e.del === true) out.del = true;
+      if (e.on === true) out.on = true;
+      if (stampIn(e.onAt, rowT)) out.onAt = e.onAt;
+      return out;
+    }
+    // The hostile-data bound: the STEPS_HARD lowest ids, a choice that depends on the ids alone. null when empty.
+    function boundSteps(m) {
+      var ids = Object.keys(m).sort().slice(0, STEPS_HARD);
+      if (!ids.length) return null;
+      var out = {};
+      ids.forEach(function (sid) { out[sid] = m[sid]; });
+      return out;
+    }
+    function cleanSteps(raw, rowT) {
+      if (!isObj(raw)) return null;
+      var m = dict();
+      keysOf(raw).forEach(function (sid) {
+        if (!stepRE.test(sid)) return;
+        var s = cleanStep(raw[sid], rowT);
+        if (s) m[sid] = s;
+      });
+      return boundSteps(m);
+    }
+    function combineStep(x, y) {
+      var dx = { text: x.text, order: x.order, del: !!x.del }, dy = { text: y.text, order: y.order, del: !!y.del };
+      var def = x.t !== y.t ? (x.t > y.t ? x : y) : (newest(dx, dy, 0, 0) === dx ? x : y);
+      var ox = num(x.onAt), oy = num(y.onAt);
+      var tick = ox !== oy ? (ox > oy ? x : y) : (x.on ? x : y);
+      var out = { text: def.text, order: def.order, t: def.t };
+      if (def.del) out.del = true;
+      if (tick.on) out.on = true;
+      if (num(tick.onAt)) out.onAt = tick.onAt;
+      return out;
+    }
+    // Two cleaned step maps merged per step id. Commutative, associative and idempotent.
+    function mergeSteps(a, b) {
+      var m = dict();
+      [a, b].forEach(function (src) {
+        if (!isObj(src)) return;
+        Object.keys(src).forEach(function (sid) { m[sid] = has(m, sid) ? combineStep(m[sid], src[sid]) : src[sid]; });
+      });
+      return boundSteps(m);
+    }
+
+    var GC_FIELDS = ["title", "period", "kind", "time", "endTime", "tags", "end"];
+    function cleanGc(raw, rowT) {
+      if (!isObj(raw)) return null;
+      var out = null;
+      GC_FIELDS.forEach(function (k) {
+        var v = raw[k];
+        if (Number.isSafeInteger(v) && v > 0 && v <= rowT) {
+          if (!out) out = {};
+          out[k] = v;
+        }
+      });
+      return out;
+    }
+    function mergeGc(a, b) {
+      if (!isObj(a) && !isObj(b)) return null;
+      var out = null;
+      GC_FIELDS.forEach(function (k) {
+        var v = Math.max(isObj(a) ? num(a[k]) : 0, isObj(b) ? num(b[k]) : 0);
+        if (v > 0) { if (!out) out = {}; out[k] = v; }
+      });
+      return out;
+    }
+    function setGc(row, k, at) {
+      if (GC_FIELDS.indexOf(k) === -1 || !(at > 0)) return;
+      if (!isObj(row.gc)) row.gc = {};
+      if (at > num(row.gc[k])) row.gc[k] = at;
+    }
+    function hasGcEdit(r) {
+      if (!isObj(r) || !r.rec || !num(r.rec.g)) return false;
+      var gc = isObj(r.gc) ? r.gc : null;
+      for (var i = 0; i < GC_FIELDS.length; i++) {
+        var k = GC_FIELDS[i], at = num(r[k + "At"]);
+        if (at > 0 && at > (gc ? num(gc[k]) : 0)) return true;
+      }
+      return false;
+    }
+    function isRetracted(r) {
+      return isObj(r) && !r.removed && !r.det && num(r.retract) > 0 && !num(r.editAt) && !num(r.doneAt) && !num(r.starAt) && !num(r.dayAt) &&
+        !hasGcEdit(r) && num(r.retract) >= num(r.rev) && r.t <= Math.max(num(r.rec && r.rec.g), num(r.retract));
+    }
     function valid(v) {
       if (!isObj(v) || !Number.isSafeInteger(v.t) || v.t < 1 || v.t > upper) return null;
-      if (v.removed === true) return { removed: true, t: v.t };
-      if (!dateOK(v.day) || typeof v.title !== "string" || !v.title.trim() || v.title.length > 180) return null;
-      var row = { title: v.title.trim(), day: v.day, done: dateOK(v.done) ? v.done : "",
+      if (v.removed === true) {
+        return v.end === true ? { removed: true, t: v.t, end: true } : { removed: true, t: v.t };
+      }
+      var effDay = dateOK(v.day) ? v.day : (Number.isSafeInteger(v.retract) && v.retract > 0 && dateOK(v.rday) ? v.rday : "");
+      if (!effDay || typeof v.title !== "string" || !v.title.trim() || v.title.length > 180) return null;
+      var row = { title: v.title.trim(), day: effDay, done: dateOK(v.done) ? v.done : "",
         star: v.star === true, issue: dateOK(v.issue) ? v.issue : "", t: v.t };
       // Omit zero clocks. This also accepts a row from before per-field clocks.
-      ["titleAt", "dayAt", "starAt", "doneAt", "restoredAt"].forEach(function (k) {
+      ["titleAt", "dayAt", "genDayAt", "starAt", "doneAt", "restoredAt", "rev", "retract", "editAt", "detachAt"].forEach(function (k) {
         if (Number.isSafeInteger(v[k]) && v[k] > 0 && v[k] <= v.t) row[k] = v[k];
       });
+      if (row.dayAt) delete row.genDayAt;
+      if (v.det === true) row.det = true;
       if (row.done && !row.doneAt) row.doneAt = v.t;
       if (row.star && !row.starAt) row.starAt = v.t;
+      if (row.star && dateOK(v.starDay)) row.starDay = v.starDay;
       if (periods.indexOf(v.period) !== -1) {
         var at = Number.isSafeInteger(v.periodAt) && v.periodAt > 0 && v.periodAt <= v.t ? v.periodAt : 0;
         if (v.period || at) {
@@ -1386,32 +1746,142 @@
         }
       }
       // A malformed planner field is dropped with its clock; the rest of the row stays.
-      ["kind", "time", "endTime", "end", "tags"].forEach(function (key) {
-        var val = key === "tags" && Array.isArray(v.tags) ? v.tags.slice() : v[key];
+      PLANNER.forEach(function (key) {
+        var val = v[key];
+        if (key === "tags" && Array.isArray(val)) val = val.slice();
+        if (key === "rec" && isObj(val)) { val = recOK(val); if (!val) return; }
         if (!fieldOK(key, val)) return;
         var k = key + "At", c = Number.isSafeInteger(v[k]) && v[k] > 0 && v[k] <= v.t ? v[k] : 0;
         if (blank(key, val) && !c) return;
         row[key] = val;
         row[k] = c || v.t;
       });
+      if (row.rec === null && Number.isSafeInteger(v.recAuto) && v.recAuto > 0 && v.recAuto === row.recAt) row.recAuto = row.recAt;
+      if (row.rec === null && typeof v.stopId === "string" && idRE.test(v.stopId)) row.stopId = v.stopId;
+      if (has(row, "deadline") && Number.isSafeInteger(v.dlAuto) && v.dlAuto > 0 && v.dlAuto === row.deadlineAt) row.dlAuto = row.deadlineAt;
+      if (row.star && row.starDay) {
+        var slv = span(row).last;
+        if (row.starDay === slv) delete row.starDay;
+      }
+      var steps = cleanSteps(v.steps, v.t);
+      if (steps) row.steps = steps;
+      var gc = cleanGc(v.gc, v.t);
+      if (gc) row.gc = gc;
+      // Retracted occurrences store their date under rday and omit day so older releases drop them cleanly
+      // (zero phantom tasks and never converted into explicit deletes) while remaining full join-semilattice rows.
+      if (isRetracted(row)) { row.rday = row.day; delete row.day; }
       return row;
     }
     function combine(a,b) {
       if (!a) return b;
-      // Deletion ends this copy's lifetime, even if a stale offline tab edits
-      // it later. Only an explicit restore after seeing the deletion starts a
-      // new lifetime. The deletion record contains neither a title nor a date.
+      // Exact acc9f52 explicit-lifetime rule: explicit deletion ({ removed: true, t }) ends its lifetime, while
+      // every non-removed row in the same explicit lifetime (restoredAt) merges field-by-field and step-by-step
+      // so old-release edits/completions, offline user edits, and automatic retractions compose as a true CRDT.
       var ax = a.removed ? a.t : num(a.restoredAt), bx = b.removed ? b.t : num(b.restoredAt);
       if (ax !== bx) return ax > bx ? a : b;
+      if (a.removed && b.removed) return (a.end ? 1 : 0) >= (b.end ? 1 : 0) ? a : b;
       if (a.removed || b.removed) return a.removed ? a : b;
       var row = { t: Math.max(a.t,b.t), issue: a.issue > b.issue ? a.issue : b.issue };
       if (ax) row.restoredAt = ax;
+      var rv = Math.max(num(a.rev), num(b.rev));
+      if (rv) row.rev = rv;
+      var rt = Math.max(num(a.retract), num(b.retract));
+      if (rt) row.retract = rt;
+      var ea = Math.max(num(a.editAt), num(b.editAt));
+      if (ea) row.editAt = ea;
+      var deta = Math.max(num(a.detachAt), num(b.detachAt));
+      if (deta) row.detachAt = deta;
+      if (a.det || b.det) row.det = true;
+      var aDay = a.day || a.rday, bDay = b.day || b.rday;
       fields.forEach(function (key) {
         var k = key + "At", at = num(a[k]), bt = num(b[k]);
         if (OPTIONAL[key] && !at && !bt) return;
+        if (key === "day") {
+          // Any explicit user day move (on a current client or an older release) carries dayAt > 0 (rank 1) and
+          // outranks an auto-generated occurrence day (dayAt omitted, rank 0, ordered by genDayAt). Because old
+          // releases keep dayAt absent on unmoved generated rows and stamp dayAt > 0 when they reschedule, both
+          // current and old-release reschedules share rank 1 with strict total order (rank, clock, day).
+          var da = at > 0 ? 1 : 0, db = bt > 0 ? 1 : 0;
+          if (da !== db) {
+            row.day = da > db ? aDay : bDay;
+            row.dayAt = da > db ? at : bt;
+            return;
+          }
+          if (da === 1) {
+            row.day = newest(aDay, bDay, at, bt);
+            row.dayAt = Math.max(at, bt);
+            return;
+          }
+          var ga = num(a.genDayAt), gb = num(b.genDayAt);
+          row.day = newest(aDay, bDay, ga, gb);
+          if (ga || gb) row.genDayAt = Math.max(ga, gb);
+          return;
+        }
+        if (key === "rec") {
+          // A user-edited rule (or explicit user stop) outranks an untouched auto-generated copy (rec.g === recAt)
+          // and an auto-cleared inherited stop (rec === null && recAuto === recAt). Total order (rank, clock, content)
+          // stays commutative, associative, idempotent.
+          var ra0 = at && ((a.rec && num(a.rec.g) === at) || (a.rec === null && num(a.recAuto) === at)) ? 0 : 1;
+          var rb0 = bt && ((b.rec && num(b.rec.g) === bt) || (b.rec === null && num(b.recAuto) === bt)) ? 0 : 1;
+          if (at && bt && ra0 !== rb0) {
+            var winR = ra0 > rb0 ? a : b;
+            row.rec = winR.rec;
+            row.recAt = ra0 > rb0 ? at : bt;
+            if (row.rec === null && winR.stopId) row.stopId = winR.stopId;
+            return;
+          }
+          row.rec = newest(a.rec, b.rec, at, bt);
+          if (at || bt) row.recAt = Math.max(at, bt);
+          if (row.rec === null) {
+            if ((at && bt && ra0 === 0 && rb0 === 0) || (at && !bt && ra0 === 0) || (!at && bt && rb0 === 0)) {
+              row.recAuto = row.recAt;
+            }
+            var sid = at > bt ? a.stopId : bt > at ? b.stopId : ((a.stopId || "") >= (b.stopId || "") ? a.stopId : b.stopId);
+            if (sid) row.stopId = sid;
+          }
+          return;
+        }
+        if (key === "deadline") {
+          // An explicit user deadline edit (no dlAuto, rank 1) outranks an auto-generated or heal-shifted
+          // deadline (dlAuto === deadlineAt, rank 0) so healing before syncing never overwrites another device's
+          // explicit deadline. Older releases drop deadline entirely, so dlAuto cannot be stripped by acc9f52.
+          var da0 = at && num(a.dlAuto) === at ? 0 : 1;
+          var db0 = bt && num(b.dlAuto) === bt ? 0 : 1;
+          if (at && bt && da0 !== db0) {
+            row.deadline = da0 > db0 ? a.deadline : b.deadline;
+            row.deadlineAt = da0 > db0 ? at : bt;
+            return;
+          }
+          row.deadline = newest(a.deadline, b.deadline, at, bt);
+          if (at || bt) row.deadlineAt = Math.max(at, bt);
+          if ((at && bt && da0 === 0 && db0 === 0) || (at && !bt && da0 === 0) || (!at && bt && db0 === 0)) {
+            row.dlAuto = row.deadlineAt;
+          }
+          return;
+        }
+        if (key === "star") {
+          row.star = newest(a.star, b.star, at, bt);
+          if (at || bt) row.starAt = Math.max(at, bt);
+          if (row.star) {
+            var sda = a.star ? (a.starDay || span(a).last) : "";
+            var sdb = b.star ? (b.starDay || span(b).last) : "";
+            var sd = at > bt ? sda : bt > at ? sdb : (sda && sdb ? (sda < sdb ? sda : sdb) : (sda || sdb));
+            if (sd) row.starDay = sd;
+          }
+          return;
+        }
         row[key] = newest(a[key], b[key], at, bt);
         if (at || bt) row[k] = Math.max(at,bt);
       });
+      if (row.star && row.starDay) {
+        var slm = span(row).last;
+        if (row.starDay === slm) delete row.starDay;
+      }
+      var steps = mergeSteps(a.steps, b.steps);
+      if (steps) row.steps = steps;
+      var gc = mergeGc(a.gc, b.gc);
+      if (gc) row.gc = gc;
+      if (isRetracted(row)) { row.rday = row.day; delete row.day; }
       return row;
     }
     function merge(a, b) {
@@ -1425,55 +1895,213 @@
       });
       return out;
     }
+    // A step patch { <sid>: { text?, order?, del?, on? } } checked and cleaned (text trimmed), or null for an
+    // unknown key, a bad id or a bad value. Never throws.
+    function stepPatch(p) {
+      try {
+        if (!isObj(p)) return null;
+        var out = dict(), ok = true;
+        Object.keys(p).forEach(function (sid) {
+          var e = p[sid];
+          if (!ok || !stepRE.test(sid) || !isObj(e)) { ok = false; return; }
+          var c = {};
+          Object.keys(e).forEach(function (k) {
+            var v = e[k];
+            if (k === "text") { v = stepText(v); if (!v) ok = false; }
+            else if (k === "order") { if (!orderOK(v)) ok = false; }
+            else if (k === "del" || k === "on") { if (v !== true && v !== false) ok = false; }
+            else ok = false;
+            c[k] = v;
+          });
+          out[sid] = c;
+        });
+        return ok ? out : null;
+      } catch (e) { return null; }
+    }
+    // cur (a row's steps) with patch p applied at stamp: { changed, map } or null if refused (a new step without
+    // text, deleted at birth, or past limit). Normal edits cap at STEPS_LIMIT (40); restore allows STEPS_HARD (80)
+    // so Undo of Remove can restore a valid merged checklist with >40 steps.
+    function applySteps(cur, p, stamp, limit) {
+      var cap = limit || STEPS_LIMIT;
+      var m = {}, changed = false;
+      if (isObj(cur)) Object.keys(cur).forEach(function (sid) { m[sid] = Object.assign({}, cur[sid]); });
+      var count = Object.keys(m).length;
+      function nextOrder() {
+        var hi = -Infinity;
+        Object.keys(m).forEach(function (sid) { if (!m[sid].del && m[sid].order > hi) hi = m[sid].order; });
+        return hi === -Infinity ? 0 : Math.min(hi + 1, 1e9);
+      }
+      var sids = Object.keys(p);
+      for (var i = 0; i < sids.length; i++) {
+        var sid = sids[i], e = p[sid], s = has(m, sid) ? m[sid] : null;
+        if (!s) {
+          if (!has(e, "text") || e.del === true || count >= cap) return null;
+          count++;
+          s = { text: e.text, order: has(e, "order") ? e.order : nextOrder(), t: stamp };
+          if (e.on === true) { s.on = true; s.onAt = stamp; }
+          m[sid] = s; changed = true;
+          continue;
+        }
+        var def = false;
+        if (has(e, "text") && e.text !== s.text) { s.text = e.text; def = true; }
+        if (has(e, "order") && e.order !== s.order) { s.order = e.order; def = true; }
+        if (has(e, "del") && e.del !== !!s.del) { if (e.del) s.del = true; else delete s.del; def = true; }
+        if (def) { s.t = stamp; changed = true; }
+        if (has(e, "on") && e.on !== !!s.on) { if (e.on) s.on = true; else delete s.on; s.onAt = stamp; changed = true; }
+      }
+      return { changed: changed, map: Object.keys(m).length ? m : null };
+    }
     // Simple actions can supply an expected timestamp. A rendered task can
     // also supply the row, catching a stale edit even if a merge left t equal.
+    //   patch.only === true on an open occurrence of a series: "this one only" (detach, spec 2.7).
+    // Recurrence hooks run after the row validates: completing or skipping an occurrence creates the next one
+    // (advance), reopening it removes that one while it is pristine (retract).
     function edit(src, id, patch, expected, now) {
       if (typeof id !== "string" || !idRE.test(id) || !isObj(patch)) return null;
+      // A new key given as undefined is left out (quick add passes rec: undefined when there is no repeat).
+      var drop = ["note", "deadline", "skip", "rec", "steps", "only"].filter(function (k) { return has(patch, k) && patch[k] === undefined; });
+      if (drop.length) { patch = Object.assign({}, patch); drop.forEach(function (k) { delete patch[k]; }); }
       if (has(patch,"period") && periods.indexOf(patch.period) === -1) return null;
       if (has(patch,"tags")) {
         var tags = cleanTags(patch.tags);
         if (!tags) return null;
         patch = Object.assign({}, patch, { tags: tags });
       }
-      for (var f = 0; f < 4; f++) {
-        var pk = ["kind", "time", "endTime", "end"][f];
-        if (has(patch, pk) && !fieldOK(pk, patch[pk])) return null;
+      var checked = ["kind", "time", "endTime", "end", "note", "deadline", "skip"];
+      for (var f = 0; f < checked.length; f++) {
+        if (has(patch, checked[f]) && !fieldOK(checked[f], patch[checked[f]])) return null;
       }
+      if (has(patch, "rec") && patch.rec !== null) {
+        var rc = recOK(patch.rec);
+        if (!rc) return null;
+        patch = Object.assign({}, patch, { rec: rc });
+      }
+      var sp = null;
+      if (has(patch, "steps")) { sp = stepPatch(patch.steps); if (!sp) return null; }
       var out = merge(src), old = out[id];
       if (isObj(expected)) {
         if (expected.focusOverflow) expected = Object.assign({}, expected, {star: true});
         if (!old || expected.id !== id || !same(valid(expected),old)) return null;
         expected = expected.t;
       }
-      if ((old ? old.t : 0) !== expected || (old && old.removed && !patch.restore)) return null;
+      if ((old ? old.t : 0) !== expected || (old && isGone(old) && !patch.restore)) return null;
+      var restoring = old && isGone(old);
+      var fresh = !old || restoring;
       var stamp = Math.max(now, expected + 1);
       if (!Number.isSafeInteger(stamp) || stamp < 1 || stamp > upper) return null;
-      var restoring = old && old.removed;
-      var row = !old || restoring ? { issue: patch.issue } : Object.assign({},old);
+      // "This one only": the series carries on from the unedited row and this row becomes an ordinary task.
+      var detach = patch.only === true && !fresh && !old.done && !isEvent(old) && !isSomeday(old) && !!old.rec;
+      if (detach) patch = Object.assign({}, patch, { rec: null });
+      // Starting a new series (n === 0) on a row whose default seriesOf(id) already has a successor (e.g. after
+      // "This one only") picks the first free deterministic series id so the new repeat never collides with the old.
+      // Never reassign when restoring a removed occurrence (its existing successor belongs to the restored row).
+      var firstOcc = !restoring && !detach && has(patch, "rec") && patch.rec && patch.rec.n === 0 && (fresh || !old.rec) ? occId(patch.rec.s, 1) : "";
+      if (firstOcc && has(out, firstOcc)) {
+        var sk = 1, altS = seriesOf(id + "#" + sk);
+        while (has(out, occId(altS, 1)) && sk < 1000) altS = seriesOf(id + "#" + (++sk));
+        if (has(out, occId(altS, 1))) return null;
+        patch = Object.assign({}, patch, { rec: Object.assign({}, patch.rec, { s: altS }) });
+      }
+      var row = fresh ? { issue: patch.issue } : Object.assign({},old);
       row.t = stamp;
       if (patch.removed === true) row.removed = true;
-      if (restoring) row.restoredAt = stamp;
+      if (restoring) {
+        row.restoredAt = stamp;
+      }
+      if (detach) row.detachAt = stamp;
+      // Any user edit on a generated occurrence stamps editAt so it outranks automatic retractions in the same
+      // explicit lifetime without altering restoredAt (which stays strictly equal to explicitLife for old clients).
+      if (!fresh && !patch.removed && old.rec && num(old.rec.g) > 0) row.editAt = stamp;
       // Undo supplies the previous completion. Choosing "Add to today" on a
       // removed story supplies only title/day/issue, intentionally reopening it.
       var gaveEnd = has(patch, "end");
       // Moving a multi-day item keeps its length unless the patch sets end itself. An end before the day (a
-      // merge can leave one) already reads as a one-day span, so a move clears it.
-      if (has(patch,"day") && !has(patch,"end") && row.end && dateOK(patch.day) && dateOK(row.day) && patch.day !== row.day) {
-        patch = Object.assign({}, patch, { end: row.end < row.day ? "" :
+      // merge can leave one) already reads as a one-day span, so a move clears it. Not to or from Someday: a move
+      // to Someday clears end below, and an end a merge left on a Someday row is ignored there, so it is cleared.
+      if (has(patch,"day") && !has(patch,"end") && row.end && dateOK(patch.day) && dateOK(row.day) && patch.day !== row.day && patch.day !== SOMEDAY) {
+        patch = Object.assign({}, patch, { end: row.day === SOMEDAY || row.end < row.day ? "" :
           shift(row.end, Math.round((Date.parse(patch.day) - Date.parse(row.day)) / 86400000)) });
       }
       // changed: the fields this patch really changes. Editors submit whole forms, so a field merely present
       // with its current value is not a change. On a new or restored row every field given counts.
-      var fresh = !old || restoring, changed = {};
+      var changed = {};
       fields.forEach(function (key) {
         if (!has(patch,key)) return;
-        var was = OPTIONAL[key] && !has(row, key) ? (key === "tags" ? [] : "") : row[key];
+        var was = OPTIONAL[key] && !has(row, key) ? defaultOf(key) : row[key];
         if (fresh || !same(patch[key], was)) {
           changed[key] = true;
           if (!fresh) row[key + "At"] = stamp;
+          if (key === "rec") { delete row.recAuto; delete row.stopId; }
+          if (key === "deadline") delete row.dlAuto;
+        } else if (!fresh && key === "star") {
+          // Callers that explicitly pass star: false (rollover, tomorrow/next week/Someday moves, complete/skip)
+          // assert the task must stay unstarred even if another offline device starred it earlier; passing star: true
+          // re-anchors the star to the row's current day even if a stale star from an earlier day was stored.
+          row.starAt = stamp;
         }
         row[key] = key === "tags" ? patch[key].slice() : patch[key];
       });
+      // Changing or stopping repetition (including "This one only") on a generated occurrence anchors its
+      // planned day, auto-shifted deadline, and auto-generated span to this occurrence so an earlier heal on
+      // another device from a concurrent parent rule edit cannot shift it onto the old rule's schedule.
+      if (!fresh && !patch.removed && changed.rec && !isEvent(row) && (num(old.genDayAt) > 0 || (old.rec && num(old.rec.g) > 0))) {
+        if (!num(row.dayAt)) {
+          row.dayAt = stamp;
+          delete row.genDayAt;
+        }
+        if (num(row.deadlineAt) > 0 && num(row.dlAuto) === num(row.deadlineAt)) {
+          row.deadlineAt = stamp;
+          delete row.dlAuto;
+        }
+        var ogc = isObj(old.gc) ? old.gc : null;
+        if (!changed.end && num(old.endAt) <= num(ogc && ogc.end)) {
+          row.end = row.end || "";
+          row.endAt = stamp;
+        }
+      }
+      // Moving a Someday row to a real day drops any star, span or times an offline merge left on it
+      // (unless the patch explicitly sets them).
+      if (!fresh && changed.day && old.day === SOMEDAY && old.kind !== "event" && row.day !== SOMEDAY) {
+        if (!has(patch, "star") && row.star) {
+          row.star = false;
+          row.starAt = stamp;
+          changed.star = true;
+        }
+        ["end", "time", "endTime"].forEach(function (key) {
+          if (!has(patch, key) && row[key]) {
+            row[key] = "";
+            row[key + "At"] = stamp;
+            changed[key] = true;
+          }
+        });
+      }
+      // Bind a star to the day it was starred for so an offline star on today never carries onto tomorrow after a
+      // rollover on another device. Moving an already-starred task forward without clearing its star updates starDay
+      // and advances starAt together so merges remain strictly monotonic.
+      if (row.star) {
+        var sl = span(row).last;
+        if (dateOK(sl) && sl !== SOMEDAY) {
+          if (changed.star || (has(patch, "star") && patch.star === true)) {
+            row.starDay = sl;
+          } else if ((changed.day || changed.end) && !has(patch, "star") && row.starDay !== sl) {
+            row.starDay = sl;
+            if (!fresh) row.starAt = stamp;
+          }
+        }
+      } else delete row.starDay;
+      // Same stamp as the edit: set one of these on the row, as a change.
+      function adjust(key, value) {
+        row[key] = value;
+        if (!fresh) row[key + "At"] = stamp;
+        changed[key] = true;
+      }
+      // Filing a task under Someday clears its span, times and star (Someday rows hold none of them).
+      if (changed.day && row.day === SOMEDAY) {
+        ["end", "time", "endTime"].forEach(function (key) { if (row[key]) adjust(key, ""); });
+        if (row.star) adjust("star", false);
+      }
+      // Reopening or re-closing a skipped occurrence without saying otherwise makes it an ordinary one again.
+      if (changed.done && !has(patch, "skip") && row.skip === true) adjust("skip", false);
       // Saving an event (a patch that gives kind) clears a star it carries, and, when it already was an event,
       // a completion a merge or an old client left on it. Turning a completed task into an event is refused below.
       if (row.kind === "event" && has(patch, "kind")) {
@@ -1484,26 +2112,511 @@
           if (!fresh) row[key + "At"] = stamp;
         });
       }
+      if (sp) {
+        var res = applySteps(fresh ? null : row.steps, sp, stamp, restoring ? STEPS_HARD : STEPS_LIMIT);
+        if (!res) return null;
+        if (res.changed) {
+          changed.steps = true;
+          if (res.map) row.steps = res.map; else delete row.steps;
+        }
+      }
+      if (!fresh && !detach && !patch.removed && old.rec && !row.rec && !isEvent(row) && old.rec.n + 1 <= REC_N_MAX) {
+        row.stopId = occId(old.rec.s, old.rec.n + 1);
+      }
       if (gaveEnd && changed.end) changed.span = true;   // end set by the patch, not just carried along by a move
-      if (!rulesOK(row, changed, fresh)) return null;
+      if (!rulesOK(row, changed, fresh, restoring)) return null;
       var v = valid(row);
       if (!v) return null;
       out[id] = v;
+      if (v.removed) {
+        // Removing an open repeating occurrence (or one whose repeat was just stopped / moved to Someday) ends
+        // the series: tombstone an absent/retracted/pristine successor so an offline completion racing this
+        // deletion cannot leave a live successor behind.
+        var delS = "", delSeries = "";
+        if (!fresh && !old.done && !isEvent(old)) {
+          if (!isSomeday(old) && old.rec && old.rec.n + 1 <= REC_N_MAX) {
+            delS = occId(old.rec.s, old.rec.n + 1);
+            delSeries = old.rec.s;
+          } else if (!old.rec && num(old.recAt) > 0 && num(old.detachAt) !== num(old.recAt)) {
+            var po = parseOcc(id);
+            delS = old.stopId || (po ? (po.n + 1 <= REC_N_MAX ? occId(po.s, po.n + 1) : "") : occId(seriesOf(id), 1));
+          }
+        }
+        if (delS) {
+          var curS = out[delS];
+          if (!curS || isRetracted(curS) || (isPristine(curS, delSeries) && !hasExternalEdit(curS, old, curS.day))) {
+            var delT = curS ? Math.max(stamp, num(curS.restoredAt) + 1) : stamp;
+            if (delT > upper) return null;
+            out[delS] = { removed: true, t: delT, end: true };
+          } else if (curS && isLive(curS) && !curS.det && curS.rec && (!delSeries || curS.rec.s === delSeries) && curS.rec.g === num(curS.recAt)) {
+            // Preserve an already-edited next occurrence (e.g. its note) while ending its inherited repeat.
+            var stopT = Math.max(stamp, curS.t + 1);
+            if (stopT > upper) return null;
+            var snDel = valid(Object.assign({}, curS, { rec: null, recAt: stopT, recAuto: stopT, t: stopT }));
+            if (snDel) out[delS] = snDel;
+          }
+        }
+        return out;
+      }
+      if (detach) {
+        if (!addNext(out, old, nextDay(old.rec, old.day), stamp, true)) return null;
+      } else if (!fresh && !old.done && v.done && !isEvent(v) && !isSomeday(v) && v.rec) {
+        if (!addNext(out, v, nextDay(v.rec, v.done), v.doneAt, false)) return null;
+      } else if (!fresh && old.done && !v.done && old.rec && !isEvent(old) && !isSomeday(old)) {
+        var S = old.rec.n + 1 <= REC_N_MAX ? occId(old.rec.s, old.rec.n + 1) : "", cur = S && out[S];
+        if (cur && isPristine(cur, old.rec.s) && !hasExternalEdit(cur, old, cur.day)) {
+          var gone = retractRow(cur);
+          if (!gone) return null;
+          out[S] = gone;
+        }
+      } else if (!fresh && !detach && old.rec && !v.rec && !isEvent(v) && old.rec.n + 1 <= REC_N_MAX) {
+        // Stopping repetition ("All upcoming"): preserve an already-edited next occurrence (e.g. a note added
+        // before an Undo) while clearing its repeat rule; retract an untouched pristine successor.
+        var NS = occId(old.rec.s, old.rec.n + 1), nc = out[NS];
+        if (nc && isLive(nc) && !nc.det && nc.rec && nc.rec.s === old.rec.s) {
+          if (isPristine(nc, old.rec.s) && !hasExternalEdit(nc, old, nc.day)) {
+            var rnc = retractRow(nc);
+            if (!rnc) return null;
+            out[NS] = rnc;
+          } else if (nc.rec.g === num(nc.recAt)) {
+            var nt = Math.max(stamp, nc.t + 1);
+            if (nt > upper) return null;
+            var snv = valid(Object.assign({}, nc, { rec: null, recAt: nt, recAuto: nt, t: nt }));
+            if (snv) out[NS] = snv;
+          }
+        }
+      }
       return out;
+    }
+    // Automatic retraction advances the row's retract counter past rev and moves day -> rday (omitting day) so older
+    // releases drop it (zero phantom tasks and never converted into an explicit delete), while keeping all fields
+    // mergeable so offline user edits and old-release completions survive any number of Undos.
+    function retractRow(cur) {
+      if (!isLive(cur)) return null;
+      var rt = Math.max(num(cur.retract), num(cur.rev)) + 1;
+      var nt = Math.max(cur.t, rt);
+      if (nt > upper) return null;
+      return valid(Object.assign({}, cur, { retract: rt, rday: cur.day, day: undefined, t: nt }));
+    }
+    function isGone(r) { return !r || r.removed || isRetracted(r); }
+    function isLive(r) { return isObj(r) && !r.removed && !isRetracted(r); }
+    // The occurrence after P on day D (spec 2.4), into out. Absent: generated at g. A retracted row: revived at
+    // rev = cur.retract + 1 (keeping the same explicit life in restoredAt, 0 when never explicitly restored). An
+    // explicit delete tombstone: revived at restoredAt = max(g, cur.t + 1) starting a new explicit life. Live: kept.
+    function addNext(out, P, D, g, det) {
+      if (!D || !P.rec || P.rec.n + 1 > REC_N_MAX) return true;
+      var S = occId(P.rec.s, P.rec.n + 1), cur = out[S];
+      if (cur && isLive(cur)) {
+        if (det && !cur.det) {
+          var dt = Math.max(g, cur.t + 1);
+          if (dt > upper) return false;
+          var dv = valid(Object.assign({}, cur, { det: true, t: dt }));
+          if (dv) out[S] = dv;
+        }
+        return true;
+      }
+      var at = g, rev = 0, retract = 0, explicitLife = 0, prev = null;
+      if (cur && isRetracted(cur)) {
+        retract = num(cur.retract);
+        rev = retract + 1;
+        explicitLife = num(cur.restoredAt);
+        at = Math.max(g, cur.t + 1, rev);
+        prev = cur;
+      } else if (cur && cur.removed) {
+        explicitLife = Math.max(g, cur.t + 1);
+        at = explicitLife;
+      }
+      if (!Number.isSafeInteger(at) || at < 1 || at > upper) return false;
+      var row = successor(P, D, at, prev);
+      if (det || (cur && cur.det)) row.det = true;
+      if (retract) row.retract = retract;
+      if (rev) row.rev = rev;
+      if (explicitLife) row.restoredAt = explicitLife;
+      var sv = valid(row);
+      if (sv) out[S] = sv;
+      return true;
+    }
+    // heal(src): for every live, closed, non-event, non-Someday occurrence with a rule, in id order, the next
+    // occurrence where it is missing or retracted (spec 2.5). Reads no clock, so devices write identical rows.
+    // An explicit user deletion tombstone ({ removed: true }) is NEVER resurrected by heal().
+    function isPristine(cur, s) {
+      return isLive(cur) && !cur.det && !cur.done && !num(cur.doneAt) && !num(cur.starAt) && !num(cur.dayAt) &&
+        cur.rec && (!s || cur.rec.s === s) && cur.rec.g === cur.t && !num(cur.editAt) && !hasGcEdit(cur);
+    }
+    // Detects field edits made by an older release (which lacks editAt) so a later regeneration never treats an
+    // old-client-edited occurrence as pristine and overwrites its title, time, tags, period, end, or deadline.
+    function hasExternalEdit(cur, P, D) {
+      if (!cur || !P) return false;
+      var gc = isObj(cur.gc) ? cur.gc : null;
+      var plain = ["title", "period", "time", "endTime", "tags", "note"];
+      for (var i = 0; i < plain.length; i++) {
+        var k = plain[i];
+        var cat = num(cur[k + "At"]);
+        if (cat > num(P[k + "At"]) && !(gc && cat <= num(gc[k]))) {
+          var cv = has(cur, k) ? cur[k] : defaultOf(k);
+          var pv = has(P, k) ? P[k] : defaultOf(k);
+          if (!same(cv, pv)) return true;
+        }
+      }
+      var cg = cur.rec ? num(cur.rec.g) : 0;
+      if (D && num(cur.endAt) > num(P.endAt) && num(cur.endAt) !== cg && !(gc && num(cur.endAt) <= num(gc.end))) {
+        var spP = span(P);
+        var nend = spP.last > P.day ? numDay(dayNum(D) + dayNum(spP.last) - dayNum(P.day)) : "";
+        if ((cur.end || "") !== nend) return true;
+      }
+      if (D && P.rec && num(cur.deadlineAt) > num(P.deadlineAt) && num(cur.deadlineAt) !== cg && num(cur.dlAuto) !== num(cur.deadlineAt)) {
+        var ndl = (P.deadline && dateOK(P.deadline)) ? numDay(dayNum(D) + dayNum(P.deadline) - dayNum(P.rec.at)) : "";
+        if (ndl === SOMEDAY) ndl = "";
+        if ((cur.deadline || "") !== ndl) return true;
+      }
+      return false;
+    }
+    function sameRule(a, b) {
+      return !!a && !!b && same(repeatSpec(a), repeatSpec(b)) &&
+        (a.dom || 0) === (b.dom || 0) && (a.month || 0) === (b.month || 0);
+    }
+    function parseOcc(id) {
+      var m = /^p-([a-f0-9]{16})([a-f0-9]{8})$/.exec(id);
+      if (!m) return null;
+      var n = parseInt(m[2], 16);
+      return n >= 1 && n <= REC_N_MAX + 1 ? { s: m[1], n: n } : null;
+    }
+    function heal(src) {
+      try {
+        var out = merge(src), changed = false;
+        for (var pass = 0; pass < 8; pass++) {
+          var step = false;
+          var ids = Object.keys(out).sort();
+          // Pass 0: an open-series removal writes { removed: true, end: true } on the next occurrence. Propagate
+          // that series-end tombstone in ascending occurrence order per series so chains settle in a single pass,
+          // never touching a series explicitly restored afterwards.
+          var occBySeries = dict();
+          ids.forEach(function (id) {
+            var o = parseOcc(id);
+            if (!o) return;
+            if (!occBySeries[o.s]) occBySeries[o.s] = [];
+            occBySeries[o.s].push({ id: id, n: o.n });
+          });
+          Object.keys(occBySeries).sort().forEach(function (s) {
+            var list = occBySeries[s].sort(function (a, b) { return a.n - b.n; });
+            var endT = 0;
+            for (var i = 0; i < list.length; i++) {
+              var oid = list[i].id, cur = out[oid];
+              if (endT) {
+                if (cur.removed) {
+                  var nt = Math.max(cur.t, endT);
+                  if (!cur.end || cur.t < nt) {
+                    out[oid] = cur = { removed: true, t: nt, end: true };
+                    step = true;
+                  }
+                } else if (num(cur.restoredAt) < endT) {
+                  out[oid] = cur = { removed: true, t: endT, end: true };
+                  step = true;
+                }
+              }
+              if (cur.removed && cur.end === true && cur.t > endT) endT = cur.t;
+            }
+          });
+          // Pass 1: for every live, non-event, non-Someday repeating occurrence, reconcile its next occurrence.
+          // Skip any corrupt duplicate (series, n) claimant so hostile data can never cause a heal loop.
+          var claims = dict(), activeNext = dict();
+          ids.forEach(function (id) {
+            var P = out[id];
+            if (isGone(P) || isEvent(P) || isSomeday(P) || !P.rec) return;
+            if (P.rec.n >= 1 && id !== occId(P.rec.s, P.rec.n)) return;
+            var ck = P.rec.s + ":" + P.rec.n;
+            claims[ck] = (claims[ck] || 0) + 1;
+          });
+          ids.forEach(function (id) {
+            var P = out[id];
+            if (isGone(P) || isEvent(P) || isSomeday(P) || !P.rec) return;
+            if (P.rec.n >= 1 && id !== occId(P.rec.s, P.rec.n)) return;
+            if (claims[P.rec.s + ":" + P.rec.n] > 1) return;
+            if (P.rec.n + 1 > REC_N_MAX) return;
+            var S = occId(P.rec.s, P.rec.n + 1), cur = out[S];
+            if (!P.done) {
+              // Parent is open and still repeating (not detached): retract any stale pristine successor.
+              if (cur && isPristine(cur, P.rec.s) && !hasExternalEdit(cur, P, cur.day)) {
+                var ro = retractRow(cur);
+                if (ro) { out[S] = ro; step = true; }
+              }
+              return;
+            }
+            var g = num(P.doneAt);
+            var D = nextDay(P.rec, P.done);
+            if (!D) {
+              // Winning completion or rule edit ended the series (past until): retract an untouched live successor,
+              // or clear the untouched inherited rule on an edited successor while preserving its edits.
+              if (cur && isPristine(cur, P.rec.s) && !hasExternalEdit(cur, P, cur.day)) {
+                var r0 = retractRow(cur);
+                if (r0) { out[S] = r0; step = true; }
+              } else if (cur && isLive(cur) && !cur.det && cur.rec && cur.rec.s === P.rec.s && cur.rec.g === num(cur.recAt)) {
+                var h0e = Math.max(g, num(P.recAt), cur.t + 1);
+                if (h0e <= upper) {
+                  var endEd = valid(Object.assign({}, cur, { rec: null, recAt: h0e, recAuto: h0e, t: h0e }));
+                  if (endEd) { out[S] = endEd; step = true; }
+                }
+              }
+              return;
+            }
+            activeNext[S] = id;
+            if (cur && isPristine(cur, P.rec.s) && !hasExternalEdit(cur, P, D)) {
+              var h1 = Math.max(g, P.t);
+              if (cur.t >= h1) h1 = cur.t + 1;
+              if (h1 <= upper) {
+                var upd = successor(P, D, h1, cur);
+                if (upd.end || cur.end) {
+                  var pRest0 = num(P.restoredAt), pEnd0 = num(P.endAt) > pRest0 ? num(P.endAt) : 0;
+                  var eAt0 = Math.min(h1, Math.max(pEnd0, num(cur.endAt) + 1));
+                  upd.endAt = eAt0;
+                  setGc(upd, "end", eAt0);
+                }
+                if (cur.det) upd.det = true;
+                if (cur.restoredAt) upd.restoredAt = cur.restoredAt;
+                if (cur.retract) upd.retract = cur.retract;
+                if (cur.rev) upd.rev = cur.rev;
+                var usv = valid(upd);
+                if (usv && (
+                  usv.title !== cur.title || usv.day !== cur.day ||
+                  (usv.period || "") !== (cur.period || "") ||
+                  (usv.time || "") !== (cur.time || "") ||
+                  (usv.endTime || "") !== (cur.endTime || "") ||
+                  (usv.end || "") !== (cur.end || "") ||
+                  (usv.note || "") !== (cur.note || "") ||
+                  (usv.deadline || "") !== (cur.deadline || "") ||
+                  !same(usv.tags || [], cur.tags || []) ||
+                  !sameRule(usv.rec, cur.rec) ||
+                  usv.rec.at !== cur.rec.at ||
+                  !same(stepList(usv), stepList(cur))
+                )) {
+                  out[S] = usv; step = true;
+                }
+              }
+              return;
+            }
+            // Edited live non-detached successor: reconcile each inherited field and step independently by clock
+            // so offline parent changes (e.g. rule change, stop+restart, or step deletion) land without touching user edits.
+            var autoStopped = !!(cur && isLive(cur) && !cur.det && cur.rec === null && num(cur.recAuto) > 0 && num(cur.recAuto) === num(cur.recAt));
+            if (cur && isLive(cur) && !cur.det && ((cur.rec && cur.rec.s === P.rec.s) || autoStopped)) {
+              var ed = Object.assign({}, cur), edChanged = false, maxT = cur.t;
+              if (isObj(cur.gc)) ed.gc = Object.assign({}, cur.gc);
+              var shiftedDates = false, shiftedEnd = false;
+              var pRest = num(P.restoredAt), cRest = num(cur.restoredAt);
+              var pEndAt = num(P.endAt) > pRest ? num(P.endAt) : 0;
+              var pDlAt = num(P.deadlineAt) > pRest ? num(P.deadlineAt) : 0;
+              var cEndAt = Math.max(num(cur.endAt), cRest);
+              var cDlAt = Math.max(num(cur.deadlineAt), cRest);
+              var oldG = cur.rec ? num(cur.rec.g) : num(cur.recAuto);
+              var hasAutoRec = !!(cur.rec && cur.rec.g === num(cur.recAt));
+              var canSyncRec = autoStopped || (hasAutoRec && (!sameRule(cur.rec, P.rec) || cur.rec.at !== D));
+              var cgc = isObj(cur.gc) ? cur.gc : null;
+              var spP = span(P);
+              var expEnd = spP.last > P.day ? numDay(dayNum(D) + dayNum(spP.last) - dayNum(P.day)) : "";
+              var endInh = (canSyncRec || hasAutoRec) && !num(cur.dayAt) && (!cEndAt || cEndAt <= pEndAt || (!cRest && (num(cur.endAt) === oldG || (cgc && num(cur.endAt) <= num(cgc.end)))));
+              var expDl = (P.deadline && dateOK(P.deadline)) ? numDay(dayNum(D) + dayNum(P.deadline) - dayNum(P.rec.at)) : "";
+              if (expDl === SOMEDAY) expDl = "";
+              var dlWasAuto = !cDlAt || (!cRest && num(cur.deadlineAt) > 0 && num(cur.dlAuto) === num(cur.deadlineAt));
+              var dlInh = (canSyncRec || hasAutoRec) && (dlWasAuto || cDlAt <= pDlAt);
+              var needEndShift = endInh && (cur.end || "") !== expEnd;
+              var needDlShift = dlInh && (cur.deadline || "") !== expDl;
+              if (canSyncRec || needEndShift || needDlShift) {
+                var hr = Math.max(g, num(P.recAt), cur.t + 1);
+                if (hr <= upper) {
+                  var nrec = recOK(Object.assign({}, P.rec, { n: P.rec.n + 1, at: D, g: hr }));
+                  if (nrec) {
+                    ed.rec = nrec; ed.recAt = hr; delete ed.recAuto;
+                    if (!num(cur.dayAt) && (canSyncRec || cur.day !== D)) {
+                      if (cur.star && !cur.starDay) { var slc = span(cur).last; if (dateOK(slc)) ed.starDay = slc; }
+                      ed.day = D; ed.genDayAt = hr;
+                    }
+                    if (endInh && needEndShift) {
+                      if (cur.star && !cur.starDay) { var slce = span(cur).last; if (dateOK(slce)) ed.starDay = slce; }
+                      var eAt = Math.min(hr, Math.max(pEndAt, num(cur.endAt) + 1));
+                      ed.end = expEnd; ed.endAt = eAt;
+                      setGc(ed, "end", eAt);
+                      if (eAt > maxT) maxT = eAt;
+                      shiftedEnd = true;
+                    }
+                    if (dlInh && (needDlShift || (num(cur.deadlineAt) > 0 && num(cur.dlAuto) === num(cur.deadlineAt)))) {
+                      ed.deadline = expDl; ed.deadlineAt = hr;
+                      if (dlWasAuto) ed.dlAuto = hr; else delete ed.dlAuto;
+                      shiftedDates = true;
+                    }
+                    if (hr > maxT) maxT = hr;
+                    edChanged = true;
+                  }
+                }
+              }
+              ["title", "period", "time", "endTime", "tags", "note"].forEach(function (k) {
+                var pat = num(P[k + "At"]), cat = Math.max(num(cur[k + "At"]), cRest);
+                if (pat <= cat || pat <= pRest) return;
+                var pv = has(P, k) ? P[k] : defaultOf(k);
+                var cv = has(cur, k) ? cur[k] : defaultOf(k);
+                if (same(pv, cv)) return;
+                ed[k] = k === "tags" ? pv.slice() : pv;
+                ed[k + "At"] = pat;
+                setGc(ed, k, pat);
+                if (pat > maxT) maxT = pat;
+                edChanged = true;
+              });
+              if (!shiftedEnd && !isSomeday(cur)) {
+                var peat = num(P.endAt), ceat = Math.max(num(cur.endAt), cRest);
+                var spanMismatch = !cRest && num(cur.dayAt) > 0 && peat > pRest && peat === num(cur.endAt);
+                if ((peat > ceat && peat > pRest) || spanMismatch) {
+                  var spP2 = span(P);
+                  var nend2 = spP2.last > P.day ? numDay(dayNum(ed.day) + dayNum(spP2.last) - dayNum(P.day)) : "";
+                  if ((cur.end || "") !== nend2) {
+                    var pe2 = spanMismatch ? Math.max(peat, cur.t + 1) : peat;
+                    if (pe2 <= upper) {
+                      if (cur.star && !cur.starDay) { var slc2 = span(cur).last; if (dateOK(slc2) && slc2 !== SOMEDAY) ed.starDay = slc2; }
+                      ed.end = nend2; ed.endAt = pe2;
+                      setGc(ed, "end", pe2);
+                      if (pe2 > maxT) maxT = pe2;
+                      edChanged = true;
+                    }
+                  }
+                }
+              }
+              if (!shiftedDates) {
+                var pdat = num(P.deadlineAt), cdat = Math.max(num(cur.deadlineAt), cRest);
+                if (pdat > cdat && pdat > pRest) {
+                  var dl = (P.deadline && dateOK(P.deadline)) ? numDay(dayNum(D) + dayNum(P.deadline) - dayNum(P.rec.at)) : "";
+                  if (dl === SOMEDAY) dl = "";
+                  if ((cur.deadline || "") !== dl) {
+                    ed.deadline = dl; ed.deadlineAt = pdat; delete ed.dlAuto;
+                    if (pdat > maxT) maxT = pdat;
+                    edChanged = true;
+                  }
+                }
+              }
+              if (isObj(P.steps)) {
+                var st = isObj(cur.steps) ? Object.assign({}, cur.steps) : {};
+                var stCh = false;
+                Object.keys(P.steps).sort().forEach(function (sid) {
+                  var ps = P.steps[sid], cs = has(st, sid) ? st[sid] : null;
+                  if (!isObj(ps) || num(ps.t) <= pRest || num(ps.t) <= cRest) return;
+                  if (ps.del) {
+                    if (cs && !cs.del && num(ps.t) > num(cs.t)) {
+                      var ds = { text: ps.text, order: ps.order, del: true, t: ps.t };
+                      if (cs.on) ds.on = true;
+                      if (cs.onAt) ds.onAt = cs.onAt;
+                      st[sid] = ds; stCh = true;
+                      if (ps.t > maxT) maxT = ps.t;
+                    }
+                  } else if (!cs) {
+                    if (Object.keys(st).length < STEPS_HARD) {
+                      st[sid] = { text: ps.text, order: ps.order, t: ps.t }; stCh = true;
+                      if (ps.t > maxT) maxT = ps.t;
+                    }
+                  } else if (num(ps.t) > num(cs.t) && (cs.text !== ps.text || cs.order !== ps.order || !!cs.del)) {
+                    var us = { text: ps.text, order: ps.order, t: ps.t };
+                    if (cs.on) us.on = true;
+                    if (cs.onAt) us.onAt = cs.onAt;
+                    st[sid] = us; stCh = true;
+                    if (ps.t > maxT) maxT = ps.t;
+                  }
+                });
+                if (stCh) { ed.steps = st; edChanged = true; }
+              }
+              if (edChanged && maxT <= upper) {
+                ed.t = maxT;
+                var ev = valid(ed);
+                if (ev) { out[S] = ev; step = true; }
+              }
+              return;
+            }
+            var supersededEnd = !!(cur && cur.removed && cur.end === true && num(P.restoredAt) > cur.t);
+            if (cur && !isRetracted(cur) && !supersededEnd) return;
+            // Absent, automatically retracted (isRetracted), or a series-end tombstone superseded by restoring P — never an explicit user deletion of S.
+            var retract = cur && !supersededEnd ? num(cur.retract) : 0;
+            var rev = cur && !supersededEnd ? retract + 1 : 0;
+            var life = supersededEnd ? Math.max(g, cur.t + 1) : (cur ? num(cur.restoredAt) : 0);
+            var hg = supersededEnd ? Math.max(life, P.t) : (cur ? Math.max(g, P.t, cur.t + 1, rev) : g);
+            if (hg > upper) return;
+            var row = successor(P, D, hg, supersededEnd ? null : (cur || null));
+            if (cur && !supersededEnd && cur.det) row.det = true;
+            if (retract) row.retract = retract;
+            if (rev) row.rev = rev;
+            if (life) row.restoredAt = life;
+            var sv = valid(row);
+            if (sv) { out[S] = sv; step = true; }
+          });
+          // Pass 2: if a parent stopped repeating offline (rec: null, not detached via "This one only"), switched
+          // to a new series (stop + restart on occurrence n >= 1), or was filed under Someday, retract any untouched
+          // non-detached successor from the obsolete series and clear the inherited rule on an edited one.
+          // Never touch a row actively claimed by Pass 1 so corrupt duplicate data can never ping-pong.
+          var ids2 = Object.keys(out).sort();
+          var liveParents = [], bySeries = dict();
+          ids2.forEach(function (id) {
+            var P = out[id];
+            if (isGone(P)) return;
+            liveParents.push(id);
+            bySeries[seriesOf(id)] = id;
+          });
+          if (liveParents.length) {
+            var byAltSeries = null;
+            function altParent(s) {
+              if (!byAltSeries) {
+                byAltSeries = dict();
+                liveParents.forEach(function (lid) {
+                  var lp = out[lid];
+                  if (!num(lp.detachAt) && !num(lp.recAt)) return;
+                  for (var k = 1; k <= 50; k++) byAltSeries[seriesOf(lid + "#" + k)] = lid;
+                });
+              }
+              return byAltSeries[s] || "";
+            }
+            ids2.forEach(function (S) {
+              if (activeNext[S]) return;
+              var cur = out[S];
+              if (!isLive(cur) || cur.det || !cur.rec || cur.rec.n < 1) return;
+              var pid = cur.rec.n >= 2 ? occId(cur.rec.s, cur.rec.n - 1) : (bySeries[cur.rec.s] || altParent(cur.rec.s));
+              var P = pid ? out[pid] : null;
+              if (!P || isGone(P)) return;
+              var stoppedRec = isEvent(P) || (!P.rec && num(P.recAt) > 0 && num(P.detachAt) !== num(P.recAt));
+              var switched = !isEvent(P) && !!P.rec && (P.rec.s !== cur.rec.s || P.rec.n !== cur.rec.n - 1);
+              if (!stoppedRec && !switched && !(isSomeday(P) && P.done)) return;
+              if (cur.rec.g === num(P.detachAt)) return;
+              if (isPristine(cur, "") && !hasExternalEdit(cur, P, cur.day)) {
+                if (!P.done && !stoppedRec && !switched) return;
+                var r2 = retractRow(cur);
+                if (r2) { out[S] = r2; step = true; }
+              } else if ((stoppedRec || switched) && cur.rec.g === num(cur.recAt)) {
+                var h3 = Math.max(num(P.recAt), num(P.kindAt), cur.t + 1);
+                if (h3 <= upper) {
+                  var sn = valid(Object.assign({}, cur, { rec: null, recAt: h3, recAuto: h3, t: h3 }));
+                  if (sn) { out[S] = sn; step = true; }
+                }
+              }
+            });
+          }
+          if (!step) break;
+          changed = true;
+        }
+        return changed ? out : null;
+      } catch (e) { return null; }
     }
     // Rules between fields, checked only where the patch changed one of them (every rule on a new or restored
     // row), so a combination a merge produced never blocks an unrelated edit or a whole-form save that leaves
-    // those fields as they are (marking it done, renaming it). Events are never completed or starred.
-    function rulesOK(r, changed, fresh) {
+    // those fields as they are (marking it done, renaming it). Events are never completed or starred, and hold
+    // no deadline, rule, checklist change or Someday day; a Someday row holds no rule; skip needs done.
+    function rulesOK(r, changed, fresh, restoring) {
       var touched = function () { return fresh || Array.prototype.some.call(arguments, function (k) { return changed[k]; }); };
-      var time = r.time || "", endTime = r.endTime || "", end = r.end || "";
+      var time = r.time || "", endTime = r.endTime || "", end = r.end || "", ev = r.kind === "event";
       if (touched("endTime", "time") && endTime && !time) return false;
       if (touched("end", "day") && end && end < r.day) return false;
       // A day change alone moves end with it (or clears a bad end, already read as one day), so it never turns
       // a span into one day: only an end the patch sets counts here.
       if (touched("endTime", "time", "span") && endTime && time && (!end || end <= r.day) && endTime <= time) return false;
-      if (touched("done", "kind") && r.kind === "event" && r.done) return false;
-      if (touched("star", "kind") && r.kind === "event" && r.star) return false;
+      if (touched("done", "kind") && ev && r.done) return false;
+      if (touched("star", "kind") && ev && r.star) return false;
+      if (touched("deadline", "kind") && ev && r.deadline) return false;
+      if (touched("rec", "kind") && ev && r.rec) return false;
+      if (touched("rec", "day") && r.day === SOMEDAY && r.rec) return false;
+      if (touched("star", "day") && r.day === SOMEDAY && r.star) return false;
+      if (touched("day", "kind") && ev && r.day === SOMEDAY) return false;
+      if (touched("skip", "done") && r.skip === true && !r.done) return false;
+      if (changed.steps && ev && !restoring) return false;
       return true;
     }
     // The three-star focus cap, shared by groups() and focus() so the desk and Focus agree. rows: open items
@@ -1512,7 +2625,7 @@
     // in the view only the three most recently starred tasks keep it, deterministically. A row that loses its
     // star here gets focusOverflow, which edit() reads back when the row is passed as `expected`.
     function capStars(rows) {
-      var keep = rows.filter(function (r) { return r.star && r.kind !== "event"; })
+      var keep = rows.filter(function (r) { return r.star && r.kind !== "event" && (!r.starDay || r.day <= r.starDay); })
         .sort(function (a,b) { return num(b.starAt)-num(a.starAt) || a.id.localeCompare(b.id); }).slice(0,3);
       rows.forEach(function (r) {
         if (r.star && keep.indexOf(r) === -1) { r.focusOverflow = true; r.star = false; }
@@ -1522,15 +2635,30 @@
     function periodOrder(a,b) {
       return periods.indexOf(a.period || "") - periods.indexOf(b.period || "");
     }
+    // Someday (spec section 4): the sentinel day is the whole marker. Events are never Someday.
+    function isSomeday(r) { return isObj(r) && r.day === SOMEDAY && r.kind !== "event"; }
+    function openSomeday(r) { return isSomeday(r) && !r.done; }
+    // A closed occurrence that was skipped rather than completed. When both clocks are present, an older skip
+    // cannot override a newer ordinary completion merged from another device.
+    function skipped(r) {
+      if (!isObj(r) || !r.done || r.skip !== true) return false;
+      var da = num(r.doneAt), sa = num(r.skipAt);
+      return !da || !sa || sa >= da;
+    }
+    // Plain code-unit order by title, then id (no locale collation, so every device sorts alike).
+    function byTitle(a, b) {
+      return a.title < b.title ? -1 : a.title > b.title ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    }
     function groups(src, day) {
       var cleaned = merge(src);
       var rows = Object.keys(cleaned).map(function (id) { return Object.assign({ id: id }, cleaned[id]); })
-        .filter(function (v) { return !v.removed; });
+        .filter(function (v) { return !isGone(v); });
       var today = capStars(rows.filter(function (v) { return !v.done && v.day <= day; }));
       return {
         today: today.sort(function (a,b) { return Number(b.star)-Number(a.star) || periodOrder(a,b) || a.day.localeCompare(b.day) || a.t-b.t || a.id.localeCompare(b.id); }),
-        later: rows.filter(function (v) { return !v.done && v.day > day; })
+        later: rows.filter(function (v) { return !v.done && v.day > day && !isSomeday(v); })
           .sort(function (a,b) { return a.day.localeCompare(b.day) || periodOrder(a,b) || a.t-b.t || a.id.localeCompare(b.id); }),
+        someday: rows.filter(openSomeday).sort(byTitle),
         done: rows.filter(function (v) { return v.done; }).sort(function (a,b) { return b.t-a.t; })
       };
     }
@@ -1539,7 +2667,7 @@
     // edit() as `expected` unchanged (extra keys are ignored).
     function live(src, overlay, from, to) {
       var cleaned = merge(src);
-      var rows = Object.keys(cleaned).filter(function (id) { return !cleaned[id].removed; })
+      var rows = Object.keys(cleaned).filter(function (id) { return !isGone(cleaned[id]); })
         .map(function (id) { var r = Object.assign({ id: id }, cleaned[id]); r.last = span(r).last; return r; });
       // Only Focus and Month opt in. Keep read-only events out of merge, edit and saved data.
       if (Array.isArray(overlay)) overlay.forEach(function (r) {
@@ -1572,19 +2700,32 @@
       return Number(b.star) - Number(a.star) || periodOrder(a, b) || clockOrder(a, b) ||
         a.day.localeCompare(b.day) || a.t - b.t || a.id.localeCompare(b.id);
     }
+    // Deadline (spec section 5): a second date beside the planned day. It never makes a task due or overdue.
+    //   deadlineState(row, today): "" (none, an event, done or removed) | "late" (before today) | "today" |
+    //   "soon" (within DEADLINE_SOON days) | "later".
+    function deadlineState(r, today) {
+      if (!isObj(r) || isGone(r) || isEvent(r) || r.done || !r.deadline || !dateOK(r.deadline) || !dateOK(today)) return "";
+      if (r.deadline < today) return "late";
+      if (r.deadline === today) return "today";
+      return r.deadline <= upTo(today, DEADLINE_SOON) ? "soon" : "later";
+    }
     // focus(src, today): what matters on one day.
-    //   events:  events whose span covers today, all-day (or continuing) first, then by start time. Each has
-    //            allDay (no start time today) and continues (started before today).
-    //   due:     open tasks whose span covers today (a task without end is due on its day).
-    //   overdue: open tasks whose last day is before today, oldest first.
-    //   done:    tasks completed today, newest first.
+    //   events:    events whose span covers today, all-day (or continuing) first, then by start time. Each has
+    //              allDay (no start time today) and continues (started before today).
+    //   due:       open tasks whose span covers today (a task without end is due on its day).
+    //   overdue:   open tasks whose last day is before today, oldest first.
+    //   done:      tasks completed today, newest first.
+    //   deadlines: open tasks not in due or overdue (later or Someday) whose deadline is on or before today +
+    //              DEADLINE_SOON, by deadline, then as due. None of them can hold a star on screen: a stored star
+    //              (a merge can leave one) comes back as star false with focusOverflow, as the cap does.
     // Events are never due, overdue or done, and never starred. Stars on due and overdue tasks follow the same
-    // three-star cap as groups(). An invalid today gives empty lists.
+    // three-star cap as groups(). Open Someday rows are never due, overdue or events. An invalid today gives
+    // empty lists.
     function focus(src, today, overlay) {
-      var out = { events: [], due: [], overdue: [], done: [] };
+      var out = { events: [], due: [], overdue: [], done: [], deadlines: [] };
       if (!dateOK(today)) return out;
-      var rows = live(src, overlay, today, today);
-      capStars(rows.filter(function (r) { return !r.done && r.day <= today; }));
+      var rows = live(src, overlay, today, today), soon = upTo(today, DEADLINE_SOON);
+      capStars(rows.filter(function (r) { return !r.done && r.day <= today && !isSomeday(r); }));
       rows.forEach(function (r) {
         if (isEvent(r)) {
           if (r.day <= today && today <= r.last) {
@@ -1593,22 +2734,37 @@
           }
         } else if (r.done) {
           if (r.done === today) out.done.push(r);
-        } else if (r.last < today) out.overdue.push(r);
-        else if (r.day <= today) out.due.push(r);
+        } else if (!isSomeday(r) && r.last < today) out.overdue.push(r);
+        else if (!isSomeday(r) && r.day <= today) out.due.push(r);
+        else if (r.deadline && r.deadline <= soon) {
+          if (r.star) { r.star = false; r.focusOverflow = true; }
+          out.deadlines.push(r);
+        }
       });
       out.events.sort(byTime(today));
       out.due.sort(taskOrder);
       out.overdue.sort(function (a, b) { return a.last.localeCompare(b.last) || taskOrder(a, b); });
       out.done.sort(function (a, b) { return num(b.doneAt) - num(a.doneAt) || a.id.localeCompare(b.id); });
+      out.deadlines.sort(function (a, b) { return a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : taskOrder(a, b); });
       return out;
     }
+    function rangeOK(from, to) {
+      return dateOK(from) && dateOK(to) && from <= to && Date.parse(to) - Date.parse(from) <= 400 * 86400000;
+    }
     // between(src, from, to): every live item (tasks open or done, and events) whose span overlaps from..to
-    // inclusive, sorted by first day, then all-day first, then start time. Invalid or reversed dates, or a range
-    // over 400 days, give [].
+    // inclusive, sorted by first day, then all-day first, then start time. Open Someday rows never appear.
+    // Invalid or reversed dates, or a range over 400 days, give [].
     function between(src, from, to, overlay) {
-      if (!dateOK(from) || !dateOK(to) || from > to || Date.parse(to) - Date.parse(from) > 400 * 86400000) return [];
-      return live(src, overlay, from, to).filter(function (r) { return r.day <= to && r.last >= from; })
+      if (!rangeOK(from, to)) return [];
+      return live(src, overlay, from, to).filter(function (r) { return r.day <= to && r.last >= from && !openSomeday(r); })
         .sort(function (a, b) { return a.day.localeCompare(b.day) || byTime(a.day)(a, b); });
+    }
+    // deadlinesBetween(src, from, to): open tasks (Someday ones included) whose deadline is in from..to, by
+    // deadline, then title, then id (plain order). Same bounds as between().
+    function deadlinesBetween(src, from, to) {
+      if (!rangeOK(from, to)) return [];
+      return live(src).filter(function (r) { return !isEvent(r) && !r.done && r.deadline && r.deadline >= from && r.deadline <= to; })
+        .sort(function (a, b) { return a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : byTitle(a, b); });
     }
     // ---- contexts and smart filters (AGENTS.md, "Contexts and filters").
     // The parts of the Eastern day, by start time: morning from 00:00, daytime from DAYTIME_START, evening from
@@ -1629,11 +2785,18 @@
     //                   next 6 days). A completed task is placed by the day it was completed instead of its span.
     //   periods         subset of "morning", "daytime", "evening", "anytime" (no period)
     //   now             true: "can do now" (see canDoNow)
+    //   someday         true: only open Someday tasks. Without it, open Someday tasks never match.
+    //   deadline        "any" (default) | "set" | "none" (by presence; an event has none) | "late" (open task,
+    //                   deadline before today) | "today" (open task, deadline today) | "week" (open task, deadline
+    //                   on or before today + 6, late ones included)
+    //   steps           "any" (default) | "has" (at least one live step) | "open" (at least one unticked) | "none"
+    //   repeat          true: only tasks with a repeat rule
     // validSpec(spec) returns the cleaned spec with defaults and empty lists left out, so equal filters compare
     // equal. Unknown keys are dropped (a spec from a newer release runs here without them); a known key with a
     // bad value makes the whole spec invalid (null), as does anything that is not a plain object. Never throws.
     var SPEC_KINDS = ["all", "task", "event"], SPEC_STATUS = ["open", "done", "all"];
     var SPEC_WHEN = ["any", "overdue", "today", "due", "week"], SPEC_PERIODS = ["morning", "daytime", "evening", "anytime"];
+    var SPEC_DEADLINE = ["any", "set", "none", "late", "today", "week"], SPEC_STEPS = ["any", "has", "open", "none"];
     // A plain object: no prototype, or one whose own prototype is null (Object.prototype of any realm).
     function plainObj(v) {
       if (!isObj(v) || Object.prototype.toString.call(v) !== "[object Object]") return false;
@@ -1651,12 +2814,12 @@
           var t = cleanTags(v);
           if (!t) bad = true; else if (t.length) out[k] = t;
         });
-        ["untagged", "star", "now"].forEach(function (k) {
+        ["untagged", "star", "now", "someday", "repeat"].forEach(function (k) {
           var v = get(k);
           if (v === undefined || v === false) return;
           if (v === true) out[k] = true; else bad = true;
         });
-        [["kind", SPEC_KINDS], ["status", SPEC_STATUS], ["when", SPEC_WHEN]].forEach(function (p) {
+        [["kind", SPEC_KINDS], ["status", SPEC_STATUS], ["when", SPEC_WHEN], ["deadline", SPEC_DEADLINE], ["steps", SPEC_STEPS]].forEach(function (p) {
           var v = get(p[0]);
           if (v === undefined) return;
           if (typeof v !== "string" || p[1].indexOf(v) === -1) bad = true;
@@ -1698,6 +2861,17 @@
     }
     function matches(r, s, today, time, weekEnd) {
       var tags = r.tags || [], ev = isEvent(r), done = !ev && !!r.done;
+      if (!!s.someday !== openSomeday(r)) return false;
+      if (s.repeat && (ev || !r.rec)) return false;
+      if (s.deadline) {
+        var dl = ev ? "" : r.deadline || "", open = !ev && !done;
+        if (s.deadline === "set" ? !dl : s.deadline === "none" ? !!dl :
+          !open || !dl || (s.deadline === "late" ? dl >= today : s.deadline === "today" ? dl !== today : dl > weekEnd)) return false;
+      }
+      if (s.steps) {
+        var ls = ev ? [] : stepList(r);
+        if (s.steps === "has" ? !ls.length : s.steps === "none" ? ls.length > 0 : !ls.some(function (x) { return !x.on; })) return false;
+      }
       if (s.any && !s.any.some(function (t) { return hasTag(r, t); })) return false;
       if (s.all && !s.all.every(function (t) { return hasTag(r, t); })) return false;
       if (s.none && s.none.some(function (t) { return hasTag(r, t); })) return false;
@@ -1714,10 +2888,11 @@
       return !s.now || canDoNow(r, today, time);
     }
     // Where a row sits relative to today, which sets its place in the result.
-    var BUCKETS = ["event", "due", "overdue", "later", "past", "done"];
+    var BUCKETS = ["event", "due", "overdue", "later", "someday", "past", "done"];
     function bucketOf(r, today) {
       if (isEvent(r)) return r.last < today ? "past" : r.day > today ? "later" : "event";
       if (r.done) return "done";
+      if (isSomeday(r)) return "someday";
       if (r.day > today) return "later";
       return r.last < today ? "overdue" : "due";
     }
@@ -1728,6 +2903,7 @@
     //   due      open tasks covering today, as focus()
     //   overdue  open tasks past their last day, oldest first, as focus()
     //   later    tasks and events starting after today, as between()
+    //   someday  open Someday tasks (someday: true only), by title then id
     //   past     events that are over (status "all" only), most recent first
     //   done     completed tasks, latest completion day first, then as focus()
     // An invalid spec or now gives [].
@@ -1736,7 +2912,7 @@
       if (!s || !isObj(now) || !dateOK(now.today)) return [];
       var today = now.today, time = typeof now.time === "string" && timeRE.test(now.time) ? now.time : "";
       if (s.now && !time) return [];
-      var weekEnd = shift(today, 6), rows = live(src);
+      var weekEnd = upTo(today, 6), rows = live(src);
       capStars(rows.filter(function (r) { return !r.done && r.day <= today; }));
       var out = rows.filter(function (r) { return matches(r, s, today, time, weekEnd); });
       out.forEach(function (r) {
@@ -1752,6 +2928,7 @@
           case "due": return taskOrder(a, b);
           case "overdue": return a.last.localeCompare(b.last) || taskOrder(a, b);
           case "later": return a.day.localeCompare(b.day) || byTime(a.day)(a, b);
+          case "someday": return byTitle(a, b);
           case "past": return b.last.localeCompare(a.last) || a.day.localeCompare(b.day) || byTime(a.day)(a, b);
           default: return b.done.localeCompare(a.done) || num(b.doneAt) - num(a.doneAt) || a.id.localeCompare(b.id);
         }
@@ -1769,10 +2946,177 @@
       return Object.keys(n).map(function (t) { return { tag: t, count: n[t] }; })
         .sort(function (a, b) { return b.count - a.count || (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0); });
     }
+    // ---- checklist readers and helpers (AppState.agenda.steps). Events hold no checklist for readers.
+    function stepList(r) {
+      if (!isObj(r) || isEvent(r)) return [];
+      var m = cleanSteps(r.steps, upper);
+      if (!m) return [];
+      return Object.keys(m).filter(function (sid) { return !m[sid].del; })
+        .map(function (sid) { return { id: sid, text: m[sid].text, on: !!m[sid].on, order: m[sid].order }; })
+        .sort(function (a, b) { return a.order - b.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    }
+    function newStepId(rand) {
+      var bytes = null;
+      if (typeof rand === "function") bytes = rand();
+      else { try { if (typeof crypto !== "undefined" && crypto.getRandomValues) bytes = crypto.getRandomValues(new Uint8Array(4)); } catch (e) {} }
+      var s = "s";
+      for (var i = 0; i < 4; i++) {
+        var b = bytes && typeof bytes[i] === "number" ? bytes[i] & 255 : Math.floor(Math.random() * 256);
+        s += (b < 16 ? "0" : "") + b.toString(16);
+      }
+      return s;
+    }
+    var Steps = {
+      LIMIT: STEPS_LIMIT, HARD: STEPS_HARD, TEXT_MAX: STEP_TEXT_MAX, ID_RE: stepRE,
+      list: stepList,
+      progress: function (r) { var l = stepList(r); return { done: l.filter(function (x) { return x.on; }).length, total: l.length }; },
+      // Moving list[i] (from list()) one place: { <sid>: { order } } patches for edit()'s steps, or null.
+      move: function (list, i, dir) { return moveHabit(list, i, dir); },
+      newId: newStepId,
+      merge: mergeSteps
+    };
+
+    // ---- repeat rules for editors and the parser.
+    // rule(spec, day, id, prev): a full rec from { unit, every?, days?, after?, until? } (every defaults to 1):
+    // at = day, dom and month from day where the rule needs them, and s, n, g from prev (the row's current rec)
+    // when given, else a new series from the row id (seriesOf(id), n 0). null for an invalid spec, a Someday or
+    // invalid day, or until before day.
+    function rule(spec, day, id, prev) {
+      try {
+        if (!isObj(spec) || !dateOK(day) || day === SOMEDAY) return null;
+        var unit = spec.unit, every = spec.every === undefined ? 1 : spec.every;
+        if (REC_UNITS.indexOf(unit) === -1 || !wholeIn(every, 1, 999)) return null;
+        if (spec.after !== undefined && spec.after !== true && spec.after !== false) return null;
+        var after = spec.after === true, p = prev ? recOK(prev) : null;
+        if (!p && (typeof id !== "string" || !idRE.test(id))) return null;
+        var r = { s: p ? p.s : seriesOf(id), n: p ? p.n : 0, at: day, unit: unit, every: every };
+        if (spec.days !== undefined && spec.days !== null) {
+          var ds = spec.days;
+          if (unit !== "week" || after || !Array.isArray(ds) || ds.length > 14) return null;
+          for (var i = 0; i < ds.length; i++) if (!(i in ds) || !wholeIn(ds[i], 0, 6)) return null;
+          ds = ds.filter(function (x, i) { return ds.indexOf(x) === i; }).sort(function (x, y) { return x - y; });
+          if (ds.length) r.days = ds;
+        }
+        if (!after && (unit === "month" || unit === "year")) r.dom = +day.slice(8, 10);
+        if (!after && unit === "year") r.month = +day.slice(5, 7);
+        if (after) r.after = true;
+        if (spec.until !== undefined && spec.until !== null && spec.until !== "") {
+          if (!dateOK(spec.until) || spec.until < day) return null;
+          r.until = spec.until;
+        }
+        if (p && p.g !== undefined) r.g = p.g;
+        return recOK(r);
+      } catch (e) { return null; }
+    }
+    // repeatSpec(rec): the editor spec { unit, every, days?, after?, until? } of a rule, or null.
+    function repeatSpec(rec) {
+      var r = recOK(rec);
+      if (!r) return null;
+      var out = { unit: r.unit, every: r.every };
+      if (r.days) out.days = r.days.slice();
+      if (r.after) out.after = true;
+      if (r.until) out.until = r.until;
+      return out;
+    }
+
+    // ---- notes: noteParts(text) -> [{ text } | { text, href }] for display with textContent and createElement.
+    // A link is "https://" then characters other than whitespace and <>"'`, with trailing .,;:!?)]} trimmed. It
+    // is kept only if URL parses it with protocol https:, a hostname, no username and no password, and it is at
+    // most LINK_MAX characters; at most LINKS_MAX links, the rest stay text. href is the parsed URL's href.
+    var LINK_MAX = 2048, LINKS_MAX = 20;
+    function safeHttps(s) {
+      try {
+        if (s.length > LINK_MAX || typeof URL !== "function") return "";
+        var u = new URL(s);
+        return u.protocol === "https:" && u.hostname && !u.username && !u.password && u.href.length <= LINK_MAX ? u.href : "";
+      } catch (e) { return ""; }
+    }
+    function noteParts(text) {
+      if (typeof text !== "string" || !text) return [];
+      var out = [], links = 0, last = 0, m, re = /https:\/\/[^\s<>"'`]+/gi;
+      function push(t) {
+        if (!t) return;
+        var p = out[out.length - 1];
+        if (p && !p.href) p.text += t; else out.push({ text: t });
+      }
+      while ((m = re.exec(text))) {
+        var cut = m[0].replace(/[.,;:!?)\]}]+$/, "");
+        var href = links < LINKS_MAX ? safeHttps(cut) : "";
+        if (!href) continue;                           // stays text
+        push(text.slice(last, m.index));
+        out.push({ text: cut, href: href });
+        links++;
+        last = m.index + cut.length;
+      }
+      push(text.slice(last));
+      return out;
+    }
+
+    // ---- several edits as one: batch(src, [{ id, patch, expected }], now) applies each through edit() on the
+    // running map, at most BATCH_MAX. Any refusal gives null (all or nothing).
+    var BATCH_MAX = 200;
+    function batch(src, edits, now) {
+      try {
+        if (!Array.isArray(edits) || edits.length > BATCH_MAX) return null;
+        var cur = merge(src);
+        for (var i = 0; i < edits.length; i++) {
+          var e = edits[i];
+          if (!isObj(e)) return null;
+          cur = edit(cur, e.id, e.patch, e.expected, now);
+          if (!cur) return null;
+        }
+        return cur;
+      } catch (err) { return null; }
+    }
+    // rollover(src, today): the evening shutdown's moves, [{ id, patch: { day: tomorrow, end: "", star: false },
+    // expected: row }] for every overdue task and every due task whose last day is today (a multi-day task still
+    // running past today stays). Never events or Someday rows. Every patch clears the star, so nothing planned for
+    // tomorrow holds one. A repeating occurrence only moves its day (its rule and nominal date stay).
+    function isOvernight(r) { return !!(r.end && r.end > r.day && r.time && r.endTime && r.endTime <= r.time); }
+    function rollover(src, today) {
+      if (!dateOK(today) || today >= LAST_REAL) return [];
+      var f = focus(src, today), tomorrow = shift(today, 1);
+      return f.overdue.concat(f.due.filter(function (r) { return r.last <= today; }))
+        .filter(function (r) { return !isEvent(r) && !isSomeday(r); })
+        .map(function (r) {
+          var patch = { day: tomorrow, star: false };
+          var badOneDayTime = !!(r.end && dateOK(r.end) && r.end <= r.day && (r.end < r.day || (r.time && r.endTime && r.endTime <= r.time)));
+          if (!badOneDayTime) {
+            if (isOvernight(r)) {
+              if (tomorrow < LAST_REAL) patch.end = shift(tomorrow, 1);
+              else { patch.end = ""; patch.endTime = ""; }
+            } else patch.end = "";
+          }
+          return { id: r.id, patch: patch, expected: r };
+        });
+    }
+    // rolloverUndo(rows, next): the reverse edits for batch(): each row's { day, end, star } as they were (rows:
+    // rollover()'s result, or the rows themselves; a capped star, focusOverflow, was stored as a star), with
+    // expected = the moved row as it is in next (the map the roll-over saved).
+    function rolloverUndo(rows, next) {
+      if (!Array.isArray(rows)) return [];
+      var cur = merge(next);
+      return rows.map(function (x) {
+        var r = isObj(x) && isObj(x.expected) ? x.expected : x;
+        if (!isObj(r) || typeof r.id !== "string" || !dateOK(r.day)) return null;
+        var now = has(cur, r.id) && !isGone(cur[r.id]) ? Object.assign({ id: r.id }, cur[r.id]) : null;
+        var badOneDayTime = !!(r.end && dateOK(r.end) && r.end === r.day && r.time && r.endTime && r.endTime <= r.time);
+        var end = r.end && dateOK(r.end) && r.end >= r.day ? r.end : "";
+        var patch = { day: r.day, star: !!(r.star || (r.focusOverflow && (!r.starDay || r.day <= r.starDay))) };
+        if (!badOneDayTime) patch.end = end;
+        if (now && isOvernight(r) && !now.endTime && r.endTime) patch.endTime = r.endTime;
+        return { id: r.id, patch: patch, expected: now };
+      }).filter(Boolean);
+    }
     return { merge: merge, edit: edit, groups: groups, eastern: eastern, shift: shift, dateOK: dateOK,
       focus: focus, between: between, span: span, cleanTags: cleanTags, TAGS_MAX: TAGS_MAX, TAG_RE: tagRE, TIME_RE: timeRE,
       filter: filter, validSpec: validSpec, tagCounts: tagCounts, periodAt: periodAt,
-      DAYTIME_START: DAYTIME_START, EVENING_START: EVENING_START };
+      DAYTIME_START: DAYTIME_START, EVENING_START: EVENING_START,
+      SOMEDAY: SOMEDAY, NOTE_MAX: NOTE_MAX, DEADLINE_SOON: DEADLINE_SOON,
+      isLive: isLive, isSomeday: isSomeday, skipped: skipped, deadlineState: deadlineState, deadlinesBetween: deadlinesBetween,
+      nextDay: nextDay, rule: rule, repeatSpec: repeatSpec, recOK: recOK, seriesOf: seriesOf, occId: occId,
+      successor: successor, heal: heal, steps: Steps, noteParts: noteParts, batch: batch,
+      rollover: rollover, rolloverUndo: rolloverUndo, BATCH_MAX: BATCH_MAX, REC_N_MAX: REC_N_MAX };
   })();
 
   /*
@@ -1801,7 +3145,9 @@
     { id: "calls", name: "Calls", spec: { any: ["calls"] } },
     { id: "errands", name: "Errands", spec: { any: ["errands"] } },
     { id: "study", name: "Study", spec: { any: ["study"] } },
-    { id: "training", name: "Training", spec: { any: ["training"] } }
+    { id: "training", name: "Training", spec: { any: ["training"] } },
+    { id: "deadlines", name: "Deadlines", spec: { kind: "task", deadline: "week" } },
+    { id: "someday", name: "Someday", spec: { someday: true } }
   ];
   var FILTER_BUILTIN_IDS = FILTER_BUILTINS.map(function (b) { return b.id; });
   function isBuiltinFilter(id) { return FILTER_BUILTIN_IDS.indexOf(id) !== -1; }
@@ -1814,7 +3160,7 @@
   // A spec as stored: known keys cleaned by validSpec, unknown keys kept (sanitized after a JSON round trip, so
   // NaN and Infinity become null exactly as storage would make them). null if invalid, too big, cyclic or
   // unreadable (a throwing getter or toJSON). Never throws.
-  var SPEC_KNOWN = ["any", "all", "none", "untagged", "kind", "status", "star", "when", "periods", "now"];
+  var SPEC_KNOWN = ["any", "all", "none", "untagged", "kind", "status", "star", "when", "periods", "now", "someday", "deadline", "steps", "repeat"];
   function storeSpec(v) {
     try {
       var s = Agenda.validSpec(v);
@@ -1947,6 +3293,113 @@
     edit: editFilters, move: moveHabit, canAdd: canAddFilter, newId: newFilterId, cleanName: cleanFilterName
   };
 
+  /*
+   * The evening reflection line (spec 8.2): tasks._journal in that day's row, { text, t } or null (removed),
+   * saved through persistDay. Not in MAP_KEYS: it merges as a whole value. AppState.journal.clean is the only
+   * reader; anything it refuses reads as no entry.
+   *   text  1 to JOURNAL_MAX characters, one line, trimmed, no control characters
+   *   t     ms, a whole number from 1 to 2^51 (each save at least one past the previous t)
+   */
+  var JOURNAL_MAX = 280, lineBadRE = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
+  var Journal = {
+    MAX: JOURNAL_MAX,
+    clean: function (v) {
+      try {
+        if (!isObj(v) || typeof v.text !== "string" || !Number.isSafeInteger(v.t) || v.t < 1 || v.t > HABIT_T_MAX) return null;
+        var text = v.text.trim();
+        return text && text.length <= JOURNAL_MAX && !lineBadRE.test(text) ? { text: text, t: v.t } : null;
+      } catch (e) { return null; }
+    }
+  };
+
+  /*
+   * "streak" (the streak pause, spec section 9). Shape: { paused: { "YYYY-MM-DD": [1 | 0, t] } }, one entry per
+   * day, on or off, with a stamp. Per day the newest stamp wins; at the same stamp off wins (mergeToggles), so the
+   * merge is commutative, associative and idempotent. Hostile data is bounded at STREAK_HARD days, keeping the
+   * latest dates (a choice that depends on the dates alone).
+   */
+  var STREAK_HARD = 800, STREAK_SPAN = 62, STREAK_LIMIT = 366, STREAK_STEPS = 20000;
+  function streakDay(d) { return isDayKey(d) && Agenda.dateOK(d); }
+  function cleanStreak(v) {
+    var out = { paused: {} }, keep = [];
+    try {
+      var p = obj(obj(v).paused);
+      keysOf(p).forEach(function (d) {
+        var e = p[d];
+        if (!streakDay(d) || !Array.isArray(e) || (e[0] !== 0 && e[0] !== 1) || !Number.isSafeInteger(e[1]) || e[1] < 1 || e[1] > HABIT_T_MAX) return;
+        keep.push([d, e[0], e[1]]);
+      });
+    } catch (e) { return out; }
+    keep.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }).slice(-STREAK_HARD)
+      .forEach(function (x) { out.paused[x[0]] = [x[1], x[2]]; });
+    return out;
+  }
+  function mergeStreak(a, b) {
+    return cleanStreak({ paused: mergeToggles(cleanStreak(a).paused, cleanStreak(b).paused) });
+  }
+  // Is day paused in v? Reads v as given: pass a value read through clean() (AppState values set on this device
+  // are not cleaned until they sync).
+  function streakPaused(v, day) {
+    var p = isObj(v) && isObj(v.paused) ? v.paused : null;
+    if (!p || !streakDay(day) || !has(p, day)) return false;
+    var e = p[day];
+    return Array.isArray(e) && e[0] === 1 && Number.isSafeInteger(e[1]) && e[1] >= 1 && e[1] <= HABIT_T_MAX;
+  }
+  // v with from..to (inclusive) paused (on) or resumed. Stamps only the days it changes, t = max(now, previous
+  // t + 1). null for bad dates, from after to, a span over STREAK_SPAN days, more than STREAK_LIMIT paused days
+  // after the change, or a stamp past 2^51.
+  function setStreak(v, from, to, on, now) {
+    try {
+      var want = on === true || on === 1 ? 1 : 0;
+      if (!streakDay(from) || !streakDay(to) || from > to || dayNum(to) - dayNum(from) + 1 > (want ? STREAK_SPAN : STREAK_HARD)) return null;
+      var cur = cleanStreak(v), p = cur.paused, n = Math.floor(num(now));
+      for (var z = dayNum(from), last = dayNum(to); z <= last; z++) {
+        var d = numDay(z), e = has(p, d) ? p[d] : null;
+        if ((e ? e[0] : 0) === want) continue;
+        var t = Math.max(n, e ? e[1] + 1 : 1, 1);
+        if (t > HABIT_T_MAX) return null;
+        p[d] = [want, t];
+      }
+      if (want && Object.keys(p).filter(function (d) { return p[d][0] === 1; }).length > STREAK_LIMIT) return null;
+      var out = { paused: {} };
+      Object.keys(p).sort().forEach(function (d) { out.paused[d] = p[d]; });
+      return out;
+    } catch (e) { return null; }
+  }
+  // The paused runs in date order: [{ from, to, days }].
+  function streakRanges(v) {
+    var p = cleanStreak(v).paused, out = [];
+    Object.keys(p).filter(function (d) { return p[d][0] === 1; }).sort().forEach(function (d) {
+      var run = out[out.length - 1];
+      if (run && dayNum(d) === dayNum(run.to) + 1) { run.to = d; run.days++; }
+      else out.push({ from: d, to: d, days: 1 });
+    });
+    return out;
+  }
+  // The streak, counting back from today in civil days down to floor (the earliest recorded day), at most
+  // STREAK_STEPS days. An unfinished today never breaks it; a completed day counts, paused or not; a paused day
+  // neither breaks it nor counts. done(day) and paused(day) are callbacks. Never throws (a failing callback ends
+  // the count there).
+  function computeStreak(o) {
+    var n = 0;
+    try {
+      if (!isObj(o) || !Agenda.dateOK(o.today) || typeof o.done !== "function") return 0;
+      var paused = typeof o.paused === "function" ? o.paused : function () { return false; };
+      var floor = Agenda.dateOK(o.floor) ? o.floor : "", z = dayNum(o.today), d = o.today, steps = 0;
+      if (!o.done(d)) d = numDay(--z);
+      while (d && d >= floor && steps++ < STREAK_STEPS) {
+        if (o.done(d)) n++;
+        else if (!paused(d)) break;
+        d = numDay(--z);
+      }
+      return n;
+    } catch (e) { return n; }
+  }
+  var Streak = {
+    HARD: STREAK_HARD, SPAN: STREAK_SPAN, LIMIT: STREAK_LIMIT, STEPS: STREAK_STEPS,
+    clean: cleanStreak, merge: mergeStreak, isPaused: streakPaused, set: setStreak, ranges: streakRanges, compute: computeStreak
+  };
+
   // Notes and schedules share one AppState key. Text never enters a day log or
   // a review record. A deletion permanently retires its random id, even when a
   // disconnected device edits its old copy later.
@@ -2063,6 +3516,7 @@
     var changeNo = 0;                       // bumps on every local set(); a sync only clears dirty if none came in
     var merges = {};
     var listeners = [];
+    var saveListeners = [];
     var timer = null, syncing = null, syncGen = -1, again = false, fails = 0, connects = 0;
     var resolveReady, readyDone = false;
     var ready = new Promise(function (r) { resolveReady = r; });
@@ -2241,12 +3695,18 @@
         save([key]);
         schedule();
         tellStatus();
+        saveListeners.slice().forEach(function (fn) { try { fn(key); } catch (e) {} });
         return api.get(key);
       },
       subscribe: function (fn) {
         if (typeof fn !== "function") return function () {};
         listeners.push(fn);
         return function () { listeners = listeners.filter(function (f) { return f !== fn; }); };
+      },
+      onSave: function (fn) {
+        if (typeof fn !== "function") return function () {};
+        saveListeners.push(fn);
+        return function () { saveListeners = saveListeners.filter(function (f) { return f !== fn; }); };
       },
       registerMerge: function (key, fn) { if (safeKey(key) && typeof fn === "function") merges[key] = fn; },
       keys: function () { return keysOf(mem.entries); },
@@ -2310,12 +3770,15 @@
     api.registerMerge("agenda", Agenda.merge);
     api.registerMerge("vault", Vault.merge);
     api.registerMerge("filters", mergeFilters);
+    api.registerMerge("streak", mergeStreak);
     api.vault = Vault;
     api.agenda = Agenda;
     api.filters = Filters;
+    api.journal = Journal;
+    api.streak = Streak;
     api.cleanHabits = cleanHabits;
     api.habits = Habits;
-    api._merges = { bible: mergeBible, srs: mergeSrs, habits: mergeHabits };   // for tests
+    api._merges = { bible: mergeBible, srs: mergeSrs, habits: mergeHabits, streak: mergeStreak };   // for tests
     return api;
   }
 

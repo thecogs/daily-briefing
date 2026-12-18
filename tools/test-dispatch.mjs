@@ -66,18 +66,19 @@ class El {
   querySelector(k){return this.tree.find(x=>x.tag===k);}
   tap(){if(!this.disabled)this.events.click();}
 }
-function fixture(data=sample,client=null) {
+function fixture(data=sample,client=null,{seed={},setup}={}) {
   const home=new El('section'), reader=new El('main'), d=new El('document'),w=new El('window');
   d.createElement=name=>new El(name); d.body=new El('body'); d.createTextNode=s=>s;
   w.scrollTo=()=>{};w.window=w;
   const env={window:w,document:d,location:{hash:''},crypto,URL,AbortController,console,setTimeout,clearTimeout,setInterval,clearInterval};
   vm.runInNewContext(source('dispatch.js'),env);
-  let records={},owner='a',blocked=false,listener;
+  setup?.(env);
+  let records=seed,owner='a',blocked=false,listener;
   const state={agenda:{...model,eastern:at=>at ? model.eastern(at) : sample.issue_date},account:()=>owner,get:()=>records,set:(k,v)=>{if(blocked)return undefined;records=v;listener(k);return v;},
     isSaved:()=>true,subscribe:f=>{listener=f;return ()=>{};}};
   const desk=w.DispatchDesk;desk.init({state,account:'a',home,reader,sample:data,sampleDate:client?undefined:sample.issue_date,
     client,today:()=>desk.show(null)});
-  return {desk,home,reader,location:env.location,read:()=>records,detach:()=>{owner='b';},block:()=>{blocked=true;}};
+  return {desk,home,reader,body:d.body,location:env.location,read:()=>records,detach:()=>{owner='b';},block:()=>{blocked=true;}};
 }
 const byText=(el,s)=>el.tree.find(x=>x.textContent===s);
 const byClass=(el,s)=>el.tree.find(x=>x.className===s);
@@ -296,4 +297,293 @@ test('Global Finder searches only loaded Dispatch data and returns the exact sto
     f.detach();
     assert.equal(f.desk.findEditions(match).length,0);
   } finally { f.desk.clear(); }
+});
+
+// Planner release (spec sections 4, 5, 12.3, 15.7): Someday tab, badges, the row editor's Someday shortcut,
+// and Remove on a repeating task.
+const S=model.SOMEDAY, D=sample.issue_date;
+const idA='p-'+'a'.repeat(24), idB='p-'+'b'.repeat(24), idC='p-'+'c'.repeat(24);
+const said=f=>f.body.tree.filter(x=>x.className==='dp-feedback').flatMap(x=>x.childNodes).filter(x=>typeof x==='string').join(' ');
+const withPlannerUI=env=>{
+  env.window.AppState={agenda:model};
+  vm.runInNewContext(source('planner-ui.js'),env);
+};
+function repeating(src,id,title,at) {
+  return model.edit(src,id,{title,day:at,rec:model.rule({unit:'week',every:1},at,id)},src[id]?.t||0,100);
+}
+test('Someday rows have their own tab after Later, read "Someday" (never the sentinel date) and move to today',async()=>{
+  let seed=model.edit({},idA,{title:'Learn the cello',day:S},0,100);
+  seed=model.edit(seed,idB,{title:'Dentist',day:'2026-12-20'},0,101);
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    const tabs=f.home.tree.filter(x=>x.className==='dp-filter').map(x=>x.textContent.split(' ')[0]);
+    assert.deepEqual(tabs,['Today','Week','Later','Someday','Done']);
+    byText(f.home,'Later  1').tap();
+    assert.ok(byText(f.home,'Dentist'));assert.ok(!byText(f.home,'Learn the cello'));
+    byText(f.home,'Someday  1').tap();
+    assert.ok(byText(f.home,'Learn the cello'));assert.ok(!byText(f.home,'Dentist'));
+    const meta=byClass(f.home,'dp-meta');
+    assert.equal(meta.childNodes[0].textContent,'Someday');
+    assert.ok(!f.home.tree.some(x=>/9999|Dec 31/.test(x.textContent)),'no sentinel date on screen');
+    assert.ok(!byClass(f.home,'dp-ico'),'a Someday task holds no star');
+    const move=byClass(f.home,'dp-ico dp-move');
+    assert.equal(move.textContent,'Today');assert.equal(move['aria-label'],'Move to today');
+    assert.equal(move.dataset.dpWrite,'');
+    move.tap();
+    assert.equal(f.read()[idA].day,D);assert.match(said(f),/Moved to today/);
+    assert.ok(byText(f.home,'Someday  0'));assert.ok(byText(f.home,'Nothing filed under Someday.'));
+    byText(f.body,'Undo').tap();
+    assert.equal(f.read()[idA].day,S);assert.ok(byText(f.home,'Someday  1'));
+  } finally {f.desk.clear();}
+});
+test('The row editor stops dates at Dec 30, 9999, and its Someday shortcut stops a repeat in the same edit',async()=>{
+  const seed=repeating({},idA,'Water plants',D);
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Water plants').tap();
+    const form=byClass(f.home,'dp-form dp-editor'), date=form.tree.find(x=>x.type==='date');
+    assert.equal(date.max,'9999-12-30');assert.equal(date.value,D);
+    const later=byText(form,'Someday');
+    assert.equal(later['aria-pressed'],'false');assert.match(later.title,/It will not repeat/);
+    assert.equal(later.dataset.dpWrite,undefined,'the shortcut itself saves nothing');
+    later.tap();
+    assert.equal(later['aria-pressed'],'true');assert.equal(date.disabled,true);
+    assert.equal(f.read()[idA].day,D,'nothing saved until Save');
+    form.onsubmit({preventDefault(){}});
+    const row=f.read()[idA];
+    assert.equal(row.day,S);assert.ok(!row.rec,'the rule is gone');assert.equal(row.recAt,row.dayAt,'one edit');
+    assert.match(said(f),/Moved to Someday\. It will not repeat\./);
+    assert.ok(byText(f.home,'Someday  1'));assert.ok(byText(f.home,'Water plants'));
+    byText(f.home,'Water plants').tap();
+    const again=byClass(f.home,'dp-form dp-editor'), input=again.tree.find(x=>x.type==='date');
+    assert.equal(input.value,'');assert.equal(input.disabled,true);
+    assert.equal(byText(again,'Someday')['aria-pressed'],'true');
+    byText(again,'Tomorrow').tap();
+    assert.equal(input.disabled,false);assert.equal(input.value,'2026-12-12');
+    again.onsubmit({preventDefault(){}});
+    assert.equal(f.read()[idA].day,'2026-12-12');
+  } finally {f.desk.clear();}
+});
+test('An event editor offers no Someday shortcut, and a plain task files under Someday without a repeat note',async()=>{
+  let seed=model.edit({},idA,{title:'Concert',day:D,kind:'event'},0,100);
+  seed=model.edit(seed,idB,{title:'Read Proust',day:D},0,101);
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Concert').tap();
+    assert.ok(!byText(byClass(f.home,'dp-form dp-editor'),'Someday'));
+    byText(f.home,'Cancel').tap();
+    byText(f.home,'Read Proust').tap();
+    const form=byClass(f.home,'dp-form dp-editor');
+    assert.ok(!form.tree.some(x=>/will not repeat/.test(x.textContent||'')));
+    byText(form,'Someday').tap();form.onsubmit({preventDefault(){}});
+    assert.equal(f.read()[idB].day,S);assert.equal(said(f),'Moved to Someday.');
+  } finally {f.desk.clear();}
+});
+test('Remove on a repeating task says it will not repeat, and Undo brings back its rule and checklist',async()=>{
+  let seed=repeating({},idA,'Water plants',D);
+  seed=model.edit(seed,idA,{steps:{s0000000a:{text:'Fill the can',on:true},s0000000b:{text:'Ferns too'}}},seed[idA].t,150);
+  const before=seed[idA];
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Water plants').tap();
+    const form=byClass(f.home,'dp-form dp-editor'), drop=byText(form,'Remove');
+    assert.equal(drop['aria-label'],'Remove Water plants. It will not repeat.');
+    assert.equal(drop.dataset.dpWrite,'');
+    assert.ok(byText(form,'Removing a repeating task ends it. It will not repeat.'));
+    drop.tap();
+    assert.equal(f.read()[idA].removed,true);assert.match(said(f),/Task removed\. It will not repeat\./);
+    byText(f.body,'Undo').tap();
+    const back=f.read()[idA];
+    assert.equal(said(f),'Task restored.');
+    assert.ok(!back.removed);assert.deepEqual(back.rec,before.rec);
+    assert.deepEqual(model.steps.list({...back,id:idA}),model.steps.list({...before,id:idA}));
+  } finally {f.desk.clear();}
+});
+test('Desk rows show the shared planner badges, and the desk still paints without or with a broken planner-ui',async()=>{
+  let seed=repeating({},idA,'Water plants',D);
+  seed=model.edit(seed,idB,{title:'Tax return',day:D,deadline:'2026-12-12',note:'Forms at https://example.org/tax'},0,120);
+  seed=model.edit(seed,idC,{title:'Old errand',day:'2026-12-01'},0,130);
+  const f=fixture(sample,null,{seed,setup:withPlannerUI});
+  try {
+    await ready();
+    const badges=f.home.tree.filter(x=>x.className==='pl-badge').map(x=>x.textContent);
+    assert.ok(badges.includes('Every Fri'),badges.join());
+    assert.ok(badges.includes('Deadline tomorrow'),badges.join());assert.ok(badges.includes('Note'));
+    assert.equal(f.home.tree.find(x=>x.textContent==='Deadline tomorrow').dataset.state,'soon');
+  } finally {f.desk.clear();}
+  for (const setup of [null,env=>{env.window.PlannerUI={badges(){throw Error('broken');}};}]) {
+    const g=fixture(sample,null,{seed,setup});
+    try {
+      await ready();
+      assert.ok(byText(g.home,'Tax return'));assert.ok(byText(g.home,'Today  3'));
+      assert.ok(!byClass(g.home,'pl-badges'));
+    } finally {g.desk.clear();}
+  }
+});
+test('A refused write keeps the Someday choice in the open editor',async()=>{
+  const seed=model.edit({},idA,{title:'Paint the shed',day:D},0,100);
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Paint the shed').tap();
+    const form=byClass(f.home,'dp-form dp-editor');
+    byText(form,'Someday').tap();f.block();form.onsubmit({preventDefault(){}});
+    assert.equal(f.read()[idA].day,D);
+    assert.equal(byClass(f.home,'dp-form dp-editor'),form);
+    assert.equal(byText(form,'Someday')['aria-pressed'],'true');
+  } finally {f.desk.clear();}
+});
+test('Regression: Desk Undo on a reopened skipped task preserves skip: true',async()=>{
+  let seed=repeating({},idA,'Stretch',D);
+  seed=model.edit(seed,idA,{done:D,skip:true,star:false},seed[idA].t,200);
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Done  1').tap();
+    f.home.tree.find(x=>x['aria-label']==='Reopen Stretch').tap();
+    assert.equal(f.read()[idA].done,'');
+    byText(f.body,'Undo').tap();
+    assert.equal(f.read()[idA].done,D);
+    assert.equal(f.read()[idA].skip,true,'Undo keeps skip true instead of turning it into a completion');
+    assert.equal(model.skipped({...f.read()[idA],id:idA}),true);
+  } finally {f.desk.clear();}
+});
+test('Regression: removing a completed repeating occurrence from Done does not claim it stops upcoming repeats',async()=>{
+  let seed=repeating({},idA,'Daily walk',D);
+  seed=model.edit(seed,idA,{done:D,star:false},seed[idA].t,200);
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Done  1').tap();
+    byText(f.home,'Daily walk').tap();
+    const form=byClass(f.home,'dp-form dp-editor'), drop=byText(form,'Remove');
+    assert.equal(drop['aria-label'],'Remove Daily walk');
+    assert.ok(byText(form,'Removing a completed occurrence leaves upcoming repeats alone.'));
+    assert.ok(!form.tree.some(x=>/will not repeat/.test(x.textContent||'')));
+    drop.tap();
+    assert.equal(said(f),'Task removed.');
+    assert.equal(model.groups(f.read(),D).later.length,1,'tomorrow occurrence remains live');
+  } finally {f.desk.clear();}
+});
+test('Regression: Desk Undo restores a removed task with a 41-step merged checklist',async()=>{
+  const sid=n=>'s'+n.toString(16).padStart(8,'0');
+  const st39=Object.fromEntries(Array.from({length:39},(_,i)=>[sid(i+1),{text:'Step '+(i+1),order:i}]));
+  const base=model.edit({},idA,{title:'Checklist task',day:D,steps:st39},0,100);
+  const devA=model.edit(base,idA,{steps:{[sid(40)]:{text:'Step 40',order:39}}},100,200);
+  const devB=model.edit(base,idA,{steps:{[sid(41)]:{text:'Step 41',order:40}}},100,210);
+  const seed=model.merge(devA,devB);
+  assert.equal(model.steps.list(seed[idA]).length,41);
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Checklist task').tap();
+    const form=byClass(f.home,'dp-form dp-editor');
+    byText(form,'Remove').tap();
+    assert.equal(f.read()[idA].removed,true);
+    byText(f.body,'Undo').tap();
+    assert.equal(model.isLive(f.read()[idA]),true,'task restored despite >40 merged steps');
+    assert.equal(model.steps.list(f.read()[idA]).length,41,'all 41 steps restored');
+  } finally {f.desk.clear();}
+});
+test('Regression: Desk Remove + Undo on a merged completion (stale skip: true) preserves it as a completion',async()=>{
+  const base=repeating({},idA,'Stretch',D);
+  const skipped=model.edit(base,idA,{done:D,skip:true,star:false},base[idA].t,200);
+  const completed=model.edit(base,idA,{done:D,star:false},base[idA].t,300);
+  const seed=model.merge(skipped,completed);
+  assert.equal(model.skipped({...seed[idA],id:idA}),false,'merged row is a completion, not a skip');
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Done  1').tap();
+    byText(f.home,'Stretch').tap();
+    const form=byClass(f.home,'dp-form dp-editor');
+    byText(form,'Remove').tap();
+    assert.equal(f.read()[idA].removed,true);
+    byText(f.body,'Undo').tap();
+    assert.equal(model.isLive(f.read()[idA]),true);
+    assert.equal(f.read()[idA].done,D);
+    assert.equal(model.skipped({...f.read()[idA],id:idA}),false,'Undo restores completion credit instead of Skipped');
+  } finally {f.desk.clear();}
+});
+test('Regression: Desk Remove + Undo on an event preserves its retained checklist',async()=>{
+  let seed=model.edit({},idA,{title:'Planning',day:D,steps:{s00000001:{text:'Draft agenda',on:true}}},0,100);
+  seed=model.edit(seed,idA,{kind:'event'},100,200);
+  assert.ok(seed[idA].steps && seed[idA].steps.s00000001,'event retains checklist in storage');
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Planning').tap();
+    const form=byClass(f.home,'dp-form dp-editor');
+    byText(form,'Remove').tap();
+    assert.equal(f.read()[idA].removed,true);
+    byText(f.body,'Undo').tap();
+    const back=f.read()[idA];
+    assert.equal(model.isLive(back),true);
+    assert.equal(back.kind,'event');
+    assert.ok(back.steps && back.steps.s00000001 && back.steps.s00000001.text==='Draft agenda' && back.steps.s00000001.on===true,'retained checklist and tick survive Event Remove -> Undo');
+  } finally {f.desk.clear();}
+});
+test('Regression: Desk Remove + Undo restores merged rows with Someday+repeat or event+deadline contradictions',async()=>{
+  // 1. Concurrent Someday move + repeat rule edit produces merged Someday + rec row.
+  const base1=model.edit({},idA,{title:'Someday loop',day:D},0,100);
+  const toSomeday=model.edit(base1,idA,{day:model.SOMEDAY},100,200);
+  const addRepeat=model.edit(base1,idA,{rec:model.rule({unit:'day'},D,idA)},100,250);
+  const merged1=model.merge(toSomeday,addRepeat);
+  assert.equal(merged1[idA].day,model.SOMEDAY);
+  assert.ok(merged1[idA].rec,'merged row carries Someday + rec');
+  // 2. Concurrent event conversion + deadline edit produces merged event + deadline row.
+  const idB='p-bbbbbbbbbbbbbbbbbbbbbbbb';
+  const base2=model.edit({},idB,{title:'Offsite',day:D},0,100);
+  const toEvent=model.edit(base2,idB,{kind:'event'},100,200);
+  const addDl=model.edit(base2,idB,{deadline:'2026-12-20'},100,250);
+  const merged2=model.merge(toEvent,addDl);
+  assert.equal(merged2[idB].kind,'event');
+  assert.equal(merged2[idB].deadline,'2026-12-20');
+  const seed=model.merge(merged1,merged2);
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    // Remove and Undo the merged Someday+repeat row.
+    byText(f.home,'Someday  1').tap();
+    byText(f.home,'Someday loop').tap();
+    byText(byClass(f.home,'dp-form dp-editor'),'Remove').tap();
+    assert.equal(f.read()[idA].removed,true);
+    byText(f.body,'Undo').tap();
+    assert.equal(model.isLive(f.read()[idA]),true,'merged Someday+repeat row restored');
+    assert.equal(f.read()[idA].day,model.SOMEDAY);
+    assert.equal(f.read()[idA].rec,undefined);
+    // Remove and Undo the merged event+deadline row.
+    byText(f.home,'Today  1').tap();
+    byText(f.home,'Offsite').tap();
+    byText(byClass(f.home,'dp-form dp-editor'),'Remove').tap();
+    assert.equal(f.read()[idB].removed,true);
+    byText(f.body,'Undo').tap();
+    assert.equal(model.isLive(f.read()[idB]),true,'merged event+deadline row restored');
+    assert.equal(f.read()[idB].kind,'event');
+    assert.equal(f.read()[idB].deadline,undefined);
+  } finally {f.desk.clear();}
+});
+test('Regression: merged Someday+time row hides time in Desk and clears it when moved to Today',async()=>{
+  const base=model.edit({},idA,{title:'Read paper',day:D},0,100);
+  const toSomeday=model.edit(base,idA,{day:model.SOMEDAY},100,200);
+  const addTime=model.edit(base,idA,{time:'09:00'},100,250);
+  const seed=model.merge(toSomeday,addTime);
+  assert.equal(seed[idA].day,model.SOMEDAY);
+  assert.equal(seed[idA].time,'09:00');
+  const f=fixture(sample,null,{seed});
+  try {
+    await ready();
+    byText(f.home,'Someday  1').tap();
+    const listText=f.home.textContent;
+    assert.equal(listText.includes('09:00'),false,'Someday row hides merge-left 09:00');
+    assert.equal(listText.includes('9:00'),false,'Someday row hides merge-left 9:00');
+    byText(f.home,'Today').tap();
+    const moved=f.read()[idA];
+    assert.equal(moved.day,D);
+    assert.equal(moved.time,'','moving merged Someday row to Today drops stale time');
+  } finally {f.desk.clear();}
 });

@@ -407,6 +407,10 @@
     let targetStory, lastOpened;
     let preview = null, fileSeq = 0, query = "", returnDate = "", archive = [], more = true;
     const agenda = () => model.merge(state.get("agenda"));
+    // The last day a task can be planned on. The day after it is the Someday marker (spec section 4).
+    const SOMEDAY = model.SOMEDAY || "9999-12-31", LAST = "9999-12-30";
+    const plannable = d => model.dateOK(d) && d <= LAST;
+    const isSomeday = r => model.isSomeday ? model.isSomeday(r) : r.day===SOMEDAY && r.kind!=="event";
     const board = $("div","dp-board");
     const cover = $("article","dp-cover");
     const feedback = $("div","dp-feedback"); feedback.setAttribute("role","status"); feedback.hidden = true;
@@ -430,12 +434,35 @@
       if (ok) { editing = null; paintTasks(patch.done ? r.id : null); updateActions(); }
       return ok;
     }
+    // The row as a restore patch. Steps go back as step patches (live steps only: a step deleted at birth is
+    // refused), since a row's stored steps carry stamps that edit() does not take.
+    const ROW_FIELDS = ["title","day","star","done","period","kind","time","endTime","end","tags","note","deadline","rec","issue"];
+    function restorePatch(r) {
+      const patch = {removed:false,restore:true};
+      for (const k of ROW_FIELDS) if (r[k] !== undefined) patch[k] = r[k];
+      if (model.skipped && model.skipped(r)) patch.skip = true;
+      // A merge can leave contradictions that readers ignore (Someday + repeat, event + deadline/repeat,
+      // bad end/time range); clear them on restore so Undo never fails rulesOK.
+      if (patch.kind === "event") {
+        if (patch.day === model.SOMEDAY) patch.kind = "";
+        else { delete patch.deadline; delete patch.rec; delete patch.skip; patch.done = ""; patch.star = false; }
+      }
+      if (patch.day === model.SOMEDAY) {
+        delete patch.rec; delete patch.end; delete patch.time; delete patch.endTime; patch.star = false;
+      }
+      if (patch.end && patch.end < patch.day) delete patch.end;
+      if (patch.endTime && (!patch.time || ((!patch.end || patch.end <= patch.day) && patch.endTime <= patch.time))) delete patch.endTime;
+      const steps = model.steps ? (patch.kind === "event" ? model.steps.list({...r,kind:""}) : model.steps.list(r)) : [];
+      if (steps.length) patch.steps = Object.fromEntries(steps.map(s=>[s.id,{text:s.text,order:s.order,...(s.on ? {on:true} : {})}]));
+      return patch;
+    }
+    // Removing a repeating task ends the series (spec 2.7): nothing follows it.
     function remove(r) {
       if (!change(r,{removed:true},true)) return;
       const stamp = agenda()[r.id].t;
-      notify("Task removed.",()=>{
+      notify(r.rec && !r.done ? "Task removed. It will not repeat." : "Task removed.",()=>{
         if (editing) { notify("Save or cancel your edit first."); return; }
-        if (saved(model.edit(agenda(),r.id,{...r,removed:false,restore:true},stamp,Date.now()))) {
+        if (saved(model.edit(agenda(),r.id,restorePatch(r),stamp,Date.now()))) {
           notify("Task restored."); paintTasks(); updateActions();
         }
       });
@@ -482,7 +509,7 @@
     function selectDate(date, focus=false, keepWeek=false) {
       if (editing) { notify("Save or cancel your edit first."); return; }
       updateDay();
-      if (!model.dateOK(date)) return;
+      if (!plannable(date)) return;
       planned=date < day ? day : date;
       showPlan(true);
       if (!keepWeek || tab!=="week") tab="today";
@@ -508,7 +535,7 @@
       // seven-day window doesn't move an hour on daylight saving weekends.
       const offset = (Date.parse(planned)-Date.parse(day))/86400000 % 7;
       let start = model.shift(planned,-offset);
-      if (!model.dateOK(model.shift(start,6))) start=model.shift("9999-12-31",-6);
+      if (!plannable(model.shift(start,6))) start=model.shift(LAST,-6);
       const end = model.shift(start,6);
       const totals = new Map();
       for (let i=0; i<7; i++) {
@@ -518,7 +545,7 @@
       reset.hidden = planned===day;
       reset.textContent = reset.hidden ? "" : "Today";
       previousWeek.disabled = start===day;
-      nextWeek.disabled = !model.dateOK(model.shift(planned,7));
+      nextWeek.disabled = !plannable(model.shift(planned,7));
       const sameMonth = start.slice(0,7)===end.slice(0,7);
       const label = format(start)+"–"+(sameMonth ? Number(end.slice(-2)) : format(end))+
         (end.slice(0,4)!==day.slice(0,4) ? " ’"+end.slice(2,4) : "");
@@ -612,7 +639,7 @@
         }
       }
       title=title.replace(/,$/,"").trimEnd();
-      if (!title || !model.dateOK(date) || date<day) return null;
+      if (!title || !plannable(date) || date<day) return null;
       return {title,date,period};
     }
     const hint=$("div","dp-schedule-hint");
@@ -664,7 +691,7 @@
     const filters = $("div","dp-tabs"); filters.setAttribute("role","group"); filters.setAttribute("aria-label","Task list");
     const list = $("div","dp-list"), footer = $("div","dp-foot");
     const filterButtons = {};
-    for (const [key,label] of [["today","Today"],["week","Week"],["later","Later"],["done","Done"]]) {
+    for (const [key,label] of [["today","Today"],["week","Week"],["later","Later"],["someday","Someday"],["done","Done"]]) {
       const b = button(label,"dp-filter",()=>{ if (editing) {notify("Save or cancel your edit first.");return;} tab=key; if (key==="week") showPlan(true); expanded=5; paintTasks(); });
       if (key==="week") b.dataset.overview="";
       filterButtons[key] = b; filters.append(b);
@@ -702,28 +729,68 @@
       const f = $("form","dp-form dp-editor");
       const field = $("input"); field.value = r.title; field.maxLength = 180; field.required = true;
       field.setAttribute("aria-label","Edit task");
-      const date = $("input"); date.type = "date"; date.required = true; date.value = r.day;
-      date.min = "1900-01-01"; date.max = "9999-12-31"; date.setAttribute("aria-label","Planned date, Eastern time");
+      // The date input stops at Dec 30, 9999: Dec 31 is the Someday marker, chosen with its own shortcut.
+      const event = r.kind==="event", wasSomeday = isSomeday(r);
+      const date = $("input"); date.type = "date"; date.required = true; date.value = plannable(r.day) ? r.day : "";
+      date.min = "1900-01-01"; date.max = LAST; date.setAttribute("aria-label","Planned date, Eastern time");
       const save = $("button","dp-add","Save"); save.type = "submit"; save.dataset.dpWrite = "";
       const period=timePicker(r.period,"Time of day");
       const schedule=$("div","dp-schedule");
       schedule.append(date,period);
       const shortcuts=$("div","dp-dates");
+      // Someday is a toggle among the date shortcuts (never for an event). It saves nothing by itself.
+      let someday = wasSomeday && !event;
+      const later = event ? null : button("Someday","dp-link",()=>{ setSomeday(!someday); save.focus(); });
+      function setSomeday(on) {
+        someday = on;
+        date.disabled = on;
+        if (!on && !date.value) date.value = today();
+        if (!later) return;
+        later.setAttribute("aria-pressed",String(on));
+        later.title = on ? "Filed under Someday. Choose a date or press again to plan it"
+          : r.rec ? "File under Someday, with no date. It will not repeat." : "File under Someday, with no date";
+      }
       for (const [offset,name] of [[0,"Today"],[1,"Tomorrow"],[7,"In a week"]]) {
         shortcuts.append(button(name,"dp-link",()=>{
+          setSomeday(false);
           date.value=model.shift(today(),offset);
           save.focus();
         }));
       }
-      f.append(field,schedule,shortcuts,save,button("Cancel","dp-link",()=>{ editing=null; paintTasks(); }),
-        button("Remove","dp-link dp-remove",()=>remove(r),true));
+      if (later) shortcuts.append(later);
+      setSomeday(someday);
+      const drop = button("Remove","dp-link dp-remove",()=>remove(r),true);
+      f.append(field,schedule,shortcuts,save,button("Cancel","dp-link",()=>{ editing=null; paintTasks(); }),drop);
+      // Removing an open repeating task removes this occurrence and stops upcoming repeats.
+      // Removing an already-completed occurrence leaves its already-scheduled successor alone.
+      if (r.rec && !event && !wasSomeday) {
+        if (r.done) {
+          drop.title = "Remove this completed occurrence";
+          drop.setAttribute("aria-label","Remove "+r.title);
+          f.append($("p","dp-note","Removing a completed occurrence leaves upcoming repeats alone."));
+        } else {
+          drop.title = "Remove this task. It will not repeat.";
+          drop.setAttribute("aria-label","Remove "+r.title+". It will not repeat.");
+          f.append($("p","dp-note","Removing a repeating task ends it. It will not repeat."));
+        }
+      }
       f.onsubmit = e=>{
         e.preventDefault();
-        if (!field.value.trim() || !model.dateOK(date.value)) return;
+        const target = someday ? SOMEDAY : date.value;
+        if (!field.value.trim() || (!someday && !plannable(date.value))) return;
         updateDay();
-        if (change(r,{title:field.value.trim(),day:date.value,period:period.value},true)) {
-          if (!r.done && date.value<=day) planned=day;
-          if (!r.done) tab = date.value<=day || (tab==="today" && date.value===planned) ? "today" : "later";
+        const patch = {title:field.value.trim(),day:target,period:period.value};
+        // A Someday row holds no rule: filing a repeating task there stops the repeat in the same edit.
+        const stops = someday && !wasSomeday && !!r.rec;
+        if (stops) patch.rec = null;
+        if (change(r,patch,true)) {
+          if (someday) {
+            if (!r.done) tab = "someday";
+            if (!wasSomeday) notify(stops ? "Moved to Someday. It will not repeat." : "Moved to Someday.");
+          } else {
+            if (!r.done && target<=day) planned=day;
+            if (!r.done) tab = target<=day || (tab==="today" && target===planned) ? "today" : "later";
+          }
           revealTask(r.id);
         }
       };
@@ -733,10 +800,11 @@
       const row = $("div","dp-row" + (r.done ? " dp-finished" : ""));
       row.dataset.motionKey=r.id;
       const event = r.kind==="event";
+      const skipped = !!model.skipped?.(r);
       const complete = event ? $("span","dp-event-mark","◷") : button(r.done ? "✓" : "","dp-check",()=>{
         if (change(r,{done:r.done ? "" : today(),star:false})) {
           const updated = {...agenda()[r.id],id:r.id};
-          notify(r.done ? "Task reopened." : "Task completed.",()=>{if(change(updated,{done:r.done,star:r.star})) notify("Change undone.");});
+          notify(r.done ? "Task reopened." : "Task completed.",()=>{if(change(updated,skipped ? {done:r.done,skip:true,star:r.star} : {done:r.done,star:r.star})) notify("Change undone.");});
         }
       },true);
       if (event) complete.setAttribute("aria-hidden","true");               // decorative: the row says "Event"
@@ -751,16 +819,19 @@
       },true);
       edit.title = event ? "Edit event or date" : "Edit task, date or time of day"; content.append(edit);
       const meta = $("div","dp-meta");
-      if (event || r.time) {
+      if (event || (!isSomeday(r) && r.time)) {
         const timing=opts.timing?.(r,tab==="today" ? planned : day) || r.time || "All day";
         meta.append($("span","dp-period-name",(event ? "Event · " : "")+timing));
       }
       if (r.period) meta.append($("span","dp-period-name",periods[r.period]));
       if (r.done) meta.append($("span","",format(r.done)));
       else if (!event && r.day < day) meta.append($("span","dp-carry","From "+format(r.day)));
+      else if (isSomeday(r)) meta.append($("span","",window.PlannerUI?.dayLabel?.(r,day) || "Someday"));
       else if (tab==="later") meta.append($("span","",r.day === model.shift(day,1) ? "Tomorrow" : format(r.day)));
       if (r.issue) meta.append(link("Dispatch · "+format(r.issue),"#dispatch/"+r.issue));
       if (meta.childNodes.length) content.append(meta);
+      // Deadline, repeat, steps, note and Skipped. Optional: the desk works without planner-ui.js.
+      try { window.PlannerUI?.badges?.(content,r,day); } catch {}
       window.Filters?.chips(content,r.tags);
       row.append(complete,content);
       if (!r.done && !event) {
@@ -834,7 +905,7 @@
       for (const k of Object.keys(filterButtons)) {
         const item = filterButtons[k]; item.setAttribute("aria-pressed", String(tab===k));
         if (k==="week") {item.setAttribute("aria-label","Week overview");continue;}
-        const label = ({today:planned===day ? "Today" : format(planned),later:"Later",done:"Done"})[k];
+        const label = ({today:planned===day ? "Today" : format(planned),later:"Later",someday:"Someday",done:"Done"})[k];
         const total = (k==="today" ? selected : all[k]).length;
         item.textContent=label+(k==="today" && planned!==day ? " · " : "  ")+total;
         const mixed=(k==="today" ? selected : all[k]).some(r=>r.kind==="event");
@@ -851,13 +922,14 @@
       const before=motion && previous===tab && motion.measure(list,".dp-row");
       paintedTab=tab;
       list.replaceChildren(); footer.replaceChildren();
-      if (!rows.length) list.append($("p","dp-empty",({today:planned===day ? "Nothing due. The day is yours." : "Nothing planned for "+format(planned)+".",later:"Nothing scheduled ahead.",done:"Completed tasks will appear here."})[tab]));
+      if (!rows.length) list.append($("p","dp-empty",({today:planned===day ? "Nothing due. The day is yours." : "Nothing planned for "+format(planned)+".",later:"Nothing scheduled ahead.",someday:"Nothing filed under Someday.",done:"Completed tasks will appear here."})[tab]));
       for (const r of visible) list.append(r.id === editing ? editor(r) : taskRow(r));
       if (rows.length > expanded) footer.append(button("Show "+(rows.length-expanded)+" more","dp-link",()=>{if(editing){notify("Save or cancel your edit first.");return;}expanded=rows.length;paintTasks();}));
       if (rows.length && !editing) {
         const tips=$("details","task-tips");
         tips.append($("summary","","Task controls"),$("p","dp-note",tab==="today" && planned===day
           ? "Tap a task to edit it. Star up to three priorities. The arrow moves a task to tomorrow."
+          : tab==="someday" ? "Tap a task to give it a date. Today moves it onto today’s list."
           : "Tap a task to change its name, date or time of day. Dates follow Eastern time."));
         footer.append(tips);
       }
@@ -1331,13 +1403,13 @@
     function findTasks(match) {
       if (!active()) return [];
       const groups=deskGroups();
-      return ["today","later","done"].flatMap(k=>groups[k].filter(r=>match(r.title)).map(r=>({
-        label:r.title, priority:k==="today" && r.star, detail:({today:"Today",later:"Later",done:"Done"})[k],
+      return ["today","later","someday","done"].flatMap(k=>(groups[k] || []).filter(r=>match(r.title)).map(r=>({
+        label:r.title, priority:k==="today" && r.star, detail:({today:"Today",later:"Later",someday:"Someday",done:"Done"})[k],
         jump() {
           if (!active()) return null;
           if (editing) { notify("Save or cancel your edit first."); return list.querySelector(".dp-editor"); }
           const now=deskGroups();
-          const group=["today","later","done"].find(t=>now[t].some(item=>item.id===r.id));
+          const group=["today","later","someday","done"].find(t=>(now[t] || []).some(item=>item.id===r.id));
           if (!group) { notify("This task is no longer available.");return board; }
           if (group==="today") planned=day;
           tab=group;revealTask(r.id);

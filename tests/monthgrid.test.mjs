@@ -230,3 +230,94 @@ test('hostile and empty input never throws',()=>{
   const g=MG.build({'d-20261216-y':{title:'<img>',day:'2026-03-02',end:'2026-03-01',t:1,done:'',star:false,issue:''}},2026,3);
   assert.deepEqual(titles(day(g,'2026-03-02').items),['<img>']);
 });
+
+const AG=sandbox.window.AppState.agenda;
+
+test('open Someday rows never become items or segments; their deadlines still show',()=>{
+  const s=src(
+    {id:'p-'+'a'.repeat(24),title:'Someday plain',day:AG.SOMEDAY},
+    {id:'p-'+'b'.repeat(24),title:'Someday due',day:AG.SOMEDAY,deadline:'2026-03-10',deadlineAt:10},
+    {title:'Real',day:'2026-03-10'},
+  );
+  assert.ok(AG.between(s,'2026-03-01','2026-03-31').every(r=>r.day!==AG.SOMEDAY),'between() leaves Someday out');
+  const g=MG.build(s,2026,3);
+  const all=plain(g.weeks.flatMap(w=>w.days.flatMap(d=>titles(d.items))));
+  assert.deepEqual(all,['Real']);
+  assert.equal(g.items,1);
+  assert.equal(g.weeks.flatMap(w=>[...w.segments]).length,0);
+  assert.deepEqual(titles(day(g,'2026-03-10').deadlines),['Someday due']);
+  // December 9999 holds the sentinel day; the open Someday row is not there either.
+  const z=MG.build(s,9999,12);
+  if (z) assert.equal(z.weeks.flatMap(w=>w.days.flatMap(d=>d.items)).length,0);
+});
+
+test('deadlines: on their in-month day, by title then id; events, done and outside days excluded',()=>{
+  const s=src(
+    {id:'p-'+'2'.repeat(24),title:'Beta',day:'2026-03-02',deadline:'2026-03-12',deadlineAt:10},
+    {id:'p-'+'1'.repeat(24),title:'Beta',day:'2026-03-20',deadline:'2026-03-12',deadlineAt:10},
+    {title:'Alpha',day:'2026-02-10',deadline:'2026-03-12',deadlineAt:10},
+    {title:'Done',day:'2026-03-02',deadline:'2026-03-12',deadlineAt:10,done:'2026-03-03',doneAt:10},
+    {title:'Event',day:'2026-03-02',kind:'event',kindAt:10,deadline:'2026-03-12',deadlineAt:10},
+    {title:'Before',day:'2026-03-02',deadline:'2026-02-28',deadlineAt:10},
+    {title:'After',day:'2026-03-02',deadline:'2026-04-01',deadlineAt:10},
+  );
+  const g=MG.build(s,2026,3);
+  const d=day(g,'2026-03-12');
+  assert.deepEqual(plain(d.deadlines.map(r=>[r.title,r.id])),
+    [['Alpha',d.deadlines[0].id],['Beta','p-'+'1'.repeat(24)],['Beta','p-'+'2'.repeat(24)]]);
+  // Each deadline is an Item: the row copy plus the view flags.
+  assert.equal(d.deadlines[0].event,false); assert.equal(d.deadlines[0].completed,false);
+  assert.equal(d.deadlines[0].deadline,'2026-03-12');
+  // Only that day holds them; April 1 is a trailing cell of March and stays empty.
+  for (const w of g.weeks) for (const x of w.days) if (x.date!=='2026-03-12') assert.equal(x.deadlines.length,0,x.date);
+  assert.equal(day(g,'2026-04-01').inMonth,false);
+  assert.deepEqual(titles(day(MG.build(s,2026,4),'2026-04-01').deadlines),['After']);
+  assert.deepEqual(titles(day(MG.build(s,2026,2),'2026-02-28').deadlines),['Before']);
+});
+
+test('deadlines take no lane and never count toward items, shown or more',()=>{
+  const rows=[
+    {title:'L0',day:'2026-03-02',end:'2026-03-06'},{title:'L1',day:'2026-03-03',end:'2026-03-05'},
+    {title:'x1',day:'2026-03-04'},{title:'x2',day:'2026-03-04'},
+  ];
+  // Planned Someday, so the only difference between the two grids is the six deadlines on the 4th.
+  const flagged=[...Array(6)].map((_,i)=>({title:'D'+i,day:AG.SOMEDAY,deadline:'2026-03-04',deadlineAt:10}));
+  for (const max of [undefined,0,1,2,3]) {
+    const a=MG.build(src(...rows),2026,3,{maxPerDay:max}), b=MG.build(src(...rows,...flagged),2026,3,{maxPerDay:max});
+    const strip=g=>plain(g.weeks.map(w=>({lanes:w.lanes,visible:w.visibleLanes,segs:[...w.segments].map(x=>[x.title,x.lane,x.hidden]),
+      days:w.days.map(x=>[x.date,x.bars,x.shown,x.more,titles(x.items)])})));
+    assert.deepEqual(strip(b),strip(a),'maxPerDay '+max);
+    assert.equal(day(b,'2026-03-04').deadlines.length,6);
+    assert.equal(b.items,a.items);
+  }
+});
+
+test('a deadline row is a copy that agenda.edit() accepts as expected',()=>{
+  const id='p-'+'c'.repeat(24);
+  const s=src({id,title:'Report',day:'2026-03-20',deadline:'2026-03-12',deadlineAt:10,star:true,starAt:10});
+  const g=MG.build(s,2026,3);
+  const row=day(g,'2026-03-12').deadlines[0];
+  assert.equal(row.id,id);
+  const next=AG.edit(s,id,{title:'Report v2'},row,50);
+  assert.ok(next,'edit accepts the deadline row');
+  assert.equal(next[id].title,'Report v2');
+  row.title='mutated';
+  assert.equal(s[id].title,'Report','the row is a copy');
+  // The planned item and the deadline are separate copies of the same row.
+  const item=day(g,'2026-03-20').items[0];
+  assert.notEqual(item,row);
+  assert.ok(AG.edit(s,id,{title:'x'},item,50));
+});
+
+test('deadlines survive hostile input and a missing deadlinesBetween',()=>{
+  for (const dl of ['2026-02-30','x',5,null,'9999-12-31'])
+    assert.ok(MG.build(src({title:'Bad',day:'2026-03-02',deadline:dl,deadlineAt:10}),2026,3)
+      .weeks.every(w=>w.days.every(d=>d.deadlines.every(r=>r.deadline>='2026-03-01'&&r.deadline<='2026-03-31'))));
+  const keep=AG.deadlinesBetween;
+  try {
+    delete AG.deadlinesBetween;
+    const g=MG.build(src({title:'A',day:'2026-03-02',deadline:'2026-03-05',deadlineAt:10}),2026,3);
+    assert.ok(g);
+    assert.equal(day(g,'2026-03-05').deadlines.length,0);
+  } finally { AG.deadlinesBetween=keep; }
+});

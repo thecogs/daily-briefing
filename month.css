@@ -3,7 +3,7 @@
   font:1rem/1.35 var(--font-ui);color:var(--ink);padding-bottom:var(--chrome-bottom);
   overflow-anchor:none;min-width:0;
 }
-#view-month :where(h1,h2,p) {margin:0}
+#view-month :where(h1,h2,h3,p) {margin:0}
 #view-month button {
   appearance:none;display:flex;align-items:center;justify-content:center;gap:.35rem;
   background:none;border:none;min-width:0;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;
@@ -33,6 +33,12 @@
 #view-month .mo-day[aria-current] {background:color-mix(in srgb,var(--accent-wash) 45%,var(--solid))}
 .mo-day span {display:grid;place-content:center;width:32px;height:32px;border-radius:50%;font-variant-numeric:tabular-nums}
 .mo-day[aria-current] span {background:var(--action);color:var(--action-ink);font-weight:730}
+/* Deadline flag: a shape and a count (the day's label says "N deadlines"), never colour alone. */
+#view-month .mo-day .mo-flag {
+  position:absolute;top:6px;right:5px;display:inline-flex;align-items:center;width:auto;height:auto;min-height:1.35rem;
+  padding:0 .38rem;border-radius:.7rem;background:var(--brick-wash);color:var(--brick);box-shadow:inset 0 0 0 1px currentColor;
+  font-size:.74rem;font-weight:700;line-height:1.35rem;white-space:nowrap;pointer-events:none;
+}
 .mo-band,.mo-lines {pointer-events:none;z-index:1}
 .mo-band button,.mo-lines button {pointer-events:auto}
 .mo-band {grid-area:2/1/3/-1;row-gap:.18rem}
@@ -78,6 +84,9 @@
 #view-month .mo-detail.mo-task::before {display:none}
 .mo-detail strong {font-weight:610}
 .mo-detail small {font-size:.84rem}
+.mo-section {font:650 .84rem/1.2 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);padding-top:.25rem}
+#view-month .mo-due {box-shadow:inset 3px 0 var(--brick)}
+#view-month .mo-detail .pl-badges {justify-self:start}
 #view-month .mo-add {min-height:46px;border-radius:2rem;background:var(--action);color:var(--action-ink);width:100%;font-weight:660}
 /* Touch tablets: grid bars and single-day items are 44px targets too. Desktop pointers keep the compact grid. */
 @media (pointer:coarse) {
@@ -104,6 +113,10 @@
 .mo-phone .mo-legend:not(:empty) {padding:.3rem .45rem}
 #view-month.mo-phone .mo-span {min-height:44px;font-size:.93rem;padding:.45rem .65rem;background:var(--accent-wash);color:var(--accent)}
 #view-month.mo-phone .mo-span.mo-event {background:var(--teal-wash);color:var(--teal)}
+/* A phone column is about 50px wide: the flag sits under a smaller date instead of beside it. */
+#view-month.mo-phone .mo-day {padding-top:2px}
+#view-month.mo-phone .mo-day span:not(.mo-flag) {width:28px;height:28px}
+#view-month.mo-phone .mo-day .mo-flag {top:auto;right:auto;bottom:0;left:50%;transform:translateX(-50%);min-height:0;padding:0 .22rem;font-size:.62rem;line-height:.85rem}
 .mo-key {font-variant-numeric:tabular-nums;font-weight:740}
 .mo-span .mo-key {order:-1;min-width:1.3rem}
 .mo-phone .mo-lines {

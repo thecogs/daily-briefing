@@ -354,3 +354,148 @@ test('Home, End and paging stop at the first and last valid days',()=>{
   a.key('1900-01-01','End');
   assert.equal(a.day('1900-01-07').tabIndex,0);
 });
+
+// A PlannerUI stand-in: badges appends one .pl-badges node with words, as the real module does.
+function plannerStub(a,{fail=false}={}) {
+  const seen=[];
+  a.window.PlannerUI={
+    badges(parent,row,today) {
+      if (fail) throw new Error('broken');
+      seen.push([row.id,row.title,today]);
+      const node=a.document.createElement('span');
+      node.className='pl-badges';
+      node.textContent=row.deadline ? 'Due '+row.deadline : 'No deadline';
+      parent.append(node);
+    },
+    dayLabel(row) {
+      if (fail) throw new Error('broken');
+      return row.day==='9999-12-31' ? 'Someday' : 'Day '+row.day;
+    }
+  };
+  return seen;
+}
+const someday='9999-12-31';
+
+test('A day with deadlines shows a flag with its count, in words in the day label',()=>{
+  const a=app([{title:'Essay',deadline:'2026-12-18'},{title:'Taxes',day:someday,deadline:'2026-12-18'},
+    {title:'Form',day:'2026-12-20',deadline:'2026-12-22'},{title:'Plain'}]);
+  const flag=a.day('2026-12-18').querySelector('.mo-flag');
+  assert.equal(flag.textContent,'⚑ 2');
+  assert.equal(flag['aria-hidden'],'true');
+  assert.equal(flag.title,'2 deadlines');
+  assert.equal(a.day('2026-12-18')['aria-label'],'Friday, December 18, 2026, 0 items, 2 deadlines');
+  assert.equal(a.day('2026-12-22')['aria-label'],'Tuesday, December 22, 2026, 0 items, 1 deadline');
+  assert.equal(a.day('2026-12-22').querySelector('.mo-flag').textContent,'⚑ 1');
+  // Deadlines are not items, and a day without one has no flag.
+  assert.equal(a.day(today)['aria-label'],'Wednesday, December 16, 2026, 2 items');
+  assert.equal(a.day(today).querySelector('.mo-flag'),undefined);
+  // The Someday task is never drawn on a day.
+  assert.doesNotMatch(a.view.querySelector('.mo-stack').text,/Taxes/);
+});
+
+test('The day dialog lists deadlines in their own section, with badges, and opens the shared editor',()=>{
+  const a=app([{title:'Zebra report',day:'2026-12-20',deadline:'2026-12-18'},{title:'Apple form',day:someday,deadline:'2026-12-18'},
+    {title:'Lunch',day:'2026-12-18',time:'12:30'}]);
+  const seen=plannerStub(a);
+  a.day('2026-12-18').focus();
+  a.day('2026-12-18').onclick();
+  const dialog=a.view.querySelector('.mo-dialog');
+  assert.equal(dialog.querySelector('.mo-section').text,'Deadlines');
+  const section=dialog.querySelector('.mo-deadlines');
+  assert.equal(section['aria-labelledby'],'mo-day-deadlines');
+  const flags=section.querySelectorAll('.mo-detail');
+  assert.deepEqual(flags.map(b=>b.children[0].textContent),['Apple form','Zebra report']);
+  assert.deepEqual(flags.map(b=>b.children[1].textContent),['Deadline · Planned Someday','Deadline · Planned Day 2026-12-20']);
+  assert.ok(flags.every(b=>b.dataset.list==='deadline' && b.matches('.mo-due')));
+  // Detail rows are named by their content, so the badge words are part of the name.
+  assert.ok(flags.every(b=>b['aria-label']===undefined));
+  assert.equal(flags[0].querySelector('.pl-badges').textContent,'Due 2026-12-18');
+  // Badges on the scheduled item and on both deadlines, with the Eastern today.
+  assert.deepEqual(seen.map(s=>s[1]).sort(),['Apple form','Lunch','Zebra report']);
+  assert.ok(seen.every(s=>s[2]===today));
+  // The scheduled item stays in the main list, outside the section.
+  assert.ok(dialog.querySelector('.mo-list').text.includes('Lunch'));
+  assert.ok(!section.text.includes('Lunch'));
+  // Opening a deadline hands the full row to the Focus editor; Month writes nothing.
+  const before=JSON.stringify(a.source());
+  flags[1].onclick();
+  const [kind,row,,opener]=a.calls.at(-1);
+  assert.equal(kind,'edit');
+  assert.equal(row.title,'Zebra report');
+  assert.equal(row.deadline,'2026-12-18');
+  assert.ok(a.window.AppState.agenda.edit(a.source(),row.id,{title:'Zebra'},row,1e6),'the row is a valid expected copy');
+  assert.equal(opener,a.day('2026-12-18'));
+  assert.equal(dialog.open,false);
+  assert.equal(JSON.stringify(a.source()),before);
+});
+
+test('No deadline section without deadlines, and a missing or failing PlannerUI leaves the dialog working',()=>{
+  const a=app([{title:'Plain'},{title:'Due',day:'2026-12-20',deadline:'2026-12-21'}]);
+  a.day(today).onclick();
+  const dialog=a.view.querySelector('.mo-dialog');
+  assert.equal(dialog.querySelector('.mo-section'),undefined);
+  assert.equal(dialog.querySelector('.pl-badges'),undefined);
+  assert.match(dialog.text,/Plain/);
+  dialog.querySelector('.mo-close').onclick();
+  a.flush();
+  plannerStub(a,{fail:true});
+  a.day('2026-12-21').onclick();
+  assert.match(dialog.querySelector('.mo-deadlines').text,/Due/);
+  assert.match(dialog.querySelector('.mo-deadlines').querySelector('.mo-detail').children[1].textContent,/Planned Sunday, December 20, 2026/);
+  assert.match(dialog.text,/Nothing scheduled/);
+});
+
+test('An open day redraws when only its deadlines change, keeping focus on the same entry',()=>{
+  const a=app([{title:'Both',deadline:today},{title:'Elsewhere',day:'2026-12-28',deadline:'2026-12-29'}]);
+  a.day(today).onclick();
+  const dialog=a.view.querySelector('.mo-dialog');
+  // The same task is listed twice: planned today and due today.
+  const both=dialog.querySelectorAll('.mo-detail').filter(b=>b.text.includes('Both'));
+  assert.equal(both.length,2);
+  const due=both.find(b=>b.dataset.list==='deadline');
+  due.focus();
+  // A Someday task gains a deadline today: between() is unchanged, only the deadlines are.
+  a.add({title:'Later',day:someday});
+  const id=Object.keys(a.source()).find(k=>a.source()[k].title==='Later');
+  assert.equal(dialog.querySelector('.mo-deadlines').querySelectorAll('.mo-detail').length,1);
+  a.save(id,{deadline:today},{...a.source()[id],id});
+  assert.match(dialog.querySelector('.mo-deadlines').text,/Later/);
+  assert.notEqual(a.document.activeElement,due,'redrawn');
+  assert.equal(a.document.activeElement.dataset.list,'deadline');
+  assert.match(a.document.activeElement.text,/^Both/);
+  // The grid flag follows the change too.
+  assert.equal(a.day(today).querySelector('.mo-flag').textContent,'⚑ 2');
+  // A deadline change on another day leaves the open day alone.
+  const kept=a.document.activeElement;
+  const other=Object.keys(a.source()).find(k=>a.source()[k].title==='Elsewhere');
+  a.save(other,{deadline:'2026-12-30'},{...a.source()[other],id:other});
+  assert.equal(a.document.activeElement,kept);
+  assert.equal(a.day('2026-12-30').querySelector('.mo-flag').textContent,'⚑ 1');
+  assert.equal(a.day('2026-12-29').querySelector('.mo-flag'),undefined);
+  // The focused deadline is cleared: its entry goes and focus moves to Add item.
+  const b=Object.keys(a.source()).find(k=>a.source()[k].title==='Both');
+  a.save(b,{deadline:''},{...a.source()[b],id:b});
+  assert.equal(dialog.querySelector('.mo-deadlines').querySelectorAll('.mo-detail').length,1);
+  assert.equal(a.document.activeElement,dialog.querySelector('.mo-add'));
+  assert.equal(a.calls.length,0,'Month never opened the editor or wrote on its own');
+});
+
+test('A Someday deadline in another month redraws only that month',()=>{
+  const a=app([{title:'Later',day:someday}]);
+  const dec=a.day(today), feb=a.day('2027-02-01');
+  const id=Object.keys(a.source())[0];
+  a.save(id,{deadline:'2027-01-05'},{...a.source()[id],id});
+  assert.equal(a.day('2027-01-05').querySelector('.mo-flag').textContent,'⚑ 1');
+  assert.equal(a.day(today),dec,'December was not redrawn');
+  assert.equal(a.day('2027-02-01'),feb,'February was not redrawn');
+});
+
+test('Regression: skipped occurrence is labeled Skipped task, not Completed task, in Month cell and dialog',()=>{
+  const a=app([{title:'Stretch',day:today,done:today,skip:true}]);
+  const cellBtn=a.view.querySelector('.mo-single');
+  assert.match(cellBtn['aria-label'],/^Skipped task · Stretch$/);
+  a.day(today).onclick();
+  const detail=a.view.querySelector('.mo-dialog').querySelector('.mo-detail');
+  assert.equal(detail.children[1].textContent,'Skipped task');
+  assert.doesNotMatch(detail.text,/Completed task/);
+});

@@ -202,6 +202,24 @@
 .fc-planner > a::after {content:"›";margin-left:.4rem;font-size:1.25rem}
 .fc-planner > a:hover {text-decoration:underline}
 
+/* Planner details on task rows: badges, notes and the "More" tray (planner.css styles the pieces). */
+#view-focus .fc-body .fc-more {
+  display:inline-flex;align-items:center;min-height:44px;padding-inline:0;font-size:.84rem;font-weight:620;
+}
+.fc-more::after {content:"";width:.4rem;height:.4rem;margin-left:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.12rem) rotate(45deg)}
+.fc-more[aria-expanded=true]::after {transform:translateY(.12rem) rotate(-135deg)}
+.fc-body .pl-badges {margin-top:.15rem}
+.fc-body .pl-note {margin-top:.2rem}
+.fc-body .pl-tray {padding-top:.15rem}
+.fc-task:has(.pl-badges,.pl-note,.fc-more) {align-items:flex-start}
+#view-focus .fc-done .fc-skipped {font-style:italic}
+.fc-deadlines h2 .fc-count {color:var(--ink-soft)}
+.fc-sheet .pl-field[hidden] {display:none}
+.fc-sheet .fc-editor input:disabled {opacity:.55;cursor:not-allowed}
+@media (forced-colors:active) {
+  .fc-more::after {border-color:CanvasText}
+}
+
 /* Workspace schedule: the day's events in a time column of tinted blocks, each with its own coloured rule.
    Tones come from the subject palette (data-tone), so light, dark and every scene keep checked contrast. */
 html[data-workspace] #view-focus h1 {font:720 clamp(2rem,4vw,2.5rem)/1.1 var(--font-ui)}

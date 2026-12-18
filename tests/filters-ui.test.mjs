@@ -33,7 +33,7 @@ function app(rows=[task],{quick=false}={}) {
   let at=Date.parse(today+'T15:59:25Z'), timer, delay, sync, flip=null, nextId=1;
   const pending=new Set(), cleared=[];
   class Clock extends Date { static now(){ if (flip) { flip.push(flip.shift()); return flip[0]; } return at; } }
-  const env=vm.createContext({window,document,location,crypto,Date:Clock,
+  const env=vm.createContext({window,document,location,crypto,URL,Date:Clock,
     setTimeout(fn,ms){ const id=nextId++; if(fn.name==='tick') {timer=fn;delay=ms;pending.add(id);} return id; },
     clearTimeout(id){ cleared.push(id); pending.delete(id); }});
   const files=['state.js','filters.js','focus.js'].concat(quick ? ['quickentry.js','quickadd.js'] : []);
@@ -73,7 +73,7 @@ function app(rows=[task],{quick=false}={}) {
 
 test('Built-ins, counts, route selection and clearing use the shell route',()=>{
   const a=app([task,{title:'Class',kind:'event',tags:['study']},{title:'Read',day:'2026-07-01',tags:['study']}]);
-  assert.deepEqual(a.all('ft-option').map(b=>b.text),['Do now 2','Overdue 1','Calls 1','Errands 0','Study 2','Training 0']);
+  assert.deepEqual(a.all('ft-option').map(b=>b.text),['Do now 2','Overdue 1','Calls 1','Errands 0','Study 2','Training 0','Deadlines 0','Someday 0']);
   a.filter('study').onclick();
   assert.equal(a.location.hash,'#focus/study');a.visit();
   assert.equal(a.filter('study')['aria-pressed'],'true');
@@ -354,4 +354,59 @@ test('Filters.chips on desk rows link to Focus with the same routes',()=>{
   chips[0].onclick();assert.equal(location.hash,'#focus/calls');
   location.hash='#learn/study';
   chips[1].onclick();assert.equal(location.hash,'#focus/tag-work','another view\'s route is not mistaken for a filter');
+});
+
+test('Someday and Deadlines built-ins, and the Someday bucket heading',()=>{
+  const a=app([task,{title:'Learn piano',day:'9999-12-31'},{title:'Taxes',deadline:'2026-07-01'},
+    {title:'Renew passport',day:'2026-07-20',deadline:'2026-07-06'}]);
+  assert.equal(a.filter('deadlines').text,'Deadlines 2');
+  assert.equal(a.filter('someday').text,'Someday 1');
+  // Without someday:true a Someday task never matches: not in Do now, not in the plain day.
+  assert.doesNotMatch(a.first('fc-tasks').text,/Learn piano/);
+  a.filter('someday').onclick();a.visit();
+  assert.equal(a.location.hash,'#focus/someday');
+  const shown=a.first('ft-results').text;
+  assert.match(shown,/Showing: Someday.*Someday.*Learn piano/);
+  assert.doesNotMatch(shown,/undefined|9999|Dec 31/);
+  assert.equal(a.button('Star Learn piano'),undefined,'a Someday task holds no star');
+  a.visit('#focus/deadlines');
+  assert.match(a.first('ft-results').text,/Showing: Deadlines.*Taxes.*Renew passport/);
+});
+
+test('The filter editor saves and prefills Deadline, Checklist, Someday and Repeating',()=>{
+  const id0='p-'+'0'.repeat(24);
+  const a=app([{title:'Water plants',deadline:'2026-07-01'},
+    {title:'Pack',steps:{s00000001:{text:'Shoes',order:1}}},{title:'Learn piano',day:'9999-12-31'}]);
+  // Give the first task a daily rule through the model, as the editor would.
+  const model=a.state.agenda, row=model.between(a.data.agenda,today,today).find(r=>r.id===id0);
+  a.data.agenda=model.edit(a.data.agenda,id0,{rec:model.rule({unit:'day',every:1},row.day,id0)},row,500);
+  assert.ok(a.data.agenda);a.sync('agenda');
+  a.button('New filter').onclick();
+  for (const [key,values] of [['deadline',['any','set','none','late','today','week']],['steps',['any','has','open','none']]])
+    assert.deepEqual(a.field(key).childNodes.map(o=>o.value),values);
+  assert.equal(a.field('deadline').value,'any');assert.equal(a.field('steps').value,'any');
+  assert.equal(a.button('Someday')['aria-pressed'],'false');
+  assert.equal(a.button('Repeating')['aria-pressed'],'false');
+  a.field('name').value='Late repeats';a.field('deadline').value='late';
+  a.button('Repeating').onclick();
+  assert.match(a.first('ft-footer').text,/1 match /);
+  a.submit();a.visit();
+  const id=a.location.hash.split('/')[1];
+  assert.deepEqual(JSON.parse(JSON.stringify(a.data.filters.items[id].spec)),{deadline:'late',repeat:true});
+  assert.match(a.first('ft-results').text,/Water plants/);
+  a.button('Edit filters').onclick();a.button('Edit Late repeats').onclick();
+  assert.equal(a.field('deadline').value,'late');
+  assert.equal(a.button('Repeating')['aria-pressed'],'true');
+  // Swap to a checklist rule and a Someday rule, one at a time.
+  a.field('deadline').value='any';a.button('Repeating').onclick();a.field('steps').value='open';
+  a.first('ft-editor').oninput();
+  assert.match(a.first('ft-footer').text,/1 match /);
+  a.submit();a.visit();
+  assert.deepEqual(JSON.parse(JSON.stringify(a.data.filters.items[id].spec)),{steps:'open'});
+  assert.match(a.first('ft-results').text,/Pack/);
+  a.button('Edit filters').onclick();a.button('Edit Late repeats').onclick();
+  assert.equal(a.field('steps').value,'open');
+  a.field('steps').value='any';a.button('Someday').onclick();a.submit();a.visit();
+  assert.deepEqual(JSON.parse(JSON.stringify(a.data.filters.items[id].spec)),{someday:true});
+  assert.match(a.first('ft-results').text,/Someday.*Learn piano/);
 });

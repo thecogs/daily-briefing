@@ -1,17 +1,37 @@
 import { timingSafeEqual } from 'node:crypto';
-import { inputSchema, validate } from './schema.mjs';
+import { captureSchema, inputSchema, validate, validateCapture } from './schema.mjs';
 
 const modern = '2026-07-28';
 const legacy = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const supported = [modern, ...legacy];
-const serverInfo = {name: 'dispatch-inbox', version: '0.2.0'};
+const serverInfo = {name: 'dispatch-inbox', version: '0.3.0'};
 const capabilities = {tools: {}};
 const prefix = 'io.modelcontextprotocol/';
-const tool = {
-  name: 'save_dispatch',
-  description: 'Save a complete private Dispatch for its Eastern publication date. Use plain text, HTTPS source links, unique lowercase kebab-case ids per section and per story (retain on correction) and an existing Grok Page URL ending in / or an empty string if unavailable. Optional drive_file_id links the private original. Attach up to eight labeled files. Use distinct, verified Drive IDs only, never URLs or access keys. Omit unverified files and preserve sharing. Reuse the original timestamp and payload on retry. Limit 160 KiB.',
-  inputSchema
+// Each tool: its public definition, its validator, the database function it calls, the result words that
+// function may return (word -> isError), and the reply when the outcome is unknown.
+const tools = {
+  save_dispatch: {
+    tool: {
+      name: 'save_dispatch',
+      description: 'Save a complete private Dispatch for its Eastern publication date. Use plain text, HTTPS source links, unique lowercase kebab-case ids per section and per story (retain on correction) and an existing Grok Page URL ending in / or an empty string if unavailable. Optional drive_file_id links the private original. Attach up to eight labeled files. Use distinct, verified Drive IDs only, never URLs or access keys. Omit unverified files and preserve sharing. Reuse the original timestamp and payload on retry. Limit 160 KiB.',
+      inputSchema
+    },
+    validate, invalid: 'Invalid edition', rpc: 'save_dispatch_edition',
+    outcomes: {saved: false, duplicate: false, stale: true, conflict: true},
+    unconfirmed: 'Save unconfirmed. Retry the same edition with the original timestamp.'
+  },
+  capture_item: {
+    tool: {
+      name: 'capture_item',
+      description: 'Capture one task into the owner\'s planner, or one note into the knowledge vault. Plain text only. kind "task" takes title (required), day or someday, deadline, period, time, end_time, tags and note; kind "note" takes text (required), subject, labels, source, url and prompt. Use a new idempotency_key per item and reuse it, with identical arguments, only to retry. An item already captured is never changed: the result is "duplicate". "conflict" means the key was used for different arguments. Limit 16 KiB.',
+      inputSchema: captureSchema
+    },
+    validate: validateCapture, invalid: 'Invalid capture', rpc: 'capture_item',
+    outcomes: {saved: false, duplicate: false, conflict: true, full: true, invalid: true},
+    unconfirmed: 'Capture unconfirmed. Retry with the same idempotency_key.'
+  }
 };
+const toolList = Object.values(tools).map(t => t.tool);
 const utf8 = new TextEncoder();
 const maxRequest = 256 * 1024;
 const cache = {'Cache-Control': 'no-store'};
@@ -47,7 +67,7 @@ export function createHandler({projectUrl, serviceKey, owner, token}, send = fet
       !/^[a-z\d_-]{43,128}$/i.test(token) || token === serviceKey)
     throw new Error('Invalid server configuration');
   const expected = utf8.encode(token);
-  const endpoint = new URL('/rest/v1/rpc/save_dispatch_edition', projectUrl);
+  const endpoints = Object.fromEntries(Object.entries(tools).map(([name, t]) => [name, new URL('/rest/v1/rpc/' + t.rpc, projectUrl)]));
   const dbHeaders = {'Content-Type': 'application/json', Accept: 'application/json', apikey: serviceKey};
   if (!serviceKey.startsWith('sb_secret_')) dbHeaders.Authorization = 'Bearer ' + serviceKey;
 
@@ -89,26 +109,26 @@ export function createHandler({projectUrl, serviceKey, owner, token}, send = fet
         capabilities, serverInfo});
     if (method === 'server/discover' && current) return ok({supportedVersions: supported, capabilities});
     if (method === 'ping') return ok({});
-    if (method === 'tools/list') return ok({tools: [tool]});
+    if (method === 'tools/list') return ok({tools: toolList});
     if (method !== 'tools/call') return failure(id, -32601, 'Method not found', current ? 404 : 200);
-    if (params.name !== tool.name) return failure(id, -32602, 'Unknown tool', 200);
+    if (typeof params.name !== 'string' || !Object.hasOwn(tools, params.name)) return failure(id, -32602, 'Unknown tool', 200);
+    const t = tools[params.name];
     if (Object.keys(params).some(k => !['name', 'arguments', '_meta'].includes(k)) ||
         ('_meta' in params && !obj(params._meta))) return failure(id, -32602, 'Invalid tool parameters', 200);
-    try { validate(params.arguments); }
-    catch (e) { return toolResult(e instanceof Error && e.message.startsWith('Invalid ') ? e.message : 'Invalid edition', true); }
+    try { t.validate(params.arguments); }
+    catch (e) { return toolResult(e instanceof Error && e.message.startsWith('Invalid ') ? e.message : t.invalid, true); }
 
     // No user-controlled destinations, credentials, owner IDs, or HTML extraction.
     try {
-      const response = await send(endpoint, {
+      const response = await send(endpoints[params.name], {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
         headers: dbHeaders,
         body: JSON.stringify({p_owner: owner, p_payload: params.arguments})
       });
       if (!response.ok) throw new Error();
       const outcome = await response.json();
-      if (['saved', 'duplicate', 'stale', 'conflict'].includes(outcome))
-        return toolResult(outcome, outcome === 'conflict' || outcome === 'stale');
+      if (typeof outcome === 'string' && Object.hasOwn(t.outcomes, outcome)) return toolResult(outcome, t.outcomes[outcome]);
     } catch { /* A lost response is ambiguous. Do not disclose database errors or secrets. */ }
-    return toolResult('Save unconfirmed. Retry the same edition with the original timestamp.', true);
+    return toolResult(t.unconfirmed, true);
   };
 }

@@ -116,3 +116,12 @@ test('Every script and stylesheet loaded at startup belongs to the atomic shell'
   assert.ok(expected.includes('state.js') && expected.includes('shell.css'));
   for(const name of expected) assert.ok(ctx.CORE.includes(name),name);
 });
+
+test('The planner release ships its new modules in the atomic shell and the "Add task" shortcut first',()=>{
+  const {ctx}=worker(),manifest=JSON.parse(readFileSync(new URL('../manifest.webmanifest',import.meta.url)));
+  for(const file of ['planner-ui.js','planner.css','shutdown.js','shutdown.css','streak.js']) assert.ok(ctx.CORE.includes(file),file);
+  assert.equal(ctx.VERSION,'2026-12-18.planner-1');
+  assert.equal(ctx.BIBLE_VERSION,'1');
+  assert.deepEqual(manifest.shortcuts[0],{name:'Add task',short_name:'Add',description:'Open quick entry in Focus',url:'./#focus/add'});
+  assert.equal(new URL(manifest.shortcuts[0].url,base).hash,'#focus/add');
+});

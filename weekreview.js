@@ -20,30 +20,43 @@
  *
  * Result:
  *   { today, weekStart, wrapUp, current: {from,to}, next: {from,to}, last: {from,to},
- *     completed: { from, to, tasks, events, days: [Day x7] },
- *     ahead:     { from, to, tasks, events, days: [Day ...] },
- *     openLoops: [Loop], loopCounts: { overdue, missed, starred, untagged },
+ *     completed: { from, to, tasks, events, skipped, days: [Day x7] },
+ *     ahead:     { from, to, tasks, events, deadlines, days: [Day ...] },
+ *     openLoops: [Loop], loopCounts: { overdue, deadline, missed, starred, untagged },
+ *     someday:   { total, rows: [Row] },
  *     stats, habits }
- *   Day = { date, dow (0 Sunday..6), week: "last"|"current"|"next", today: bool, tasks: [Row], events: [Row], count }
+ *   Day = { date, dow (0 Sunday..6), week: "last"|"current"|"next", today: bool, tasks: [Row], events: [Row], count,
+ *           skipped: [Row], deadlines: [Row] }
+ *     count is tasks + events only; skipped is filled only in completed, deadlines only in ahead.
  *   Row = a copy of the agenda row ({ id, ...fields, last } as from agenda.between), plus startsBefore / endsAfter
  *     when its span runs past the section's range. Each item appears once per section: on its first day inside the
  *     range. Rows can be handed back to agenda.edit() as `expected` (extra keys are ignored).
  *   completed.days: tasks whose done date falls in the reviewed week (on that done day, oldest completion first),
  *     and events that overlap it (all-day first, then by start time). tasks/events are the totals.
+ *     A skipped occurrence (agenda.skipped(row): closed with skip: true) is not a completion: it is left out of
+ *     tasks, the totals and every stat, and listed apart in its done day's `skipped` (same order) so the page can
+ *     show it labelled "Skipped". completed.skipped is their count.
  *   ahead.days: open tasks and events overlapping the ahead range. Tasks: starred first, then period, then timed
  *     by start time, then day, id; events: all-day first, then start time. Done tasks and overdue tasks
- *     (last day before today) are not ahead: overdue ones are open loops.
+ *     (last day before today) are not ahead: overdue ones are open loops. Open Someday tasks (day "9999-12-31")
+ *     are never ahead tasks.
+ *     Day.deadlines: open tasks whose deadline is that day (agenda.deadlinesBetween over the ahead range, so a
+ *     Someday task with a deadline is included: the deadline is real even when the plan is not), by title, id.
+ *     They are markers beside the plan: they are not in tasks or count. ahead.deadlines is their total.
  *   Loop = Row + { reason, reasons, daysOverdue }. Open tasks only (never events or done tasks), each once, under
  *     its most important reason; reasons lists every reason that applies, in REASONS order:
  *       overdue   its last day is before today (daysOverdue = whole days since its last day; else 0)
+ *       deadline  its deadline is before today (agenda.deadlineState(row, today) === "late")
  *       missed    its span overlaps the reviewed week and it is not done
  *       starred   it holds a star: only open tasks planned on or before today do, after agenda.focus()'s
  *                 three-star cap. Any other star (a future or completed task, an event) reads as false, with
  *                 focusOverflow set so edit() still accepts the row as `expected`. This holds for every Row.
  *       untagged  it has no tags, some live item has tags, and its first day is no later than ahead.to
- *     There is no "undated" concept in the agenda (every item has a day), so there is no such reason.
- *     Sorted by reason, then last day (oldest first), first day, title, id.
- *   stats (reviewed week):
+ *     Open Someday tasks are never open loops, whatever their deadline: they are triaged in `someday`.
+ *     Sorted by reason, then (deadline group only) deadline, then last day (oldest first), first day, title, id.
+ *   someday: open Someday tasks for triage. total counts all of them; rows holds the first 50 by title, then id
+ *     (plain code-unit order, as agenda.groups().someday). Each Row carries no star (Someday rows never hold one).
+ *   stats (reviewed week; skipped occurrences never count):
  *     due        tasks whose span overlaps the week and that were not completed before it began (the denominator)
  *     doneOfDue  of those, completed on or before the week's last day
  *     rate       doneOfDue / due, or null when due is 0
@@ -58,7 +71,8 @@
 (function () {
   "use strict";
   var DAY = 86400000;
-  var REASONS = ["overdue", "missed", "starred", "untagged"];
+  var REASONS = ["overdue", "deadline", "missed", "starred", "untagged"];
+  var SOMEDAY_ROWS = 50;
   var PERIODS = ["morning", "daytime", "evening", ""];
 
   function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
@@ -68,6 +82,8 @@
   function diff(a, b) { return Math.round((ms(b) - ms(a)) / DAY); }   // whole days from a to b
   function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
   function num(v) { return typeof v === "number" && isFinite(v) ? v : 0; }
+  // Plain code-unit order by title, then id (as agenda.groups().someday), so every device sorts alike.
+  function byTitle(a, b) { return cmp(a.title, b.title) || cmp(a.id, b.id); }
   function count(n) { return Number.isSafeInteger(n) && n >= 0; }
 
   function clockOn(r, day) { return r.time && r.day === day ? r.time : ""; }
@@ -89,7 +105,8 @@
   function days(model, from, to, today, weekOf) {
     var out = [];
     for (var d = from; d <= to; d = model.shift(d, 1)) {
-      out.push({ date: d, dow: dow(d), week: weekOf(d), today: d === today, tasks: [], events: [], count: 0 });
+      out.push({ date: d, dow: dow(d), week: weekOf(d), today: d === today, tasks: [], events: [], count: 0,
+        skipped: [], deadlines: [] });
     }
     return out;
   }
@@ -105,6 +122,7 @@
     list.forEach(function (d) {
       d.tasks.sort(taskSort(d.date));
       d.events.sort(eventOrder(d.date));
+      d.skipped.sort(taskSort(d.date));
       d.count = d.tasks.length + d.events.length;
     });
   }
@@ -126,7 +144,8 @@
   // Every live item, as agenda.between() shapes it but unbounded in time (overdue loops can be old).
   function live(model, src) {
     var m = model.merge(src);
-    return Object.keys(m).filter(function (id) { return !m[id].removed; }).map(function (id) {
+    var ok = typeof model.isLive === "function" ? model.isLive : function (r) { return !r.removed; };
+    return Object.keys(m).filter(function (id) { return ok(m[id]); }).map(function (id) {
       var r = Object.assign({ id: id }, m[id]); r.last = model.span(r).last; return r;
     });
   }
@@ -137,6 +156,7 @@
   function run(src, today, opts) {
     var app = typeof window !== "undefined" && window.AppState, model = app && app.agenda;
     if (!model || !model.dateOK(today)) return null;
+    var skipped = model.skipped, isSomeday = model.isSomeday;
     opts = isObj(opts) ? opts : {};
     var ws = Number.isInteger(opts.weekStart) && opts.weekStart >= 0 && opts.weekStart <= 6 ? opts.weekStart : 1;
 
@@ -166,13 +186,13 @@
     rows = rows.map(stars);
 
     // ---- completed
-    var cDays = days(model, last.from, last.to, today, weekOf), cTasks = 0, cEvents = 0;
+    var cDays = days(model, last.from, last.to, today, weekOf), cTasks = 0, cEvents = 0, cSkipped = 0;
     all.forEach(function (r) {
       if (r.kind === "event") {
         if (r.day <= last.to && r.last >= last.from) { var p = place(cDays, r, last.from, last.to); p.day.events.push(p.row); cEvents++; }
       } else if (r.done && r.done >= last.from && r.done <= last.to) {
-        var row = Object.assign({}, r);
-        cDays[diff(last.from, r.done)].tasks.push(row); cTasks++;
+        var row = Object.assign({}, r), day = cDays[diff(last.from, r.done)];
+        if (skipped(r)) { day.skipped.push(row); cSkipped++; } else { day.tasks.push(row); cTasks++; }
       }
     });
     finish(cDays, function () {
@@ -189,13 +209,20 @@
       if (isEv) { p.day.events.push(p.row); aEvents++; } else { p.day.tasks.push(p.row); aTasks++; }
     });
     finish(aDays, function () { return taskOrder; });
+    var aDeadlines = 0;
+    model.deadlinesBetween(src, ahead.from, ahead.to).forEach(function (r) {
+      aDays[diff(ahead.from, r.deadline)].deadlines.push(stars(r)); aDeadlines++;
+    });
+    aDays.forEach(function (d) { d.deadlines.sort(byTitle); });
 
     // ---- open loops
-    var loops = [], loopCounts = { overdue: 0, missed: 0, starred: 0, untagged: 0 };
+    var loops = [], loopCounts = { overdue: 0, deadline: 0, missed: 0, starred: 0, untagged: 0 }, someday = [];
     all.forEach(function (r) {
       if (r.kind === "event" || r.done) return;
+      if (isSomeday(r)) { someday.push(r); return; }
       var reasons = [];
       if (r.last < today) reasons.push("overdue");
+      if (model.deadlineState(r, today) === "late") reasons.push("deadline");
       if (r.day <= last.to && r.last >= last.from) reasons.push("missed");
       if (r.star) reasons.push("starred");
       if (tagged && !(r.tags && r.tags.length) && r.day <= ahead.to) reasons.push("untagged");
@@ -205,16 +232,19 @@
       loops.push(row);
     });
     loops.sort(function (a, b) {
-      return REASONS.indexOf(a.reason) - REASONS.indexOf(b.reason) || cmp(a.last, b.last) || cmp(a.day, b.day) ||
+      return REASONS.indexOf(a.reason) - REASONS.indexOf(b.reason) ||
+        (a.reason === "deadline" ? cmp(a.deadline, b.deadline) : 0) || cmp(a.last, b.last) || cmp(a.day, b.day) ||
         cmp(a.title, b.title) || cmp(a.id, b.id);
     });
+
+    someday.sort(byTitle);
 
     // ---- stats
     var stats = { due: 0, doneOfDue: 0, rate: null, completed: cTasks, events: cEvents, untagged: 0, byTag: {} };
     var tags = Object.create(null);
     function tag(t) { return tags[t] || (tags[t] = { due: 0, done: 0, completed: 0 }); }
     all.forEach(function (r) {
-      if (r.kind === "event") return;
+      if (r.kind === "event" || skipped(r)) return;
       var list = r.tags || [];
       var due = r.day <= last.to && r.last >= last.from && !(r.done && r.done < last.from);
       var doneIn = !!r.done && r.done >= last.from && r.done <= last.to;
@@ -233,9 +263,11 @@
     return {
       today: today, weekStart: ws, wrapUp: wrapUp,
       current: cur, next: next, last: { from: last.from, to: last.to },
-      completed: { from: last.from, to: last.to, tasks: cTasks, events: cEvents, days: cDays },
-      ahead: { from: ahead.from, to: ahead.to, tasks: aTasks, events: aEvents, days: aDays },
-      openLoops: loops, loopCounts: loopCounts, stats: stats,
+      completed: { from: last.from, to: last.to, tasks: cTasks, events: cEvents, skipped: cSkipped, days: cDays },
+      ahead: { from: ahead.from, to: ahead.to, tasks: aTasks, events: aEvents, deadlines: aDeadlines, days: aDays },
+      openLoops: loops, loopCounts: loopCounts,
+      someday: { total: someday.length, rows: someday.slice(0, SOMEDAY_ROWS) },
+      stats: stats,
       habits: habits(opts.days, last.from, model)
     };
   }

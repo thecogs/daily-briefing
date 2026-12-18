@@ -1,4 +1,5 @@
 // A moving window of Monday-first months. Only the shared Focus sheet writes the agenda.
+// Deadlines show as a flag with a count on their day and in their own section of the day dialog.
 (function () {
   "use strict";
   const WEEK_START = 1, FIRST = "1900-01", LAST = "2200-12", FIRST_DAY = FIRST+"-01", LAST_DAY = LAST+"-31";
@@ -22,6 +23,11 @@
     node.className = cls;
     if (text!==undefined) node.textContent = text;
     return node;
+  }
+  const plural = (n,word)=>n+" "+word+(n===1 ? "" : "s");
+  // PlannerUI is optional: a missing or failing module leaves the row without badges.
+  function badges(parent,row,today) {
+    try { window.PlannerUI?.badges?.(parent,row,today); } catch (e) { /* no badges */ }
   }
   function button(cls,text,action,name) {
     const b = el("button",cls,text);
@@ -87,22 +93,37 @@
       });
     }
 
-    function item(row,cls,continuation=false,date=row.day) {
+    function planned(row) {
+      if (row.day===model.SOMEDAY) return "Someday";
+      try {
+        const text = window.PlannerUI?.dayLabel?.(row,today);
+        if (typeof text==="string" && text) return text;
+      } catch (e) { /* fall back to the date */ }
+      return label(dayName,row.day);
+    }
+    // A deadline entry (deadline=true) is the task due that day, wherever it is planned.
+    function item(row,cls,continuation=false,date=row.day,deadline=false) {
       const event = row.kind==="event", done = !event && !!row.done;
-      const type = row.readonly ? "Google Calendar" : event ? (row.time ? "Event" : "All-day event") : done ? "Completed task" : "Task";
+      const skipped = !event && !!(model.skipped && model.skipped(row));
+      const type = row.readonly ? "Google Calendar" : event ? (row.time ? "Event" : "All-day event") : skipped ? "Skipped task" : done ? "Completed task" : "Task";
       const span = row.day!==row.last;
-      const range = span ? label(dayName,row.day)+" – "+label(dayName,row.last) : "";
-      const timing = clock(row.time)+(row.endTime ? " – "+clock(row.endTime) : "");
-      const description = [type,timing,row.title,range].filter(Boolean).join(" · ");
-      const b = button("mo-item "+cls+(event ? " mo-event" : " mo-task")+(done ? " mo-done" : ""),"",()=>{
+      const range = deadline ? "Planned "+planned(row) : span ? label(dayName,row.day)+" – "+label(dayName,row.last) : "";
+      const timing = deadline ? "" : clock(row.time)+(row.endTime ? " – "+clock(row.endTime) : "");
+      const kind = deadline ? "Deadline" : type;
+      const description = [kind,timing,row.title,range].filter(Boolean).join(" · ");
+      const detail = cls==="mo-detail";
+      // A detail row is named by its own text, so the badge words are read with it.
+      const b = button("mo-item "+cls+(event ? " mo-event" : " mo-task")+(done ? " mo-done" : "")+(deadline ? " mo-due" : ""),"",()=>{
         if (row.readonly) window.GCal?.detail(row);
         else open(date,after=>window.Focus.edit(row,false,after));
-      },description);
+      },detail ? undefined : description);
       b.dataset.id = row.id;
+      if (deadline) b.dataset.list = "deadline";
       b.title = description;
-      if (cls!=="mo-detail") b.tabIndex = -1;
-      if (cls==="mo-detail") {
-        b.append(el("strong","",row.title),el("small","",[type,timing,range].filter(Boolean).join(" · ")));
+      if (!detail) b.tabIndex = -1;
+      if (detail) {
+        b.append(el("strong","",row.title),el("small","",[kind,timing,range].filter(Boolean).join(" · ")));
+        badges(b,row,today);
       } else {
         if (row.time && !continuation) b.append(el("span","mo-time",clock(row.time)));
         const name = el("span","mo-name",row.title);
@@ -111,17 +132,29 @@
       }
       return b;
     }
+    function dayContent(date) {
+      return [between(source,date,date),model.deadlinesBetween?.(source.agenda,date,date) || []];
+    }
     function fillDay(date) {
       const heading = el("h2","",label(dayName,date));
       heading.id = "mo-day-title";
       const bar = el("div","mo-dialog-head");
       bar.append(heading,button("mo-close","Done",()=>dialog.close()));
-      const rows = between(source,date,date);
-      dayRows = JSON.stringify(rows);
+      const [rows,due] = dayContent(date);
+      dayRows = JSON.stringify([today,rows,due]);
       const list = el("div","mo-list");
       for (const row of rows) list.append(item(row,"mo-detail",false,date));
       if (!rows.length) list.append(el("p","","Nothing scheduled."));
-      dialog.replaceChildren(bar,list,button("mo-add","Add item",()=>{
+      const parts = [bar,list];
+      if (due.length) {
+        const head = el("h3","mo-section","Deadlines");
+        head.id = "mo-day-deadlines";
+        const flags = el("div","mo-list mo-deadlines");
+        flags.setAttribute("aria-labelledby","mo-day-deadlines");
+        for (const row of due) flags.append(item(row,"mo-detail",false,date,true));
+        parts.push(head,flags);
+      }
+      dialog.replaceChildren(...parts,button("mo-add","Add item",()=>{
         open(date,after=>window.Focus.prefill({day:date,period:"",tags:[]},after));
       }));
     }
@@ -134,13 +167,15 @@
     }
     // Redraw an open day only when its own rows changed, keeping focus on the
     // same item, else on Close if it was there, else on Add item.
+    // Its deadlines and the Eastern day (badges) count as its rows.
     function redrawDay() {
-      if (JSON.stringify(between(source,openDate,openDate))===dayRows) return;
+      if (JSON.stringify([today,...dayContent(openDate)])===dayRows) return;
       const was = document.activeElement, inside = dialog.contains(was);
-      const id = inside && was.dataset.id, close = inside && was.classList?.contains?.("mo-close");
+      const id = inside && was.dataset.id, list = inside && was.dataset.list;
+      const close = inside && was.classList?.contains?.("mo-close");
       fillDay(openDate);
       if (!inside) return;
-      const target = (id && [...dialog.querySelectorAll(".mo-detail")].find(b=>b.dataset.id===id)) ||
+      const target = (id && [...dialog.querySelectorAll(".mo-detail")].find(b=>b.dataset.id===id && b.dataset.list===list)) ||
         dialog.querySelector(close ? ".mo-close" : ".mo-add");
       target.focus();
     }
@@ -180,10 +215,17 @@
       block.append(band,legend);
       w.days.forEach((d,i)=>{
         if (!d.inMonth) return;
-        const date = d.date, count = d.items.length+d.bars;
-        const name = label(dayName,date)+", "+count+(count===1 ? " item" : " items");
+        const date = d.date, count = d.items.length+d.bars, due = d.deadlines.length;
+        const name = label(dayName,date)+", "+plural(count,"item")+(due ? ", "+plural(due,"deadline") : "");
         const b = button("mo-day","",()=>showDay(date),name);
         b.append(el("span","",String(+date.slice(-2))));
+        if (due) {
+          // The day's label carries the words; the flag shape and count are the visible cue.
+          const flag = el("span","mo-flag","⚑ "+due);
+          flag.setAttribute("aria-hidden","true");
+          flag.title = plural(due,"deadline");
+          b.append(flag);
+        }
         b.dataset.date = date;
         b.style.gridColumn = String(i+1);
         b.tabIndex = selected===date ? 0 : -1;
@@ -333,12 +375,14 @@
       // Validate the seven-month window once per copy, including the full
       // field clocks. A changed clock must refresh the editor's expected row.
       const months = [...nodes.keys()].sort();
-      const rows = src=>between(src,months[0]+"-01",model.shift(offset(months.at(-1),1)+"-01",-1));
-      const before = rows(prior), after = rows(source);
+      const from = months[0]+"-01", to = model.shift(offset(months.at(-1),1)+"-01",-1);
+      const rows = src=>between(src,from,to), flags = src=>model.deadlinesBetween?.(src.agenda,from,to) || [];
+      const before = rows(prior), after = rows(source), flagsBefore = flags(prior), flagsAfter = flags(source);
       for (const [m,node] of nodes) {
-        const overlaps = row=>ym(row.day)<=m && ym(row.last)>=m;
+        const overlaps = row=>ym(row.day)<=m && ym(row.last)>=m, due = row=>ym(row.deadline)===m;
         if (oldLimit===limit && (today===oldDay || (ym(today)!==m && ym(oldDay)!==m)) &&
-            JSON.stringify(before.filter(overlaps))===JSON.stringify(after.filter(overlaps))) continue;
+            JSON.stringify(before.filter(overlaps))===JSON.stringify(after.filter(overlaps)) &&
+            JSON.stringify(flagsBefore.filter(due))===JSON.stringify(flagsAfter.filter(due))) continue;
         const updated = render(m);
         node.replaceWith(updated);
         nodes.set(m,updated);

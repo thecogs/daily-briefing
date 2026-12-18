@@ -219,3 +219,43 @@ test('A collapsed date picker identifies its draft and stays folded when the tas
   assert.equal(plan.getAttribute('aria-expanded'),'true');
   assert.equal(find('dp-week-day')[1].getAttribute('aria-pressed'),'true');
 });
+
+test('The date picker and capture stop at Dec 30, 9999: the next day is the Someday marker',()=>{
+  const {find,records}=planner('9999-12-24');
+  const days=find('dp-week-day'), next=find('dp-week-step')[1], week=find('dp-week')[0];
+  assert.equal(days[6].dataset.date,'9999-12-30');
+  assert.equal(next.disabled,true);
+  days[6].onclick();
+  week.onkeydown({key:'ArrowRight',target:days[6],preventDefault(){}});
+  assert.equal(days[6]['aria-pressed'],'true');
+  assert.ok(days.every(b=>b.dataset.date!=='9999-12-31'));
+  const form=find('dp-form dp-capture')[0];
+  form.querySelector('input').value='Far future';
+  form.onsubmit({preventDefault(){}});
+  assert.equal(records()[0].day,'9999-12-30');
+  const tab=name=>find('dp-filter').find(b=>b.textContent.startsWith(name));
+  assert.equal(tab('Later').textContent,'Later  1');
+  assert.equal(tab('Someday').textContent,'Someday  0');
+});
+
+test('The Someday tab sits after Later, keeps the capture draft and never changes the picked date',()=>{
+  const p=capture('2026-12-16');
+  p.type('Learn the cello');p.add();
+  p.find('dp-title')[0].onclick();
+  const editor=p.find('dp-form dp-editor')[0];
+  editor.nodes.find(n=>n.textContent==='Someday').onclick();
+  editor.onsubmit({preventDefault(){}});
+  assert.equal(p.records()[0].day,'9999-12-31');
+  const names=p.find('dp-filter').map(b=>b.textContent.split(' ')[0]);
+  assert.deepEqual(names,['Today','Week','Later','Someday','Done']);
+  assert.equal(p.find('dp-filter')[3]['aria-pressed'],'true');
+  assert.equal(p.find('dp-title')[0].textContent,'Learn the cello');
+  p.find('dp-week-day')[2].onclick();
+  p.type('Draft');
+  p.find('dp-filter')[3].onclick();
+  assert.equal(p.input.value,'Draft');
+  assert.equal(p.find('dp-week-day')[2]['aria-pressed'],'true');
+  p.find('dp-filter')[2].onclick();
+  assert.equal(p.find('dp-title').length,0,'Later holds no Someday task');
+  assert.equal(p.find('dp-week-day').reduce((n,b)=>n+Number(/ (\d+) open/.exec(b['aria-label'])[1]),0),0,'the week strip never counts it');
+});

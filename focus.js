@@ -106,8 +106,21 @@
     return svg;
   }
 
-  function mount({view,state,weather,useHere,onEdit}) {
+  // PlannerUI (planner-ui.js) is optional: a missing or failing builder leaves the row or form without it.
+  function ui(name, ...args) {
+    try { return window.PlannerUI?.[name]?.(...args); } catch (e) { return undefined; }
+  }
+  function newId() {
+    return "p-" + Array.from(crypto.getRandomValues(new Uint8Array(12)), n=>n.toString(16).padStart(2,"0")).join("");
+  }
+
+  function mount({view,state,weather,useHere,onEdit,journal}) {
     const model = state.agenda, account = state.account();
+    const SOMEDAY = model.SOMEDAY || "9999-12-31";
+    const realDay = d => typeof d==="string" && d!==SOMEDAY ? d : "";
+    const planned = (d, year=false) => d===SOMEDAY ? "Someday" : dateLabel(d,false,year);
+    // Rows whose "More" tray is open. Tab-local, so a repaint after a save keeps it open.
+    const openTrays = new Set();
     const active = () => state.account() === account;
     const agenda = () => state.get("agenda");
     let visible = false, day, timer, sequence = 0, lastFetch = 0;
@@ -155,6 +168,14 @@
     view.replaceChildren(head,links,el("div","fc-quick"),sky,status);
     if (filters) view.append(filters.host);
     view.append(el("div","gc-prompt"));
+    // The evening shutdown (shutdown.js): a quiet button, and from the evening a card. Optional module.
+    const shutdownHost = el("div","fc-shutdown");
+    let shutdown = null;
+    try {
+      shutdown = window.Shutdown?.mount({host:shutdownHost,state,journal,active,openSheet,sheet,warn,stored,notify,
+        refresh:paint,onEdit}) || null;
+    } catch (e) { shutdown = null; }
+    if (shutdown) view.append(shutdownHost);
     view.append(grid,sheet);
 
     function notify(message, undo) {
@@ -174,9 +195,9 @@
       state.revert(key);
       return warn("Couldn’t save on this device. Free some space and try again.");
     }
-    function save(row, patch) {
+    // id: the id a new row gets (an editor makes it first when the repeat rule needs it).
+    function save(row, patch, id = row?.id || newId()) {
       if (!active()) return warn("Reopen the app to continue.");
-      const id = row?.id || "p-" + Array.from(crypto.getRandomValues(new Uint8Array(12)), n=>n.toString(16).padStart(2,"0")).join("");
       const next = model.edit(agenda(),id,patch,row || 0,Date.now());
       if (!next) return warn("This item changed. Check the latest version and try again.");
       if (!stored("agenda",state.set("agenda",next)!==undefined)) return false;
@@ -197,6 +218,7 @@
     }
     function editor(row, draft = row, afterSave) {
       const form = el("form","fc-editor");
+      form.noValidate = true;
       function field(name,type,value,wide=false) {
         const label = el("label",wide ? "fc-wide" : "",name);
         const input = el(type==="select" ? "select" : "input");
@@ -207,7 +229,7 @@
             input.append(opt);
           }
         } else input.type = type;
-        if (type==="date") { input.min="1900-01-01"; input.max="9999-12-31"; }
+        if (type==="date") { input.min="1900-01-01"; input.max="9999-12-30"; }
         input.value = value || "";
         label.append(input);
         form.append(label);
@@ -217,57 +239,165 @@
       title.maxLength = 180;
       title.required = true;
       const kind = field("Type","select",draft?.kind,true);
-      const start = field("Date","date",draft?.day || model.eastern());
+      // A Someday task has no date: the date input keeps a real day for when the toggle is turned off.
+      const wasSomeday = draft?.kind!=="event" && (draft?.someday===true || draft?.day===SOMEDAY);
+      const start = field("Date","date",realDay(draft?.day) || model.eastern());
       start.required = true;
-      const end = field("End date","date",draft?.end);
-      const time = field("Start time","time",draft?.time);
-      const until = field("End time","time",draft?.endTime);
+      const end = field("End date","date",wasSomeday ? "" : draft?.end);
+      const time = field("Start time","time",wasSomeday ? "" : draft?.time);
+      const until = field("End time","time",wasSomeday ? "" : draft?.endTime);
+      form.append(el("small","fc-wide","Eastern time · Leave times blank for all day."));
+      // Task-only fields (hidden for events), all through PlannerUI's readers.
+      const readSomeday = ui("somedayField",form,wasSomeday,[start,end,time,until]);
+      const readDeadline = ui("deadlineField",form,draft?.deadline || "",{day:()=>start.value});
+      const repeatOf = draft?.rec || draft?.repeat || null;
+      const readRepeat = ui("repeatField",form,repeatOf,{day:()=>readSomeday?.() ? SOMEDAY : start.value});
+      const readScope = row?.rec && !row.done ? ui("scopeField",form) : undefined;
       let previous = start.value;
       start.onchange = ()=>{
         if (previous && start.value && end.value >= previous) {
           end.value = model.shift(end.value,(Date.parse(start.value)-Date.parse(previous))/86400000);
         }
         previous = start.value;
+        readDeadline?.update?.();
+        readRepeat?.update?.();
       };
       const submit = button(row ? "Save" : "Add item","fc-wide fc-primary",null,true);
       submit.type = "submit";
-      form.append(el("small","fc-wide","Eastern time · Leave times blank for all day."));
       const readTags = filters?.tagEditor(form,draft?.tags);
+      const readNote = ui("noteField",form,draft?.note || "");
+      const readSteps = ui("stepsField",form,row || null);
+      const taskOnly = [readSomeday,readDeadline,readRepeat,readScope,readSteps].map(r=>r?.wrap).filter(Boolean);
+      function reflectKind() {
+        const ev = kind.value==="event";
+        for (const wrap of taskOnly) wrap.hidden = ev;
+        // An event always has a date: turning Someday off gives the date and time inputs back.
+        if (ev && readSomeday?.()) readSomeday.set(false);
+      }
+      kind.onchange = reflectKind;
+      reflectKind();
       form.append(submit);
       form.onsubmit = e=>{
         e.preventDefault();
         if (!title.value.trim()) return warn("Enter a title.");
         if (title.value.trim().length>180) return warn("Shorten the title to 180 characters.");
-        if (end.value && end.value < start.value) return warn("Choose an end date on or after the start date.");
-        if (until.value && !time.value) return warn("Choose a start time first.");
-        if (until.value && end.value <= start.value && until.value <= time.value) return warn("Choose a later end time or a later end date.");
-        const patch = {title:title.value.trim(),kind:kind.value,day:start.value,end:end.value,time:time.value,endTime:until.value};
+        // Without PlannerUI the draft's Someday state stands, so an edit never moves a Someday task to a real day.
+        const event = kind.value==="event", someday = !event && (readSomeday ? !!readSomeday() : wasSomeday);
+        if (!someday) {
+          if (!start.value) return warn("Choose a date.");
+          if (end.value && end.value < start.value) return warn("Choose an end date on or after the start date.");
+          if (until.value && !time.value) return warn("Choose a start time first.");
+          if (until.value && end.value <= start.value && until.value <= time.value) return warn("Choose a later end time or a later end date.");
+        }
+        const patch = someday
+          ? {title:title.value.trim(),kind:"",day:SOMEDAY,end:"",time:"",endTime:"",star:false}
+          : {title:title.value.trim(),kind:kind.value,day:start.value,end:end.value,time:time.value,endTime:until.value};
         if (patch.kind==="event" || patch.day>model.eastern()) patch.star=false;
+        const id = row?.id || newId();
+        let stopped = false;
+        if (event) {
+          // An event holds no deadline or repeat: converting a task clears them (the model refuses otherwise).
+          if (row?.deadline) patch.deadline = "";
+          if (row?.rec) patch.rec = null;
+        } else {
+          if (readDeadline) {
+            const deadline = readDeadline();
+            if (deadline===null) return;
+            if (deadline || row?.deadline) patch.deadline = deadline;
+          } else if (draft?.deadline && !row) patch.deadline = draft.deadline;
+          // With "This one only", detach so the series carries on (even with Someday or "Doesn't repeat").
+          // If PlannerUI isn't loaded (no readRepeat), leave an existing row's repeat rule untouched unless Someday.
+          const scope = readScope ? readScope() : "all";
+          const detachOne = !!row?.rec && scope === "one";
+          const spec = (someday || detachOne) ? null : readRepeat ? readRepeat() : (!row && (draft?.repeat || (draft?.rec && model.repeatSpec?.(draft.rec)))) || null;
+          if (spec===undefined) return;
+          stopped = !detachOne && !!row?.rec && (someday || (!!readRepeat && !spec));
+          if (detachOne) patch.only = true;
+          else if (!spec) {
+            if (row?.rec && (someday || readRepeat)) patch.rec = null;
+          } else {
+            // Re-anchor the series only when its rule or this occurrence's date changes: a plain edit keeps rec.at.
+            const same = row?.rec && JSON.stringify(model.repeatSpec(row.rec))===JSON.stringify(spec) && patch.day===row.day;
+            if (!same) {
+              const rec = model.rule(spec,patch.day,id,row?.rec);
+              if (!rec) return warn("Check the repeat settings.");
+              patch.rec = rec;
+            }
+          }
+          if (readSteps) {
+            const steps = readSteps();
+            if (steps===null) return;
+            if (Object.keys(steps).length) patch.steps = steps;
+          }
+        }
+        if (readNote) {
+          const note = readNote();
+          if (note===null) return;
+          if (note || row?.note) patch.note = note;
+        } else if (draft?.note && !row) patch.note = draft.note;
         if (readTags) {
           patch.tags = readTags();
           if (!patch.tags) return;
-        } else if (afterSave && !row) patch.tags = draft.tags;
+        } else if (afterSave && !row) patch.tags = Array.isArray(draft.tags) ? draft.tags : [];
         if (afterSave && !row) {
           // A period only means something on an untimed task.
-          if (!patch.time && patch.kind!=="event") patch.period = draft.period;
+          // A draft without a period gives "": the model refuses undefined.
+          if (!patch.time && patch.kind!=="event") patch.period = typeof draft.period==="string" ? draft.period : "";
         }
-        const saved = save(row,patch);
+        const saved = save(row,patch,id);
         if (!saved) return;
         sheet.close();
         if (afterSave) return afterSave(saved);
-        notify((row ? "Saved" : "Added") + " for " + dateLabel(patch.day) + ".");
+        notify((row ? "Saved" : "Added") + (someday ? " under Someday." : " for " + dateLabel(patch.day) + ".") +
+          (stopped ? " It no longer repeats." : ""));
       };
       openSheet(row ? "Edit item" : "New item",form);
       title.focus();
     }
 
-    function task(row,late) {
+    // The tray's save: edit with the shown row as expected, offer Undo, and keep keyboard focus nearby.
+    function traySave(r, patch, label, undoPatch) {
+      const saved = save(r,patch);
+      if (!saved) return saved;
+      notify(label,()=>{ if (save(saved,undoPatch)) notify("Change undone."); });
+      const sid = patch.steps && Object.keys(patch.steps)[0];
+      const box = sid && document.getElementById("fc-step-"+r.id+"-"+sid);
+      if (box) box.focus({preventScroll:true});
+      else status.querySelector("button")?.focus({preventScroll:true});
+      return saved;
+    }
+    // A "More" disclosure under an open task: steps to tick and quick moves. Opening it is allowed read-only;
+    // only the tray's saving controls carry data-focus-write.
+    function more(body, row) {
+      const id = "fc-tray-"+row.id, open = openTrays.has(row.id);
+      const toggle = button(open ? "Less" : "More","fc-link fc-more",()=>{
+        if (openTrays.has(row.id)) openTrays.delete(row.id); else openTrays.add(row.id);
+        paint();
+        document.getElementById("fc-more-"+row.id)?.focus({preventScroll:true});
+      });
+      toggle.id = "fc-more-"+row.id;
+      toggle.setAttribute("aria-expanded",String(open));
+      toggle.setAttribute("aria-controls",id);
+      toggle.setAttribute("aria-label",(open ? "Hide options for " : "More options for ")+row.title);
+      body.append(toggle);
+      if (!open) return;
+      const tray = ui("tray",row,day,{save:traySave,write:"focusWrite",actions:["today","tomorrow","nextWeek","someday","skip"]});
+      if (!tray) return;
+      tray.id = id;
+      const boxes = typeof tray.querySelectorAll==="function" ? Array.from(tray.querySelectorAll(".pl-step input")) : [];
+      model.steps?.list(row).forEach((step,i)=>{ if (boxes[i]) boxes[i].id = "fc-step-"+row.id+"-"+step.id; });
+      body.append(tray);
+    }
+    // where: show the planned day (the Deadlines card lists tasks planned later or under Someday).
+    function task(row,late,where=false) {
       const item = el("div","fc-task");
+      const skipped = !!model.skipped?.(row);
       const complete = button("","fc-icon",()=>{
         const updated = save(row,{done:row.done ? "" : model.eastern(),star:false});
         if (updated) {
           notify(row.done ? "Task reopened." : "Task completed.",()=>{
-            if (save(updated,{done:row.done,star:row.star})) notify("Change undone.");
+            if (save(updated,skipped ? {done:row.done,skip:true,star:row.star} : {done:row.done,star:row.star}))
+              notify("Change undone.");
           });
           status.querySelector("button").focus({preventScroll:true});
         }
@@ -279,23 +409,30 @@
       item.append(body);
       if (row.done) {
         body.append(el("s","fc-name",row.title));
-        if (row.bucket==="done") body.append(el("small","","Completed "+dateLabel(row.done)));
+        if (skipped) body.append(el("small","fc-skipped","Skipped"+(row.bucket==="done" ? " "+dateLabel(row.done) : "")));
+        else if (row.bucket==="done") body.append(el("small","","Completed "+dateLabel(row.done)));
         window.Filters?.chips(body,row.tags);
         return item;
       }
       const title = button("","fc-name",()=>editor(row));
       title.append(el("span","",row.title));
       title.setAttribute("aria-label","Edit "+row.title);
+      const year = row.day.slice(0,4)!==day.slice(0,4);
       if (late) {
         const n = (Date.parse(day)-Date.parse(row.last))/86400000;
-        const original = dateLabel(row.day,false,row.day.slice(0,4)!==day.slice(0,4));
+        const original = dateLabel(row.day,false,year);
         title.append(el("small","",n+(n===1 ? " day" : " days")+" overdue · "+original+
           (row.day!==row.last ? " – "+dateLabel(row.last) : "")));
+      } else if (model.isSomeday?.(row)) {
+        if (where) title.append(el("small","","Someday"));
       } else if (row.time || row.end>row.day) title.append(el("small","",timing(row,day)));
       else if (row.period) title.append(el("small","",row.period[0].toUpperCase()+row.period.slice(1)));
-      if (row.bucket==="later") title.append(el("small","",dateLabel(row.day,false,row.day.slice(0,4)!==day.slice(0,4))));
+      if (row.bucket==="later" || (where && row.day>day && row.day!==SOMEDAY)) title.append(el("small","",planned(row.day,year)));
       body.append(title);
+      ui("badges",body,row,day);
+      if (row.note) ui("note",body,row.note);
       window.Filters?.chips(body,row.tags);
+      more(body,row);
       if (row.day>day) return item;
       const star = button("","fc-icon",()=>{
         if (!row.star && model.groups(agenda(),model.eastern()).today.filter(r=>r.star).length>=3)
@@ -343,6 +480,7 @@
       window.Review?.entry(review,day);
       date.textContent = dateLabel(day,true) + " · ET";
       const src = agenda();
+      try { shutdown?.paint(src,day,at); } catch (e) { /* the shutdown card is optional */ }
       if (filters?.paint(src,day,filterId,false,at)) {
         jump.hidden = true;
         grid.className = "fc-grid ft-filtered";
@@ -375,7 +513,13 @@
       done.append(el("summary","",list.done.length+" done today"));
       if (!list.done.length) done.append(el("p","fc-empty","Finished tasks appear here."));
       for (const row of list.done) done.append(task(row,false));
-      tasks.replaceChildren(due,late,done);
+      // Upcoming deadlines on tasks planned later or under Someday. Only when there is one: no empty card.
+      const deadlines = list.deadlines || [];
+      if (deadlines.length) {
+        const card = el("section","fc-card fc-deadlines");
+        section(card,"Deadlines",deadlines,"",row=>task(row,false,true));
+        tasks.replaceChildren(due,late,card,done);
+      } else tasks.replaceChildren(due,late,done);
     }
 
     function failure(reason) {
@@ -476,7 +620,11 @@
       if (!visible || document.hidden || !active()) return;
       const at = Date.now(), changed = model.eastern(at)!==day;
       if (changed) paint();
-      else filters?.paint(agenda(),day,filterId,true,at);
+      else {
+        const src = agenda();
+        try { shutdown?.paint(src,day,at); } catch (e) { /* optional */ }
+        filters?.paint(src,day,filterId,true,at);
+      }
       if (changed || at-lastFetch>=1800000) forecast();
     }
     state.subscribe(key=>{

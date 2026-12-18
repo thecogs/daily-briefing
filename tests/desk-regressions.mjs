@@ -75,3 +75,31 @@ test('Service worker excludes private sources and OAuth even during offline relo
  assert.ok(env.CORE.includes('dispatch.js'));
  for(const file of env.CORE.filter(x=>x!=='./')) assert.ok(source(file).length>0);
 });
+// Planner release: the contracts the desk relies on (spec sections 2.7, 4).
+const S=model.SOMEDAY, rid='p-'+'d'.repeat(24);
+test('Later and Someday are separate desk groups; a Someday row is never today, overdue or starred',()=>{
+  let src=model.edit({},rid,{title:'Cello',day:S},0,100);
+  src=model.edit(src,taskID,{title:'Dentist',day:'2026-12-20'},0,101);
+  const g=model.groups(src,day);
+  assert.deepEqual(Array.from(g.later,r=>r.id),[taskID]);
+  assert.deepEqual(Array.from(g.someday,r=>r.id),[rid]);
+  assert.equal(g.today.length,0);
+  const starred=model.edit(model.edit(src,rid,{day},src[rid].t,200),rid,{star:true},200,210);
+  const back=model.edit(starred,rid,{day:S},210,220)[rid];
+  assert.equal(back.star,false,'filing under Someday clears the star');
+});
+test('Filing a repeating task under Someday needs rec: null in the same patch',()=>{
+  const src=model.edit({},rid,{title:'Water',day,rec:model.rule({unit:'day',every:1},day,rid)},0,100);
+  assert.equal(model.edit(src,rid,{day:S},100,200),null);
+  const next=model.edit(src,rid,{day:S,rec:null},100,200);
+  assert.equal(next[rid].day,S);assert.ok(!next[rid].rec);
+});
+test('Restoring a removed task with a checklist takes step patches, not the stored steps',()=>{
+  let src=model.edit({},rid,{title:'Water',day},0,100);
+  src=model.edit(src,rid,{steps:{s0000000a:{text:'Fill',on:true}}},100,110);
+  const row={...model.merge(src)[rid],id:rid};
+  const gone=model.edit(src,rid,{removed:true},row,120);
+  assert.equal(model.edit(gone,rid,{...row,removed:false,restore:true},120,130),null,'stored steps carry stamps');
+  const back=model.edit(gone,rid,{title:row.title,day:row.day,steps:{s0000000a:{text:'Fill',order:0,on:true}},removed:false,restore:true},120,130);
+  assert.deepEqual(Array.from(model.steps.list({...back[rid],id:rid}),s=>[s.text,s.on]),[['Fill',true]]);
+});

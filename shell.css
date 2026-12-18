@@ -2590,3 +2590,17 @@ button.ln-link:is(.kv-capture,.kv-card),:is(.kv-editor,.kv-page,.kv-stage,.kv-to
 @media(max-width:23rem){
   :root[data-riviera] #pageRoot .front .mast-main .daily-links svg {display:none}
 }
+
+/* Streak pause (streak.js): the Streak tile's "Pause", its "Paused today" line and History's "Pause streak".
+   Opening the dialog works read-only, so these are never dimmed. Tokens only: every theme and design. */
+.streak-pause, .hist-pause {
+  align-self:center; justify-self:start; display:inline-flex; align-items:center; justify-content:center;
+  min-height:2rem; padding:.2rem .85rem; border:1px solid var(--hairline); border-radius:999px;
+  background:var(--accent-wash); color:var(--accent); font:600 .82rem/1.2 var(--font-ui); cursor:pointer;
+}
+.streak-pause:hover, .hist-pause:hover { border-color:var(--accent); }
+.streak-pause:focus-visible, .hist-pause:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.streak-paused { margin:0; font:560 .82rem/1.3 var(--font-ui); color:var(--ink-soft); text-align:center; }
+.streak-paused[hidden], .streak-pause[hidden], .hist-pause[hidden] { display:none; }
+.history-view > header .hist-pause { grid-column:1; margin-top:.6rem; }
+@media (pointer:coarse) { .streak-pause, .hist-pause { min-height:44px; min-width:44px; } }

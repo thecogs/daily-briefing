@@ -28,7 +28,7 @@ class Element {
 }
 const today='2026-12-16';
 const late={title:'Book a table',day:'2026-12-09',tags:['calls']};
-function app(rows=[late]) {
+function app(rows=[late],{planner=false}={}) {
   const window=new Element('window'), view=new Element('main'), focus=new Element('main'), body=new Element('body');
   const location={hash:'#review',replace(h){this.hash=h;this.replaced=(this.replaced||0)+1;}}, listeners=[], timers=new Map();
   const document={body,createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t),
@@ -37,7 +37,7 @@ function app(rows=[late]) {
   class Clock extends Date { static now(){return now;} }
   const env=vm.createContext({document,location,window,Date:Clock,crypto,
     setTimeout(fn){timers.set(++seq,fn);return seq;},clearTimeout(id){timers.delete(id);}});
-  for (const file of ['state.js','weekreview.js','filters.js','focus.js','review.js']) vm.runInContext(read(file),env);
+  for (const file of ['state.js','weekreview.js','filters.js','focus.js','review.js',...(planner ? ['planner-ui.js'] : [])]) vm.runInContext(read(file),env);
   const shell=read('index.html');
   vm.runInContext(shell.slice(shell.indexOf('function routeOf('),shell.indexOf('function refreshShortcuts(')),env);
   const data={agenda:{}};
@@ -349,4 +349,105 @@ test('A reschedule draft cannot overwrite an intervening remote edit',()=>{
   assert.match(a.first('rv-status').text,/changed/);
   assert.equal(a.row().day,late.day);
   assert.ok(a.control('Edit Table booked'));
+});
+
+const SOMEDAY='9999-12-31';
+
+test('Past deadline is the fifth group, deadlines mark the days ahead and rows carry PlannerUI badges',()=>{
+  const a=app([late,
+    {title:'Report',day:'2026-12-18',deadline:'2026-12-14',tags:['calls']},
+    {title:'Visa',day:'2026-12-17',deadline:'2026-12-22',tags:['calls']},
+    {title:'Paint',day:'2026-12-15',end:'2026-12-27',tags:['calls']},
+    {title:'Run',star:true,tags:['calls']},{title:'Gift'}],{planner:true});
+  assert.match(a.first('rv-loops').text,/Overdue · 1.*Book a table.*Past deadline · 1.*Report.*Starred · 1.*Run.*Untagged · 1.*Gift/);
+  const report=a.view.nodes.find(n=>n.id?.startsWith('rv-')&&n.className==='rv-loop'&&n.text.includes('Report'));
+  const badge=report.find('pl-badge');
+  assert.equal(badge.dataset.state,'late');
+  assert.match(badge.textContent,/Past deadline · Dec 14/);
+  const ahead=a.first('rv-ahead');
+  assert.match(ahead.text,/1 deadline/);
+  assert.match(ahead.text,/Tuesday, Dec 22 ⚑ Deadline\s+Visa Deadline · planned Tomorrow$/);
+  const mark=ahead.nodes.find(n=>n.className==='rv-item rv-deadline');
+  assert.equal(mark.tag,'li');assert.equal(mark.find('rv-mark')['aria-hidden'],'true');
+  // The planned task itself also carries the deadline badge in its day.
+  assert.match(ahead.text,/Thursday, Dec 17.*Visa.*Deadline Dec 22/);
+  // A deadline is a marker, not a task: the caption counts are unchanged.
+  assert.match(ahead.text,/· 5 tasks · 0 events · 1 deadline/);
+});
+
+test('Reschedule date input stops before the Someday sentinel',()=>{
+  const a=app();
+  a.control('Reschedule Book a table').onclick();
+  const input=a.first('rv-move').querySelector('input');
+  assert.equal(input.max,'9999-12-30');
+  input.value=SOMEDAY;input.oninput();
+  a.control('Move').onclick();
+  assert.match(a.first('rv-status').text,/valid date/);
+  assert.equal(a.row().day,late.day);assert.equal(a.edits,0);
+});
+
+test('Someday triage: count, link to Focus, Reschedule out of Someday and Finish, all fenced',()=>{
+  const a=app([{title:'Learn the cello',day:SOMEDAY,tags:['study']},{title:'Attic',day:SOMEDAY}],{planner:true});
+  const box=a.first('rv-someday');
+  assert.ok(box);
+  assert.match(box.text,/^Someday 2 .*Attic.*Someday.*Learn the cello.*See all in Focus/);
+  assert.doesNotMatch(a.view.text,/9999/);
+  assert.equal(box.nodes.find(n=>n.textContent==='See all in Focus').href,'#focus/someday');
+  // Not open loops, never ahead, and no star control.
+  assert.match(a.first('rv-loops').text,/No open loops/);
+  assert.doesNotMatch(a.first('rv-ahead').text,/Attic|cello/);
+  assert.equal(a.control('Star Attic'),undefined);
+  a.control('Reschedule Attic').onclick();
+  const pane=a.first('rv-move');
+  assert.equal(pane.querySelector('input').value,'','the sentinel is never offered as a date');
+  const todayBtn=pane.nodes.find(n=>n.textContent==='Today');
+  assert.ok('reviewWrite' in todayBtn.dataset);
+  todayBtn.onclick();
+  const attic=Object.values(a.data.agenda).find(r=>r.title==='Attic');
+  assert.equal(attic.day,today);
+  assert.match(a.first('rv-someday').text,/^Someday 1 /);
+  const finish=a.control('Finish Learn the cello');
+  assert.ok('reviewWrite' in finish.dataset);
+  finish.onclick();
+  assert.equal(a.first('rv-someday'),undefined,'the section goes once nothing is left');
+  a.control('Undo').onclick();
+  assert.match(a.first('rv-someday').text,/^Someday 1 .*Learn the cello/);
+  assert.equal(a.edits,3);
+});
+
+test('Someday shows at most 50 rows and says how many there are',()=>{
+  const a=app(Array.from({length:55},(_,i)=>({title:'Idea '+String(i).padStart(2,'0'),day:SOMEDAY})));
+  const box=a.first('rv-someday');
+  assert.match(box.text,/Showing 50 of 55/);
+  assert.equal(box.nodes.filter(n=>n.className==='rv-loop').length,50);
+});
+
+test('A skipped occurrence is listed as Skipped in the completed week and never counted',()=>{
+  for (const planner of [true,false]) {
+    const a=app([{title:'Water plants',day:'2026-12-08',done:'2026-12-08'},
+      {title:'Gym',day:'2026-12-09',done:'2026-12-09',skip:true}],{planner});
+    const past=a.first('rv-past');
+    assert.match(past.text,/1 task · 0 events · 1 skipped/);
+    assert.match(past.text,/Wednesday, Dec 9 – Skipped\s+Gym Skipped$/);
+    const item=past.nodes.find(n=>n.className==='rv-item rv-task rv-skipped');
+    assert.equal(item.find('rv-mark').textContent,'–');
+    assert.equal(past.nodes.filter(n=>n.textContent==='Skipped').length,1,'labelled once, by the badge or the fallback');
+    if (planner) assert.equal(item.find('pl-badge').dataset.kind,'skipped');
+    else assert.equal(item.find('pl-badges'),undefined);
+    assert.match(a.first('rv-summary').text,/100%.*1 task completed.*1 of 1 tasks due/);
+  }
+});
+
+test('Without PlannerUI the review still renders deadlines, Someday and loops',()=>{
+  const a=app([{title:'Report',day:'2026-12-18',deadline:'2026-12-14'},{title:'Visa',day:SOMEDAY,deadline:'2026-12-22'}]);
+  assert.equal(a.window.PlannerUI,undefined);
+  assert.match(a.first('rv-loops').text,/Past deadline · 1.*Report/);
+  assert.match(a.first('rv-ahead').text,/Deadline\s+Visa Deadline · planned Someday$/);
+  assert.match(a.first('rv-someday').text,/Visa.*Someday/);
+  assert.equal(a.view.find('pl-badges'),undefined);
+});
+
+test('Review code builds the page without innerHTML',()=>{
+  assert.doesNotMatch(read('review.js'),/innerHTML|insertAdjacentHTML|outerHTML/);
+  assert.doesNotMatch(read('review.css'),/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
 });

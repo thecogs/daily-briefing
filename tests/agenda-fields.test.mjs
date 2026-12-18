@@ -169,8 +169,9 @@ test('focus() splits events, due, overdue and done for one day',()=>{
   // A row from focus() works as `expected` for edit().
   const pay=f.due[0];
   assert.ok(model.edit(s,pay.id,{done:T},pay,400));
-  eq(model.focus(s,'not-a-date'),{events:[],due:[],overdue:[],done:[]});
-  eq(model.focus({},T),{events:[],due:[],overdue:[],done:[]});
+  eq(f.deadlines,[]);
+  eq(model.focus(s,'not-a-date'),{events:[],due:[],overdue:[],done:[],deadlines:[]});
+  eq(model.focus({},T),{events:[],due:[],overdue:[],done:[],deadlines:[]});
 });
 
 test('focus() uses the Eastern day the caller passes, not the UTC one',()=>{
@@ -213,7 +214,7 @@ test('groups() is unchanged by the new selectors',()=>{
   let s=add({}, 'a', {});
   s=add(s,'b',{day:'2026-12-17'});
   const g=model.groups(s,T);
-  eq(g.today.map(r=>r.title),['a']); eq(g.later.map(r=>r.title),['b']);
+  eq(g.today.map(r=>r.title),['a']); eq(g.later.map(r=>r.title),['b']); eq(g.someday,[]);
   assert.equal('last' in g.today[0],false);
 });
 
@@ -301,4 +302,52 @@ test('Timed tasks come first in time order, then untimed, without locale collati
   let s={};
   s=add(s,'none',{}); s=add(s,'late',{time:'21:00'}); s=add(s,'early',{time:'08:05'}); s=add(s,'noon',{time:'12:00'});
   eq(model.focus(s,T).due.map(r=>r.title),['early','noon','late','none']);
+});
+
+// ---- planner release 2: note, deadline, skip, rec, steps (architecture spec section 1)
+
+test('New optional fields: omitted at their default without a clock, kept with one, malformed ones dropped alone',()=>{
+  const k=id('n2'), rec={s:'0123456789abcdef',n:0,at:T,unit:'day',every:1};
+  const row={title:'New',day:T,done:'',star:false,issue:'',t:60};
+  const d=model.merge({[k]:{...row,note:'',deadline:'',skip:false,rec:null}})[k];
+  for (const f of ['note','deadline','skip','rec','steps']) assert.equal(f in d,false,f);
+  const kept=model.merge({[k]:{...row,note:'',noteAt:30,deadline:'',deadlineAt:31,skip:false,skipAt:32,rec:null,recAt:33}})[k];
+  eq([kept.note,kept.noteAt,kept.deadline,kept.deadlineAt,kept.skip,kept.skipAt,kept.rec,kept.recAt],['',30,'',31,false,32,null,33]);
+  const full=model.merge({[k]:{...row,done:T,note:'n',deadline:'2026-12-20',skip:true,rec,steps:{s00000001:{text:'a',order:0,t:60}}}})[k];
+  eq([full.noteAt,full.deadlineAt,full.skipAt,full.recAt],[60,60,60,60],'a non-default value always carries a clock');
+  for (const bad of [{note:5},{note:'a\u0001'},{deadline:'9999-12-31'},{deadline:'x'},{skip:'yes'},{skip:1},{rec:{...rec,every:0}},{rec:'daily'}]) {
+    const f=Object.keys(bad)[0], r=model.merge({[k]:{...row,...bad,[f+'At']:50}})[k];
+    assert.equal(r.title,'New'); assert.equal(f in r,false,JSON.stringify(bad)); assert.equal(f+'At' in r,false);
+  }
+});
+
+test('A stale client that drops the new fields cannot erase them',()=>{
+  const k=id('stale2');
+  let s=add({},'stale2',{note:'Keep me',deadline:'2026-12-20',rec:model.rule({unit:'week'},T,k),steps:{s00000001:{text:'Step'}}});
+  s=model.edit(s,k,{done:T,skip:true},s[k].t,300);
+  const strip=r=>{ const o={...r}; for (const f of ['note','deadline','skip','rec','steps','kind','time','endTime','end','tags']) { delete o[f]; delete o[f+'At']; } return o; };
+  const stale={[k]:{...strip(s[k]),title:'Renamed on old tab',titleAt:400,t:400}};
+  const m=model.merge(s,stale);
+  eq(model.merge(stale,s),m);
+  assert.equal(m[k].title,'Renamed on old tab');
+  assert.equal(m[k].note,'Keep me'); assert.equal(m[k].deadline,'2026-12-20'); assert.equal(m[k].skip,true);
+  eq(m[k].rec,s[k].rec); eq(m[k].steps,s[k].steps);
+});
+
+test('New rules between fields apply only where the patch touches them',()=>{
+  const k=id('rules2'), base=add({},'rules2',{});
+  const t0=base[k].t;
+  // A merge left a deadline and a checklist on an event: unrelated edits still work, changing them does not.
+  const a=model.edit(base,k,{deadline:'2026-12-20',steps:{s00000001:{text:'x'}}},t0,200);
+  const b=model.edit(base,k,{kind:'event'},t0,210);
+  const m=model.merge(a,b);
+  assert.equal(m[k].kind,'event'); assert.equal(m[k].deadline,'2026-12-20');
+  assert.ok(model.edit(m,k,{title:'renamed'},m[k].t,300));
+  assert.ok(model.edit(m,k,{deadline:'2026-12-20',kind:'event',title:'form save'},m[k].t,300),'an unchanged value is not a change');
+  assert.equal(model.edit(m,k,{deadline:'2026-12-21'},m[k].t,300),null);
+  assert.ok(model.edit(m,k,{deadline:''},m[k].t,300),'clearing resolves it');
+  assert.equal(model.edit(m,k,{steps:{s00000001:{on:true}}},m[k].t,300),null);
+  // skip needs done; a new row is checked in full.
+  assert.equal(model.edit({},id('sk'),{title:'sk',day:T,skip:true},0,1),null);
+  assert.ok(model.edit({},id('sk'),{title:'sk',day:T,skip:true,done:T},0,1));
 });

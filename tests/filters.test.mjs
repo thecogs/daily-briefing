@@ -176,7 +176,10 @@ test('tagCounts counts live open items, by count then name',()=>{
 const fid=n=>'f-'+n.toString(16).padStart(12,'0');
 
 test('Built-in filters: defined in code, valid, hideable and movable but never deleted or rewritten',()=>{
-  eq(F.BUILTINS.map(b=>b.id),['do-now','overdue','calls','errands','study','training']);
+  eq(F.BUILTINS.map(b=>b.id),['do-now','overdue','calls','errands','study','training','deadlines','someday'],'new built-ins are appended');
+  eq(F.BUILTINS.find(b=>b.id==='deadlines'),{id:'deadlines',name:'Deadlines',spec:{kind:'task',deadline:'week'}});
+  eq(F.BUILTINS.find(b=>b.id==='someday'),{id:'someday',name:'Someday',spec:{someday:true}});
+  assert.ok(!F.BUILTINS.some(b=>b.id==='add'),'#focus/add is a route, never a filter');
   for (const b of F.BUILTINS) assert.ok(model.validSpec(b.spec),b.id);
   const list=F.list({});
   eq(list.map(x=>x.id),F.BUILTINS.map(b=>b.id));
