@@ -1,0 +1,39 @@
+/* Calendar uses the account panel's paper, type and spacing in every design. */
+#gc-settings {min-width:0;overflow-wrap:anywhere}
+#gc-settings :is(p,small) {display:block;line-height:1.4}
+#gc-settings p:empty,.gc-prompt:empty,.gc-month:empty,#gc-result:empty {display:none}
+#gc-settings label {
+  display:flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;font-size:.9rem;
+}
+#gc-settings input {flex:none;width:1.1rem;height:1.1rem;margin:0;accent-color:var(--accent)}
+#gc-settings button,.gc-detail button,#view-focus .gc-prompt button,.gc-detail a {
+  min-height:44px;min-width:44px;font:620 .88rem/1.35 var(--font-ui);color:var(--accent);
+  cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;
+  background:none;border:none;padding:.4rem .5rem;border-radius:var(--r-md);
+}
+#gc-settings button {width:100%;margin-top:.35rem;background:var(--solid)}
+#gc-settings :focus-visible,.gc-detail :focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+.gc-prompt {
+  display:flex;align-items:center;gap:0 .4rem;flex-wrap:wrap;margin-bottom:var(--fc-gap);
+  font:500 .86rem/1.45 var(--font-ui);color:var(--ink-soft);
+}
+.gc-prompt button:last-child {margin-left:auto}
+.gc-month {grid-column:1/-1;color:var(--ink-soft);font-size:.85rem}
+.gc-mark {font-size:.8em;font-weight:700}
+.gc-detail {
+  width:min(28rem,calc(100% - 2rem));box-sizing:border-box;max-height:85dvh;overflow-wrap:anywhere;
+  color:var(--ink);background:var(--solid);padding:1.4rem;border-radius:1.4rem;border:1px solid var(--hairline);
+  box-shadow:var(--shadow-lg);font:500 1rem/1.45 var(--font-ui);
+}
+.gc-detail::backdrop {background:var(--edge-tint)}
+.gc-detail small {color:var(--ink-soft)}
+.gc-detail h2 {font:600 1.65rem/1.18 var(--display);margin:.55rem 0}
+.gc-detail p {margin:.6rem 0}
+.gc-detail button {float:right;background:var(--accent-wash);padding-inline:1rem}
+#gc-result {
+  position:fixed;inset:calc(var(--chrome-top) + .8rem) 50% auto auto;transform:translateX(50%);z-index:90;
+  width:max-content;max-width:85vw;pointer-events:none;font:550 .95rem/1.4 var(--font-ui);
+  background:var(--solid);color:var(--ink);box-shadow:var(--shadow-lg);border:1px solid var(--hairline);
+  border-radius:var(--r-md);padding:.7rem 1rem;
+}
+html[data-workspace] .gc-event .fc-length {white-space:normal}

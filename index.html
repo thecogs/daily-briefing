@@ -504,6 +504,7 @@
 <link rel="stylesheet" href="focus.css">
 <link rel="stylesheet" href="review.css">
 <link rel="stylesheet" href="month.css">
+<link rel="stylesheet" href="gcal.css">
 </head>
 <body data-tab="today">
 
@@ -583,6 +584,11 @@
         <details id="accountMenu" class="account-menu">
           <summary aria-label="Account" title="Account"><span id="monogram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span></summary>
           <div class="account-panel"><button class="btn-ghost glass-chip" id="installBtn" type="button" hidden>Install app</button><span class="account-email" id="accountEmail"></span>
+            <section id="gc-settings" class="offline-library" aria-label="Google Calendar" hidden>
+              <strong>Google Calendar</strong>
+              <div id="gc-controls"></div>
+              <p id="gc-status" role="status"></p>
+            </section>
             <section class="offline-library"><strong>Offline library</strong>
               <p id="libraryStatus" role="status"></p>
               <small>Download all books in Bible → Offline reading.</small>
@@ -591,6 +597,7 @@
       </div>
       <div class="account-row"><span class="net-pill is-warn" id="saveWarning" role="alert" title="This device’s storage is full or blocked, so your latest change may not be kept. Free some space or leave private browsing." hidden>Not saved on this device</span><span class="net-pill is-quiet" id="syncStatus" role="status" hidden>Saved on this device · sync pending</span><span class="net-pill" id="netStatus" role="status" title="Changes are saved on this device and sync when you’re back online." hidden>Offline</span></div>
   </header>
+  <div id="gc-result" role="status"></div>
   <section id="rivieraHero" hidden></section>
   <dialog id="rivieraGallery" aria-label="Riviera scenes"></dialog>
   <div class="front">
@@ -725,6 +732,7 @@
 <script defer src="quickadd.js"></script>
 <script defer src="dispatch.js"></script>
 <script defer src="weather.js"></script>
+<script defer src="gcal.js"></script>
 <script defer src="filters.js"></script>
 <script defer src="focus.js"></script>
 <script defer src="weekreview.js"></script>
@@ -952,7 +960,7 @@
   // the writing to this tab. (An installed iPhone app and a Safari tab don't share storage: they are two
   // devices, and each fetches the other's changes when shown or focused.)
   var WRITE_CONTROLS = [
-    "[data-review-write]", "[data-filter-write]", "[data-quick-write]", "[data-focus-write]", "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
+    "[data-review-write]", "[data-gcal-write]", "[data-filter-write]", "[data-quick-write]", "[data-focus-write]", "[data-vault-write]", "[data-market-save]", "[data-run-write]", "[data-case-save]", "[data-dp-write]",
     '.content-head[role="checkbox"]', '.chk-row[role="checkbox"]', ".cardio-opt", ".done-chip", '[data-xw="done"]',   // habits
     ".fifteen-btn", '[data-ff="next"]', '[data-ff="skip"]',                                                      // the 15 minutes
     ".ln-opt", ".ln-fill button", '[data-act="quiz"]', '[data-act="finish"]', '[data-act="review-again"]', ".fs-cta button",   // quizzes, lessons
@@ -1232,7 +1240,8 @@
     try {worker.postMessage("offline-library",[channel.port2]);} catch (_) {finish(null);}
   });
   document.addEventListener("click", function (e) {
-    if (!accountMenu.contains(e.target) || e.target.closest("#installBtn, #signOutBtn")) accountMenu.open = false;
+    // A calendar action may have already replaced its button by the time the click bubbles.
+    if (!e.composedPath().includes(accountMenu) || e.target.closest("#installBtn, #signOutBtn")) accountMenu.open = false;
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && accountMenu.open) {
@@ -1342,7 +1351,10 @@
     if (booted) {
       if (changed) {
         syncNow(true);
-        whenModules(function () { if (window.DispatchDesk && DispatchDesk.refresh) DispatchDesk.refresh(); });
+        whenModules(function () {
+          if (window.DispatchDesk && DispatchDesk.refresh) DispatchDesk.refresh();
+          window.GCal?.resume?.();
+        });
       }
       return;
     }
@@ -3342,6 +3354,10 @@
   var currentTab = null, currentView = null, routedHash = null;
   function routeOf(parts) {
     var p = parts[0];
+    if (p === "calendar") {
+      var home = window.AppState?.get?.("home") === "focus" ? "focus" : "today";
+      return { view:home, tab:home, calendar:parts };
+    }
     if (p === "month") return { view:p, tab:"focus", anchor:callModule(window.Month, "route", [parts]) || "" };
     if (p === "review") return { view:p, tab:"focus", anchor:callModule(window.Review, "route", [parts]) || "" };
     if (p === "focus") return { view:p, tab:p, filter:callModule(window.Filters, "route", [parts]) || "" };
@@ -3469,6 +3485,11 @@
     if (!force && currentView && location.hash === routedHash) return;
     routedHash = location.hash;
     var parts = hashParts(), r = routeOf(parts), prevView = currentView;
+    if (r.calendar && domReady) {
+      callModule(window.GCal, "callback", [parts]);
+      routedHash = "#" + r.view;
+      history.replaceState(history.state, "", routedHash);
+    }
     document.querySelectorAll(".study-links a, #rivieraMore a, #reviewShortcut, #monthShortcut").forEach(function (link) {
       if (link.hash === location.hash || location.hash.startsWith(link.hash + "/")) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
@@ -3788,6 +3809,26 @@
         }
       }]);
     } else views.month.textContent = "Month is unavailable. Reload to try again.";
+    callModule(window.GCal, "init", [{
+      account: bootedAs, local: !USE_AUTH, writer: window.Writer,
+      signedIn: function () { return !!currentUser && currentUser.id === bootedAs; },
+      busy: function () {
+        if (sessionInProgress() || crossword?.busy() || document.querySelector("dialog[open]")) return true;
+        var fields = document.querySelectorAll(".ln-fill input, .dk-add input, .dk-type input, .dp-capture select");
+        return Array.from(fields).some(function (field) { return !!field.value.trim(); });
+      },
+      update: function () { callModule(window.Focus, "refresh"); callModule(window.Month, "refresh"); },
+      fetch: async function (url, init) {
+        var session = (await supa.auth.getSession()).data?.session;
+        if (!session || session.user.id !== bootedAs || !currentUser || currentUser.id !== bootedAs)
+          return new Response('{"error":"unauthenticated"}', { status:401 });
+        if (!window.Writer?.canWrite(bootedAs)) throw "readonly";
+        init.headers.Authorization = "Bearer " + session.access_token;
+        init.headers.apikey = SUPABASE_ANON_KEY;
+        return fetch(url, init);
+      },
+      url: SUPABASE_URL + "/functions/v1/google-calendar"
+    }]);
     if (window.Review && window.WeekReview) {
       callModule(window.Review, "init", [{
         view: views.review, state: window.AppState,

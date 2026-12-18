@@ -1,0 +1,204 @@
+// The real Focus, Month, callback route and Google Calendar controls, with no browser or network.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const now=Date.parse('2026-12-16T18:00:00Z'), day='2026-12-16', account='test';
+const info={connected:true,account:'Test user',scope_ok:true,calendars:[
+  {id:'one',summary:'Home',selected:true},{id:'two',summary:'Classes',selected:false}]};
+const sample={id:'one/1',calendar:'one',title:'<b>Early</b>',day,time:'07:30',endTime:'08:00',end:'',
+  status:'confirmed',declined:false,all_day:false,location:'Room A',link:'https://example.org/event'};
+const shell=read('index.html');
+class Element {
+  constructor(tag) {
+    this.tag=tag; this.dataset={}; this.children=[]; this.className='';
+    this.style={setProperty(){}}; this.classList={toggle(){}};
+  }
+  get nodes(){return [this,...this.children.flatMap(n=>n.nodes)];}
+  get text(){return [this.textContent,...this.children.map(n=>n.text)].filter(Boolean).join(' ');}
+  insertBefore(node,ref){node.parent=this;this.children.splice(ref?this.children.indexOf(ref):this.children.length,0,node);}
+  append(...nodes){for(const n of nodes)this.insertBefore(n);}
+  prepend(n){this.insertBefore(n,this.children[0]);}
+  remove(){this.parent.children=this.parent.children.filter(n=>n!==this);}
+  replaceChildren(...nodes){this.children=[];this.append(...nodes);}
+  replaceWith(n){this.parent.insertBefore(n,this);this.remove();}
+  addEventListener(type,fn){this['on'+type]=fn;}
+  removeEventListener(){}
+  setAttribute(k,v){this[k]=v;}
+  contains(n){return this.nodes.includes(n);}
+  matches(s){
+    if(s.startsWith('.'))return this.className.split(' ').includes(s.slice(1));
+    if(s.startsWith('[data-date'))return this.dataset.date===s.split('"')[1];
+    if(s==='[data-gc-control]')return 'gcControl' in this.dataset;
+    return this.tag===s;
+  }
+  closest(s){return this.matches(s)?this:this.parent.closest(s);}
+  querySelectorAll(s){return this.nodes.filter(n=>n.matches(s));}
+  querySelector(s){return this.nodes.find(n=>n.matches(s));}
+  getBoundingClientRect(){return {top:0,bottom:200};}
+  focus(){this.focused=true;}
+  close(){this.open=false;this.onclose?.();}
+  showModal(){this.open=true;}
+  button(label){return this.querySelectorAll('button').find(b=>b.text===label);}
+}
+async function app({held=true,connected=true,local=false,seed=false}={}) {
+  const window=Object.assign(new Element('window'),{scrollBy(){},innerHeight:900,navigator:{onLine:true}});
+  const document=Object.assign(new Element('document'),{createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t),
+    getElementById:id=>document.nodes.find(n=>n.id===id),body:new Element('body')});
+  const focus=new Element('main'), month=new Element('main'), controls=new Element('div'), calls=[],writes=[];
+  month.clientWidth=1200;
+  document.append(document.body);
+  document.body.append(focus,month,controls);
+  controls.id='gc-controls';
+  for (const id of ['gc-settings','gc-status','gc-result','accountMenu']) document.body.append(Object.assign(new Element('div'),{id}));
+  class Clock extends Date { static now(){return now;} }
+  const env=vm.createContext({window,document,crypto,URL,AbortController,Date:Clock,getComputedStyle:()=>({top:'0px'}),
+    setInterval(){},setTimeout(){},clearTimeout(){}});
+  for(const file of ['state.js','weekreview.js','gcal.js','monthgrid.js','month.js','focus.js']) vm.runInContext(read(file),env);
+  vm.runInContext(shell.slice(shell.indexOf('function routeOf('),shell.indexOf('function refreshShortcuts(')),env);
+  const agenda=window.AppState.agenda;
+  const src=agenda.edit({},'p-'+'a'.repeat(24),{day,title:'Manual',kind:'event',time:'12:00'},0,100);
+  const state={account:()=>account,agenda,get:k=>k==='agenda'?src:null,subscribe(){},set:()=>assert.fail('agenda write')};
+  window.Focus.init({view:focus,state,onEdit(){}});
+  window.Month.init({view:month,state,setMonth(){}});
+  const events={...window.GCal.range(now),fetched_at:new Date(now).toISOString(),partial:[],events:[
+    sample,{...sample,id:'one/2',title:'Later',time:'16:00',endTime:''},
+    {...sample,id:'one/3',title:'Trip',day:'2026-12-15',end:'2026-12-23',all_day:true,time:'',endTime:''}]};
+  const replies={status:connected?info:{connected:false},events,disconnect:{connected:false},select:info,
+    connect:{url:'https://accounts.google.com/consent'}};
+  let cache=seed?JSON.stringify({info,data:events}):null;
+  const writer={isWriter:()=>held,account:()=>account,canWrite:()=>held,onChange(){},settled:()=>Promise.resolve(held),
+    setItem(k,v){writes.push(k);cache=v;return true;}};
+  const options={writer,account,local,busy:()=>false,signedIn:()=>true,storage:{getItem:()=>cache},
+    update(){window.Focus.refresh();window.Month.refresh();},
+    fetch:async(_,init)=>{const body=JSON.parse(init.body);calls.push(body);
+      const result=replies[body.action];return {ok:!result.error,json:()=>result};}};
+  window.location={assign:url=>window.assigned=url};
+  window.GCal.init(options);
+  window.Focus.show(true);
+  await new Promise(resolve=>setImmediate(resolve));
+  return {window,document,focus,month,controls,calls,writes,src,replies,env,options,
+    prompt:focus.querySelector('.gc-prompt'),result:document.getElementById('gc-result')};
+}
+
+test('Focus shares event order and detail but no edits, filter results or review counts',async()=>{
+  const {window:w,document,focus,src,env}=await app();
+  const rows=focus.querySelectorAll('.fc-event');
+  assert.deepEqual(rows.map(n=>n.querySelector('.fc-what').text),['Trip','<b>Early</b>','Manual','Later']);
+  assert.match(rows[1]['aria-label'],/^View .*Google Calendar/);
+  rows[1].onclick();
+  const detail=document.querySelector('.gc-detail'),link=detail.querySelector('a');
+  assert.equal(detail.open,true);
+  assert.match(detail.text,/Room A Home/);
+  assert.equal(link.href,sample.link);
+  assert.equal(link.target,'_blank');
+  assert.equal(link.rel,'noopener noreferrer');
+  assert.equal(detail.querySelector('input'),undefined);
+  assert.equal(focus.querySelector('.fc-editor'),undefined);
+  detail.button('Done').onclick();
+  rows[2].onclick();
+  assert.equal(focus.querySelector('.fc-sheet').open,true);
+  assert.equal(focus.querySelector('.fc-editor').querySelector('input').value,'Manual');
+  assert.equal(Object.keys(src).length,1);
+  assert.equal(w.WeekReview.build(src,day).ahead.events,1);
+  assert.equal(w.AppState.agenda.filter(src,vm.runInContext('({kind:"event"})',env),{today:day}).length,1);
+  assert.equal(w.AppState.agenda.focus(src,day).events.length,1);
+});
+
+test('Month lanes, singles and the day dialog open Google detail or the manual editor',async()=>{
+  const {window:w,document,month,focus}=await app();
+  w.Month.show(true);
+  assert.deepEqual(month.querySelectorAll('.mo-bar').map(n=>n.style.gridColumn),['2 / span 6','1 / span 3']);
+  const singles=month.querySelectorAll('.mo-single');
+  assert.deepEqual(singles.map(n=>n.dataset.id),['gcal:one/1','p-'+'a'.repeat(24),'gcal:one/2']);
+  for (const n of [singles[0],month.querySelector('.mo-bar')]) {
+    n.onclick();
+    assert.ok(document.querySelector('.gc-detail').open);
+    document.querySelector('.gc-detail').close();
+  }
+  month.querySelector('[data-date="'+day+'"]').onclick();
+  const rows=month.querySelectorAll('.mo-detail');
+  assert.deepEqual(rows.map(n=>n.querySelector('strong').text),['Trip','<b>Early</b>','Manual','Later']);
+  rows[0].onclick();
+  assert.ok(document.querySelector('.gc-detail').open);
+  assert.ok(month.querySelector('.mo-dialog').open);
+  document.querySelector('.gc-detail').close();
+  rows[2].onclick();
+  assert.ok(focus.querySelector('.fc-sheet').open);
+});
+
+test('Connection prompt is dismissible, draft safe and uses the account action',async()=>{
+  const a=await app({connected:false});
+  const label='Connect Google Calendar';
+  assert.ok(a.prompt.button(label));
+  assert.match(a.controls.text,/read-only/);
+  assert.ok('gcalWrite' in a.prompt.button(label).dataset);
+  a.prompt.button('Dismiss').onclick();
+  assert.equal(a.prompt.button(label),undefined);
+  await a.controls.button(label).onclick();
+  assert.equal(a.window.assigned,a.replies.connect.url);
+  const b=await app({connected:false});
+  b.options.busy=()=>true;
+  b.window.GCal.init(b.options);
+  await new Promise(resolve=>setImmediate(resolve));
+  await b.prompt.button(label).onclick();
+  assert.equal(b.window.assigned,undefined);
+  assert.match(b.result.text,/draft/);
+});
+
+test('Selection, refresh, reconnect and confirmed disconnect use fenced controls',async()=>{
+  const a=await app(), {controls,replies,calls,window:w}=a;
+  assert.match(controls.text,/Test user/);
+  assert.match(controls.text,/Updated/);
+  const box=controls.querySelectorAll('input')[1];
+  box.checked=true;
+  await box.onchange();
+  assert.deepEqual(calls.at(-2),{action:'select',calendars:['one','two']});
+  for(const error of ['not_connected','scope_missing','reconnect_required']) {
+    replies.status={error};
+    await controls.button('Refresh').onclick();
+    assert.ok(controls.button('Connect Google Calendar'));
+    assert.match(a.prompt.text,/out of date/);
+    assert.equal(a.focus.querySelectorAll('.gc-event').length,3);
+  }
+  w.confirm=()=>false;
+  controls.button('Disconnect').onclick();
+  assert.equal(calls.at(-1).action,'status');
+  w.confirm=()=>true;
+  await controls.button('Disconnect').onclick();
+  assert.equal(calls.at(-1).action,'disconnect');
+  assert.equal(a.focus.querySelectorAll('.gc-event').length,0);
+  assert.ok(controls.button('Connect Google Calendar'));
+  assert.match(shell,/WRITE_CONTROLS = \[[^;]*"\[data-gcal-write\]"/);
+});
+
+test('Readonly tab and local preview paint cache without network or writes',async()=>{
+  for(const opts of [{held:false},{local:true}]) {
+    const a=await app({...opts,seed:true});
+    assert.equal(a.focus.querySelectorAll('.gc-event').length,3);
+    a.focus.querySelector('.gc-event').onclick();
+    assert.ok(a.document.querySelector('.gc-detail').open);
+    if(!opts.local) await a.controls.button('Refresh').onclick();
+    else assert.equal(a.document.getElementById('gc-settings').hidden,true);
+    assert.equal(a.calls.length,0);
+    assert.equal(a.writes.length,0);
+  }
+});
+
+test('Calendar return uses the saved home, replaces the hash and only renders known messages',async()=>{
+  const {env,window:w,result,calls}=await app();
+  w.AppState.get=()=> 'focus';
+  const route=env.routeOf(['calendar','connected']);
+  assert.equal(route.tab,'focus');
+  assert.equal(route.view,'focus');
+  assert.match(shell,/if \(r.calendar && domReady\)[\s\S]*?history.replaceState\(history.state, "", routedHash\)/);
+  await w.GCal.callback(route.calendar);
+  assert.match(result.text,/connected/);
+  assert.equal(calls.at(-1).action,'events');
+  for(const code of ['denied','state','scope','exchange','server','constructor','<b>bad</b>']) {
+    await w.GCal.callback(['calendar','failed',code]);
+    assert.match(result.text,/didn’t connect/);
+    assert.doesNotMatch(result.text,/constructor|<b>/);
+  }
+});

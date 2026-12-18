@@ -1,3 +1,6 @@
-# Merge only this stanza into the project's Supabase config.
+# Merge only these stanzas into the project's Supabase config.
 [functions.dispatch-inbox]
 verify_jwt = false # The function verifies its own independent credential before parsing client data.
+
+[functions.google-calendar]
+verify_jwt = false # Google's OAuth callback carries no Supabase token; every POST action verifies the owner's session itself.

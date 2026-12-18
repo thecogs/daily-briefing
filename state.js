@@ -1535,12 +1535,18 @@
       };
     }
     // ---- selectors for the planner screens: pure, (src, ...) -> plain rows { id, ...fields, last }.
-    // last is the item's effective last day (end when it is valid, else day). Rows are copies: hand one back to
+    // last is the item's effective last day (end when it is valid, else day). Manual rows are copies: hand one back to
     // edit() as `expected` unchanged (extra keys are ignored).
-    function live(src) {
+    function live(src, overlay, from, to) {
       var cleaned = merge(src);
-      return Object.keys(cleaned).filter(function (id) { return !cleaned[id].removed; })
+      var rows = Object.keys(cleaned).filter(function (id) { return !cleaned[id].removed; })
         .map(function (id) { var r = Object.assign({ id: id }, cleaned[id]); r.last = span(r).last; return r; });
+      // Only Focus and Month opt in. Keep read-only events out of merge, edit and saved data.
+      if (Array.isArray(overlay)) overlay.forEach(function (r) {
+        if (!r || !r.readonly || !isEvent(r) || r.day > to || (r.end || r.day) < from) return;
+        if (dateOK(r.day)) rows.push(Object.assign({}, r, { last: span(r).last }));
+      });
+      return rows;
     }
     function span(r) {
       return { first: r.day, last: r.end && dateOK(r.end) && r.end >= r.day ? r.end : r.day };
@@ -1574,10 +1580,10 @@
     //   done:    tasks completed today, newest first.
     // Events are never due, overdue or done, and never starred. Stars on due and overdue tasks follow the same
     // three-star cap as groups(). An invalid today gives empty lists.
-    function focus(src, today) {
+    function focus(src, today, overlay) {
       var out = { events: [], due: [], overdue: [], done: [] };
       if (!dateOK(today)) return out;
-      var rows = live(src);
+      var rows = live(src, overlay, today, today);
       capStars(rows.filter(function (r) { return !r.done && r.day <= today; }));
       rows.forEach(function (r) {
         if (isEvent(r)) {
@@ -1599,9 +1605,9 @@
     // between(src, from, to): every live item (tasks open or done, and events) whose span overlaps from..to
     // inclusive, sorted by first day, then all-day first, then start time. Invalid or reversed dates, or a range
     // over 400 days, give [].
-    function between(src, from, to) {
+    function between(src, from, to, overlay) {
       if (!dateOK(from) || !dateOK(to) || from > to || Date.parse(to) - Date.parse(from) > 400 * 86400000) return [];
-      return live(src).filter(function (r) { return r.day <= to && r.last >= from; })
+      return live(src, overlay, from, to).filter(function (r) { return r.day <= to && r.last >= from; })
         .sort(function (a, b) { return a.day.localeCompare(b.day) || byTime(a.day)(a, b); });
     }
     // ---- contexts and smart filters (AGENTS.md, "Contexts and filters").
@@ -2323,6 +2329,7 @@
   window.Writer = {
     takeOver: writer.takeOver,
     isWriter: writer.isWriter,
+    canWrite: function (account) { return writer.canWrite(account); },
     blocked: writer.blocked,
     setItem: function (k, v) { return writer.setItem(k, v); },
     account: writer.account,

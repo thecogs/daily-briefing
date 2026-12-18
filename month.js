@@ -41,7 +41,9 @@
     controls.append(prev,button("mo-today","Today",()=>jump(ym(today),today)),next);
     const weekdays = el("div","mo-weekdays");
     for (const name of days) weekdays.append(el("span","",name));
-    header.append(title,controls,weekdays);
+    header.append(title,controls,el("div","gc-month"),weekdays);
+    const snapshot = ()=>({agenda:state.get("agenda"),overlay:window.GCal?.rows()});
+    const between = (src,from,to)=>model.between(src.agenda,from,to,src.overlay);
     const stack = el("div","mo-stack"), dialog = el("dialog","mo-dialog");
     dialog.setAttribute("aria-labelledby","mo-day-title");
     view.replaceChildren(header,stack,dialog);
@@ -78,13 +80,14 @@
 
     function item(row,cls,continuation=false,date=row.day) {
       const event = row.kind==="event", done = !event && !!row.done;
-      const type = event ? (row.time ? "Event" : "All-day event") : done ? "Completed task" : "Task";
+      const type = row.readonly ? "Google Calendar" : event ? (row.time ? "Event" : "All-day event") : done ? "Completed task" : "Task";
       const span = row.day!==row.last;
       const range = span ? label(dayName,row.day)+" – "+label(dayName,row.last) : "";
       const timing = clock(row.time)+(row.endTime ? " – "+clock(row.endTime) : "");
       const description = [type,timing,row.title,range].filter(Boolean).join(" · ");
       const b = button("mo-item "+cls+(event ? " mo-event" : " mo-task")+(done ? " mo-done" : ""),"",()=>{
-        open(date,after=>window.Focus.edit(row,false,after));
+        if (row.readonly) window.GCal?.detail(row);
+        else open(date,after=>window.Focus.edit(row,false,after));
       },description);
       b.dataset.id = row.id;
       b.title = description;
@@ -93,7 +96,9 @@
         b.append(el("strong","",row.title),el("small","",[type,timing,range].filter(Boolean).join(" · ")));
       } else {
         if (row.time && !continuation) b.append(el("span","mo-time",clock(row.time)));
-        b.append(el("span","mo-name",row.title));
+        const name = el("span","mo-name",row.title);
+        if (row.readonly) name.prepend(el("span","gc-mark","Google "));
+        b.append(name);
       }
       return b;
     }
@@ -102,7 +107,7 @@
       heading.id = "mo-day-title";
       const bar = el("div","mo-dialog-head");
       bar.append(heading,button("mo-close","Done",()=>dialog.close()));
-      const rows = model.between(source,date,date);
+      const rows = between(source,date,date);
       dayRows = JSON.stringify(rows);
       const list = el("div","mo-list");
       for (const row of rows) list.append(item(row,"mo-detail",false,date));
@@ -121,7 +126,7 @@
     // Redraw an open day only when its own rows changed, keeping focus on the
     // same item, else on Close if it was there, else on Add item.
     function redrawDay() {
-      if (JSON.stringify(model.between(source,openDate,openDate))===dayRows) return;
+      if (JSON.stringify(between(source,openDate,openDate))===dayRows) return;
       const was = document.activeElement, inside = dialog.contains(was);
       const id = inside && was.dataset.id, close = inside && was.classList?.contains?.("mo-close");
       fillDay(openDate);
@@ -194,7 +199,7 @@
       return block;
     }
     function render(m) {
-      const layout = window.MonthGrid.build(source,+m.slice(0,4),+m.slice(5),{weekStart:WEEK_START,today,maxPerDay:limit});
+      const layout = window.MonthGrid.build(source.agenda,+m.slice(0,4),+m.slice(5),{weekStart:WEEK_START,today,maxPerDay:limit,overlay:source.overlay});
       const section = el("section",m===LAST ? "mo-month mo-last" : "mo-month");
       section.append(el("h2","",label(monthName,m+"-01")));
       for (const w of layout.weeks) section.append(week(w));
@@ -312,13 +317,13 @@
       const top = anchor && position(anchor);
       const active_ = document.activeElement;
       const focused = active_ && stack.contains(active_) ? active_.dataset.date : null;
-      source = state.get("agenda");
+      source = snapshot();
       today = model.eastern();
       density();
       // Validate the seven-month window once per copy, including the full
       // field clocks. A changed clock must refresh the editor's expected row.
       const months = [...nodes.keys()].sort();
-      const rows = src=>model.between(src,months[0]+"-01",model.shift(offset(months.at(-1),1)+"-01",-1));
+      const rows = src=>between(src,months[0]+"-01",model.shift(offset(months.at(-1),1)+"-01",-1));
       const before = rows(prior), after = rows(source);
       for (const [m,node] of nodes) {
         const overlaps = row=>ym(row.day)<=m && ym(row.last)>=m;
@@ -368,7 +373,7 @@
       for (const frame of [scrollFrame,sizeFrame]) if (frame) window.cancelAnimationFrame(frame);
       scrollFrame = sizeFrame = 0;
     }
-    return function show(on,anchor) {
+    function show(on,anchor) {
       visible = on;
       clearTimeout(timer);
       openDate = null;
@@ -381,16 +386,18 @@
         return;
       }
       today = model.eastern();
-      source = state.get("agenda");
+      source = snapshot();
       density();
       jump(anchor || ym(today),anchor ? null : today);
       tick();
-    };
+    }
+    return {show,refresh};
   }
-  let show;
+  let display;
   window.Month = {
-    init(options) { show = mount(options); },
+    init(options) { display = mount(options); },
+    refresh() { display?.refresh(); },
     route(parts) { return parts.length===2 && valid(parts[1]) ? parts[1] : ""; },
-    show(on,anchor) { show?.(on,anchor); }
+    show(on,anchor) { display?.show(on,anchor); }
   };
 })();
