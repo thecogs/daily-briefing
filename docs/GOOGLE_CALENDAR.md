@@ -60,7 +60,9 @@ How it works:
    supabase functions deploy google-calendar --no-verify-jwt
    ```
 
-   Until it is deployed, the browser can't reach the function: Supabase's 404 for a missing function fails the browser's cross-origin check, so the request fails without a readable reply. On a device that has never had a reply from the function, the app treats that (or a readable 404) as not set up: one quiet line in Account, "Google Calendar isn’t set up yet.", with no Focus prompt and no error, and it checks again at most once an hour or when you press **Refresh**. Once the device has had a reply, a failed request is reported as "Couldn’t reach Google Calendar." as usual.
+   Until it is deployed, the browser can't reach the function: Supabase's 404 for a missing function fails the browser's cross-origin check, so the request fails without a readable reply. On a device that has never had a reply from the function, the app treats that (after one retry a few seconds later) or a readable 404 as not set up: one quiet line in Account, "Google Calendar isn’t set up yet.", with no Focus prompt and no error. It checks again every time the app is opened or reloaded, at most once an hour while the page stays open, and whenever you press **Refresh**. Once the device has had a reply, a failed request is reported as "Couldn’t reach Google Calendar." as usual.
+
+   After deploying, open Account: you should see **Connect Google Calendar** (and the same button at the top of Focus). If Account still says "Google Calendar isn’t set up yet." and shows no Connect, reload the app or press **Refresh** in Account.
 
 ### 3. In the app
 

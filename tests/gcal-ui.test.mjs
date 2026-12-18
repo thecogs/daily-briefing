@@ -75,7 +75,7 @@ async function app({held=true,connected=true,local=false,seed=false,store=new Ma
   if (seed) store.set('daily-briefing:gcal:v1:'+account,JSON.stringify({info,data:events}));
   const writer={isWriter:()=>lease.held,account:()=>account,canWrite:()=>lease.held,onChange(){},settled:()=>Promise.resolve(lease.held),
     setItem(k,v){if(!lease.held)return false;writes.push(k);store.set(k,v);return true;}};
-  const options={writer,account,local,busy:()=>false,signedIn:()=>true,
+  const options={writer,account,local,busy:()=>false,signedIn:()=>true,pause:async()=>{},
     storage:{getItem:k=>store.get(k) ?? null,removeItem:k=>store.delete(k)},
     update(){window.Focus.refresh();window.Month.refresh();},
     fetch:async(_,init)=>{const body=JSON.parse(init.body);calls.push(body);
@@ -398,7 +398,7 @@ test('R14: the offline cache installs the calendar script and styles',()=>{
   const sw=read('sw.js');
   const core=vm.runInNewContext(sw.slice(sw.indexOf('var CORE = ['),sw.indexOf('];',sw.indexOf('var CORE = ['))+2)+';CORE');
   for (const file of ['gcal.js','gcal.css']) assert.ok(core.includes(file),file);
-  assert.match(sw,/var VERSION = "2026-12-17\.calendar-4";/);
+  assert.match(sw,/var VERSION = "2026-12-17\.calendar-5";/);
 });
 
 // --- third review round ------------------------------------------------------------------
@@ -408,7 +408,7 @@ test('T1: a fetch the browser rejects before the function is deployed is the qui
   const a=await app({respond:rejected});
   const status=a.document.getElementById('gc-status');
   assert.equal(status.textContent,'Google Calendar isn’t set up yet.');
-  assert.equal(a.calls.length,1);
+  assert.equal(a.calls.length,2,'the first rejection is retried once (F5)');
   assert.equal(a.prompt.children.length,0,'no Focus prompt');
   assert.equal(a.result.text || '','','no banner');
   assert.equal(a.controls.button('Connect Google Calendar'),undefined);
@@ -418,9 +418,9 @@ test('T1: a fetch the browser rejects before the function is deployed is the qui
     a.window.ononline();
     await settle();
   }
-  assert.equal(a.calls.length,1,'returning to the tab does not ask again within the hour');
+  assert.equal(a.calls.length,2,'returning to the tab does not ask again within the hour');
   await a.controls.button('Refresh').onclick();
-  assert.equal(a.calls.length,2,'Refresh asks again');
+  assert.ok(a.calls.length>2,'Refresh asks again');
   assert.equal(status.textContent,'Google Calendar isn’t set up yet.');
   assert.equal(a.result.text,'Google Calendar isn’t set up yet.','the owner\'s own Refresh is answered');
 });
@@ -455,4 +455,77 @@ test('T7: the router hands a #calendar/... address to calendarReturn',()=>{
   assert.equal(ctx.views.today.style.display,'none');
   vm.runInContext('route();',ctx);
   assert.equal(seen.length,2,'handled once: the replaced address is the routed one');
+});
+
+// --- fourth review round -----------------------------------------------------------------
+
+const drain=async()=>{ for (let i=0;i<20;i++) await settle(); };
+const notFound=()=>({ok:false,status:404,json:async()=>{ throw new Error('not JSON'); }});
+const connectLabel='Connect Google Calendar';
+test('F1: once the function is deployed, a reload within the hour offers Connect',async()=>{
+  const store=new Map();
+  const a=await app({respond:notFound,store});
+  assert.equal(a.controls.button(connectLabel),undefined);
+  assert.match(store.get('daily-briefing:gcal:v1:'+account),/not_set_up/);
+  const b=await app({connected:false,store});
+  assert.equal(b.calls.length,1,'the page load asks once');
+  assert.ok(b.controls.button(connectLabel));
+  assert.ok(b.prompt.button(connectLabel));
+  assert.notEqual(b.document.getElementById('gc-status').textContent,'Google Calendar isn’t set up yet.');
+});
+
+test('F3: a failed Connect keeps Connect in Focus and Account and says it failed',async()=>{
+  for (const how of ['502','rejected']) {
+    for (const start of [{error:'reconnect_required'},{error:'not_connected'}]) {
+      const states={status:start};
+      const a=await app({seed:start.error==='reconnect_required',respond:body=>{
+        if (body.action==='connect') {
+          if (how==='rejected') rejected();
+          return {ok:false,status:502,json:async()=>{ throw new SyntaxError('html'); }};
+        }
+        const r=states[body.action];
+        return {ok:!r.error,json:()=>r};
+      }});
+      if (start.error==='reconnect_required') await a.controls.button('Refresh').onclick();
+      const where=how+' after '+start.error;
+      assert.ok(a.controls.button(connectLabel),where);
+      await a.controls.button(connectLabel).onclick();
+      assert.equal(a.calls.at(-1).action,'connect');
+      assert.equal(a.window.assigned,undefined);
+      assert.ok(a.prompt.button(connectLabel),where+': Focus');
+      assert.ok(a.controls.button(connectLabel),where+': Account');
+      assert.match(a.result.text,/Couldn’t reach Google Calendar/,where);
+      assert.equal(JSON.parse(a.store.get('daily-briefing:gcal:v1:'+account)).failure,start.error,where+': nothing new remembered');
+    }
+  }
+});
+
+test('F4: an old copy shows no out-of-date line while it refreshes on open; a failure or a read-only tab shows it',async()=>{
+  const line=a=>[a.prompt.text,a.month.querySelector('.gc-month').text,a.controls.text].join(' ');
+  for (const outcome of ['ok','fail']) {
+    let release;
+    const hold=new Promise(r=>release=r);
+    const a=await app({seed:true,eventsAt:now-20*60000,respond:async body=>{
+      await hold;
+      const r=outcome==='fail' ? {error:'upstream'} : a.replies[body.action];
+      return {ok:!r.error,json:()=>r};
+    }});
+    assert.equal(a.calls.length,1,'the refresh is under way');
+    assert.doesNotMatch(line(a),/out of date/,'no line while it refreshes');
+    release();
+    await drain();
+    if (outcome==='ok') assert.doesNotMatch(line(a),/out of date/);
+    else assert.match(a.prompt.text,/out of date/,'shown once the refresh fails');
+  }
+  const reader=await app({held:false,seed:true,eventsAt:now-20*60000});
+  await drain();
+  assert.match(reader.prompt.text,/out of date/,'a read-only tab can’t refresh, so it says so');
+  let release;
+  const hold=new Promise(r=>release=r);
+  const off=await app({seed:true,eventsAt:now-20*60000,respond:async()=>{ await hold; return {ok:false,json:()=>({error:'upstream'})}; }});
+  off.window.navigator.onLine=false;
+  off.window.onoffline();
+  assert.match(off.prompt.text,/out of date/,'offline shows it');
+  release();
+  await drain();
 });

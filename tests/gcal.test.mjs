@@ -16,7 +16,7 @@ const info={connected:true,account:'fixture',scope_ok:true,connected_at:new Date
 const payload={...span,fetched_at:new Date(now).toISOString(),events:[event],partial:[]};
 function setup(opts={}) {
   let clock=now, held=true, online=true;
-  const calls=[],store=opts.store || new Map(),account=opts.account || 'fixture';
+  const calls=[],pauses=[],store=opts.store || new Map(),account=opts.account || 'fixture';
   const writer={account:()=>account,isWriter:()=>held,canWrite:()=>held,
     setItem(key,value) {
       const own='daily-briefing:gcal:v1:'+account;
@@ -25,7 +25,7 @@ function setup(opts={}) {
       return true;
     }};
   const replies={status:info,events:payload,disconnect:{connected:false},connect:{url:'https://accounts.google.com/consent'}};
-  const api=G.create({account,writer,now:()=>clock,online:()=>online,storage:{getItem:k=>store.get(k),removeItem:k=>store.delete(k)},url:'/calendar',
+  const api=G.create({account,writer,now:()=>clock,online:()=>online,pause:ms=>{ pauses.push(ms); clock+=ms; return Promise.resolve(); },storage:{getItem:k=>store.get(k),removeItem:k=>store.delete(k)},url:'/calendar',
     fetch:async(url,init)=>{
       assert.equal(url,'/calendar');
       assert.equal(init.method,'POST');
@@ -34,7 +34,7 @@ function setup(opts={}) {
       const result=replies[body.action];
       return {ok:!result?.error,json:()=>typeof result==='function'?result():result};
     },...opts});
-  return {api,replies,store,calls,writer,advance:ms=>clock+=ms,hold:x=>held=x,online:x=>online=x};
+  return {api,replies,store,calls,pauses,writer,advance:ms=>clock+=ms,clock:()=>clock,hold:x=>held=x,online:x=>online=x};
 }
 
 test('Eastern window crosses midnight and daylight saving in whole calendar days',()=>{
@@ -452,12 +452,14 @@ test('R12: a 404 from the function means not set up: quiet, no repeat within the
   b.advance(59*60000);
   const c=setup({store:b.store,fetch:fetch404});
   assert.equal((await c.api.refresh(true)).status,'not_set_up');
-  assert.equal(a.calls.length,1,'a reload within the hour does not ask again');
+  assert.equal(a.calls.length,2,'a reload asks once (F1)');
+  assert.equal((await c.api.refresh(true)).status,'not_set_up');
+  assert.equal(a.calls.length,2,'then that page waits for the hour');
   assert.equal((await b.api.refresh('explicit')).status,'not_set_up');
-  assert.equal(a.calls.length,2,'an explicit Refresh asks again');
+  assert.equal(a.calls.length,3,'an explicit Refresh asks again');
   b.advance(61*60000);
   await b.api.refresh();
-  assert.equal(a.calls.length,3,'and so does the next check after an hour');
+  assert.equal(a.calls.length,4,'and so does the next check after an hour');
 });
 
 test('R14: a device clock that went backwards marks the cache out of date',async()=>{
@@ -477,19 +479,20 @@ test('T1: before any reply, a fetch the browser rejects while online means not s
   const b=setup({fetch:reject});
   assert.equal((await b.api.refresh()).status,'not_set_up');
   assert.equal(b.api.snapshot().status,'not_set_up');
+  assert.equal(sent,2,'the first rejection is retried once (F5)');
   for (let i=0;i<5;i++) {
     b.advance(5*60000);
     assert.equal((await b.api.refresh(true)).status,'not_set_up','a return to the tab');
   }
-  assert.equal(sent,1,'returns to the tab within the hour do not ask again');
+  assert.equal(sent,2,'returns to the tab within the hour do not ask again');
   const c=setup({store:b.store,fetch:reject});
   assert.equal((await c.api.refresh(true)).status,'not_set_up');
-  assert.equal(sent,1,'nor does a reload');
+  assert.equal(sent,4,'a reload checks again, retrying once (F1)');
   assert.equal((await b.api.refresh('explicit')).status,'not_set_up');
-  assert.equal(sent,2,'Refresh asks again');
+  assert.equal(sent,5,'Refresh asks again; the page already saw a rejection minutes ago');
   b.advance(61*60000);
   assert.equal((await b.api.refresh(true)).status,'not_set_up');
-  assert.equal(sent,3,'and so does the first check after an hour');
+  assert.equal(sent,6,'and so does the first check after an hour');
 });
 
 test('T1: a rejected fetch is an ordinary failure once the function has answered, offline, or on a timeout',async()=>{
@@ -535,4 +538,109 @@ test('T2: a selection refused because the connection changed re-reads status and
   a.replies.events={...payload,events:[]};
   assert.equal((await a.api.select(['school'])).status,'conflict');
   assert.equal(a.api.snapshot().rows.length,0);
+});
+
+// --- fourth review round ------------------------------------------------------------------
+
+const notFound=()=>({ok:false,status:404,json:async()=>{ throw new Error('html'); }});
+test('F1: a page load re-checks a stored not_set_up at once; returns within that page stay hourly',async()=>{
+  let deployed=false;
+  const sent=[];
+  const fetch=async(_,init)=>{
+    const body=JSON.parse(init.body);
+    sent.push(body.action);
+    if (!deployed) return notFound();
+    return {ok:true,json:()=>({status:{connected:false}})[body.action]};
+  };
+  const a=setup({fetch});
+  assert.equal((await a.api.refresh()).status,'not_set_up');
+  // Within the same page, returns to the tab wait for the hour.
+  a.advance(5*60000);
+  assert.equal((await a.api.refresh(true)).status,'not_set_up');
+  assert.equal(sent.length,1);
+  // The function is deployed; the owner reloads ten minutes later.
+  deployed=true;
+  const b=setup({store:a.store,fetch});
+  b.advance(10*60000);
+  assert.equal((await b.api.refresh()).status,'disconnected','a reload asks at once');
+  assert.equal(sent.length,2);
+  assert.equal(b.api.snapshot().info.connected,false,'so Connect is offered');
+  // A reload that still finds no function asks once, then its own returns wait again.
+  deployed=false;
+  const d=setup({store:new Map([[a.api.key,JSON.stringify({info:null,data:null,checked:0,retryAt:0,failure:'not_set_up',failedAt:now})]]),fetch});
+  d.advance(10*60000);
+  assert.equal((await d.api.refresh(true)).status,'not_set_up');
+  assert.equal(sent.length,3);
+  d.advance(5*60000);
+  assert.equal((await d.api.refresh(true)).status,'not_set_up');
+  assert.equal(sent.length,3,'the same page waits for the hour');
+});
+
+test('F2: reconnecting the same account keeps the offline calendar until new events are saved',async()=>{
+  const a=setup();
+  await a.api.refresh();
+  a.replies.status={...info,connected_at:new Date(now+60000).toISOString()};
+  a.replies.events={error:'upstream'};
+  assert.equal((await a.api.refresh(true)).status,'upstream');
+  assert.equal(a.api.snapshot().rows.length,1,'rows kept');
+  assert.equal(a.api.snapshot().stale,true,'and marked out of date');
+  const b=setup({store:a.store});
+  assert.deepEqual([b.api.snapshot().rows.length,b.api.snapshot().stale],[1,true],'a reload still shows them');
+  // The replacement arrives: it replaces the old rows.
+  b.replies.status=a.replies.status;
+  b.replies.events={...payload,events:[{...event,id:'home/new',title:'New'}]};
+  assert.equal((await b.api.refresh(true)).status,'ok');
+  assert.deepEqual(plain(b.api.snapshot().rows.map(r=>r.id)),['gcal:home/new']);
+  // Another account still clears first.
+  b.replies.status={...info,account:'someone else'};
+  b.replies.events={error:'upstream'};
+  assert.equal((await b.api.refresh(true)).status,'upstream');
+  assert.equal(b.api.snapshot().rows.length,0);
+});
+
+test('F3: a failed Connect leaves the reconnect state and never records not set up',async()=>{
+  for (const how of ['502','rejected','404']) {
+    let fail=false;
+    const a=setup({fetch:async(_,init)=>{
+      const body=JSON.parse(init.body);
+      if (fail && body.action==='connect') {
+        if (how==='rejected') failedFetch();
+        return how==='404' ? notFound() : {ok:false,status:502,json:async()=>{ throw new SyntaxError('html'); }};
+      }
+      const r=a.replies[body.action];
+      return {ok:!r.error,json:()=>r};
+    }});
+    // A fresh device the server says is not connected, and one whose token was revoked.
+    for (const status of [{error:'not_connected'},{error:'reconnect_required'}]) {
+      a.replies.status=status;
+      fail=false;
+      assert.equal((await a.api.refresh(true)).status,status.error);
+      fail=true;
+      const r=await a.api.connect();
+      assert.notEqual(r.status,'not_set_up',how);
+      assert.equal(a.api.snapshot().status,status.error,how+': Connect is still offered');
+      assert.equal(JSON.parse(a.store.get(a.api.key)??'{}').failure ?? status.error,status.error);
+      await a.api.refresh();
+    }
+  }
+});
+
+test('F5: one rejected fetch on a new device is retried after a few seconds; a success then is a success',async()=>{
+  let n=0;
+  const a=setup({fetch:async(_,init)=>{
+    n++;
+    if (n===1) failedFetch();
+    return {ok:true,json:()=>({status:info,events:payload})[JSON.parse(init.body).action]};
+  }});
+  assert.equal((await a.api.refresh()).status,'ok');
+  assert.equal(n,3,'status (rejected), status again, events');
+  assert.equal(a.pauses.length,1);
+  assert.ok(a.pauses[0]>=3000,'a few seconds apart');
+  assert.equal(JSON.parse(a.store.get(a.api.key)).failure,undefined);
+  // Two rejections a few seconds apart: not set up.
+  const at=[];
+  const b=setup({fetch:async()=>{ at.push(b.clock()); failedFetch(); }});
+  assert.equal((await b.api.refresh()).status,'not_set_up');
+  assert.equal(at.length,2);
+  assert.ok(at[1]-at[0]>=3000);
 });

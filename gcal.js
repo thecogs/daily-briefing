@@ -4,10 +4,11 @@
  * clean keeps only the displayed fields, drops declined and unusable events and keeps at most LIMIT.
  * GCal.create({account,writer,storage,fetch,url,now,online,signedIn,local}) uses a session-bound
  * fetch supplied by the shell. No Google credentials or AppState writes. snapshot() is synchronous.
- * refresh(force), select(ids), disconnect(), connect() resolve {status, ...}, never reject. refresh("explicit") is the
- * owner's own Refresh: only it re-checks within the hour a function found not set up (not_set_up: a 404, or, before
- * this device has ever had a reply, a fetch the browser rejects while online). select resolves "conflict" when the
- * connection changed since the server read it; status is then re-read.
+ * refresh(force), select(ids), disconnect(), connect() resolve {status, ...}, never reject. A function found not set up
+ * (not_set_up: a 404, or, before this device has ever had a reply, two fetches the browser rejects while online, the
+ * first retried after RETRY through the injectable pause(ms)) is re-checked by each page's first check, then at most
+ * hourly within that page unless refresh("explicit") (the owner's own Refresh). A failed connect() changes nothing
+ * stored. select resolves "conflict" when the connection changed since the server read it; status is then re-read.
  * init(options) mounts settings and the Focus prompt. rows() returns validated display rows.
  * detail(row) opens a separate dialog. callback(parts) consumes the calendar return route.
  * window() gives the fetched Eastern range {from,to} while connected, else null (Month notes months outside it).
@@ -18,6 +19,8 @@
   // LIMIT matches the server's cap. BUDGET bounds the cached JSON so it never crowds out the app's own saves.
   // HEADROOM is what the cache must leave free in shared storage for the app's own saves.
   const TTL = 15*60000, LIMIT = 5000, CALENDARS = 1000, BUDGET = 1500000, HEADROOM = 256*1024, HOUR = 3600000;
+  // A rejected fetch on a device with no reply yet is retried once after RETRY before it means not set up.
+  const RETRY = 5000;
   // Failures kept with the cache, so a reload still warns and checks again rather than looking fresh.
   const REMEMBER = ["unauthenticated","forbidden","not_connected","scope_missing","reconnect_required",
     "rate_limited","bad_request","upstream","not_set_up"];
@@ -120,8 +123,11 @@
 
   function create(options={}) {
     const {writer,account,now=Date.now,online=()=>true,signedIn=()=>true,local=false} = options;
+    const pause=options.pause || (ms=>new Promise(resolve=>setTimeout(resolve,ms)));
     const key = "daily-briefing:gcal:v1:"+account, raw=()=>options.storage || window.localStorage;
     let info=null, data=null, rows=[], failure="", failedAt=0, checked=0, retryAt=0, pending=false, generation=0;
+    // Per page: whether this page has asked the server yet, and when a fetch was last rejected with no reply since.
+    let asked=false, rejectedAt=0;
     const whole=n=>Number.isSafeInteger(n) && n>0 ? n : 0;
     function install(next) {
       data=next;
@@ -218,7 +224,7 @@
       try { const json=record(); ok=json.length<=BUDGET && writer.setItem(key,json)===true; } catch {}
       if (!ok && allowed()) forget();
     }
-    async function request(action,fields,version) {
+    async function request(action,fields,version,retried=false) {
       if (!allowed() || version!==generation) throw "readonly";
       const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),30000);
       try {
@@ -230,13 +236,18 @@
           });
         } catch (e) {
           // Until the function is deployed the platform's 404 fails the cross-origin check, so the browser
-          // rejects the fetch. Only on a device that has never had a reply (no cache, no connection info).
-          if (e?.name==="TypeError" && !info && !data && online()) {
+          // rejects the fetch. Only on a device that has never had a reply (no cache, no connection info), and
+          // only after two rejections at least RETRY apart in this page. Connect never decides it.
+          if (e?.name==="TypeError" && action!=="connect" && !info && !data && online()) {
             if (!allowed() || version!==generation || !signedIn()) throw "readonly";
-            throw "not_set_up";
+            if (retried || (rejectedAt && now()-rejectedAt>=RETRY)) throw "not_set_up";
+            rejectedAt=now();
+            await pause(RETRY);
+            return request(action,fields,version,true);
           }
           throw e;
         }
+        rejectedAt=0;
         // Nothing answers at the function's address until it is deployed.
         if (response.status===404) {
           if (!allowed() || version!==generation || !signedIn()) throw "readonly";
@@ -260,8 +271,8 @@
         if (!allowed()) return {status:"readonly"};
         if (action==="status" && !force && checked && !failure && now()>=checked && now()-checked<TTL &&
             (!data || data.from===range(now()).from)) return {status:"cached"};
-        // Until the function is deployed, check at most hourly, or when the owner presses Refresh.
-        if (action==="status" && failure==="not_set_up" && force!=="explicit" && now()>=failedAt &&
+        // Until the function is deployed, each page checks once, then at most hourly, or when the owner presses Refresh.
+        if (action==="status" && failure==="not_set_up" && asked && force!=="explicit" && now()>=failedAt &&
             now()-failedAt<HOUR) return {status:"not_set_up"};
         // Google's rate limit is for reading calendars. Connecting and disconnecting never wait on it.
         if ((action==="status" || action==="select") && now()<retryAt) {
@@ -272,6 +283,7 @@
         if (action==="select" && (!Array.isArray(ids) ||
             !ids.every(x=>id(x) && info?.calendars?.some(c=>c.id===x)))) throw "bad_request";
         const version=generation;
+        asked=true;
         let reply, conflict=false;
         try { reply=await request(action,ids ? {calendars:ids} : {},version); }
         catch (e) {
@@ -301,7 +313,10 @@
           }
           return {status:"disconnected"};
         }
-        const changed=info?.connected && (next.account!==info.account || next.connected_at!==info.connected_at);
+        // Another account clears the copy first. The same account connected again keeps it until the new
+        // events are saved, but never lends it to a partial reply.
+        const changed=info?.connected && next.account!==info.account;
+        const reconnected=info?.connected && next.connected_at!==info.connected_at;
         info=next;
         // Trimmed and partial copies are saved copies: only a real failure stops the sequence.
         const saved=status=>["ok","partial","trimmed"].includes(status);
@@ -331,7 +346,7 @@
           incoming.partial=incoming.partial.map(id=>id==="primary" ? primary.id : id);
         }
         // Keep the last known rows for a calendar that failed within an otherwise good response.
-        if (incoming.partial.length && data) {
+        if (incoming.partial.length && data && !reconnected) {
           const missing=new Set(incoming.partial), seen=new Set(incoming.events.map(e=>e.id));
           for (const e of data.events) {
             if (missing.has(e.calendar) && !seen.has(e.id) && e.day<=span.to && (e.end || e.day)>=span.from &&
@@ -346,6 +361,8 @@
         return {status:conflict ? "conflict" : status};
       } catch (e) {
         const status=typeof e==="string" && Object.hasOwn(errors,e) ? e : "upstream";
+        // A Connect that didn't start changes nothing: whatever offered Connect still offers it.
+        if (action==="connect") return {status:status==="not_set_up" ? "upstream" : status,retryAt};
         if (status!=="readonly") {
           failure=status;
           failedAt=now();
@@ -410,6 +427,8 @@
       try { return (options.storage || window.localStorage).getItem(promptKey)==="dismissed"; } catch { return false; }
     };
     let dismissed=wasDismissed(), working=false, timer, lastRows, forceNext=false, callbackPending=false;
+    // The page's first refresh is about to start, or a refresh is under way: a copy that is only old says nothing yet.
+    let starting=!local, inFlight=false;
     const active=()=>writer.account()===account;
     const rows=()=>active() ? api.snapshot().rows : [];
     const calendar=id=>api.snapshot().info?.calendars?.find(c=>c.id===id)?.summary || id;
@@ -421,7 +440,8 @@
     function paint(message="") {
       if (!active()) return;
       const s=api.snapshot(), info=s.info;
-      const stale=s.updated && s.stale ? "Google Calendar is out of date." : "";
+      const aged=["ok","trimmed"].includes(s.status) && window.navigator?.onLine!==false && (starting || inFlight);
+      const stale=s.updated && s.stale && !aged ? "Google Calendar is out of date." : "";
       if (month) month.textContent=stale;
       if (s.rows!==lastRows) {
         lastRows=s.rows;
@@ -506,7 +526,10 @@
       try {
         if (!automatic) status.textContent=action==="refresh" ? "Refreshing…" : "Working…";
         // Only the owner's own Refresh is "explicit": it may re-check a function that isn't set up yet.
-        const reply=action==="refresh" ? await api.refresh(automatic ? forceNext : "explicit") : await api[action](ids);
+        let reply;
+        inFlight=true;
+        try { reply=action==="refresh" ? await api.refresh(automatic ? forceNext : "explicit") : await api[action](ids); }
+        finally { inFlight=false; }
         if (reply.status!=="readonly" && reply.status!=="offline") forceNext=false;
         if (!active()) return;
         if (reply.url) {
@@ -540,13 +563,20 @@
       callbackPending=true;
       return writer.settled().then(()=>{
         callbackPending=false;
-        return resume(true);
+        return begin(true);
       }).then(()=>{
         if (!ok || !active()) return;
         const s=api.snapshot();
         announce(s.info?.connected && !reconnect(s.status) && !s.stale ? "Google Calendar connected." :
           errors[s.status] || "Check your Google Calendar connection in Account.");
       });
+    }
+    // The page's first check: paint the old-copy line only if no refresh started.
+    function begin(force) {
+      starting=false;
+      const done=resume(force);
+      if (!inFlight) paint();
+      return done;
     }
     paint();
     if (!local) {
@@ -558,7 +588,7 @@
       window.addEventListener("offline",()=>paint());
       document.addEventListener("visibilitychange",()=>{ if (!document.hidden) resume(true); });
       writer.onChange(on=>{ if (on && !callbackPending) resume(); });
-      writer.settled().then(()=>{ if (!callbackPending) resume(); });
+      writer.settled().then(()=>{ if (!callbackPending) begin(); });
     }
     const range=()=>active() ? api.snapshot().window : null;
     return {rows,calendar,resume,callback,range};
