@@ -74,7 +74,7 @@ export function createHandler(env, send = fetch, clock = Date.now) {
   const userFilter = 'user_id=eq.' + owner;
   // The owner's link row, or null when never connected (or disconnected).
   async function readLink() {
-    const rows = await dbCall('gcal_links?select=secret_id,scope,account,calendars,connected_at&' + userFilter, 'GET');
+    const rows = await dbCall('gcal_links?select=secret_id,scope,account,account_sub,calendars,connected_at&' + userFilter, 'GET');
     return Array.isArray(rows) && isObj(rows[0]) ? rows[0] : null;
   }
   // A row without a token means Google revoked it: the client keeps its copy and offers Connect.
@@ -134,6 +134,14 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     return body.access_token;
   }
 
+  // The next page's token, '' on the last page. A token that is present but unusable means the reply is
+  // broken (upstream), never that the list is complete.
+  function nextPage(body) {
+    if (body.nextPageToken === undefined) return '';
+    if (typeof body.nextPageToken !== 'string' || !body.nextPageToken) throw new Fail(502, 'upstream');
+    return body.nextPageToken;
+  }
+
   // The owner's calendars. Any unusable entry, or a complete list without one usable calendar, means
   // the reply is broken (upstream), never an empty choice. `complete` is false when paging was cut short.
   async function calendarList(token) {
@@ -148,7 +156,7 @@ export function createHandler(env, send = fetch, clock = Date.now) {
         if (!isObj(c) || typeof c.id !== 'string' || !c.id || c.id.length > 1024) throw new Fail(502, 'upstream');
         if (!c.deleted) out.push(c);
       }
-      page = typeof body.nextPageToken === 'string' ? body.nextPageToken : '';
+      page = nextPage(body);
       if (!page) {
         if (!out.length) throw new Fail(502, 'upstream');
         return Object.assign(out, {complete: true});
@@ -212,7 +220,11 @@ export function createHandler(env, send = fetch, clock = Date.now) {
     const list = await calendarList(token);
     const known = new Set(list.map(c => c.id));
     if (unique.some(id => !known.has(id))) throw new Fail(400, 'bad_request');
-    await dbCall('gcal_links?' + userFilter, 'PATCH', {calendars: unique}, 'return=minimal');
+    // Compare-and-set on the account this request read: a selection left hanging never lands on
+    // another Google account connected since (or after a disconnect). The client then re-reads status.
+    const saved = await rpc('gcal_select', {p_user: owner, p_account: link.account ?? null,
+      p_sub: link.account_sub ?? null, p_to: unique});
+    if (saved !== true) throw new Fail(409, 'conflict');
     return statusShape({...link, calendars: unique}, list);
   }
 
@@ -226,7 +238,7 @@ export function createHandler(env, send = fetch, clock = Date.now) {
       const body = await google(API + '/calendars/' + encodeURIComponent(calendarId) + '/events?' + q, token);
       if (!Array.isArray(body.items)) throw new Fail(502, 'upstream');
       events.push(...body.items);
-      page = typeof body.nextPageToken === 'string' ? body.nextPageToken : '';
+      page = nextPage(body);
       if (!page) return {events, complete: true};
     }
     return {events, complete: false};
@@ -274,9 +286,13 @@ export function createHandler(env, send = fetch, clock = Date.now) {
   async function connect() {
     const state = b64url(crypto.getRandomValues(new Uint8Array(32)));
     const now = clock();
+    // The disconnect generation this Connect starts under. A Disconnect moves it on, so a callback
+    // already past its state check can no longer restore the connection.
+    const rows = await dbCall('gcal_epochs?select=epoch&' + userFilter, 'GET');
+    const epoch = Array.isArray(rows) && Number.isSafeInteger(rows[0]?.epoch) ? rows[0].epoch : 0;
     await dbCall('gcal_oauth_states?expires_at=lt.' + encodeURIComponent(new Date(now).toISOString()), 'DELETE', undefined, 'return=minimal');
     await dbCall('gcal_oauth_states', 'POST', {state_hash: await sha256(state), user_id: owner,
-      expires_at: new Date(now + STATE_TTL).toISOString()}, 'return=minimal');
+      expires_at: new Date(now + STATE_TTL).toISOString(), epoch}, 'return=minimal');
     const q = new URLSearchParams({client_id: clientId, redirect_uri: redirectUri, response_type: 'code',
       scope: SCOPES.join(' '), access_type: 'offline', prompt: 'consent', state});
     return {url: AUTH_URL + '?' + q};
@@ -285,13 +301,12 @@ export function createHandler(env, send = fetch, clock = Date.now) {
   async function disconnect() {
     // Pending Connects first, so a consent screen still open cannot finish and restore the connection.
     await dbCall('gcal_oauth_states?user_id=eq.' + owner, 'DELETE', undefined, 'return=minimal');
-    let refresh = null;
-    try { refresh = await rpc('gcal_read_token', {p_user: owner}); } catch { /* forget it anyway */ }
+    // One transaction moves the epoch on and deletes the link (its trigger drops the Vault secret),
+    // handing back the token it held for revoking at Google afterwards.
+    const refresh = await rpc('gcal_disconnect', {p_user: owner});
     if (typeof refresh === 'string' && refresh) {
-      try { await call(REVOKE_URL, form({token: refresh})); } catch { /* revoked locally regardless */ }
+      try { await call(REVOKE_URL, form({token: refresh})); } catch { /* removed locally regardless */ }
     }
-    await rpc('gcal_forget', {p_user: owner});
-    await dbCall('gcal_links?' + userFilter, 'DELETE', undefined, 'return=minimal');
     return {connected: false};
   }
 
@@ -299,6 +314,16 @@ export function createHandler(env, send = fetch, clock = Date.now) {
   const back = code => new Response(null, {status: 303, headers: {
     Location: appUrl + (code ? '#calendar/failed/' + code : '#calendar/connected'),
     'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'}});
+
+  // Give back a token this callback could not keep, best effort. Not while a stored token may belong to
+  // the same Google account (same subject, or either subject unknown, or the link can't be read): Google
+  // may have returned the same grant, and revoking it would end the stored connection too.
+  async function discard(token, sub) {
+    let link;
+    try { link = await readLink(); } catch { return; }
+    if (link?.secret_id && (!sub || !link.account_sub || link.account_sub === sub)) return;
+    try { await call(REVOKE_URL, form({token})); } catch { /* best effort */ }
+  }
 
   async function callback(url) {
     const p = url.searchParams;
@@ -310,6 +335,7 @@ export function createHandler(env, send = fetch, clock = Date.now) {
       row = Array.isArray(rows) ? rows[0] : null;
     } catch { return 'server'; }
     if (!row || row.user_id !== owner || !(Date.parse(row.expires_at) > clock())) return 'state';
+    const epoch = Number.isSafeInteger(row.epoch) ? row.epoch : 0;
     if (p.has('error')) return 'denied';
     const code = p.get('code') || '';
     if (!code || code.length > 2048) return 'exchange';
@@ -326,27 +352,41 @@ export function createHandler(env, send = fetch, clock = Date.now) {
       return 'scope';
     }
     if (typeof body.refresh_token !== 'string' || !body.refresh_token) return 'exchange';
-    let account = '';
+    // The account label (email) and Google's stable subject, which decides whether it is the same account.
+    let account = '', sub = '';
+    const subject = x => typeof x === 'string' && x.length <= 255 ? x : '';
     try {
       // The ID token came straight from Google's token endpoint over TLS.
       const claims = JSON.parse(atob(String(body.id_token).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
       if (typeof claims.email === 'string') account = claims.email;
+      sub = subject(claims.sub);
     } catch { /* fall back to userinfo */ }
-    if (!account) {
+    if (!account || !sub) {
       try {
         const info = await google(USERINFO_URL, body.access_token);
-        if (typeof info.email === 'string') account = info.email;
-      } catch { /* the connection still works without the label */ }
+        if (!account && typeof info.email === 'string') account = info.email;
+        if (!sub) sub = subject(info.sub);
+      } catch { /* the connection still works without them; without a subject nothing is revoked */ }
     }
-    let previous;
+    let result;
     try {
-      // One transaction saves the token with its scope and account. Another Google account's calendar
-      // ids mean nothing here, so it starts again from that account's primary calendar, and the
-      // database hands back the previous account's token (only then) for revoking.
-      previous = await rpc('gcal_connect', {p_user: owner, p_token: body.refresh_token,
-        p_scope: granted.join(' '), p_account: clip(account, 320)});
-    } catch { return 'server'; }
+      // One transaction saves the token with its scope, account and subject, unless a Disconnect moved the
+      // epoch on since this state was issued. Another Google account's calendar ids mean nothing here, so it
+      // starts again from that account's primary calendar, and the database hands back the previous
+      // account's token (only then, and only when the subject was read) for revoking.
+      result = await rpc('gcal_connect', {p_user: owner, p_token: body.refresh_token,
+        p_scope: granted.join(' '), p_account: clip(account, 320), p_sub: sub || null, p_epoch: epoch});
+    } catch {
+      await discard(body.refresh_token, sub);
+      return 'server';
+    }
+    if (!isObj(result)) return 'server';
+    if (result.stale === true) {
+      await discard(body.refresh_token, sub);
+      return 'state';
+    }
     // Never on a same-account reconnect: Google may return the same grant, and revoking would end it.
+    const previous = result.previous;
     if (typeof previous === 'string' && previous && previous !== body.refresh_token) {
       try { await call(REVOKE_URL, form({token: previous})); } catch { /* best effort */ }
     }

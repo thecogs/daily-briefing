@@ -20,13 +20,13 @@ const JWT_OTHER = 'eyJother.' + 'b'.repeat(40);
 const REFRESH = '1//refresh-' + randomBytes(12).toString('hex');
 const FULL_SCOPE = 'openid https://www.googleapis.com/auth/userinfo.email ' + SCOPE_READ;
 const sha = s => createHash('sha256').update(s).digest('hex');
-const idToken = email => 'x.' + Buffer.from(JSON.stringify({email})).toString('base64url') + '.y';
+const idToken = (email, sub = 'sub-me') => 'x.' + Buffer.from(JSON.stringify({email, ...(sub ? {sub} : {})})).toString('base64url') + '.y';
 
 // A fake of every outside service: Supabase Auth, PostgREST, Vault RPCs and Google.
 function world(over = {}) {
   const w = {
     now: Date.parse('2026-12-17T15:00:00Z'),
-    calls: [], states: new Map(), link: null, vault: null, revoked: [], forgets: [], reconciles: [],
+    calls: [], states: new Map(), link: null, vault: null, revoked: [], forgets: [], reconciles: [], epoch: 0, infoSub: '',
     calendars: [
       {id: 'me@example.com', summary: 'Me', primary: true, backgroundColor: '#9FC6E7'},
       {id: 'work@group.calendar.google.com', summary: 'Work', summaryOverride: 'Work stuff', backgroundColor: 'javascript:x'}
@@ -60,15 +60,37 @@ function world(over = {}) {
       if (path === 'rpc/gcal_connect') {
         // One transaction: save the token, scope, account and time; a new account starts from primary.
         assert.equal(data.p_user, OWNER);
-        assert.deepEqual(Object.keys(data).sort(), ['p_account', 'p_scope', 'p_token', 'p_user']);
+        assert.deepEqual(Object.keys(data).sort(), ['p_account', 'p_epoch', 'p_scope', 'p_sub', 'p_token', 'p_user']);
         if (w.connectFail) return new Response('boom', {status: 500});
+        // A disconnect since the state was issued: nothing is written.
+        if (data.p_epoch !== w.epoch) return Response.json({stale: true});
         const before = w.link;
         const previous = before?.secret_id ? w.vault : null;
-        const changed = (before?.account ?? '') !== (data.p_account ?? '');
+        // Google's stable subject decides; the label only when no subject was ever stored.
+        const bySub = data.p_sub !== null && (before?.account_sub ?? null) !== null;
+        const changed = bySub ? before.account_sub !== data.p_sub : (before?.account ?? '') !== (data.p_account ?? '');
         w.vault = data.p_token;
         w.link = {calendars: ['primary'], ...before, secret_id: 'sid', scope: data.p_scope, account: data.p_account,
+          account_sub: data.p_sub ?? (changed ? null : before?.account_sub ?? null),
           connected_at: new Date(w.now).toISOString(), ...(changed ? {calendars: ['primary']} : {})};
-        return Response.json(changed && previous && previous !== data.p_token ? previous : null);
+        return Response.json({previous: changed && data.p_sub !== null && previous && previous !== data.p_token ? previous : null});
+      }
+      if (path === 'rpc/gcal_select') {
+        // Compare-and-set on the account the request read.
+        assert.equal(data.p_user, OWNER);
+        assert.deepEqual(Object.keys(data).sort(), ['p_account', 'p_sub', 'p_to', 'p_user']);
+        if (!w.link || (w.link.account ?? null) !== data.p_account || (w.link.account_sub ?? null) !== data.p_sub) return Response.json(false);
+        w.link = {...w.link, calendars: data.p_to};
+        return Response.json(true);
+      }
+      if (path === 'rpc/gcal_disconnect') {
+        // One transaction: move the epoch on and delete the link (its trigger drops the secret); hand back the token.
+        assert.deepEqual(data, {p_user: OWNER});
+        w.epoch++;
+        const token = w.link?.secret_id ? w.vault : null;
+        w.link = null;
+        w.vault = null;
+        return Response.json(token);
       }
       if (path === 'rpc/gcal_reconcile') {
         // Compare-and-set: only while the stored choice and account are still what the caller read.
@@ -91,9 +113,17 @@ function world(over = {}) {
       }
       if (path === 'gcal_links') {
         assert.equal(url.searchParams.get('user_id'), 'eq.' + OWNER);
-        if (method === 'GET') return Response.json(w.link ? [w.link] : []);
-        if (method === 'PATCH') { if (w.link) w.link = {...w.link, ...data}; return new Response(null, {status: 204}); }
+        if (method === 'GET') {
+          assert.equal(url.searchParams.get('select'), 'secret_id,scope,account,account_sub,calendars,connected_at');
+          return Response.json(w.link ? [w.link] : []);
+        }
         if (method === 'DELETE') { w.link = null; return new Response(null, {status: 204}); }
+      }
+      if (path === 'gcal_epochs') {
+        assert.equal(method, 'GET');
+        assert.equal(url.searchParams.get('user_id'), 'eq.' + OWNER);
+        assert.equal(url.searchParams.get('select'), 'epoch');
+        return Response.json(w.epoch ? [{epoch: w.epoch}] : []);
       }
       if (path === 'gcal_oauth_states') {
         if (method === 'POST') { w.states.set(data.state_hash, data); return new Response(null, {status: 201}); }
@@ -126,7 +156,7 @@ function world(over = {}) {
       return w.tokenCode(p);
     }
     if (url.href === 'https://oauth2.googleapis.com/revoke') { w.revoked.push(new URLSearchParams(body).get('token')); return w.revoke(); }
-    if (url.href === 'https://openidconnect.googleapis.com/v1/userinfo') return Response.json({email: 'info@example.com'});
+    if (url.href === 'https://openidconnect.googleapis.com/v1/userinfo') return Response.json({email: 'info@example.com', ...(w.infoSub ? {sub: w.infoSub} : {})});
     if (url.origin === 'https://www.googleapis.com') {
       assert.equal(headers.Authorization, 'Bearer ya29.access');
       const p = url.pathname.replace('/calendar/v3', '');
@@ -818,7 +848,8 @@ test('R2: the callback saves token, scope, account and time in one database call
   const writes = dbWrites({calls: w.calls.slice(before)});
   assert.deepEqual(writes, ['DELETE gcal_oauth_states', 'POST rpc/gcal_connect'], 'no separate PATCH after the token');
   const save = w.calls.find(c => c.url.endsWith('/rpc/gcal_connect'));
-  assert.deepEqual(JSON.parse(save.body), {p_user: OWNER, p_token: REFRESH, p_scope: FULL_SCOPE, p_account: 'me@example.com'});
+  assert.deepEqual(JSON.parse(save.body), {p_user: OWNER, p_token: REFRESH, p_scope: FULL_SCOPE, p_account: 'me@example.com',
+    p_sub: 'sub-me', p_epoch: 0});
   assert.deepEqual([w.vault, w.link.account, w.link.calendars], [REFRESH, 'me@example.com', ['primary']]);
 });
 
@@ -830,7 +861,7 @@ test('R2: a failed save leaves the previous token, label and calendars together'
   w.connectFail = true;
   assert.equal((await w.callback({state, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/failed/server');
   assert.deepEqual([w.vault, w.link], [REFRESH, before]);
-  assert.deepEqual(w.revoked, [], 'nothing is revoked: on the same account that would end the stored grant too');
+  assert.deepEqual(w.revoked, [], 'nothing is revoked: it may be the stored grant, and revoking would end it too');
 });
 
 test('R3: switching Google accounts revokes the previous token after the new one is stored; same account never does', async () => {
@@ -957,4 +988,149 @@ test('R14: a valid JSON body over 16 KB is refused, with or without Content-Leng
   const declared = await w.act({action: 'status'}, {headers: {'Content-Length': '20000'}}).catch(() => null);
   if (declared) assert.deepEqual([declared.status, declared.body], [400, {error: 'bad_request'}]);
   assert.equal((await w.act({action: 'status', pad: 'x'.repeat(15000)})).status, 200, 'under the cap still works');
+});
+
+// --- third review round --------------------------------------------------------------
+
+test('T2: a selection never lands on a Google account connected since the request read the link', async () => {
+  const w = world();
+  w.connected({account_sub: 'sub-me'});
+  // While the select waits on Google, the callback stores another Google account.
+  w.list = () => {
+    w.link = {...w.link, account: 'other@example.com', account_sub: 'sub-other', calendars: ['primary']};
+    return Response.json({items: w.calendars});
+  };
+  const r = await w.act({action: 'select', calendars: ['work@group.calendar.google.com']});
+  assert.deepEqual([r.status, r.body], [409, {error: 'conflict'}]);
+  assert.deepEqual(w.link.calendars, ['primary'], 'nothing written');
+  const save = w.calls.find(c => c.url.endsWith('/rpc/gcal_select'));
+  assert.deepEqual(JSON.parse(save.body), {p_user: OWNER, p_account: 'me@example.com', p_sub: 'sub-me',
+    p_to: ['work@group.calendar.google.com']});
+  assert.ok(!w.calls.some(c => c.method === 'PATCH'), 'no unconditional PATCH');
+  // A disconnect in the meantime is a conflict too.
+  const v = world();
+  v.connected();
+  v.list = () => { v.link = null; return Response.json({items: v.calendars}); };
+  assert.deepEqual(await v.act({action: 'select', calendars: ['me@example.com']}).then(x => [x.status, x.body]), [409, {error: 'conflict'}]);
+  assert.equal(v.link, null);
+});
+
+test('T3: a Disconnect while the callback is exchanging its code is never undone', async () => {
+  const OLD = '1//old-' + randomBytes(12).toString('hex');
+  const w = world();
+  w.connected({account_sub: 'sub-me'});
+  w.vault = OLD;
+  const state = await startConnect(w);
+  assert.equal([...w.states.values()][0].epoch, 0, 'the pending state carries the epoch it was issued under');
+  // The state is consumed, then the owner disconnects while Google answers the code.
+  const code = w.tokenCode;
+  w.tokenCode = async p => { assert.deepEqual((await w.act({action: 'disconnect'})).body, {connected: false}); return code(p); };
+  const r = await w.callback({state, code: 'c'});
+  assert.equal(r.headers.get('Location'), cfg.appUrl + '#calendar/failed/state');
+  assert.equal(w.link, null, 'still disconnected');
+  assert.equal(w.vault, null);
+  assert.deepEqual(w.revoked, [OLD, REFRESH], 'the old token on disconnect, then the just-issued one');
+  // A Connect started after the Disconnect carries the new epoch and works.
+  const next = await startConnect(w);
+  assert.equal([...w.states.values()][0].epoch, 1);
+  w.tokenCode = code;
+  assert.equal((await w.callback({state: next, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/connected');
+  assert.equal(w.vault, REFRESH);
+});
+
+test('T3: a stale callback never revokes a token that may be the stored grant', async () => {
+  const w = world();
+  const state = await startConnect(w);
+  // While Google answers the code: a Disconnect, then a newer Connect of the same account finishes first.
+  const code = w.tokenCode;
+  w.tokenCode = async p => {
+    await w.act({action: 'disconnect'});
+    w.connected({account_sub: 'sub-me'});
+    return code(p);
+  };
+  assert.equal((await w.callback({state, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/failed/state');
+  assert.ok(w.calls.some(c => c.url.endsWith('/rpc/gcal_connect')), 'refused by the epoch, not the state lookup');
+  assert.deepEqual(w.revoked, []);
+  assert.equal(w.vault, REFRESH);
+  assert.equal(w.link.account_sub, 'sub-me');
+});
+
+test('T4: a page token that is present but unusable never makes a list look complete', async () => {
+  for (const token of ['', 7, {}, null, false]) {
+    const w = world();
+    w.connected({calendars: ['gone@example.com', 'work@group.calendar.google.com']});
+    w.list = () => Response.json({items: w.calendars, nextPageToken: token});
+    assert.deepEqual(await w.act({action: 'status'}).then(x => [x.status, x.body]), [502, {error: 'upstream'}], JSON.stringify(token));
+    assert.deepEqual(w.link.calendars, ['gone@example.com', 'work@group.calendar.google.com'], 'choice untouched');
+    const v = world();
+    v.connected({calendars: ['primary', 'work@group.calendar.google.com']});
+    v.events['me@example.com'] = [[ev('a', {date: '2026-12-17'}, {date: '2026-12-18'})]];
+    v.events['work@group.calendar.google.com'] = () => Response.json({items: [ev('b', {date: '2026-12-17'}, {date: '2026-12-18'})], nextPageToken: token});
+    const r = await v.act({action: 'events', from: '2026-12-17', to: '2026-12-17'});
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.body.partial, ['work@group.calendar.google.com'], JSON.stringify(token));
+    assert.deepEqual(r.body.events.map(e => e.id), ['me@example.com/a']);
+  }
+});
+
+test('T5: the same Google account is decided by its stable subject, not the email label', async () => {
+  const OLD = '1//old-' + randomBytes(12).toString('hex');
+  // Same subject, new email: same account, the choice is kept and nothing is revoked.
+  const w = world({tokenCode: () => Response.json({access_token: 'ya29.first', refresh_token: REFRESH, scope: FULL_SCOPE,
+    id_token: idToken('renamed@example.com', 'sub-me')})});
+  w.connected({account_sub: 'sub-me', calendars: ['work@group.calendar.google.com']});
+  w.vault = OLD;
+  assert.equal((await w.callback({state: await startConnect(w), code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/connected');
+  assert.deepEqual([w.link.account, w.link.account_sub, w.link.calendars, w.revoked], ['renamed@example.com', 'sub-me', ['work@group.calendar.google.com'], []]);
+  // Another subject with the same email: another account, the old token is revoked and the choice restarts.
+  const v = world({tokenCode: () => Response.json({access_token: 'ya29.first', refresh_token: REFRESH, scope: FULL_SCOPE,
+    id_token: idToken('me@example.com', 'sub-new')})});
+  v.connected({account_sub: 'sub-me', calendars: ['work@group.calendar.google.com']});
+  v.vault = OLD;
+  await v.callback({state: await startConnect(v), code: 'c'});
+  assert.deepEqual([v.link.account_sub, v.link.calendars, v.revoked], ['sub-new', ['primary'], [OLD]]);
+  // The subject comes from userinfo when the ID token has none.
+  const u = world({tokenCode: () => Response.json({access_token: 'ya29.access', refresh_token: REFRESH, scope: FULL_SCOPE,
+    id_token: idToken('me@example.com', '')})});
+  u.infoSub = 'sub-info';
+  await u.callback({state: await startConnect(u), code: 'c'});
+  assert.equal(JSON.parse(u.calls.find(c => c.url.endsWith('/rpc/gcal_connect')).body).p_sub, 'sub-info');
+  assert.equal(u.link.account, 'me@example.com', 'the ID token\'s email is kept');
+});
+
+test('T5: without a readable subject the previous token is never revoked', async () => {
+  const OLD = '1//old-' + randomBytes(12).toString('hex');
+  const w = world({tokenCode: () => Response.json({access_token: 'ya29.access', refresh_token: REFRESH, scope: FULL_SCOPE,
+    id_token: idToken('someone-else@example.com', '')})});
+  w.connected({account_sub: 'sub-me'});
+  w.vault = OLD;
+  assert.equal((await w.callback({state: await startConnect(w), code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/connected');
+  assert.equal(JSON.parse(w.calls.find(c => c.url.endsWith('/rpc/gcal_connect')).body).p_sub, null);
+  assert.deepEqual(w.revoked, []);
+  assert.equal(w.vault, REFRESH);
+});
+
+test('T6: a failed save gives back the just-issued token unless it may be the stored grant', async () => {
+  // Nothing stored: the new token is revoked.
+  const w = world();
+  const state = await startConnect(w);
+  w.connectFail = true;
+  assert.equal((await w.callback({state, code: 'c'})).headers.get('Location'), cfg.appUrl + '#calendar/failed/server');
+  assert.deepEqual(w.revoked, [REFRESH]);
+  // Another account (by subject) stored: the new token is revoked, the stored one kept.
+  const OLD = '1//old-' + randomBytes(12).toString('hex');
+  const v = world();
+  v.connected({account_sub: 'sub-other'});
+  v.vault = OLD;
+  const s2 = await startConnect(v);
+  v.connectFail = true;
+  await v.callback({state: s2, code: 'c'});
+  assert.deepEqual([v.revoked, v.vault], [[REFRESH], OLD]);
+  // The same account stored: nothing is revoked.
+  const u = world();
+  u.connected({account_sub: 'sub-me'});
+  const s3 = await startConnect(u);
+  u.connectFail = true;
+  await u.callback({state: s3, code: 'c'});
+  assert.deepEqual(u.revoked, []);
 });

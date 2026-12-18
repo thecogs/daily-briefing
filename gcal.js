@@ -5,7 +5,9 @@
  * GCal.create({account,writer,storage,fetch,url,now,online,signedIn,local}) uses a session-bound
  * fetch supplied by the shell. No Google credentials or AppState writes. snapshot() is synchronous.
  * refresh(force), select(ids), disconnect(), connect() resolve {status, ...}, never reject. refresh("explicit") is the
- * owner's own Refresh: only it re-checks a function that answered 404 (not_set_up) within the last hour.
+ * owner's own Refresh: only it re-checks within the hour a function found not set up (not_set_up: a 404, or, before
+ * this device has ever had a reply, a fetch the browser rejects while online). select resolves "conflict" when the
+ * connection changed since the server read it; status is then re-read.
  * init(options) mounts settings and the Focus prompt. rows() returns validated display rows.
  * detail(row) opens a separate dialog. callback(parts) consumes the calendar return route.
  * window() gives the fetched Eastern range {from,to} while connected, else null (Month notes months outside it).
@@ -30,6 +32,7 @@
     bad_request:"Google Calendar couldn’t apply that change.",
     upstream:"Couldn’t reach Google Calendar. Try again.",
     not_set_up:"Google Calendar isn’t set up yet.",
+    conflict:"Your Google Calendar connection changed. Check your calendars and try again.",
     offline:"Offline. Your calendar will refresh when you’re back online.",
     readonly:"Choose Use here to update Google Calendar.",
     storage:"Couldn’t save the calendar on this device. Free some space and retry.",
@@ -219,10 +222,21 @@
       if (!allowed() || version!==generation) throw "readonly";
       const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),30000);
       try {
-        const response=await options.fetch(options.url,{
-          method:"POST",headers:{"Content-Type":"application/json"},redirect:"error",cache:"no-store",
-          body:JSON.stringify({action,...fields}),signal:controller.signal
-        });
+        let response;
+        try {
+          response=await options.fetch(options.url,{
+            method:"POST",headers:{"Content-Type":"application/json"},redirect:"error",cache:"no-store",
+            body:JSON.stringify({action,...fields}),signal:controller.signal
+          });
+        } catch (e) {
+          // Until the function is deployed the platform's 404 fails the cross-origin check, so the browser
+          // rejects the fetch. Only on a device that has never had a reply (no cache, no connection info).
+          if (e?.name==="TypeError" && !info && !data && online()) {
+            if (!allowed() || version!==generation || !signedIn()) throw "readonly";
+            throw "not_set_up";
+          }
+          throw e;
+        }
         // Nothing answers at the function's address until it is deployed.
         if (response.status===404) {
           if (!allowed() || version!==generation || !signedIn()) throw "readonly";
@@ -258,7 +272,15 @@
         if (action==="select" && (!Array.isArray(ids) ||
             !ids.every(x=>id(x) && info?.calendars?.some(c=>c.id===x)))) throw "bad_request";
         const version=generation;
-        const reply=await request(action,ids ? {calendars:ids} : {},version);
+        let reply, conflict=false;
+        try { reply=await request(action,ids ? {calendars:ids} : {},version); }
+        catch (e) {
+          // The connection changed since the server read it (another account, or disconnected): show what
+          // is there now. The rows stay unless that turns out to be another account.
+          if (e!=="conflict" || action!=="select") throw e;
+          conflict=true;
+          reply=await request("status",{},version);
+        }
         if (action==="connect") {
           const url=https(reply?.url,true);
           if (!url) throw "upstream";
@@ -321,7 +343,7 @@
         failure="";
         const status=store();
         if (status!=="ok" && status!=="trimmed") throw status;
-        return {status};
+        return {status:conflict ? "conflict" : status};
       } catch (e) {
         const status=typeof e==="string" && Object.hasOwn(errors,e) ? e : "upstream";
         if (status!=="readonly") {

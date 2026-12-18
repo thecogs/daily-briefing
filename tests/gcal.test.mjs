@@ -467,3 +467,72 @@ test('R14: a device clock that went backwards marks the cache out of date',async
   a.advance(-60000);
   assert.equal(a.api.snapshot().stale,true);
 });
+
+// --- third review round ---------------------------------------------------------------------
+
+const failedFetch=()=>{ throw new TypeError('Failed to fetch'); };
+test('T1: before any reply, a fetch the browser rejects while online means not set up, checked at most hourly',async()=>{
+  let sent=0;
+  const reject=async()=>{ sent++; failedFetch(); };
+  const b=setup({fetch:reject});
+  assert.equal((await b.api.refresh()).status,'not_set_up');
+  assert.equal(b.api.snapshot().status,'not_set_up');
+  for (let i=0;i<5;i++) {
+    b.advance(5*60000);
+    assert.equal((await b.api.refresh(true)).status,'not_set_up','a return to the tab');
+  }
+  assert.equal(sent,1,'returns to the tab within the hour do not ask again');
+  const c=setup({store:b.store,fetch:reject});
+  assert.equal((await c.api.refresh(true)).status,'not_set_up');
+  assert.equal(sent,1,'nor does a reload');
+  assert.equal((await b.api.refresh('explicit')).status,'not_set_up');
+  assert.equal(sent,2,'Refresh asks again');
+  b.advance(61*60000);
+  assert.equal((await b.api.refresh(true)).status,'not_set_up');
+  assert.equal(sent,3,'and so does the first check after an hour');
+});
+
+test('T1: a rejected fetch is an ordinary failure once the function has answered, offline, or on a timeout',async()=>{
+  let rejecting=false, sent=0;
+  const a=setup({fetch:async(_,init)=>{
+    sent++;
+    if (rejecting) failedFetch();
+    return {ok:true,json:()=>({status:info,events:payload})[JSON.parse(init.body).action]};
+  }});
+  assert.equal((await a.api.refresh()).status,'ok');
+  rejecting=true;
+  assert.equal((await a.api.refresh(true)).status,'upstream');
+  assert.equal(a.api.snapshot().rows.length,1,'rows kept');
+  assert.equal((await a.api.refresh(true)).status,'upstream');
+  assert.equal(sent,4,'and it checks again on every return');
+  // Only a {connected:false} reply so far: still the function answered.
+  const d=setup();
+  d.replies.status={connected:false};
+  await d.api.refresh();
+  const e=setup({store:d.store,fetch:async()=>failedFetch()});
+  assert.equal((await e.api.refresh(true)).status,'upstream');
+  // A fresh device that went offline during the call, or a timeout, is not "not set up".
+  let checks=0;
+  const wentOffline=setup({online:()=>++checks<2,fetch:async()=>failedFetch()});
+  assert.notEqual((await wentOffline.api.refresh()).status,'not_set_up');
+  assert.equal(checks,2,'online is checked again after the rejection');
+  const timeout=setup({fetch:async()=>{ throw Object.assign(new Error('aborted'),{name:'AbortError'}); }});
+  assert.equal((await timeout.api.refresh()).status,'upstream');
+});
+
+test('T2: a selection refused because the connection changed re-reads status and keeps the rows',async()=>{
+  const a=setup();
+  await a.api.refresh();
+  a.replies.select={error:'conflict'};
+  const r=await a.api.select(['school']);
+  assert.equal(r.status,'conflict');
+  assert.deepEqual(a.calls.slice(-3).map(c=>c.action),['select','status','events']);
+  assert.equal(a.api.snapshot().rows.length,1);
+  assert.equal(a.api.snapshot().status,'ok');
+  assert.equal(JSON.parse(a.store.get(a.api.key)).failure,undefined,'nothing is remembered as a failure');
+  // A different account since: the old account's rows go, as on any account change.
+  a.replies.status={...info,account:'someone else'};
+  a.replies.events={...payload,events:[]};
+  assert.equal((await a.api.select(['school'])).status,'conflict');
+  assert.equal(a.api.snapshot().rows.length,0);
+});

@@ -398,5 +398,61 @@ test('R14: the offline cache installs the calendar script and styles',()=>{
   const sw=read('sw.js');
   const core=vm.runInNewContext(sw.slice(sw.indexOf('var CORE = ['),sw.indexOf('];',sw.indexOf('var CORE = ['))+2)+';CORE');
   for (const file of ['gcal.js','gcal.css']) assert.ok(core.includes(file),file);
-  assert.match(sw,/var VERSION = "2026-12-17\.calendar-3";/);
+  assert.match(sw,/var VERSION = "2026-12-17\.calendar-4";/);
+});
+
+// --- third review round ------------------------------------------------------------------
+
+const rejected=()=>{ throw new TypeError('Failed to fetch'); };
+test('T1: a fetch the browser rejects before the function is deployed is the quiet line, checked at most hourly',async()=>{
+  const a=await app({respond:rejected});
+  const status=a.document.getElementById('gc-status');
+  assert.equal(status.textContent,'Google Calendar isn’t set up yet.');
+  assert.equal(a.calls.length,1);
+  assert.equal(a.prompt.children.length,0,'no Focus prompt');
+  assert.equal(a.result.text || '','','no banner');
+  assert.equal(a.controls.button('Connect Google Calendar'),undefined);
+  assert.doesNotMatch(a.controls.text+status.textContent,/Couldn’t reach/);
+  for (let i=0;i<4;i++) {
+    a.document.onvisibilitychange();
+    a.window.ononline();
+    await settle();
+  }
+  assert.equal(a.calls.length,1,'returning to the tab does not ask again within the hour');
+  await a.controls.button('Refresh').onclick();
+  assert.equal(a.calls.length,2,'Refresh asks again');
+  assert.equal(status.textContent,'Google Calendar isn’t set up yet.');
+  assert.equal(a.result.text,'Google Calendar isn’t set up yet.','the owner\'s own Refresh is answered');
+});
+
+test('T1: with a saved calendar, a rejected fetch still says it couldn\'t reach Google Calendar',async()=>{
+  const a=await app({seed:true,respond:rejected});
+  assert.equal(a.calls.length,0,'the saved copy is fresh');
+  await a.controls.button('Refresh').onclick();
+  const status=a.document.getElementById('gc-status');
+  assert.equal(status.textContent,'Couldn’t reach Google Calendar. Try again.');
+  assert.equal(a.focus.querySelectorAll('.gc-event').length,3,'events kept');
+  a.document.onvisibilitychange();
+  await settle();
+  assert.equal(a.calls.length,2,'a return to the tab checks again');
+});
+
+test('T7: the router hands a #calendar/... address to calendarReturn',()=>{
+  const src=shell.slice(shell.indexOf('var currentTab = null'),shell.indexOf('function refreshShortcuts('))+
+    shell.slice(shell.indexOf('function hashParts('),shell.indexOf('// ---- #story'));
+  const seen=[], view=()=>({style:{}});
+  const ctx=vm.createContext({console,
+    window:{GCal:{callback:parts=>seen.push(['callback',parts])},AppState:{get:k=>k==='home'?'focus':null}},
+    location:{hash:'#calendar/failed/denied'},
+    history:{state:{kept:true},replaceState(state,_,hash){ seen.push(['replace',hash]); ctx.location.hash=hash; }},
+    document:{querySelectorAll:()=>[],body:{setAttribute(){}}},
+    views:{today:view(),focus:view()},TABS:[],tabBtns:{},domReady:true,rolledOver:false,motion:null,crossword:null,
+    fifteen:null,sectionMenu:{},updateRiviera(){},refreshShortcuts(){},renderHistoryTab(){},showStory(){},
+    sessionInProgress:()=>false});
+  vm.runInContext(src+';route();',ctx);
+  assert.deepEqual(JSON.parse(JSON.stringify(seen)),[['callback',['calendar','failed','denied']],['replace','#focus']]);
+  assert.equal(ctx.views.focus.style.display,'','the saved home is shown');
+  assert.equal(ctx.views.today.style.display,'none');
+  vm.runInContext('route();',ctx);
+  assert.equal(seen.length,2,'handled once: the replaced address is the routed one');
 });
