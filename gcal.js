@@ -323,6 +323,8 @@
         if (changed) {
           install(null);
           const status=store();
+          // Take the other account's events off the screen now, not when the new ones arrive.
+          try { options.changed?.(); } catch {}
           if (!saved(status)) throw status;
         }
         if (!next.scope_ok) throw "scope_missing";
@@ -418,7 +420,7 @@
 
   function mount(options) {
     const {writer,account,signedIn,local,update,busy}=options;
-    const api=create({...options,online:()=>window.navigator?.onLine!==false});
+    const api=create({...options,online:()=>window.navigator?.onLine!==false,changed:()=>paint()});
     const settings=document.getElementById("gc-settings"), controls=document.getElementById("gc-controls");
     const status=document.getElementById("gc-status"), result=document.getElementById("gc-result");
     const prompt=document.querySelector(".gc-prompt"), month=document.querySelector(".gc-month");

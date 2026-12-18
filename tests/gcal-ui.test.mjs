@@ -398,7 +398,7 @@ test('R14: the offline cache installs the calendar script and styles',()=>{
   const sw=read('sw.js');
   const core=vm.runInNewContext(sw.slice(sw.indexOf('var CORE = ['),sw.indexOf('];',sw.indexOf('var CORE = ['))+2)+';CORE');
   for (const file of ['gcal.js','gcal.css']) assert.ok(core.includes(file),file);
-  assert.match(sw,/var VERSION = "2026-12-17\.calendar-5";/);
+  assert.match(sw,/var VERSION = "2026-12-17\.calendar-6";/);
 });
 
 // --- third review round ------------------------------------------------------------------
@@ -528,4 +528,20 @@ test('F4: an old copy shows no out-of-date line while it refreshes on open; a fa
   assert.match(off.prompt.text,/out of date/,'offline shows it');
   release();
   await drain();
+});
+
+test('Switching Google accounts takes the old account’s events off the screen at once',async()=>{
+  const a=await app();
+  assert.equal(a.focus.querySelectorAll('.gc-event').length,3);
+  const events=a.replies.events;
+  let release;
+  a.replies.status={...a.replies.status,account:'other@example.com'};
+  a.replies.events=new Promise(resolve=>{ release=()=>resolve({...events,events:[]}); });
+  const done=a.controls.button('Refresh').onclick();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(a.calls.at(-1).action,'events','the new account’s events are still loading');
+  assert.equal(a.focus.querySelectorAll('.gc-event').length,0,'the previous account’s events are gone while they load');
+  release();
+  await done;
+  assert.equal(a.focus.querySelectorAll('.gc-event').length,0);
 });
